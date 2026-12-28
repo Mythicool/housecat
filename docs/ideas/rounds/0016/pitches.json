@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Boing at the Baseboard",
+    "pitch": "You swat the spring doorstop once and watch its rubber tip wobble against the baseboard. Keep batting and Robin comes over to investigate the racket; let it settle and she tiptoes past, trying not to set it off again."
+  },
+  {
+    "id": "H2",
+    "title": "The Pot Inspector",
+    "pitch": "You peer into an empty flowerpot while Robin repots a plant. Jump inside and she finds you sitting where the soil should go; paw the pot onto its side instead, and she finds you peeking out of the drainage hole."
+  },
+  {
+    "id": "H3",
+    "title": "Brush Break",
+    "pitch": "You rub your cheek against Robin's hairbrush on the dresser. Nudge it toward her and she brushes you until your fur stands up; push it away and she brushes her own hair, while you supervise from the newly hairy dresser."
+  },
+  {
+    "id": "U1",
+    "title": "The Lid's Lazy Leap",
+    "pitch": "You jump onto a giant music box lid floating in the low gravity. Land near its hinge and it swings you slowly underneath; land near the rim and it flips open, leaving you face to face with an enormous silent dancer."
+  },
+  {
+    "id": "U2",
+    "title": "Horseshoe Hairdo",
+    "pitch": "You swat a floating magnetic horseshoe toward a giant pile of hairpins. Aim at the open end and pins bridge its tips like crooked teeth; hit its curved back instead and pins stand along it like a spectacular metal mane."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Large Sieve",
+    "pitch": "You leap onto a giant floating sieve and walk across its mesh. Loaf in the middle and its sag cradles you like a hammock; jump at the rim and it tumbles, leaving you drifting through a cloud of escaped flour."
+  },
+  {
+    "id": "D1",
+    "title": "One Cat, Two Docks",
+    "pitch": "You climb onto the dock leveler beside two parcel labels. Loaf on the UP label and the machine raises you to a waiting trolley; paw DOWN and it lowers you into a delivery cage, where a scanner politely calls you luggage."
+  },
+  {
+    "id": "D2",
+    "title": "Stripes for the Night Shift",
+    "pitch": "You rub against a barcode roller beside two label rolls. Brush the roll marked LONG and the machine prints a label that trails behind you; brush SHORT and it stamps a tiny label on your forehead, then squints its scanner at you."
+  },
+  {
+    "id": "D3",
+    "title": "The Tape Dispenser's Diagnosis",
+    "pitch": "You paw a parcel label onto a tape dispenser during the night shift. Choose OPEN and it unspools a tape path for you to chase; choose CLOSED and it wraps your empty box shut, then waits for you to climb inside."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:44:32.630Z",
+  "digest": "b29514cb87f3eb3eff7cac31ef07d559ed1712e2a57fc24418dfbd5165eb9a7d",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Tactile, musical bellows turn jumping on either end into a bold staircase-or-pancake choice at cat height, though tilting footing and giving the stairs a destination are the main design risks."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Weight-triggered SLOW and FAST scales deliver an instant, cheap slapstick speed contrast right at paw level, though novelty fades unless belt speed unlocks follow-up interactions."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Pushing either end of a giant pencil yields a witty draw-versus-clean-glide physics toy that prototypes cheaply, though cat-height framing can hide the line and the clean push risks feeling flat."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a paddle to summon or dismiss your own mirrored reflection blends Depot sorting with classic cat comedy, though faking a crisp moving reflection cheaply at 60 fps is risky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Spinning and riding a giant safety-pin loop creates an iconic Under carousel on a cheap pivot, though staying on the ground is passive and riding a rotating surface risks awkward camera motion."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Tugging tape onto a HOLD label is a clever systemic way to hijack Depot machinery, though leaving it alone is passive inaction and aiming floppy tape with simple cat controls is finicky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Wearing batted tinsel on your tail for a delayed reaction from Robin is charming household mischief, though leaving the garland alone offers no try-twice payoff and Robin may react above cat height."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Popping furry ears out from Robin's suitcase is classic cat humor, though supervising passively lacks replay appeal and selling cloth-over-ears with procedural art and human hands is costly."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Leaving a warm, fur-ringed glasses case is believable cat behavior, but passively loafing on or beside a tiny box lacks active play and its subtle payoff reads poorly in procedural art at cat height."
+    }
+  ]
+}

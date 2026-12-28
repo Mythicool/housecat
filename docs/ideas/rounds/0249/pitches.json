@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pot Luck for Robin",
+    "pitch": "You poke your head into an empty flowerpot and shuffle toward Robin, who laughs and backs away from the wandering terracotta. If you jump over it instead, it stays put and Robin peers inside, looking for the cat."
+  },
+  {
+    "id": "H2",
+    "title": "Wardrobe Peekaboo",
+    "pitch": "You hook a paw around the sliding wardrobe door and pull it open, revealing Robin's dangling belt. Swat the belt and Robin wiggles it back; hide inside instead, and Robin opens the door to find you among the shoes."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Timer Standoff",
+    "pitch": "You swat a wind-up kitchen timer across the floor, making its ticking follow Robin around the table. Leave it alone instead and settle beside it; when it rings, Robin jumps and you get the whole chair to yourself."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Hitchhiker",
+    "pitch": "You leap onto a giant magnetic horseshoe drifting beside a floating tin lunchbox. Cling to its tip and the lunchbox bumps along behind you; jump onto the lunchbox instead and the horseshoe swings round to give you a lift."
+  },
+  {
+    "id": "U2",
+    "title": "Ticket to the Other End",
+    "pitch": "You push a giant toy train toward one of two gaps, each marked by a picture visible from the floor. Choose the teacup gap and its smokestack emerges wearing a cup; choose the hat gap and it comes out dressed for a conductor."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Stamp Album",
+    "pitch": "You jump onto an enormous stamp album floating open in low gravity. Land on a page and it slowly folds over you like a blanket; land on the spine instead and both pages rise, displaying you as the world's fluffiest stamp."
+  },
+  {
+    "id": "D1",
+    "title": "A Rather Hairy Barcode",
+    "pitch": "You roll beneath the barcode scanner and meow, prompting it to project stripes onto your fur. Stay still and a sorting arm gently nudges you toward the parcel shelf; swat the light and the arm redirects an empty box instead."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for a Parcel",
+    "pitch": "You push through a plastic strip curtain carrying a label that says RETURN. The curtain reads it and puffs you back onto the floor; drop the label before entering instead, and the strips part while a nearby box gets the puff."
+  },
+  {
+    "id": "D3",
+    "title": "The Gift Bow Inspector",
+    "pitch": "You swat a loose GIFT label onto a bow dispenser, which plops a shiny bow between your ears. Leave the label on the adjacent box instead, and the dispenser decorates the box while you watch from its open lid."
+  }
+]

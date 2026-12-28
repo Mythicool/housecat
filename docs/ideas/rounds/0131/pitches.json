@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fly's Private Door",
+    "pitch": "You swat at a fly on the window, and it slips through a tiny gap in the screen, leaving you batting your reflection. If you crouch and watch instead, it crawls back inside and lands on Robin's nose."
+  },
+  {
+    "id": "H2",
+    "title": "Front Page Feline",
+    "pitch": "You jump onto Robin's folding newspaper and pin it open, revealing a photograph of a cat that seems to be staring at you. If you wait until Robin folds it, the same cat appears to wear the politician's hat."
+  },
+  {
+    "id": "H3",
+    "title": "The Humming Biscuit Tin",
+    "pitch": "You nudge a biscuit tin across the kitchen counter until its loose lid rattles, and Robin opens it to find your missing toy mouse inside. If you leave it alone, Robin opens it later and finds you sitting expectantly beside it."
+  },
+  {
+    "id": "U1",
+    "title": "Rainbow with a Tail",
+    "pitch": "You swat a giant glass prism into a slow turn, splitting a beam into colored bands that paint your floating tail. If you let the prism settle, the bands meet on a distant wall and reveal a tiny painted mouse."
+  },
+  {
+    "id": "U2",
+    "title": "The Raft's Other Shore",
+    "pitch": "You jump onto a cork raft and push off a giant bottle, drifting toward its open neck as bubbles wobble past. If you push from the opposite side, you float beneath the raft and discover a smiling face carved into its underside."
+  },
+  {
+    "id": "U3",
+    "title": "The Button That Blinks",
+    "pitch": "You grab one thread on a floating coat button and tug, turning its enormous face toward you. Two holes frame your ears like a ridiculous mask. If you tug the other thread, the button turns away and reveals a stitched wink."
+  },
+  {
+    "id": "D1",
+    "title": "Paperwork for a Pounce",
+    "pitch": "You pounce on crumpled packing paper and flatten a label marked OPEN, prompting a machine to unfold it into an enormous paper hat. If you bat it over first, the label reads FOLD and the machine wraps the paper around your paws."
+  },
+  {
+    "id": "D2",
+    "title": "A Shelf Full of Almost",
+    "pitch": "You jump onto the lost parcel shelf and nudge a box marked MATCH toward a scanner. A machine rolls up with an identical box, revealing your reflection in its shiny side. If you leave the box alone, it delivers a matching empty shelf instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Night Shift Bow",
+    "pitch": "You pull a loose gift bow off a parcel labeled DRESS, and a machine carefully sticks it between your ears. If you leave the bow attached and loaf beside the parcel, the machine gives the box a second bow to match yours."
+  }
+]

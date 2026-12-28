@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:31:26.356Z",
+  "digest": "0f9c7a28c04c4c7340fbd8714caff50caa16f4038fb97c6ab411a043fc78bdaa",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Playful hold-and-release tape tension fits Robin perfectly at floor level on a cheap ribbon prototype, though pantomiming an imaginary cat must read clearly without showing Robin's face."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Flipping a pallet jack's label turns Depot rules into a memorable two-height tour with saluting machines, though text legibility at paw height and keeping the ride interactive need care."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Aiming a drifting giant flashlight between absurd long shadows and a floating moth speck nails The Under cheaply with faked beams, though two rigid angles could feel thin if rotation isn't smooth."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Shifting weight inside a drifting giant thimble creates a funny, cheap physics vessel with true Under scale, though tall rims can block the cat-height camera and staying centered risks feeling passive."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing under a ONE SHEET or MANY packing chute is an instantly readable Depot gag, though faking crumpled paper cheaply at 60 fps is tricky and the binary payoff may wear thin after two tries."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a rolling pin through flour for Robin's puzzled finger is tactile and cheap on a counter, though the dough wrapping into a paw-print apron strains physical clarity with procedural art."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tilting a giant snow globe's base to bury or reveal a tiny village is wonderfully dreamlike, though framing an overhead footprint through glass while keeping snow particles at 60 fps is tough."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Covering SEND BACK with a paw is a clever lateral twist on Depot labels, though why hiding a label makes the clerk hand out mats like a collection reads like a bug without explanation."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Nudging a bathroom nail brush has real cat mischief potential, though flipping it to magically place a fur mustache on Robin breaks household believability and puts the gag above cat height."
+    }
+  ]
+}

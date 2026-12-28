@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Plug's Little Island",
+    "pitch": "You bat the bathtub plug toward the drain or leave it beside the tap. At the drain, its chain curls around your paw like a shiny bracelet; by the tap, Robin finds you carefully guarding a very small island."
+  },
+  {
+    "id": "H2",
+    "title": "Crumbs Under Investigation",
+    "pitch": "You follow a crumb trail across the kitchen table, then either lick the last crumb or swat it off. Licking reveals a jam spot stuck to your nose; swatting sends the crumb into Robin's empty slipper for later discovery."
+  },
+  {
+    "id": "H3",
+    "title": "The Pajama Sleeve Tunnel",
+    "pitch": "You crawl into the sleeve of Robin's discarded pajama top and choose which cuff to poke your head through. At the wrist, you emerge wearing a floppy fabric collar; at the shoulder, the entire top follows you across the bed."
+  },
+  {
+    "id": "U1",
+    "title": "Numbers in a Nest",
+    "pitch": "You jump into the center of a giant coiled measuring tape, then push its inner loop outward or curl up inside it. Pushing slowly unspools a numbered spiral beneath you; loafing lets the loose end float overhead like a question mark."
+  },
+  {
+    "id": "U2",
+    "title": "A Piece of Somewhere Else",
+    "pitch": "You grab a giant jigsaw piece drifting between two gaps and guide it into either one. In the sky gap, its painted fish appears to swim among clouds; in the pond gap, its painted cloud gives the fish a tiny ceiling."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Oven Glove",
+    "pitch": "You jump onto a giant oven glove drifting thumb first through the air. Cling to the thumb and it slowly points toward a floating spoon; move onto the palm and its fingers curl around you in a comically solemn handshake."
+  },
+  {
+    "id": "D1",
+    "title": "The Tray Makes Its Case",
+    "pitch": "You jump onto either end of a tilting tray beneath two parcel labels. Choose FLAT and the tray settles you beside a stack of envelopes; choose UPRIGHT and it tips you gently into a row of standing mailing tubes."
+  },
+  {
+    "id": "D2",
+    "title": "Door With Delivery Manners",
+    "pitch": "You swat either the HOLD OPEN or QUICK CLOSE label beside an automatic loading door. HOLD OPEN makes it wait while a windblown packing slip lands on your head; QUICK CLOSE shuts it first, leaving the slip plastered outside like a rejected visitor."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Peeler's Apprentice",
+    "pitch": "You grab one of two loose labels from a low dispenser and drop it on the warehouse floor. A sweeper reads CLEAN and polishes around your paws; it reads WRAP and circles you once, leaving you inside a paper ribbon ring."
+  }
+]

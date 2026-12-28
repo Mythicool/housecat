@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:03:03.313Z",
+  "digest": "dedffe64f74eea1c0e122fcebf15ed0078d9bf5e304b744ed6a588ac0bc0538a",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Treadmill-walking a STRETCH roller or bailing onto STOP gives hilarious, cheap cardboard morphs that nail Depot's premise; biggest risk is framing roller and conveyor together at cat height without clipping."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting floating washers at two magnetic poles creates a playful, cheap moustache-vs-beard toy fitting The Under; biggest risk is procedural physics forming messy blobs instead of crisp silhouettes."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing on UP/DOWN dock labels is dirt-cheap and uses cat-height motion cleanly for a footstool carton or peeking mascot; biggest risk is the static mascot feeling one-note after one reveal."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Showing or tucking your tail in a sideways flowerpot delivers readable, low-cost household comedy with Robin; biggest risk is the stealth branch feeling passive while waiting for Robin's routine."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pairing meow on HOLD with swat on CONTINUE gives a pallet wrapper two funny Depot gags; biggest risk is procedural translucent film looking muddy at 60 fps alongside unclear verb-to-label cues."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tipping a giant music-box lid by weight to frame a full reflection or just ears has dreamy Under charm; biggest risk is reading an underside mirror while standing on it and reflection cost at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a spring doorstop to nudge a paper bag open for Robin is tactile, cheap floor-level mischief; biggest risk is swatting twice to slide the bag shut feeling physically arbitrary and anticlimactic."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Winding floating thread on a giant buttonhook to drop a halo or wig is whimsical; biggest risk is procedural spline winding and head-settling physics feeling fragile, pricey at 60 fps, and visually muddy."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Dragging an oven mitt by Robin's shoe versus leaving it to wave has cute domestic humor; biggest risk is a passive non-choice paired with a contrived upright-tipping gag and awkward framing above cat height."
+    }
+  ]
+}

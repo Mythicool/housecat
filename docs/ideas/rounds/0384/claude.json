@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:24:14.704Z",
+  "digest": "7c33f07851addc10d1f0fc08e6dea77cda079e61c465d5d705fc84783b2744bd",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting fruit off a table is pure cat, and the buzzing phone reads by sound and motion. Risk: the pocket-search branch needs clear Robin animation so it feels caused by the meow."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A hidden squeaky duck offers a tidy reveal-or-wait choice with a slapstick payoff at floor height. Risk: Robin's step must land in view and stay gentle, never read as a stumble or fall."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being gently shipped as a parcel is the most cat-like box fantasy and shows the label logic well. Risk: sliding the cat away must loop back quickly so it never feels like loss or failure."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A crowned sugar cube on a tipping teacup is charming and easy to read from the rim. Risk: both branches end in a crown reveal, so the second choice may feel too similar to justify a replay."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Cheek-rubbing a window clear is a cheap mask reveal, and the low slipper patch suits cat height. Risk: it is a passive peek with no lasting consequence, so the second try may feel thin."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A HOLD cord that freezes the belt makes label logic tactile, and the parcel hat is a good gag. Risk: a parcel dropping on the cat can read as a hit, and the hat repeats the teacup crown."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Stamp labels that change what a machine shows fit the Depot rule well. Risk: the mirror joke is abstract at cat height, and live reflections may cost too much of the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Floating pink crumbs and a drifting giant eraser feel dreamlike and distinct. Risk: a clean rectangle in dusty air is hard to read, and dense particles strain the frame budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A springy giant whisk is a fun object to leap into. Risk: wires closing around the cat can feel like a trap, and the hidden-face payoff is too small to read or care about."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Handle Lessons",
+    "pitch": "You jump and hang from the bedroom door handle, opening it just enough for Robin to enter. After watching twice, Robin starts trying the handle with an elbow. If you leave it alone, Robin opens the door normally."
+  },
+  {
+    "id": "H2",
+    "title": "The Unpacked Guest",
+    "pitch": "You climb into Robin’s open suitcase and loaf on one side. Robin packs around you, leaving a conspicuous cat-shaped gap. If you settle in the middle instead, Robin divides the clothes into two neat piles on either side."
+  },
+  {
+    "id": "H3",
+    "title": "Spin Instructor",
+    "pitch": "You swat the button on a salad spinner, making the lettuce whirl. Robin copies your paw with one finger, then keeps giving the spinner unnecessary extra turns. If you sit on the button instead, Robin waits beside a perfectly still salad."
+  },
+  {
+    "id": "U1",
+    "title": "The Windmill's Missing Breeze",
+    "pitch": "You leap onto one blade of a giant paper windmill, slowly turning its bright side toward a floating feather. The feather drifts into your paws. Land on the opposite blade and the feather sails past while you rotate away."
+  },
+  {
+    "id": "U2",
+    "title": "Bellows for a Cloud",
+    "pitch": "You jump onto a giant accordion’s bellows, squeezing out a puff that pushes a little cloud through a keyhole. Jump onto its open end instead and the bellows expand, drawing the cloud back until it wears the accordion like a frilly collar."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Bubble Wand",
+    "pitch": "You grab the ring of a giant bubble wand and drift through its soapy film, leaving a cat-shaped hole that slowly closes. Swat the film instead and it wraps around the ring, giving the wand a wobbling transparent belly."
+  },
+  {
+    "id": "D1",
+    "title": "Peanuts for Padding",
+    "pitch": "You burrow into a mound of packing peanuts beneath a label reading CUSHION INSIDE. The packing machine tucks the mound into a box around you. If you scatter the peanuts first, it packs each one separately, leaving you outside among tiny parcels."
+  },
+  {
+    "id": "D2",
+    "title": "Paddle Training",
+    "pitch": "You swat a sorting paddle marked LEFT, and it sends your cat-sized parcel left. Repeat the swat and the machine starts flicking every parcel left with an eager little flourish. Sit on the paddle instead and parcels queue behind its motionless arm."
+  },
+  {
+    "id": "D3",
+    "title": "The Conveyor's Blank Stare",
+    "pitch": "You place a loose label reading CAT over a conveyor’s photo eye, and it rolls an empty box forward to collect you. Peel the label off and hide inside the box instead; the eye sees the box and sends it onward with you peeking out."
+  }
+]

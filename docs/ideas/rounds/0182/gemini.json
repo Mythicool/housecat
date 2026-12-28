@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:12:23.023Z",
+  "digest": "c8dc29f1d6d7d6fa4bda36c4560463403df35d12d6379ec78f2c324a732f796b",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Spoofing a parcel counter with a tube so a second lamp hunts your imaginary colleague is peak Depot comedy, though overhead labels and pushing a tube through strips risk clarity and physics jank."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Riding a giant bouncing stamp for a pawprint or bailing to frame your shadow creates a tactile floor-level toy, though keeping the shadow inside the ring after leaping off is geometrically tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Crouching or jumping through air streams to get classified FLAT or FLUFFY delivers instant cat-height comedy, though selling procedural fur changes at 60 fps without feeling like a one-off gag is risky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Trading a desk sunbeam for the windowsill gives two cozy, readable Robin reactions at desk height, though it risks feeling like a static two-state diorama if procedural hand animation or escalation falls flat."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Throwing a giant toy train switch to pick a feather-puffing pillow tunnel or giant dangling ticket nails Under scale cheaply, though riding the caboose is passive and an overhead ticket may sit above cat sightlines."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting a divider onto a conveyor to split spotlight lanes or hoard both lamps fits Depot's dry logic, though conveyor riding is passive, overlaps D1's lamp gag, and risks splitting action across cat-height framing."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Dragging a giant oven mitt for a chair-corner reveal to Robin is hilarious mischief, though leaving it alone is a flat non-choice and human sightlines plus cloth drag are costly to prototype."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Flipping a giant comb to hop its teeth or drift underneath to a soap dish has charming toy scale, though floating may clash with existing cat verbs and the paw-versus-nose bubble payoff feels too subtle to replay."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Nosing a wardrobe door left or right to meet a swinging belt or slippers is a grounded household beat, though the right-side branch is a dull non-event and omitting Robin misses H's core hook."
+    }
+  ]
+}

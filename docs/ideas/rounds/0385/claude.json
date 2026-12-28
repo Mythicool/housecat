@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:26:10.034Z",
+  "digest": "67d66b8a44945e95b54a55db2404cb69e8a86f5ccd8f70c0dea35afbf09761ea",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pouncing on a hand's shadow is true cat play, and both choices reward you warmly. Risk: the shadow and pounce timing must read clearly at floor height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Wearing a label to steer a machine makes the Depot rule playable in a fresh way. Risk: swatting the label before the scan needs a clear timing cue, or the result feels random."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Floating off inside a giant tea ball with whiskers poking out is a strong dream image. Risk: once the lid shuts there is little to do, and the cage can block the camera."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "An indoor snowfall from a coat and an accidental fur stripe are a charming payoff. Risk: the fur-marking system costs effort, and snow that does not melt hurts believability."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Bouncing a stamp on soft or hard surfaces gives cheap physics with two clear results. Risk: a star printed on the ceiling is hard to see from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A label lift that raises your hiding place changes your view in a readable and cheap way. Risk: it plays like an elevator ride with little surprise."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A scanner that reads a cat as EXPRESS is funny, and the fur crest is a good joke. Risk: the two fur results look alike, and fur deformation can strain the frame budget."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The loud funnel meow is a cheap audio gag. Risk: the big-nose joke needs Robin's point of view, which breaks the cat-height view, and the rolling result is weak."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Pointing a giant needle at lost things fits The Under. Risk: 'elected' and 'accusing' are abstract results that a player cannot read, and the orbit control feels fiddly."
+    }
+  ]
+}

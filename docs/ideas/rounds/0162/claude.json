@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:31:36.112Z",
+  "digest": "72c0435a452df4b3b8d8911242b8622ebce70de8be860a5630b1aff154f624ac",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Meowing to blow a bubble that carries your stretched face is a strong hook for a second try. Risk: the face distortion may cost too much at 60 fps, and the quiet branch is weaker."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Ears peeking over a drifting thimble is a charming image, and the prototype is cheap. Risk: the pebble branch is a small payoff next to the cat boat, so most players may choose only one branch."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Taping RESERVE across a belt to stop it is the clearest use of the rule that machines obey labels. Risk: walking backward with stretchy tape needs careful physics and readable belt state."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A paw print on the lint roller next to Robin comparing a fur stripe to you is believable and warm. Risk: a sticky sheet is small detail and can be hard to read from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A gate that treats the cat as a single parcel is cheap and fits the Depot. Risk: both outcomes are calm, so the choice may feel too slight to try again."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A cat crowned by a toast rack is funny, and the bowing rack is cheap. Risk: squeezing through rack bars looks physically wrong and needs timing around Robin's return."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tinsel draped over Robin's glasses is festive mischief with a cute alternate branch. Risk: the glasses are above cat height, and the tinsel cloth simulation adds cost."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A press that pats the cushion into a throne is a pleasant payoff. Risk: a press flattening a pad under the cat looks like harm and conflicts with the gentle tone."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A handkerchief sail on a bending safety pin is a striking dream image. Risk: both branches end near the same cloth, and the pin and cloth physics are expensive and hard to read."
+    }
+  ]
+}

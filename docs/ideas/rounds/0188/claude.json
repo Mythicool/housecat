@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:22:09.553Z",
+  "digest": "8742f589ca4f4d1ca2ab9f0aabb4bdaa48f91d29e7c121dfc166c8920c211022",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The mismatched slipper and sock gag is believable, easy to read from the floor and worth a replay. Risk: the payoff is delayed, so players may not link Robin's later walk to their earlier drag."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Both outcomes reward the player with a drawing, a warm hook that fits a cat. Risk: a sketch on a desk is hard to read at cat height, and procedural drawing may cost more than it seems."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing between a lampshade hat for the cat or a crown for a marble is whimsical and easy to see. Risk: the ribbon and shade physics could jitter or stall and break the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant toothbrush sells the scale of The Under well. Risk: a backward drift and an upright ride feel alike, so the choice between bristles and handle has weak contrast."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Labels steering the cat down a chute fit The Depot, and the offended slide is cute. Risk: both outcomes are slides, so the second try shows little new."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hiding in a box is true to cats, and the awning or bow payoff is charming. Risk: players must map OPEN and CLOSED to the hide and sit actions, which is easy to confuse."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A shared breeze that ruffles both cat and Robin is believable. Risk: still and swinging air look too alike, and a startled look is a thin reward for a second try."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The departing executive pose is a funny image. Risk: the meow then swat input is clumsy, and riding up or down a ramp gives a flat contrast."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Seeing a checkerboard scaled by tipping lenses is a clever idea. Risk: lens distortion is costly to render at 60 fps, and an abstract board gives little emotional payoff."
+    }
+  ]
+}

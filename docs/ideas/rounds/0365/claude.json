@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:44:22.185Z",
+  "digest": "7f275b306d40e9f69745f1dbec43dd22aac3f02d94270e2ffbc9acd627d813cd",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Loafing on a scale to print a long curling slip is perfectly cat-like and cheap to build as a procedural ribbon. Risk: the one-paw pose may need a new action or hard-to-read input."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A chase whose payoff, a furry belt or a bare wheel, shows clearly at cat height and invites a replay. Risk: stable rolling physics and growing fur on the roller could strain the frame budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin peeking around the door is a warm, believable reward, and the build is cheap. Risk: the rug branch gives almost nothing back, so it may feel like a dud rather than a second joke."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pawing a label the machine obeys fits The Depot well, and the bubble pops give satisfying sound. Risk: one solitary pop may feel small next to the carpet, so the HOLD choice needs a stronger payoff."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Furious pedaling while you drift backward is a funny surprise worth trying twice. Risk: a small turn versus a big turn is an analog input, and the backward drift may read as a control bug."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A cat face blooming among the leaves is charming and fits the household. Risk: true reflections are expensive at 60 fps, and a faked sprite may look flat or unclear from the sill."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A slow, dreamy rotation under the cat's weight suits The Under. Risk: combed dust and a dust halo are subtle particle effects that are hard to read at cat height and cost particle budget."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a thimble like a moon is a nice dream image. Risk: wobbling versus gliding is too similar an outcome to feel like a real choice, and a cloud of buttons adds physics cost."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A label that steers the gate fits The Depot's rules. Risk: it plays like a right-or-wrong quiz, the cat wearing a parcel tag is odd, and passing through backward feels like a soft failure."
+    }
+  ]
+}

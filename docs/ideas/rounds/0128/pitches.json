@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper Audition",
+    "pitch": "You drop a slipper beside Robin’s chair or hide inside it. If you deliver it, Robin slips it on and discovers the other is missing; if you hide, Robin wiggles the slipper and you become a very surprised foot."
+  },
+  {
+    "id": "H2",
+    "title": "Whisker Weather",
+    "pitch": "You sit in front of the desk fan or swat its oscillation switch. Facing the breeze gives you a spectacular swept-back fringe; stopping its turn sends a loose note fluttering against Robin’s arm, where it sticks like a tiny sleeve."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion Napkin",
+    "pitch": "You grab one end of a folded cloth napkin and pull, or loaf on its middle. Pulling unfolds a long stripe across the table; loafing leaves Robin lifting both ends around you like a waiter presenting a particularly smug dinner."
+  },
+  {
+    "id": "U1",
+    "title": "The Ribbon Ride",
+    "pitch": "You grab the end of an unspooling ribbon and either hold on or let go. Holding lifts you into a slow sideways somersault as the ribbon drifts onward; releasing sends its loose end curling around a giant spool like a moustache."
+  },
+  {
+    "id": "U2",
+    "title": "Lens for a Loaf",
+    "pitch": "You jump onto one lens of a floating pair of spectacles or settle on the bridge. Your weight tips a lens over an enormous button, making its holes look enormous too; on the bridge, both lenses frame your face like ridiculous goggles."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillowcase Constellation",
+    "pitch": "You swat a giant floating pillowcase at its open mouth or jump onto its closed end. A swat traps a puff of air and makes the case balloon around you; a jump squeezes the air out, leaving it draped over your head."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile Spiral",
+    "pitch": "You swat a FRAGILE label onto the spiral chute entrance or jump in without it. The labelled chute lowers you in slow, dignified circles; unlabelled, you slide briskly to the bottom, where the machine presents you with an unnecessarily grand bow."
+  },
+  {
+    "id": "D2",
+    "title": "The Ramp Rolls Out",
+    "pitch": "You grab a WELCOME label and drag it onto the van ramp or leave it on the loading dock. On the ramp, little guide wheels roll you aboard like honored cargo; on the dock, they escort you in a neat circle back to where you started."
+  },
+  {
+    "id": "D3",
+    "title": "Aisle of Applause",
+    "pitch": "You jump onto a packing station beneath an UPRIGHT label or nudge the label sideways first. Upright, the station raises a cardboard sleeve around you like a standing ovation; sideways, it gently rolls the sleeve past you, leaving your tail sticking out."
+  }
+]

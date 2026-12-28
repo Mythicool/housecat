@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:38:40.618Z",
+  "digest": "88e90cbae2340c3a50449563ac91948b355a909786ae002defac9b9f80e41901",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A rolling pot with a head popping out, or ears growing from a pot as Robin looks on, is pure cat comedy. Risk: rolling the pot through the chair gap needs reliable, cheap physics."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labels that set the leveler to RAMP or FLAT show the Depot rule clearly, and being presented as a tiny delivery is funny. Risk: the pull-the-label-first order may not be obvious."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Drifting into a paper pocket under a drawn mountain is distinctive and cozy dream imagery. Risk: procedural paper curl and unfold could strain the art budget and the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A cushion bridge that squashes under a cat's weight is readable and believable. Risk: a small cat dragging a cushion strains belief, and the hide option is a weak twin."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The doorstop boing is a cheap, satisfying sound toy, and the bouncing shoelace tempts the cat. Risk: the receipt reveal pays off little, and directional swats need precise input."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant music box lid that becomes a bridge beside a towering dancer has strong scale. Risk: staying near the hinge is a passive non-choice, so the fork feels one-sided."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Pawing labels onto a flap uses the core Depot verb, and the grand entrance is charming. Risk: RETURN making a ramp feels arbitrary, so the consequence is hard to predict."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A two-faced magnet catching a spoon bridge or a colander frame is a playful dream idea. Risk: striped versus dotted ends is an abstract rule, and the drifting payoffs feel thin."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "HOLD versus MOVE barcodes make a clear label fork, and supervising an empty floor is mildly funny. Risk: a reflection in a belt guard is a weak, low-visibility payoff at cat height."
+    }
+  ]
+}

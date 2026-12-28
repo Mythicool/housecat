@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:30:48.682Z",
+  "digest": "caf2c01c14e7de6a8bd0c6de3f2c407580d899f6ab5ab5f38a26d7c1680b5292",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Labels reshaping the cat's own fur is distinctive, readable and funny twice; the risk is cheap procedural fur morphs that look intentional instead of glitchy."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A shadow moustache on Robin is pure delight from a lazy loaf; the risk is reading shadow placement on a face far above cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Snow drifting into a boot is believable, floor-level mischief; the risk is that the payoff lands as mean if Robin's reaction is not warm."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A timed turn that produces a tail sticker is a charming Depot joke; the risks are a small sticker that is hard to read and a camera timer that feels fiddly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Guarding the tin is very catlike; the risk is that the tap choice is weak and the sit payoff depends on an odd Robin scene."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Stamping faces from a bouncing stamp has a strong visual hook; the risk is frustrating precision landings on a moving object."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The ghost-costume outcome is lovely; the risk is that low-gravity cloth simulation threatens the 60 fps budget and the prototype cost."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A compass needle as a toy fits The Under; the risk is weak outcomes and a repeated moustache gag."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Priority labels driving a lift fit the Depot rule; the risk is that it plays as an elevator button with little mischief or delight."
+    }
+  ]
+}

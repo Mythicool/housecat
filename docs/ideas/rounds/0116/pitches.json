@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle's House Call",
+    "pitch": "You jump onto a door handle and hang there, opening the door just wide enough to squeeze through. Robin finds you waiting inside the cupboard. Let go sooner and the door swings back, leaving you politely knocking with one paw."
+  },
+  {
+    "id": "H2",
+    "title": "A Case for Staying",
+    "pitch": "You paw a suitcase flat, then jump onto its open lid to make a bridge to Robin's bed. Stay on the lid and Robin must pack around your loaf. Hop off early and the lid rises, depositing a sock on your head."
+  },
+  {
+    "id": "H3",
+    "title": "The Spatula Footbridge",
+    "pitch": "You swat a spatula across the kitchen counter until its handle spans the gap to a stool. Cross it to reach Robin's lap; swat from the other side and its wide end tips up, presenting you with an absurdly formal salute."
+  },
+  {
+    "id": "U1",
+    "title": "Four Blades, One Tiny Passenger",
+    "pitch": "You jump onto a giant paper windmill blade and ride its lazy turn toward a floating shelf. Cling until the top and you step off neatly; leap halfway and your landing sends a drifting button spinning like an indignant moon."
+  },
+  {
+    "id": "U2",
+    "title": "The Squeezebox Causeway",
+    "pitch": "You grab an accordion strap and float backward, stretching its bellows into a bridge toward a giant glove. Hold the strap to cross its folds; release it and the bellows gently close, leaving the glove waving from the far side."
+  },
+  {
+    "id": "U3",
+    "title": "The Strainer's Star Map",
+    "pitch": "You jump inside a giant tea strainer drifting beside a lost earring. Crouch and it glides through a narrow gap, projecting round shadows across your face; stand and your ears poke through the holes, making the earring wobble away."
+  },
+  {
+    "id": "D1",
+    "title": "Peanut Transfer",
+    "pitch": "You burrow into a carton of packing peanuts under a label reading FILL TO LINE. Stay put and a dispenser buries you to the whiskers; jump out early and it fills the empty carton instead, leaving one peanut balanced on your nose."
+  },
+  {
+    "id": "D2",
+    "title": "Express Lane for a Tail",
+    "pitch": "You swat a sorting paddle beneath a label reading EXPRESS, turning it into a short ramp onto the belt. Cross quickly and a machine sends you straight to a waiting tray; pause halfway and it stamps your tail with a tiny clock."
+  },
+  {
+    "id": "D3",
+    "title": "The Measuring Arch",
+    "pitch": "You loaf beneath a measuring arch marked KEEP UPRIGHT, and its rollers raise a cardboard collar around you for a stately ride. Walk through on all fours instead and the arch prints a tall, narrow label that towers over your ears."
+  }
+]

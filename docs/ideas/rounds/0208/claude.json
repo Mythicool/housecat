@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:01:34.630Z",
+  "digest": "189ca4304220650ceb542d782264d8b2fdef7074ae3dccf62b9ad2ae544bdb64",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting the label onto a box versus sitting on it pays off with giant cardboard paw slippers, a strong fit for the label rules. Risk: procedural caps that follow the paws while walking."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a giant wind-up mouse versus tipping it into a high perch gives two physical, readable outcomes that are cheap to build. Risk: the ride path feels on-rails with little player input."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Digging up the catnip mouse versus curling up beside a hidden friend is cozy, believable mischief with a sweet payoff. Risk: Robin's cushion search reads as a cutscene, not a reaction."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Gates that measure your stride versus a crouch with the tail sticking out make a funny joke about labels. Risk: players may not see that their posture length is the input."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Aiming sunlight to find the earring versus a solemn bath beside your reflection shows a clear choice at cat height. Risk: reflection rendering cost and fiddly aiming of the mirror."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A sailboat rising from a mound of buttons, then riding it or making it circle you, has charm. Risk: it repeats U1's ride, and the dig-then-reveal step is slow to start."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A teetering spoon that leads to a tomato reveal or a suspicious stare is believable. Risk: the near-fall tension feels close to breakage, and the tomato reward seems random."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Seesaw spectacles that frame your face twice is a pretty image. Risk: lifting the pebble has no clear purpose, and lens distortion strains the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A scale that proudly lights up for a light cat is a gentle joke. Risk: the choice between staying and leaving is too passive to try twice."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:22:24.112Z",
+  "digest": "7b9cbd24f4148b5ebf7395da1565dde83498059209ce5d764df3c1c0d9ffdaa3",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting COIL or UNCOIL turns one reel into two playable floor toys—a tall nest or a hoppable path—but keeping procedural cord physics snag-free and fun to traverse at 60 fps is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Pinning a parcel arrow steers a tilting platform into a stately lift or slapstick carton crown, but aligning the sideways tip so the box crowns you cleanly without clipping or blocking view is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Rubbing frost for Robin's fingertip or swatting oversized pawprints makes a tactile, cheap windowsill choice, but waiting for Robin to spot you risks slow pacing and tricky glass-depth framing."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stamping REST or RUSH creates a charming conveyor contrast between a paper blanket and a frantic box, but folding paper onto a moving cat without cloth sim or clipping is tough to prototype cleanly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dragging the mat for fringe play or loafing as an island gives charming cat-height Robin reactions, but faking smooth mat folds and dynamic footsteps cheaply while keeping loafing engaging is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Pushing through a giant springy whisk offers great tactile spline-and-twang play, but exiting the wide end is a flat non-event that weakens replayability and tight wire gaps risk snaggy collision."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Picking between a giant button's two holes offers a whimsical thread gag, but curling a moustache above while you drop underneath breaks cat-height readability and leaves both outcomes passive."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Scraping a giant eraser to chase crumbs or watch them drift starts tactile, but distant pencil grooves and a chin beard read poorly at cat height while staying put is passive and particle-fiddly."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Kneading dents or shedding fur onto Robin's gown is an authentic joke, but the delayed reveal sits high on a standing human outside cat sightlines and needs costly draped-to-worn fabric transitions."
+    }
+  ]
+}

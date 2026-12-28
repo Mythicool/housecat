@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Mat's Secret Fold",
+    "pitch": "You hook a claw under the bath mat and pull, folding one corner over your paws. Robin steps out and finds you wearing a tiny green cape; leave the corner flat instead, and you can lie in wait beneath it."
+  },
+  {
+    "id": "H2",
+    "title": "The Rack's Missing Sleeve",
+    "pitch": "You grab a dangling shirt sleeve from the drying rack and tug it toward your hiding place. The empty shirt raises one arm as Robin passes; release the sleeve instead, and it drops over your head like a hood."
+  },
+  {
+    "id": "H3",
+    "title": "The Waiting Shoe",
+    "pitch": "You find Robin's untied shoe by the sofa and tuck its loose lace inside with your paw. Robin searches for the missing end while you watch; pull the lace out instead, and it trails behind the shoe like a tail."
+  },
+  {
+    "id": "U1",
+    "title": "Whisker in the Whisk",
+    "pitch": "You jump between the wires of a giant springy whisk and press one outward. Let it go to drift through the opening as the wires wobble around you; keep holding it, and your floating fur pokes through in stripes."
+  },
+  {
+    "id": "U2",
+    "title": "Sand That Forgot Down",
+    "pitch": "You swat a loose shard beside a broken giant hourglass, sending a slow cloud of sand through its narrow waist. Swat toward the top and you make a floating sand hat; aim low instead, and it gathers around your paws."
+  },
+  {
+    "id": "U3",
+    "title": "The Forgetful Hairbrush",
+    "pitch": "You leap onto a giant lost hairbrush and push off its flexible bristles. Jump from the middle and the bristles spring upright behind you like a startled audience; jump from the edge instead, and they wave one by one."
+  },
+  {
+    "id": "D1",
+    "title": "Approved for Sitting",
+    "pitch": "You swat a rubber stamp onto a loose SIT label, and the warehouse sets a small parcel on its haunches. Stamp the nearby ROLL label instead, and the same parcel tumbles gently across the floor, trailing its packing slip."
+  },
+  {
+    "id": "D2",
+    "title": "A Parcel with a View",
+    "pitch": "You grab a suction cup carrying a WINDOW label and stick it to a low crate. The warehouse opens a little hatch facing you; stick the cup on your side instead, and a hatch opens in the wall at cat height."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Packing Pillow",
+    "pitch": "You bat an inflatable packing pillow onto a WAIT label, and the warehouse holds it still while you climb aboard. Bat it onto a GO label instead, and a conveyor carries you past a row of empty loading bays."
+  }
+]

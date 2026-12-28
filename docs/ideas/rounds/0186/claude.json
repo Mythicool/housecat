@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:18:52.972Z",
+  "digest": "7491eaa871c2e90b4f9b09037dfcaa2a9829a65ab05d24d70e10b0394d2c6c72",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Paw prints through flour versus a hidden heart is very believable and gives a sweet choice worth replaying. Risk: the counter-top flour decal must read clearly from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Visible labels make an informed, physical choice, and sliding into a cardboard crown is a big laugh. Risk: tilting forks can fight the cat's movement controller."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin getting tickled versus the cat puffing at a 'newcomer' is charming. Risk: the link from umbrella to rising duster feels arbitrary unless the stand's motion shows it."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A cheerful horn against a theatrical dim-down around a wide-awake cat is a strong contrast that fits the Depot. Risk: the lighting change must stay cheap within the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Finding a miniature cat inside the globe is a lovely dream mirror. Risk: the payoff happens in a small enclosed space, so it is hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Peeling a label to change a conveyor's voice fits the Depot, and the sound is cheap to make. Risk: the choice is blind and both outcomes are only audio, so delight is thin."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Abacus beads drifting apart to show a sleeping moon is distinctive and dreamy. Risk: the bead chain makes cause and effect hard to follow, and the counting face may feel random."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A low-gravity drop to a giant astonished reflection is memorable. Risk: feetfirst and upside-down outcomes barely differ, and the reflection and interior camera cost more."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Finding a lost toy mouse is pleasant. Risk: a cat wearing a potholder like an apron strains belief, and the two routes feel lopsided."
+    }
+  ]
+}

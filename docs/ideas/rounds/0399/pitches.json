@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Pot's New Tenant",
+    "pitch": "You jump into an empty flowerpot while Robin waters nearby plants. Stay tucked inside and Robin leaves a saucer beside you; poke your head out and Robin mistakes your ears for leaves, then hastily puts the watering can down."
+  },
+  {
+    "id": "H2",
+    "title": "Wardrobe Opening Hours",
+    "pitch": "You paw a sliding wardrobe door while Robin gets dressed. Open it wide and Robin retrieves a shirt while you inspect the shoes; leave a narrow gap and Robin crouches to negotiate with the whiskered face blocking the door."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion Napkin",
+    "pitch": "You grab the corner of a folded cloth napkin from Robin's table. Pull it flat and Robin folds it again; tug just one fold and it stands in a crooked ridge, prompting Robin to set your dinner beside your accidental centerpiece."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Holiday",
+    "pitch": "You jump between the two visible tips of a giant magnetic horseshoe, carrying a floating paperclip in your mouth. Drop it on one tip and it sticks upright like a tiny flag; drop it between them and it drifts back toward you."
+  },
+  {
+    "id": "U2",
+    "title": "The Locomotive's Long Blink",
+    "pitch": "You swat the giant toy train's loose headlamp while floating beside it. Push it upward and the beam lights your landing on the carriage roof; push it down and your oversized shadow rides the floor ahead of you like a second passenger."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Wallet's Tongue",
+    "pitch": "You grab the loose tab inside a giant floating wallet and pull. Tug gently and a card slides out as a broad landing shelf; tug hard and it drifts free, leaving you perched inside the wallet like its most valuable receipt."
+  },
+  {
+    "id": "D1",
+    "title": "Roller on a Roll",
+    "pitch": "You rub against a barcode roller beneath labels reading LONG and SHORT. Choose LONG and it unspools a ridiculous paper tail behind you; choose SHORT and it prints one stubby stripe on your parcel collar before waiting for its next customer."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for a Box",
+    "pitch": "You push through a plastic strip curtain beneath a label reading OPEN FOR PARCELS. Slip between two strips and the curtain machine parts them politely next time; squeeze under the bottom and it learns to lift the whole curtain extravagantly."
+  },
+  {
+    "id": "D3",
+    "title": "The Bowing Label Reader",
+    "pitch": "You jump onto a parcel marked THIS SIDE UP beneath a label reader. Stay upright and the reader bows to scan your collar; loaf sideways and it tilts its head to match, then keeps greeting the next upright box sideways."
+  }
+]

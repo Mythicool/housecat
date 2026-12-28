@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:54:48.460Z",
+  "digest": "c5755705b9e053a885b5881ea68c5fb526d357cb342174fbb1c11f944731aec6",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Turns jump recoil into a cheap, ultra-readable flashlight seesaw in the dark, though the upward sweep risks feeling empty unless it reveals a discovery as fun as the lost keys."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hilarious Depot comedy pitting a stubborn cat against a polite self-opening lid on a cheap crate rig, though the reopening loop risks feeling glitchy or trapping without crisp timing."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tactile tape-measure tug-of-war nails hold-or-release slapstick and zippy audio, though Robin's shelf-height elbow gag risks poor cat-height readability and costly character animation."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Playable pallet-jack ride pairs cheap box physics with a deadpan bumper tap, though making the wall label legible at cat height and the handle-lowering shelf path intuitive are key risks."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Cleverly uses cat loafing as ballast with a cozy-versus-tippy bubble payoff, though high bowl walls risk camera occlusion at cat height and perforated transparency can strain 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Curved snow-globe launches earn a charming flake-beard gag, though glass and particle costs threaten 60 fps while inside-versus-outside flake logic and a flat base launch weaken clarity."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Floor-level rolling-pin swatting is cheap and crisp at cat height with a cute floury-pawprint reward, though rolling under a chair feels like a dead end and the slipper-to-flour causation is unclear."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Literal SEND HOME and KEEP HERE trays fit Depot humor cleanly, though stepping into either plays like a passive two-door menu that demands extra break-room staging for little tactile replay value."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Subtle coffee-table mischief fits everyday cat life cheaply, though Robin simply setting her mug beside the tilted coaster lacks comedic punch to try twice while propping a thin disc invites fussy physics."
+    }
+  ]
+}

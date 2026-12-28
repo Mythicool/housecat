@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:09:00.034Z",
+  "digest": "e9ab28a3643ad66c49de4238c63a48a06eca6a8a625410b4f1b7f16af16bffa6",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Timing the trapped-air release is a pure cat joy you would replay; it reads well from under the sheet. Risk: real-time cloth over the cat and toys may break the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Training Robin into blind fetch, then swapping the object, is funny and needs no new verbs. Risk: Robin's subtle look-down and notice cues must read clearly from floor height."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Choosing how long a parcel you become is distinct and cheap to prototype with belt boxes. Risk: the corner payoff is mostly watching, so the cat needs a way to act during it."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Laying a yarn route that Robin later unwinds onto themselves is a clever delayed payoff. Risk: rope wrapping around furniture is costly to simulate and hard to read from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Paw-stamp signatures that recruit a follower convoy make a clear, charming chain. Risk: mover pathing and the belt doorstep scene may feel repetitive after one batch."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Walking backward to raise a paper town, then choosing stairs or a collapse race, is distinctive. Risk: procedural fold geometry is costly to build and may need many hand-tuned cases."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Distance sets shadow size, so big tip versus gentle nudge is a clean, novel choice. Risk: the far wall is hard to read from cat height while the cat watches the beam."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Catching and redirecting an echoing purr is a cozy sound toy. Risk: audio-led cause and effect is hard to read, and the goal of the chain feels vague."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Riding a growing pillow arch has nice tension between careful crossing and a pop run. Risk: inflation physics and steering by pinning feel fiddly and hard to control."
+    }
+  ]
+}

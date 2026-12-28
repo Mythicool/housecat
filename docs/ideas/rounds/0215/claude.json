@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:15:43.151Z",
+  "digest": "c524343d92f3511ff887ff3cf639d69a96786b705e17d52127fda51f87c0aaea",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling tissues is instantly recognizable cat mischief with a clear pull-or-release choice and a funny head-fold payoff; risk is the cost of stacking cloth-like tissue within the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A rolling roller with a visible fluff trail reads well at floor level and the furry cuff is a good gag; risk is that rolling physics and fluff pickup may feel random rather than aimed."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Cats love tubes, and peeking from the far end is a charming, cheap payoff; risk is that the camera inside the tube is awkward and the shed-fur ending is too faint to read."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The tail-flips-the-label joke is clever and the trolley sizes contrast well; risk is that players will not link tail position to the label change without a strong visual cue."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Turning the laser-pointer game around on Robin is distinctive; risk is that the ceiling payoff sits outside cat-height view and reflection angles are hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pushing off floating soap gives a clear two-way choice with visible results; risk is that aiming in open 3D drift feels imprecise and the shut lid reads as a lockout."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A cat in loose bubble wrap is a fun image and the gate choice is simple; risk is that machines wrapping the cat may feel like restraint, and the wrap sim adds cost."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a wind-up mouse is whimsical; risk is that clinging stretches the existing actions and neither outcome, lampshade or circling back, gives a meaningful payoff."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "A floating thimble boat has dreamlike charm; risk is that the outcomes are muddled, and the shiny tooth is confusing and slightly unsettling rather than delightful."
+    }
+  ]
+}

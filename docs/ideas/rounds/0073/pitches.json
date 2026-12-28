@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Box That Waves Back",
+    "pitch": "You grab a tissue and pull slowly, leaving a white flag standing from the box; Robin salutes it. Yank instead and the next tissue pops up against your nose, making you blink as Robin salutes you."
+  },
+  {
+    "id": "H2",
+    "title": "The Stand-Up Audience",
+    "pitch": "You rub against the umbrella stand, choosing the handle on the left or right. One umbrella gently opens just enough to hide you from Robin; the other stays shut but wobbles beside you like an admiring dance partner."
+  },
+  {
+    "id": "H3",
+    "title": "A Brush With Show Business",
+    "pitch": "You flop beside Robin's hairbrush and bat its handle toward her. If you stay, she brushes your cheeks and your whiskers fan out; if you roll away, she brushes the rug instead, leaving a neat stripe you can immediately flatten."
+  },
+  {
+    "id": "U1",
+    "title": "Exit Through the Drawing",
+    "pitch": "You swat a giant chalk arrow drawn on a floating slate, turning its point upward or sideways. Loose chalk dust follows its direction: upward gives you a towering white pompadour; sideways paints a drifting moustache across your face."
+  },
+  {
+    "id": "U2",
+    "title": "Bead Between Friends",
+    "pitch": "You jump onto a giant abacus rod and push a bead left or right. Left squeezes you gently between two beads like a fuzzy counting mark; right sends one bead drifting away, leaving you alone on an absurdly long perch."
+  },
+  {
+    "id": "U3",
+    "title": "The Teaspoon Launch",
+    "pitch": "You leap onto either end of a giant floating teaspoon, whose two ends are painted with clear pictures: a boat and a bounce. Land on the bowl to glide inside it; land on the handle to spring upward wearing the spoon's shadow like a hat."
+  },
+  {
+    "id": "D1",
+    "title": "You Are Parcel-Shaped Here",
+    "pitch": "You swat one of two dangling tabs on the warehouse route map. The tab marked LOCAL sends a tiny cart to circle you; FAR sends it trundling away, then back with a very long arrow pointing directly at you."
+  },
+  {
+    "id": "D2",
+    "title": "The Tail of the Shift",
+    "pitch": "You grab the loose end of a label backing strip and pull it across the floor. Pull toward a scanner and it mistakes the fluttering strip for your tail; pull away and the scanner follows you instead, chasing your actual tail with its light."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Patient Packing Slip",
+    "pitch": "You loaf on a packing slip beside a parcel chute, or push it in with one paw. Loafing makes the chute dispense a cushion around you; pushing makes it dispense the cushion around the paper, leaving you watching a comfortably seated form."
+  }
+]

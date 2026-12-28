@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper Semaphore",
+    "pitch": "You grab one of Robin's slippers and drag it beneath the sofa, leaving its toe sticking out. Robin kneels to retrieve it, and you pop out beside it. Leave it by the sofa instead, and Robin puts it on with you watching."
+  },
+  {
+    "id": "H2",
+    "title": "Desk Fan Hairdresser",
+    "pitch": "You swat the cord of a switched-off desk fan, making its head turn toward Robin's loose hair. Robin switches it on and gets an accidental windblown hairstyle. Turn it toward yourself instead, and your cheek fur ripples magnificently."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Drawer Inspector",
+    "pitch": "You jump into Robin's open sock drawer and settle on the neatly paired socks. Robin opens the drawer wider to find you wearing a sock on one ear. Jump out before Robin arrives, and the sock travels with you."
+  },
+  {
+    "id": "U1",
+    "title": "Ribbon Roadster",
+    "pitch": "You grab an unspooling ribbon and ride its empty bobbin through the air. Hold tight and the ribbon pulls you toward a giant spool; let go and you drift backward, bobbin and all, with a curly ribbon moustache."
+  },
+  {
+    "id": "U2",
+    "title": "A Different Sort of Lookout",
+    "pitch": "You jump onto one lens of a floating pair of spectacles, tipping the frame until the other lens rises like a lookout. Cross to that lens and the first rises instead, leaving your enlarged face staring through the glass."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Eraser Scoot",
+    "pitch": "You swat a giant floating eraser, then jump onto its flat side as it glides past. Push from the pink end and you ride facing forward; push from the blue end and drift backward, looking very surprised by your own tail."
+  },
+  {
+    "id": "D1",
+    "title": "Spiral Chute Detour",
+    "pitch": "You swat a parcel marked TOP EXIT into a spiral chute, then hop aboard. The chute carries you to its upper opening, where you emerge sitting on the parcel. Ride a BOTTOM EXIT parcel instead, and you emerge underneath it."
+  },
+  {
+    "id": "D2",
+    "title": "Ramp Service",
+    "pitch": "You jump onto a low parcel marked LOAD beside a parked van, and the ramp lifts you inside. Choose the neighboring UNLOAD parcel instead, and the ramp carries you back down, presenting you to the empty warehouse like a tiny arrival."
+  },
+  {
+    "id": "D3",
+    "title": "The Sorting Hatbox",
+    "pitch": "You approach an open hatbox beside two picture labels: a bed for REST and a shelf for DISPLAY. Swat either label onto the box, then hop in. The sorter delivers you to a cozy cushion or frames your peeking face on a shelf."
+  }
+]

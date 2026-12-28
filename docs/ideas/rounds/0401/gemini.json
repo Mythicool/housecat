@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:59:27.242Z",
+  "digest": "4dd070f6f664783d628517c8168935cc55de02404698cd32fcc1dd2424512d76",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Tugging a dangling arrow tag turns machine literalism into crisp, cheap cat-height comedy of chair versus belly-up scanner, though keeping upright versus sideways grabs unambiguous is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Swatting a giant thimble's bright rim turns one cheap prop into a dimpled stepping stone or a rideable spin-barrel, though keeping the cat-height camera comfortable inside the spinning tube is the biggest risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Jumping onto Robin's folding newspaper creates an iconic, cheap hinged-paper seesaw of fort wall versus breakfast ambush, though keeping the pre-crease timing window forgiving and easy to replay is the biggest risk."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hiding under packing paper by UP or FLAT turns literal depot machines into a peaked hat or crackling blanket, though coupling peek-versus-hide posture with label choice risks muddying which input drove the payoff."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a window fly high or low cheaply steers Robin between crouched pursuit and oblivious nose-to-nose smugness, though framing Robin's overhead search clearly from cat height on a sill is the biggest risk."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Jumping onto a giant drifting prism splits poetically between belly rainbow stripes and a towering cushion shadow, though making belly stripes readable at cat height with cheap 60 fps light fakes is the biggest risk."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pawing Robin's glass pairs a spinning ice cube with a splashy scramble and smug damp-paw check, though seeing ice inside a tall rim at cat height and cleanly splitting tap from swat is the biggest risk."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a lost-parcel shelf by standing near address labels yields a cute whisker-inspecting lamp, though its passive two-button shuttle structure and flat empty-lunchbox payoff lack tactile mischief worth trying twice."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Kicking a giant cork raft across an oversized mug delivers a dryly funny looping teabag gag, though orbiting a tall rim at cat height risks feeling disorienting while reducing the choice to a subtle push-force tweak."
+    }
+  ]
+}

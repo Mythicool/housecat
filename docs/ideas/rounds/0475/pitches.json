@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Moving Spotlight",
+    "pitch": "You loaf in a sun patch on Robin’s newspaper, making your shadow cover the crossword. Stay there and Robin rotates the paper around you; jump off and the page springs flat, leaving Robin wearing a sunlit square on their nose."
+  },
+  {
+    "id": "H2",
+    "title": "Snow Delivery",
+    "pitch": "You jump onto Robin’s freshly hung, snowy coat. Grab the sleeve and a small drift slides into an abandoned boot; swat the hem instead and it dusts Robin’s slippers, making them step into the cold surprise one foot at a time."
+  },
+  {
+    "id": "H3",
+    "title": "The Salad Spinner Chauffeur",
+    "pitch": "You climb into an empty salad spinner on the floor and paw its handle. Push gently and you rotate to face Robin; push hard and you spin past, arriving backward as Robin bends down to greet your tail."
+  },
+  {
+    "id": "U1",
+    "title": "Bounce Approval",
+    "pitch": "You land on a giant rubber stamp floating above a sheet of paper. Jump from its handle and it bounces away, leaving a huge smiling face; cling to its base instead and your weight plants the smile upside down."
+  },
+  {
+    "id": "U2",
+    "title": "Needle Taxi",
+    "pitch": "You hop onto a loose compass needle drifting over a giant map. Walk toward its red tip and it swings you toward an illustrated mountain; walk toward the other end and it turns, depositing you squarely on a drawn bathtub."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Clothespin",
+    "pitch": "You squeeze between the jaws of a giant clothespin drifting beside a floating bedsheet. Push off quickly and the pin clips the sheet into a billowing cape; stay inside and your weight closes it around you like an enormous wooden sandwich."
+  },
+  {
+    "id": "D1",
+    "title": "Air Mail Fringe",
+    "pitch": "You walk through an air curtain beneath a label reading FLUFF BEFORE DELIVERY. Pause in the breeze and the machine sends you onward with your fur standing up; dash through and it fluffs only your tail into a passing bottlebrush."
+  },
+  {
+    "id": "D2",
+    "title": "Pallet Escort",
+    "pitch": "You jump onto a stack of empty pallets beside a label reading KEEP TOGETHER. Stay aboard and a tug slowly escorts the entire stack across the bay; leap off halfway and it returns the pallets, leaving you waiting at the destination."
+  },
+  {
+    "id": "D3",
+    "title": "The Bow Department",
+    "pitch": "You swat a dangling ribbon beside a machine labeled ADD A BOW. Catch and hold it and the machine gently ties a bow around your parcel-shaped bed; let go and it decorates its own chute, which proudly presents itself to you."
+  }
+]

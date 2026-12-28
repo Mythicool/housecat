@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan's Paper Parade",
+    "pitch": "You swat a note beneath the desk fan, sending it skittering toward Robin, who bends to catch it and loses a slipper. Leave the note tucked under the fan instead, and its flapping corner makes Robin salute from the sofa."
+  },
+  {
+    "id": "H2",
+    "title": "A Face in the Frost",
+    "pitch": "You rub your cheek against the frosted window, clearing a small patch through which Robin's magnified eye suddenly appears. Rub a lower patch instead, and you reveal Robin's nose squashed against the glass, searching for you in entirely the wrong place."
+  },
+  {
+    "id": "H3",
+    "title": "The Ottoman's Unscheduled Extension",
+    "pitch": "You hook a paw into the loop of a folded footstool and tug it open, making a low step to Robin's chair. Leave it folded and jump onto the cushion instead; Robin opens it for you, then finds you already seated."
+  },
+  {
+    "id": "U1",
+    "title": "The Upside-Down Orchard",
+    "pitch": "You jump through one lens of a giant pair of spectacles and drift onto a floating apple that appears enormous through the glass. Push the spectacles over first, and the apple looks tiny; landing still makes it bob extravagantly beneath you."
+  },
+  {
+    "id": "U2",
+    "title": "Eraser Weather",
+    "pitch": "You grab a corner of a giant rubber eraser and slowly roll it into a pencil trench, forming a bridge to a floating shelf. Leave it upright and jump against its side instead; it wobbles like a tower wearing an invisible hat."
+  },
+  {
+    "id": "U3",
+    "title": "The Teacup's Missing Stair",
+    "pitch": "You swat a giant sideways teacup until its handle points upward, then jump through the loop to reach a drifting saucer. Leave the handle pointing down and climb inside; the cup rolls gently, displaying your ears above its rim like a tiny captain."
+  },
+  {
+    "id": "D1",
+    "title": "Ramp for a Very Short Parcel",
+    "pitch": "You jump onto a van ramp marked FRAGILE, and its rollers carry you uphill at a ceremonious crawl while a warning flag rises. Swat the label to read EXPRESS first, and the ramp lifts one end, sliding you briskly onto a waiting cushion."
+  },
+  {
+    "id": "D2",
+    "title": "A Reel Change of Address",
+    "pitch": "You grab the loose end of a cord reel and pull its RETURN label into view; the reel slowly winds you toward a padded collection bin. Release it before the label turns, and a HOME label appears, sending a little delivery cart to your feet."
+  },
+  {
+    "id": "D3",
+    "title": "The Envelope With Ideas",
+    "pitch": "You hide inside a roomy padded envelope beneath a machine marked FLAT, and it lowers a broad stamp that gently prints CAT beside you. Swat the envelope upright first, and the machine reads UPRIGHT, placing a tiny paper crown on its open edge."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:48:02.805Z",
+  "digest": "f4053d4ccbe0a7836d47bb72a7c2245962614519000ea426d9c64deb2e3bf195",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Nudging the SOFT label onto a cushion or your own fur nails the literal-machine premise with hilarious cat-height payoffs, though transferring a dangling tag with basic cat moves risks fussy physics."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "The rug-level lint roller creates a cheap, tactile loop of collecting fur and swinging it to Robin as a trophy, though splitting handle vs roll hitboxes and reading Robin's reaction from floor height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Tricking a parcel machine into strapping a paper handle or empty box onto the cat delivers huge comedy cheaply, though overhead labels can sit above cat eye-line and the dispenser-to-cat trigger needs clear staging."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Modulating swat force to drape tinsel on Robin's mug or crown your paws feels distinctively cat-like and mischievous, though procedural garland physics that drapes cleanly without clipping at 60 fps is risky to tune."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Flipping a coaster onto your head as a modest hat or toward Robin is a cheap, funny gag, though sliding it neatly beneath an empty cup strains household believability and table-edge sightlines at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pivoting a giant floating key between clinking buttons and bobbing sponges captures dreamy scale and audio contrast, though passive bounce payoffs feel thin and many loose drawer items could pressure the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A double-sided swing gate cleanly physicalizes Depot labeling for a cheap prototype, though passively riding a belt past standing versus sideways boxes offers too little playful consequence to invite repeat tries."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Landing on a giant safety pin's tip or coil offers a neat tilt-versus-spring verb contrast, though sending the cat onto two near-identical pincushions undercuts replay curiosity and hides targets below."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Walking a giant thimble rim into feathers or wool fits the under-sofa dream well, though symmetric inputs leading to the same fluffy outcome make the choice purely cosmetic while adding procedural fur cost."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:29:59.641Z",
+  "digest": "740176710e58cdf4fe8e320307991b1c6172c309a5da32c24132347097be9a94",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Co-drawing with Robin on frosted glass turns an expressive, sill-height swipe into instant warmth and a cheap prototype, though procedural face placement could feel canned or break on messy strokes."
+    },
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Using a cat loaf to redact PULL in PULL GENTLY is a brilliant, floor-level Depot gag with hilarious billowing payoff, but tight typography and framing are needed so players actually read the hidden word."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Landing near a giant whisk's handle or tip turns cat weight into a tactile, springy button-catching and launching toy at eye level, though mushy physics could blur the landing zones without crisp feedback."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Erasing a giant pencil drawing to free real rain or make a tiny figure adapt with a leaf nails Under dream logic, but staging overhead rain alongside a floor-level figure at cat height is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Riding a KEEP LEVEL stamp to tip its mark and trigger apologetic bows gives Depot machines lovable personality at carton height, though jumping off in time can feel fussy and the two-state gag may wear thin."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flipping WIND and UNWIND to tangle a copycat arm and watch both untwirl is a cheap, playful toggle, but the arm imitating the reel weakens the label-obedience rule and risks animating above cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pulling a loose thread to curl a floating insole into a paper-boat hammock is poetic Under imagery, but drifting backward to catch a passing boat strains cat-height framing and feels finicky to time."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Kneading a bath mat to reshape Robin's walk plays nicely at floor level, but waiting on Robin for a binary foot gag offers low replay pull and stepping over a flat mat risks reading like a pathing bug."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tipping a hanging recipe card so Robin cooks sideways is a cute sight gag, but a high clip and upper-body tilt read poorly at cat height and push believable household mischief into cartoon slapstick."
+    }
+  ]
+}

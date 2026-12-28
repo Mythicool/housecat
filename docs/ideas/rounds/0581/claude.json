@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:00:51.805Z",
+  "digest": "1a49fa8b2648b250e7536eeae015784072f26300dda53f45d69fb4d35ece88c6",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hide or pop out gives a cat-shaped lump or a clean paper pancake, a clear gag you will want to see twice. Risk: a press coming down near the cat may read as danger and needs very soft timing."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Where you land on the fold decides between a paper tent and a tail poking out of the headlines, which is believable and readable. Risk: players may not see where the crease is, and the paper bend could cost frame time."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Being shown in a case as the newest found parcel fits the Depot's label logic well. Risk: settling beside a bin is a vague choice, and the clear cover may feel like a trap."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin's face between the slats, or a striped silhouette, is a cheap and readable two-way gag. Risk: the link from swatting the fly to tilting the blind may be unclear at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A rainbow across the wall or splashed on your own whiskers is a striking dream image and cheap to make in code. Risk: slow low-gravity turning may make it hard to tell which end does what."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A tiny coaster hat on the mug is charming. Risk: a small object and a gentle-versus-hard flip are hard to read and control at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Getting wrapped up versus trailing a long tissue tail is dreamlike and distinctive. Risk: rope and cloth simulation is costly at 60 fps, and the right moment to let go is unclear."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A spoon climbing aboard like a reluctant passenger is a cute image. Risk: water and towing physics cost a lot, and a lazy circle is a weak reward."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A stamp that obeys its own REJECT label is a clever idea. Risk: why leaving the label on the table makes it stamp your back is confusing, so the result is hard to read."
+    }
+  ]
+}

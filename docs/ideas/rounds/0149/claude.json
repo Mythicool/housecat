@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:06:00.030Z",
+  "digest": "53eafdd4526889786d7ee3d1382a1d69f185d67bb9c3aea3fab1a72b66d046f7",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Holding a paw on the tape gives a funny choice to try twice: a snap-back rattle or a slow curl around the chair. Risk: a spline blade that wraps the chair leg needs careful tuning."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A cat-shaped ghost and Robin patting the hollow are believable and charming. Risk: the cloth bulge and collapse need cheap fake deformation to fit 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Flip the label, then ride: the label rule is clear and the two routes are easy to read at cat height. Risk: a pallet jack ride may feel like a lift button, not a cat choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Spreading pleats as you drift is a distinct dream image, and the half-open perch is a cute payoff. Risk: the drag-to-spread input is not an existing cat action and may feel fiddly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Seeing your huge reflection in a blizzard is a lovely Under reveal. Risk: the gentle-jump result means little, and many flakes strain the particle budget."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hiding in a PRIORITY tube is a strong parcel joke. Risk: the cat is inside the tube, so the result is hard to see at cat height, and the two ends feel too much alike."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Making a towel barrier by the food bowl is cute household mischief. Risk: a towel winding on a pin is costly cloth physics, and the spoon payoff is hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A beam of dust that becomes a path is a pretty idea. Risk: the cat must stay on the switch to keep the path, so it cannot walk on it. This core logic breaks the choice."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A counter that obeys its label fits The Depot well. Risk: SEND BACK moves the cat back to the entrance, which feels like a failure reset, and KEEP is a dull tray."
+    }
+  ]
+}

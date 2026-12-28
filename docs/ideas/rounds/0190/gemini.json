@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:27:13.187Z",
+  "digest": "d1bb5085bb46b0b9ecf0d38758eea085467a04aa86f916550e8f82fa2aafa49f",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Two active, floor-level choices pair slapstick ice-chasing with stubborn puddle-sitting in a cheap prototype, though ice getting wedged in corners or stiff Robin timing could dull the comedy."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Slapping a pickup label onto a suction cup so it dutifully hoists itself is peak Depot comedy, though the passive default branch and overhead hook framing risk hurting cat-height readability and reach."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Posing on the turntable or making it solemnly inspect an empty box gives two active, floor-level gags on a tiny budget, though slow pacing and relying on readable DISPLAY text could blunt the punchline."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Pushing a giant domino's face or back offers a cheap, readable Under toy with contrasting physical reactions, though conveying smug pride without a face relies heavily on tight animation and sound timing."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Jumping onto either hourglass half delivers two striking, dreamlike sand transformations worth trying twice, though swirling and piling sand risks straining the 60 fps budget or reading as noisy particles."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tugging pillowcase corners to become a drifting lump or float through a tunnel is delightfully surreal, though procedural inside-out cloth and tunnel traversal risk camera occlusion, clipping, and high prototype cost."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a sock to bring laundry down to cat height hints at escalating mischief, but leaving it alone is a dead branch, overhead racks read poorly, and Robin hanging socks lower feels unbelievable."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pulling a tissue that Robin tidily resets is recognizable cat behavior, but leaving the box alone offers no real payoff and procedural paper-tucking adds fiddly animation for a thin, repetitive loop."
+    },
+    {
+      "id": "D2",
+      "score": 3,
+      "reason": "Teaching a bay light to blink on meow is cheap to build, but waiting quietly is a non-choice, overhead lights read poorly at cat height, and sound triggers ignore The Depot's core label-obeying rule."
+    }
+  ]
+}

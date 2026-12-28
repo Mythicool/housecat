@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:43:35.640Z",
+  "digest": "9fb078060ecc69888191f05b6012c13041586ea633ab89f122373c963f7f0a71",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: Robin blames their own foot for your squeak, which is warm, believable and readable at cat height. Risk: the late squeak needs precise timing, or players miss the joke and only see a stroke."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: a loaf-or-leave choice lets the label logic deliver nothing with great ceremony. Risk: the weighing time must be long enough to tempt a stand-up but short enough to avoid boredom."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: meowing to save yourself versus being loosely gift-wrapped is very easy to want to try twice. Risk: the wrap must read as cozy, not trapping, and paper deformation could exceed the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the orbiting handle that turns you into a handbag is a strong, readable dream joke. Risk: the other outcome, the completed silhouette, is quiet and may feel like the wrong answer."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a swatted arrow directly steers the conveyor, which is clear label logic, and the box ears are a good payoff. Risk: the left outcome is flat, so players may try it once and never choose it again."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a boat that floats out backward with a dune aboard is charming dream physics. Risk: both outcomes need the same dig action, so players may not see a choice, and sand effects are costly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the sheep with a huge hat is funny, and Robin fitting the piece is sweet. Risk: the coffee table sits above cat height, and a piece that forms a hat strains belief and readability."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: framing your own giant whiskers in the spyglass is a nice scale gag. Risk: it needs camera and lens tricks that are hard to read, and the distant button payoff is weak."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Hook: a rocking-time choice with a formal salute from a spoon. Risk: a spoon that rises by itself breaks believable household mischief, and the swat-and-hold input is vague."
+    }
+  ]
+}

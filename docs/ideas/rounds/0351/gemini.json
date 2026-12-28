@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:16:32.012Z",
+  "digest": "86a2b275e14045d1e8db365d28738c72d4e39df53533ea615a286bce03464faf",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Turns loafing into a funny stay-or-bail air-cushion toy with great cat-height lift and cheap synth comedy, though the LIGHT label and mid-rise jump-off option must be clearly telegraphed."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Peak Depot logic where one swat hijacks a belt's route versus riding into a cozy under-stool hideout, but bending a conveyor into a tight loop around furniture risks awkward clipping or unclear track visuals."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Tactile cat-height elastic mischief pitting a nose-snap hair tie against a wiggling curtain toy, though Robin's absence softens the human payoff and cloth motion must be cheaply faked for 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Charming Under contrast between launching a floating crumb-laden ship and pouncing a seesaw surrender sail, but faking crumb-dune digging cheaply at 60 fps without making the two-step dig feel sluggish is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Cheap, cat-height social timing gag built on escalating squeaks and wobbling knees, but Robin bowing solemnly to floorboards stretches believable household tone and breaks logic if jumped first."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Memorable dreamy aperture toy that cinches a feather collar or widens a floating portal, but syncing a moving feather with a mid-jump thread tug without frustrating misses is hard under no-failure rules."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Eerie-cute push-pull duality pairing an uncanny inner eye with a giant cat reflection, but real-time curved lens reflections threaten the 60 fps budget and pulling a huge tube while viewing inside is awkward."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Cute literal-machine joke contrasting an oversized wrap with a brisk bow, but pawing open versus flattening a folded label feels physically ambiguous and a tiny peanut's payoff reads poorly at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Cozy kitchen premise with a sudsy sponge reveal, but pawing a counter rack tray instead of jumping onto the counter is spatially contradictory while procedural suds and a passive second branch hurt prototype value."
+    }
+  ]
+}

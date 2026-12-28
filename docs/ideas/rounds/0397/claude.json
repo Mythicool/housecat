@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:50:18.892Z",
+  "digest": "f80d4fa7e5934a64ac9eb320303af0baee0e0a227d09d9d61a98923a3629bb58",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hiding in a walking bag is iconic cat play, and both of Robin's replies are warm and easy to read. Risk: Robin needs believable pat and sit animations, which is the costliest part of the prototype."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting a label to change what a machine does is the clearest Depot fantasy. Risk: being turned back toward the start feels flat next to the cutout, so the label branch needs a better payoff."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Choosing between a drain island and a slow tapping that summons Robin is real household mischief, and the physics are cheap. Risk: the inside of the tub is hard to read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a giant tape coil, either up a spiral or drifting away on its tail, gives the strongest spectacle in The Under. Risk: a procedural coil that unwinds smoothly could strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Completing a painted sky with a bird is a satisfying reveal. Risk: the plain cardboard underside is a weak second outcome, and a cat pushing a piece into a precise gap may feel fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Patches of light sliding over the cat are lovely and dreamlike. Risk: the two outcomes feel too alike to invite a second try, and moving light patches can cost frame time."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "SORT BY TAIL is a funny label that the machine obeys literally. Risk: the cat cannot know which end leads where, and hose nozzles inspecting the tail may read as threatening."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin's hidden hand and chin rub are gentle and sweet. Risk: crumbs are a weak cat motive, and the empty palm can read as a letdown rather than a joke."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A welcome mat rolling out is a cute payoff. Risk: the cat has no clear parcel label, so the main branch is confusing, and approaching versus crouching is a weak choice."
+    }
+  ]
+}

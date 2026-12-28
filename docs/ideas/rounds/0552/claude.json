@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:53:55.093Z",
+  "digest": "5487a3b12e972f12c72e47316c74fcee600dd53958a5fafffb455f1af5513349",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin's high-knee step over glittering tinsel is a funny, readable payoff worth repeating. Risk: rope physics for the garland and a clear tell for wall versus mid-hall placement."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Turning a label to pick float or park fits the Depot's rule that machines obey labels. Risk: label facing must read at cat height, and the brief lift may feel thin."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Ears peeking over a tipped-up thimble is a charming image, and rolling past a spool is a cheap rig. Risk: rim versus bottom push zones need clear tells, or results feel random."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Getting a box slid under you is cat wish-fulfilment, and the IN and OUT sides make a clean choice. Risk: the OUT result, sitting on a painted mark, feels flat by comparison."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Swinging on a pin like a slow carousel feels dreamy and distinct. Risk: timing the release in floating space is hard to read, and a mitten thumb popping is a small payoff."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A cushion lowered gently onto the cat's head is a good gag. Risk: why landing beside the chute flings the cushion is unclear, and FRAGILE does not explain either result."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A button drifting off like a startled wheel is a fun image. Risk: slow pull versus sharp tug needs fine input that existing cat actions may not express clearly."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A roller coated in shed fur is a believable, funny detail. Risk: the sock-as-guard result reads poorly, and sticky pickup physics costs more than the payoff earns."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Perching like a stern supervisor suits a cat and is cheap to build. Risk: both results are mild, and a middle landing that changes nothing weakens the choice."
+    }
+  ]
+}

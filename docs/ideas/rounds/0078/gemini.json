@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:35:57.069Z",
+  "digest": "753e3635f9a59f13a0881ba5c2d65c0dfcba5cfe35edbfeb57d000600a5931d0",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Hilarious sofa-height loaf-vs-swat contrast turns you into a walking reminder or earns chin scratches cheaply, though keeping a flat note stuck to your fur legible from the cat camera is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Pushing a prism to endlessly swap a giant doll's rainbow moustache and knee socks is a joyful, cheap decal toy, but framing both an enormous face and knees clearly at cat height is risky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hiding in crinkly paper to choose a conveyor reset loop or giant cat-ear lamp shadows nails Depot logic cheaply, though paper occlusion can easily block label visibility and the shadow payoff."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Chattering versus swatting delivers two laugh-out-loud nose-perch gags with Robin, yet staging both Robin's face and a tiny fly in a cheap 60 fps glass reflection at cat height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting pallet labels for a laser floor square or a shelf lift fits Depot rules and prototypes cheaply, but the shared parcel-icon display risks sitting out of cat-height sightlines and feeling brief."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting coat snow into a boot or plant pot offers sweet, cheap micro-mischief at floor height, yet the boot's delayed paw-print payoff risks going unseen if the cat wanders off."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Feeding a tape dispenser GIFT or MAIL labels yields witty ribbon and paw-stamp gags, but poking labels onto a roller strains basic cat verbs and a tiny paw mark barely reads at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tipping a giant wobbling coin on edge is a sharp surreal silhouette, but it overlaps U1, asks for finicky edge-clinging physics, and offers an interchangeable feather-versus-thread payoff."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Using a floating compass needle as a dreamlike seesaw fits The Under, yet it duplicates U3 with an even flatter crumb-versus-tuft choice and finicky landing physics on a thin spinning needle."
+    }
+  ]
+}

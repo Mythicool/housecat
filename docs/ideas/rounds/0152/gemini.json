@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:12:39.166Z",
+  "digest": "b362c7639cf6e197c1d27f2e1fc36e1db125d02b287eea38fb0d77da846bcea9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Literal parcel rules yield two hilarious cat-height payoffs (measuring paddle versus whisker flap) on cheap hinges, though keeping the sweeping paddle gently comedic without clipping the cat is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting handle versus base on a bouncing giant stamp yields two punchy gags (paw print or flagpole) cheaply, though low-gravity spin risks frustrating misses without subtle aim-assist."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Baiting Robin with a visible tail versus hiding fully delivers classic peekaboo mischief, though keeping Robin's empty-sleeve check legible at cat height in procedural art is a tough staging risk."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Using cat weight on carriage versus engine makes a tactile dream-scale seesaw with two clear spectacles, though carriage walls can occlude cat-height views and multi-body spills risk 60 fps jitter."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Literal dry-versus-calm labels turn the cat's own silhouette into an instant sight gag at floor height, though the calm outcome feels flat if tried before fluffing and procedural fur risks looking stiff."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant umbrella into a teacup or releasing it as a jellyfish offers poetic dream imagery, though tall vertical framing fights cat height and letting go early leaves the cat with a thin payoff."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Floor-level potato swatting reads clearly beside chair legs and slippers with playful-versus-tidy outcomes, though free rolling physics rarely hits the behind-Robin comedy timing reliably without heavy scripting."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Pushing through strip curtains to raise a lift or uncover crinkly packing paper is tactile, though overhead labels strain cat-height readability and equating ducking with upside-down muddies the literal-label rule."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Loafing across Robin's open book is cozy and immediately readable up close, though switching pages feels thin as a replayable choice and rotating a book while carrying a sunbeam breaks believable household physics."
+    }
+  ]
+}

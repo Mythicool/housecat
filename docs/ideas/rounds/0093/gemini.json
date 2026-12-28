@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:07:05.707Z",
+  "digest": "5df664cfa2441a307b99cc93252573b18ed8d69c46d7a3e941c6a7ac84f3d7df",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Deadpan label comedy lets you ride the spotlight or make it solemnly honor an empty floor at tiny prototype cost, though the joke may peak after two tries unless other props can also steal the stage."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Choosing between tipping a giant domino chain or balancing center-stage to ride past huge pips delivers surreal, cheap-to-build play, but tuning the balance deadzone so rides do not accidentally tip is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swapping the CUSHION label delivers hilarious tactile slapstick whether you get buried to your ears or prank an empty bin, but simulating peanuts risks 60 fps and view clutter unless faked with a cheap fill plane."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Leaping the handle to peek at Robin or rubbing the door shut for a tail-flag gag nails cozy household mischief, though procedural animation for Robin and swinging-door camera occlusion raise prototype scope."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting giant paper vanes into a spinning blur versus grabbing a blade for a slow cartwheel creates vivid Under spectacle, but rotating the cat and camera while attached risks awkward grip physics and disorientation."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Batting an ice cube into a tray hollow or gently nudging it to wobble on the rim offers a cute tactile micro-toy, but the subtle force split and tiny scale risk finicky controls and weak cat-height readability."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Pushing Robin's bobbing slipper forward or pulling it back by paw feels authentically feline, but the two outcomes contrast too mildly to drive replay while soft fabric bobbing and paw hooks easily look stiff."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Swatting a label onto a bay lamp to project a giant parcel shadow is a clever visual gag, but peeling it off only reverts to default rather than offering a second branch and stretches Depot's machine-label rule."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Framing the cat inside a giant floating coat button is a fun sight gag on paper, but rotating a cat's face and bottom across two rigid holes invites severe clipping and unreadable cat-height camera angles."
+    }
+  ]
+}

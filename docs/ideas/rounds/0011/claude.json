@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:03:56.555Z",
+  "digest": "a1ae1467186d5a80b08a71efa5f2372e04a6cb4cf1e5b4eaed7effadbc8aa456",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a cozy, believable choice between a paper tent and Robin reading around your tail. Risk: the fold and crease physics must read clearly at cat height with cheap procedural paper."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: a meow turns the label logic into a funny ride in a crackling bundle. Risk: the grabber lift must feel gentle and safe, not like capture, and must stay distinct from ordinary hiding."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the single carpet square for one paw is a perfect deadpan joke that rewards a second try. Risk: telling a full loaf from a one-paw placement needs a clear, forgiving input."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: the doorstop boing is cheap, sound-led and very catlike, and the solo concert is charming. Risk: the hide-and-wait timing may feel slow, and Robin's jump must read as playful, not distressed."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: the stripey rainbow costume is a striking, distinctive dream image. Risk: refraction effects can strain the 60 fps budget, and the choice is mostly cosmetic."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the crooked-bow portrait is a sweet twist on machines obeying labels. Risk: the step-forward-or-stay binary takes little skill, and the procedural banner silhouette must read instantly."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: wearing the key handle as a halo is a lovely payoff. Risk: jumping through a drifting ring needs precise 3D timing, and staying aboard gives a weak contrast."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: Robin pressing a nose to the glass while studying your empty paw is a nice beat. Risk: fly swatting is generic, and the fly AI plus its tiny target are hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Hook: a cork raft beside a giant hairbrush has dreamy scale. Risk: scooping a bristle versus leaving it is a muddled, low-stakes outcome with unclear cause and effect."
+    }
+  ]
+}

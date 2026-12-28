@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Wardrobe on the Move",
+    "pitch": "You swat the sliding wardrobe door and reveal Robin's slippers lined up inside. Keep pushing and one slipper rides out on the door's bottom track; leave the door alone and Robin opens it to find you sitting beside the pair."
+  },
+  {
+    "id": "H2",
+    "title": "The Sun Patch Seat",
+    "pitch": "You loaf in a sun patch on the sofa while Robin folds laundry nearby. Stay perfectly still and she drapes a warm towel beside you; move into its place and she folds the towel around your freshly vacated patch instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Wobbly Placemat",
+    "pitch": "You jump onto a cork placemat at Robin's empty breakfast spot. Land near the edge and it tips a spoon into her waiting hand; settle in the middle and the spoon stays put while Robin sets an empty saucer beside you."
+  },
+  {
+    "id": "U1",
+    "title": "The Train Takes a Detour",
+    "pitch": "You jump onto an enormous toy train circling a floating spool. Stay aboard and it carries you through the spool's hollow center; leap off onto the switch lever and the train takes a higher loop, emerging with a giant cobweb wig."
+  },
+  {
+    "id": "U2",
+    "title": "A Stamp With Springs",
+    "pitch": "You swat a giant rubber stamp as it bounces slowly above a floating sheet. Hit its handle and it lands upright, leaving a tidy star; bat its rubber face instead and it stamps a huge star on its own handle."
+  },
+  {
+    "id": "U3",
+    "title": "The Escaping Tape Measure",
+    "pitch": "You grab the loose end of a colossal tape measure drifting between two floating cushions. Pull and the tape unspools into a curling bridge; let go and it zips home, spinning the case until its belt clip points triumphantly upward."
+  },
+  {
+    "id": "D1",
+    "title": "Curtain Call for a Parcel",
+    "pitch": "You push through a plastic strip curtain beneath a label reading FLATTEN. Stop halfway and the strips press your fur into a ridiculous parting; duck underneath instead and the curtain stays smooth while the nearby inspection camera photographs your tail."
+  },
+  {
+    "id": "D2",
+    "title": "Priority Air",
+    "pitch": "You crouch beneath an air curtain marked EXPRESS. Stay perfectly still and the draft lifts your loose fur into a tall crest; jump through and the blast catches a lightweight EXPRESS label, plastering it onto a plodding empty trolley."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Turntable",
+    "pitch": "You step onto a low turntable beside two oversized address labels. Swat LEFT and the machine rotates you toward a waiting basket; swat RIGHT and it turns you toward a padded shelf, where a robotic arm tucks in your tail."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Undercover Ears",
+    "pitch": "You crouch behind a little hand mirror and wait for Robin to pass. Swat it upright and your ears suddenly appear above its rim; leave it flat and Robin sees your whole upside-down face before you pounce."
+  },
+  {
+    "id": "H2",
+    "title": "The Rack's Early Warning",
+    "pitch": "You hide beside the dish rack while Robin dries a spoon. Tap an empty tine and the whole row wobbles before you leap; wait silently instead and Robin spots you only when your paws land beside the tea towel."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Escapes",
+    "pitch": "You grab a sock from Robin's laundry pile and carry it toward the sofa. Drop it early and Robin sees it land, then follows your retreating tail; tuck it beneath the sofa instead and Robin searches the empty pile."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse at Half Speed",
+    "pitch": "You swat the key of a giant wind-up mouse and drift alongside it as it trundles across a floating tabletop. Jump onto its back early and it carries you in a slow circle; wait and its tail gently nudges you away."
+  },
+  {
+    "id": "U2",
+    "title": "A Sail Above the Dunes",
+    "pitch": "You dig at the enormous buried toy sailboat until its sail pokes through the sand. Jump onto the exposed deck and it tips, raising a little sand cloud; keep digging from shore and the boat floats free without you."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Key",
+    "pitch": "You grab a giant key drifting beside a floating shelf and pull one end downward. Let go quickly and it slowly somersaults through the air; hold on and you rise with the other end, dangling like an indignant keyring."
+  },
+  {
+    "id": "D1",
+    "title": "A Weighty Decision",
+    "pitch": "You hop onto a shipping scale beneath a label marked HOLD. Stay loafed and its indicator settles while a barrier lowers around you; jump off before it settles and the barrier rises again, leaving the machine waiting for its missing parcel."
+  },
+  {
+    "id": "D2",
+    "title": "Bridge Over Idle Rollers",
+    "pitch": "You crouch at the edge of a small weighbridge marked TWO PASSES. Cross once and its rollers turn halfway, pointing a parcel sideways; turn back across it and they complete the turn, presenting the parcel neatly toward you."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Parcel Door",
+    "pitch": "You wait beside a little dispatch hatch labeled OPEN ON APPROACH. Jump toward it and the flap swings open just before you arrive; stay hidden and swat a loose label across its sensor instead, making the empty hatch welcome nobody."
+  }
+]

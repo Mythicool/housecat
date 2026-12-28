@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:10:11.367Z",
+  "digest": "e8a59116c45bdfdf8bf3a16481af42e0b79d8d1c143c7527871cffee10e1f17b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Pawing OPEN or CLOSE labels onto a hatch nails the Depot premise with two delightful payoffs—a CAT envelope or a whisker-lifting puff—though forgiving snap zones and framing the puff need care."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a baseboard doorstop nails iconic cat-height mischief—dusty reveal versus Robin peeking in—with cheap spring physics, though directional swat precision and a milder sideways payoff are the main risks."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Peeling a giant stamp corner offers a dreamy halfway-curl versus full-detachment paw-print choice, but holding to peel and bending the sheet cleanly around the cat without clipping raises prototype cost."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a barcode roller over TURN or STOP makes a snappy Depot toy with a hidden-fish payoff, though staging the tail-in-outline gag from any cat position and keeping the roller reachable are risks."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Jumping on RAISE or LOWER to tilt a dock leveler so a parcel slides back or parks behind you is cheap and readable, but it risks feeling like a basic ramp toggle with fuzzy label-ownership rules."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Lifting or nudging a teapot lid for a fish infuser or Robin's imaginary tea is charming, but delicately lifting a lid stretches cat verbs and peeking inside an upright pot reads poorly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin offering a saucer to a mysterious toe poking from a flowerpot is a great gag, but the geometry breaks down—an upright pot's drainage hole sits flat on the floor—and hiding inside occludes the cat."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a giant horseshoe magnet near a drifting key promises surreal sight gags, but pushing a magnet away pulling a key onto your face breaks physical intuition and risks clippy wearable props."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Riding a giant sinking music-box lid has strong dream imagery and cheap physics, but it lacks a real second outcome, contradicts how closing lids hide interiors, and leaves its musical premise unused."
+    }
+  ]
+}

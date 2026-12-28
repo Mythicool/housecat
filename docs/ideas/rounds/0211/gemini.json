@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:08:30.808Z",
+  "digest": "830d57463e9f293c6fce330cf859213a9cb885956c0f1b3679d58026e23f2d44",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Jumping in or hiding under a COLLECT-labelled umbrella delivers hilarious, cheap-to-prototype Depot comedy at cat height, though the overhead label and arm must stay clearly telegraphed from floor level."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Choosing which giant spectacle lens to sit on steers a dreamy, cheap-to-build Under ferry cleanly at cat height, though the two-way fork risks feeling thin unless both coat targets pay off distinctly."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Clearing frosted-glass pawprints to draw Robin's matching fingers is tactile, cat-height clear, and dirt-cheap to fake procedurally, though a fixed one-or-two-tap trigger could feel scripted fast."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Dragging a waving oven mitt or gifting it to Robin offers two lively, floor-level household gags, but convincing cloth thumb-bobbing and Robin slipping it on risk stiff procedural animation."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Flipping a giant eraser from broad face to narrow edge for a second hidden portrait is a clever twist, but readable procedural portraits and reliable edge-flipping via cat swats are fragile to build."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a sticky note into a fan to crown Robin with a paper hat is great household slapstick, but leaving it alone is just an idle state and Robin's forehead sits awkwardly above cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Triggering a RETURN-labelled van ramp or conveyor plays neatly with Depot machines, but waiting is passive, both branches converge on the same empty parcel, and the label rule feels muddy."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Swatting opposite rims of a giant floating saucer lets you choose spin direction in a dreamy setup, yet slow turning feels like a passive turntable whose overhead sights fight cat-height framing."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A ROLL-labelled cord reel with a trailing cord has playful Depot motion, yet swatting to somehow ride it feels unearned while loafing sends the toy away, adding cord-physics cost for a thin payoff."
+    }
+  ]
+}

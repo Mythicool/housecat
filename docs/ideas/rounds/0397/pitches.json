@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Plug Takes a Bath",
+    "pitch": "You swat the bathtub plug into the empty tub or leave it dangling over the rim. Inside, it circles the drain and comes to rest like a tiny black island; outside, it slowly taps the tub until Robin answers with a curious peek."
+  },
+  {
+    "id": "H2",
+    "title": "Crumbs for Company",
+    "pitch": "You follow a crumb trail beneath Robin's chair or nudge the last crumb into the open. Underneath, you discover Robin's waiting hand and get a quiet chin rub; in the open, Robin spots the crumb and solemnly offers you an empty palm."
+  },
+  {
+    "id": "H3",
+    "title": "The Paper Bag Goes Visiting",
+    "pitch": "You hide in a paper bag and shuffle toward Robin or stay perfectly still. If you approach, Robin pats the mysterious walking bag and your ears pop out; if you wait, Robin sits beside it until your nose pokes through the opening."
+  },
+  {
+    "id": "U1",
+    "title": "A Coil With Room to Spring",
+    "pitch": "You jump onto a giant coiled measuring tape near its center or its outer loop. The center gently lifts you as the coil unwinds into a towering spiral; the outer loop floats away with you aboard, trailing a long, lazily curling tail."
+  },
+  {
+    "id": "U2",
+    "title": "One Piece, Two Horizons",
+    "pitch": "You push a giant jigsaw piece into a matching gap or send it drifting past. In the gap, its painted cloud joins a sky and a painted bird appears; left floating, the piece slowly turns over to reveal a very large cardboard-colored underside."
+  },
+  {
+    "id": "U3",
+    "title": "The Drifting Colander",
+    "pitch": "You leap into a giant floating colander or land on its rim. Inside, your weight tips it and round patches of light slide across you; on the rim, it slowly spins, presenting you with a revolving view through its enormous holes."
+  },
+  {
+    "id": "D1",
+    "title": "The Tray's Nightly Decision",
+    "pitch": "You step onto either end of a tilting tray beneath a label reading SORT BY TAIL. One end tips you toward a conveyor carrying fluffy dusters; the other tips you toward a row of coiled hoses, whose nozzles swivel to inspect your tail."
+  },
+  {
+    "id": "D2",
+    "title": "The Door Greets Its Delivery",
+    "pitch": "You approach an automatic loading door or crouch beside it. The door reads your parcel label and opens to reveal a waiting line of empty carts; if you stay beside it, the door opens halfway and a small welcome mat rolls out instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Return-to-Sender Turntable",
+    "pitch": "You swat a reachable RETURN label onto a little parcel turntable or leave it on its post, then step aboard. With the label, the machine turns you toward your starting spot; without it, you face a cardboard cutout of a smiling recipient."
+  }
+]

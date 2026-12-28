@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:42:36.824Z",
+  "digest": "5a394566925308cee8d7bd07cc83f04d37b286f53009725fc5487ebbe1ccc4ec",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Deadpan forklift obedience turns OPEN/CLOSE labels into stairs or a hilarious cat-framing pallet box with a cheap rigid prototype, though restacking must never clip or trap the cat."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting one compass needle swaps cleanly between a static bridge and a sideways floating ferry ride, though flipping the needle without sending your ride drifting off empty is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Tugging a pleated sofa bridge or snapping paper tabs up like an audience delivers tactile audio-visual comedy cheaply, though pull-open and push-shut controls risk collapsing the bridge underfoot."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Pushing a giant prism into a wide saucer path or a narrow belly-striping rainbow beam is a standout visual hook, though tipping onto an edge risks finicky controls for two similar bridge walks."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Batting a water-bowl iceberg or tugging a snow moustache onto Robin's boot gives instant floor-level charm on a cheap prototype, though both branches are one-shot gags with little follow-up play."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "FLATTEN ramps and EXPAND noisy tail-poking paper clouds pair Depot utility with feline comedy, though dragging paper under a chute before labeling adds setup friction and messy procedural morphing."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Grab-and-kick zipper play offers two tactile rides in a gentle puff or wobbly giant button, though zipping closed to summon a carrying puff is unintuitive and directional kicks need heavy tuning."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Framing a smug fly between foggy pawprints for Robin is a cute feline punchline, but waiting instead of leaping breaks the setup because no pawprints exist yet and passive waiting is hard to telegraph."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Labeling a sorting-table luggage tag to rotate a bridge or hoist an arrival sign fits the Depot theme cheaply, but two-step setup yields a generic bridge or a passive gag raised above cat height."
+    }
+  ]
+}

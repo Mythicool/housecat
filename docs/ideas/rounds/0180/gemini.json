@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:08:03.927Z",
+  "digest": "cb35fd40dd54e9cee5fb2ab85135e3e8381af88281a4bb571ce53d8e8bf65b4d",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Sitting in a box and swatting OPEN or CLOSED for a throne or tail-poking parcel nails cat comedy and cheap geometry, though sequencing getting inside and pawing a label risks awkward reach or timing."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Turning sideways or front-on under an inspection lamp to fool a machine into bowing your round shadow is distinctive and cheap, though framing cat, lamp, and wall shadow cleanly at cat height is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Shifting weight on a giant floating umbrella handle to bloom its canopy or cocoon yourself with ears poking out is pure dream magic, though narrow curved-handle footing and closed-canopy camera occlusion risk friction."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Curling in Robin's sock basket to pass as a gray sweater or popping up to drop a sock brilliantly uses the small gray cat's look, though selling Robin's sweater mistake at basket height without facial cues is tough."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant wooden top clockwise or counterclockwise to flip its painted face between grin and offended frown is a cheap, eye-level toy, though detecting spin direction reliably from cat swats can feel finicky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Pawing a lamp cord to reveal a toy mouse or squeezing behind the sofa to wear it on your back delivers a cute floor-level gag, though it omits Robin and relies on untelegraphed behind-sofa occlusion and cord physics."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Flipping a giant drifting jigsaw piece to slot either grass or an upside-down cloud is a poetic dream image, though landing underneath is awkward for cat actions and the full picture reads poorly from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Eating or leaving a final crumb to misdirect Robin's search is a clever household gag, though tiny crumbs on plates and shirts plus subtle human gaze acting sit well above cat height and fight cheap procedural art."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Flipping an IN/OUT door label to ride a welcome mat inside or back outside fits the Depot cheaply, though reversing a conveyor lacks comedic surprise to try twice and overhead door labels fight cat-height reach."
+    }
+  ]
+}

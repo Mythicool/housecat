@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Bag That Walks",
+    "pitch": "You crawl into a paper grocery bag and shuffle toward Robin, making the bag waddle across the kitchen floor. Or you swat its open side from outside, collapsing it flat and leaving Robin to greet a suspiciously still puddle of paper."
+  },
+  {
+    "id": "H2",
+    "title": "One Tissue Too Many",
+    "pitch": "You hook one tissue from the box and carry it to Robin, who finds the next tissue standing neatly upright. Or you tug the first tissue from its corner; the next emerges sideways, giving the box a droopy white mustache."
+  },
+  {
+    "id": "H3",
+    "title": "The Toast Inspector",
+    "pitch": "You nudge an empty wooden toast rack across the table toward Robin, who sees it arrive neatly upright. Or you push from the tall end and send it rolling over, so its arches briefly frame your face like a tiny wooden crown."
+  },
+  {
+    "id": "U1",
+    "title": "A Shadow for Lunchtime",
+    "pitch": "You jump onto a giant pocket sundial and nudge its hinged pointer toward a floating cracker, casting an enormous shadow across it. Or you push the pointer the other way, leaving the cracker brightly lit while your own shadow sprouts a ridiculous pointed hat."
+  },
+  {
+    "id": "U2",
+    "title": "The Chalk Fish Takes a Walk",
+    "pitch": "You swat one end of a giant chalk drawing of a fish, and its outline drifts off the floor like a loose ribbon. Catch its tail and it curls around you; catch its nose instead and it wraps around a nearby pebble."
+  },
+  {
+    "id": "U3",
+    "title": "The Featherweight Doorstop",
+    "pitch": "You grab the narrow end of a giant rubber doorstop and drift backward, pulling it into a slow somersault. Release it above a floating cushion and the wedge settles like a pointed roof; release it below and the cushion balances on its tip."
+  },
+  {
+    "id": "D1",
+    "title": "The Rotating Parcel Parade",
+    "pitch": "You jump onto the stretch wrap turntable beside two loose cartons. Swat the label marked TOGETHER and the machine wraps them into one lopsided pair; swat SEPARATE and it wraps each alone, leaving you watching two shiny little mummies revolve."
+  },
+  {
+    "id": "D2",
+    "title": "The Map Has Ideas",
+    "pitch": "You paw one of two destination labels stuck beside a route map. The warehouse follows your choice: an arrow on the map flips toward either the loading bay or the break room, and a nearby conveyor delivers your empty carton to the matching miniature door."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Official Tail",
+    "pitch": "You loaf beneath a label printer, and it drops a tag onto your tail. Flick the tag onto the bin marked UPRIGHT and a small machine stands your empty carton on end; flick it onto FLAT and the machine lays the carton down for a nap."
+  }
+]

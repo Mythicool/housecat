@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:39:23.676Z",
+  "digest": "7313c86985886354c48e2318e1ff9a9d79b47c38a33a0cb3e1520f4833352f36",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "The clatter sends Robin searching under the wrong sofa, and the loaf earns a tin to sit in, so both choices pay off. Risk: Robin's search must clearly link back to the lid sound."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Meow versus silence prints two opposite labels that machines obey, a perfect Depot fit that is cheap to build. Risk: being slid onto a shelf takes control from the player."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "The moving lump spilling socks versus the towel's pointy corner is very cat-like and easy to read. Risk: a hidden cat under laundry can leave the player with nothing to see."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin measuring the cat as a furry rug is a lovely quiet payoff, and the swat gives a crisp chain reaction. Risk: a thin tape and pencil are hard to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Erasing a doodle down to one surprised eyebrow, versus the whole face watching you, gives a dreamy and distinct contrast. Risk: procedural erasing on a large wall may cost frame time."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Polite rollers that lift for the cat, and a neatly flattened cat mat, suit a world that obeys labels. Risk: flattening rollers near the cat can suggest crushing danger."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The feather moustache is a funny reward for waiting. Risk: shutter blades closing on the tail feel like harm, and the timed float reads as a failure test."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The parked handle that frames the cat is a charming image with a clear label hook. Risk: a machine tilting the cat upright feels like rough handling, and the outcome is small."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant shadow on a wall of lost books is atmospheric. Risk: the moving and still outcomes are almost the same, so the choice gives little reason to try it twice."
+    }
+  ]
+}

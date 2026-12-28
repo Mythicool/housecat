@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:26:53.410Z",
+  "digest": "56e016fdb05785a8e015abd38493995709fb18ace0a1936e908d01d69e5ec5fd",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Playful cat-and-Robin door comedy lets you swap between an innocent latch-rattle reveal and a secret tap-back, though tuning firm-versus-gentle swat detection cleanly is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Flipping a sorting paddle to drop a pancake box or ear-peeking tube onto your head is instant Depot comedy, but framing overhead labels and the tall tube cleanly at cat height is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Jumping onto the middle or tip of a giant accordion pairs tactile leverage and reed audio with a scaling duck reveal, yet keeping the whole duck procession readable from cat height is a risk."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Choosing between a sock hat and a tucked-in toy mouse inside Robin's suitcase is cozy and readable, but two sit-zones risk feeling like a passive cutscene switch without playful follow-up."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a two-sided label to nest in calm packing peanuts or wear a floating peanut wig fits The Depot well, though selling the wig cleanly within a 60 fps particle budget is risky."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Printing your side profile or startled face onto a box is a charming photo-booth gag, but showing a label while loafing is awkward and printing behind you hurts cat-height readability."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tugging glove threads for a giant thumbs-up or neatly lined-up marbles has surreal Under charm, yet rigging a five-fingered hand is pricey and overhead gestures split cat-height sightlines."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging a dangling cookbook ribbon to turn to a fish picture fits household mischief, but slamming the book shut hides the toy like a soft fail state and flat pages read poorly at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Spinning a giant windmill either way to give a wall face a shadow moustache is whimsical on paper, yet lining up cast-shadow gags on an enormous wall is fragile to fake and muddy at cat height."
+    }
+  ]
+}

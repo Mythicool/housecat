@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:10:48.021Z",
+  "digest": "034034a0c3747f43c1174ec7e782227320072b6b309ec1d2d837fd3b27b043d2",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Edge versus hinge is a lever that reads instantly at cat height, and both the star cloud and the shy tongue pay off. Risk: the hinge result may feel like a failed jump rather than a joke."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A cheap spring wobble plus Robin's mirrored bob gives a warm social joke with a clear private alternative. Risk: Robin copying a doorstop could feel staged rather than believable."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Labels that command the cat's own box fit the Depot well, and the sticking-out tail is a strong gag. Risk: pulling a tag with teeth may not be an existing action, and PEEK has the weaker payoff."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Loaf versus stand maps cleanly onto existing poses, and the impatient houseplant is charming. Risk: the paper leaf needs extra Robin props and animation, which stretches believability."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The giant handbag swing is a delightful image, and rolling inside a cup suits the dream scale. Risk: weightless tumbling is hard to read and control, and the camera may fight it."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting a label to steer a machine is very readable and cheap to prototype. Risk: both outcomes are flat, because an empty shelf and a refusing hatch give little reason to try again."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hanging like a furry ornament is a lovely pose. Risk: the magnet force on a tiny collar tag is invisible at cat height, and grabbing is likely not an existing cat action."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The center-part blower is a funny reward, and printed stripes are distinctive. Risk: the player cannot clearly choose stripe width, so the outcome feels random."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Gliding a coaster under a mug is a tidy physics toy. Risk: Robin's perfectly timed lift strains belief, and sitting on the coaster is a weak second choice."
+    }
+  ]
+}

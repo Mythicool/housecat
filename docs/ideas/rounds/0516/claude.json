@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:43:33.874Z",
+  "digest": "be0f1d4a542d789aeee6e352351ea9c2552be5c3f5d4a597b0675fce0559021b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Kneading into a squeak you then hide under your own belly is a funny, believable two-beat joke using existing actions; the risk is that Robin's search must read clearly or the payoff gets lost."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Becoming a compass's confused north is a charming, distinctive dream image and cheap to build as a needle tracking the cat; the risk is that it is one-note once the player has seen it."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Choosing to reveal or re-hide Robin's glove is clear household mischief with a smug payoff; the risk is that a half-opened umbrella inside a stand looks odd and the glove is hard to read at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "An INSPECT label making a camera study your face or your tail fits the Depot's label logic with a good gag; the risk is that a live mirror reflection is costly to render within a 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Revealing or burying Robin's flour heart is a tender choice that leaves paw-print evidence; the risk is that flour simulation and a tiny drawing are hard to read from the floor."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The waving figure that turns into a shadow inside a snow globe is a lovely dream image; the risk is that two turns of the same key give a weak choice, and the snow particles behind glass cost performance."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding a pallet jack by swatting Near or Far labels fits the Depot well and is easy to read; the risk is that the ride is passive and the long loop that ends where it began feels like wasted time."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Recoiling backward in low gravity off a giant abacus bead feels playful; the risk is that the result, beads clacking or one bead wobbling alone, is too faint to make the choice feel like it matters."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A tray that follows a dragged strip could become a fetch toy; the risk is that a backing strip carrying a label scan is confusing logic, so neither outcome reads at cat height."
+    }
+  ]
+}

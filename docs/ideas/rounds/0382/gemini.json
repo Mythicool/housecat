@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:21:10.292Z",
+  "digest": "bdbb59ca89cc052857abe24e15405e1c9f828842961f6dd56b1e9e66ae919ca6",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tactile floor-level ribbon play pairs a snappy release toy with a funny cat-length hold gag, though framing Robin's reaction at cat height and keeping the snap-back clearly gentle is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "A true two-way traversal toy with clear cat-height hinge telegraphing and giant paper-dot scatter, though keeping the rising distant shelf readable from the punch arm is the biggest spatial risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting a label turns a literal ceiling-tilting hand truck into a cat-eared perch, directly gamifying Depot rules; main risk is keeping the tilt comfortable on camera and readable without tiny text."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Reimagines a closing shutter as a cheap, crisp cat-height framing toy with a cute star-whisker wait payoff, though waiting risks feeling like a missed jump unless the reveal and exit read cleanly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Charming household comedy where stowing away or meowing visibly redirects Robin's chore, though occluded basket sightlines and rigging Robin's lift-and-cradle animations raise prototype cost."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Adorable Depot literalism turns a mailer into a loaf-molded cushion or tiny upright sleeping bag, though procedural molding risks clipping, looking unsafe, and hiding the loaf gag at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Cheap folding-screen box fort with a cat-height whisker window fits Depot humor well, though the closed and windowed outcomes feel too similar to strongly motivate replaying both."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Cozy-versus-mischievous choice on a floor-level draft dodger is cheap to build, though the cheek-tipping loaf payoff is subtle procedurally and Robin's fanning papers may sit above cat-height sightlines."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Atmospheric giant-flashlight dust beams fit The Under, though both choices find the same trail—undercutting the dark option—and a giant question mark is hard to read from inside it at cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:17:54.493Z",
+  "digest": "d2780b31d1e9d79137bd3badd1e01047b8add5a7e0e1cd07e6231768b1b8133c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Turning a scale into a tiny-vs-cozy box gag via an optional pillow nails The Depot's label logic cheaply at cat height, though SMALL/LARGE cues need bold icons and crisp squeeze-in posing to shine."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A cushion-top lid seesaw offers two hilarious domestic payoffs—a soft sock spill or a framed portrait for Robin—though flipping cleanly upright without physics jitter or awkward cat-height framing is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Pawing a label sleeve onto your own box to swap between seated travel and a sideways handle peek is a clever, cheap Depot twist, but orientation needs bold arrows and forgiving pre-scanner timing."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Landing inside a giant colander for a slow ear-poking spin or on its rim to orbit beads captures Under magic, though procedural holes, bead swarms, and rim-versus-bowl hitboxes risk 60 fps and clarity."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a lint roller through loose fur to give it a gray wig is an ultra-cheap, readable Robin gag, yet the clean-floor alternative feels flat and steering a rolling cylinder precisely can be finicky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Switching a hand mirror between floor steps and a propped staring contest is an endearing, replayable cat toy, but dual-plane planar reflections threaten the 60 fps budget and read poorly when flat."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting a giant wind-up mouse into a back-paddling bump or a wrapping page turn has whimsical Under charm, but two generic books weakly telegraph the split and procedural page-wrapping is costly to prototype."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Pushing through labeled warehouse gates to route a box fits The Depot on paper, yet overhead text sits above cat height, FORWARD lacks payoff, and RETURN's surprise paper hat feels causally arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Drifting in a giant spinning thimble has cozy Under flavor, but open-versus-dented rim geometry is unclear at cat height, both choices yield the same spin with a pose swap, and U3 eclipses the concept."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Mat With a Memory",
+    "pitch": "You knead the damp bath mat flat or scrunch it into a ridge before Robin steps out. A flat mat leaves a neat row of wet footprints; the ridge makes one foot sink into a fluffy moat."
+  },
+  {
+    "id": "H2",
+    "title": "The Sock Inspector",
+    "pitch": "You swat a low sock on the drying rack or rub your cheek against its dangling toe. A swat makes the whole row bob like sleepy dancers; a cheek rub leaves one sock draped over your head."
+  },
+  {
+    "id": "H3",
+    "title": "A Seat at the Table",
+    "pitch": "You jump onto Robin's empty dining chair or hide beneath it while she sets the table. On the chair, you receive an absentminded place mat; underneath, your twitching tail gets tucked politely behind a chair leg."
+  },
+  {
+    "id": "U1",
+    "title": "Whisk Windmill",
+    "pitch": "You jump onto the springy whisk and bend its wires toward either of two giant paper boats. When you hop off, the whisk snaps back, puffing one boat across the gap while the other stays stranded."
+  },
+  {
+    "id": "U2",
+    "title": "Sand Between Shores",
+    "pitch": "You paw the broken hourglass onto its side or balance it upright on a floating saucer. Sideways, its remaining sand drifts out in a glittering ribbon; upright, a little sandy hat forms on your head."
+  },
+  {
+    "id": "U3",
+    "title": "The Teabag Moon",
+    "pitch": "You grab the string of a giant teabag and jump toward either a floating cup or a saucer. The bag follows slowly through the air, then lands with a plop in the cup or a dusty flop beside it."
+  },
+  {
+    "id": "D1",
+    "title": "Approved for Sitting",
+    "pitch": "You press a rubber stamp onto your parcel label or onto the empty cushion beside you. The warehouse reads the mark and sends a tiny conveyor to collect its approved parcel: either you or the cushion."
+  },
+  {
+    "id": "D2",
+    "title": "The Ceiling Delivery",
+    "pitch": "You slap a suction cup onto your label's floor arrow or its ceiling arrow. The warehouse obeys the covered instruction: a padded lift carries you along the floor, or hoists you up beside the ceiling lamps."
+  },
+  {
+    "id": "D3",
+    "title": "A Carton of Echoes",
+    "pitch": "You meow into an empty cardboard tube beside a parcel label, or leave it alone. The warehouse hears the amplified address and sends a little cart to collect you; in silence, it collects the empty tube instead."
+  }
+]

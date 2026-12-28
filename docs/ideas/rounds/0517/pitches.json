@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Plug Patrol",
+    "pitch": "You hide beside the empty bathtub and wait for Robin to pull the plug chain. Swat the plug into the drain and Robin applauds your plumbing; leave it dangling and Robin pulls it, only for you to pop up in ambush."
+  },
+  {
+    "id": "H2",
+    "title": "The Biscuit Fork",
+    "pitch": "You find a trail of biscuit crumbs leading across the kitchen floor. Nudge the last crumb toward Robin's slipper and Robin follows the trail straight to their own foot; eat it instead and Robin searches under the table while you watch."
+  },
+  {
+    "id": "H3",
+    "title": "A Very Helpful Pincushion",
+    "pitch": "You jump onto Robin's sewing table beside a closed tomato-shaped pincushion. Bat it against the measuring bowl and it wobbles like a tiny dancer; leave it alone and Robin sets it upright, just in time for you to ambush its dangling leaf."
+  },
+  {
+    "id": "U1",
+    "title": "The Unruly Centimeter",
+    "pitch": "You grab the loose end of a giant coiled measuring tape and leap away in low gravity. Pull hard and its printed numbers stream past like a parade; let go early and the tape curls back around you in a numbered nest."
+  },
+  {
+    "id": "U2",
+    "title": "One Piece of a Pigeon",
+    "pitch": "You land on a giant jigsaw piece painted with a pigeon's eye. Swat its edge and the piece slowly flips, replacing the watchful eye with blank cardboard; loaf on it instead and the enormous eye stares upward beside you."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Teabag",
+    "pitch": "You grab the string of a giant lost teabag and kick off into low gravity. Pull the tag close and the bag drifts over your head like a ridiculous hat; release it and the tag floats away while the bag gently overtakes you."
+  },
+  {
+    "id": "D1",
+    "title": "Sideways Service",
+    "pitch": "You jump onto a tilting sorting tray beside a label marked KEEP LEVEL. Loaf still and the tray stays flat as a belt delivers a tiny empty box to you; swat the label and the tray tips, sliding you into the box."
+  },
+  {
+    "id": "D2",
+    "title": "Doorstep Decoy",
+    "pitch": "You hide beside an automatic loading door with an OPEN ON ARRIVAL label. Meow and the door rolls up to reveal an empty loading bay; wait silently and it stays shut until a small parcel arrives, letting you spring out beside it."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Pallet Jack",
+    "pitch": "You climb onto a parked pallet jack bearing a MOVE WHEN LOADED label. Sit between its forks and it carries you slowly to a painted parking square; step off first and it rolls there alone, leaving you watching an empty vehicle park itself."
+  }
+]

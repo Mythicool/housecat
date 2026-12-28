@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:03:07.120Z",
+  "digest": "01f00af0ea35cb95645bd80fa5626e1877053fe4ba70a45015c97e9677e1078c",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Two active, readable outcomes—a quick slide or a box that follows you home—make this a cheap, replayable Depot standout, though the risk is keeping both landings legible from the switch without the follower snagging."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Unrolling a jumpable floating thread spiral or snapping back into a gentle spool spin gives surreal, kinetic replayability, though tuning procedural spline retraction and ring collisions cleanly at 60 fps is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Chaotic key clusters versus loafing with a twitchy tail makes a cheap procedural-audio winner with Robin, though the still path risks feeling passive if Robin's reaction isn't readable at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Deadpan label logic that flips you paws-up or halts for a dignified ride is readable at cat height and dirt-cheap to prototype, though the brief physical gag risks feeling one-note unless it carries down the belt."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dangling by back feet from a door handle versus sitting in exaggerated innocence delivers classic Robin comedy, though framing the high handle and Robin's doorway glimpse clearly at cat height is a tricky camera risk."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A peanut moustache tuck-in versus one lonely peanut cushioning your pawprint is hilarious Depot slapstick, but faking the bin dive and keeping tiny whisker or pawprint details legible at 60 fps adds awkward prototype cost."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting an ice cube into a clattering sink is a cheap, tactile household toy, but waiting for it to melt makes a slow, low-payoff second choice and a recessed sink hides the landing at counter height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a giant domino so its pip floats off like a black balloon is a lovely Under image, but standing still leaves the dot stuck as a flat non-event instead of a second choice worth trying."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Spinning a giant paper windmill for a windswept fur crest or a paper collar makes cute storybook poses, but both play as thin cosmetic gags while procedural fur lift and non-clipping blades are costly at 60 fps."
+    }
+  ]
+}

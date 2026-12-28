@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan's Favorite Performer",
+    "pitch": "You swat the desk fan's oscillation button as Robin folds laundry. Leave it turning and every pass lifts a sock into a little dance; stop it facing Robin and the sock keeps waving at their face until they surrender it."
+  },
+  {
+    "id": "H2",
+    "title": "A Face in the Frost",
+    "pitch": "You rub your cheek against the frosted window, clearing a small patch of condensation. Rub low and Robin crouches to find your face; jump up and rub high, and they stand on tiptoe, accidentally making a matching cheek mark."
+  },
+  {
+    "id": "H3",
+    "title": "A Difficult Student",
+    "pitch": "You hook a paw under the lid of Robin's empty pencil case and flip it open. Do it again and Robin starts flipping it open for you; walk away instead and they keep practicing alone, watched by a thoroughly unimpressed cat."
+  },
+  {
+    "id": "U1",
+    "title": "A Lens for Each Landing",
+    "pitch": "You leap onto one lens of enormous fallen spectacles, tipping its rim into a floating cushion. Choose the other lens and the cushion drifts the opposite way, carrying you past a giant's dangling shoelace that curls like a sleepy worm."
+  },
+  {
+    "id": "U2",
+    "title": "The Eraser's Backward Lesson",
+    "pitch": "You push a giant rubber eraser across a pencil line, revealing a bright arrow where it passes. Push farther and the arrow grows toward a floating shelf; shove it back instead and the arrow shrinks, making a nearby paper boat reverse its drift."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Teabag",
+    "pitch": "You grab the string of a colossal dry teabag and float upward, pulling its paper tag behind you. Release early and the tag settles on your head; hold on longer and the teabag rises instead, leaving you wearing its empty string loop."
+  },
+  {
+    "id": "D1",
+    "title": "Ramp Etiquette",
+    "pitch": "You jump onto the van ramp beside a parcel labeled LEVEL LOAD. Stay still and the ramp flattens, rolling a harmless stack of empty cartons neatly inside; hop off early and it tilts back, sending the cartons sliding out to greet you."
+  },
+  {
+    "id": "D2",
+    "title": "A Reel Bad Habit",
+    "pitch": "You grab the loose end of a cord reel labeled PULL TO RETRACT and tug twice. The reel begins politely offering its cord whenever you approach; ignore it and the offered loop grows until it gives itself a ridiculous bow."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel That Sings",
+    "pitch": "You meow beside a parcel scale labeled ANNOUNCE WEIGHT. The scale repeats your meow whenever anything lands on it; loaf on the platform and it keeps announcing you, or step off and let an empty carton receive the same distinguished introduction."
+  }
+]

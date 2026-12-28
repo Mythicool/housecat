@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:29:47.738Z",
+  "digest": "77f8eadddaf52393433c40511619e6334c422ab01c355483139c51ffabc9dbde",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a real timing choice where swatting now or waiting for Robin to sit gives two funny, readable outcomes. Risk: it needs reliable walk and sit states plus cheap cloth draping."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a springy pin toy where jumping off or staying on gives two clear, replayable launch results. Risk: tight timing could make it feel like a platformer test instead of a dreamy choice."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a literal PUSH/PULL label sends the gate one of two ways, with cheap, clear cause and effect. Risk: both outcomes are mild box moves, so the delight may wear off after one try."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a procedural sound gag that is cheap to build and fits a cat at counter height. Risk: the late-tap branch is a silent non-event, so the second choice gives almost nothing back."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the zipper closing around the cat like giant lips is a strong, strange dream image. Risk: a rail-drift mechanic and an enclosed camera may hide the result from a cat-height view."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: label orientation visibly controls how a machine handles a box, which suits the Depot rule well. Risk: a facedown label that makes the box roll on its side is muddled logic that players may misread."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: a fuzzy cuff that grows on the roller is a cute, believable bit of mischief. Risk: the clean-floor branch is vague and gives little payoff, so the choice does not feel real."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a marble that plugs a thimble like an eye is a nice surreal visual. Risk: staying still causes nothing, and the view from inside the thimble limits what the player can read."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Hook: a mouth-like sleeve that opens is a playful idea for a machine. Risk: small EMPTY/FULL paperwork is hard to read at cat height, and the abstract result gives a weak reason to try it twice."
+    }
+  ]
+}

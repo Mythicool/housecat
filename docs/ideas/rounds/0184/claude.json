@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:14:50.283Z",
+  "digest": "631b9646d0f94955950c0de01269982c5dac511808eba15fb248123709b893f5",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Sitting on the newspaper is true cat behavior, and the tent with a tail outside reads instantly; the risk is syncing Robin's fold animation with the cat without paper clipping through."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Moving the KEEP OPEN label shows the Depot's rule clearly with cheap rigid doors; the risk is that a door closing near the tail could read as harm unless it stops softly."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Ears above the tin rim make a cheap, charming loaf gag; the risk is that hopping out before the slide gives a weak payoff, so the choice may not feel worth trying twice."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The puffy crate roof is a funny alternate outcome, and the label logic is clear; the risk is that the cat never moves the label, so the Depot mechanic stays passive."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tugging the scarf until it drapes the cat is a delightful hold-or-release choice; the risk is that cloth simulation for the drape and trail strains the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting points to rotate a giant snowflake is distinctive and cheap to draw; the risk is that the rotation is hard to predict from cat height, so the swats feel random."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A face framed in a giant key hole is a lovely dream image; the risk is that drifting physics is slow and the jump-away outcome gives little to see."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A rope barrier around a loafing cat is cozy; the risk is that removing the label leaves the cat on the same shelf, so the two outcomes look almost the same."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Doorstop ends that open or shut a giant door give a clear binary; the risk is that the wedge-to-door logic is hard to read, and a door swinging toward the cat feels threatening."
+    }
+  ]
+}

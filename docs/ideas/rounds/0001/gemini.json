@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T12:10:00.237Z",
+  "digest": "e9ab28a3643ad66c49de4238c63a48a06eca6a8a625410b4f1b7f16af16bffa6",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Inky paw-stamps turn simple walking and sitting into a cheap, ultra-readable convoy prank where any belt becomes a doorstep, though trailing movers risk gridlocking or repeating the same delivery gag."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing across a scanner beam to fuse boxes into a skateboard or cardboard limousine nails cat-height comedy with one button, though multi-mover cornering physics could snag or lose novelty past the joke."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Conditioning Robin's blind hand to swap hilarious objects mid-call creates an irresistible, cheap-to-prototype mischief loop, though landing the video-call reveal cleanly from cat height is a framing risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Scaling a weight-bearing wall shadow by creeping along a projector beam is a distinctive, replayable spatial toy, though aligning a 3D cat with 2D wall targets risks awkward depth perception and split focus."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pulling a pop-up page to build partial stairs or race collapsing paper rooftops offers a memorable parametric-fold toy, though backing up under rising geometry risks awkward controls and camera occlusion."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Winding Robin's yarn around furniture to ambush the ball or spin them into a knot is classic floor-level mischief, though real-time rope wrapping and human untangling invite messy physics snags at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Catching and chaining amplified purrs inside a giant seashell is a cozy, cheap audio toy, though steering a rolling shell before a hidden echo timer expires risks fussy aiming and a thin loop."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Diving under a flicked sheet to chase hands or launch toys with trapped air is peak cat fantasy, but occluded under-cloth sightlines and convincing air-wave cloth physics are costly to make readable."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Growing an inflatable bridge you can cross or chain-pop into a carton catapult has tactile appeal, but pinning and steering an arch toward a high shelf fights cat actions and needs brittle soft-body tuning."
+    }
+  ]
+}

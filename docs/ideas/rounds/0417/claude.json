@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:32:41.093Z",
+  "digest": "acb14eb3f69014b62ab47fc4e14cc34e8335f9fa649247cd28e25009d489e7c5",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Gentle tug versus yank is a clear choice with a mouse parade you want to repeat. Risk: scarf rope physics and many mice may strain the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A receipt used as a label fits the Depot rule, and the raised tail is a good joke. Risk: players must read KEEP UPRIGHT from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tap versus swat is cheap rigid-body play with strong sound and believable mischief. Risk: the slippers stop the tin too neatly, and the reflections may cost too much."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin folding the bag into a tent is warm and believable. Risk: staying still is a passive choice, and the cloth fold and Robin animation cost much."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Light dots on fur and an upside-down roll are strange and easy to make with a light cookie. Risk: the rolling camera can disorient the player."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Being wrapped like a FRAGILE parcel is funny and the choice is clear. Risk: a cat wrapped in plastic film can look harmful and break the gentle tone."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A scanner that thinks the cat is a parcel is a good premise. Risk: there is no visible label, and the stay-outside result is hard to understand."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A slow-spinning giant snowflake looks good in The Under. Risk: a low-gravity aimed jump is hard to control, and both results feel similar."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A tail shadow that sweeps all the hours is a poetic idea. Risk: shadow detail is hard to read at cat height, and dynamic shadows cost much."
+    }
+  ]
+}

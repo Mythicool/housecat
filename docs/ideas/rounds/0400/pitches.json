@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Towel Tunnel",
+    "pitch": "You duck beneath a towel on the drying rack and push forward, making it slide off and land over Robin's slippers. If you back out instead, the towel stays put, and Robin finds you peering through its dangling sleeves."
+  },
+  {
+    "id": "H2",
+    "title": "Cube on the Run",
+    "pitch": "You swat a loose ice cube across the kitchen floor. Send it toward Robin and it skids between their feet; tap it toward the cabinet instead, and it vanishes underneath, leaving you staring at the puddle outside."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Impostor",
+    "pitch": "You grab Robin's oven mitt by its cuff and drag it across the floor, making its stuffed fingers wave at Robin. Leave it beside the sofa instead, and Robin puts it on, producing a waving hand for you to investigate."
+  },
+  {
+    "id": "U1",
+    "title": "Sand Between Moments",
+    "pitch": "You jump onto one side of a broken hourglass, tipping its last sand into a floating golden cloud. Jump onto the other side instead, and the grains settle into a tiny dune with your pawprints marching across it."
+  },
+  {
+    "id": "U2",
+    "title": "One Spot, Many Moons",
+    "pitch": "You swat a giant domino while drifting beside it. Hit its spotted face and it slowly flips to reveal a blank back; hit the blank back instead, and six enormous dots swing into view like a very surprised face."
+  },
+  {
+    "id": "U3",
+    "title": "The Unfinished Zipper",
+    "pitch": "You grab the pull of a giant lost zipper and drift along its teeth. Pull it closed and two cloth edges meet beneath you; pull it open instead, and they float apart, leaving you suspended in a widening cloth canyon."
+  },
+  {
+    "id": "D1",
+    "title": "Airmail Attachment",
+    "pitch": "You press a suction cup onto your parcel label, and an overhead lifter carries you a short distance to a padded shelf. Press it onto an empty box instead, and the lifter delivers that box beside you with a ceremonious beep."
+  },
+  {
+    "id": "D2",
+    "title": "The Cat Is Arriving",
+    "pitch": "You swat the loading bay light toward your parcel label, and a painted stop line glows beneath your paws. Aim it at a nearby box instead, and the line moves there while the bay door waits politely for its tiny delivery."
+  },
+  {
+    "id": "D3",
+    "title": "Priority Cushion",
+    "pitch": "You jump onto a loose priority sticker, pressing it onto your parcel label. A packing machine slides a cushion beneath you; jump onto the economy sticker instead, and it offers a folded sheet of paper that barely fits your paws."
+  }
+]

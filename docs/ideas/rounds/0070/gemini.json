@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:18:55.003Z",
+  "digest": "ef9101f58b563078f1d4eceafc0a7b9ca7e2aac935f069feb6b3053ead6274c4",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Pawing an ice cube to make Robin dance or lie nose-to-nose nails cat-height comedy with cheap physics, though the cube may snag in corners if slide friction isn't forgiving."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sitting on LIGHT or HEAVY uses pure cat behavior for a deadpan Depot gag where a robot arm strains to lift you, though selling that comedic strain cheaply with procedural motion is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Landing on either end of a floating domino cleanly turns one rigid prop into crisp pip stepping-stones or a blank slide, though center landings risk mushy tilting without decisive pivot commitment."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Zipping a giant lost track into a silver bridge or bouncy curling fabric is an iconic Under toy, though float-dragging controls and curling cloth geometry are costly to polish at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a drying sock into a Robin shawl or a cat hood delivers two funny fashion payoffs, though tuning gentle-vs-hard swats and framing Robin's shoulder from cat height are tricky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Unspooling tissues slowly or in a billowing chain while Robin stuffs them back is classic cat mischief, though it reads more like intensity scaling than two choices and multi-sheet cloth can clip."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hijacking factory routing with EXPRESS chutes or HOLD shelving fits The Depot cleanly, though operating a suction cup stretches existing cat actions and feels clunkier than simply sitting on a label."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Swatting floating hourglass sand into a glittering stream or sandy halo evokes dreamy Under atmosphere, though both outcomes lack mechanical payoff and dense sand particles threaten the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Triggering an INSPECT turntable or celebrity DISPATCH pass with a loading bay lamp is a cute Depot riff, though aiming an overhead light at one of two labels on your own fur is fiddly and passive."
+    }
+  ]
+}

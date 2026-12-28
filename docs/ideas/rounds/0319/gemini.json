@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:02:45.144Z",
+  "digest": "cf4487a6526e2e34d724d10ee6b3cfe224775f94655a7d742e91ce9daf31693c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Sticking WRAP to a parcel or your own tail makes Depot label rules playfully systemic and worth trying twice, though keeping the trailing ribbon lively without messy collisions or trapped-cat vibes is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a LEFT label onto yourself so a sorting paddle ships you like cargo is an iconic, cheap-to-build Depot hook, but leaving the label alone is too passive to feel like an equally tempting second choice."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Jumping on a slow-motion giant accordion pairs dreamy Under physics and procedural reed audio with two distinct timing payoffs, though pleats folding around the cat risk blocking the cat-height camera or feeling canned."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on a HOLD scale to build a crooked parcel traffic jam is crisp cat comedy that prototypes cheaply, but stepping off early yields a flat alternate outcome and stacked boxes risk 60 fps physics jitter."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hiding in Robin's suitcase contrasts a cheeky sock pounce with deadpan stillness as socks pack around your face, though it risks playing like a one-off binary cutscene with finicky procedural sleeve clipping."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a floating safety pin to hoist a lost mitten or let it drift onto your head offers a charming hold-or-release gag, yet tracking the far tip splits cat-height sightlines and the head-landing may feel scripted."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting or holding dangling tinsel into a slipper bridge or sparkling sash fits household mischief well, but cheap procedural draping cleanly across slippers and a moving cat risks jittery, stiff rope physics."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Rolling gently upside down inside a floating giant whisk is a striking dream image, yet thin overlapping wires clutter the cat-height camera and squeezing through curved gaps risks brittle collision snagging."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Flipping a folded napkin into a square hat or face-frame is cute up close, but procedural cloth folding at 60 fps is disproportionately costly for a tiny isolated gag that barely involves Robin."
+    }
+  ]
+}

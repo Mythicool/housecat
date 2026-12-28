@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:51:17.797Z",
+  "digest": "858f8ab8757bd354429d40f08b192ddbe578c25955584ab31be57ec25fb4e115",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Your walking route becomes an absurdly long label, so each try draws something new. Risk: a long, dragged paper strip needs cheap rope physics to stay readable and within 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A rubbery parcel hedgehog is a funny, clear copy of one cat action. Risk: the 'peel first' branch is fiddly and easy to miss, and many stuck cups add draw cost."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin offering socks is warm, believable and reads well at cat height. Risk: the payoff depends on Robin's new pickup and offering animations, which cost more than the cat side."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swat versus loaf is a lovely cat-native choice, and a flashing light reads instantly and costs little. Risk: a light effect alone may feel thin without a reaction from the boxes."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Skittering cubes and an awkward human dance are a strong slapstick hook. Risk: Robin nearly slipping may read as harm, and dozens of physics cubes strain the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant zipper is tactile, cheap and shows the Under's scale well. Risk: the giant polka dot reveal is a weak reward, so the choice may not draw a second try."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Teaching Robin a habit fits the household mischief well. Risk: the result is delayed and subtle, and an open or shut door gives little delight at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Floating hourglass sand gives a dreamy image of lost time. Risk: a golden cloud versus a lump has no clear meaning, and particle sand is costly for a payoff this vague."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A slow-rolling domino fits the dream logic of the Under. Risk: rolling onto dust versus floating beside it is a weak contrast with little visible consequence."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:24:47.749Z",
+  "digest": "f8d2379f18129cce9fa563d12fab57e12cea5234beb6774e090d9c66efa37df9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Slow pull versus yank is a true cat choice with an instant, readable tissue result worth trying twice. Risk: Robin's salute feels arbitrary and may read as random rather than as a reaction to the cat."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A scanner light chasing the cat's own tail is a laser-pointer joy that fits machines misreading things. Risk: the two outcomes look alike, and a scanner that tracks the cat needs careful, cheap motion logic."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Staying for a brush or leaving a rug stripe to flatten is warm, believable and gives a follow-up action. Risk: Robin's brushing animation and cheek contact are costly to make look right in procedural art."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Picture-labelled ends make a clear physical choice between gliding and bouncing, and it suits cheap physics. Risk: the shadow hat is a weak payoff, and a mid-air spoon can blur cat-height readability."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A chute that cushions whichever thing sits on the slip is a neat label joke and is cheap to build. Risk: the paper-in-a-cushion payoff is subtle and may not read as funny at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Chalk-dust pompadour or moustache is a funny cosmetic reward. Risk: the link from arrow direction to dust is abstract, and face marks are hard to see from the third-person camera."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A long arrow pointing at the cat is a good gag about being treated as a parcel. Risk: the route-map tabs are abstract, and a circling cart is a mild payoff that players may not seek twice."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hiding inside an umbrella has charm. Risk: self-opening umbrellas break household realism, could startle, and the wobbling dance-partner outcome is vague and hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A giant abacus suits The Under's lost objects. Risk: both outcomes are low-energy positional changes with little visible consequence, so the choice feels flat."
+    }
+  ]
+}

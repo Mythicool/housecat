@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:43:21.447Z",
+  "digest": "a5029a918f2a9ef3420f7e4261f678735ed68446607ebd3ceade510850def8a2",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin folding towels around a curled cat into a cat-shaped gap is warm and easy to read. Risk: cloth folding at 60 fps needs cheap faked meshes, not real cloth simulation."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The tape curling around your loaf so Robin measures you is a believable, funny swap. Risk: Robin's measuring animation and the tape's curl need careful staging to read at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The wrong-label joke gives a silly fur crest or a floor polished around untouched paws. Risk: the dusty-label result is subtle and may read as nothing happening."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Giant shadow play with a mitten is distinctive and cheap with projected shadows. Risk: the 'shadow wears you' outcome is abstract and hard to read without a clear silhouette."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Being displayed under a glass cover as an acquisition is a strong comic image. Risk: the backward belt is a weak alternative, and the cover could feel like being trapped."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding a hand truck like a stately parcel is clear and cheap to build. Risk: both outcomes are only transport, so the choice has little payoff to try twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A whisk opening into a floating nest is a charming giant-object image. Risk: a cat pulling one wire is not an existing cat action, and the 'empty cage' ending is unclear."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A springy leaf that brushes your whiskers is small and believable. Risk: the flipped leaf and bald patch read as plant damage, and the stronger choice is the less pleasant one."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A shutter blinking around a cat is visually novel. Risk: rim versus center landing is hard to tell apart, and a closing tail shadow and a lens reflection are both weak, unclear payoffs."
+    }
+  ]
+}

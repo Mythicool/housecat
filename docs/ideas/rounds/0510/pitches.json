@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumbs Undercover",
+    "pitch": "You follow a crumb trail across the kitchen and swat the last crumb into Robin’s slipper, so Robin carries it away without noticing. Leave it beside the slipper instead, and Robin spots it and sweeps the whole trail away."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord Switch",
+    "pitch": "You step on the lamp cord’s floor switch and watch Robin freeze halfway through putting on a cardigan when the room goes dark. Step on it again and the light returns, revealing Robin still wearing the cardigan over their head."
+  },
+  {
+    "id": "H3",
+    "title": "The Sticky Note Witness",
+    "pitch": "You swat a sticky note off Robin’s desk and onto the floor, where it clings to your paw as you walk. Leave it on the desk instead, and Robin writes a reminder on it while you watch."
+  },
+  {
+    "id": "U1",
+    "title": "The Missing Corner",
+    "pitch": "You jump onto a giant floating jigsaw piece and push off its tab, sending it drifting into a gap in an enormous unfinished sky. Push off the other side and it drifts away, leaving a cloud with one square bite missing."
+  },
+  {
+    "id": "U2",
+    "title": "A Top in Two Moods",
+    "pitch": "You swat a giant wooden top near its rim and ride as it spins slowly, its painted stripes circling beneath your paws. Swat near its point instead, and it wobbles upright, lifting you until you slide down its painted side."
+  },
+  {
+    "id": "U3",
+    "title": "The Vast Lost Mitten",
+    "pitch": "You crawl into a giant floating mitten through its cuff, making its empty fingers puff up around you. Enter through a hole in the thumb instead, and your head pops out at the fingertip like the mitten has grown a face."
+  },
+  {
+    "id": "D1",
+    "title": "Doorstep Delivery",
+    "pitch": "You sit beneath an automatic loading door beside a parcel marked HOLD OPEN, and the door waits above you while a paper curtain flutters against your ears. Swat the parcel past the sensor instead, and the door closes behind it, leaving you inside."
+  },
+  {
+    "id": "D2",
+    "title": "The Inspector's Spotlight",
+    "pitch": "You grab a dangling EXPRESS label beneath the inspection lamp, and its bright beam follows you across the short inspection table. Drop the label onto a box instead, and the beam abandons you to inspect a very ordinary corner of cardboard."
+  },
+  {
+    "id": "D3",
+    "title": "The Folding Cradle",
+    "pitch": "You loaf on a flat packing cradle marked NEST, and its cardboard sides fold up around you until only your ears show. Swat the label onto an empty box instead, and the cradle neatly folds itself around the box while you watch."
+  }
+]

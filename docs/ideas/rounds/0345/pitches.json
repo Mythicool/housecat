@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Face",
+    "pitch": "You jump into Robin’s laundry basket and settle on either a striped shirt or a plain towel. The shirt bunches into a pair of enormous eyebrows; the towel folds over your head like a judge’s wig. Robin discovers your chosen disguise when she lifts the basket."
+  },
+  {
+    "id": "H2",
+    "title": "A Foot Too Early",
+    "pitch": "You hide a paw inside one of Robin’s slippers as she reaches for them. Choose the left and she finds your paw immediately; choose the right and she puts on the left first, then pauses with one foot raised while you peek out."
+  },
+  {
+    "id": "H3",
+    "title": "The Tablecloth Negotiator",
+    "pitch": "You grab a dangling corner of the dining tablecloth and tug lightly or hold on as Robin straightens it. A light tug makes the empty cloth ripple toward her; holding on pulls you across the smooth floor until your whiskers emerge beside her hand."
+  },
+  {
+    "id": "U1",
+    "title": "Shutter Blink",
+    "pitch": "You swat one blade of an old camera shutter and drift through its giant opening. A gentle swat leaves it half closed, framing your face in a narrow slit; a harder swat opens it wide, revealing you floating backward through the empty camera."
+  },
+  {
+    "id": "U2",
+    "title": "The Ribbon's Last Word",
+    "pitch": "You grab the end of an unspooling ribbon and drift around a giant coat button. Circle once and the ribbon loops neatly through a buttonhole; circle the other way and it unspools over your head, leaving you floating beneath a very long bow."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Teabag",
+    "pitch": "You land on a giant lost teabag drifting beside its paper tag. Loaf on the bag and your weight tips the tag upright like a tiny flag; jump onto the tag instead and the bag rises above you, trailing its string like a balloon."
+  },
+  {
+    "id": "D1",
+    "title": "Upright Delivery",
+    "pitch": "You jump onto a hand truck beneath a label reader and stand or loaf. The reader prints UPRIGHT or FLAT to match your pose, and the truck obligingly carries you standing tall or reclined past a row of startled cardboard boxes."
+  },
+  {
+    "id": "D2",
+    "title": "This Side Around",
+    "pitch": "You swat one of two labels onto a parcel at the top of a spiral chute. CLOCKWISE sends it curling down one side; COUNTERCLOCKWISE reverses the chute’s moving floor, so the parcel circles the other way and arrives with its bow facing you."
+  },
+  {
+    "id": "D3",
+    "title": "Aisle of Applause",
+    "pitch": "You meow beside a label printer, then rub against either the OPEN or CLOSED label it produces. A nearby folding gate obeys your choice: OPEN spreads its panels like a grand entrance; CLOSED folds them around you until your tail pokes out."
+  }
+]

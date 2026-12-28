@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Bath Mat Raft",
+    "pitch": "You pounce onto the curled edge of the bath mat, flattening it so Robin steps onto dry fabric. Or tug the edge up with your claws and hide beneath it; Robin finds a moving bath mat with two paws."
+  },
+  {
+    "id": "H2",
+    "title": "Laundry Portrait",
+    "pitch": "You jump onto the low shelf of the drying rack and push through a hanging T-shirt, making your face pop out of its neck. Or duck underneath instead, and Robin sees four paws walking the shirt across the rack."
+  },
+  {
+    "id": "H3",
+    "title": "The Crochet Demonstration",
+    "pitch": "You grab the loose end of Robin’s crochet project and pull it across the sofa, leaving a wobbly yarn trail. Or settle on the ball instead, and Robin gently rolls you back and forth while trying to free it."
+  },
+  {
+    "id": "U1",
+    "title": "Whisk Acrobat",
+    "pitch": "You jump inside a giant springy whisk and push against its wires, which bounce you slowly upward like a performing flea. Or cling to the outside, and the whisk gently rolls through the air with you stuck to its belly."
+  },
+  {
+    "id": "U2",
+    "title": "Sand Side Story",
+    "pitch": "You swat the broken hourglass onto one side, sending a slow cloud of enormous sand grains drifting past your nose. Or climb inside its empty bulb first, and the drifting grains settle around you like an audience in tiny hats."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Pillow Dial",
+    "pitch": "You jump onto a giant lost cushion’s central button and squash it down, making the corners float upward around you. Or land on a corner, and the opposite corner rises, tipping you into a slow, undignified somersault."
+  },
+  {
+    "id": "D1",
+    "title": "Approved for Tickles",
+    "pitch": "You swat a rubber stamp onto the PLAY label, and a sorting arm wiggles a dangling cord for you. Or press REST instead, and the arm mistakes you for the cord, gently dangling you above a padded tray."
+  },
+  {
+    "id": "D2",
+    "title": "Stick Around",
+    "pitch": "You press a suction cup onto the HOLD label, and a machine lifts your padded parcel platform for a brief inspection. Or stick it onto SLIDE, and the platform glides sideways instead. Jump off whenever you like; both labels show their routes."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Rocker",
+    "pitch": "You jump onto a small rocking cradle beneath the ROCK label, and a machine gently rocks you as if you were a delicate delivery. Or swat the STILL label onto it first, and the cradle stays put while the machine rocks itself."
+  }
+]

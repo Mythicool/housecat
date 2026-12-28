@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Last Tissue's Opinion",
+    "pitch": "You grab the tissue poking from a box and pull: a second tissue pops up and sticks to your damp nose. Stay perfectly still instead, and Robin pulls one out; the next springs up beneath your chin like a tiny bib."
+  },
+  {
+    "id": "H2",
+    "title": "Umbrella Stand Stakeout",
+    "pitch": "You hide beside the umbrella stand and swat a dangling wrist loop, making a folded umbrella rotate until its curved handle hooks Robin's sleeve. Stay still and watch instead, and Robin lifts it cleanly, leaving you staring into the empty stand."
+  },
+  {
+    "id": "H3",
+    "title": "The Salad Spinner Supervisor",
+    "pitch": "You jump onto the kitchen chair and tap the salad spinner's button, making the leaves whirl while Robin raises an eyebrow at you. Sit perfectly still instead, and Robin spins it herself; you watch the leaves go by with your head turning."
+  },
+  {
+    "id": "U1",
+    "title": "A Line With a Loose End",
+    "pitch": "You swat the loose end of a giant chalk drawing, lifting its curved line from the floor like a slow ribbon. Grab it and drift upward dangling beneath a drawn fish; leave it alone and the fish stays flat, wearing your shadow."
+  },
+  {
+    "id": "U2",
+    "title": "Beads Across the Breakfast Table",
+    "pitch": "You jump onto a giant abacus bead and push off, sending it drifting along its rod until it bumps a neighbor and launches you gently backward. Loaf on the bead instead, and it stays put while your whiskers tickle the passing neighbor."
+  },
+  {
+    "id": "U3",
+    "title": "The Stapler's Open Invitation",
+    "pitch": "You land on a giant open stapler whose raised jaw casts a shadow over its landing spot. Jump onto the jaw and your weight closes it, bouncing you toward a hovering paperclip; stay on the base and the jaw remains open above you."
+  },
+  {
+    "id": "D1",
+    "title": "You Are Here, Apparently",
+    "pitch": "You swat a loose route map until its arrow points at a chute marked HOME; the scanner reads the arrow as your label and rolls your box there. Leave it pointing at REPACK, and a machine folds an enormous bow around your middle."
+  },
+  {
+    "id": "D2",
+    "title": "The Backing Strip Escort",
+    "pitch": "You grab a dangling label backing strip and pull it across your back, exposing a RETURN label that sends your box rolling backward through the scanner. Leave the strip hanging and the machine reads FORWARD instead, carrying you past the scanner face first."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Postmark",
+    "pitch": "You loaf beneath a postmark press and stay still until it stamps your box HOLD, making the conveyor stop while a tiny clock flips upright. Jump out before the stamp lands and the exposed GO label sends your empty box away without you."
+  }
+]

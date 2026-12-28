@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:50:31.881Z",
+  "digest": "bf8843fc9df328a1375bd67437e52d25da00db57e7e782a3a59b77a40c34ef24",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Splitting a pair at floor level gives a clear, funny payoff when Robin hops back for the other slipper. Risk: the hop needs convincing one-shoe animation, or the joke falls flat."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A simple swat chooses between two absurd fits, and the tomato tooth is a lovely image. Risk: low-gravity aiming may feel floaty, and visible pins could suggest harm."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Wearing a label turns the cat into a parcel, which fits the Depot rule best. Risk: a neat fur parting is subtle, so the result needs a strong visual and sound cue."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loaf versus stand is a natural cat choice, and the royal slide is charming and cheap to build. Risk: both outcomes end in the van, so the contrast may feel too small."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A taut runway or a floating nest gives two clearly different uses of one ribbon. Risk: rope physics can be expensive and fiddly at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Streaming fur in a spiral chute is a fun ride. Risk: the choice is passive, the outcomes are similar, and the label meaning is hard to read before you act."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Timing a swat against Robin's reach is a cute idea. Risk: the fan sits above cat height, and the cause of the missed reach and the standing hair is unclear."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tilting giant spectacles to warp a pattern is distinctive. Risk: a lens-distortion effect costs frame time, and it is unclear whose speckled beard appears."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Flipping a tray at floor level is very believable for a cat. Risk: the two outcomes barely differ, and a bumpy path under socked feet reads close to harm."
+    }
+  ]
+}

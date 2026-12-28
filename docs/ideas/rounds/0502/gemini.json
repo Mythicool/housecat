@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:17:24.497Z",
+  "digest": "a9a01e605907b5711d09123ffd4c32498e491fdb8957e4ea2be7ce781259bba4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Snapping the tape back or pinning it for a solemn tail measurement creates a hilarious rug-level choice, though swat-vs-hold timing and reading Robin's pantomime in simple procedural art are the main risks."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Zipping up a giant seam or dropping the pull for a floating lint cloud is a tactile, reversible procedural toy, though hiding cat-body clipping in the teeth while framing vertical drift is the biggest risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Dropping a hair tie for fetch or keeping it on your paw for keep-away turns one prop into two active Robin loops, though keeping a tiny band readable at cat height and separating keep from drop cleanly is risky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swapping BOW for a gift ribbon or PLAIN for a crinkly paper nap mat turns labels into two pure cat delights, though ribbon clipping in motion and reaching an overhead label at cat height are key risks."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Marking yourself KEEP for an exhibit dome or RETURN for a belt ride is cheap, dry Depot comedy, though KEEP risks feeling like a trap without a funny release and RETURN feels plain beside it."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting the giant flashlight to project an enormous cat silhouette on the wall is a striking, cheap Under hook, though loafing to keep the beam off feels passive and counterintuitive, making the choice lopsided."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A giant camera iris makes a cheap, surreal metallic centerpiece beneath the sofa, though blades closing around your tail risk reading as a pinch in a no-harm game and both outcomes feel brief and passive."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Riding in Robin's laundry basket or getting a shirt-draped fort is cozy mischief, though procedural cloth draping, camera occlusion at cat height, and requiring two basket states add prototype friction."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A stately hand-truck ride fits Depot's literal label humor, but PARK's spinning wheel beside a stationary truck is a weak, muddled payoff and reaching an overhead label from cat height feels awkward."
+    }
+  ]
+}

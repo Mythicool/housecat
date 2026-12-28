@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:45:19.994Z",
+  "digest": "9ab1625a108656c065d651443ace34eac512dd7181b8fe5e2b8a1c17d3250938",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a label to unroll a spiral chute into a slide—or riding the spiral tail-first—nails Depot's rule cheaply, though the morph needs crisp telegraphing so the cause reads clearly."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Parking between nudged slippers to wear them when Robin returns—or claiming one solo—delivers cozy, cat-height mischief, though waiting on Robin's return loop risks slow pacing and clipping."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Contrasting stillness for a plush lift with walking to send the cushion rolling uses core cat verbs cheaply, though an overhead sign is easy to miss at cat height and can hide the trigger."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tilting giant spectacles to cross a book face's eyes—or loafing on the bridge to frame your reflection—is a dreamy balance toy, though viewing face and reflection together strains a cat-height camera."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Flattening a silicone colander into a saucer or popping its rim into a goofy collar is instant floor-level comedy, though leaving Robin out weakens Household fit and rim footing can feel finicky."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Orbiting a giant marble to wind a bright ribbon belt—or trailing a lopsided sash—captures dreamy Under motion, though clean sphere-wrapping ribbon physics is tricky at 60 fps and letting go feels mild."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Blowing a receipt onto Robin's head or fluttering it on your whiskers like a tiny clerk is a charming gag, though Robin's head sits far above cat height and wind-blown paper physics is fussy to sell cheaply."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Getting your tail clipped to a parcel like a signature is a funny visual pun, but backing a tail into a pouch stretches standard cat controls, flirts with discomfort, and pulling back yields a flat non-event."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Spinning a giant floating whisk like a wire cage adds surreal scale, yet releasing early leaves a dull empty spin that echoes U1's verb while rotating thin wires create visual clutter at cat height."
+    }
+  ]
+}

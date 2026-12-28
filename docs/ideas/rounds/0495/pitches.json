@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Stakeout",
+    "pitch": "You hide in the laundry basket as Robin folds shirts nearby. Leap out when a shirt lands and Robin tosses the next one over their own head in surprise; stay tucked in and they carry you away with the washing."
+  },
+  {
+    "id": "H2",
+    "title": "The Waiting Slipper",
+    "pitch": "You crouch beside Robin’s empty slipper and watch their foot approach. Swat the toe just before it goes in and Robin hops back; wait until their foot settles, then pat it, and they shuffle along with you attached."
+  },
+  {
+    "id": "H3",
+    "title": "The Crooked Lampshade",
+    "pitch": "You jump onto the side table and nudge a loose lampshade. Push it toward the wall and your shadow grows enormous behind Robin; push it toward the sofa and your tiny shadow appears perched on their shoulder."
+  },
+  {
+    "id": "U1",
+    "title": "Blink of a Giant",
+    "pitch": "You cling to the rim of an old camera shutter floating in the dark. Swat its lever open and a giant eye of light reveals your shadow drifting across a wall; close it and the shadow squeezes into a whiskered sliver."
+  },
+  {
+    "id": "U2",
+    "title": "Bow or Wake",
+    "pitch": "You grab the end of an unspooling ribbon and drift around its huge reel. Circle the reel and you tie yourself a floppy bow; let go halfway around and the loose ribbon curls after you like a very slow mustache."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillow’s Other Side",
+    "pitch": "You land on a giant floating pillow and knead one corner. Press the near corner and a dimple travels to the far side, popping up a lost feather; press the far corner and the feather pops up beneath your chin."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Cat",
+    "pitch": "You jump onto a hand truck bearing a label that reads DO NOT TIP. Stay on the upright platform and the truck carefully rolls you to a shelf; cling to its handle and it stops, holding you aloft like a trophy."
+  },
+  {
+    "id": "D2",
+    "title": "Spiral Stakeout",
+    "pitch": "You crouch beside a spiral chute labeled SEND TO BOTTOM and watch a padded parcel circle down. Swat it early and the chute reverses, carrying it back up; wait until it reaches you and the chute delivers it onto your head."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Turntable",
+    "pitch": "You step onto a sorting turntable labeled FACE FORWARD. Sit facing its painted arrow and it carries you to a waiting cart; face backward and it turns twice, trying to correct you, before the cart backs up to meet you."
+  }
+]

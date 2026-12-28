@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:57:29.046Z",
+  "digest": "89187aeffd0ce2682535c7f6f195338a8bb718e72874454c636617b3b7aecac0",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a cat head popping through a folded newspaper is an instant, repeatable gag at cat height. Risk: animating the paper fold and Robin's hands well enough to read clearly within the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: being wrapped into a parcel with your ears out is pure cat-in-box joy, and the empty decoy wrap is funny too. Risk: the wrap could feel like being trapped unless the exit is instant and gentle."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a fly on your nose versus watching Robin search their own glasses is a clear and charming fork. Risk: a fly is tiny, so the fly and its landing spot may be hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: chasing a rainbow and seeing your shadow grow huge suits the dream setting and invites play. Risk: dynamic light and shadow can strain the frame budget, and both outcomes are only visual."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: using a loaf as the input is distinctive and very catlike. Risk: a giant letter has little meaning to the player, so the payoff may feel abstract and not worth a second try."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: kneading RETURN into TURN is clever and fits machines that obey labels. Risk: the wordplay is hard to read at cat height, and both results (facing a wall, riding back) feel dull."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a sprung hair tie that shoots across the floor gives a fun chase. Risk: the bracelet outcome is not believable cat behavior, and a loose radiator cover may suggest danger."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: the raft tips or floats depending on where you land, which is a simple physical read. Risk: a tiny hidden drawing is a weak reward, and the two outcomes differ too little to matter."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: nosing a label toward a scanner uses the Depot rule directly. Risk: a revealed parcel or a cardboard divider is an abstract reward, with little delight or visible cat-scale consequence."
+    }
+  ]
+}

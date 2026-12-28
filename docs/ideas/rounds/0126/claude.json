@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:17:42.578Z",
+  "digest": "8595752adf7766f6be7ef90d88a34ebdc64795ecfea634ebacd156660142fc00",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Rotating a whole tiny world under your paws is striking, and the halfway versus full-flip choice reads clearly. Risk: drifting snow particles inside a glass globe could strain the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A tension pull with a gentle or hard release is tactile, and Robin's catch is a warm payoff. Risk: Robin needs a reliable catch animation and timing, which costs more than the physics."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A believable, cheap ritual where each new tissue seems to invite another pull, ending in a satisfying heap. Risk: the heap clearly beats the other choice, and the idea is a familiar cat cliché."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Springy bristles and a backward flick through bubbles give a kinetic toy you would replay. Risk: bristle bending must look convincing yet stay cheap, and the flick could feel random."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Pawprints as a signature Robin finds is charming and uses cheap decals. Risk: the rolling-pin step is unclear, and crossing out your own prints is a weaker payoff than leaving them."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Labels steering a turntable show the Depot's rule cleanly at cat height. Risk: it plays like a routing puzzle step, not a moment of mischief worth repeating."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Being scanned as a parcel and lifted on a meow is funny and very cheap to build. Risk: a lift just above the floor is a small consequence, and the empty-lift branch is dull."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A machine folding a backing strip into a paper parade is whimsical, with a timing choice. Risk: the cause-and-effect chain is hard to read, and a paper accordion is costly to animate."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Low-gravity bead drifting has a calm, dreamy feel. Risk: the framing and hiding outcomes are abstract and lack payoff, so the choice means little to the player."
+    }
+  ]
+}

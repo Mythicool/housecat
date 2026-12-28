@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:22:47.273Z",
+  "digest": "a567f5a74e650066e2c2c3ce37e35e1c801a3b1c5b3d3f42f83190c41034a37b",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Sharp Depot fit with two hilarious cat-height payoffs (hiding among van boxes or a patient forehead scan) on a cheap ramp rig, risking one-off gag fatigue unless both destinations stay playful."
+    },
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Iconic Under seesaw turning giant glasses into a lens bridge or a mitten's eyewear on one cheap hinge, with the main risk being framing both giant targets clearly from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Crisp Depot sorting gag pairing a low-flap squeeze with a hoop roll that slaps a sticker on your back, risking an underwhelming FLAT payoff and labels placed too high for cat sightlines."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Charming household toy where a desk fan turns folded paper into a climbable ramp or a paper cave for Robin to find, risking fussy wind-swat physics unless folds snap to clean rigid states."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Cheap, readable sofa-cat choice between bridging to Robin's blanket or hiding for a tail-poke reveal, risking a generic bridge-or-hide feel without punchy cushion push and Robin timing."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Dreamy Under choice turning an unspooling ribbon into a floating bridge or a giant floppy bow on a cup, risking costly wrapping physics and unclear pre-choice telegraphing around a huge rim."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Cheap, floor-level slipper mischief with Robin, but the beside-chair empty-floor joke reads muddled and the under-table peeking toe feels too passive to rival a live Robin reaction."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Cute cardboard-sled versus slow belly-slide gag down a spiral chute, but both options funnel into the same passive ride and the SLIDE label only decorates a box instead of driving a Depot machine."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Tactile kneading on a floating pillow with a quirky button-face reveal, but counterintuitive puff physics, arbitrary ends, and rotating the face beneath the cat break cat-height readability."
+    }
+  ]
+}

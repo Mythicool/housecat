@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:32:11.176Z",
+  "digest": "11999cfe384dca5b0eb992792214cd12a36dfa0575f70cd577e55cdfa1de0d0e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a growing paper trail that ends as a cape is believable, funny and readable on the rug. Risk: the tissue strip and cape attachment need stable, cheap physics so they do not jitter or clip."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Hook: drifting backward to zip a bridge shut is distinctive, and the grin release is charming. Risk: crossing before letting go can feel like a timing test, so a missed cross must read as a choice and not as failure."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a paw print as the label is perfectly on theme, cheap and clear at cat height. Risk: two shelves with identical mice give a thin second try unless the two height reveals differ more."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a fur stripe that records the roll is readable and believable mischief. Risk: the stop outcome, a bald patch, is a weak payoff, and Robin plays almost no part in the consequence."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: revealing FRAGILE so the machine cushions you shows the label rule well. Risk: a hidden label under a backing strip is hard to read, and both outcomes feel like the same conveyor ride."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: chalk lines that lift into a climbable ladder are dreamlike and fit The Under. Risk: climbing loose low-gravity lines is costly to tune, and the scarecrow outcome is hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: giant abacus beads as movable stepping stones. Risk: it plays like a precision platform chore, and beads that slide back can feel like quiet failure instead of a joke."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: an umbrella hook that becomes a tiny cloakroom attendant. Risk: the action happens behind the stand, out of view at cat height, and catching the scarf depends on fiddly timing with Robin."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: an empty belt that politely delivers nothing is a good gag. Risk: a route map is abstract at cat height, and swatting an arrow between two lanes is a shallow choice."
+    }
+  ]
+}

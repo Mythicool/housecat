@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:14:12.167Z",
+  "digest": "882402f368de0f8c7fb3d2bf12f41e6260b853920046646e49f709a276041d82",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Waddling inside a paper bag or swatting it flat delivers iconic, cheap cat comedy for Robin, though camera visibility inside the bag and matching Robin's flat-bag reaction are the main risks."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Steering a giant sundial shadow to shade a cracker or give yourself a pointed hat is clever, text-free dream play, with the main risk being finicky shadow alignment from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Riding a wrap turntable to bundle cartons together or as revolving mummies is kinetic Depot comedy, though text labels need bold icons at cat height and spinning footing can snag."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a chalk fish into a drifting ribbon to wrap around yourself or a pebble feels magical and cat-like, but clean procedural ribbon wrapping and fair nose-versus-tail catches are tricky at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing to catch a printed label on your tail and flicking it into upright or flat bins is charmingly feline, yet aiming tail-flicks accurately is fiddly and the carton flip payoff feels modest."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tumbling a giant low-gravity doorstop into a cushion roof or precarious tip-balance builds cute dream dioramas, but judging vertical release height while drifting backward is awkward at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Rolling a wooden toast rack into a brief crown over your face is a cute tabletop gag, but the upright nudge lacks punch and a behind-the-cat camera easily misses the crown moment."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Pulling a corner tissue to give the box a droopy mustache is a cute sight gag, yet the upright alternative feels like normal state, the detail is tiny at cat height, and corner-tug input is fussy."
+    },
+    {
+      "id": "D2",
+      "score": 3,
+      "reason": "Flipping a route map arrow to send an empty box toward two miniature doors fits the Depot premise, but it plays like a dry binary switch with weak visual comedy and split sightlines at cat height."
+    }
+  ]
+}

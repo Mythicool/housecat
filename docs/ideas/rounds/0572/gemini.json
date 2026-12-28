@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:44:59.526Z",
+  "digest": "c5e384a8785be277fecbf51ec8e3ba5e647cf0c39903ec422594bea5d7d0c8a9",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Tagging your own tail FRAGILE to slow a conveyor versus tagging the strip curtain is hilarious, readable, and systemic, though scanner timing must telegraph clearly so pauses feel intentional."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Getting walled in by Robin's folded shirts versus losing your warm sunbeam to towels is peak low-cost household comedy at cat height, but staying put risks feeling passive without small loafing nudges."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Bursting out in a crinkly paper-bag cape versus holding still for an eyes-in-the-dark reveal offers two hilarious payoffs, though procedural cape attachment risks clipping or stiff motion at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Shoe-level closet ambush with a trapped tail gag versus a polite reveal is charming and dirt-cheap to prototype, though framing the closed door so your sticking-out tail stays readable is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Using your weight to invert or steady a giant drifting pawn fits The Under cheaply, but clinging to the base to pose like a crown is spatially muddled and risks awkward inverted camera framing."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hijacking a ROTATE label to spin serenely on a turntable is cute and cheap to build, but leaving an empty box to spin is a flat non-choice and grab-and-stick stretches simple cat actions."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Timing a swat beneath a giant bouncing stamp is cheap and surreal, but an overhead drop cramps cat-height sightlines and the pillow stamping a dot onto you feels muddled and thin to replay."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Riding a giant toy train circling a floating rug has strong dream charm, but weight on the engine lifting its nose defies intuition and mirrors the rear-car tilt, collapsing the choice and readability."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Puffing your fur into a ridge under a label-triggered blower is a cute sight gag, but THIS SIDE UP barely justifies an updraft, the empty-carton fallback is passive and vague, and fur ridges risk procedural cost."
+    }
+  ]
+}

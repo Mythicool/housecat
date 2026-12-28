@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:48:49.285Z",
+  "digest": "f44a03b597355db31bfc1cd5e1075fd8ef737e82f95c81be443588ec482214c7",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Swatting a spring doorstop before or after Robin passes yields hilarious, cheap cat-height comedy via a learned hop or baffled door check, though timing windows and approach cues need careful tuning."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a lamp onto OPEN or CLOSED makes a literal inspector machine yawn or peer through shut jaws right at cat height, though aiming a swinging lamp cleanly onto legible labels is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Slipping under or perching atop Robin's throw blanket delivers two irresistibly smug cat silhouettes, but faking readable cloth folding at 60 fps without obscuring the view underneath is a real risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pawing a CENTER label squarely or off-corner cheaply teaches the applicator to stamp a neat badge or jaunty paper ear, though fiddly paw placement and a milder centered payoff are the main risks."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Landing on a giant music box's hinge or far edge pairs dreamy chimes with a bowing or peeking ballerina, but unintuitive lever physics and reading a tiny procedural face at cat height are key risks."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Jumping on RAISE or LOWER labels is cheap to prototype and gives a great astonished-mouth cart flap on LOWER, but the vague grand-entrance payoff on RAISE risks making it a one-sided gag."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a giant floating top to scatter oversized crumbs fits The Under's scale, but clinging stretches basic cat actions and circling-versus-line crumb patterns read weakly from atop the toy."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Steering a giant comb as a moustache or emerging crowned in its teeth is a fun surreal gag, but bespoke grab-and-squeeze physics are pricey to build and the moustache silhouette fails at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Pawing a lamp cord into a loop that Robin copies is a cute visual gag, but leaving it straight is a passive non-choice, rope shaping is fiddly, and Robin's mimicry breaks household believability."
+    }
+  ]
+}

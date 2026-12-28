@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pot Luck",
+    "pitch": "You tip an empty flowerpot with your paw, revealing a forgotten pom-pom tucked beneath its rim. Bat it toward Robin and they roll it back; leave it in the pot and Robin plants the pom-pom like a tiny flower."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe's Other Side",
+    "pitch": "You push the sliding wardrobe door with your head and uncover Robin's hiding place for a feather toy. Pull the toy out and Robin gives it a wiggle; slide the door shut again and the feather pokes accusingly through the gap."
+  },
+  {
+    "id": "H3",
+    "title": "Remote Possibility",
+    "pitch": "You jump onto the sofa and swat a remote wedged between the cushions. Knock it free and Robin discovers the missing button is a sticker stuck underneath; leave it wedged and Robin sits down, making the remote pop up like toast."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Hitchhiker",
+    "pitch": "You grab a floating magnetic horseshoe and steer it past two enormous bottle caps. Pick up the red cap to ride its broad, wobbling surface; choose the blue one and its bent edge sends you drifting sideways like a crooked hat."
+  },
+  {
+    "id": "U2",
+    "title": "The Train's Secret Cargo",
+    "pitch": "You leap onto a giant toy train and swat either its chimney or its caboose. The chimney pops out a drifting cork you can ride; the caboose opens to reveal a marble that slowly floats past you, pretending to be a moon."
+  },
+  {
+    "id": "U3",
+    "title": "Pocket of Sky",
+    "pitch": "You crawl into an enormous floating shirt pocket and paw at its two loose corners. Tug the left corner to spill a cloud of lost buttons; tug the right and the pocket turns inside out, leaving you perched on its ridiculous little peak."
+  },
+  {
+    "id": "D1",
+    "title": "Scan Both Ways",
+    "pitch": "You swat a barcode roller toward either of two parcel labels. Roll over UPRIGHT and the conveyor gently stands your box on end; roll over SIDEWAYS and it lays the box down, leaving your ears poking through the open flap."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for a Parcel",
+    "pitch": "You push through a plastic strip curtain carrying a loose FRAGILE label. Stick it to the left strip and a machine holds that strip aside for you; stick it to the right and the other strip lifts, exposing your surprised face."
+  },
+  {
+    "id": "D3",
+    "title": "Do Not Stack",
+    "pitch": "You jump onto a small packing table beside a box marked DO NOT STACK. Leave the label visible and a machine places a second box carefully beside you; cover it with your paw and the machine stacks the empty box over you like a helmet."
+  }
+]

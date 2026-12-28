@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:57:38.882Z",
+  "digest": "7c5ad8bcfb1d48a00087d5c8082f22b034231fc3aa66a79f3a33947ccb8ab7ec",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Playful two-way bath mat comedy gives Robin direct cat-height reactions, though bunching and mat-surfing must feel tactile without costly cloth sim or door clipping."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Mis-stamping the arrow turns literal machine obedience into a crisp, cheap turntable toy, but center-versus-edge jump zones and riding the parcel need forgiving timing."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hijacking an automated NEST box for a tail-out box ride nails cat humor cheaply, yet the folded flap risks occluding the low camera while the empty-box option feels flatter."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tipping a giant colander to paint a pillow or wear light spots on your fur is dreamy and distinct, though crisp dot projections need cheap fake shaders to hold 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing between a vertical hoist lift and a floor-pusher glide cleanly sells Depot labels, but placing a suction cup with simple cat actions and framing the high hoist feel awkward."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Bending a giant springy whisk to float a marble past your nose fits The Under's tactile wonder, yet curved wire deformation is fiddly to prototype and the opposite outcome feels weaker."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Making a tiny hanging outfit out of laundry is a charming gag, but procedural cloth-catching-cloth on a tall drying rack risks costly jank, poor cat-height sightlines, and no live Robin reaction."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Giving a giant sleeping mitten a floating sand cuff has real dreamlike charm, yet flipping a shard feels passive and readable curling sand strains a tight 60 fps procedural budget."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tipping a broom beside Robin is cheap rigid-body mischief, but sliding the dustpan under the sofa is a flat second choice and the tall broom fall plays out above cat height."
+    }
+  ]
+}

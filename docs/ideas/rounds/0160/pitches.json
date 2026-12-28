@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Sock Canopy",
+    "pitch": "You tug a sock off the drying rack to uncover a narrow route across its bars. Pull the other sock instead, and the first hangs over the route like a curtain; Robin sees your tail moving beneath it."
+  },
+  {
+    "id": "H2",
+    "title": "The Kitchen Glacier",
+    "pitch": "You swat one loose cube from an ice tray onto the kitchen floor and watch it glide beneath Robin's chair. Nudge it toward the rug instead, and it stops dead, leaving you staring at a very small, unmoving quarry."
+  },
+  {
+    "id": "H3",
+    "title": "The Rolling Pin Audience",
+    "pitch": "You push a rolling pin across the counter until it nudges a dish towel into a ramp to the windowsill. Push from the other end, and the towel bunches into a mound that gives Robin a fine view of your surprised face."
+  },
+  {
+    "id": "U1",
+    "title": "Sandbank Crossing",
+    "pitch": "You leap onto a broken hourglass and tip its open half toward a floating shelf, spilling a slow stream of sand you can hop across. Tip it the other way, and the sand gathers around you in a drifting, enormous beard."
+  },
+  {
+    "id": "U2",
+    "title": "The Double Blank",
+    "pitch": "You land on one end of a giant floating domino, tilting its far end toward a nearby platform. Land on the other end, and the domino flips to show its blank face, leaving you perched on an impressively useless sign."
+  },
+  {
+    "id": "U3",
+    "title": "The Marble's Tiny Moon",
+    "pitch": "You grab a giant marble's cloudy surface and push off toward a floating saucer, sending the marble drifting behind you. Push off toward the nearby spoon instead, and the marble bumps its bowl, carrying it past you like a very slow spacecraft."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Paws",
+    "pitch": "You slap a loose suction cup onto a parcel marked PULL and ride its handle as the belt draws it through a flap. Stick it to the FLAT parcel instead, and a press gently irons the handle down beside your indignant whiskers."
+  },
+  {
+    "id": "D2",
+    "title": "After Hours, On Air",
+    "pitch": "You jump onto the loading bay light's switch beneath a parcel marked DAY and the lamp floods the belt; a blind drops over the bay window. Hit the NIGHT switch instead, and the blind rises to reveal your silhouette to the empty yard."
+  },
+  {
+    "id": "D3",
+    "title": "The Box That Takes a Seat",
+    "pitch": "You climb into an open carton beside a machine reading FOLD, and it creases the sides into a squat cardboard seat around you. Choose the carton marked OPEN instead, and its flaps spread wide, presenting you to an empty loading bay."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rolling Pin's Appointment",
+    "pitch": "You nudge a rolling pin across the kitchen table or leave it beside Robin. Nudge it and it gently unrolls the edge of a tea towel, revealing your hidden toy; leave it, and Robin uses the towel to tuck the toy beside you."
+  },
+  {
+    "id": "H2",
+    "title": "The Long Way to a Lap",
+    "pitch": "You hook a paw around Robin's extended tape measure and pull it toward your bed, or let it retract. Pulling draws Robin over to retrieve it, and a few moments later you get a lap; letting go earns a startled hop and a laugh."
+  },
+  {
+    "id": "H3",
+    "title": "The Bookmark Negotiation",
+    "pitch": "You drop your chin on Robin's open book or bat its bookmark onto the floor. Stay put and Robin quietly reads around your ears; knock the bookmark down and Robin searches the room while it dangles from your whiskers."
+  },
+  {
+    "id": "U1",
+    "title": "A Forecast from Inside",
+    "pitch": "You leap onto the rim of an enormous snow globe and rock it, or curl up against its glass. Rocking sends glittering flakes drifting around the tiny houses; resting keeps them clear until a late, solitary flake lands on a miniature chimney."
+  },
+  {
+    "id": "U2",
+    "title": "Torch with Two Horizons",
+    "pitch": "You swat the switch on a giant flashlight lying flat, or push its barrel to turn it first. Switch it on immediately and a huge keyhole appears on the wall; turn it first and the beam reveals your enormous, absurdly round shadow."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Thimble's Echo",
+    "pitch": "You meow into a giant thimble or bat it gently across the floor. Meowing sends a visible puff of dust from each hole, one after another; batting makes the thimble drift away upside down, carrying the dust like a tiny cloud."
+  },
+  {
+    "id": "D1",
+    "title": "Forklift for a Very Small Parcel",
+    "pitch": "You jump onto a pallet jack's forks or tug the label hanging from its handle. On the forks, you are lifted just high enough to inspect a shelf; tugging the label makes the jack park itself beneath an empty pallet and wait politely."
+  },
+  {
+    "id": "D2",
+    "title": "Counter Offer",
+    "pitch": "You place a paw on the returns counter's KEEP label or its REDIRECT label. KEEP makes a conveyor deliver a folded blanket beside you; REDIRECT sends the blanket around a short loop, returning moments later with a second blanket stacked on top."
+  },
+  {
+    "id": "D3",
+    "title": "The Tilted Sorting Gate",
+    "pitch": "You rub against a label marked UPRIGHT on a small sorting gate, or swat it onto its side. Upright, the gate ushers you through standing tall; sideways, it tips a soft ramp into place and waits while you slide through loaf-shaped."
+  }
+]

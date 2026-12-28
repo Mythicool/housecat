@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:41:54.834Z",
+  "digest": "a859abc587f5fba5c5ea3b8b60dd61a15ca1961383c973b421e8ded158f55a4c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "One swat turns glass versus wall logic into two ongoing Depot toys—a reflection-polishing arm or trailing dustpan—though readable cat-height labels and cheap 60 fps reflections need care."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Leaping into or onto a giant floating dice cup gives two cheap, readable low-g toys—a tipping peek or midair hang—though interior camera framing and the cup drifting out of reach are risks."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pouncing dry versus damp bath-mat ends lets you slide or sculpt ridges that Robin navigates at cat height, though faking convincing cloth bunching and legible wetness cheaply at 60 fps is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A giant floating whisk contrasts a comfy wide-loop cradle with a funny narrow-loop squeeze-and-pop launch, though springy wire loops risk visual clutter and glitchy containment physics at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Visible pegs turn one cheap swat into a playful choice between dressing Robin's slipper or taking a bouncy nose boop, though high drying-rack pegs are tough to read at cat height and depth is modest."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Having the sorting lamp mistake your peering face for an address is a standout Depot gag, but the plain two-hole option feels weak and aligning a hanging tag before leaping on the lever risks fussy input."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Popping your face through a torn grocery bag surprises Robin cheaply at floor level, but entering the open end merely rustles and risks enclosed-bag camera occlusion with little reason to retry."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Stamping your own tag to ride the conveyor fits the Depot premise, yet blank tags turn the choice into an unreadable blind guess and tidy boxes offer far less replay draw than plush toys."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a giant broken hourglass in low gravity sounds dreamlike, yet dusting your back versus pooling at your paws feels too similar while drifting granular sand strains cheap 60 fps procedural art."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:45:50.663Z",
+  "digest": "2a7769cc47663bb4285fc93ff4ace7f645a7f0bac06d57a12de23cbd4c5b04de",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin coming back in one slipper and one sock is a funny, believable payoff that reads clearly at floor height; the risk is animating Robin's detour and mismatched feet so it looks deliberate."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The basket popping up around the cat like a tent is a charming surprise that is cheap to build; the risk is that neither entry involves Robin, so the moment may feel small and self-contained."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A reader that treats the cat's face as an address is a distinctive fit for the Depot, and being fetched by a cart delights; the risk is that the empty-cushion outcome may feel like a consolation prize."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A label stuck to the cat's fur is a strong Depot verb that could recur in other scenes; the risk is that the delayed tray spin feels disconnected from the moment the player made the choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A sticky-note fringe flapping on the fan is a cute household image; the risk is that it plays out at desk height on a tiny object, and the cat-height view may miss the flutter entirely."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Loafing versus pouncing is a natural cat choice, and the slow somersault reads well; the risk is that soft pillow deformation costs frame time and the mask payoff lands far from the cat."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A van politely reversing to meet the cat is a warm gag; the risk is that both choices end with the cat in the van, so the decision feels cosmetic and gives little reason to replay."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A winking giant lamp is a lovely dream image; the risk is that circling direction is a hard choice to read, and ribbon physics is expensive within a 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A magnified painted eye is an absurd idea; the risk is that the lens effect needs a costly refraction shader and a camera angle a cat at that height would rarely have."
+    }
+  ]
+}

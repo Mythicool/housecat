@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:43:48.851Z",
+  "digest": "cac5c4026b8b8ae4764eefbed58d160023535784261855a1c407a7547a45fec7",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Riding as a suspicious moving lump is a funny, readable payoff with a real still-or-swat choice. Risk: a tinsel strand sim and Robin's drag path may cost frame budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Two clear sides give two believable gags, a shirt curtain or socks at Robin's feet, and the prototype is cheap. Risk: it only works if Robin reacts visibly, or the socks outcome falls flat."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "FOLLOW turns a machine into a shiny little pet, which fits label obedience well. Risk: dispenser pathing and a tape trail renderer cost more than they seem, and WAIT may read as a dud."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A personal blizzard versus being left outside the tiny house is distinctive and touching. Risk: the swat targets on base and glass may be hard to tell apart at cat height, and particles cost budget."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Very cheap, clear label logic, and the miniature-ears gag reads at once. Risk: both outcomes are small visual gags with little consequence, so players may not try it twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Visible perches make the choice readable, and bellows give rich procedural sound. Risk: it is a two-way launcher in costume, with little distinct consequence beyond where you land."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Giving up the ride so an empty carton gets the honor is a sweet joke. Risk: the jump-off timing and the 'distinguished delivery' framing may not read without text."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A frilly cuff or a peek-through dome is cute and household-true. Risk: the push and pull difference is subtle, and elastic deformation is costly to make readable."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Dangling from a drifting pin and pinning a cloud is dreamy. Risk: an open safety pin near a cat suggests harm, and the cloud-pinning result is abstract and hard to read."
+    }
+  ]
+}

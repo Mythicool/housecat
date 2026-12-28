@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:04:49.497Z",
+  "digest": "0666247958e6bb0778ef118daffd44b65b3912782f4d2fd78b857bba148f0ca4",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Classic floor-level choice between cozy ear-scratches and Robin hopping for a 'missing' slipper on a tiny prototype budget, though Robin's search must read as funny rather than oblivious or unsafe."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Pure Depot label-obedience gives a cheap, readable choice between lowering a parcel or riding high to peer down, though the cat's TOP SHELF tag and label trigger need clear signposting."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Steering a packing arm with a swatted label to tuck yourself into a box corner is peak Depot mischief, but the two-step setup risks fiddliness and both corners feel identical without distinct views."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Turning a giant wind-up key offers a memorable choice between an air-paddling mouse and a cozy tail wrap, though directional swats while drifting and clip-free spiral wrapping are tricky to tune."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Turning a giant lost sock into a lumpy puppet or an inside-out wrap is hilarious Under comedy, but procedural cloth bulging and smooth mesh inversion are expensive and jank-prone at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Contrasting a tiny forehead sticker with a giant eye-drooping label is a cheap, funny scale gag, yet it stays a cosmetic punchline that barely uses Depot's obedient machines and reads poorly at cat scale."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Digging bow or stern splits cleanly between a rising sailboat and catching a tiny captain, but deformable sand and pouring particles inflate 60 fps prototype cost while fitting the sofa theme loosely."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Bouncing light onto Robin's sock or spotting your own ears delivers cute cat-height charm, yet leaving the mirror propped is passive inaction and live reflections add awkward procedural rendering cost."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Nudging a spoon to pause Robin or trigger a towel-drape laugh has kitchen charm, but spoon-lifted cloth feels contrived and blocks cat-height vision right as Robin laughs far overhead."
+    }
+  ]
+}

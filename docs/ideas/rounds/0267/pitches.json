@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Scarf Tuition",
+    "pitch": "You drag one end of Robin's wool scarf across the floor, and Robin follows, trying to fold it as you walk. Drop it at their feet instead, and they fold the cat-shaped lump you promptly make on top."
+  },
+  {
+    "id": "H2",
+    "title": "Bag of Manners",
+    "pitch": "You hide in a paper grocery bag and meow whenever Robin passes. After a few visits, Robin starts greeting the bag; jump out before they arrive instead, and they greet you while the empty bag slowly tips over."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Timer Tutor",
+    "pitch": "You swat Robin's mechanical oven timer until it ticks, then sit beside it. Robin checks the oven each time you repeat the trick; leave the timer alone instead, and they check on you when the real bell rings."
+  },
+  {
+    "id": "U1",
+    "title": "A Flake with Two Winters",
+    "pitch": "You jump onto a giant paper snowflake drifting in low gravity. Land near its center and its cutout stars frame you as it slowly turns; land on a point instead, and the whole flake folds around your startled face."
+  },
+  {
+    "id": "U2",
+    "title": "The Sundial's Lunch Break",
+    "pitch": "You swat the towering pointer of a lost pocket sundial and drift after its moving shadow. Push it toward a giant painted noon and the shadow gives you a tiny mustache; push it backward and you get enormous eyebrows."
+  },
+  {
+    "id": "U3",
+    "title": "The Teacup's Moon",
+    "pitch": "You jump into a giant lost teacup floating sideways and push off its curved bottom. Aim toward the rim and you emerge wearing a ring of suspended droplets; push toward the handle instead, and you orbit it like a fuzzy moon."
+  },
+  {
+    "id": "D1",
+    "title": "Locker with Separation Anxiety",
+    "pitch": "You hide in a parcel locker marked HOLD and meow whenever its door opens. The locker learns to shut itself again each time you meow; stay quiet instead, and its open door politely waits while you stroll out."
+  },
+  {
+    "id": "D2",
+    "title": "The Turntable's Favorite Parcel",
+    "pitch": "You loaf on a stretch wrap turntable beside a label reading ROTATE, and the machine turns you slowly past a mirror. Jump onto the STOP label instead, and the turntable halts with your reflection facing the wrong way."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp Learns to Purr",
+    "pitch": "You swat a rubber parcel stamp marked PAW PRINT onto a passing label. The sorting machine copies your crooked print onto the next parcel; leave the stamp upright instead, and it stamps a neat square on its own little platform."
+  }
+]

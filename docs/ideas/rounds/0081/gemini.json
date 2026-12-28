@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:42:14.255Z",
+  "digest": "edbe7686f7a5090dc88ca20875ae881b58d18febe77c422d12d772773801b5c5",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Tilting a giant hovering button to slip through its hole or balancing on its center is cheap, iconic, and readable, but tuning the balance threshold to prevent accidental slips is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Jumping on a squeaky board to startle Robin or sneaking around to catch them behind the bow is peak domestic comedy, though telegraphing the squeaky plank before the first step is the key risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting your label's arrow to send a sorting arm beside tiny boxes or a colossal one nails Depot's scale humor cheaply, but it risks feeling like a bare left-right toggle."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing centered or perching on the weighbridge rim to earn a snug or absurdly huge foam cradle is a cheap, readable cat gag, though explaining why an edge perch yields a bigger cradle is a real risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Peeling a perforated carton label from either end to get tucked under a flap or given a welcome mat is tactile and cheap, but without clear end-markings the first peel risks feeling like a blind coin flip."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Digging a buried toy sailboat's bow or stern to rise as a figurehead or float backward is a vivid dream payoff, yet faking deformable flour cheaply at 60 fps while telegraphing both ends is risky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pushing an ice cube tray to Robin's feet or beneath a chair uses a grounded, cheap cat verb, but conveying the waiter-bill and tiny-tenant jokes clearly through procedural human pantomime is a high risk."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a dish-rack plate left or right is cheap to build, yet the 'applauding dishes' punchline and sunrise composition are abstract visual puns that risk failing to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Pulling or shutting a giant spyglass to magnify or shrink your own paw has surreal charm, but framing both rim manipulation and the lens gag at cat height creates severe spatial and render-pass risks."
+    }
+  ]
+}

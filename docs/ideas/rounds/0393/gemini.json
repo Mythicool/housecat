@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:42:46.111Z",
+  "digest": "919ee6617edef4018947d22874621e66c78abfe3c59f48f3e2171f450308ad18",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Pulling a tape measure past the scanner gives a hilarious, replayable analog toy at cat height, though the printed strip needs lively physics so it stays fun past two pulls."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Batting a spinning ice cube at Robin's slipper delivers instant floor-level slapstick and cheap physics, though finicky swat aiming or sparse reactions could make the joke repeat quickly."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Applying and peeling a HOLD label to toggle the bay light and chute cleanly anchors The Depot's rules cheaply, though an overhead light or single-box setup could feel like a plain switch."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant paper blade to ride upward or provoke an argumentative reversal is funny and cheap to build, though zero-gravity recoil risks pushing the cat out of reach of the returning blade."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Shifting weight to level or tip a giant floating domino is a cheap, readable cat-height balance toy, though drifting past the dots may feel aimless without nearby landmarks or goals."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Playing chicken on the door handle to startle Robin or drop into an innocent sit is a sharp household prank, though framing both the high latch and Robin down the hall at cat height is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Kicking up packing peanuts so the lid jams on your tail is a cute gag, but the player never touches a label, the closing box obscures cat-height sightlines, and convincing foam physics is costly."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Loafing inside the open dishwasher fits cat comedy, but the stay-or-leave choice feels passive, wire racks clutter cat-height sightlines, and the sudden muddy paw print feels contrived."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Turning a giant floating mitten inside out is a striking dream visual, but deformable cloth inversion breaks a cheap 60 fps prototype and hiding inside the thumb blinds cat-height sightlines."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Dripping Detective",
+    "pitch": "You swat an umbrella handle inside the stand, making a folded umbrella lean out and drip onto Robin's newspaper. Leave the handle alone and the drops land neatly in the stand, while Robin searches the ceiling for a leak."
+  },
+  {
+    "id": "H2",
+    "title": "Flour Tracks",
+    "pitch": "You nudge a rolling pin across Robin's floury counter, and it rolls back with a neat white stripe around its middle. Bat it toward the dough instead, and it leaves a crooked groove Robin solemnly fills with raisins."
+  },
+  {
+    "id": "H3",
+    "title": "The Singing Trivet",
+    "pitch": "You tap a cork trivet hanging from a kitchen hook, and it swings against a row of wooden spoons like a tiny drummer. Grab it in your teeth instead, and the spoons stay silent while you parade around wearing a cork necklace."
+  },
+  {
+    "id": "U1",
+    "title": "Beads Against the Sky",
+    "pitch": "You leap onto an enormous abacus bead and shove it along its wire, sending its neighbors drifting together with a slow, soft clack. Push from the other side and they spread apart, leaving you suspended inside a giant beaded grin."
+  },
+  {
+    "id": "U2",
+    "title": "A Storm for One",
+    "pitch": "You swat the rim of a giant snow globe, setting its flakes swirling around a miniature lighthouse as you float beside it. Settle gently on the rim instead, and the flakes settle too, revealing a tiny snowman staring straight up at you."
+  },
+  {
+    "id": "U3",
+    "title": "The Colander Constellation",
+    "pitch": "You push off a floating colander and send it slowly spinning through a shaft of light, scattering bright circles across the dark. Climb inside instead, and the circles crawl over your fur until you look like a very puzzled constellation."
+  },
+  {
+    "id": "D1",
+    "title": "Tail of the Manifest",
+    "pitch": "You grab a dangling label backing strip and drag it beneath a scanner, which reads the remaining arrow and sends a parcel around the belt again. Let the strip hang, and the scanner misses it; the parcel travels straight into a waiting bin."
+  },
+  {
+    "id": "D2",
+    "title": "Forklift for a Loaf",
+    "pitch": "You jump onto a pallet jack's low forks, and its sensor raises you to the height of a parcel shelf. Loaf there and it parks you neatly beside the boxes; jump off before it rises, and the empty forks present themselves to the shelf."
+  },
+  {
+    "id": "D3",
+    "title": "The Reserved Loading Bay",
+    "pitch": "You swat a VACANT label onto a small loading-bay flap, and the machine opens it for you like a parcel-sized door. Leave the label on its original OCCUPIED side, and the flap stays shut while a warning lamp politely blinks above your head."
+  }
+]

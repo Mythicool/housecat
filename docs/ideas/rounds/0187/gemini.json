@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:21:15.619Z",
+  "digest": "da96af8b623f8e4f4eb93961bdadae1cb36998f709773938e8ed1b425c11cec1",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Tilting stamps nail The Depot's label premise with a cheap, hilarious upright-vs-sideways ride worth trying twice, though weak stamp icons or mild inspector reactions could flatten it into a minor pose swap."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hijacking Robin's broom at floor height makes last-second swatting versus forking the trail great mischief, though erratic crumb scatter or sweeping AI could stop Robin from finding your hideout cleanly."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Timing a dart past a parcel sensor versus riding inside the box is pure cat comedy and super cheap to prototype, though both choices risk feeling too similar if entering the room plays out the same way."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Jumping onto a giant tape measure's rim to ride its unwinding arc versus diving inside its numbered bands delivers memorable dream scale, though procedural ribbon physics risk clipping or feeling stiff at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Using a sweeping scanner beam either to trigger a ribbon-wrapped bed or paint laser stripes on your paws fits cat behavior cleanly, though the passive hold-still branch risks feeling accidental or under-interactive."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Raising a plug like a periscope versus yanking it into the tub is fun slapstick, though finicky chain physics and cramped cat-height sightlines across tub, toothbrush, and Robin hurt readability."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Steering a giant floating feather into a descending curtain or a fluffy island nails cozy dream atmosphere, though a symmetrical swat-and-wait loop feels passive and procedural fluff risks stiff clipping."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Poking a hidden needle case under a blanket to slide a sofa lump or nudge Robin's elbow is charmingly cozy, though real-time cloth deformation is costly at 60 fps and hiding underneath obscures the visual gag."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Drifting a giant jigsaw piece to finish a cloud sky or peek your ears through sideways has sweet dream imagery, though rotating a floating piece feels fiddly with basic cat actions and completing clouds falls flat."
+    }
+  ]
+}

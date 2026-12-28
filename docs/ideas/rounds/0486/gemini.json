@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:45:17.348Z",
+  "digest": "4618dc0363e04b683dcc7b0c0e0fc3ea92457bd3fe941778ed36453e8a82d3af",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Rubbing or swatting a dangling scanner for a cushion ride or empty box nails Depot's label rule cheaply, though the swinging beam needs generous snap-aim so it never feels finicky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Drawing a giant yellow tape into a curling spiral or seesawing bridge is a vivid, cheap Under toy, though walking onto it without triggering the release curl needs careful state and spring tuning."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pushing or pivoting a rolling pin to paint white flour stripes and a crooked moustache on a gray cat is peak household mischief, though front-facing facial gags risk going unseen from a rear camera."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Sliding a label liner into a LOCAL basket or wearing it as an absurdly long tail is playful and readable at floor height, though trailing ribbon physics can snag and the Depot label rule is underused."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting giant abacus beads into a train or loafing for a solo drift contrasts two great cat verbs on cheap 1D rails, though a curved glossy reflection beneath a loafing cat is hard to read cheaply at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Pumping a pallet jack for a cardboard crown or rolling to an INSPECTION mirror delivers charming Depot gags, though both branches lean on one-off scripted bits and a mirror rather than replayable systems."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Pulling a floor-level doorstop to reveal Robin's slippers is cheap and readable, but leaving the wedge alone feels passive and a slipper sliding after you on its own breaks believable household logic."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Propping an umbrella stand or letting Robin leave it wobbling is cheap to build, but the tall handle plays above cat height and jumping past feels like an accidental non-choice with too subtle a payoff."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Tilting a giant snow globe into a slow blizzard is poetic for The Under, but drifting past an enclosed chimney confuses spatial logic and layered glass plus snow particles strain procedural 60 fps clarity."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:28:14.807Z",
+  "digest": "8e3ec97b5caf23387ece4b40410ee4d95f3d2db4eb3dd07660d8ba4ef856934c",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Timing the leap against the closing crease gives two funny, readable results: a paper wall or a tail under the headline. Risk: procedural paper folding must look convincing yet stay cheap."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labels steer the result clearly, and the cape payoff is charming enough to replay. Risk: the choice sits with the paper, not the cat, so the second outcome may feel like a menu pick."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Waiting versus swatting is a lovely, believable choice, and Robin going cross-eyed is a strong payoff. Risk: a tiny fly and Robin's face are hard to read from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A cat in a box fits the Depot perfectly and costs little to prototype. Risk: the upright stamp is almost no change, so only one branch delights."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin searching while you sit in plain view is a sweet gag. Risk: it strains believability, and the search AI costs more than the payoff earns."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The spotlight and the shade give a clear, cheap label contrast with cute paws peeking out. Risk: the result is passive, with little play after the first try."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Rainbow light on whiskers is a beautiful dream image. Risk: the ceiling result happens away from cat height, and the light effects strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Edge versus middle landing is easy to read through physics. Risk: both outcomes are mild sponge motion, so the choice gives little delight or reason to replay."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A key that turns to watch you is whimsical. Risk: grabbing the bow versus pushing the end is unclear, and the payoff is too subtle to read."
+    }
+  ]
+}

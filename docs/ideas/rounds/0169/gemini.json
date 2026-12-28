@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:46:26.611Z",
+  "digest": "9f5eb23c67f0b05d3af394ed22a6bc49cb7eaad367201870fc51f5c3313bcf71",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Loafing into a cat-shaped packing gap versus snapping the suitcase lid shut is peak replayable cat mischief, though staging Robin's procedural reactions cleanly without hiding the cat is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting one labeled paddle to pick squeaky packing pillows or a dangling-tag curtain delivers instant cat-height sensory contrast, though looping smoothly back to try both sides at 60 fps is the key risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Landing middle versus tip on a floating giant accordion pairs tactile bellows audio with surreal stool-drift physics, though telegraphing the landing zones and resetting the stool cleanly is the biggest risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Riding a giant hovering eraser like a calm ferry or tumbling into an undignified somersault is charming and cheap to build, though avoiding disorienting camera spin during the tumble is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Turning a kitchen cooling rack into floor-level metallic percussion with Robin pausing to watch is wonderfully tactile and cheap, though distinguishing gentle press from firm swat cleanly is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Meowing at a literal loading-bay horn so it waves goodbye while your box stays put is great deadpan Depot comedy, though the small passive flag payoff risks feeling thin once you hear the joke."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Shivering shelf tinsel or tugging it into a festive moustache on Robin is a funny holiday gag, though keeping Robin's face readable at cat height and aligning floppy tinsel cleanly is a major risk."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Getting taped into a parcel box with ears poking out fits the Depot's playful tone, though both tape directions land on nearly the same punchline while box-entry and tape-wrap choreography feel awkward."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Using a giant floating safety pin as a surreal lever to bow or tilt a pincushion fits The Under's scale, though sluggish motion, clunky push-pull inputs, and distant pincushion framing hurt cat-height payoff."
+    }
+  ]
+}

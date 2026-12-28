@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:39:18.658Z",
+  "digest": "2ebdb4b63e8a7314463f67e83815556c07f3e95c51c4ac8b20766043dff0fccc",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Holding the paw to time a delayed boing is a tactile choice you replay to get Robin's peek just right. Risk: it is one note unless Robin's reaction scales with how long you held it."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pulling the case inside out around you, or letting go for a silly cape, is a lovely timing choice. Risk: procedural cloth that stays readable and holds 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Riding the jack to a blinking bay is a cheap, charming label-obeys-machine moment. Risk: MOVE clearly beats PARK, so the throne needs its own payoff."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Where you land on the lid decides the outcome, and both the giant reflection and the drifting dust bunny feel dreamlike. Risk: hinge versus edge may read as arbitrary, and the reflection costs frames."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hide for a saucer or peek for a chin scratch gives two warm, believable rewards for patience versus curiosity. Risk: staying hidden is passive waiting with little to watch."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Stamping stripes with paw-print gaps leaves visible art you would remake for new patterns. Risk: WIDE versus NARROW is a subtle difference and hard to read on the floor at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "HIGH and LOW give a clear cause and effect that fits the Depot. Risk: the parcel rolling back feels like a small failure, and both outcomes are mild."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A spoon that cradles or salutes is whimsical. Risk: the magnet logic is muddled, so players cannot predict what pull or push will do."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Kneading the glove is a cozy cat action. Risk: curling glove fingers break the believable-household rule, and the tug-and-wave payoff is hard to read."
+    }
+  ]
+}

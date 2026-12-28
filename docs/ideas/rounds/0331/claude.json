@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:27:54.101Z",
+  "digest": "fbf84cfaf92de6775e00599531cb5b9ecae394212a7c7e29b978ad02d1c63079",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A nose print and drawn ears are tender, readable rewards from a simple cheek rub. Risk: Robin's delayed reply must arrive soon enough that the player links it to which patch they cleared."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "LONG versus SHORT gives a clear label-obeys-machine payoff, and the folding throne is a delightful image. Risk: the long option's wall tap may feel flat next to the throne."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pulling out a yellow runway is a tactile hook, and the marble roll rewards patience. Risk: the hold timing and the marble's drift need tuning so the result reads as a choice, not luck."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Seeing the same button grow or shrink through each lens is a distinctive dream-logic moment. Risk: two lenses with opposite effects feels arbitrary, and the lens distortion shader costs frame time."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin's ridiculous hair crest is funny, and the fluttering drawing is a sweet alternative. Risk: hair motion sits high above cat eye level, and loose-hair animation threatens the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Ending perched on touching lids is a charming payoff, and the labels are easy to read. Risk: slow box parking is passive, and hiding behind the divider hides the very result the player caused."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The flower in the spout is a warm gift and the supervising pose suits a cat. Risk: the 'later' payoff weakens cause and effect, and both outcomes feel too close in mood."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A clean patch with one black toe is a cute visual joke. Risk: the alternative is doing nothing, so the choice is lopsided, and the eraser fits The Under's giant-lost-things theme only loosely."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The machine left wearing its own loop is a good gag, and 'Reel Estate' has charm. Risk: cord simulation is expensive and fiddly at 60 fps, and a boundary loop is hard to read from cat height."
+    }
+  ]
+}

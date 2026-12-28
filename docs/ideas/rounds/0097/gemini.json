@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:15:24.736Z",
+  "digest": "2523fa3683bc46b6c46d8a988ddb23b8db44cc35977044e03966ca3b304f70d6",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Loafing as a seesaw weight under Depot labels yields two joyous cat-height payoffs—dipping into a carton or fooling a scanner with a tube—though overhead text may need low angling to stay readable."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Wearing an oven mitt as a whiskered disguise or dragging its soggy thumb to Robin is peak replayable mischief, though landing Robin's reaction and a 'damp thumb' cue cleanly at cat height is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Jumping onto a giant measuring tape's edge or center creates surreal, cat-height ribbon theater—an enclosing spiral or a nosy floating tongue—but tight landing zones and procedural curling risk clipping."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting hanging labels onto a chute nails Depot comedy with crisp audio contrast between a padded parcel and clattering containers, though physics-driven container nesting can jitter at 60 fps unless scripted."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Leaping into a giant funnel's mouth for a fluff float or tipping its spout for a vast slow sneeze offers clear, playful contrast, but dense translucent fluff particles risk blurring both outcomes and hurting 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Batting a bath plug to trap a squeaky wobbling puddle or spin-splash a sponge is tactile and cat-level, yet Robin's absent reaction and finicky curved-rim water physics limit its replay punch."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting a giant jigsaw tab or notch to cast a wall crown or giant cat-ear shadow is poetic dream logic, yet aligning crisp shadows onto walls and the cat at cat height is brittle under physics and 60 fps limits."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Meowing at IN or OUT doors to summon or return a conveyor box fits Depot tone cheaply, but OUT depends on an existing box like an undo button rather than offering an equally rewarding second choice."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Nudging a trail's last crumb under or onto Robin's slipper fits quiet household mischief, yet tiny crumbs, near-identical slipper payoffs, and out-of-frame human puzzlement read poorly at cat height."
+    }
+  ]
+}

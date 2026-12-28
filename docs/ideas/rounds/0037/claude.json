@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:04:20.428Z",
+  "digest": "c538044bdeb681c895cdd63fa9f8d9c31a073505d9204b6feecc917f2884a836",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing on a label to hide SOFT is a perfect cat action that fits the Depot's label rule, and the marshmallow box is a big payoff; risk: players may not see that covering the word is the trigger."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Tugging yarn is classic cat behavior, and the bow-tie scrunch is a warm, funny result Robin can react to; risk: wool physics are costly, and undoing Robin's work could feel mean."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A swat at cat height with a clear left/right fork, and the slipper stowaway is charming; risk: a single crumb is tiny and hard to read, and the dustpan side gives a weak payoff."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant zipper reads instantly at any scale, and the lint beard is a joke players will try twice; risk: grabbing a midair pull may stretch the existing cat actions."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Batting a plug chain is believable mischief with two readable results; risk: bathtub-edge framing at cat height and chain physics may cost more than they return."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A tape that is both a bridge and a spiral ride is distinctive and suits the dream; risk: the spiral may blur the camera and hide the outcome, and the measurement joke is easy to miss."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Meowing at an IN/OUT door fits the label logic, and the box landing around the cat is cute; risk: both results are mild and look alike, so the choice feels low-stakes."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Flipping a jigsaw piece is a clever visual idea; risk: flipping is not a natural cat action, and a fish-shaped hole is too abstract to delight."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A tilting tray is cheap to build and fits the labels; risk: a scanner tipping its head is a weak reward, and the low/high landing rule is hard to read."
+    }
+  ]
+}

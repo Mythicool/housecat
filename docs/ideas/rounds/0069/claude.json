@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:16:02.210Z",
+  "digest": "1f9d6ab290f15e742325818bceb905d0b6cc8e2ce707e8ee10d15b0d971edc94",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin greeting your tail is a warm, believable joke that grows with repetition; risk is that Robin's learned-habit state must read clearly without text or extra animation cost."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A waddling knitted hill that Robin offers biscuits to is cheap and charming; risk is that sitting on top is a much weaker choice than hiding underneath."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Rhythm becomes a label and then a route, which gives clear cause and effect at cat height; risk is telling a swat from two pats reliably, and the twist feels a bit familiar."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A train pedalling calmly through air is a distinctive dream image; risk is that the roof branch's chimney tip toward a lampshade has an unclear payoff."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A confused flowerpot duet with Robin is sweet and costs little to build; risk is that inside and outside taps sound alike, and Robin's tiny fingertips are hard to read from the floor."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Boxes waiting politely beside an invisible seat is a funny label-logic gag; risk is that both outcomes are one-shot visuals with little follow-on play."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A lid that grins or swings you around is a playful traversal idea; risk is that tuning magnet physics is fiddly, and the grin branch offers no movement payoff."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A feather moustache is a nice visual gag; risk is low agency and weak consequences, and many feather particles strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Being labelled FRONT or REAR fits the Depot's rules; risk is that riding through a parcel's front or back is confusing and hard to read as a meaningful difference."
+    }
+  ]
+}

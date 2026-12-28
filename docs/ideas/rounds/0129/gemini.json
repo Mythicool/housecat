@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:24:48.176Z",
+  "digest": "604a7250421c9addb14c33074c211d412618f46e8a9e01a484708afb61d75eba",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting off the KEEP DRY label directly hacks the machine from a cozy canopy into a giant foam peanut drop, though it risks relying on readable text unless bold icons and bouncy peanut physics carry the joke."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Blocking a low sliding wardrobe rail delivers crisp cat-height comedy between a furry doorstop and Robin's mismatched shoes, but the gentle nudge must feel harmless and the door slide must cleanly stage the reveal."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Drifting along a giant magnet turns a floating paper clip into a crisp antenna-versus-dangling-leg toy, though finicky magnetic snap thresholds could feel jittery or wear thin with only one clip."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Audio-driven kitchen mischief contrasts batting a timer to prank Robin against a shared startle jump, but waiting out the real bell risks dead air and requires clear tabletop sightlines to the oven."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Rubbing or leaping a barcode roller cleanly contrasts an upright supervisor ride against a crooked bed, yet skipping the scan feels passive and UPRIGHT needs strong orientation icons at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Rolling a pot or hiding inside for a Robin-made cat cave is charming, but reliably framing Robin's surprised eye through a rolling drainage hole fights real-time physics and cheap procedural staging."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Going upside down in a drifting egg cup or kicking it into a marble offers fun scale play, yet sitting inside risks camera occlusion and catching the marble consistently demands heavy physics fudging."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A literal DO NOT BEND strip curtain has a cute transparent-mane gag, but multi-strip transparency and clipping threaten 60 fps readability while soft draping contradicts the stiff-strip rule."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Timing a release from a giant toy train promises playful scale, but grabbing a chimney fits cat verbs awkwardly, an overhead caboose hat reads poorly at cat height, and the cushion-tunnel payoff is vague."
+    }
+  ]
+}

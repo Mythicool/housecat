@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:12:43.822Z",
+  "digest": "ffc59aa3d7fb5896cf040e8726d8271da5a9d2552fb689cf400966524a0e4188",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: hiding still gets you mistaken for furniture, and meowing breaks the trick in a sweet way. Risk: ears alone may not read at cat height, and Robin's mistake must look believable."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: a label that rewards stillness fits the Depot rules, and the tape bridge opens a new route. Risk: the moustache needs a clear wearer, and bridge placement may need fixed anchor points."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: pulling a strip is a natural cat action, and a robot obeying a stray arrow shows the Depot rule clearly. Risk: the waiting robot is a weak payoff for the other choice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: winding the key gives direct control of a blizzard, and the snowy chimney hat is a funny calm ending. Risk: particle count against 60 fps, and the payoff sits away from the cat."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: kitchen mischief beside Robin feels believable, and a floured nose is a warm reward. Risk: the dough trail needs costly deformation, and the idea is less distinctive than the others."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a drifting spoon boat and a sugar-cube crown worn by the cat are both dreamy outcomes. Risk: a towering cube cannot also fit as a crown, so the scale logic breaks."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a moving lump under a cushion is real cat comedy, and the toy mouse is a clear prize. Risk: a hidden cat is hard to read and steer, and the loaf branch has an unclear result."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: an abacus playground suits the dream of giant lost things. Risk: a bead pushing a pencil upright is an abstract chain with low delight and no clear reason to try it again."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: riding a lift with a HANDLE WITH CARE label uses the label rule. Risk: both outcomes are a cushion moving, so the choice feels flat and gives no clear reason to replay."
+    }
+  ]
+}

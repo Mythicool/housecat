@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:01:48.585Z",
+  "digest": "1a49fa8b2648b250e7536eeae015784072f26300dda53f45d69fb4d35ece88c6",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turning Depot label logic against a stamp, making it reject itself or stamp your back, is a cheap, iconic gag, though telegraphing the handle sensor without finicky swat aim is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Flipping a coaster under Robin's mug or onto its rim as a tiny hat is a cheap, tactile tabletop gag, though tuning gentle-versus-hard flip physics so both outcomes feel intentional is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Shifting weight on a cork raft to pull a giant spoon aboard or let it tow you in circles is a cheap kinetic toy, though preventing spoon-swing physics snags and sluggish drift is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a fly from either side to reveal Robin or close the blinds on a striped silhouette is cheap, readable slapstick, though it risks feeling like a simple two-state toggle after two tries."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Jumping onto a folding newspaper's crease for a tent or outer edge for a lap pancake is iconic cat mischief, though cheap procedural paper folding risks awkward clipping and hiding the cat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hiding under packing paper for a cat-shaped lump or hopping out for a pancake is a cute gag, though the passive wait-or-leave choice underuses Depot label play and risks stiff paper molding."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Kicking off a giant hair roller to get wrapped in tissue or unfurl a huge tail is a fun cat verb, though wrapping procedural tissue around a moving cat risks clipping, 60 fps strain, and stalled control."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Turning a giant prism to paint a wall or your own whiskers with rainbows has dreamy charm, though framing both a towering wall and front-facing whiskers cleanly at cat height is a major readability risk."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Picking RETURN for a gentle push or HOLD for a clear display cover offers a cute sight gag cheaply, though settling beside two labeled bins plays like a static two-button menu rather than a physical toy."
+    }
+  ]
+}

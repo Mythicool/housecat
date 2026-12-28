@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:52:02.629Z",
+  "digest": "d75276efb70d4e2a804a9ceaf764b22660cfdb7d293cf3547830e4ea1c5cf4b9",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a cat in a grocery bag, with alert ears or a rolled-out loaf, is instantly funny and cheap to build. Risk: Robin's spotting and reaction must read clearly at cat height, or the payoff falls flat."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: both outcomes are funny, and staring at the puddle beside Robin is a moment players will replay. Risk: tuning the slide physics and Robin's towel chase within the frame budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a clear choice between a traversal gain and a comic aftermath, using one cheap cloth prop. Risk: the squeeze-under branch feels weak, and the lonely-sock joke may land off camera."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: literal labels make Depot logic readable, and a cat posing as a parcel is cute. Risk: the machine moves the cat passively, so the choice can feel like a lever, not mischief."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a giant domino is a readable, cheap seesaw, and its two faces give a clear choice. Risk: rising versus lowering is a thin difference, and the spots-versus-blank rule may seem arbitrary."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: the polite empty box that waits is a good machine-obeys-labels joke. Risk: light versus shadow is hard to read at cat height, and both branches give a similar box."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: pouring sand that builds a drifting staircase is a striking dream image. Risk: a procedural sand pile is costly at 60 fps, and aiming left or right is a shallow choice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a tilting bell that becomes a tunnel, with a bobbing clapper, is a charming dream prop. Risk: a loaf that tilts toward shelf markings is obscure cause and effect, so the idea needs a rethink."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Hook: a PULL TO OPEN pun with spilling packing peanuts. Risk: the outcomes are muddled, carrying the cat 'around the ramp' is unclear, and the plunger prop is costly to explain."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:41:27.067Z",
+  "digest": "bbc1e3ba8e4c34ef4793d18915159920b16c9e4340510af9454600e374e9a795",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Gentle versus firm swats give two readable misattributions from Robin, and the spring boing is cheap procedural sound. Risk: Robin's search animations must clearly show the wall or the basket from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A tug or push folds the paper into a tent or spreads it flat, which is a tactile choice with a human reaction. Risk: the newspaper sits above cat height, and the cord and paper physics may cost frame time."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The huge twitching-ear silhouette on the wall is an instant laugh, and the effect is one light and one shadow. Risk: the choice is only a light toggle, so a second try may feel thin."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The traveling lump under the towel is a charming payoff for an aimed bat. Risk: the towel cloth costs frame time, and small aim errors could blur which outcome the player chose."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Flour arcs let the player draw in the air, so it is a toy worth replaying. Risk: the pull and push pivot controls are hard to read, and the flour particles could exceed the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Dust stars and a ceiling silhouette are cheap, dreamy payoffs with clear targets. Risk: both outcomes are static images, so the choice may feel decorative instead of playful."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant spinning top matches the dream's scale fantasy. Risk: the spinning camera can cause motion sickness, and the two destinations are vague and hard to predict before landing."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Being framed with your shadow as matching shipments is a witty image. Risk: the PAIR idea is abstract at cat height, and the carton slide gives weak physical feedback."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The UP and DOWN labels are very readable and the prototype is cheap. Risk: being higher or lower than a cart gives little delight or story, so few players would try it twice."
+    }
+  ]
+}

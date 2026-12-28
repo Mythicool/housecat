@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:35:55.493Z",
+  "digest": "d17c64d2aca1e1d97b025ce54553b6f09786aad4ae6083712a2a9f798aed4dfe",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Speed-driven leap-versus-creep turns an everyday bath mat into instant floor-level comedy with Robin's footwork, though procedural mat folding risks looking stiff or feeling overly binary."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Placing the HOLD suction cup on a parcel's side versus top creates a clever, deadpan crane choice with cheap rigid-body setup, though wearing the box overhead risks blinding the cat-height camera."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding bending whisk wires versus clinging upside down to the handle gives two active, toy-like dream traversals on cheap spring physics, though launch arcs and inverted angles risk awkward camera control."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Getting stamped FLUFFY or FLAT delivers hilarious silhouette comedy that nails the Depot premise, though triggering FLAT by standing still risks feeling accidental without crisp stamp telegraphing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Waving shirt sleeves or earning an accidental laundry tent feels authentically cat-like, though hanging clothes risk blocking Robin's reaction at cat height and complicating cheap cloth motion."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Burying a giant clock face in sand or leaving a cat-shaped outline is striking dream imagery, though convincing sand physics is costly at 60 fps and the flat outline reads poorly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Spinning a giant lost key or dangling from a ring fits The Under's prop scale well, though framing your face and selling the keychain gag rely on contrived camera swings rather than organic play."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Getting gift-wrapped by a twine machine is a cute sight gag, but letting it bow an unlabeled empty stool breaks Depot's label logic, weakens the second choice, and adds fiddly procedural twine animation."
+    },
+    {
+      "id": "H3",
+      "score": 3,
+      "reason": "Popping a tissue up for Robin is a cheap, recognizable household touch, but both branches deliver the exact same tiny gag with a passive wait option that barely reads at cat height or rewards replaying."
+    }
+  ]
+}

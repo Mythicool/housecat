@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumbs Under Investigation",
+    "pitch": "You follow a crumb trail to Robin's chair and swat the last crumb into view. Robin fetches a cloth and wipes a clean path around you. Leave it alone instead, and a hopeful ant marches past your nose."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord's Little Hill",
+    "pitch": "You step over a loose lamp cord, or duck beneath its raised loop. Step over and Robin lifts it out of your way; duck under and Robin watches you emerge wearing an extremely serious expression, then applauds your expedition."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Box Appointment",
+    "pitch": "You grab a tissue and pull it from the box, making another pop up like a visitor with impeccable timing. Leave the tissue standing instead, and Robin reaches for it; you can hide your face behind it until the last moment."
+  },
+  {
+    "id": "U1",
+    "title": "A Piece of Somewhere Else",
+    "pitch": "You jump onto a floating jigsaw piece and choose which end to land on. One end tips you toward a painted blue sky; the other tilts you toward a giant painted sheep, whose enormous eye seems to follow your drift."
+  },
+  {
+    "id": "U2",
+    "title": "The Top's Distinguished Passenger",
+    "pitch": "You swat a giant wooden top to set it turning, then jump onto its broad rim or stay on a nearby shelf. Riding it makes you circle with stately reluctance; watching from the shelf makes its painted face wink at you each revolution."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Thimble's Echo",
+    "pitch": "You float into a giant thimble and meow, or tap its rim with a paw. A meow returns as a tiny chorus that makes your ears swivel; a tap sends the thimble drifting away, leaving you suspended in its cat-shaped shadow."
+  },
+  {
+    "id": "D1",
+    "title": "Priority at the Loading Door",
+    "pitch": "You grab a hanging EXPRESS label or a HOLD label before approaching the automatic loading door. EXPRESS makes it whisk open with a flourish; HOLD makes it pause halfway, leaving you peering through a doorway perfectly sized for your face."
+  },
+  {
+    "id": "D2",
+    "title": "The Inspector's Spotlight",
+    "pitch": "You sit beneath the inspection lamp beside a parcel marked FRAGILE, or nudge its label toward yourself. Beside it, the beam examines the parcel while you lurk in shadow; wearing the label earns you a careful scan from nose to tail."
+  },
+  {
+    "id": "D3",
+    "title": "The Labelled Turntable",
+    "pitch": "You jump onto a small sorting turntable and swat either the FACE UP or THIS SIDE OUT label. FACE UP turns you toward the ceiling mirror; THIS SIDE OUT rotates you toward the window, where your reflection appears to supervise the shift."
+  }
+]

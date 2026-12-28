@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Boing at the Baseboard",
+    "pitch": "You crouch beside the spring doorstop and wait for Robin to pass. Swat early and it twangs while Robin is still looking; wait until Robin turns away and the sudden wobble makes them check their own heel."
+  },
+  {
+    "id": "H2",
+    "title": "The Pot Has Moved",
+    "pitch": "You hide behind an empty flowerpot as Robin waters nearby plants. Stay still and Robin walks past your twitching tail; push the pot forward with your head and Robin backs away from the apparently wandering pottery."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Glove's Day Off",
+    "pitch": "You grab a dish-drying glove by one finger and drag it across the kitchen floor. Pull gently and its other fingers wave at Robin; yank it sharply and the glove flips over to give you a limp high five."
+  },
+  {
+    "id": "U1",
+    "title": "Lid in Slow Motion",
+    "pitch": "You jump onto the raised lid of a giant music box and ride it downward through the thin air. Leap off early and it drifts back open; stay aboard and it closes softly, leaving your ears visible above the rim."
+  },
+  {
+    "id": "U2",
+    "title": "A Horseshoe's Bad Hair Day",
+    "pitch": "You swat a loose hairpin toward a floating magnetic horseshoe. Aim for one tip and the pin stands straight like a tiny antenna; send it between both tips and it sticks sideways, giving the horseshoe a ridiculous mustache."
+  },
+  {
+    "id": "U3",
+    "title": "The Feather Pillow's Escape",
+    "pitch": "You knead a giant floating pillow until one feather pokes through its seam. Grab the feather and you drift away clutching it; release it and the pillow slowly follows, nudging your bottom as though demanding its feather back."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Bedtime",
+    "pitch": "You loaf on a dock leveler marked KEEP FLAT, and it settles into a smooth bridge to the next platform. Stand and jump away before it finishes, and the obedient plate tips back up, politely presenting its empty bed."
+  },
+  {
+    "id": "D2",
+    "title": "Scan Me Again",
+    "pitch": "You rub against a barcode roller beneath a label reading TURN TO SCAN. Lean in and the roller spins a printed cat silhouette until it faces you; step back midway and it stops with the silhouette's legs pointing skyward."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Doorbell",
+    "pitch": "You sit beside a parcel bell labeled RING ONCE and watch the delivery hatch. Tap it once and the hatch opens with a waiting tray; tap twice and the tray retreats, then returns carrying the bell for you to try again."
+  }
+]

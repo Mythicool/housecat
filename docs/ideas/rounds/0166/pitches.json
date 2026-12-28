@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Doorstop's Encore",
+    "pitch": "You swat the spring doorstop and watch it wobble; if you hold it down, it stays quiet until you release your paw and sends a soft boing across the room. Robin peeks around the door, apparently expecting a much larger visitor."
+  },
+  {
+    "id": "H2",
+    "title": "A Pot for Two",
+    "pitch": "You curl inside an empty flowerpot while Robin waters nearby plants. Stay hidden and Robin eventually sets a saucer beside you like a tiny dinner place; poke your head out early and Robin offers you a gentle chin scratch instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Silent Handshake",
+    "pitch": "You find Robin's gardening glove on the sofa and knead its palm. Keep kneading and its fingers slowly curl around your paw; tug the cuff instead and the glove slides down beside you, giving Robin a surprise wave when they return."
+  },
+  {
+    "id": "U1",
+    "title": "The Lid That Waits",
+    "pitch": "You jump onto a giant music box lid floating above its base. Land near the hinge and it slowly closes, revealing your enormous reflection inside; land near the edge and it tips open, sending a sleeping dust bunny drifting past your nose."
+  },
+  {
+    "id": "U2",
+    "title": "North of the Teacup",
+    "pitch": "You grab one end of a floating magnetic horseshoe beside a giant teacup. Pull it toward the spoon and the spoon swings around to cradle you; push it away and the spoon slowly stands upright, saluting your retreat."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillowcase Comet",
+    "pitch": "You leap onto a giant floating pillowcase with one corner turned inside out. Grab that corner and pull, and the whole case slowly turns itself inside out around you; let go early and it unfurls behind you like a ridiculous cape."
+  },
+  {
+    "id": "D1",
+    "title": "A Level Welcome",
+    "pitch": "You swat either the HIGH or LOW label onto a dock leveler. HIGH raises its lip to meet a waiting parcel, which promptly rolls back and bumps the label; LOW lowers it into a ramp, letting the parcel glide past your paws."
+  },
+  {
+    "id": "D2",
+    "title": "Stripes on the Move",
+    "pitch": "You step onto a barcode roller and choose whether to swat a WIDE or NARROW label onto its housing. WIDE makes it stamp broad stripes on the paper beneath you; NARROW makes pinstripes, leaving your blank paw prints in between."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Pallet Jack",
+    "pitch": "You tug a PARK label onto a waiting pallet jack, and its forks settle beneath your loaf like a tiny throne. Swat the MOVE label on instead, and it rolls you gently to the next bay, where a lamp blinks in welcome."
+  }
+]

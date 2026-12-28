@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:02:16.689Z",
+  "digest": "8a6d92dde235b072e587a1bccb2c440c038270a783e871017597f6f9517835ec",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pouncing on a foot is a true cat moment, and both outcomes are funny and readable at floor height. Risk: the foot animation and timing window need tuning to feel fair."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A machine that politely obeys its label and gives in is the Depot's rule in its purest form, and rotation is cheap. Risk: a cat's facing direction may be hard to read on the arrow."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Ambush or be carried off are two charming outcomes from one hiding spot. Risk: Robin's folding, tossing and carrying animations are costly for a prototype."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Shadow play is distinctive, cheap to fake, and the shoulder-perch image is delightful. Risk: the shadow sizes defy real light, and the effect sits above cat eye level."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A parcel landing on your head is a good payoff. Risk: it copies H2's wait-or-swat structure, and the chute reversing goes against its own label."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Tying yourself into a floppy bow is a cute image and fits the giant lost-things dream. Risk: ribbon physics are expensive at 60 fps, and the choice is hard to read mid-drift."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being held aloft like a trophy is funny. Risk: the link between the DO NOT TIP label and the handle reaction is weak, so players may not see the cause."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Kneading is a natural cat action and the traveling dimple is cheap. Risk: both outcomes are nearly the same feather pop, so the choice feels flat."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A shutter that blinks like a giant eye is a striking dream image. Risk: it is abstract, it overlaps H3's shadow idea, and swatting a lever has a weak cause-and-effect."
+    }
+  ]
+}

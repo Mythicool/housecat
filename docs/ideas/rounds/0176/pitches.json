@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle's Secret Signal",
+    "pitch": "You jump for the door handle while Robin folds laundry. If you hang on, the latch clicks and Robin opens the door, revealing an empty hallway. If you let go quickly, the handle clatters and Robin peeks behind the curtain instead."
+  },
+  {
+    "id": "H2",
+    "title": "A Suitcase Full of Timing",
+    "pitch": "You hide inside Robin's open suitcase as a shirt descends. Swat it early and it lands across your head like a tiny stage curtain; wait until it settles, then pounce, and Robin watches a neatly folded shirt sprout a cat."
+  },
+  {
+    "id": "H3",
+    "title": "The Pastry Brush Parade",
+    "pitch": "You grab a silicone pastry brush from the kitchen counter and drag it past Robin. Pull it bristles down and it leaves a tidy stripe through spilled flour; carry it by the bristles instead, and its handle taps a surprisingly solemn march."
+  },
+  {
+    "id": "U1",
+    "title": "The Windmill's Slow Surprise",
+    "pitch": "You cling to a giant paper windmill and swat a blade. Release at the top and you drift through its turning shadow like a clock hand; release near the bottom and the blade gently follows you, making your shadow wear an enormous paper hat."
+  },
+  {
+    "id": "U2",
+    "title": "Bellows With Opinions",
+    "pitch": "You jump onto one end of a giant accordion floating in the dark. Land near its edge and the bellows open, drawing a loose feather toward you; land in the middle and they close, sending the feather sailing past your nose."
+  },
+  {
+    "id": "U3",
+    "title": "The Moon-Sized Bubble Wand",
+    "pitch": "You leap through the ring of a giant lost bubble wand floating in low gravity. Pass slowly and a huge bubble forms around you, distorting your face; dart through and it pinches off behind you, trapping your drifting tail's reflection instead."
+  },
+  {
+    "id": "D1",
+    "title": "Peanut Forecast",
+    "pitch": "You dig into a carton of packing peanuts beneath a chute marked KEEP DRY. Burrow deeply and the machine closes an umbrella over you; flick peanuts onto the belt instead, and it opens the umbrella upside down to catch their fluttering shower."
+  },
+  {
+    "id": "D2",
+    "title": "The Paddle's Patient Passenger",
+    "pitch": "You crouch beside a sorting paddle marked GENTLE TURN and wait for a carton. Swat the paddle before the carton arrives and it turns you sideways; wait and swat as the carton passes, and it turns the carton to face you like a shy visitor."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Printer's Long Story",
+    "pitch": "You paw a loose label at the mouth of a printer marked KEEP TOGETHER. Hold the strip down and the machine folds it into a compact parcel beside you; let it feed out and the machine loops it around both of you in one enormous paper belt."
+  }
+]

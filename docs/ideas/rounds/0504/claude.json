@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:20:25.031Z",
+  "digest": "9d3abc715d60da9198189feba338006abe44cd67604f2e6a1e823a8782e38870",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Height-based choice gives two funny audiences, a pigeon or Robin, and you would try both; risk is making procedural frost-rubbing readable and cheap."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Label logic pays off with a surprised cardboard face printed on the box; risk is that the flat neat-mark option feels like a dull non-choice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Release timing on a springy whisk gives a physical ride with a wobbling payoff; risk is tuning spring physics so it feels fair without becoming a skill test."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A gentle versus yanked drag gives believable mischief with a comic slipper result; risk is that slipper rotation reads poorly at cat height and cloth drag costs frames."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pea placement sets up a cute reveal with Robin; risk is that the two outcomes feel nearly identical because Robin simply finds the cat both times."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Label facing decides whether a long belt ride happens, which fits the Depot; risk is that the folded outcome is a dud that players try once only."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The giant stapler gives a strong dream image and a perch on its nose; risk is that jaws closing around the cat read as harm despite the slow motion."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Cheap particle crumbs make a pretty trail or ruff; risk is weak consequence, since neither outcome changes anything the player cares about."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Label direction controls the reel, which fits the Depot; risk is abstract, distant results where boxes gather or scatter with little delight at cat height."
+    }
+  ]
+}

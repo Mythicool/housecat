@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Mat Manners",
+    "pitch": "You knead the bath mat while Robin dries his hands. Knead beside his feet and he starts stepping over your invisible border; knead by the tub instead and he carefully tiptoes around the wrong side of the room."
+  },
+  {
+    "id": "H2",
+    "title": "The Rack's Apprentice",
+    "pitch": "You swat a dangling washcloth on the drying rack. Repeat the swat and Robin starts flicking it back whenever he passes; grab and hold it instead, and he drapes its other end over your head like a tiny curtain."
+  },
+  {
+    "id": "H3",
+    "title": "The Bookmark Bargain",
+    "pitch": "You drop Robin's ribbon bookmark onto the sofa. Drop it beside his book and he tucks it between the pages; drop it across his knee instead and he absentmindedly trails it along the floor for you to chase."
+  },
+  {
+    "id": "U1",
+    "title": "Whisker Spring",
+    "pitch": "You jump onto a giant springy whisk floating above a saucer. Land near its handle and the wires gently fling you into the saucer; land at the tip and the whisk folds around you, then slowly opens like a flower."
+  },
+  {
+    "id": "U2",
+    "title": "A Dune Between Seconds",
+    "pitch": "You swat the loose cork beside a broken hourglass. Push it into the crack and drifting sand piles into a tiny hill you can climb; bat it away instead and the sand streams past, giving you an extravagant sandy moustache."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Spectacle Case",
+    "pitch": "You hide inside a giant spectacle case drifting in low gravity. Stay near the hinge and it slowly closes around you, leaving your tail poking out; jump onto the lid instead and it tips open, displaying you like a treasured pair of glasses."
+  },
+  {
+    "id": "D1",
+    "title": "Stamp of Approval",
+    "pitch": "You swat a rubber stamp onto a parcel marked COPY. The sorting machine copies your swat, stamping the next box twice; jump onto the stamp handle instead and it copies your pause, holding its own stamp aloft like a salute."
+  },
+  {
+    "id": "D2",
+    "title": "The Cling Test",
+    "pitch": "You grab a suction cup stuck to a parcel marked HOLD and pull. If you release it quickly, the machine lets go of the parcel with a cheerful wobble; keep tugging and it hugs the box so tightly its flaps pop upright."
+  },
+  {
+    "id": "D3",
+    "title": "One More Fold",
+    "pitch": "You loaf on a folding arm beside a parcel marked FOLD. The machine folds a blanket over your back and waits; step off promptly and it stops, but stay put and it adds a second fold, leaving only your ears visible."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:31:35.140Z",
+  "digest": "dc9c1d3e930706c18e60fb38e4faf47262c3b109af561f626a02596919b34c40",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting a LIFT label onto either a crate or your own tray nails Depot's rule with a joyful cat-height payoff and cheap prototype, though making a conveyor read as startled procedurally is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Using cat weight to compress giant accordion bellows into either a feather sneeze or a vacuumed beard pairs tactile timing with procedural reed sound, risking muddy beard readability or feather cost at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a giant paper windmill blade or swatting its opposite reverses airflow to steer one clear feather at cat height, though catching a drifting feather from a moving perch risks finicky timing and camera sway."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Pulling a sorting paddle string versus riding passively into a tail-fluffing brush creates an adorable, cheap belt-height gag, but skipping Depot's label rule makes the passive branch risk feeling accidental."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Lounging visibly in an open suitcase or wriggling under a shirt delivers cozy, believable cat-height mischief with Robin, yet procedural cloth tucking and a readable moving lump risk looking stiff or passive."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Redirecting a FILL hopper with a label fits Depot well and getting showered in peanuts is playful, but watching an empty box fill falls flat and peanut piles risk obscuring view or straining 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Pulling a ribbon versus pushing a floating pincushion offers tactile dream-scale verbs, yet both choices just spill buttons into containers and the giant dome risks blocking cat-height sightlines."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Using a ringing timer to fake out Robin fits grounded kitchen mischief on a tiny audio budget, but the dishcloth payoff feels underbaked and counter-to-oven sightlines split awkwardly at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Hanging on a door handle versus swatting its latch has a cute hold-or-tap input, but the cape reveal feels arbitrary and procedural human dancing towering above cat height is costly and hard to read."
+    }
+  ]
+}

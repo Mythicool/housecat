@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:52:24.492Z",
+  "digest": "9f62b96fb76790271e59b5cb1309b32aa879752df3765a7f8a4c4444996e03f9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin kneeling to find you beside the slipper is a warm, readable payoff from one drag. Risk: the kneel-and-reach animation and sofa-gap framing must read clearly at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Picture labels make the Depot rule instantly readable, and the cushion and shelf endings are both charming. Risk: the sorter transit path may be costly or dull to watch."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The windblown hair versus your rippling cheek fur is a funny, believable fork. Risk: procedural hair and fur motion may strain the 60 fps budget, and the fan aim needs clear feedback."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A seesaw of spectacles with your magnified face is a distinctive dream image built from one jump. Risk: the lookout payoff is vague, and lens distortion must stay cheap."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A cat wearing a sock on one ear is a strong image. Risk: both branches end with a sock on the cat, so the choice feels thin and the drawer interior is hard to frame."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Emerging underneath a parcel is a good gag that fits label-obeying machines. Risk: the cat is hidden in the chute, so the consequence is unseen until the very end."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Flying on a bobbin and ending with a ribbon moustache feels whimsical. Risk: ribbon physics is costly at 60 fps, and drifting backward reads as a fail state."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding an eraser backward and staring at your own tail is a mild joke. Risk: forward and backward rides look too alike, so the choice lacks a payoff worth a second try."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A ramp that loads or presents the cat is clear and cheap. Risk: up versus down is a flat choice, and an empty warehouse gives a weak reward."
+    }
+  ]
+}

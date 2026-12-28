@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:29:55.427Z",
+  "digest": "c672069b87b123d892200b8398cf62217eead0d355814b3eb879bb9b6c0d2daa",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Letting go early versus walking on gives two delightful results, a tail for the cat or a crown for Robin; the biggest risk is a cheap, stable tinsel rope that loops a chair at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Labels give clear rules with two funny results, pillows around the cat or a pillow left on its head; the risk is a fiddly tape step and label text that is hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A robe that slides down over the cat is believable and funny; the risk is that landing in the middle versus the edge is hard to judge, and the cloth sim may cost too much."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A bow between the ears is a strong photo moment that fits the Depot; the risk is that RETURN only means something after GIFT, so the choice is a sequence, not a split."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A clean fur stripe versus a feathered sticky roller is believable mischief; the risk is that the feathers need a setup and both outcomes feel quieter than the other household ideas."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The image of a solemn spoonful is charming and cheap to float; the risk is that both choices are just drifting, so the two consequences feel too alike to try twice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A cosy bob in a thimble and a slow tumble out of it are cheap and gentle; the risk is that staying versus leaving is barely a choice and gives little surprise."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "An extravagant gate versus a polite tail swing is readable and very cheap; the risk is a small payoff, because walking through a gate is a weak moment to repeat."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a turning safety pin past giant buttons sets a dreamy mood; the risk is that hinge versus tip is unclear and showing your tail first is a weak reward."
+    }
+  ]
+}

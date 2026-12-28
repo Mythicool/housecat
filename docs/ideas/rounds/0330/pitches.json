@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Crumb Stakeout",
+    "pitch": "You crouch beside a crumb trail and wait for Robin to sweep it up, then swat the last crumb onto the dustpan. Robin salutes your tiny contribution. Pounce early instead, and the crumbs scatter around your paws like a biscuit halo."
+  },
+  {
+    "id": "H2",
+    "title": "An Audience for the Lampshade",
+    "pitch": "You paw a slack lamp cord beneath a side table, where you can see the shade above. One gentle tug swivels its light onto Robin's slippers; leave it alone and Robin walks past in darkness, then returns carrying both slippers like rescued passengers."
+  },
+  {
+    "id": "H3",
+    "title": "The Plant Pot Lookout",
+    "pitch": "You hide behind a broad houseplant and wait for Robin to pass, then poke a paw through the leaves. Robin jumps and bows to the plant. Show yourself early instead, and Robin offers the leaves a solemn handshake while you watch."
+  },
+  {
+    "id": "U1",
+    "title": "The Piece That Fits Nobody",
+    "pitch": "You jump onto a giant jigsaw piece drifting beside a half-finished picture. Land on its tab and it floats into a gap, leaving your tail as the missing horizon; land on its hollow edge and it turns away, framing your face instead."
+  },
+  {
+    "id": "U2",
+    "title": "A Top for Two Tempos",
+    "pitch": "You swat a huge wooden top suspended above a floating rug. Strike its tip and it spins upright, making the rug slowly wind around it; strike its side and it tumbles end over end, rolling the rug into a drifting cat-sized tunnel."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Thesaurus",
+    "pitch": "You leap onto a giant open thesaurus whose pages drift upward one at a time. Loaf on one page and it carries you gently toward the ceiling; swat another loose and it folds around you, floating off like an enormous paper taco."
+  },
+  {
+    "id": "D1",
+    "title": "The Door Awaits Your Entrance",
+    "pitch": "You crouch beside an automatic loading door under a parcel label marked ARRIVING. Step through and the door opens with a grand, leisurely flourish; flip the label to DEPARTING with a paw first, and it opens just wide enough to usher you out."
+  },
+  {
+    "id": "D2",
+    "title": "Inspection by Limelight",
+    "pitch": "You wait beneath an inspection lamp until its beam reaches your parcel label. Show the label marked FRONT and the lamp illuminates your face; swat it around to BACK and the lamp follows your retreating tail, leaving your face mysteriously uninspected."
+  },
+  {
+    "id": "D3",
+    "title": "The Pallet Jack's Polite Escort",
+    "pitch": "You jump onto an idle pallet jack beside two loose labels. Paw NEAR onto its handle and it rolls you a whisker-length to a waiting box; choose FAR and it takes a tiny looping tour before returning you to the same box."
+  }
+]

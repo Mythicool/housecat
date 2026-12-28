@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:46:45.824Z",
+  "digest": "7c11f71949ecf2b417c8b87c6ab4b46b132e5ea56054221eb96804113da2f2b4",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Grabbing the giant wind-up mouse's key to spin or tail to be towed creates two distinct, replayable low-gravity rides, though clean grab-zone targeting and spin-camera comfort will need tight tuning."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Batting the sticky lint roller toward Robin for a fur stripe or under the sofa for a lost bow nails floor-level comedy, though keeping the rebound physical and Robin's reaction readable without text is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Picking WIDE for a grand bow or NARROW for a squeeze and tail salute gives Depot labels instant cat-height comedy, though it risks feeling like a one-joke gate without tactile squeeze resistance."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Taking DUST or POLISH through a grooming arch adds cozy tactile charm and a glossy stripe you keep afterward, though the payoff stays mostly cosmetic unless other Depot machines react to your fresh coat."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Threading a giant safety pin for a drifting dust halo or bouncing on its nodding clasp packs two crisp toys into one Under prop, though clasp landing precision and the dust ring's visual cue could feel fiddly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Wobbling the tin or nudging its lid to spin and reveal a toy mouse offers snappy slapstick and metallic audio, though splitting table and floor framing hurts readability and requires resetting the lid."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Flipping a hand mirror to make Robin chase reflected light is a clever role-reversal gag, but tracking ceiling glare and matching a tiny hair-clip flower read poorly at cat height with procedural art."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Turning a giant thimble into a glitter planetarium has lovely Under mood, but swatting inside a hollow cylinder risks cramped camera occlusion and the drifting 'unimpressed cloud' branch reads flat."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Loafing on a scale to spoof its SINGLE or PAIR icon is a cute label joke, but a static screen swap offers little physicality or replay draw and frames awkwardly at cat height."
+    }
+  ]
+}

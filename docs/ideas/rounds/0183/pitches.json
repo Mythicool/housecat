@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Kitchen Curling Match",
+    "pitch": "You swat an ice cube from Robin's tray across the kitchen floor. Aim at the chair and it slides underneath, making Robin kneel to retrieve it; aim at Robin's slipper and the cube comes back with an indignant little kick."
+  },
+  {
+    "id": "H2",
+    "title": "Knock Before Escaping",
+    "pitch": "You jump at a bedroom door handle while Robin stands on the other side. Tug it down and the door swings open, revealing Robin mid-stretch; pat the handle without pulling and Robin opens it cautiously, presenting you with a baffled face."
+  },
+  {
+    "id": "H3",
+    "title": "The Kneading Critic",
+    "pitch": "You knead Robin's oven timer cushion on the sofa. Settle on its soft center and Robin gently pats your cheeks like you are the cushion; knead its lumpy edge and Robin offers you the real cushion instead."
+  },
+  {
+    "id": "U1",
+    "title": "The Domino's Little Passenger",
+    "pitch": "You leap onto a floating domino balanced above two cushions: one striped, one spotted. Land near the stripes and it tips you onto matching stripes; land near the spots and you drift down spotted, with the domino bowing behind you."
+  },
+  {
+    "id": "U2",
+    "title": "A Breeze With Two Destinations",
+    "pitch": "You perch between a giant paper windmill and two visible landings: a soft feather nest and a floppy hat. Swat one blade left and its breeze carries you into the nest; swat right and you float into the hat, ears poking through."
+  },
+  {
+    "id": "U3",
+    "title": "The Yo-Yo Takes a Turn",
+    "pitch": "You grab the string of a giant floating yo-yo. Cling close to its rim and it rolls slowly around you like an enormous wheel; grab the dangling end instead and you bob up and down beneath it, becoming the yo-yo yourself."
+  },
+  {
+    "id": "D1",
+    "title": "Night Shift Shadow Play",
+    "pitch": "You swat a loading bay light's dangling label toward either OPEN or CLOSED. OPEN makes the lamp illuminate you and a conveyor presents an empty box; CLOSED dims the bay and a machine parks a tiny parcel beside you for company."
+  },
+  {
+    "id": "D2",
+    "title": "Loose Fill, Loose Cat",
+    "pitch": "You jump into a shallow bin of packing peanuts beneath a label reading FILL. Stay curled up and the machine pours peanuts around you until only your ears show; leap out and it fills an empty box while you watch from the rim."
+  },
+  {
+    "id": "D3",
+    "title": "The Ribbon's Favorite Parcel",
+    "pitch": "You paw a ribbon dispenser's label toward WRAP or RELEASE. Choose WRAP and a loose ribbon loops around your loaf as the dispenser treats you like a present; choose RELEASE and it decorates an empty carton while you chase the trailing end."
+  }
+]

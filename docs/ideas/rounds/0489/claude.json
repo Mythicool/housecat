@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:50:26.588Z",
+  "digest": "f2b374a26c39311d3caf3c06c50cc38312614c95d1a6d4039fb7f602460d6996",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A seesaw choice gives a crown or a tail, and both are instantly legible and funny. Risk: hundreds of flocking clips could strain 60 fps, and the crown must clearly attach to the cat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin's folded-sock substitute is believable and charming, and the spinning coaster rewards restraint. Risk: tabletop props are small, so readability depends on camera framing."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Popping out like a cork is a joyful verb, and the pursuing funnel invites replay. Risk: a funnel trying to swallow the cat may read as a threat, and the camera inside it gets cramped."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The leaf hairdo is a great silly image, and the watering-can payoff adds Robin into the joke. Risk: the second outcome needs Robin to pathfind to the pot, which the player may miss."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A squeaky strip hug is a cute, label-literal pun at true cat height. Risk: a curtain obeying a carried label strains the machine logic, and strip cloth simulation costs frames."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A frozen pointer against a frantic metronome is cheap and clear. Risk: the dial sits above cat eye level, and the payoff is small, so a second try feels optional."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Peekaboo paws versus a waving tail are cute and believable. Risk: Robin's response is undefined, so the choice changes a pose more than a consequence."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A looping, tangled train is a fun dream image. Risk: grabbing and tugging stretches existing cat actions, chain physics is fragile, and the two outcomes feel too alike."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A creeping WALK SLOW parcel has potential. Risk: the roller, label and scanner links are muddled, so cause and effect would confuse the player at cat height."
+    }
+  ]
+}

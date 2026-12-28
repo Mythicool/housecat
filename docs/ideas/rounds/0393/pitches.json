@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "A Cube for the Supervisor",
+    "pitch": "You swat a loose ice cube from the tray onto the kitchen floor, where it spins under Robin's watchful gaze. Leave it alone and she fetches a towel; bat it toward her slipper and she lifts one foot like a startled flamingo."
+  },
+  {
+    "id": "H2",
+    "title": "The Handle's Mysterious Assistant",
+    "pitch": "You jump for the bedroom door handle while Robin approaches down the hall. Hang on and the latch clicks, making her pause with her hand raised; drop away before she arrives and she opens the door to find you sitting innocently beneath it."
+  },
+  {
+    "id": "H3",
+    "title": "The Dishwasher Committee",
+    "pitch": "You climb into the open dishwasher and loaf among the empty plate racks while Robin unloads. Stay perfectly still and she stacks bowls around you like a tiny audience; hop out and she discovers one muddy paw print on a clean plate."
+  },
+  {
+    "id": "U1",
+    "title": "The Double-Six Landing",
+    "pitch": "You jump onto a giant floating domino and land beside its raised dots. Stay still and it slowly levels beneath you; scramble to one end and it tips, sending you drifting past the other dots like a cat inspecting enormous black stepping stones."
+  },
+  {
+    "id": "U2",
+    "title": "A Breeze for the Blades",
+    "pitch": "You swat one blade of a giant paper windmill and drift backward as it turns. Keep your paws still and the blade carries you gently upward; swat again and the windmill reverses, presenting the same blade as if it has come back for an argument."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Mitten's Thumb",
+    "pitch": "You crawl into the thumb of a giant floating mitten and curl up. Stay perfectly still and the mitten drifts along with its thumb pointing proudly upward; wriggle out through the cuff and it slowly turns inside out behind you."
+  },
+  {
+    "id": "D1",
+    "title": "Green Means Cat",
+    "pitch": "You drag an existing HOLD label onto a box beneath the loading bay light, then sit beside it. Stay still and the light remains red while the box waits; peel the label off and the light turns green, releasing the box down the slide."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut Weather",
+    "pitch": "You jump into a shallow carton of packing peanuts as a machine labels it for dispatch. Stay still and the carton closes around your ears; kick through the peanuts and the lid bounces shut on a fluffy white mound with your tail sticking out."
+  },
+  {
+    "id": "D3",
+    "title": "The Tape Measure Receptionist",
+    "pitch": "You grab the loose end of a retractable tape measure beside a parcel scanner. Pull it across the scanner and the machine prints an absurdly long label for you; let go early and the tape zips home, leaving you with a label barely wider than one paw."
+  }
+]

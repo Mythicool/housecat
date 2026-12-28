@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Doorstop's Encore",
+    "pitch": "You swat the spring doorstop toward the door or the wall. One way, its wobble nudges the door shut on Robin's approaching sock; the other, it nudges the door open, revealing Robin frozen mid-step like a statue."
+  },
+  {
+    "id": "H2",
+    "title": "Pot Seat",
+    "pitch": "You jump into the empty flowerpot or push it onto its side first. Upright, it hides everything except your ears; sideways, it rolls a short distance and leaves you sitting in the saucer, looking freshly planted."
+  },
+  {
+    "id": "H3",
+    "title": "The Dish Towel Flag",
+    "pitch": "You grab a dish towel hanging from an oven handle and pull left or right. One end slips free and drapes over Robin's foot; the other catches, leaving the towel stretched across the handle like your own crooked flag."
+  },
+  {
+    "id": "U1",
+    "title": "A Lid Full of Falling Stars",
+    "pitch": "You jump onto either edge of a giant music box lid floating ajar. One edge tips a handful of loose star-shaped sequins into a slow orbit around you; the other tips them inside, where they drift past your face."
+  },
+  {
+    "id": "U2",
+    "title": "Horseshoe with Company",
+    "pitch": "You swat a floating magnetic horseshoe toward a giant paper clip or a tin button. The clip clings across its tips like an enormous grin; the button sticks to one end, giving the horseshoe a wonderfully lopsided face."
+  },
+  {
+    "id": "U3",
+    "title": "The Button's Bubble",
+    "pitch": "You jump through either hole of a giant floating button tangled in a soap bubble. Through one, you emerge wearing the bubble like a wobbling hat; through the other, you send it drifting away with the button inside."
+  },
+  {
+    "id": "D1",
+    "title": "A Dock for One",
+    "pitch": "You step onto either end of a dock leveler marked KEEP LEVEL. The warehouse raises the low end to straighten you, leaving a tiny parcel perched on edge; choose the other end and the parcel settles flat while you ride up."
+  },
+  {
+    "id": "D2",
+    "title": "Barcode Bath",
+    "pitch": "You rub against the barcode roller from either side. It reads your stripes as a parcel label and turns a nearby brush toward you; approach from the other side and the brush politely sweeps your discarded fur instead."
+  },
+  {
+    "id": "D3",
+    "title": "Return to Lap",
+    "pitch": "You swat a RETURN label onto either a small cushion or your own flank. The warehouse slides the labeled cushion onto a waiting chair; label yourself and the same conveyor delivers you there, where the cushion is already waiting."
+  }
+]

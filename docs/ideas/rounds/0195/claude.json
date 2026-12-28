@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:36:05.660Z",
+  "digest": "5476c6540e29f280b3eae6f37edb906aab3dd8622546798ecfe586fb941e0568",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Both outcomes land: ears peeking from a shirt tent, or the shirt flopping onto Robin's head. Biggest risk is cloth drape and head-landing reading cleanly without costly cloth simulation."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The machine solemnly rotating its label to point at your ears is the Depot's rule made visible and funny. Risk is keeping the arrow legible at cat height while the hand truck moves."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Riding a wobbly slipper lap versus sending it under the sofa gives a clear, silly choice. Risk is the timing of grabbing a moving slipper, plus Robin's hop animation cost."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The spoon serving the saucer to you is a lovely dream-logic reversal. Risk is that scrambling toward the handle has no clear cause and effect, so players may not predict or repeat it."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a label to change how the chute treats you teaches the Depot rule cheaply. Risk is lopsided choice: the brisk slide with a paper puff may beat the slow cradle every time."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A spinning lid is a cheap toy, and the paw resting on top is a sweet reveal. Risk is a thin payoff: the still option leans on Robin's put-away animation and a reaction that is easy to miss."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "An eyelid-like shutter and a huge upside-down reflection give strong dream imagery. Risks are an unclear shutter read at cat height and the frame cost of rendering the lens reflection."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Wearing a DO NOT STACK label is a cute idea, but placing the box beside you versus on a platform is a weak contrast. Risk is that players cannot see what their swat actually changed."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A ribbon belting a giant spool is mildly pretty, but both outcomes are low-stakes and the title promises a measuring tape. Risk is a muddled premise and a choice nobody would try twice."
+    }
+  ]
+}

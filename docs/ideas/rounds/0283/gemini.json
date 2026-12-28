@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:44:02.277Z",
+  "digest": "8838472019f4d39ea41b6eb7cb960beb3f5fcb43e0059dd3f9e7652630bb0ac4",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Spoofing a literal scanner with a loose map arrow delivers two funny, cheap-to-build payoffs (HOME versus giant bow), though readability risks relying on tiny chute text."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning cat loafing into a timing play under a postmark press gives great contrasting payoffs (HOLD pause versus empty box leaving), though the descending press risks reading as a crushing hazard."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pop-up tissue physics create two instant, cat-height slapstick payoffs (nose sticker versus Robin-triggered chin bib), though the biggest risk is feeling like a one-off gag without ongoing play."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Peeling a backing strip over your back to flip FORWARD into RETURN is a tactile, on-theme reversal tool, though procedural strip draping risks clipping and the passive ride feels plain."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Peeling a flat chalk line into a floating fish ride is an enchanting dream-logic hook, though procedural ribbon physics are costly at 60 fps and leaving the drawing flat lacks a replayable payoff."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting a dangling wrist loop to spin an umbrella handle onto Robin's sleeve is sharp household mischief, though sleeve-hook timing is fiddly at cat height and the empty-stand wait falls flat."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Giant abacus beads offer cheap 1D rail physics and tactile collisions, though pushing off a bead yet riding its rebound feels physically muddled and the passive whisker-tickle is too faint to read."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A giant stapler's shadowed jaw clearly telegraphs a spring-loaded launch toward a paperclip, though it plays like a generic jump pad with a non-event passive choice and mild pinch-hazard baggage."
+    },
+    {
+      "id": "H3",
+      "score": 3,
+      "reason": "Supervising or tapping a kitchen salad spinner fits domestic life cheaply, though both choices produce the same whirling result and Robin's raised eyebrow sits far above readable cat height."
+    }
+  ]
+}

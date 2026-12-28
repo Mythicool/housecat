@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Coat Inspection",
+    "pitch": "As Robin pauses to hang her snowy coat, you jump onto the bench and brush its hem. A tiny drift lands on her shoe, and she looks down at you. Brush the other side and it lands on your own paws."
+  },
+  {
+    "id": "H2",
+    "title": "Window Witness",
+    "pitch": "You crouch beneath a fly on the window while Robin pauses with her tea. Swat the glass and the fly hops onto her mug; wait, and it lands on your nose. Robin watches you go cross-eyed trying to inspect it."
+  },
+  {
+    "id": "H3",
+    "title": "The Warm Seat Ceremony",
+    "pitch": "When Robin stands to answer the door, you circle her still-warm chair and loaf in its middle. She returns and perches on the edge beside you. Settle on the edge instead, and she sits in the middle, gently squashing your dignity."
+  },
+  {
+    "id": "U1",
+    "title": "North Has Company",
+    "pitch": "You leap onto a loose compass needle floating above a giant dial. Land near its tip and it swings you past a huge painted N; land near its middle and it barely turns, leaving you staring at your reflection in the glass."
+  },
+  {
+    "id": "U2",
+    "title": "The Upside-Down Explorer",
+    "pitch": "You push off a giant glass prism and drift past a floating marble. Peer through the broad face and the marble appears upside down above you; peer through the narrow face and it splits into two, both apparently following your paws."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Keyhole",
+    "pitch": "You float toward a giant lost key with a round bow. Pass through its opening and your tail catches a dangling tag that waves behind you; land on the teeth instead and the key slowly rolls, presenting its other side like a reclining portrait."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Passenger",
+    "pitch": "You jump onto a stack of empty pallets beside a label dispenser. Paw the label marked FLOOR onto the top pallet and a machine lowers you to the floor; choose SHELF and it lifts you to a shelf, where you meet another equally puzzled cat-shaped parcel."
+  },
+  {
+    "id": "D2",
+    "title": "Paperwork Nest",
+    "pitch": "You burrow into crumpled packing paper beside two label pads. Push the bundle onto FLATTEN and a press gently spreads the paper around your loaf; push it onto FLUFF and an air jet puffs it up, leaving only your ears visible."
+  },
+  {
+    "id": "D3",
+    "title": "The Rotating Department",
+    "pitch": "You grab a loose label and drop it on a small turntable. Choose FACE FORWARD and the machine turns you toward the loading bay; choose FACE WALL and it turns you toward the wall, where your shadow makes an impressively official silhouette."
+  }
+]

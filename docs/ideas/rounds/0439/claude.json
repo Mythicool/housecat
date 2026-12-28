@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:16:09.887Z",
+  "digest": "a785fe301b61f35b05df7a4f16554f0431cd836b6f986cb1d85dafa444f67840",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Being sorted like a parcel shows the label rule at cat height, and both endings are funny. Risk: players must read which paddle face the label landed on before the paddle moves."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hiding with ears showing while Robin searches is believable and worth a second try. Risk: Robin's search needs convincing pathing and looking animations, which cost the most here."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Rocking or loafing on a giant globe is a clear, tactile choice with calm and busy results. Risk: glitter particles inside a refractive dome could break the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The literal BOW pun gives two charming results from one label. Risk: the hidden-label outcome needs the player to understand the label rule, and a bowing machine may read as random."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A chair with a glittery tail is a good payoff. Risk: leaving the garland is a weak option, and tinsel physics on a moving chair is fiddly to make cheap and readable."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Peekaboo with a painted mouse is sweet and cheap to build. Risk: both outcomes reveal the same mouse, so the choice feels thin and the detail may be small on screen."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Squeezing giant bellows with cat weight is a pleasing, physical moment. Risk: drifting past is a non-choice, so the second outcome gives no reason to replay."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Catching a paper moon in a pin has dream logic. Risk: grabbing and turning a pin does not fit existing cat actions, and the cause and effect is hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "A stern forklift portrait is a mild joke. Risk: both outcomes are only slight changes in which way the cat faces, so the choice has little visible consequence."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:35:45.890Z",
+  "digest": "0c1c594fe65b5a4eecd74338365539dddf66725f245de6ea25446c9f187fcdab",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Turning a tipped grocery bag into a rustling walking tunnel or a pounced crinkly nest is peak cheap cat comedy, though bag-interior visibility and snag-free steering are the main risks."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Wedging giant hairpin prongs open to catch a grinning cushion or riding the closed tip uses cat scale brilliantly, though keeping the drifting-cushion catch window generous is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Opening a VENTILATE locker for a cheek-flapping fan gag that blocks a conveyor nails Depot's charm, though the closed-door branch needs an active box interaction so it feels as rewarding."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Flattening a giant snowflake arm into an eyebrow-ringed ramp or drifting from its center is cheap and charming, though landing zones may be hard to read mid-jump at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Pulling stretch wrap from a SPREAD OUT turntable into a bridge or riding it to skirt the box is a fresh Depot gag, though readable clear film and billowing deformation risk 60 fps visual clutter."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Pulling a wool scarf into a hammock-bridge Robin discovers—or batting its hanging tassel—fits household mischief well, though walkable cloth physics can feel janky and the tassel option is thin."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting an oven timer against a mug to summon Robin to an empty plate is a hilarious prank, though winding a dial via collision is fiddly to read and the silent roll-back choice lacks a real payoff."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a giant sundial needle to stretch a walkable shadow picnic blanket over a floating crumb is poetic, though 3D shadow alignment is tough to read at cat height and the sunlight branch lacks payoff."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Riding a delivery tote as an ADD HANDLE loop frames your face is an adorable lift gag, though having the alternate branch scoop your tail's shadow breaks Depot's literal-machine logic and reads like a glitch."
+    }
+  ]
+}

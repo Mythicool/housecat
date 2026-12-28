@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:43:27.039Z",
+  "digest": "44e752f8681566bd17e46cffddf57041fe92ffb21d1986310ef619a113d31320",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A sunbeam that sends Robin hunting the ceiling is believable and readable cat mischief. Risk: the mirror angle can feel fiddly, so the beam should snap to a few clear landing spots."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Weighing yourself into a printed LIGHT or HEAVY label is a pure Depot rule with funny payoffs. Risk: players may not notice that shifting weight mid-measure matters without a clear needle wobble."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Fooling the counter into two parcels and getting a cushion sandwich is clever and worth trying twice. Risk: the hop-off-halfway rule is hidden unless the counter display shows the count clearly."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Aiming and riding a giant wind-up mouse gives a strong, cheap dream moment. Risk: the floating-and-winding motion is awkward at cat height and may read poorly next to the huge toy."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A huffy accordion note on each puff is charming and cheap in procedural sound. Risk: the choice is only left end or right end, so a second try shows little new."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swapping IN and OUT labels directly shows that the machines obey labels. Risk: the OUT payoff of an empty night shift is flat, so this choice gives little reason to try it."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pulling a doorstop to shut Robin's door is grounded, cheap mischief. Risk: the leave-it option exposes your hiding place, which feels close to a failure state rather than a fun choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Plates that lean like sleepy dominoes and then settle are a cute counter gag. Risk: leaning dishes suggest breakage, which clashes with no harm, and the effect is hard to read from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a freed sailboat through blanket drifts is a lovely image. Risk: the difference between sail-only and full hull is unclear, and deforming blanket digs strain the 60 fps budget."
+    }
+  ]
+}

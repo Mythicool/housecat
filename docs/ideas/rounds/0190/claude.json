@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:26:21.842Z",
+  "digest": "d1bb5085bb46b0b9ecf0d38758eea085467a04aa86f916550e8f82fa2aafa49f",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a sliding cube pulls Robin into a tiptoe chase, and the puddle is a funny payoff. Risk: Robin's tiptoeing must never look like slipping, or it reads as harm."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the cat poses on a turntable marked DISPLAY, which is cheap to build and clearly follows the label logic. Risk: the box branch is a flat joke that players will try only once."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: Robin refills the tuft, so the cat and Robin form a believable loop that invites a repeat pull. Risk: the branch where the cat leaves the box alone has no visible result."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the cup obeys the label literally and collects itself, a clear Depot joke. Risk: players at cat height may not see which surface holds the label before the cup reacts."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the cat turns into a lump inside the pillowcase, or floats through it, both strong dream images. Risk: cloth deformation can cost too much frame time, and the inside-out state may be hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: sand that rises into a golden beard is a lovely image. Risk: the particle cost hurts the 60 fps budget, and the two halves feel like two visual effects more than a real choice."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the cat's swat changes how Robin hangs the laundry, a consequence that lasts. Risk: it is not believable that Robin clips socks at cat height on purpose."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: the light learns a habit that outlasts the parcel, a clever delayed result. Risk: a flashing light is a weak spectacle, and the cause is hard to connect to the effect."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a domino with a smug personality. Risk: procedural art cannot easily show a pleased expression, and the bare-bottom gag is weak and hard to read."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:45:38.851Z",
+  "digest": "9f5eb23c67f0b05d3af394ed22a6bc49cb7eaad367201870fc51f5c3313bcf71",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: an iconic cat act with two clear, funny outcomes and a warm Robin reaction worth trying twice. Risk: packing animation around a variable cat pose is costly to make and to read."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the cat rides its own choice, a calm ferry or a slow somersault, so the result reads at cat height. Risk: the tumble can confuse the camera and controls and may break the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: the tinsel moustache is a strong, believable comic payoff. Risk: Robin's face sits above cat height, and strand physics is fiddly to make cheap and readable."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: cheap tactile percussion with a soft press versus a hard swat and a nice tick sound. Risk: low stakes and a weak second outcome, and a cooling rack on the floor feels staged."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a procedural accordion wheeze is a lovely sound toy for a dream space. Risk: the link from landing spot to the stool drifting backwards is abstract and hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: ears poking out of a taped box is cute and obeys the label. Risk: both outcomes look alike, and sealing the cat in a box can read as being trapped."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: squeaky pillows versus a curtain of tags gives two textures. Risk: a plain left/right fork is the least distinctive idea, so the choice feels like a menu, not mischief."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a stately bow from a giant pin has dreamlike charm. Risk: the push/pull mapping and the pincushion tilt are vague, and a pin reads as sharp despite the safe framing."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Hook: using the meow as an input fits the cat well. Risk: a raised flag and a waved flag are nearly the same, so the choice has no visible stakes and little reason to retry."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cube That Got Away",
+    "pitch": "You swat an ice cube from a tray onto the kitchen floor and choose whether to chase or wait. If you chase, it skitters between Robin's feet; if you wait, she nudges it toward you with a sock."
+  },
+  {
+    "id": "H2",
+    "title": "The Handle Watch",
+    "pitch": "You crouch beside a closed door, watching its handle dip as Robin approaches. Pounce when it moves and she opens the door to find you standing guard; stay hidden and she walks through before you spring after her."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Meeting",
+    "pitch": "You grab an oven mitt dangling from a kitchen hook and choose whether to tug or let go. Tug and it lands over your head like a floppy hat; release it and it swings back to pat Robin's arm."
+  },
+  {
+    "id": "U1",
+    "title": "The Domino's Other Face",
+    "pitch": "You jump onto one end of a giant floating domino and choose which way to push off. Kick toward its spotted face and it flips to reveal a blank underside; kick away and it drifts upright beside you like a solemn chaperone."
+  },
+  {
+    "id": "U2",
+    "title": "A Windmill Takes a Bow",
+    "pitch": "You float beside a giant paper windmill and swat either a blade tip or its hub. The tip sends the blades spinning around your drifting body; the hub tips the whole windmill forward in an exaggerated bow."
+  },
+  {
+    "id": "U3",
+    "title": "The Teacup's Slow Somersault",
+    "pitch": "You grab the rim of a giant floating teacup and pull yourself toward its handle or its base. Pull toward the handle and the cup slowly somersaults around you; pull toward the base and you pop inside, peeking over the rim."
+  },
+  {
+    "id": "D1",
+    "title": "Bay Light's Night Vision",
+    "pitch": "You jump beneath a loading bay light and paw either its DAY or NIGHT label. DAY makes the lamp snap on and a conveyor present you with a sun visor; NIGHT dims it and delivers a tiny blanket."
+  },
+  {
+    "id": "D2",
+    "title": "Peanuts for the Passenger",
+    "pitch": "You crouch in an open carton and swat its MORE or LESS label while packing peanuts tumble from a chute. MORE buries everything but your ears; LESS stops the flow and leaves one peanut perched on your nose."
+  },
+  {
+    "id": "D3",
+    "title": "The Bow Department",
+    "pitch": "You loaf beneath a ribbon dispenser and tap its FLAT or CURLY label. The machine drapes a straight ribbon across your back for FLAT; CURLY sends a springy loop bouncing around you before it settles like a ridiculous collar."
+  }
+]

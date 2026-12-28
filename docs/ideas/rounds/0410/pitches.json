@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Bag That Learned to Applaud",
+    "pitch": "You swat a paper grocery bag's handles while Robin folds laundry. Robin copies the rustling as applause, then applauds every time you sit. Leave the handles alone and Robin quietly folds a shirt over the bag, making a snug hiding spot."
+  },
+  {
+    "id": "H2",
+    "title": "The Tissue Box Tutor",
+    "pitch": "You pull one tissue from the box and Robin absently tucks it back, leaving a little white flag. Pull again and Robin keeps rebuilding your flag. Curl up beside the untouched box instead, and Robin offers you the warm spot on the sofa."
+  },
+  {
+    "id": "H3",
+    "title": "The Pancake Bell",
+    "pitch": "You bat the springy doorstop behind the kitchen door and Robin answers its twang by flipping an imaginary pancake. Keep batting and the flips get absurdly high. Ignore it and loaf in the doorway, and Robin tiptoes around you carrying breakfast."
+  },
+  {
+    "id": "U1",
+    "title": "A Noon of Your Own",
+    "pitch": "You leap onto the rim of a giant pocket sundial and nudge its hinged pointer. Turn it toward a drifting mitten and its enormous shadow covers the mitten like a glove. Turn it toward a boot instead, and the boot sprouts a pointed shadow hat."
+  },
+  {
+    "id": "U2",
+    "title": "The Chalk Fish's Choice",
+    "pitch": "You swat the tail of a giant chalk fish drawn on a floating slab. Its tail flips to one side, sending the whole drawing swimming sideways across the slab. Swat its nose instead, and it swims backward with a visibly startled expression."
+  },
+  {
+    "id": "U3",
+    "title": "The Wandering Zipper Tooth",
+    "pitch": "You grab a loose tooth from a giant zipper and drift toward its open end. Fit the tooth into the left row and the zipper closes with a crooked grin. Fit it into the right row and the grin becomes an exaggerated frown."
+  },
+  {
+    "id": "D1",
+    "title": "The Stretch-Wrap Dance Lesson",
+    "pitch": "You jump onto the stretch wrap turntable and crouch as it rotates beneath a label reading SPIN SLOWLY. It slows to match your careful shuffle. Hop off mid-turn instead, and it keeps imitating your abrupt stop, making its dangling wrap flap like startled wings."
+  },
+  {
+    "id": "D2",
+    "title": "The Map's Local Expert",
+    "pitch": "You swat one corner of the hanging route map over a label reading CAT ENTRANCE. The conveyor redirects empty cartons beneath your chosen corner and piles them into a tiny arch. Swat the other corner and the cartons assemble a comically cramped doorway instead."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Short Announcement",
+    "pitch": "You meow into the warehouse speaking tube beneath a label reading REPEAT CLEARLY. Its horn echoes your meow whenever a parcel passes, teaching the sorter to pause and listen. Stay silent and the sorter keeps moving, while the horn droops expectantly toward you."
+  }
+]

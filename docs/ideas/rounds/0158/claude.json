@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:23:43.177Z",
+  "digest": "d6a3fde806904a5a4a0a0c4ecf3206d4a4c6baba0ac054c033df35f08564df7d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: both choices read clearly at floor level and pay off with Robin hopping or a toe-loaf. Risk: Robin's one-foot hop and peering need convincing animation, which costs the most here."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a cat wrapped like a parcel with its face poking out is an instant, repeatable delight. Risk: procedural paper wrapping is costly, and UNWRAP makes little sense unless the cat is already wrapped."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: giving a giant portrait your ears is a distinctive dream gag. Risk: real-time reflections strain the 60 fps budget, and players may not see which way the lens tilt leads."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: labels visibly decide how the chute treats you, which fits The Depot well. Risk: both outcomes are a ride down, so the monarch and sideways endings may feel too alike to try twice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a sock settling over the cat's head is a charming, cheap payoff. Risk: a peg clipped to Robin's shirt is tiny and high up, so that branch reads poorly at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: floating through a giant keyhole trailing ribbon feels dreamy, and the sash is cute. Risk: the result of pulling the loop through is vague, and ribbon physics may cost frame time."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: hair standing straight up in the breeze is a funny, believable gag. Risk: Robin's fringe sits far above cat height, and pressing one button twice is a weak choice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a comet-shaped tea cloud and a proud spoon wearing a necklace are whimsical. Risk: neither outcome links clearly to the cat's swat, so the consequences feel random, not earned."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: machines politely serving a loafing cat suits The Depot. Risk: both labels end with the cat on a cushion, so the choice barely matters and offers little reason to replay."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:47:49.676Z",
+  "digest": "ae7b2a0002b69ea46b122d0fa1673f50fbdbbe376ee9d37f6f2c386883c3d0a6",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A loafing cat counts as cargo, so the crane fetches a huge sling. It is a funny use of label logic. Risk: the sling scoop must read as gentle, and the parcel-alone outcome leaves the cat passive."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "One swat gives a clear split between a tiny clatter and a dishcloth on the head, and it is cheap to build. Risk: the mat and spoon physics must be reliable, and the spoon reset can feel contrived."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The cat gets stamped RECEIVED and wrapped, or sends a box away wearing its greeting. Risk: the wrap must read as a cosy welcome, not as being trapped, and a paper strip is hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Pull for a floating staircase or leap for a gentle roll. Both reach the button by visibly different routes. Risk: the rolling tube needs camera and control handling that can feel awkward."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting an arrow to steer the belt fits the Depot, and the polite mirror scan is charming. Risk: it is mostly a path fork, and spinning brushes may suggest harm."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Squeak or sneak is a believable stealth choice next to Robin. Risk: both outcomes are near-misses with a weak payoff, and Robin's turn needs reactive behaviour that costs time to tune."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The dust-clump captain's hat is a lovely image, and digging is a natural cat verb. Risk: the two outcomes differ too little to make the choice feel meaningful, so it rarely invites a second try."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Walking a slow yo-yo spiral is a striking dream image. Risk: string and low-gravity physics are costly at 60 fps, and swat versus jump effects are hard to predict."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "A peg grabbing the toy mouse is a cute detail. Risk: the do-nothing branch moving a sock onto Robin's hand has unclear cause and effect, and the peg is too small to read."
+    }
+  ]
+}

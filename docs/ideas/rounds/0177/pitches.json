@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Scarf Seat",
+    "pitch": "You knead Robin's wool scarf into a nest on the sofa, then loaf inside it. Robin sits beside you and gently tucks in the trailing end. If you drag the scarf onto the floor instead, Robin joins you there, wearing the other end."
+  },
+  {
+    "id": "H2",
+    "title": "Bag Full of Tomorrow",
+    "pitch": "You hide inside an empty paper grocery bag while Robin puts groceries away. If you stay still, Robin folds the bag's mouth and it slowly pops open around your face. If you meow first, Robin peeks in and finds you already staring back."
+  },
+  {
+    "id": "H3",
+    "title": "The Patient Coaster",
+    "pitch": "You swat a cork coaster toward Robin's mug or beneath Robin's hand. The mug lands on it with a neat little thud; under the hand, it sticks briefly to Robin's palm and falls back down, earning you a startled look."
+  },
+  {
+    "id": "U1",
+    "title": "Flake at the Gate",
+    "pitch": "You jump onto a giant paper snowflake drifting beside a doorway. Land near one arm and it folds just enough to squeeze through with you aboard; land in the center and it catches across the doorway, leaving you peering through a cutout."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Late Afternoon",
+    "pitch": "You bat the giant pocket sundial's loose gnomon toward either end of its face. Its shadow creeps after it, arriving several seconds late: one choice gives you a long shadow moustache; the other puts two enormous shadow eyebrows over your ears."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Button",
+    "pitch": "You grab one thread of a giant lost button and kick away from it. Pull the short thread and the button drifts after you like an enormous pet; pull the long one and you drift back, arriving nose first through a buttonhole."
+  },
+  {
+    "id": "D1",
+    "title": "Locker Room Service",
+    "pitch": "You hop into an open parcel locker and meow, or stay quiet. Your meow prompts the locker to slide out a little delivery tray beneath you; silence makes its neighbor open instead, revealing an empty tray that waits hopefully for you."
+  },
+  {
+    "id": "D2",
+    "title": "One More Layer",
+    "pitch": "You step onto the stretch wrap turntable beside a low carton and swat its LOOSE or SNUG label. The machine circles the carton once, leaving a floppy wrap collar or a neat band. You remain visible beside it as the collar slowly unfolds."
+  },
+  {
+    "id": "D3",
+    "title": "The Courtesy Flap",
+    "pitch": "You paw a parcel diverter's HOLD label or its GO label while sitting on the low belt. HOLD raises a padded flap behind you like a tiny chair; GO tips it forward, gently delivering you onto a nearby waiting mat."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:41:28.434Z",
+  "digest": "5a394566925308cee8d7bd07cc83f04d37b286f53009725fc5487ebbe1ccc4ec",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Two believable outcomes from one coat: a bowl iceberg or a boot moustache are funny and clear at cat height. Risk: snow chunks must fall to the same spot each time, and the melt timing must not hide the payoff."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Rotating the prism to choose between a broad and a narrow rainbow path is distinctive, and the belly stripes reward the crossing. Risk: the cat must see which tilt aims at which target, and the light effect must stay cheap."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "FLATTEN and EXPAND show the Depot's label logic clearly, and the tail poking out of the paper cloud is a strong gag. Risk: the cloud can look like noise, and a large particle burst can cost frame time."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "One pull gives a useful bridge or a row of tabs that sit up like an audience, which is a cheap and charming contrast. Risk: a folder long enough to reach the sofa strains belief in the Robin household."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "OPEN steps versus a CLOSE restack that frames the cat's face is readable and funny. Risk: a forklift moving pallets around a small cat can read as danger, so its motion must look gentle and slow."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Framing the fly between foggy pawprints is a sweet still-life moment. Risk: 'wait' is a weak choice, fly movement is hard to make reliable, and the payoff depends on Robin noticing at the right time."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A puff ride or a wobbly button ride gives two clear ways to cross. Risk: it is not clear why zipping gives a puff and unzipping gives a button, so players must guess instead of predict."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A compass needle as a bridge suits the dream scale. Risk: needles do not point at cups, so the rule is muddled, and the drifting sideways ride is hard to read from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "TURN as a bridge fits the Depot rules. Risk: a luggage tag is too small to bridge believably, and LIFT as a raised sign gives a weak payoff that players will not try twice."
+    }
+  ]
+}

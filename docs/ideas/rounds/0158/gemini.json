@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:24:24.890Z",
+  "digest": "d6a3fde806904a5a4a0a0c4ecf3206d4a4c6baba0ac054c033df35f08564df7d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Floor-level mischief versus cozy loafing on Robin's toes is hilarious, cheap to build, and readable at cat height, though the passive leave-it choice risks feeling accidental unless cued clearly."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Choosing UPRIGHT or ROLL gives an instant, replayable contrast in ride feel that fits Depot labels on a cheap spline setup, though rolling down a spiral risks camera disorientation at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Tipping giant spectacles to fill a lens with your reflection or give a portrait cat ears is a standout two-sided gag, though keeping reflections and ear alignment readable at 60 fps is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being rolled into a paper purrito or popped back out nails Depot's literal humor right at cat height, but UNWRAP depends on already being wrapped and procedural paper wrapping can easily clip."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Threading a giant keyhole or releasing early for a floating belly sash offers strong dreamy silhouettes and timing play, yet snag-free procedural ribbon physics risks blowing the prototype budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Toggling a desk fan between Robin's hair and your fluttering whiskers fits household mischief cheaply, but framing both tiny whiskers and high-up fringe cleanly at cat height is a tough camera ask."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding the van ramp on LOAD and UNLOAD labels fits Depot cleanly and prototypes cheaply, but both paths pay off with the same cushion in sequence, leaving little comedic pull to try twice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Getting a sock draped over your head is charming laundry slapstick, yet the peg-on-shirt branch is tiny, high above cat eye-line, and loosely tied to the rack jump rather than a crisp choice."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Swatting a giant tea infuser for a tea comet or spoon necklace has dreamy flair, but it spends tricky fluid-cloud and chain physics on passive visual metaphors that read poorly in procedural art."
+    }
+  ]
+}

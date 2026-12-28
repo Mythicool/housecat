@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:49:27.914Z",
+  "digest": "840879d41969b8224fde4caa43c76eacc008f1d7e1fb94ee651dce0eb1e81a05",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing on a scale that labels you HEAVY is pure cat comedy and shows the Depot's label rule at once; the risk is that a jump-off timing window feels like a test rather than a choice."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A squeaky board versus a silent edge is a readable stealth choice at cat height, and the untied shoe pays off well; the risk is that it feels like stock stealth unless Robin's reaction stays fresh."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The cat's weight makes a bridge, and the bridge-or-hide fork is clear and believable; the risk is that pawprints on mugs read weakly from cat height and the hinge physics needs tuning."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting an arrow to choose a conveyor lane is cheap, readable and true to the Depot rule; the risk is that hats versus peanuts feel like arbitrary rewards with no reason to try twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding the hull or using it as a ramp gives two physical outcomes, and the sail hat is charming; the risk is the unclear grab-and-float-backward input and duvet physics cost."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Moving a handle label to steer a gripper is a clever expression of labels as rules; the risk is a long cause-and-effect chain that players may not connect at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Stretching a spyglass into a bridge has a strong giant-object feel; the risk is that crawl-through and roll-away outcomes feel unrelated, so the choice reads as two separate gags."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Sun and moon corners make an instantly readable binary; the risk is that destinations are arbitrary and a page flip carrying a cat gives little sense of agency."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Napkin folds as a toy is gentle household mischief; the risk is muddy outcomes, because a paw tunnel and an enormous bib are hard to read and stretch the believability of household play."
+    }
+  ]
+}

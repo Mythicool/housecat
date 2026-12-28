@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:37:20.744Z",
+  "digest": "ac1e3f4ece778df9cc246f4d9f324493334810d4019d1f8fa07f88bbefb48b15",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A cat hiding in or paddling inside a rolling pot is instantly funny and cheap to build. Risk: the rolling pot needs gentle, bounded physics so it never jams or rolls out of view."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Labelling yourself a parcel shows the Depot rule as a visible joke at cat height. Risk: the label drag must snap clearly to each target, or players will miss the choice."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The cushion framing the cat's loaf while Robin bargains for a seat is warm and believable. Risk: Robin's reaction needs extra animation and behaviour logic, which raises the cost."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A procedural boing sound and Robin stopping to listen give a cheap, charming loop. Risk: the wallward flick hides the result behind the door, so that branch feels like the worse choice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Colour-coded magnet ends give a readable pull-or-push choice with a funny wave goodbye. Risk: grabbing and drifting in mid-air needs precise control, or the outcome feels random."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Releasing a trapped afternoon sky is a lovely dream image. Risk: closing the lid onto a sandwich picture is a weak payoff, so few players will try that side twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The surprised upside-down reflection is a good gag. Risk: gliding over a silent comb wastes the obvious music-box sound reward, and the two edges look too alike."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Choosing stripe length by swat direction is a tidy, label-driven rule. Risk: the link from long stripes to a stretched shadow is abstract and hard to read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The FLOOR LEVEL pun and the tail-first welcome have charm. Risk: both outcomes are a platform moving up or down, which is too plain and not distinct enough to replay."
+    }
+  ]
+}

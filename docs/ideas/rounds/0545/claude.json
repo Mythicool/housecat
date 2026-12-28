@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:39:11.570Z",
+  "digest": "842066f4e925bfb358eecddcdf0830bcb82d29de073fd735275944739981461c",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Aiming a sunbeam at slipper or blanket is a warm, readable choice that pays off either way. Risk: paw-nudging a mirror must make the beam move predictably."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A cat weighing in as HEAVY cargo fits a label-obeying depot, and the empty lift is a good joke. Risk: the step-off timing must be clear so the joke does not feel like a missed lift."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A clean stripe through cat hair is believable mischief with a sweet grooming payoff. Risk: the camouflage branch has a weak reward, and the stripe may be hard to read from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Dragging an endless label to choose a chute is tactile, and a stream of boxes is a great cat reward. Risk: both chutes give the same result, and dragging a long ribbon costs physics budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A giant wind-up mouse towing a lampshade has strong dream charm. Risk: being slowly wound around by a key is hard to read and fiddly to animate, which could blur the choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The feather is a cheap, elegant seesaw bridge with a soft tickle gag. Risk: fluttering pages are a mild payoff next to crossing, so few players will want to try it twice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Riding a rocking umbrella to Robin's feet is funny and distinct. Risk: a rocking umbrella that travels across the floor strains household believability and needs tuned physics."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The swing gate is the cheapest clear demo of label logic. Risk: it reads as a generic conveyor puzzle, and the empty-basket branch gives little delight."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "The metal-hat drift is a cute image. Risk: both branches just carry the cat upward, so the choice feels thin, and the thimble footholds do little to show off The Under's scale."
+    }
+  ]
+}

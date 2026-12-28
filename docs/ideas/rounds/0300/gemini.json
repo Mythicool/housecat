@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:23:53.470Z",
+  "digest": "e07997d9050da678b12c63b13bfa27a42a79d6d2ba4988379c5d12927c1ce1ab",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Carrying a CHECKED label for a personal spotlight or ditching it as a decoy is a crisp, cheap Depot gag at cat height, though novelty could fade fast unless the beam affects other props."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Loafing to pool beads in a floating umbrella or swatting the rim to spill a sparkling cloud nails cat-height play, though 60 fps bead jitter and scattered beads could stall the loop."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Steering Robin off her chair or under the table with swatted crumbs is hilarious floor-level mischief, but animating dynamic sweeping and crawling cheaply without clipping is a steep prototype risk."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pushing a giant jigsaw piece into its sky gap or sailing adrift on it is a cheap, poetic Under choice, but reading the matching gap silhouette from cat height atop the piece is a big sightline risk."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Making a heavy loading door bow to your tail or hold open with a READY label is a cheap, charming Depot gag, but the inconsistent sensor rule for label placement muddies cause and effect."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Building a tissue heap with Robin versus loafing for sofa company is a cozy Household contrast, but procedural paper piling at 60 fps is fussy and both branches risk feeling like a shallow one-shot."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Slapping a RETURN label on a belt-fed envelope makes a cheap, intuitive Depot fetch toy, but labeling the empty tray gives nearly the same returning result instead of a distinct second payoff."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a giant top's rim to spin-ride your reflection versus swatting its tip to dismount is whimsical, but curved reflections, spinning-camera motion, and tip-reach physics strain a cheap 60 fps prototype."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Spoofing a dinner signal by tapping a lamp cord is cute Household mischief, but ignoring the cord to meow at a window is an unrelated switch and Robin's misheard cue is hard to communicate without text."
+    }
+  ]
+}

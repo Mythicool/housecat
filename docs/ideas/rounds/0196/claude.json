@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:37:55.728Z",
+  "digest": "d046494c8c54acd00a5f38b5c103d31c26d5cf0fdfdf6e1dd2a0d8659db53eff",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Ears poking out of a pot, or sitting in the saucer like a fresh plant, is instantly readable and very cheap to build. Risk: the roll path must stay short and predictable so the sideways choice feels deliberate."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Labeling yourself to get delivered next to the cushion uses the Depot's rule perfectly and pays off well. Risk: the conveyor ride takes control away from the player, so it must be short and fun to watch."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Wearing a wobbling bubble hat is pure dream delight, and the two outcomes differ clearly. Risk: a transparent bubble shader with refraction can strain the 60 fps budget, and the button holes need clear aim."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A machine that reads cat stripes as a barcode is a witty Depot joke with a gentle grooming reward. Risk: a gray cat may have no visible stripes, and the two sides need clearer visual differences."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Magnet 'faces' made of a grin or a lopsided look are charming and need only rigid snapping. Risk: the result is a static picture with little ongoing play, so a second try teaches nothing new."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Draping a towel on Robin's foot is believable, small mischief. Risk: cloth simulation is costly at 60 fps, and from cat height it is hard to predict which end will slip and which will catch."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A leveler that tries to keep you level fits the label-obeying theme. Risk: the cause and effect is hard to follow at cat height, and a tilting parcel against a rising cat feels like a weak contrast."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "A door that answers a doorstop's wobble is a clever chain reaction. Risk: Robin freezing like a statue breaks the believable-household rule, and the door timing must sync with Robin's walk."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Orbiting star sequins are cheap particle eye candy. Risk: both outcomes are almost the same drifting sparkle, so the choice has no real difference to discover on a second try."
+    }
+  ]
+}

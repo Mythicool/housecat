@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Tissue Box Treaty",
+    "pitch": "You hook one tissue from the box and leave it trailing; Robin gently tucks it back, and you can pull it out again. Tug it all the way free instead, and Robin wears it briefly as a very flimsy mustache."
+  },
+  {
+    "id": "H2",
+    "title": "Umbrella Stand Acoustics",
+    "pitch": "You poke your head into the empty umbrella stand and meow. Robin answers your hollow little echo from across the hall. Swat the stand instead, and it gives a soft wobbling knock that brings Robin over to inspect your percussion."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Peg Inspection",
+    "pitch": "You bat a wooden laundry peg along the floor toward Robin, who clips it to the hem of their shirt like a tiny medal. Carry it under the chair instead, and Robin kneels down to negotiate its mysterious release."
+  },
+  {
+    "id": "U1",
+    "title": "A Door Drawn Sideways",
+    "pitch": "You swat a giant chalk stick across a slate, drawing a short line that becomes a floating ledge. Jump onto it while it is flat to lounge above the slate, or draw uphill and watch yourself slide gently back down."
+  },
+  {
+    "id": "U2",
+    "title": "The Bead Takes a Bow",
+    "pitch": "You jump against an enormous abacus bead, sending it gliding along its wire in the low gravity. Stop it against its neighbor and both bob together; let it travel alone, and it tips the whole frame into a slow, ridiculous bow."
+  },
+  {
+    "id": "U3",
+    "title": "The Spring With Two Shadows",
+    "pitch": "You grab the end of a giant floating spring and stretch it toward a lamp. Its visible shadow stays short or grows long as you pull. Release at the short shadow to bounce upright; wait for the long one and tumble gently backward."
+  },
+  {
+    "id": "D1",
+    "title": "A Shortcut for Whiskers",
+    "pitch": "You swat a hinged flap on the warehouse route map, exposing either HOME or OVERNIGHT. The sorter reads your chosen label and carries your parcel tray to Robin's waiting chair or parks you under a nightlight for an exceptionally official nap."
+  },
+  {
+    "id": "D2",
+    "title": "The Backing Strip Departure",
+    "pitch": "You grab a loose label backing strip and pull until either the exposed WAIT or GO label reaches your parcel tray. The conveyor obeys: WAIT brings a patient machine attendant to stand beside you; GO sends you past it while it waves."
+  },
+  {
+    "id": "D3",
+    "title": "The Lift's Preferred Passenger",
+    "pitch": "You jump onto a small freight lift beside two label buttons, UP and DOWN, and press one with your paw. The lift obeys the label: upstairs, a machine presents you with an empty box; downstairs, it presents the box with you."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:52:25.619Z",
+  "digest": "5d05396f6442d132b378d7f0136ab3438b21009609f1bba4cce91ff355b9168c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: the label instantly restyles your own fur, so the result is clear at cat height and you want to try both. Risk: purely cosmetic, and a fur-deform effect may strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hook: swat makes a row of crooked stars, grab leaves one giant star on your belly, a cheap and delightful pair. Risk: drifting with the stamp needs clear float physics or it feels like lost control."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: believable sun-patch standoff with a warm Robin payoff that is very cheap to build. Risk: both branches are quiet and similar, so the choice may feel thin without stronger reactions."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a delayed ring from the fruit bowl rewards real household mischief with Robin. Risk: the banana-peel branch is less believable, and players may miss a payoff that comes much later."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: WIDE versus NARROW shows the Depot rule clearly, with a grand sweep against a combed tail. Risk: the tail gag is small, so the NARROW branch may read as the lesser reward."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: a hide-and-seek gag where Robin searches while sock hats peek out at floor level. Risk: who put socks on the slippers is unclear, which breaks the believable-mischief rule."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: your weight tilts a giant train into a dreamy loop around your own tail. Risk: the ticket branch has a vague payoff, and tilt physics may not read clearly from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a giant spoon tips like a seesaw, so the physics is easy to read. Risk: hiding the cube under a dome takes something away, giving a flat, low-delight result."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Hook: COVER and UNCOVER tags let a machine fuss over a loafing cat. Risk: a startled security camera is hard to read, and both outcomes feel passive and weakly linked to the cat."
+    }
+  ]
+}

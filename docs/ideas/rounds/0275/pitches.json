@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fuzzy Baton",
+    "pitch": "You swat a lint roller across the rug toward Robin, picking up a fuzzy stripe that makes it look briefly furry. Swat it across the clean tile instead, and it arrives sleek, with Robin's reflection chasing underneath."
+  },
+  {
+    "id": "H2",
+    "title": "Someone Under the Chair",
+    "pitch": "You push a little hand mirror beneath a chair, then crouch to ambush the cat face peeking back at you. Push it toward Robin instead, and his face appears beneath the chair, looking just as ready to pounce."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Standoff",
+    "pitch": "You hide behind a chair and wait as Robin wiggles an oven mitt around its leg. Pounce on the thumb and the mitt flops into a tiny handshake; pounce on the cuff and Robin's hand pops out empty."
+  },
+  {
+    "id": "U1",
+    "title": "The Thimble's Secret Echo",
+    "pitch": "You drift inside a giant thimble and meow, making its open rim puff a visible ring of dust. Meow outside instead, and the loose dust settles over its dimples, giving the enormous thimble a spectacularly spotty face."
+  },
+  {
+    "id": "U2",
+    "title": "The Mouse That Forgot Down",
+    "pitch": "You grab the key of a giant wind-up mouse and let go beside a floating curtain of dust. Its paddling feet comb neat stripes through the cloud; release it upside down instead, and its feet give the ceiling a ridiculous dusting."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Large Yawn",
+    "pitch": "You jump onto one side of a giant lost jaw harp floating in the dark. Its flexible tongue bends and springs you upward through a slow cloud of dust; land on the other side and you drift away wearing the dust instead."
+  },
+  {
+    "id": "D1",
+    "title": "Tail Through the Gate",
+    "pitch": "You crouch beside a swing gate until a parcel marked PUSH approaches, then swat its label onto your side of the gate. The gate swings toward you in welcome; leave the label on the parcel and it bows the other way."
+  },
+  {
+    "id": "D2",
+    "title": "One Cat, Two Weights",
+    "pitch": "You loaf on a shipping scale beneath a label reading ROUND UP, and its display flips to a picture of an improbably plump parcel. Peel the label off before settling down, and the display shows your actual, magnificently ordinary silhouette."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Patient Chute",
+    "pitch": "You hide inside a short dispatch chute beneath a label reading WAIT, watching a roller hold still at its mouth. Swat the label away and the roller nudges you out; leave it in place and your tail remains the only delivery."
+  }
+]

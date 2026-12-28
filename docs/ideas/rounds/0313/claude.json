@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:49:06.965Z",
+  "digest": "5dfa3abf546af9b02f364f5b10dad7216f0de6f775f0aa8cf7cf465e096984e5",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A repeatable tug-of-war with Robin that ends in a gentle mustache gag. The main risk is the cost of soft tissue physics and making 'trail it' and 'pull it free' read as two clear choices."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin wearing the peg as a medal, or kneeling to bargain for it, rewards both choices with warmth. The main risk is the cost of Robin's kneeling animation and the slow pace of the negotiation."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "One swat picks a big printed label, and the machines carry it out at once, ending in a funny official nap. The main risk is that the cat only rides along, and the labels must be readable from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The joke that the lift delivers 'the box with you' fits a cat perfectly and is cheap to build. The main risk is that the punchline works only once and pressing a button is a flat action."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The echoing meow and Robin's answer are cheap to make with procedural sound and feel very real. The main risk is that a sound-only result is hard to read and may not make the player want a second try."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Drawing a chalk line that turns into a ledge is a distinctive idea for The Under. The main risk is that swat controls are too coarse to draw lines, so the angle of the line becomes hard to control."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The giant abacus taking a slow, silly bow is a fun reward that suits low gravity. The main risk is that stopping the bead against its neighbor or letting it travel alone are not clear, deliberate choices."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Reading the length of a shadow to time a jump is a clever, dream-like idea. The main risk is that the shadow cue is hard to see, and the backward tumble can feel like a failure."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A conveyor that obeys the labels WAIT and GO fits The Depot. The main risk is that pulling a strip to a label is fiddly, and both results are mild, so the choice has little appeal."
+    }
+  ]
+}

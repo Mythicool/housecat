@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:06:50.162Z",
+  "digest": "1ee6dfa2ab2df7dbfe3d8a7cbd06c2391c74b8aea8f2fc50fb04b1069748fce5",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: a cheap procedural cord line draws a crooked cat, and loafing on REWIND coils it up, so both choices are funny and readable. Risk: players may not see that the machine reads the label."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a note hat on Robin is a strong, believable payoff you would try twice. Risk: the flutter physics must land reliably, and the hide-behind-fan branch is weaker and hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a nose print in frost is distinctive, readable at cat height and cheap as a shader mask. Risk: the waiting branch ends on an empty branch, which may feel like a missed chance instead of a gentle joke."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a machine obeys HAT and crowns the cat with a tray, which teaches the label rule well. Risk: it repeats the hat gag, and sliding under a box stack may read as danger."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant teabag bobs like a jellyfish, a cheap and dreamy image. Risk: letting go is just doing nothing, so the choice feels thin, and the floppy hat repeats the gag again."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: the magnified button moon is a striking dream image. Risk: the two lens views need render passes that strain 60 fps, and neither lens changes anything, so the choice lacks a consequence."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: labels move a ramp, which is clear and cheap to build. Risk: both outcomes are bland, an empty van and some surprised scanners, so there is little delight to come back for."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: pouncing on a set-down mitt is believable cat behavior. Risk: the two branches feel almost the same, and a mitt that spins into a waiting slipper strains belief."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Hook: a slow, weighty eraser ride has dream logic. Risk: being shut inside a pencil case can feel like a trap or failure, and the astonished reflection is hard to read."
+    }
+  ]
+}

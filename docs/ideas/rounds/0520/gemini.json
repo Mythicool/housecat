@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:52:23.644Z",
+  "digest": "858f8ab8757bd354429d40f08b192ddbe578c25955584ab31be57ec25fb4e115",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Drawing an absurd label with your walk on a MEASURE box or biting a neat square is expressive Depot comedy, though keeping the ribbon free of clips and tangles is the key risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tipping floor ice cubes to spark Robin's ankle-height dance or claim a slippery toy swarm shines at cat height, though erratic cube scattering and the tray's floor setup are the biggest risks."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Turning a HOLD box into a suction-cup hedgehog or peeling yours off to trigger neat stacking is hilarious visual comedy, though mapping peel timing cleanly to existing cat actions is the top risk."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Training Robin's door habit by placing a foam wedge or hiding it under the bed nails believable floor-level mischief, though the delayed room-visit payoff risks feeling too subtle."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a SIGNAL bay light into a box-flashing strobe or loafing it into a sleepy glow uses iconic cat moves cheaply, though keeping the fixture swat-reachable and beyond a bare on/off toggle is risky."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Nudging giant floating sand into a blooming golden cloud or wobbling lump gives dreamy close-up contrast, though selling soft sand cohesion and cloud bloom cleanly at 60 fps is a real budget risk."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Drifting along giant zipper teeth to join fabric or part it over a giant polka dot offers tactile Under charm, though the oversized dot risks reading as a flat floor and feeling like a one-shot gag."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Tugging a drying-rack sock so Robin keeps offering them is a sweet, cheap domestic gag, but leaving it dangling yields a passive non-event and awkward overhead framing at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Riding a slow-rolling giant domino into a dust cushion fits The Under's dreamy scale, but reading the faces at cat height, a dull blank-side float, and rolling-platform jank undermine the toy."
+    }
+  ]
+}

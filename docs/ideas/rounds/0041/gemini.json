@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:14:24.577Z",
+  "digest": "e322e7b5e546fb441bb35c6fde09e92fb186ec7cff16b21ee9fa1f77ff5679cb",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Turning KEEP FLAT into a two-ear flattened sheet versus a recycled rumpled bundle is an iconic, cheap Depot gag, though the roller must stay slow and soft so it reads as cozy rather than threatening."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Shifting weight on a buoyant cork raft to glide under or tip a giant crown onto yourself nails Under scale as a tactile balance toy, though guiding the crown to land cleanly without physics jitter is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Contrasting patient stillness for a cross-eyed fly landing with a squeaky paw-slide down glass delivers classic cat comedy cheaply, though framing both the cat's face and Robin's reaction at cat height is tough."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pairing a serene bubble lift out of a giant thimble with a swat-pop drop gives a crisp two-way toy in The Under, though opaque walls risk cramped camera framing and a solid dimple may not read as a peephole."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Turning inside a floor cereal box to become a walking breakfast ad for Robin is an unmistakable, cheap household gag, though backing out slowly is a dull non-outcome and wearing the box invites camera clipping."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Pawing a THIS WAY UP label onto a stand so cat posture steers a literal-minded machine fits The Depot cheaply, though rolling belly-up already points paws skyward and muddles the rotation payoff."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Baiting an AWAIT COLLECTION mechanical hand into grabbing your empty shelf spot is a witty, cheap Depot joke, though sitting still only rings a bell and grabbing thin air can look like a targeting bug."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Being lifted upright like a furry headline in Robin's folding paper is a cozy gag, though folding newsprint occludes cat-height sightlines and syncing Robin's hands risks clipping while her reaction sits too high."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Pushing a giant prism to sweep a rainbow onto an enormous shoe creates a dreamy, cheap Under visual, though leaving it alone is a passive non-choice and a rainbow trapped inside a shoe barely reads at cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:27:42.502Z",
+  "digest": "fc4e48cd0e34d1f82f4d5e5d700bb1ccdb1336bf8f5a8d4d2a5e2b58ac8f9c25",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting PARK delivers a cozy heater nap while FOLLOW creates a hilarious red-light-green-light trolley toy, though players may sit aboard after hitting FOLLOW unless dismounting is clearly cued."
+    },
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Hiding in a paper bag sets up a great meow-duet or peek-a-boo ambush with Robin on a tiny audio-first budget, though waiting inside risks missed timing cues and obscured sightlines to the nearby bag."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Origami-folding yourself into a giant snowflake or spinning patterned shadows across a mitten gives two cheap, striking payoffs, though closing paper walls risk trapping or blocking the cat-height camera."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Kneading a scarf into a tiny judge costume versus getting tucked in by Robin pairs authentic cat verbs with cozy humor, though convincing cloth drape and readable costume silhouettes are hard to fake cheaply."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Floating upside down inside a rolling glass marble is a standout dream hook, but batting it away shrinks the reflection payoff and curved refraction risks blowing the cheap 60 fps shader budget."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Upgrading a blanket fort or collapsing it into Robin's arms offers classic cozy-versus-chaos mischief, but cloth collapse plus jumping awkwardly from tugging to being held is expensive and clunky to stage."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a wrap-free turntable for a mechanical bow is a cute, cheap Depot gag, but both choices deliver the same bow payoff and PAUSE offering a bow breaks the literal-label premise."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Stretching a sundial's shadow or loafing under drifting shade has poetic Under atmosphere, but foreshortened ground shadows and a tiny ear-shade shift barely read or reward replaying at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Triggering locker blinds or a doorbell light from inside fits the label theme cheaply, but both payoffs happen outside or above the compartment where a solo cat-height camera cannot enjoy them."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:37:44.118Z",
+  "digest": "90f2d4999b3f6eaf45b96f531de393c565f07a40c50966c55aadab014c313d75",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Loafing until a label names you as cargo is a perfect Depot joke that reads clearly at cat height. Risk: the sash must drape cleanly over the cat so it does not look like clipping."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Fur stripes that grow with each push give clear, cumulative feedback, and both outcomes are funny. Risk: rolling physics and the peeling animation on Robin may cost more than a cheap prototype allows."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "One pull with two placements and two folds is easy to read, and the tiny blanket is a warm payoff. Risk: the label-obeying logic is weak, because a slip is not a label, so the Depot rule feels bent."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Being towed by a giant wind-up mouse is a striking dream moment you would try twice. Risk: low-gravity towing physics is costly to tune, and the feather payoff is small and may be missed."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The imaginary drink from Robin is a charming, believable payoff for a cheek rub. Risk: inching a coaster is slow and subtle, so players may not notice that they are steering it."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Stars through thimble holes give a lovely image, and weight-steered light is a fresh idea. Risk: projected light spots cost frame time, and the link between landing spot and result is hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "The lampshade hat on the reflection is a good laugh. Risk: a live mirror reflection breaks the 60 fps budget, and tilt angles are hard to read from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The candle-rocket versus wax-line choice is playful, but it does not fit the giant-lost-things theme well. Risk: perch-zone physics is fiddly, and the wax line is a weak, slow reward."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "The flag that bows back gives a small courtesy beat. Risk: the consequence is minor and easy to miss, so few players would repeat the choice or remember it."
+    }
+  ]
+}

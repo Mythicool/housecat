@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Other Side of the Mirror",
+    "pitch": "You swat Robin’s little hand mirror flat or leave it propped against a cushion. Flat, it sends a bright patch across Robin’s sock and earns a startled toe wiggle; propped, it reveals your own ears above the cushion."
+  },
+  {
+    "id": "H2",
+    "title": "The Fork in the Washing Up",
+    "pitch": "You nose a loose wooden spoon toward either end of the dish rack. At one end it taps a mug, and Robin pauses mid-wipe to investigate; at the other, it lifts a tea towel over your head, making Robin laugh."
+  },
+  {
+    "id": "H3",
+    "title": "The Evening Slipper Ritual",
+    "pitch": "You curl up beside one of Robin’s slippers or tuck your paws inside it. Beside it, you leave room for Robin’s foot and get a gentle ear scratch; inside, you make Robin hop about looking for the missing slipper."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse With a Mission",
+    "pitch": "You swat a giant wind-up mouse’s key clockwise or the other way while drifting beside it. One turn sends the mouse paddling through the air; the other makes its enormous tail twirl, slowly wrapping you in a loose spiral."
+  },
+  {
+    "id": "U2",
+    "title": "Sailor in the Sand",
+    "pitch": "You dig around the buried toy sailboat’s bow or stern in a floating mound of sand. Free the bow and it rises nose-first with sand pouring from its deck; free the stern and its little captain tips overboard into your paws."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant’s Spare Sock",
+    "pitch": "You jump into the open toe of an enormous drifting sock or grab its dangling heel. Inside, your moving silhouette gives the sock an absurdly lumpy foot; on the heel, your weight turns it slowly inside out around you."
+  },
+  {
+    "id": "D1",
+    "title": "A Matter of Packaging",
+    "pitch": "You step onto a shipping scale alone or carry a loose empty carton onto it. The machine prints a tiny label for your forehead if you arrive alone; with the carton, it prints an enormous label that droops over your eyes."
+  },
+  {
+    "id": "D2",
+    "title": "Bridge With Two Destinations",
+    "pitch": "You push a lightweight parcel onto one end of the weighbridge or ride it across yourself. Its FLOOR LEVEL label lowers a nearby platform to the floor; your TOP SHELF label raises the platform, leaving you peering down at the parcel."
+  },
+  {
+    "id": "D3",
+    "title": "The Department of Corners",
+    "pitch": "You swat a CORNER label onto either side of a loose foam corner protector, then crawl beneath it. A packing arm obeys the label and fits the protector over that corner of a box, leaving you peeking out from the chosen side."
+  }
+]

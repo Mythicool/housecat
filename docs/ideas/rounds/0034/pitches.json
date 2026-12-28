@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Morning Edition",
+    "pitch": "You swat one corner of Robin’s folding newspaper, and the next fold pops up around your ears like a tiny hat. If you sit on the other half, Robin folds around you instead, leaving your face framed in print."
+  },
+  {
+    "id": "H2",
+    "title": "A Scarf for Two",
+    "pitch": "You grab the end of Robin’s wool scarf while they wind it around their neck, and a loose loop settles over your back. If you release it instead, Robin drapes the end beside you before leaving the room."
+  },
+  {
+    "id": "H3",
+    "title": "The Patient Slipper",
+    "pitch": "You hide your paws inside Robin’s empty slipper as they get ready for bed. When they lift it, your paws emerge together like a pair of tiny toes. If you push it toward them instead, they slide it on and gently nudge you goodnight."
+  },
+  {
+    "id": "U1",
+    "title": "The Cork Captain",
+    "pitch": "You jump onto one end of a giant cork raft, tipping it until a lost button slowly rolls into your paws. If you land in the middle, the raft stays level and the button drifts past your nose instead."
+  },
+  {
+    "id": "U2",
+    "title": "Snowflake Scissors",
+    "pitch": "You swat a giant paper snowflake by one point, making it slowly spin until its cutouts cast a carousel of shadows around you. If you catch its center instead, it floats still above you like an absurdly elaborate ceiling."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Eraser",
+    "pitch": "You push a giant eraser across a floating pencil line, and the line vanishes beneath it, revealing a trail of sleepy doodled faces. If you jump over the eraser instead, the faces stay hidden and the line curls around your landing."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf Life",
+    "pitch": "You pull a loose label marked FOUND from the lost parcel shelf onto your fur. The shelf promptly slides you into an empty slot. If you leave the label alone and meow, the shelf presents a vacant slot for your inspection."
+  },
+  {
+    "id": "D2",
+    "title": "Room for Whiskers",
+    "pitch": "You jump into a parcel locker marked OPEN, and its door obligingly swings wide to display you to the empty warehouse. If you choose the locker marked CLOSED, its door shuts gently, then reopens with a little curtain of packing paper."
+  },
+  {
+    "id": "D3",
+    "title": "The Express Basket",
+    "pitch": "You climb into a rolling basket labeled EXPRESS, and a machine gives it a brisk push down a short lane, sending your ears streaming back. If you flip its label to HOLD with a paw, the machine parks you beside a humming heater."
+  }
+]

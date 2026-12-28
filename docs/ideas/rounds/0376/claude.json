@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:07:36.227Z",
+  "digest": "f9590122856cf53b7fd552ec8c4565f6c9e637dc6dec56e3420601d6b7bf8669",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the label obeys the cat's face, and the sack turns it proudly to the night, a clear and funny choice. Risk: hiding completely only gives a blank back, which feels weak next to the reveal."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: swat or tap gives two clear sound levels, and Robin's search under the chair is believable comedy. Risk: the gentle tap ending is quiet on purpose, so it may feel like nothing happened."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: you choose when to let go, and the cat dangling like a charm is a strong picture. Risk: grabbing and holding may not be an existing cat action, and the magnet's pull needs clear signs."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the scanner reads the cat as a parcel, which fits the Depot rules well. Risk: barcode length logic is hard to read at cat height, and the outcome of the short parcel is not defined."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: loafing turns a dock curtain into a ceremonial cape, a sweet reward for doing less. Risk: the upright tilt is a subtle effect, and the cloth drape may cost too much of the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: Robin lifts the pot and finds a surprise, and the seed packet ending is gentle. Risk: an upright spoon is not believable, and steering a pushed pot to one spot can be fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant zester in slow flight with a handkerchief flag is funny and new. Risk: the ride and the snag are separate events, not a real choice, and the cloth simulation adds frame cost."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: riding a giant lid up past the comb shows the scale of The Under well. Risk: weight shifting may not be an existing action, and the silent comb wastes a clear chance for sound."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a reflection that seems to glare at the clock is a clever idea. Risk: a reflection is hard to read at cat height, live reflections are costly, and the floor choice is passive."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Slipper Parking",
+    "pitch": "You grab Robin’s slipper and drag it beside its partner or leave it across the doorway. Together, they look neatly parked; across the doorway, Robin steps around it and returns wearing one slipper and one sock."
+  },
+  {
+    "id": "H2",
+    "title": "The Fan's Paper Fringe",
+    "pitch": "You swat a loose sticky note onto the desk fan’s guard, or bat it off the desk entirely. On the guard, its fluttering edge gives the fan a ridiculous fringe; on the floor, Robin retrieves it with a raised eyebrow."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Basket Sits Up",
+    "pitch": "You jump into an empty collapsible laundry basket from the rim or squeeze in through its folded side. The rim entry leaves you sitting proudly in a tall basket; the side entry pops it upright around you like a tiny tent."
+  },
+  {
+    "id": "U1",
+    "title": "Ribbon Around the Moon",
+    "pitch": "You grab an unspooling ribbon and drift around a giant lampshade, winding it in a loose belt. Circle the other way and the ribbon slips beneath the shade instead, lifting its edge until the enormous lamp seems to wink."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Large Pair of Eyes",
+    "pitch": "You leap onto one lens of a floating pair of spectacles or land on the bridge. A lens tips toward a giant portrait, making one painted eye absurdly enormous; the bridge keeps both eyes equally small and suspicious."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillow's Slow Exhale",
+    "pitch": "You loaf on one corner of a giant floating pillow or jump into its middle. The corner tilts it into a slow somersault; the middle sends a soft bulge through the far end, nudging a huge sleeping mask over a portrait’s nose."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Pirouette",
+    "pitch": "You swat a SPIN label onto the spiral chute’s entrance or let it stick to your fur. The first makes the chute rotate beneath you; the second sends you down normally, then turns your waiting collection tray in a stately circle."
+  },
+  {
+    "id": "D2",
+    "title": "Express Boarding",
+    "pitch": "You jump onto a van ramp marked EXPRESS or tug its label loose first. With the label attached, the ramp lifts you briskly into the van; without it, the ramp stays flat and the van politely reverses to meet you."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Window",
+    "pitch": "You hide in a clear document pouch beneath a label reader, or swat the pouch so it hangs empty. Seeing your face, the reader directs a little cart to collect you; seeing nothing, it delivers an empty cushion instead."
+  }
+]

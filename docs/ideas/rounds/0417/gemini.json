@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:33:22.387Z",
+  "digest": "acb14eb3f69014b62ab47fc4e14cc34e8335f9fa649247cd28e25009d489e7c5",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Tactile light-tap wobble flashes versus a noisy roll into Robin's slippers make an ultra-readable, cheap floor toy, though rigid-body disc wobble can jitter or clip against chair legs."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Redirecting a literal-minded parcel lifter from a box onto your own tail with a dragged receipt nails Depot comedy, though draping paper cleanly onto the cat's back risks finicky alignment."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Graduated tug-versus-yank scarf pulls deliver an immediately legible floor-level mouse cascade on a cheap prototype, though distinguishing pull strength cleanly and resetting the mice needs care."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Meowing to ride a parcel locker to a toy mouse or watch it solemnly serve an empty slot is hilarious and dirt-cheap to build, though its binary punchline risks feeling spent after two tries."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Using cat loafing and tail-sweeps to cast revealing shadows across a giant sundial is distinctive, cheap, and legible at nose height, though low-angle lighting contrast can make shadow payoffs too subtle."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Peeking through a torn grocery bag for rolling carrots or letting Robin fold a cozy tent is pure cat charm, though tight interior camera framing, procedural bag folding, and passive waiting drag it down."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Floating through a giant paper snowflake's spinning hub or fluttering outer cutouts fits The Under's dreamy scale, though threading narrow cutouts in low gravity feels fussy and hard to read mid-jump."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Perching on a FRAGILE box to get stretch-wrapped versus watching beside it has deadpan Depot charm, though the spectator branch is passive and procedural wrapping risks mesh clipping or a trapped feel."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Riding a giant colander for crawling light pinpricks or an upside-down starry roll creates striking dream imagery, though multi-hole lighting, curved footing, and inverted cameras strain 60 fps and readability."
+    }
+  ]
+}

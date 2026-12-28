@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:50:54.674Z",
+  "digest": "c099ef921803060c707b514022754fb4e31f047a8265d73039b4da07bb2fa8a2",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Storm versus calm is a real choice, and the tiny snowman staring up rewards gentleness; risk is that floating beside the globe reads as vague without a clear perch."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Both branches are joyful, with spoon drumming as cheap procedural sound and a proud cork-necklace parade; risk is attaching the trivet to the cat and the hook's reach."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A neat stripe or a crooked groove that Robin solemnly fills with raisins is lovely household comedy; risk is the cost of rolling-pin physics and flour decals."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Being parked on a shelf like a parcel is a strong Depot joke and works as traversal; risk is that jumping off early gives a flat payoff few players will seek."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Light circles crawling over your fur make a striking, readable image; risk is the cost of projected light patterns, which need faking with decals to hold 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin peering at the ceiling for a leak is a believable gag; risk is that the drip and newspaper sit above cat height, and leaving the handle alone is barely a choice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Flipping a label to open a door fits the label-obeying machines well; risk is that it reads as a puzzle key, and the leave-it branch is just a blinking lamp."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Giant clacking beads give good scale and sound; risk is that the 'beaded grin' is hard to read, and pushing along a wire feels mechanical rather than delightful."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Rerouting a parcel by dragging a strip has some systemic charm; risk is that arrow-on-backing logic is unclear and the outcome plays out on the belt, away from the cat."
+    }
+  ]
+}

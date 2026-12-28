@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:24:35.413Z",
+  "digest": "80c3fa3be43c4ab9093e0cfb4718790657f0b4ba34ecec5c4625737ca07f42ca",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A clear timing choice where both results are funny and the label rule reads at a glance. Risk: the forehead stamp is so much better that players may never wait."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A cozy, dreamy toy where curling up inside the mitten makes it close gently. Risk: the camera inside the mitten may block the view, and the thumb point is a weak payoff."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A true cat ambush where an early pounce makes a self-own gag under the mat. Risk: syncing Robin's footsteps, and the towel slide may not read as caused by the cat."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A charming reveal through the glass, where wiping it first changes what Robin sees. Risk: the frosted-glass shader costs GPU time, and the payoff depends on Robin's reaction animation."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A readable squash-and-launch toy where landing spot decides the result. Risk: it is close to a generic bounce pad, and the dust flick is a weak reward."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Pulling the label is believable cat play and suits the Depot's label rule. Risk: the ramp payoff is modest, and players may not see why letting go changes the command."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being packed in your own circle is a sweet Depot joke. Risk: winding the tail's shadow onto the wall is hard to read at cat height and hard to show clearly."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A stretchy face gag that is cheap to build. Risk: it happens above cat height and is not very believable, and the bracelet result has little charm."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A springy whisk ride has some dream charm. Risk: the link between holding the wire and the result is unclear, and the inside-the-loops pose is hard to read."
+    }
+  ]
+}

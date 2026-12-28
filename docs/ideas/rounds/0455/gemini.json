@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:47:16.676Z",
+  "digest": "b72b0831ba785f5225970a317d62047db5fac523ad5714790e5498d397dd0f13",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Using cat posture—loafing into a snug cube or sitting tall for a cardboard collar—nails Depot literalism cheaply, though clear posture cues and easy collar-shedding are needed so movement never feels stuck."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant wind-up mouse's nose for a slow somersault or tail for a solemn paw-tow delivers kinetic Under charm cheaply, though paw-towing risks snagging or feeling stiff without clean release controls."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a lint roller into a sunbeam for a fur stripe or under a chair for a dust-bunny wig is crisp cat-height slapstick and cheap to build, though the return bounce risks feeling canned without a Robin payoff."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tugging a dish towel's corner into a bed or its middle into a cape that earns Robin's salute is peak household comedy, though faking tactile cloth drape and crisp grab-zone targeting at 60 fps is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Gaming a literal shipping scale for a grand cardboard throne or tiny paper crown is a charming Depot gag at cat scale, though edge-perching reading as light feels arbitrary unless live platform tilt telegraphs it."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Landing on a giant thimble's rim to spill onto a floating button or center to bob with ears poking out fits The Under cleanly and prototypes cheaply, though tuning spill physics for reliable button landings is fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Leaping onto a giant colander for swirling light dots or one bright dot on your nose is poetic, though a colander fits under-sofa lore loosely and faking crisp multi-hole projection cheaply at 60 fps is risky."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tilting a hand mirror so light climbs the wall or Robin greets your reflection is endearing, but mirrors cannot project faces onto shirts and upward framing fights both cat-height readability and procedural budgets."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Pushing an IN/OUT gate for arrival or departure paper flags fits Depot bureaucracy cheaply, but both choices yield near-identical flag payoffs with weak replay draw and small text labels hard to read at cat height."
+    }
+  ]
+}

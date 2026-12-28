@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:17:56.838Z",
+  "digest": "b8f84e5dec5a43211443686ff6b506c8ef5e2d608c7f2c7da537e04304be9eae",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: hiding under or on top of the shirt gives a clear, believable choice with two funny carry scenes. Risk: Robin's full carry animation is costly, and the player loses control during the ride."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a cautious handshake offered to a head or a tail is pure cat comedy. Risk: Robin's reach and hand animation is costly, and the extra turn-around input can blur which end Robin will greet."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a lever choice you can feel, with a procedural chime that makes a cheap prototype. Risk: a big swing that gives a quiet bell feels inverted, so players may read the result as random."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: riding a pallet jack that obeys the floor label fits The Depot exactly. Risk: the collar and doorstep rewards feel abstract, and the ride path adds camera and timing cost."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: being scanned as a parcel is charming and very cheap to build. Risk: the two sides look alike, so the choice feels arbitrary and the payoff is too small to try twice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: drifting flakes that gather around you as an audience are pretty and cheap as particles. Risk: the stopper direction does not explain the flake behavior, so the cause stays unreadable."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a moustache made of label backing is a strong visual joke. Risk: nothing explains why one parcel gets a bow and the other gets the strip, and curling paper physics is costly."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Hook: becoming the centerpiece of drifting beads is cute. Risk: red versus blue is an unexplained color rule, so the player cannot predict or read the result."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Hook: sitting on the recipe is true cat behavior. Risk: the rolling pin to towel to reveal chain is unclear, and the cat appears on the recipe without the player choosing it."
+    }
+  ]
+}

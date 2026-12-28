@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:24:47.594Z",
+  "digest": "7f945c3facebea3c65a11f62d7418ffcb68815950b778b7a36e55f2a8ce8219d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Timing the swat against a turning handle gives a clear early/late choice, and Robin greeting an empty room is great; the risk is that a door bumping the nose reads as harm, not comedy."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Sitting longer to extend the receipt is a cheap, readable duration choice, and the paper scarf is charming; the risk is that the long-receipt outcome feels less rewarding than the stub."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Loafing in a suitcase is iconic cat behavior with two warm outcomes; the risk is cost, because Robin packing around the cat and a dragged shirt need animation and cloth work."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A seesaw spoon is cheap physics with a delightful silver-helmet payoff; the risk is that being covered by the spoon reads as getting trapped, which is close to a failure state."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A cat hiding in a box under a peanut chute is a strong image with a clear timing choice; the risk is that many peanut bodies strain the 60 fps budget and hide the cat at its own height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting a label to steer a paddle fits the Depot rule perfectly and is cheap; the risk is that empty boxes versus cushions is too mild a payoff to make anyone try it twice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Stick-or-skitter is a believable small trick with readable motion; the risk is low distinctiveness, because the stopper is tiny and Robin tugging at it is a subtle reaction."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a slow blade or flinging the windmill gives a nice dream-scale choice; the risk is that a receipt blizzard costs too much in particles and the cause from blade to mountain is unclear."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A wheezing accordion is a fun procedural-sound toy; the risk is murky cause and effect, because a hat blown up versus sucked down by bellows is hard to predict or read."
+    }
+  ]
+}

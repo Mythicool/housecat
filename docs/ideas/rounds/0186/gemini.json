@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:19:28.449Z",
+  "digest": "7491eaa871c2e90b4f9b09037dfcaa2a9829a65ab05d24d70e10b0394d2c6c72",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Peeling a label strip to switch a conveyor between jaunty singing beeps and tiptoeing squeaks is cheap, tactile Depot play, though the joke weakens if players miss the word or play muted."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Jumping onto labeled pallet forks to either rise like a conductor or slide into a cardboard crown delivers cheap, kinetic floor-level comedy, though seesawing forks need clear signposting to feel fair."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting giant abacus beads apart at eye level creates crisp, cheap chain-reaction reveals of a sleeping moon or counting face, though it risks feeling thin once both gags are seen without juicy clack physics."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Rolling a pin through flour to uncover Robin's heart or stamp paw prints is tactile, replayable kitchen mischief, though flat counter drawings foreshorten poorly from a low cat-height camera."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting an umbrella to spring a feather duster on Robin or puff your own tail delivers quick, low-cost household slapstick, though framing Robin's elbow above cat eye level risks awkward camera tilts."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Winding a giant snow globe forward or backward to reveal or bury a tiny cat creates a charming eye-level diorama, though glass transparency and dense snow particles risk visual muddiness or passive pacing."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting a mailing tube onto rollers for a cheerful horn or theatrical blackout gives crisp, cheap Depot comedy, though without obvious end-scanners it risks feeling like two arbitrary buttons."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Dragging a potholder to uncover a toy mouse or wear an accidental apron is a cute household premise, though making one drag direction turn cloth into an apron risks feeling arbitrary or fussy to animate."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Dropping into a low-gravity giant teapot for an oversized reflection has dreamy Under imagery, but both routes converge on the same gag while demanding costly curved reflections and cramped interior cameras."
+    }
+  ]
+}

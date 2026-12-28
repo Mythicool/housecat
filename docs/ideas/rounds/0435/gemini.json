@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:09:52.032Z",
+  "digest": "b5e8237f976e760bf391413cf330438ffb2029e74fe338e840cd41efdd5b738b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Spoofing a sorting scale by hiding under a FLAT label or sitting openly as CAT is hilarious and cheap to build, though cat-height display readability and procedural fur-ruffling need care."
+    },
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Stealing a slipper to make Robin hop or leaving it to ambush the tassel delivers active cat-height mischief both ways, though procedural one-foot hopping risks stiff pathing."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Swatting a giant die to pool crumbs into one stepping stone or a six-pip crumb-moustache path is distinct and cheap, though landing cleanly on 1 or 6 without dice-RNG frustration needs snap-assist."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loafing on a SLOW parcel past a baffled scanner or swatting FAST for a forehead-sticker launch offers cheap, punchy comedic contrast, though both chutes risk feeling like passive rides after one swat."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Using one laundry basket either to tip a towel ramp or prank Robin from underneath is clever household duality, though crouching beneath the rim risks blocking the camera and hiding Robin's reaction."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flipping a hand truck's UP or DOWN tag between a grand inspection and a floor brush-down is clear and cheap to prototype, though it risks playing like a passive two-button elevator cutscene."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Giant camera iris blades opening a passage or closing into a rising star look and sound striking procedurally, but holding the shutter lever down conflicts with solo-crossing the passage you just opened."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pulling a giant unspooling ribbon into a wavering ramp or a spinning spiral fits The Under's dreamy tone, but walkable cloth-and-coil physics risks 60 fps jank while floating stretches existing cat actions."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Flipping a colander to catch or trap a rolling pea is cute cat curiosity, but watching a tiny pea through holes feels passive, drops Robin, and risks fiddly flip physics and poor cat-height readability."
+    }
+  ]
+}

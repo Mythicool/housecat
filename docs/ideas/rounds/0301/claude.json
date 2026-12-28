@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:24:55.099Z",
+  "digest": "a06ff35d727decb40f3633aba62163396d761a939c6177bbf67863845276eeb1",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Rubbing low or high on the glass gives two clear, funny reveals, and a mask shader makes it cheap. Risk: Robin's carrot gag needs precise timing and staging to land at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A tactile tug-of-war with a sticky ribbon that follows the cat is charming and readable. Risk: a trailing ribbon needs rope or cloth physics that could strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A label sets the reel's direction, so the player sees the depot's rule plainly, and the mouse to nose or the mouse chase is easy to prototype. Risk: it reads like a toy, with little depot spectacle."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Forced perspective through a giant lens is distinctive and dreamlike, and it makes a great second try. Risk: lens distortion rendering and the pinch illusion depend on a fragile camera angle."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Erasing a doorway or a peek window through a pencil line is clever and uses the Under's scale well. Risk: the small window is a weaker reward, and slow low-gravity motion may drag."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The cat posts itself HOME or to the OFFICE, which fits the label rule perfectly and is sweet. Risk: the result is a passive ride, and the player chooses a button without seeing a consequence first."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Seeing Robin wear the cat's scribble is a lovely payoff. Risk: the link between the note's face and its landing spot is unclear, and fan-blown physics will not land reliably."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The feather collar is a funny image. Risk: the tidy-row outcome is flat, and dense feather particles in low gravity cost frame time for a weak contrast."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The cat climbs aboard an empty van at night, which has nice mood. Risk: both choices end with the cat in the van, so the decision feels cosmetic and gives little reason to try twice."
+    }
+  ]
+}

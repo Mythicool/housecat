@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sun Has a Tail",
+    "pitch": "You loaf in the sun patch on Robin's rug, and your shadow stretches across an open book like a furry bookmark. Move to the patch's edge instead, and your tail shadow becomes a moustache on Robin's face."
+  },
+  {
+    "id": "H2",
+    "title": "Winter at the Door",
+    "pitch": "You rub against Robin's snowy coat hanging by the door, sending a soft sprinkle onto their waiting boots. Swat the coat hem instead, and the snow slips neatly inside one boot, giving Robin a very cold surprise."
+  },
+  {
+    "id": "H3",
+    "title": "The Biscuit Tin Audience",
+    "pitch": "You tap the loose lid of Robin's biscuit tin, and it rocks until a row of biscuits peeks out like a tiny audience. Sit on the lid instead, and Robin opens the tin to find you guarding the entire performance."
+  },
+  {
+    "id": "U1",
+    "title": "The Bouncing Signature",
+    "pitch": "You jump onto a giant rubber stamp as it bounces through the air, tipping its face toward a floating sheet. Land near the handle and it prints a crooked smile; land near the rim and it prints an enormous surprised O."
+  },
+  {
+    "id": "U2",
+    "title": "North Takes a Nap",
+    "pitch": "You swat a loose compass needle drifting above its giant dial. Hit its pointed end and it settles across the painted north, giving north a shiny moustache; hit the blunt end and it balances upright like a tiny flagpole."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillowcase Comet",
+    "pitch": "You grab a corner of a giant pillowcase drifting through low gravity and pull it over a floating pillow. Tug the open edge instead, and the pillow slips free while the empty case billows around you like a ghost costume."
+  },
+  {
+    "id": "D1",
+    "title": "Express Fur",
+    "pitch": "You step beneath an air curtain marked FLUFF and the warehouse blows your fur into a spectacular round parcel. Crouch beneath the adjacent FLAT label instead, and the same breeze slicks your ears back into a very serious envelope."
+  },
+  {
+    "id": "D2",
+    "title": "Pallet Penthouse",
+    "pitch": "You jump onto a stack of empty pallets bearing a HIGH PRIORITY label, and a lift raises you to a shelf of plush packing pillows. Paw the LOW PRIORITY label instead, and the lift lowers you beside the floor-level water bowl."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel's Portrait",
+    "pitch": "You sit on a photo platform labeled FACE FORWARD, and the warehouse camera prints a sticker of your expectant face. Turn around before it flashes, and the machine proudly applies a sticker of your tail to your cardboard box."
+  }
+]

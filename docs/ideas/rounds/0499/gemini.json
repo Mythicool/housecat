@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:11:33.944Z",
+  "digest": "aa9222a424af68f94440ac67bc7e922bd5e708b386a6ab019f1bd5e2dad68447",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Surreal musical seesaw with cheap parametric bellows and joyful two-way contrasts, though keeping landing zones distinct while drifting and framing the popping buttons at cat height needs care."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hilarious literal-machine slapstick with rock-bottom prototype cost and instant tail-out readability, risking feel-bad repetition unless exiting the inverted basket is snappy and labels telegraph the twist."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Iconic cat-and-Robin suitcase comedy with two unmistakable visual punchlines, though relying on animated vignettes risks feeling one-shot and the closing lid can easily block the cat-height camera."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Clever floor-level prop turning one cheap rigid umbrella into either a cozy paw-cradle or a polite ankle hook, risking finicky balance physics when rocking on the curved handle."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Charming, cheap-to-build floating teacup with crisp rim-versus-handle silhouettes and dreamy tilt feedback, risking shallow replayability since both choices settle into passive resting poses."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Funny literalist tape-belt gag that fits the parcel hall well, but RELEASE depends on an existing loop—creating a dead first choice—while animating loose transferring tape is fussy to prototype."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Evocative giant safety-pin ride with playful Under scale, but directional kicking from a coiled grab is fiddly to telegraph and curved metallic reflections are costly and hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Cute decorative payoff turning tinsel into a slipper carpet or leg collar, but convincing draped rope physics strains a cheap 60 fps prototype and near-versus-far swatting reads poorly below a chair."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Wry nose-or-tail inspection joke using the existing meow, but a static up-or-down payoff rarely invites retries while real-time mirror rendering hurts 60 fps budgets and cat-height framing."
+    }
+  ]
+}

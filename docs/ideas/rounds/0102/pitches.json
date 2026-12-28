@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Garland Instructor",
+    "pitch": "You swat the tinsel garland along the sofa, and Robin trails it back and forth for you. Keep swatting and Robin starts wiggling it whenever you approach; loaf beside it instead, and Robin drapes it around a cushion."
+  },
+  {
+    "id": "H2",
+    "title": "The Sticky Apprentice",
+    "pitch": "You grab the lint roller as Robin cleans the rug, making its roll leave a neat bald stripe through a patch of loose fluff. Let go and Robin rolls it over your back instead, leaving your fur comically spiky."
+  },
+  {
+    "id": "H3",
+    "title": "Whiskers in the Colander",
+    "pitch": "You poke your head into an empty salad spinner and push its basket with one paw, sending a lettuce leaf circling your face. Sit outside and bat the handle instead, and the leaf spins away while your ears stay perfectly dry."
+  },
+  {
+    "id": "U1",
+    "title": "Pinball Perch",
+    "pitch": "You jump onto the blunt coil of a giant open safety pin, bending it toward a floating mitten. Stay aboard and it gently springs you into the mitten's thumb; jump off early and the pin launches the mitten instead."
+  },
+  {
+    "id": "U2",
+    "title": "A Thimbleful of Moon",
+    "pitch": "You swat a giant thimble toward a hovering night-light, and its dimpled shadow crawls across a nearby pillow like an enormous rash. Crawl inside before swatting, and the thimble tumbles around you while the shadow stays put."
+  },
+  {
+    "id": "U3",
+    "title": "The Drifting Teaspoon",
+    "pitch": "You leap onto the bowl of a giant teaspoon floating beside a sugar bowl, tipping its handle toward the rim. Walk to the handle and the spoon tips the other way, depositing you inside the bowl with a soft puff."
+  },
+  {
+    "id": "D1",
+    "title": "Tape Training",
+    "pitch": "You swat a label reading 'TAPE TWICE' onto the dispenser, and it obediently lays two strips across your parcel costume. Peel it off and press 'TAPE ONCE' instead, and the machine leaves you with one absurdly long tape eyebrow."
+  },
+  {
+    "id": "D2",
+    "title": "Gate Manners",
+    "pitch": "You rub against a swing gate beneath a label reading 'FOLLOW THE PARCEL,' and it swings after you like an overpolite usher. Sit still and it waits; dart behind it and the gate turns, politely ushering you back."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushioning Bell",
+    "pitch": "You jump on a floor bell beside the label 'RING FOR CUSHIONING,' and a chute drops one packing pillow onto your back. Keep ringing and the chute builds a wobbly stack; step away and it gently dispenses the next pillow beside you."
+  }
+]

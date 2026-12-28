@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:08:04.928Z",
+  "digest": "6c04a87618d154465ed43a8f7c73caf6b4a4e0bf7cd4269025dfe4de8c8e661a",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: one scarf gives a soft bridge or a gentle prank with Robin's glasses riding on top. Risk: real cloth drag costs too much for 60 fps, so it needs a cheap rope or spline version."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hook: one swat unfolds a bridge, the other frames the cat's face in a paper star. Risk: at cat height, players may not tell which arm folds which way before they swat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a cheap two-state prop, with a skidding dish or a funny green cuff. Risk: the skid needs a clear reason to reach the space under the chair, or the choice feels pointless."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a boot that follows the raft like a duckling is charming and gives a real choice. Risk: floating drift and a following object can be hard to read and tune within budget."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the paper sandwich ending is a strong gag. Risk: pressing the center to raise a ridge is not believable, and paper bending costs a lot to show at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a label printer that answers a meow fits the Depot rule well. Risk: staying quiet is a passive non-choice, and the curtain joke may not make anyone try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a tent with the tail poking out is a cute ending. Risk: a floating zipper with fabric walls is hard to read at cat height and expensive to render as cloth."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: flipping a label changes how a machine treats a shelf. Risk: a tiny label edge is hard to see at cat height, and a ramp or a slow roll is a weak payoff."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: the machine obeys a label stuck on the cat's fur. Risk: wrapping a cat in plastic film works against the no-harm tone, and clear film costs a lot to render."
+    }
+  ]
+}

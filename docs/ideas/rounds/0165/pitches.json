@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Ambush",
+    "pitch": "You hide beneath a tipped laundry basket and wait for Robin’s sock to pass. Swat through a hole and the sock hops onto the basket like a flag; stay still and Robin carries the basket away, revealing you mid-stalk."
+  },
+  {
+    "id": "H2",
+    "title": "The Slipper Decoy",
+    "pitch": "You crouch beside Robin’s slippers as they approach the sofa. Push one into the other and Robin’s foot stops at the little pile; leave them apart and Robin slides into both while you spring at the moving toes."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Prank",
+    "pitch": "You grab a silicone pastry brush from the low kitchen shelf and drop it beside Robin. Drop it bristles down and it stands like a ridiculous green shrub; drop it sideways and Robin finds you batting its wobbly handle."
+  },
+  {
+    "id": "U1",
+    "title": "Blink Before You Leap",
+    "pitch": "You wait on a giant old camera as its shutter opens and closes over two different landing pads. Jump through the opening and float onto the velvet pad; wait for it to close and land on the shutter, wearing its blades like a paper crown."
+  },
+  {
+    "id": "U2",
+    "title": "Ribbon on the Run",
+    "pitch": "You grab the loose end of an enormous unspooling ribbon and float beside its roll. Pull while drifting upward and the ribbon loops around you like a halo; let go and it curls around the roll, leaving you bobbing in its empty center."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Keyhole",
+    "pitch": "You jump through the ring of a huge lost key floating above a cushion. Pass through the ring and the key slowly turns around you; land on its teeth instead and it tips, depositing you on the cushion like a very small king."
+  },
+  {
+    "id": "D1",
+    "title": "This Side Has Paws",
+    "pitch": "You swat one of two labels onto a hand truck, then climb aboard. The UP label makes it tilt you upright for inspection; the DOWN label makes it lay you gently on the floor, where its wheels keep politely spinning."
+  },
+  {
+    "id": "D2",
+    "title": "Chute Expectations",
+    "pitch": "You crouch at the mouth of a spiral chute beneath two label stamps. Stamp SLOW and slide around in stately circles; stamp EXPRESS and the chute unwinds into a short straight ramp, delivering you with your fur swept back."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Personal Conveyor",
+    "pitch": "You jump onto a small conveyor beside a label reading HOLD, then swat it onto yourself or the belt. On your fur, it stops and waits for you to move; on the belt, it stops the belt while you walk briskly in place."
+  }
+]

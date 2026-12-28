@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:02:26.046Z",
+  "digest": "631adcf7334050913a55832c68f3b5fc468ed711c956cb5b74db7c2d3dad1dcd",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Being capped by a giant teacup with your tail through the handle is a perfect, readable dream gag. Risk: being trapped can read as failure unless the cat can exit at once and easily."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Ears over the pot rim while Robin waters nearby with exaggerated care is warm, believable mischief. Risk: the payoff relies on bespoke Robin acting, which costs far more than the pot."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing which machine treat you get turns label logic into pure comfort, and the brush on the forehead is a great beat. Risk: neither branch moves the cat forward, and the icons must read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A boinging doorstop is cheap, sound-led and instantly cat-like, and Robin peeking is a nice reward. Risk: a sideways swat versus a straight swat is a subtle input difference players may not perceive."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A magnet pulling giant lost things fits The Under and is easy to read. Risk: the stretched-reflection joke needs costly reflection rendering, and aiming a swat toward a target may feel fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Sticking REMAIN HERE on a moving crate makes labels into a clever stopping tool. Risk: the blanket branch looks almost like nothing happened, so the joke may go unseen."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A napkin dropping over the cat's head is a lovely slapstick beat, and the cloth ramp is believable. Risk: cloth simulation threatens the 60 fps budget, and a too-steep ramp reads as a dead end."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being presented to the bay like a departing parcel is a funny Depot image. Risk: it is a plain seesaw that barely uses label logic and duplicates the music box lid."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A spinning ballerina under a raised lid gives a pretty music-box moment with procedural sound. Risk: it is a generic seesaw, and the alternate outcome is scenery rather than a consequence."
+    }
+  ]
+}

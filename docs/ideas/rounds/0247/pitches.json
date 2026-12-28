@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Plug Patrol",
+    "pitch": "You bat the bathtub plug along its chain, choosing whether to leave it dangling or drop it into the drain. Dangling, it taps Robin's ankle as they pass; in the drain, Robin steps in and discovers a surprisingly well-plugged empty tub."
+  },
+  {
+    "id": "H2",
+    "title": "The Crumb Curator",
+    "pitch": "You nudge crumbs across the kitchen floor, choosing a trail toward Robin's chair or a neat heap under the table. Robin follows the trail and finds you waiting; the heap brings a dustpan instead, which you can promptly sit inside."
+  },
+  {
+    "id": "H3",
+    "title": "Coaster Inspection",
+    "pitch": "You hook a cork coaster off the coffee table and drop it either flat or on edge. Flat, it becomes a tiny bed for one paw; on edge, it rolls to Robin, who retrieves it while you claim the vacant spot."
+  },
+  {
+    "id": "U1",
+    "title": "The Patient Spiral",
+    "pitch": "You jump onto a giant coiled measuring tape and swat its loose end inward or outward. Inward, the springy spiral closes around you like a striped nest; outward, it slowly unrolls into a floating runway with you stranded at its beginning."
+  },
+  {
+    "id": "U2",
+    "title": "One Piece of Nowhere",
+    "pitch": "You grab the knob of a giant jigsaw piece and push it into either of two nearby gaps. One completes a painted duck whose enormous eye opens; the other leaves the duck with a teacup for a head, which politely tips toward you."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Pencil Shaving",
+    "pitch": "You loaf inside a giant curled pencil shaving and swat either its pointed tip or its broad rim. The tip sends your little boat spinning in place; the rim slowly flips it over, leaving you sitting beneath a floating wooden bonnet."
+  },
+  {
+    "id": "D1",
+    "title": "Please Remain Level",
+    "pitch": "You jump onto either end of a tilting tray marked KEEP LEVEL. The low end receives a paper wedge from a diligent machine; switch ends and another wedge appears opposite, until you sit between two absurdly tall stacks of helpful corrections."
+  },
+  {
+    "id": "D2",
+    "title": "Doorstep Instructions",
+    "pitch": "You swat a THIS WAY label onto either side of an automatic loading door. The door follows the arrow, opening toward you like a welcoming arm or away from you to reveal a patient line of empty carts waiting for their parcel."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Wrapping Turntable",
+    "pitch": "You jump onto a wrapping turntable and bat its LOOSE or SNUG label into view. The machine obeys by draping you in one billowing sheet or folding a tidy paper collar around your neck; either way, it presents you to an empty loading bay."
+  }
+]

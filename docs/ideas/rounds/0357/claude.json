@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:27:57.557Z",
+  "digest": "16276687cef38c7f09dc8f0251dd79c044560a848020e8efdcc1c2cf490e236b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a label to change how a machine treats you shows the Depot's core rule through play, and both outcomes are fun. Risk: the bounce may feel like the better result and make GENTLE pointless."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin's unknowing bow when using the towel is believable, funny and easy to read. Risk: tugging with teeth on a stool needs new animation and may look like a fussy precision task."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A bag that turns as the cat turns is true to life and reads well at floor level. Risk: the shopkeeper joke depends on Robin reacting, or players will only see a rotating bag."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Being slowly shown off to the aisle is a cheap, clear and very cat-like joke. Risk: the player only rides and does not act, so a second try may add nothing new."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A locker that politely waits for your tail gives the machines a sweet character and costs little to build. Risk: being closed in can feel like a trap, and the hopeful light is a small reward."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Light shapes that scatter from a spinning snowflake make a strong dream image. Risk: moving cut-out light costs a lot at 60 fps, and the canopy result is vague."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin wearing dents from your kneading is a warm, believable link between you two. Risk: the dents sit at shoulder height, so a cat-height camera may not see the result."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A shadow that makes a pebble look like a big-nosed cat is a clever joke. Risk: shadow shapes need exact angles to read, and dynamic shadows strain the frame budget."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Drifting through giant comb teeth uses scale well. Risk: rocking and a fringe are weak, similar results, so there is no strong reason to choose or try again."
+    }
+  ]
+}

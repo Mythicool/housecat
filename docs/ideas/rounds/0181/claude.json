@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:09:02.691Z",
+  "digest": "69d0b9b04aa8c8d360ceb5e2e120dcf55c706bcbd2d452488686b6d7b210ffda",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A machine that obeys a label and grooms the cat into one magnificent ridge is funny, readable and cheap; risk: the tray choice is a passive watch with little payoff."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tugging the bookmark or loafing on the book so Robin gives up is true cat mischief with a human reaction; risk: a flipped page is hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "An eraser that wipes the dream floor to reveal a teacup is distinctive dream logic and easy to fake procedurally; risk: riding past an intact line feels like no choice."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A cleared patch of frost that makes a bird loom huge is a lovely, cheap mask effect; risk: sitting back adds nothing, so the choice is lopsided."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing a lens to turn the world upside down or sideways is a strong spectacle with a drifting shoe; risk: both outcomes are rotations, and camera spins may disorient."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Labelling yourself so a machine treats you as fragile is a sharp Depot twist; risk: a reel lifting a cat by its collar can read as harm."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A ROLL label that curls a ramp into a tube with a wobbling box is clear label logic; risk: the cat only watches, and the mesh deform costs effort."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Blocking a fan to make a sticky note droop is believable; risk: the change is tiny, sits above cat height and gets no reaction from Robin."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A floating funnel suits the dream mood; risk: a dust ring and facing your own tail are vague, weak consequences that do not read as a choice."
+    }
+  ]
+}

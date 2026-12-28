@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:26:26.131Z",
+  "digest": "7fd7d041628ef57f33177dddd25ed0986f27ed9dac99ebba9aa356135eb12803",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Wearing the GIFT label so the machine bows the cat shows the label-obeying rule at cat height. Risk: leaving the label alone is a passive choice, and the intended customer needs a clear payoff."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Two corners give two warm results: finding the recipe, or a towel ghost Robin reads to. Risk: cloth draping must stay a cheap canned animation, and the corners need to look clearly different."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The cat as the TOO HEAVY weight is a funny, readable label gag that fits The Depot. Risk: the lamp text and the jump-off timing must read without words, and the bridge waiting for you may feel flat."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Squeak or sneak is a clear stealth choice, and Robin peeking pays it off. Risk: the duck under the floorboard is not well motivated, and Robin's awareness logic adds AI cost."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A tiny drip blamed on the cat is believable household mischief. Risk: one water drop is hard to read at cat height, and both outcomes feel too alike to try twice."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting an arrow to route a parcel is cheap and readable. Risk: the twin-arrow machine reveal is vague, and plain left-or-right routing is generic for The Depot."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Freeing a buried sailboat and its waving passenger has dream charm. Risk: why the cat drifts away is unclear, and digging versus jumping gives weakly connected outcomes."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Open or close a giant spyglass is a simple physical toggle. Risk: the hidden eye may feel eerie, not delightful, and floating backward is a thin reward."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A dial that turns to a loaf or a chef-hat fish is a cute reveal. Risk: it is a picture toggle with no consequence, and it links weakly to The Under's lost-things theme."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:15:43.716Z",
+  "digest": "781fcf12921299ffdc71ee7c3d91fd1decaec925ae97121f29c59b17dc10ce23",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Freezing Robin mid-pour with one squeak is instantly readable and makes the stealthy path pay off with a leaf; risk is that the frozen pose reads as being caught rather than as comedy."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pawing a timer across the counter is true cat behavior, and Robin peering around the card is a warm payoff; risk is that a small card at counter height is hard to read from cat level."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding the mast upward or watching the boat sail alone are two dreamy, very different outcomes; risk is that blanket folds and drifting cost too much in cloth simulation and camera work."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A comb-crown versus swept dust stripes gives a funny, visible result from one landing; risk is that the landing zones are too small to aim at, and dust particles strain the budget."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a spoon to make a clatter is believable fun; risk is that a plate slowly turning to face Robin breaks the household realism this setting depends on."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Loafing until a parcel bumps your nose is a gentle stay-or-go choice; risk is that the BALANCE label does not clearly explain why the platform tilts toward the cat."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A carrier pointing at the ceiling, waiting for a road, is a good literal-machine joke; risk is that both outcomes are static poses with no follow-up worth a second try."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Seeing your own whiskers in the lens is charming; risk is that render-to-texture lens views are costly and a growing or shrinking button is too abstract a consequence."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "The machine neatly obeying RING ONCE fits the Depot; risk is that both branches lead to the same bell tap, so the choice has little weight or surprise."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Snow on the Sleeve",
+    "pitch": "You swat Robin’s snowy coat sleeve while it hangs by the door. A white shower lands on their waiting boots, and Robin tiptoes away in socks. Nudge the sleeve gently instead, and the snow slides neatly into one boot."
+  },
+  {
+    "id": "H2",
+    "title": "The Fly’s Window Tour",
+    "pitch": "You jump at a fly on the window, making it dart across the glass while Robin follows with a cup, bumping harmlessly into a curtain. Crouch below the sill instead, and the fly settles within Robin’s reach."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion Receipt",
+    "pitch": "You hook a claw under a long receipt on the coffee table and pull. It unfolds across Robin’s crossword like a tiny red carpet. Let go halfway instead, and the curled end springs up against their pencil."
+  },
+  {
+    "id": "U1",
+    "title": "North Has Left the Compass",
+    "pitch": "You bat a loose compass needle floating beside its giant case. It slowly pivots a suspended cluster of lost keys, opening a gap you can drift through. Tap the opposite end instead, and the keys arrange themselves into a dangling staircase."
+  },
+  {
+    "id": "U2",
+    "title": "A Roomful of Corners",
+    "pitch": "You push a giant glass prism through a shaft of light, scattering colored patches across floating floor tiles. Follow one patch to a nearby ledge, or roll the prism onto another face and watch the patches migrate to a different ledge."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Teacake",
+    "pitch": "You land on a giant lost baking mold drifting above a patch of clouds. Your weight turns its hollow cups upward, catching little floating crumbs. Jump from the other rim instead, and the crumbs spill out as a slow, ridiculous snowfall."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Penthouse",
+    "pitch": "You climb a stack of empty pallets and swat a dangling DOWN label onto the top one. A forklift lowers the whole stack until you’re inspecting its headlights. Tag the bottom pallet instead, and the forklift raises you to shelf height."
+  },
+  {
+    "id": "D2",
+    "title": "Paper With Places to Be",
+    "pitch": "You burrow into crumpled packing paper beneath a SORT label. The sorting arm scoops up your noisy bundle and deposits it in a box marked SOFT. Drag the label onto a second wad first, and the arm packs that decoy while you watch."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushion of Authority",
+    "pitch": "You loaf on a parcel stamper’s foot pedal, pressing a HOLD label onto the conveyor belt. The belt stops with a parcel balanced comically over its edge. Tap the pedal briefly instead, and the label lands on the parcel, stopping it at the next gate."
+  }
+]

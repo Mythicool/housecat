@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:26:13.322Z",
+  "digest": "56e016fdb05785a8e015abd38493995709fb18ace0a1936e908d01d69e5ec5fd",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a call-and-response with Robin, where the swat strength picks a door reveal or a knock back, invites repeat play. Risk: firm and gentle swats on a high handle may be hard to tell apart."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: suitcase-sitting is true cat mischief, and both results are warm and readable. Risk: the sock hat needs reliable procedural cloth attachment, and choosing a side of a case may feel passive."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the label-to-machine logic is clear, and printing your own portrait is a charming keepsake. Risk: a render-to-texture snapshot adds cost, and a 'startled' face could read as distress."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a peanut wig is funny, and the label choice shows Depot rules at cat height. Risk: many floating peanut particles strain the 60 fps budget, and the swat-to-rotate label may read poorly."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: box hats are cheap, silly and readable. Risk: it repeats the costume payoff of D1 and D3, and a box dropped over the cat could look like a trap, not a gift."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: tugging threads to puppet a giant glove suits the lost-things dream. Risk: the thumbs-up and the marble row are unrelated results, so the cause-and-effect feels arbitrary."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a landing spot that sets the bellows' width is a tactile idea. Risk: the two results differ only in duck count, so the second try reveals little, and the ducks lack a link to the theme."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: pulling a bookmark to turn a page is believable and small. Risk: the bigger tug hides the reward, so it feels like a loss, and page art is hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Hook: a sweeping shadow that draws on a wall is dreamy. Risk: shadows that add a face or a moustache have unclear causality, and 'sweeps you into' a face is confusing to read."
+    }
+  ]
+}

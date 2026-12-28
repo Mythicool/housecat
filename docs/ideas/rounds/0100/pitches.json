@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's Last Drip",
+    "pitch": "You jump onto the drying rack's lower bar, tipping a sock until a lingering drop lands on Robin's wrist. Robin looks up at your solemn face. Stay on the floor and bat the sock instead, and the drop lands on your nose."
+  },
+  {
+    "id": "H2",
+    "title": "Cold Shoulder, Warm Hand",
+    "pitch": "You swat an ice cube across the kitchen floor toward Robin, who cups it in one hand and offers the other for a head rub. Bat it under the ice tray instead, and it slowly slides back out wearing a puddle."
+  },
+  {
+    "id": "H3",
+    "title": "The Quiet Page Turner",
+    "pitch": "You loaf on the corner of Robin's open magazine while Robin reads beside you. When Robin gently lifts the page, your paw rises with it like a tiny salute. Grab the corner instead, and the page folds over your head."
+  },
+  {
+    "id": "U1",
+    "title": "Sand With Nowhere to Be",
+    "pitch": "You jump into a broken hourglass and push off its curved wall, sending a slow cloud of sand through the crack. Grab the dangling frame instead, and the glass turns beneath you, pouring its glittering contents back over your ears."
+  },
+  {
+    "id": "U2",
+    "title": "Dots Across the Ceiling",
+    "pitch": "You land on one end of a giant domino, tilting it until its black dots cast enormous circles overhead. Swat the raised end instead, and the domino drifts upright, leaving you peering through the gap beneath its improbably balanced edge."
+  },
+  {
+    "id": "U3",
+    "title": "The Unhurried Hinge",
+    "pitch": "You squeeze inside an enormous lost spectacles case and curl up. Its lid floats gently shut, then opens to reveal your face framed by velvet. Push the lid from outside instead, and the empty case slowly claps for you."
+  },
+  {
+    "id": "D1",
+    "title": "Please Attach Here",
+    "pitch": "You swat a suction cup labeled HOLD against a parcel, and the sorting arm obediently lifts the parcel with the cup stuck to its side. Grab the cup before it lands, and the arm lifts you gently by your attached collar tag."
+  },
+  {
+    "id": "D2",
+    "title": "A Beacon for One",
+    "pitch": "You jump onto the loading bay light's switch, illuminating a label that says ARRIVING. A conveyor brings an empty box to meet you. Jump off before the beam reaches the label, and the box rolls away with its flaps waving."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Divider",
+    "pitch": "You push a cardboard divider marked SEPARATE between two parcels, and a machine slides them politely apart. Hide behind the divider instead, and the machine moves the parcels to either side of you, leaving you in your own little lane."
+  }
+]

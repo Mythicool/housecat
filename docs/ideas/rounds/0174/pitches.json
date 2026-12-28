@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Window's Secret Barber",
+    "pitch": "You swipe condensation from the frosted window in a narrow stripe or a broad patch. Robin spots your single enormous eye through the stripe and peers back; the broad patch reveals your whole face, prompting an equally serious nose-to-glass greeting."
+  },
+  {
+    "id": "H2",
+    "title": "Mat of Many Footprints",
+    "pitch": "You jump onto the damp bath mat and choose whether to walk across the tiles or sit down first. Walking leaves a procession of tiny paw prints for Robin to follow; sitting leaves one magnificent, furry bottom print beside the bath."
+  },
+  {
+    "id": "H3",
+    "title": "The Cereal Box Witness",
+    "pitch": "You push an empty cereal box toward Robin's breakfast chair, choosing its open end or its flat side. Open end first, it catches a rolling orange and delivers it to Robin; flat side first, the orange escapes and Robin chases breakfast across the floor."
+  },
+  {
+    "id": "U1",
+    "title": "The Eraser's Two Landings",
+    "pitch": "You leap onto a giant rubber eraser floating beside a pencil cliff, landing on its pointed end or its flat end. The point dips toward a drifting page; the flat end tips you into a slow somersault, with both destinations visible throughout."
+  },
+  {
+    "id": "U2",
+    "title": "Whisker Rehearsal",
+    "pitch": "You grab a loop of a giant springy whisk and pull it toward either of two floating measuring cups. Release sends the whisk tapping your chosen cup, which wobbles like an operatic singer; pull farther and both cups perform a wobbly duet."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Clothespin",
+    "pitch": "You jump onto one jaw of a giant clothespin drifting beside a floating handkerchief. Land near its hinge and the jaws gently grip the cloth, making a sail; land near the tip and they release it, sending the handkerchief billowing over you."
+  },
+  {
+    "id": "D1",
+    "title": "Cordially Misdelivered",
+    "pitch": "You swat a cord reel's loose end across either a FLOOR or CEILING label. The warehouse reads your chosen label and carries the reel along that surface; choose the ceiling and its dangling cord follows beneath like an employee who forgot their trousers."
+  },
+  {
+    "id": "D2",
+    "title": "The Sleepy Ink Pad",
+    "pitch": "You jump on a rubber stamp beside labels reading AWAKE and ASLEEP. Stamp AWAKE and a sorting arm gives your parcel a brisk little wave; stamp ASLEEP and it gently tucks the parcel under packing paper, leaving your ears sticking out."
+  },
+  {
+    "id": "D3",
+    "title": "Airmail With Whiskers",
+    "pitch": "You tug one of two labels onto a packing-air pillow: INFLATE or DEFLATE. A machine obeys, puffing the pillow beneath your parcel until you ride above the belt, or flattening it until your parcel settles and your ears skim past the scanner."
+  }
+]

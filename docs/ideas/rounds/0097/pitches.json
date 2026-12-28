@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Plug's Little Wake",
+    "pitch": "You bat the bathtub plug toward the drain or along the wet rim. At the drain, it seals with a squeak and traps a wobbling puddle; along the rim, it spins away and splashes Robin's waiting sponge."
+  },
+  {
+    "id": "H2",
+    "title": "The Crumb Detour",
+    "pitch": "You follow a crumb trail to Robin's chair, then nudge the last crumb left or right. Left sends it under a slipper, making Robin lift one foot in puzzlement; right leaves it on the slipper's toe for a surprise inspection."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Occupant",
+    "pitch": "You push your head into an oven mitt lying on the floor, or hook it by the thumb and drag it to Robin. Wear it and Robin sees a mitten with whiskers; deliver it and Robin discovers a very damp thumb."
+  },
+  {
+    "id": "U1",
+    "title": "The Measuring Tape's Big Opinion",
+    "pitch": "You jump onto the loose end of a giant coiled measuring tape, landing near its edge or center. The edge peels upward into a slow spiral around you; the center presses down and sends the numbered tip floating past like a nosy tongue."
+  },
+  {
+    "id": "U2",
+    "title": "A Piece With Two Shadows",
+    "pitch": "You swat a giant jigsaw piece by its round tab or its hollow notch. The tab makes it tumble gently, casting a crown-shaped shadow on a nearby wall; the notch sends it sailing sideways, where its shadow gives you enormous ears."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Funnel",
+    "pitch": "You leap into the wide mouth of a giant funnel or land on its narrow spout. From the mouth, you drift out in a puff of suspended fluff; from the spout, your weight tips the funnel and releases the fluff like a vast, slow sneeze."
+  },
+  {
+    "id": "D1",
+    "title": "This Side Meows",
+    "pitch": "You loaf on either end of a tilting tray beneath labels reading UPRIGHT and ROLL. The UPRIGHT end tips you gently into a standing carton; the ROLL end tips a soft packing tube across your path, making the scanner follow its journey instead."
+  },
+  {
+    "id": "D2",
+    "title": "Doorstep Delivery",
+    "pitch": "You meow at the automatic loading door beside the IN label or the OUT label. IN opens it just enough for a conveyor to bring you an empty box; OUT opens it wide, and the conveyor politely carries the box away again."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Chute",
+    "pitch": "You swat one of two hanging destination labels onto a small chute. BEDROOM sends a padded parcel down beside you; KITCHEN sends a stack of empty containers instead, which nest together with a comic clatter as the machine awaits its next delivery."
+  }
+]

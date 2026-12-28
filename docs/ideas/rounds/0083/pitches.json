@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Corduroy Catwalk",
+    "pitch": "You paw a loose lamp cord beneath the sofa, pulling its inline switch within reach. Tap it and the lamp clicks on, revealing Robin's startled face; leave it alone and you can slip past in darkness while Robin keeps reading."
+  },
+  {
+    "id": "H2",
+    "title": "The Doorstop's Encore",
+    "pitch": "You flick the spring doorstop and duck behind the door. Its twang sends Robin looking behind the curtain instead; leave the spring alone and you can follow Robin quietly into the hall, though the curtain remains unexplored."
+  },
+  {
+    "id": "H3",
+    "title": "Cereal Box Architecture",
+    "pitch": "You jump onto an empty cereal box beside the counter. Crush it flat to make a bridge to a low stool, and Robin finds your face peering over breakfast; jump beside it instead, and the box stays upright for hiding."
+  },
+  {
+    "id": "U1",
+    "title": "The Top Takes Sides",
+    "pitch": "You swat a giant wooden top across a gap, then leap onto its broad side as it settles. Push its point toward the ledge for a narrow bridge, or its crown toward it for a round, slowly rolling crossing."
+  },
+  {
+    "id": "U2",
+    "title": "A Lidful of Sky",
+    "pitch": "You leap onto the open lid of a giant music box and push off. Land near the hinge and it stays open, framing your float through the gap; land near the rim and it closes gently beneath you, making a tabletop landing."
+  },
+  {
+    "id": "U3",
+    "title": "The Teacup's Listening Ear",
+    "pitch": "You grab the handle of a giant fallen teacup and drift around it. Pull the handle upward to make an arch you can float through, or turn it sideways to make a snug loop where you hover like a portrait."
+  },
+  {
+    "id": "D1",
+    "title": "Under Examination",
+    "pitch": "You swat one of two labels beneath the inspection lamp: HOLD or RELEASE. HOLD makes the lamp swing down and examine your whiskers; RELEASE sends it sweeping aside, lighting a short route to the next conveyor while your shadow races ahead."
+  },
+  {
+    "id": "D2",
+    "title": "Dockside Recliner",
+    "pitch": "You jump onto a dock leveler and paw either the RAISE or LOWER label. The platform tilts toward a high shelf or settles beside a low cart; on the steep route, a loose parcel slides down to politely join you."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Personal Chute",
+    "pitch": "You grab a dangling tag beside a flexible parcel chute and pull it left or right. The chute bends toward a basket or a stack of cushions; slide inside to arrive upright in the basket or emerge upside down on cushions."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:23:14.880Z",
+  "digest": "bc986c8b9c4f53c9198ec05abf3177643eb07d075d5f30491645edfb7cea9fc3",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Pulling the tape into a curling bridge is a tactile, readable payoff that fits the lost-things dream. Risk: the let-go branch may feel like the wrong choice unless the spin is as fun as the bridge."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A slipper riding the door track and Robin finding you posed beside the pair are both believable, funny mischief. Risk: keeping the slipper physics on the track stable and readable at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Plastering an EXPRESS label onto a plodding trolley shows the label rule clearly, and the still-crest branch is a nice contrast. Risk: real-time fur lift could strain the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing between riding the train and throwing the switch for a cobweb-wig loop is distinctive and dreamlike. Risk: track and loop pathing cost more than the other pitches, and the camera may lose the cat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A FLATTEN curtain giving a silly fur parting, or a camera snapping your tail, plays on labels well. Risk: pressing strips could read as a hazard, and both outcomes are small, cosmetic reveals."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Landing on the edge or the middle of the placemat is a simple choice that is easy to read, and the saucer is a warm reward. Risk: Robin's waiting hand at an empty spot feels staged rather than natural."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A stamp marking its own handle is a playful dream paradox. Risk: the difference between hitting the handle and the face of a bouncing stamp is hard to read, and the result is hard to parse."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Rotating the turntable toward the basket or the shelf makes a clear left/right choice that obeys the labels. Risk: it plays like a menu with little mischief, and a robot arm touching the cat may feel off."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A cozy sun patch and a warm towel give a gentle household moment. Risk: the move-into-its-place branch is unclear, stillness gives little agency, and the two outcomes look nearly the same."
+    }
+  ]
+}

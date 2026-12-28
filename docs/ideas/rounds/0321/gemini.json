@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:07:41.311Z",
+  "digest": "b6c63a1d45981bb8f1267df793d64f68901a4006b8901a796ceacb0c7d16dd1b",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Loafing for a solemn forklift versus two-pawing for a tiny trolley nails Depot comedy at cat height, though separating intentional edge-pawing from casual walking needs crisp scale feedback."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Betraying your own tail or vaulting the squeaky board so Robin accuses a cushion is peak floor-level mischief, though poorly telegraphed board edges could make self-betrayal feel accidental."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Crowning a sleeping robot vacuum into a cruising monarch or a plant into leafy royalty is tactile try-twice mischief, though the static plant risks feeling flat next to the roaming vacuum."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Digging partially to pivot or fully to glide in low gravity turns cat effort into a distinct physical toy, though overshooting the landing risks feeling frustrating unless both states reward exploration."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a swinging arrow to send your parcel cart into waiting carts or cardboard cats delivers a charming Depot punchline, though blind doors and one-off reveal rooms lose replay pull after two runs."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a floating colander via a feather-cloud lift or single-feather spin has dreamy Under charm, though tall colander walls hurt cat-height readability and feather clouds strain the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tipping dish-rack plates toward Robin or yourself is a cheap procedural clatter gag, though mirrored left-right outcomes feel thin and risk reading as kitchen hazard unless Robin sells the applause."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a giant spyglass to frame a mitten or marble above your cat ears is an adorable sight gag, though switching between two static portraits feels passive and breaks cat-height continuity."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Treating the cat as an earnest parcel inspecting its face or tail fits Depot humor, though dual live mirrors strain a tight 60 fps budget and one-versus-two pedal taps risk accidental double presses."
+    }
+  ]
+}

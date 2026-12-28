@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:59:01.741Z",
+  "digest": "7bc45d14a66205996e2a4857db02fcdf9c3217beae3a2e5276c07f2861cc67d0",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: freezing in a drawer as Robin almost shuts it is pure cat, and both timings pay off. Risk: Robin's noticing must be clearly readable, or stillness feels like doing nothing."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a light patch you can aim at Robin or keep to chase at your paws. Risk: the forehead payoff sits above cat height, so camera framing and a cheap fake light patch must sell it."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a literal label pun turns your fidgeting into a paper hat. Risk: the joke depends on reading text, and the input timing window must be generous and clearly shown."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: stillness lets a giant button carry you through its buttonhole into a new space, which sells the dream scale. Risk: the swat branch is a weak spin with little payoff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a wind-up mouse used as a ride, with release timing deciding crossing versus floating. Risk: the upward drift is arbitrary, and the hold timing may feel like a fiddly platforming test."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a rattling spoon that Robin conducts is a cute shared moment. Risk: the still branch is anticlimactic, and the conducting reaction is hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a buried boat drifts through buttons and wears button accessories. Risk: both digs give near-identical cosmetic outcomes, so the choice carries little meaning."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: a meow makes a Return to Sender envelope roll back to you. Risk: the silent branch's backward label is confusing, and the label-to-machine logic is loose."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a weighbridge frames a frozen cat like a portrait. Risk: an admiring parcel does not follow from the label, so the machine logic breaks and the payoff is faint."
+    }
+  ]
+}

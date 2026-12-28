@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:56:16.966Z",
+  "digest": "98d24ba80bf36433210fd517f65f7dc5b27c06700c1668011ece842a0921a018",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A label flip that picks between a speed rush and a warm nap is clear and replayable, and a spline push is cheap. Risk: the short lane may feel like a cutscene unless the cat can steer or lean."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Paws appearing as tiny toes is a charming sight gag with a warm second branch. Risk: Robin's lift and the paw alignment must line up exactly, or the joke falls apart."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A carousel of spinning shadows is beautiful and easy to read at cat height. Risk: rotating shadow casting at 60 fps needs a faked cookie light, and the still branch is less exciting."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A cat that labels itself and gets filed fits the label rules of the Depot perfectly. Risk: the meow branch only shows an empty slot, so the second choice feels weak."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A newspaper hat and a face framed in print are believable, funny moments. Risk: procedural paper folding around a moving cat is costly to animate and to keep clean."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Erasing a line to reveal sleepy doodled faces is distinctive and dreamlike. Risk: the eraser-reveal logic feels backwards, and the jump branch result is vague."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Physics that tips the raft is cheap and readable, and placing weight is a real choice. Risk: catching a button is a plain reward, so players may not try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Doors that obey OPEN and CLOSED signs fit the Depot. Risk: both outcomes are nearly the same, and a shut door hides the cat at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Sharing a scarf with Robin is a sweet bond. Risk: a live wool cloth sim around two bodies is too costly for 60 fps, and the release branch is flat."
+    }
+  ]
+}

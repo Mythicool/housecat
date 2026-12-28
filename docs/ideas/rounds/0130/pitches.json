@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Laundry With Opinions",
+    "pitch": "You swat one sock dangling from the drying rack, and its partner slides down beside it. Swat the other end instead and a tea towel drapes over both, leaving Robin staring at what looks like a tiny laundry tent."
+  },
+  {
+    "id": "H2",
+    "title": "The Cube That Got Away",
+    "pitch": "You paw an ice cube from Robin's freshly filled tray and choose which way to bat it across the counter. Toward the sink, it vanishes with a plink; toward Robin's empty mug, it lands inside and makes her inspect her drink."
+  },
+  {
+    "id": "H3",
+    "title": "The Crooked Coaster",
+    "pitch": "You nudge a cork coaster beneath Robin's empty glass. Push from one side and the glass tilts until Robin catches it; push from the other and the coaster flips onto your paw, prompting her to offer you a drink."
+  },
+  {
+    "id": "U1",
+    "title": "Sand With Somewhere to Be",
+    "pitch": "You jump onto one side of a broken giant hourglass, sending its floating sand drifting toward a crack. Land on the other side and the grains stream around the glass instead, outlining an enormous ghostly hourglass with you suspended inside."
+  },
+  {
+    "id": "U2",
+    "title": "A Spot of Trouble",
+    "pitch": "You swat a floating domino at either end of a short row of giant tiles. One end tips them into a neat wall; the other sends the last tile tumbling upward, where it settles on its edge like a very smug door."
+  },
+  {
+    "id": "U3",
+    "title": "The Pocket Comb Current",
+    "pitch": "You grab a tooth of a giant lost comb and kick off in low gravity. Pull from its spine and the comb glides straight through drifting fluff; pull from a tip and it turns, gathering the fluff into an absurd floating mustache."
+  },
+  {
+    "id": "D1",
+    "title": "Vacuum Delivery",
+    "pitch": "You press a suction cup onto a parcel labeled UPRIGHT, then ride as the warehouse arm lifts it. Attach it to the top and you arrive sitting proudly; attach it to the side and you reach the shelf wearing the parcel like a wall."
+  },
+  {
+    "id": "D2",
+    "title": "After You, Beacon",
+    "pitch": "You swat a loading bay light toward a box labeled FOLLOW LIGHT. Aim it at the open bay and the box rolls obediently outside; aim it at a nearby mirror and the box chases the reflection until its nose meets the glass."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Turntable",
+    "pitch": "You jump onto a small turntable beside two parcels labeled FACE FRONT. Sit beside one and the machine turns it toward you; sit between them and it keeps swiveling both, producing an awkward mechanical dance while you watch from the middle."
+  }
+]

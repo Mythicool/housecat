@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Scarf's Missing End",
+    "pitch": "You grab the loose end of Robin's wool scarf and pull it from beneath the sofa, revealing a row of forgotten toy mice. Tug gently and one emerges; yank and the whole mouse parade tumbles out at your feet."
+  },
+  {
+    "id": "H2",
+    "title": "Bag With a Secret Window",
+    "pitch": "You hide inside a paper grocery bag while Robin sorts groceries. Poke your nose through a small tear and a carrot rolls past your face; stay still and Robin folds the empty top over you like a little tent."
+  },
+  {
+    "id": "H3",
+    "title": "The Biscuit Tin Drummer",
+    "pitch": "You swat a biscuit tin lid balanced against Robin's kitchen chair. A light tap sends it wobbling in place, reflecting flashes across the floor; a harder swat rolls it under the table, where Robin's slippers stop its noisy escape."
+  },
+  {
+    "id": "U1",
+    "title": "Six Slow Doors",
+    "pitch": "You jump through a giant paper snowflake suspended in the low gravity of The Under. Aim for its center and the whole snowflake slowly spins around you; squeeze through an outer cutout instead and its dangling paper points flutter like enormous eyebrows."
+  },
+  {
+    "id": "U2",
+    "title": "An Hour Under Your Nose",
+    "pitch": "You loaf on the rim of an enormous pocket sundial drifting in The Under. Face its little pointer and your shadow reveals a tiny painted moon beneath it; turn around and your tail sweeps a long shadow across every hour at once."
+  },
+  {
+    "id": "U3",
+    "title": "The Colander Constellation",
+    "pitch": "You leap onto an enormous floating colander and peer through its holes. Land inside and you see pinpricks of light crawl across your fur as it rotates; land on its curved underside and it slowly rolls you into a spotty upside-down sky."
+  },
+  {
+    "id": "D1",
+    "title": "Locker Room Service",
+    "pitch": "You meow at a parcel locker whose scanner has mistaken you for a delivery. Enter the open compartment and it slides you to a hatch beside a waiting toy mouse; stay outside and the hatch presents the mouse to your empty compartment instead."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Thorough Turn",
+    "pitch": "You jump onto the Depot's stretch wrap turntable beside a box marked FRAGILE. Sit on the box and the machine wraps it gently around you; sit beside it and only the box gets wrapped, leaving you watching its slow, solemn spin."
+  },
+  {
+    "id": "D3",
+    "title": "The Receipt That Follows",
+    "pitch": "You grab the end of a receipt curling from the Depot's label printer. Pull it toward a parcel marked KEEP UPRIGHT and a nearby lifter stands the box on end; drop the receipt over your back and the lifter politely raises your tail instead."
+  }
+]

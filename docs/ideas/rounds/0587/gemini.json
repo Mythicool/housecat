@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:12:17.356Z",
+  "digest": "0416593e6c078c7ac05ae2ca5f31b071cdc130a36f8d041803ea83be53f1defc",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Balancing on a giant floating pencil to draw or erase your own reflection is an irresistibly replayable toy, though a low cat-height camera perched on the barrel risks hiding the paper surface beneath."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Stamping OVERHEAD or UNDER cleanly turns The Depot's label rule into two distinct spatial routes, though legible floor-level typography and reliable swat-versus-push targeting are key risks."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Bunching the bath mat to reroute Robin or flattening it to ride along delivers charming cat-level mischief, though distinguishing pull from push with existing actions and cheap cloth feel is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Choosing between an ear-deep packing-peanut burial and an empty-box thump hilariously teaches label removal, though faking pouring peanuts at 60 fps and making the empty landing feel equally juicy are risks."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Using a giant whisk's springy wires for vertical squeeze or sideways snap launches offers tactile procedural twang, though mapping push-versus-pull inside curved wires risks awkward camera and collision snags."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tempting Robin with a swatted shirt or holding still to earn a fabric hood is cheap, relatable stealth comedy, though doing nothing can feel accidental and the draped shirt risks blocking cat-height sightlines."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Batting salad servers apart to pin one or nudging them together for Robin to clear is a cute micro-gag, though separating swat intent physically is fiddly and floor-bound servers feel contrived."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Chasing hourglass sand for a glitter moustache or sitting for a grain outline is poetic, but both payoffs are purely cosmetic, hard to read at cat height, and costly to sell procedurally at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Sticking or peeling a suction cup on a LIFT label overlaps with D1's vertical ride while straining existing cat actions, with box walls blocking sightlines and an unintuitive gentle-drop float payoff."
+    }
+  ]
+}

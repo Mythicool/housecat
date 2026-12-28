@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:06:46.414Z",
+  "digest": "cb35fd40dd54e9cee5fb2ab85135e3e8381af88281a4bb571ce53d8e8bf65b4d",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A cat-in-box throne or a hidden cat with only the tail showing makes both outcomes charming, and the label rule is clear. Risk: the flap animation must read as the box obeying, not as a trap closing."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hiding among socks while Robin sorts is very believable, and both outcomes are warm and funny. Risk: Robin's mistaken lift and handling animation costs the most and must stay gentle."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Licking or leaving the last crumb gives a clear evidence choice, with a funny payoff when Robin finds their own mess. Risk: a tiny crumb on a shirt is hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A cloud among grass blades is a memorable dream image, and it comes from a simple landing choice. Risk: players may not tell which side of the piece they will land on before they jump."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The umbrella opening like a flower or closing over you with ears showing gives two strong images. Risk: climbing versus dropping along a curved handle is a fiddly input to read."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cat silhouette versus a parcel-bow projection is a clever label joke that suits the Depot. Risk: the difference between facing sideways and facing forward is subtle at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flipping IN to OUT gives a clear demonstration of label logic and is cheap to prototype. Risk: both results are plain transport, so the second try adds little delight."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Wearing a found toy mouse is cute, but both choices end in the same discovery. Risk: pawing a lamp cord suggests unsafe play, and the choice feels weak."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A top with an offended frown is funny once. Risk: spin direction is hard to read and to control, and grin versus frown feels arbitrary rather than earned."
+    }
+  ]
+}

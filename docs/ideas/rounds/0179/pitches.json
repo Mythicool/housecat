@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Flour Inspector",
+    "pitch": "You swat a rolling pin across Robin's floured counter, and it leaves two neat tracks like a tiny highway. Stop it with a paw and Robin follows your road with a toy car; let it roll and the car gets stranded."
+  },
+  {
+    "id": "H2",
+    "title": "The Unreliable Measurement",
+    "pitch": "You pin the end of Robin's tape measure while Robin measures a cushion. Let go early and the tape snaps gently home, making Robin measure the cat instead; keep holding and Robin proudly announces the cushion is three cats wide."
+  },
+  {
+    "id": "H3",
+    "title": "Timer Training",
+    "pitch": "You meow beside the kitchen timer whenever Robin checks the oven. Repeat it and Robin starts checking the timer every time you meow, even from your loaf; stay quiet and Robin waits for the bell, leaving you gloriously ignored."
+  },
+  {
+    "id": "U1",
+    "title": "Weather on Demand",
+    "pitch": "You jump onto a giant snow globe and drift down its curved glass. Land near the top to send flakes swirling around a tiny lighthouse; land beside its base and the flakes settle, revealing a miniature keeper waving a towel."
+  },
+  {
+    "id": "U2",
+    "title": "A Light Snack",
+    "pitch": "You swat the switch on a giant flat flashlight, sending a broad beam across a floating cracker. Leave it on and a cluster of crumbs drifts into the light like an audience; switch it off and they scatter in every direction."
+  },
+  {
+    "id": "U3",
+    "title": "The Mitten's Missing Hand",
+    "pitch": "You jump into a giant lost mitten and push against one side from within. Push toward the thumb and it waves at a passing cloud; push toward the fingers and it makes a solemn salute as you float away."
+  },
+  {
+    "id": "D1",
+    "title": "Forklift Etiquette",
+    "pitch": "You loaf across a pallet jack's forks beneath a label reading HANDLE WITH CARE. Stay put and the jack creeps forward, bowing at every bump; hop off and it rolls briskly away, leaving the label bowing alone on the floor."
+  },
+  {
+    "id": "D2",
+    "title": "Return Customer",
+    "pitch": "You jump onto the returns counter beside a label marked TRY AGAIN. Each time you hop down and return, the counter pushes its little welcome mat farther out; leave after one visit and the mat stays neatly tucked beneath it."
+  },
+  {
+    "id": "D3",
+    "title": "The Repeat Dispenser",
+    "pitch": "You swat a label dispenser's lever beneath a sign marked REPEAT. Swat twice and it learns to spit out pairs of labels, decorating its own nose; swat once and it produces one label, which lands neatly on your paw."
+  }
+]

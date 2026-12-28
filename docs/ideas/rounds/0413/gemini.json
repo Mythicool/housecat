@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:25:23.081Z",
+  "digest": "4a3b75d4a30d9984271ba09b2a1b30ee2d1d58a9bc04580746cbdb366438a4b9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Iconic baseboard-height cat comedy with dirt-cheap procedural spring audio and a funny play-innocent payoff, but the muted branch needs clear swat-then-dampen timing and framing for Robin's doorway peek."
+    },
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a spotlight onto HOLD or RELEASE labels creates a hilarious, ultra-cheap slapstick freeze-frame toy that reads cleanly at cat height, though lamp aiming will feel fussy without generous angle snapping."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Balancing a giant music-box lid by cat weight to align a moon keyhole or trigger the wrong-moon ballerina is dreamy and distinct, but keeping the ballerina visible once the lid shuts is a tough framing risk."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Turning one giant painted top into either a spinning lift or a walkable spiral ramp is a tactile, cheap Under prototype, though spinning carry physics can feel dizzying and the flat path needs its own payoff."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hopping onto giant RAISE and LOWER floor labels pairs instant cat-height readability with an endearing parcel scanner, but mechanically it risks feeling like a plain two-button lift without rich scanner charm."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Batting a lamp cord across Robin's slipper path delivers crisp floor-level physical comedy, but pushing it aside just cancels the gag and procedural cord physics can turn finicky at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Emerging from a giant funnel wearing its dangling tag as a bib is a charming twin-exit gag, but enclosed narrowing-cone cameras, custom drift physics, and wearable cloth stretch the budget and core actions."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Pawing RETURN or FORWARD tags for a polite flip-back or soft mail-sack drop fits Depot labels cheaply, but it plays like a stiff binary track switch with an awkward gap between tagging and riding the chute."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Nesting inside Robin's hanging apron pocket creates an adorable peekaboo reveal, but jumping out yields an empty non-outcome and clipping-free procedural cloth hammock physics are too costly for one joke."
+    }
+  ]
+}

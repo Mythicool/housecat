@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:09:38.633Z",
+  "digest": "1c3cb0e0be6a29b15e871db2475cdbf151525350acbb8f603c2e9b373440966d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "An invisible border Robin obeys is a funny, cat-true power you would test twice. Risk: knead placement must read clearly, or Robin's detour looks random."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing under growing folds until only ears show is cozy, cheap and clearly obeys the FOLD label. Risk: waiting is passive, so each fold needs a clear cue."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A swat game Robin joins, plus a washcloth curtain on your head, feels warm and believable. Risk: the loop needs Robin to pass the rack often without it feeling scripted."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A climbable sand hill or a sandy moustache is a strong choice with a big visual payoff. Risk: flowing sand at 60 fps needs a cheap fake rather than a real simulation."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Trailing the bookmark across the floor for a chase is a lovely reward. Risk: the tuck-in-book outcome is dull, and a drop on the knee needs a forgiving target."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A machine that mimics the cat fits the Depot's label rules well. Risk: copying a pause is hard to read, and a double stamp is a small payoff at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Being displayed like treasured glasses is charming and readable. Risk: drifting in low gravity is fiddly to control, and both outcomes leave the cat mostly passive."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A whisk that blooms around the cat is a pretty dream image. Risk: fling physics needs careful tuning, and the choice between handle and tip feels arbitrary."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Tugging a suction cup is tactile. Risk: quick versus long release only weakly links to the HOLD label, and popping flaps is too small a payoff to try twice."
+    }
+  ]
+}

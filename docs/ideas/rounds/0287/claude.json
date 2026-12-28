@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:52:22.680Z",
+  "digest": "e7d687e3f5f177aff9b9d9093f2082858069ec1e01d657b4522a220a39a799b2",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Offering a sleeve so Robin can rub your cheek is warm, and the self-pat is a great second try. Risk: Robin's hand-in-sleeve animation must read clearly at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Choosing between riding the arm and sending your paw print alone fits the label-obeying Depot. Risk: the stamp-then-sit sequence needs clear cues so players link the mark to the lift."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A marble orbiting your head like a tiny moon is a strong dream image, and the swing physics are cheap. Risk: the yank result is weaker, and tuning the spring may make the gentle pull feel fiddly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Wearing a parcel as a hat is a funny payoff for literal machine logic. Risk: it is unclear whether the cup, the box or the cat ends up on top, so the consequence may confuse players."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin tucking the mat around a kneading cat is cozy and believable. Risk: a slowly unfolding cloth costs frame time, and the flipped-open loaf is a weak contrast."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Your reflection joining the family photo is touching, and the seasick tilt is funny. Risk: the fridge door sits above cat height, and the live reflection strains the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The sand beard is a funny, memorable image, and the throne suits a cat. Risk: falling sand particles are costly, and the link between the cork position and the result is hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A machine that waits patiently while you loaf is gentle and fits the label theme. Risk: staying changes nothing you can see, so the choice feels passive and the bow is a small reward."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A giant button as a raft is a good lost-thing image. Risk: threading through one hole or two is fiddly with cat actions, and spinning versus tipping are both hard to read as a choice."
+    }
+  ]
+}

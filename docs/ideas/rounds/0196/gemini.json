@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:38:58.941Z",
+  "digest": "d046494c8c54acd00a5f38b5c103d31c26d5cf0fdfdf6e1dd2a0d8659db53eff",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Labeling a cushion or yourself RETURN to ride the conveyor to a chair nails Depot's premise with two-step comedy, though swatting a sticker onto your own flank is an awkward cat verb."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Scanning your gray stripes as a barcode for an automated brush or fur-sweep is a hilarious cat-height Depot gag, but making approach side clearly telegraph which outcome triggers risks feeling arbitrary."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a floating magnet toward a giant paper clip or tin button offers a crisp target choice with two funny found-object faces, though selling clear faces with simple procedural shapes is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Jumping into a pot or tipping it first uses two real cat verbs for adorable, cheap floor-level comedy, but leaving Robin out entirely weakens Household fit and risks a one-off visual gag."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Jumping through a giant button's holes to wear a wobbling bubble hat or launch the trapped button creates two joyful toys, though identical holes risk feeling random and tight aerial aiming can get finicky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a spring doorstop delivers iconic procedural twang and fun Robin reactions at floor level, but a tiny spring pushing a door both open and shut strains believability and muddles swat direction."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding a KEEP LEVEL dock leveler fits Depot's literal machines cheaply, but why leveling leaves a tiny parcel perched on edge is murky and hard to read across the platform from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging an oven towel to drape Robin's foot or make a crooked flag fits household mischief, but procedural cloth snagging is fragile at 60 fps and an oven handle sits awkwardly above cat height."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Tipping a giant floating music box lid matches The Under's dreamy look cheaply, but orbiting sequins versus sequins drifting inside feel nearly identical, wasting the music box hook and risking camera occlusion."
+    }
+  ]
+}

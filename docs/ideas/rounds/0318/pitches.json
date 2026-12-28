@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Coat's Winter Beard",
+    "pitch": "You paw fresh snow from Robin's hanging coat onto a shoe, and its laces acquire a ridiculous white moustache. Leave the coat alone and its melting snow reveals a forgotten mitten tucked underneath, slowly waving as the fabric drips."
+  },
+  {
+    "id": "H2",
+    "title": "A Fly's Double",
+    "pitch": "You swat at a fly on the window and watch it dart away while its reflection appears to escape in the opposite direction. Crouch and follow instead, and it lands on Robin's nose, making Robin go cross-eyed."
+  },
+  {
+    "id": "H3",
+    "title": "The Biscuit Tin Audience",
+    "pitch": "You push your nose beneath the loose lid of Robin's biscuit tin, lifting it enough to reveal your own face in the shiny underside. Withdraw slowly and the face bows; let go and it disappears with a tiny clang."
+  },
+  {
+    "id": "U1",
+    "title": "North Has Wandered Off",
+    "pitch": "You swat a loose compass needle across a giant floating map, and it spins to reveal a tiny cat-shaped hole beneath its usual resting place. Sit on the needle instead, and the map drifts away with you as its bewildered landmark."
+  },
+  {
+    "id": "U2",
+    "title": "Rainbow Underfoot",
+    "pitch": "You jump onto a giant glass prism and send a band of color sliding across a floating bedsheet, revealing a faded paw print. Land beside it instead, and the prism turns your shadow into three enormous cats chasing one another."
+  },
+  {
+    "id": "U3",
+    "title": "The Moon in the Compact",
+    "pitch": "You nudge open a giant powder compact and discover a floating puff hiding between its mirror and lid. Bat the puff outward and it slowly boops your reflection; curl up inside instead, and the lid settles around your ears like a bonnet."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Penthouse",
+    "pitch": "You jump onto a stack of empty pallets marked HIGH, and a lift raises the whole stack until your ears peek over the conveyor. Jump down onto the LOW label instead, and the lift lowers it to reveal a toy mouse underneath."
+  },
+  {
+    "id": "D2",
+    "title": "Rustle in Transit",
+    "pitch": "You hide beneath crumpled packing paper beside a label marked SHAKE, and a machine gently jiggles the paper until your tail pops out. Swat the label to SMOOTH instead, and rollers flatten your paper hiding place into a tidy cat-shaped tent."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Window",
+    "pitch": "You paw a clear address pouch labeled DISPLAY, and a machine turns it toward the aisle, framing your face for a passing inspection camera. Loaf on the pouch instead, and the machine displays your tail while the camera politely swivels to follow it."
+  }
+]

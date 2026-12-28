@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:26:49.782Z",
+  "digest": "c172c6777a1e3e6a9ea0f63e7509d5c765cb264d63b20d8a2af8f2b35b14a0ca",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Both outcomes reward the cat: a chin scratch or a cuff crown. The choice is warm and worth trying twice. Risk: animating Robin's hand and the sleeve cloth is costly for a prototype."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Kneading breaks the KEEP FLAT label, and the machine answers with a boxed-pastry tray. The label logic is clear and charming. Risk: the cushion ending may feel too passive next to the tray."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A jump or a crouch gives a wild coat or formal whiskers. It is instantly readable and cheap with procedural fur. Risk: the change is only cosmetic, so the world stays the same and the novelty may fade."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The paper awning and the floppy reveal feel like true cat life. The sun-patch link is clear. Risk: newspaper cloth simulation at 60 fps, and the payoff of the warm spot on display is subtle."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The stamp leaves marks that stay, so the result is easy to read and cheap to show with decals. Risk: the backward float is arbitrary, and players may not predict which part of the stamp does what."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The delayed avalanche on the slippers is a good comic beat, and gentle versus vigorous is a clear choice. Risk: indoor snow strains belief, and the delay can hide cause and effect."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding a giant compass needle is a lovely dream image. Risk: both outcomes are rotation, so the choice feels thin, and a sweeping shadow is hard to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Being framed by the pallet suits the label. Risk: the 'abandoned nap' payoff is unclear, and a heavy lift moving near the cat suggests danger the tone must avoid."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "The push and pull on one paperclip loop is simple to build. Risk: a raised corner versus a flat glide is a subtle, low-delight difference that few players would test twice."
+    }
+  ]
+}

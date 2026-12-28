@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:53:44.537Z",
+  "digest": "8700e4e4aa9a3ffaffcb1eca76fe8d3e6da48260ef429fbfdc200524ceb95d74",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Drifting above or below one spool turns a ribbon into either a walkable bridge or a playful swing, though procedural ribbon physics risks tangling unless tightly constrained."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a giant shutter lever cleanly trades a procedural landing ledge for a fluffy framed-photo gag with bold silhouette, though the closed squeeze risks feeling stuck without an effortless exit."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tampering with a chute's label before riding pairs tactile Depot mischief with brisk-vs-stately traversal, though fast spiral camera motion and the loose-label swap risk confusing readability."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dragging a slipper or hiding inside for Robin's slide pairs active and stealth mischief right at cat height, though the tumbling partner feels unmotivated and hiding risks occlusion."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Kneading towel versus socks pairs Robin's foot-steadying rock with a wearable sock-crown gag in believable mischief, though high basket walls can hide both payoffs at cat eye level."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting UPRIGHT or FLAT delivers cheap, readable rigid-body slapstick with a squeaking wheel salute, though tilting or lying flat risks feeling like a thin one-shot gag without follow-up play."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Nudging Robin's elbow versus disappearing into folded cushion ears nails cozy household charm, though both outcomes stay stationary and procedural soft-cushion folding risks ugly clipping."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant teacup helmet or gliding saucer has whimsical Under scale and cheap rigid motion, though both choices collapse into passive spinning and an opaque cup risks severe camera occlusion."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Loafing to trigger a gentle carry or tiny whisker-rearranging wobble fits Depot literalism cheaply, though wordy labels and micro-scale whisker payoffs read poorly at cat height and echo D1."
+    }
+  ]
+}

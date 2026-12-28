@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:49:22.792Z",
+  "digest": "6ac799d3c8be797a2080c8bea24300ca09fe73c9070dedbfc095c099432083be",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: clattering into Robin versus peering eyes through the holes are two clear, funny outcomes with one cheap prop. Risk: rolling physics must reliably reach Robin's ankle without feeling scripted."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: a giant cat shadow on the wall is an instant delight, and the dust path adds real traversal. Risk: a dynamic light cone and shadow casting must stay inside the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: being measured as impressively long is a warm, believable payoff, and pouncing on your own paws is a good gag. Risk: a thin tape and its length readout are hard to read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the lamp checking each whisker is charming and shows that labels drive the machines. Risk: HOMEWARD rolling toward the exit can feel like an ending or a forced removal."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: riding in the basket and getting a tiny shirt hood both feel cozy and true to cats. Risk: Robin carrying the cat needs costly animation and takes camera control away from the player."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: riding a sweeper and being bumped onto a cushion is gentle and readable. Risk: it repeats the label-ride idea of D1, and PARK gives little reason to try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: dangling under the thimble like a bell is a funny image. Risk: floating drift physics are fussy, and open-end-first versus dome-first is hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a lint portrait through the shutter has a dreamy texture. Risk: it repeats the light idea of U1 with a weaker payoff, and the shutter blade states are hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hook: being tipped upright by a careful machine is a mild joke. Risk: the two choices give nearly the same result, and parking at cat height is an unclear payoff."
+    }
+  ]
+}

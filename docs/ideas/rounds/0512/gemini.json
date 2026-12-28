@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:37:16.050Z",
+  "digest": "859ab7fb54d75a0814f0378f36e27cedd69b798ba6cb50d0e0e62e9948206d07",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Center-vs-edge swats on a slow-mo giant stamp deliver two funny, cheap-to-render ink payoffs you'll replay, though tuning hit zones so both outcomes feel intentional at cat height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Standing upright to trigger a RETURN conveyor loop or ducking under into a transparent strip-curtain wig nails Depot's rule with built-in replay, risking messy strip draping and hidden back-label readability."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pulling the wardrobe narrow for a Robin peekaboo or wide for a swinging belt gives authentic analog mischief, though cheap procedural reflections and telegraphing the narrow stop are real risks."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing which carriage end to push off from trades a straight spout drift for a backward parade through the teapot handle using cheap physics, risking finicky alignment or slow resets if a jump misses."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pinning a sunlit newspaper page or stepping onto the curled half to slide Robin's glasses is charming, tactile cat logic, though it risks feeling like a one-shot sequence rather than a repeatable two-way choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Releasing a turning giant key early to drift through its bow or holding to open the keyhole cover is a playful timing choice, but stem-orbiting strains existing cat actions and camera clarity."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Flipping a hanging label to spin a turntable between the bay and a startled clock fits Depot cheaply, yet without gameplay follow-through it risks being a thin 180-degree gag with overhead cues."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging opposite apron corners to climb a chair or spill a wooden spoon gives distinct household payoffs, but climbable cloth is costly and implausible while the pocketed spoon hides above cat sightlines."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Swatting LOW PRIORITY to RUSH beneath a fur-puffing air curtain fits Depot's premise, but both branches converge on the same gate-opening gag at different speeds while overhead labels fight cat-height readability."
+    }
+  ]
+}

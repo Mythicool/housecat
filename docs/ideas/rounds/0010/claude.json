@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:00:38.963Z",
+  "digest": "daac4b7757cafb22051e065ecaef3d53d7bba5eb39c95a6ddfecb8e1b70ac791",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin silently mirroring your swats with a puppet is a warm, readable duet you would replay; the risk is animating convincing real-time mimicry cheaply."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The arm hugging itself clearly teaches that machines obey labels and lands a great gag; the risk is reading the label and the cup state from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Riding in the pocket like a stern passenger is charming, believable mischief; the risk is that the hide branch pays off out of sight and reads weakly."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Two corners giving two faces is a cheap, legible physics choice with a joyful teacup slide; the risk is that the snail branch feels like a flat reveal."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A spotlight that waits for your exit is a fun, cheap lighting payoff; the risk is that both outcomes only change mood and give the cat nothing to do."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Reversed sand that crowns you or builds stairs is dreamlike and rewarding; the risk is drifting sand particles hurting 60 fps and swat direction reading poorly."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Kitchen floor hockey is very cat-like; the risk is that the cold foot and sliding mat read as a slip hazard, against the no-harm tone."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Mittens rising like orchard fruit is a lovely image; the risk is that bobbing and rim landings give near-identical results, so the choice feels empty."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A belt that sags like a hammock is a cute way to show the label rule; the risk is that the STRETCH branch is bland and both outcomes offer little play."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Board That Announces Breakfast",
+    "pitch": "You step on the squeaky floorboard outside the kitchen, and Robin slides an empty breakfast bowl into view, looking bewildered. Jump over the board instead, and Robin walks past carrying the bowl while you watch your silent shortcut succeed."
+  },
+  {
+    "id": "H2",
+    "title": "Bathwater Orchestra",
+    "pitch": "You grab the bathtub plug by its chain and pull it free from an empty tub. It rolls down the slope with a ridiculous clatter, bringing Robin to inspect. Leave it in place, and your paw taps produce a quiet rubbery squeak instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Bread Basket Bun",
+    "pitch": "You loaf inside Robin's empty bread basket on the table. When Robin lifts its cloth, your ears poke through two folds like oddly pointed rolls. Sit beside the basket instead, and Robin drapes the cloth over you like a tiny waiter."
+  },
+  {
+    "id": "U1",
+    "title": "Spyglass Sidecar",
+    "pitch": "You jump onto a giant telescoping spyglass floating between two shelves and swat its sliding barrel. Extend it to drift nose first into a soft curtain of cobwebs; push it closed instead and the recoil carries you backward into a towering hat."
+  },
+  {
+    "id": "U2",
+    "title": "The Yellow Spiral",
+    "pitch": "You climb onto a giant coiled measuring tape, where a bright red tab marks your position against the yellow coil. Swat the loose end outward to ride a widening spiral past a giant boot; curl it inward instead and circle slowly into the boot's shadow."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Spool Bus",
+    "pitch": "You grab the dangling thread of a giant wooden spool and pull yourself aboard. Tug the thread to make the spool roll through the air, gathering an absurd fluffy halo of lint; leave it dangling and drift cleanly beneath the lint cloud."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow With Ambition",
+    "pitch": "You swat a parcel's direction arrow to point left or right before jumping aboard. The warehouse sends you down the matching short conveyor: left beneath a brush that parts your fur, or right beneath one that gives you a towering quiff."
+  },
+  {
+    "id": "D2",
+    "title": "The Tray's Opinion",
+    "pitch": "You jump onto either end of a tilting tray marked with two destination labels. Your weight tips you toward the chosen chute: one delivers you into a nest of packing paper, while the other presents you neatly to a startled wrapping machine."
+  },
+  {
+    "id": "D3",
+    "title": "Priority Cat",
+    "pitch": "You grab a dangling PRIORITY label and stick it to your box, prompting a machine to whisk you past an astonished row of ordinary parcels. Leave the label hanging, and the slow belt carries you past each parcel while a scanner politely blinks."
+  }
+]

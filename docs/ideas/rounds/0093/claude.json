@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:06:11.413Z",
+  "digest": "5df664cfa2441a307b99cc93252573b18ed8d69c46d7a3e941c6a7ac84f3d7df",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Choosing between a peanut burial and watching a decoy bin get buried shows the label rule at once; risk: too many peanut particles could break the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A slipper that follows the cat when pushed or pulled invites free play at cat height; risk: drag physics may jitter or snag on furniture edges."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing between tipping a domino and riding it like a bus is clear and gives cheap traversal; risk: players may not see where center ends and edge begins."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Opening the door shows Robin, and closing it gives a tail-flag gag, so both choices pay off; risk: the hang on the handle needs new animation and door timing."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A proud spotlight on an empty patch is a good label joke; risk: the ride is passive, so the choice may feel like watching, not playing."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A wobbling ice cube is cheap physics and is believable; risk: swat and nudge results look too alike, and the tray may sit above cat-height view."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The parcel-shaped shadow fits The Depot and is funny; risk: the projected shadow needs costly lighting and may be hard to read from the floor."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A spinning windmill and an accidental cartwheel look grand; risk: cartwheel camera motion may disorient players, and the two choices feel random."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A button frame around the cat is a cute idea; risk: the face-and-bottom view needs a mirror or camera trick that players will not read without help."
+    }
+  ]
+}

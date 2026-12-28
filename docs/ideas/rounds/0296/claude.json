@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:14:22.957Z",
+  "digest": "0ecf8cf7e936640fe488080553ef6ace3dd2e08f0cde7410c9aeb312ab284df8",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Crouch versus stretch gives an instant, funny printed silhouette at cat height, and both outcomes invite a retry. Risk: the arch links only weakly to the idea of machines obeying labels."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "The bellows turn into a floating staircase you ride, which is spatial, musical and memorable. Risk: if the mitten drifts away, that branch can read as a failure."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hanging on the handle to open a crack, versus spying through the keyhole, is believable mischief with a good reveal. Risk: the two outcomes look too alike to tempt a second try."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant lens that shows a dapper flea is a charming lost-thing discovery. Risk: a tiny speck and a swinging cord may be hard to read and control at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A machine that greets your reflection as a second parcel is a witty use of label logic. Risk: the mirror view must be faked cheaply to stay inside the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A painted cat that is shown or hidden by the cozy is a cute, cheap tabletop gag. Risk: the stakes are low and the choice is too small to feel delightful twice."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A peanut cloud that hugs you or flies through a hoop is a playful puff of physics. Risk: many particles put pressure on the 60 fps budget, and the hoop branch has a vague payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant paper windmill gives a striking sense of scale. Risk: a face that turns away is a weak, hard-to-read result, and spinning ears add little to the choice."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Loafing in a suitcase is a strong cat moment. Risk: shirts that stand and salute break the believable household tone, and the lid's weight logic is unclear."
+    }
+  ]
+}

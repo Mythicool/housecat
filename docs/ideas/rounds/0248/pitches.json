@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper Exchange",
+    "pitch": "You grab a slipper by its heel and drag it beside Robin's chair or beneath the coffee table. Beside the chair, Robin puts a foot into an empty patch of floor; beneath the table, a woolly toe peeks out like a shy animal."
+  },
+  {
+    "id": "H2",
+    "title": "The Paper Sail",
+    "pitch": "You swat a folded sheet toward or away from the desk fan's breeze. Near the breeze, it unfolds into a tiny ramp you can climb; farther away, it stays folded, and Robin finds you sitting proudly inside its little paper cave."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion Gap",
+    "pitch": "You push a loose sofa cushion flat or leave it tilted against the arm. Flat, it bridges the gap to Robin's blanket; tilted, it makes a hiding place, and Robin sits beside it only to discover your tail poking out."
+  },
+  {
+    "id": "U1",
+    "title": "A Ribbon Takes the Long Way",
+    "pitch": "You grab the end of an unspooling ribbon and drift around either side of a giant cup. One path pulls the ribbon taut into a floating bridge; the other loops it over the rim, leaving the cup wearing an enormous floppy bow."
+  },
+  {
+    "id": "U2",
+    "title": "The Spectacle Seesaw",
+    "pitch": "You jump onto one arm of a pair of giant spectacles, tipping the frames toward a floating shelf or a hanging mitten. The shelf becomes reachable through a lens; tip them the other way and the mitten wears the spectacles instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillow's Slow Escape",
+    "pitch": "You knead one end of a giant floating pillow or the other. The squeezed end puffs up and lifts you toward a low ledge; reverse your paws and the pillow rotates beneath you, presenting its enormous, solemn button face."
+  },
+  {
+    "id": "D1",
+    "title": "Chute for a Doze",
+    "pitch": "You loaf on a parcel marked SLIDE or swat it aside before entering the spiral chute. Riding it sends you around the bend on a cardboard sled; without it, the chute delivers you slowly, belly first, with your fur swept backward."
+  },
+  {
+    "id": "D2",
+    "title": "The Ramp's Two Deliveries",
+    "pitch": "You jump onto a van ramp beside labels reading LOAD and UNLOAD, then swat one. LOAD lifts you into the van beside a row of identical boxes; UNLOAD lowers you to the floor, where a patient scanner tries to read your forehead."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Turnstile",
+    "pitch": "You push through a turnstile beneath labels reading FLAT and ROUND. The FLAT lane opens a low flap you can squeeze under; the ROUND lane rolls you gently through a padded hoop, leaving a fresh shipping sticker on your back."
+  }
+]

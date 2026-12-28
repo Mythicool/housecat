@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Floorboard Duet",
+    "pitch": "You step on the squeaky floorboard while Robin reads. Press once and Robin absentmindedly squeaks back in their chair; wait, then press twice and they answer twice, before looking down to find you conducting the duet."
+  },
+  {
+    "id": "H2",
+    "title": "Plug With a Tail",
+    "pitch": "You hook the bathtub plug's chain and pull it across the dry tub. Drag it slowly and the plug follows like a devoted duckling; give it a quick tug and it slides past you, spinning to a stop."
+  },
+  {
+    "id": "H3",
+    "title": "The Crooked Bookmark",
+    "pitch": "You grab the tassel of Robin's bookmark as it hangs from a closed book. Pull gently and Robin finds the tassel tucked against your cheek; yank it free and the book opens, revealing a spectacularly crooked page."
+  },
+  {
+    "id": "U1",
+    "title": "Spyglass Stowaway",
+    "pitch": "You leap onto a giant telescoping spyglass drifting in low gravity. Land on its extended end and the tubes slowly collapse, carrying you toward the eyepiece; land near the middle and it stretches out, giving you a longer ride."
+  },
+  {
+    "id": "U2",
+    "title": "The Patient Coil",
+    "pitch": "You swat the loose end of a giant coiled measuring tape, floating beside it. Tap lightly and the end curls back into a tidy spiral; pull it farther and release, and a delayed ripple travels around the coil like a startled caterpillar."
+  },
+  {
+    "id": "U3",
+    "title": "A Spoonful of Sky",
+    "pitch": "You jump into the bowl of a giant ladle floating beside its handle. Settle near the center and it carries you gently upward; scramble to the rim and it slowly tips, leaving you drifting face to face with your reflection."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow of Appreciation",
+    "pitch": "You swat a direction arrow on the warehouse floor. Point it toward a label reader and the machine rolls over to inspect you; point it toward an empty box and the reader inspects that instead, then prints it a tiny cat label."
+  },
+  {
+    "id": "D2",
+    "title": "Tray Service",
+    "pitch": "You jump onto a tilting tray beneath a machine marked with a parcel label reading STAY LEVEL. Sit in the middle and it carefully balances you; move to one edge and it tilts, sending an empty box sliding over to keep you company."
+  },
+  {
+    "id": "D3",
+    "title": "The Night Shift Ribbon",
+    "pitch": "You grab a loose ribbon from a parcel labeled TIE NEATLY and drag it beneath the tying machine. Pull straight and it bows the box; loop around your paws and it pauses, then presents you with a ridiculously large bow."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:31:06.229Z",
+  "digest": "02fa1ebcfb1a79ec7792777c27a980b97be822396d405d99b82905ca174ac7a8",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Turns the UPRIGHT label into a hilarious sit-vs-crouch posture choice with two distinct cat-height gags, though telegraphing the label's link to posture and avoiding camera clipping under the gate are key risks."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Intuitive creep-vs-charge play through tactile plastic strips delivers a classic padded-cart tail gag, though an overhead FRAGILE sign may sit above cat sightlines and the slow chime payoff feels milder."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Classic floor-track mischief offers two charming payoffs in dangling sleeves and a Robin mirror reveal, though cheap 60 fps mirror rendering and reliable halfway-vs-shut detection carry real prototype risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Surfing a glowing under-paw spirit bubble uphill or loafing on it like a green jellybean is cheap and wonderfully surreal, though inverting real seesaw-level physics could confuse movement feel."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Cheap, cat-height slapstick pairs a center honk with an edge tip-up right beside Robin's socks, though landing-spot precision can feel accidental and a squeaker inside a footstool stretches household realism."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Literal KEEP LEVEL counter-tilting delivers a cute smug-spoonful gag at cat height, though shifting weight risks looping into passive wobble without a distinct second destination or punchline."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Refusing to yield a sunny chair versus hopping down is quintessential cat-Robin comedy, though passive waiting limits replayability and Robin sitting down may hide the warm cushion outline from floor height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a giant drifting toy train or swatting it to bump a cushion fits the dreamy scale, though high wagon walls can obscure the cat and a decorative button hoop makes riding feel thin next to redirecting."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a bouncing giant stamp on the downstroke or upstroke offers a timing hook, but pressing a dent into the ceiling reads poorly at cat height, strains under-sofa fit, and yields minor cosmetic marks."
+    }
+  ]
+}

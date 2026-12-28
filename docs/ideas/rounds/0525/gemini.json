@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:00:57.877Z",
+  "digest": "8857c47544e4df2d91b3ea3acacb81af33d2a041f866892c129fdf091ac3ca01",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Swatting a marble in a giant bottle cap for a slow orbit or rim-floating escape is a cheap, ultra-readable physics toy, though tuning swat force so both outcomes trigger reliably is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Tricking a FIT TO SIZE arch by crouching for a snug frame or stretching for a huge cardboard collar is peak cat-height slapstick, though showing where the collar comes from without clipping needs care."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Triggering a giant camera's shutter to bloom beneath your paws or snap-launch a floating lens cap is a cheap, tactile spectacle, though making underfoot blades and overhead cap read together strains cat-height framing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dragging Robin's slipper straight or sideways uses rare spatial agency right at cat eye level with cheap foot-only animation, though the brief toe-nudge payoff risks feeling too subtle to try twice."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing or standing on a KEEP LEVEL hand truck to make it tip around you or perch you like a supervisor is cheap physical comedy, though both poses feel fairly static and the overhead label is hard to read low down."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding an unspooling giant ribbon to a cushion or jumping early to a shelf adds dreamy traversal and a dangling-tongue gag, though the stay-still rail can feel passive and keeping all landmarks in frame is tight."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hiding under a shirt roof or poking out for folded sleeve ears is an adorable Robin gag you want to test twice, though procedural cloth folding and basket-level camera occlusion are costly at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Wiggling inside a GENTLE spiral chute to divert onto an unfolding formal cushion is charming slapstick, though building a spiral track, diverter, and unfolding pad with readable cat-height camera motion is too expensive."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Swatting a wall calendar to flip Robin into winter while watering plants is cute on paper, though reaching a wall prop breaks cat scale and Robin's distant stare at a tiny illustration barely reads from floor height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:40:36.546Z",
+  "digest": "4b23974807467324e5a6845fdbfd70560f1260ed0bae54bd7bd351487f5335a3",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "The face popping out of a shirt neck, or a shirt walking on four paws, is an instant laugh that reads well at cat height. The main risk is the cost of hanging-cloth deformation within 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A cushion that works as a seesaw dial gives a clear cause and effect and an easy rig to prototype. The main risk is that a forced somersault takes away control and feels like failure."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A bath mat that moves with two paws showing is a believable mischief payoff. The risk is the flatten-the-edge branch, which gives a weak, nearly invisible result for Robin."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The stamp-a-label twist fits the Depot rules, and being mistaken for the cord is a good joke. The risk is that a machine lifting the cat can read as grabbing, which needs very gentle animation."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A yarn trail and being rolled on the ball are classic cat charm. The risks are yarn physics cost, a complex Robin rolling animation, and a hint of ruining Robin's work."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The STILL label that makes the machine rock itself is a neat label gag. The risk is that both branches are passive rocking with little player agency or visible difference."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Bouncing inside a giant whisk is distinctive dream imagery. The risks are fiddly wire collision, a loose fit with lost things under a sofa, and little choice once you are inside."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Slow giant sand grains drifting past the cat make a pretty dream mood. The risks are an ambient payoff with no real choice, an unclear 'tiny hats' image, and particle cost."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The routes are very readable and cheap to build. The risk is that lift versus slide is a bland transport choice with no joke or delight to make a player try it twice."
+    }
+  ]
+}

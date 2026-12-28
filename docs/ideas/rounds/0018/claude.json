@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:20:00.970Z",
+  "digest": "18badbd4ffcf8074f4e83e3df3ec433b3536ef792819f0316634d519b77427df",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: the label-obedient machine either hides you down to the ears or sculpts a lopsided paper decoy, and both outcomes are funny. Risk: many crumpled-paper pieces could strain the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: one tug choice gives either a pounce runway or a silly receipt sash, which is very believable mischief. Risk: unfold and spring-back paper physics needs a cheap fake that stays readable."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the polite machine presents you to empty shelves or waits for your tail chase to finish, which is cheap and charming. Risk: the sit branch is passive and may feel thin on a second try."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: you choose wet paw prints or Robin stepping around the clump, a readable domestic consequence. Risk: it depends on a snowy coat moment and Robin animation, so it is seasonal and costly to stage."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: you become the practice load, or the machine bows to an empty pallet, which fits the label logic well. Risk: the loaf branch is mostly watching, and the bow needs clear animation at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a slow belly-first bounce or a rolling fuzzy wheel gives tactile play that suits a dream scale. Risk: a pincushion suggests sharp pins, which conflicts with the no-harm tone unless the pins are removed."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: patience rewards you with a fly on your ear and an ear twitch, a sweet small moment. Risk: the fly at a window is a common cat trope, and a tiny fly is hard to read on screen."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: colored paw shadows or a long rainbow loaf shadow are a strong visual surprise. Risk: dynamic light and shadow effects cost frame time, and the two faces feel like one choice with two looks."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: a giant needle that turns to point at or away from you is a neat dream image. Risk: the result is abstract, the tail-direction payoff is unclear, and players may not see why it matters."
+    }
+  ]
+}

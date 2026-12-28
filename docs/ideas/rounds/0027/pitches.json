@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Scarf Season",
+    "pitch": "You knead Robin’s wool scarf on the sofa, then choose whether to settle on it or pull an end onto the floor. Settling leaves a neat cat-shaped dent; pulling unravels the careful fold into a woolly question mark."
+  },
+  {
+    "id": "H2",
+    "title": "Bag Inspection",
+    "pitch": "You step into an empty paper grocery bag and choose whether to turn around or back out. Turning rolls the bag onto its side with your face in the opening; backing out leaves it standing, wearing your tail like a handle."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock's Last Stand",
+    "pitch": "You find Robin’s sock draped over a chair rung and choose whether to grab the toe or swat the heel. A tug pulls it neatly onto your head; a swat flips it over the rung, where it hangs with two equally floppy ends."
+  },
+  {
+    "id": "U1",
+    "title": "Snowflake Landing",
+    "pitch": "You jump toward a giant floating paper snowflake and choose its broad center or a thin outer point. The center dips and carries you gently down; the point bends, then springs you upward as the whole snowflake slowly salutes."
+  },
+  {
+    "id": "U2",
+    "title": "A Pocketful of Noon",
+    "pitch": "You swat the raised pointer on a giant pocket sundial, choosing either side. It swings across the dial and casts an enormous cat-eared shadow in one direction; from the other side, its shadow stretches into a very long nose."
+  },
+  {
+    "id": "U3",
+    "title": "The Missing Marble",
+    "pitch": "You push a giant glass marble across a floating playing card, choosing the shallow crease or the smooth edge. The crease guides it in a lazy circle around you; the edge sends it drifting away, with your tiny reflection wobbling inside."
+  },
+  {
+    "id": "D1",
+    "title": "Locker Room Service",
+    "pitch": "You paw one of two dangling labels beside a parcel locker, then climb inside. The machine reads the label you chose: “upright” makes your compartment stand like a telephone booth; “flat” tips it gently onto its back, presenting your paws to the ceiling."
+  },
+  {
+    "id": "D2",
+    "title": "The Wrap Artist",
+    "pitch": "You jump onto a stretch-wrap turntable and swat either of two dangling labels. “Spiral” makes a loose ribbon curl around your cardboard platform; “straight” sends it across the platform instead, leaving you looking like the centerpiece of a present."
+  },
+  {
+    "id": "D3",
+    "title": "Special Handling",
+    "pitch": "You grab a label from a low hook and drop it onto a waiting conveyor tray. A “this way up” label makes the tray gently rotate until your ears point forward; “keep dry” raises a tiny umbrella over your head."
+  }
+]

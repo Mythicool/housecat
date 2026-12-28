@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:11:11.713Z",
+  "digest": "ba422b6f6500671a40efe23fee618b5abdc7518b10706fe2c2a140b14e89736e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Two warm, readable outcomes come from one believable swat, and Robin lying flat at cat height is a strong payoff; the risk is sliding ice physics and a costly floor-level Robin animation."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The SHAKE label shows the Depot rule clearly, and peanut-covered ears are a cute reward worth replaying; the risk is clinging particles costing frames, and the broom outcome feels weaker."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Flipping a label to aim a spotlight is a cheap, clear demo of labels-as-commands, and being spotlit is delightful; the risk is a thin choice whose cobweb payoff reads poorly from the floor."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Choosing to stay still is a rare and funny choice, and Robin stroking the wrong sausage is a great gag; the risk is the stopper rolling after the cat, which breaks believability, and the look-alike must read."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Dragging a label onto a target suggests a reusable label system, and the floppy belt is funny; the risk is that wrapping the cat may feel confining rather than playful, so it needs a loose, soft animation."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Holding the handle is a believable helper moment, and Robin thanking the door is a charming fail-forward result; the risk is low distinctiveness and a held-timing input that feels like a chore."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Walking inside a drifting roller like a hamster wheel is a fun use of the walk action; the risk is that the wig has no clear owner and rope simulation is costly for a 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Windmill blades winding a ribbon give a toy-like motion; the risk is that the moustache has no face to sit on, so neither outcome reads as a consequence at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "A giant floating domino fits the dream scale; the risk is that aligned dots forming a face is too abstract to read, and the wandering eyebrow outcome is unclear and weak."
+    }
+  ]
+}

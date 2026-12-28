@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:44:55.287Z",
+  "digest": "799c6aad9cc83c84d55a4e0d7b5dfa7cc62b653c417924226d2ffac04da565c0",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Wearing a brushed-on UP or DOWN tag turns the cat itself into a misrouted parcel with hilarious lift outcomes, though telling the brush sides apart and reading fur labels without tiny text needs clear iconography."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Jumping on either raft edge makes weight-driven sailing toward two giant keys cheap and immediately readable at cat height, though both shores need distinct payoffs and center landings must avoid stalling."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pinning one page for peekaboo ears versus landing on the crease for a paper tent is quintessential Robin mischief, though framing the headline gag at cat height without procedural paper clipping is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Sitting in a locker and closing or cracking the door pairs classic cat box-sitting with literal Depot hatches and flags, though shutting yourself inside risks occluding the camera and exterior text cues."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a RETURN tag onto a lost box or bare tray delivers crisp, cheap Depot comedy as the belt obeys blindly, though both outcomes feel one-note unless the loading door reacts differently to each."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Spinning a hanging snowflake by its tip or pushing its center creates neat low-gravity physics, though a procedural shopping list is hard to read mid-spin and the gliding shield lacks a clear payoff."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Pulling a scarf to lure Robin around versus sliding it into her lap gives household play a fun attention verb, though draped wool physics at 60 fps and distinguishing the two ends at cat height are tough."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Uncoiling a giant pencil shaving into a slide or rolling it into a party hat has great Under whimsy, though dynamic spiral collision is costly to prototype and the enclosed hat blinds a cat-height camera."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Swatting a coaster at Robin's mug or book is cheap to prototype and grounded in household clutter, though sliding cork under resting objects strains believability and a subtle book tilt barely rewards replay."
+    }
+  ]
+}

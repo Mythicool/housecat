@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Board Gives You Away",
+    "pitch": "You crouch beside a squeaky floorboard as Robin approaches with a feather toy. Step on it early and Robin spots you, freezing mid-stride like a statue. Wait until Robin passes, then pounce, and the feather lands on Robin's head."
+  },
+  {
+    "id": "H2",
+    "title": "Drain Inspector",
+    "pitch": "You swat the bathtub plug while Robin runs a shallow bath. Push it into the drain and a floating rubber duck rises to eye level; bat it aside instead and the duck settles on the tub floor, looking distinctly deflated."
+  },
+  {
+    "id": "H3",
+    "title": "The Envelope's Secret",
+    "pitch": "You hide behind a sealed envelope propped against the sofa, watching Robin roll a toy toward you. Pounce at once and the envelope falls over your face; wait until the toy passes and your leap sends the envelope sailing onto Robin's lap."
+  },
+  {
+    "id": "U1",
+    "title": "A Very Distant Paw",
+    "pitch": "You jump onto a giant telescoping spyglass drifting beside a cushion. Land on its narrow end and it slides inward, bringing a painted eye suddenly close; land on its wide end and it extends, shrinking the eye to a suspicious dot."
+  },
+  {
+    "id": "U2",
+    "title": "Measure for Measure",
+    "pitch": "You grab the loose end of a giant coiled measuring tape floating in place. Tug gently and a single loop unfurls into a round doorway; tug hard and several loops spring out, surrounding you with a wobbling, numbered crown."
+  },
+  {
+    "id": "U3",
+    "title": "The Spoon's Other Side",
+    "pitch": "You leap onto a giant wooden spoon drifting above a floating pillow. Land in the bowl and it tips until you slide backward onto the pillow; land on the handle and the bowl flips up, scooping the pillow over your head."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow of Convenience",
+    "pitch": "You swat a loose direction arrow on a parcel label before the sorter reads it. Point it left and a belt carries you through a dangling fringe of packing strips; point it right and a lift raises you into a shower of empty boxes."
+  },
+  {
+    "id": "D2",
+    "title": "Handle With Tilt",
+    "pitch": "You loaf on a tilting tray beneath a label marked KEEP LEVEL. Settle in the middle and the machine fussily stacks cushions around you; sit near the edge and it tips, sliding you and one cushion onto a neighboring shelf."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp of Approval",
+    "pitch": "You wait beside a label stamp as parcels pass beneath it. Swat its handle onto a passing box and the machine wraps that box in a giant bow; swat while you stand underneath and it stamps a bow onto your back instead."
+  }
+]

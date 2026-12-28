@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Floorboard Has an Opinion",
+    "pitch": "You step on the squeaky floorboard and Robin freezes mid-dance, then pretends to stretch. Jump over it instead and you catch the whole routine, including a triumphant spin that ends with Robin facing the wrong way."
+  },
+  {
+    "id": "H2",
+    "title": "The Bath's Tiny Island",
+    "pitch": "You grab the bathtub plug and drag it across the dry tub, making its chain clatter. Robin follows the noise and finds you inside; leave the plug alone and Robin searches behind the shower curtain instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron Pocket Chauffeur",
+    "pitch": "You hop into the low pocket of Robin's hanging apron and ride along as Robin carries it to the kitchen, your head bobbing with each step. Stay on the floor instead and Robin wears it without a passenger."
+  },
+  {
+    "id": "U1",
+    "title": "A Spyglass Full of Cat",
+    "pitch": "You jump into the open end of a giant spyglass and float through as its sections slide together, leaving your face framed at the other end. Swat the rim instead and the spyglass extends to frame a distant button."
+  },
+  {
+    "id": "U2",
+    "title": "The Reluctant Finish Line",
+    "pitch": "You grab the loose end of a giant coiled measuring tape and drift backward, stretching it into a floating runway. Let go and it slowly curls around an enormous button; carry the end closer and it curls around you."
+  },
+  {
+    "id": "U3",
+    "title": "The Pocket Watch's Extra Hand",
+    "pitch": "You leap onto the minute hand of a giant pocket watch and float around its face as the hand creeps forward. Jump onto the hour hand instead and you barely move, watching the faster hand repeatedly pass beneath you."
+  },
+  {
+    "id": "D1",
+    "title": "This Way, Your Majesty",
+    "pitch": "You swat a hanging direction arrow left, and the label reader sends your cushion through a pair of grand opening doors. Swat it right instead, and the doors stay shut while a conveyor delivers the cushion directly beneath you."
+  },
+  {
+    "id": "D2",
+    "title": "A Parcel With a View",
+    "pitch": "You jump onto a tilting tray and slide toward a label reader, which lifts you gently for an inspection under a bright lamp. Stay beside the tray and the reader inspects a passing empty crate with equal ceremony."
+  },
+  {
+    "id": "D3",
+    "title": "The Signature Squiggle",
+    "pitch": "You swat a dangling signature tag, and a machine lowers an enormous pen to trace your paw's path on a delivery slip. Leave the tag swinging untouched and the pen draws a single solemn dot before stamping it approved."
+  }
+]

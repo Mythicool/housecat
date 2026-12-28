@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:55:44.222Z",
+  "digest": "67d90d77e23fe0418bfacfc8312e2353ced7278f657998f3bf68daa0a81d07e1",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Floor-level slipper dragging creates hilarious, cat-height footwork comedy with Robin for cheap, though the alignment threshold risks feeling finicky if drag physics aren't forgiving."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Self-labeling a spiral chute ride delivers peak Depot comedy with escalating dizzy-face photos, though a passive slide risks feeling thin if pacing and snapshots don't land."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Aiming a giant brush to bounce onto a cushion or get striped fur from a comb is tactile and readable at cat height, though loose swat-rotation can feel imprecise."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Seesawing giant spectacles to magnify text or shrink a boot is an unforgettable dream toy, though true optical lens shaders threaten the tight 60 fps procedural budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Turning Robin's apron into either a windowsill ramp or a pocket hideout nails cozy cat logic, though convincing cloth draping and pocket collision risk clipping at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Redirecting a desk fan to make notes wave or stick to Robin's forehead is a charming gag, but the best payoffs sit too high above cat height and demand expressive human reactions."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Trailing a loose ribbon between giant handles looks wonderfully dreamy, yet tying physics is fiddly and the drawer-or-sock payoffs feel like arbitrary switches above cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Labeling a van ramp for a squeaky-wheel fanfare is cheap and readable, but the flat ORDINARY outcome feels like an anti-climax rather than a second choice worth retrying."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Pressing FEATHER or BRICK on a scale yields cute procedural pictures cheaply, yet it plays like a static two-button joke whose readout sits awkwardly above cat height."
+    }
+  ]
+}

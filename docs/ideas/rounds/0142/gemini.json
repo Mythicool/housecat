@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:51:08.800Z",
+  "digest": "8e44dfe959dde362361db0e08f933c411f5d53e3b6345523181ad668ae39614e",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Labeling your own fur to get shelved in a cozy cubby or slid back is a hilarious, cheap Depot twist, though the sorting-arm carry risks feeling scripted if control locks too long."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Dragging a springy tape to uncover an earring or zipping it home to baffle Robin nails cheap, paw-height mischief, though the earring reveal risks feeling like a one-shot gag on repeat tries."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Steering a giant flashlight to light a keyhole feather or cast huge whisker shadows offers joyful, readable play, though crisp shadows and easy aiming risk straining a cheap 60 fps prototype."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Using a giant camera shutter as either a marble doorway or a sweeping rim lift makes a bold procedural toy, though riding closing blades risks physics jitter or an unintended trap feel."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Labeling a squeaky duck to zip down an express chute or stay clamped for repeat baps is a super cheap, punchy audio-comedy toy, though its tiny self-contained loop risks losing novelty quickly."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Flipping a hand truck between a toe-plate perch and a rolling loafing cart fits Depot's label rules clearly, though both states risk feeling like passive poses without distinct sights or payoffs."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting a fridge magnet to reveal a doodle or spell CAT is a cheap, cute household gag, though directional vertical swats feel finicky and overhead text strains cat-height framing and replayability."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Loafing in a laundry basket to spill a towel or wave a shirt sleeve is cozy, though high basket walls hide the exterior gag at cat height and soft cloth animation is costly for a thin sit choice."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Threading giant buttonholes to pull a knot or spin the button like a planet sounds dreamy, though thread topology is unreadable at cat height and rope-hole physics plus drifting break cheap prototyping."
+    }
+  ]
+}

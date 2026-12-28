@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:02:16.626Z",
+  "digest": "b907fe6e63507f854f739a532a39b4ba3b3aa4c12b042d282819e85073b06aaa",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hearing your own meow announce you as a distinguished parcel is instantly funny and cheap to build; the risk is that the repeated meow becomes grating without pitch or timing variety."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A sock dancing at Robin's face, ending in surrender, is a readable and replayable bit of mischief; the risk is the 60 fps cost of convincing cloth lift from the fan."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin crouching or stretching to meet your face, then leaving a matching cheek mark, is tender and clear; the risk is that the result is quiet and offers little reason to repeat."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A cord reel that politely offers itself, then ties a bow when ignored, gives a machine real character; the risk is the rope simulation cost and how readable the loop's growth is."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin practicing the pencil-case flip while the cat watches, unimpressed, is a lovely role reversal; the risk is a small lid that is hard to read at cat height and needs a lot of Robin animation."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Obeying a LEVEL LOAD label by staying still is a cheap, clear cause and effect; the risk is that cartons sliding in or out feel plain and give little reason to try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Ending up wearing a teabag tag or string loop is a cute, dreamlike payoff; the risk is that the float physics costs more than the small difference between the two outcomes justifies."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a spectacle-lens cushion past a sleepy shoelace has strong Under imagery; the risk is that choosing a lens is a plain route branch with a weak link between action and direction."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "An eraser that grows or shrinks an arrow is a neat idea, but it reads as an abstract puzzle switch rather than cat play, and the boat reversal is a hard consequence to read."
+    }
+  ]
+}

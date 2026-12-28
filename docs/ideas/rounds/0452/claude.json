@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:40:39.863Z",
+  "digest": "368123e28c90abcd9c2342e252baec3edbaf78d1b9fa640306f35c488940cfff",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Call-and-response taps with Robin feel warm and very cat-like, and the bag roll is a funny payoff. Risk: mapping a readable rhythm reply onto existing cat actions without timing frustration."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A label pauses a machine, so it fits the Depot rule exactly, and the waving flap reads instantly. Risk: the 'leave it' branch is muddled, because folding around nothing needs clearer cause and effect."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hide-and-seek with Robin and a poking tail is believable and replayable. Risk: Robin's room search needs costly AI, and the mirror tail-sweep outcome is less readable than the hiding outcome."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Giant stamp prints are cheap, procedural and give a visible trail of sideways smiles. Risk: a square hit versus an edge clip is hard to aim reliably with a swat at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Cat weight tipping a giant train is readable physics comedy. Risk: both outcomes feel minor, and the toy train is less distinct to The Under's lost-things dream than other ideas."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A quiet, tender bond moment with Robin's hand or lap. Risk: low agency and slow payoff, so few players will choose it twice just to see the other branch."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A parcel riding on the tail is a cute, cheap visual gag. Risk: it ignores the label-obeying machines, so it weakens the Depot's identity."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A cloud eyebrow is whimsical and dreamlike. Risk: pull versus push on a comb tooth is unclear with existing actions, and volumetric cloud reshaping strains the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A fur crest in the breeze is a fun look. Risk: the choice is thin, procedural fur deformation is costly, and it has no link to labels or machines."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:54:01.119Z",
+  "digest": "5e1c1dbec75b36bf0fba5e45187bc521b81310bf5c39119bcc905ad6ffa31209",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Placing labels to reprogram a floor sweeper into paw-polishing or ribbon-wrapping nails Depot's premise at cat height, though the bot must track or anchor cleanly if the cat wanders off mid-routine."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Turning one windblown packing slip into either a paper hat or a shut-out visitor delivers cheap, eye-level Depot slapstick, but it hinges on readable approach timing so the first choice isn't blind."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Sliding one painted puzzle piece to flip a fish-and-cloud visual pun creates an irresistible surreal toy, yet procedural art and a low cat camera could hurt instant readability of the two giant gaps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Using push versus loaf to unspool a giant measuring tape or float a question-mark tail is cheap and dreamy, though a low camera may obscure the floor spiral and both payoffs remain brief poses."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Emerging from Robin's pajama sleeve as a ruffled collar or dragging a full cloth cape is iconic replayable mischief, but deformable crawl-through fabric risks clipping and costly procedural rigging."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Choosing between a jam-spotted nose and sabotaging Robin's slipper fits household comedy cheaply, yet both payoffs fight cat-height sightlines from atop a table and delay Robin's reaction."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Being curled into a solemn handshake by a giant floating glove is a charming low-angle gag, but the thumb branch merely pointing at a spoon feels lopsided and loosely tied to life under a sofa."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Turning a tub plug into a chain bracelet or tiny guarded island is sweet, but relying on inaction blurs player intent, the island metaphor reads poorly without text, and fine chains are fiddly procedurally."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Tipping a cheap seesaw tray toward envelopes or mailing tubes reads clearly at cat scale, but gravity does the work so the labels feel decorative and both outcomes lack comedic punch."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:53:11.464Z",
+  "digest": "5e1c1dbec75b36bf0fba5e45187bc521b81310bf5c39119bcc905ad6ffa31209",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A cat choosing which cuff to pop out of is instantly charming, and both outcomes read well. Risk: cloth deformation and dragging the whole top may strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The label-driven door fits the Depot best, and the slip landing on the cat or flattening outside is a clear gag. Risk: both endings hinge on one paper prop, so it may feel thin."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A crumb trail is believable mischief, and the slipper adds a delayed payoff with Robin. Risk: a nose jam spot is tiny and hard to read at play distance."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swapping fish and cloud between sky and pond is a lovely surreal twist. Risk: the payoff depends on reading painted detail, and steering a giant piece may feel awkward."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A tape nest that unspools into a numbered spiral is distinctive Under imagery. Risk: the floating question-mark ending is subtle and may not feel like a real choice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Machines obeying a dropped label is on theme, and the ribbon ring is cute. Risk: the cat picks a label blind, so the outcome may feel random, not chosen."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A solemn handshake from a giant oven glove is funny. Risk: the thumb pointing at a spoon is a weak, vague payoff, so one branch carries the whole idea."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "A plug chain worn as a bracelet is a cute detail. Risk: the 'small island' outcome is unclear, and bathtub water adds staging and rendering cost."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "The tilting tray uses labels on theme. Risk: landing beside envelopes or tubes is a flat result with little cause and effect or charm to replay."
+    }
+  ]
+}

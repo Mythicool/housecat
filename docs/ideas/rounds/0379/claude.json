@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:13:54.532Z",
+  "digest": "bc477755d6ee80273473f88a07aa9f0d683454c87fbbe9eb930d9a050f97ee70",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a true cat habit with two clear results, a lumpy throne or only ears above the rim. Risk: cheap soft-cloth deformation that still reads well."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the dusty gray beard is a funny change on the cat itself, and the spin is a contrast. Risk: the two results feel unrelated, and the dust particles cost frame time."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: weight squeezes the bellows, which gives a strong chance for a wheeze sound. Risk: walking versus staying still is a weak choice, and the far end may rise off-screen."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a soft tunnel or a flat runway is believable and easy to read at cat height. Risk: the rolling mat motion is hard to make convincing with cheap procedural art."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: the label-obeying machine fits the Depot well, and the sideways throne is charming. Risk: the cat sits inside a carrier, which hides its pose and weakens the result."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: very cheap to build, and the arrow-to-platform rule is clear. Risk: the payoff, eye level with a clock or a cord, is too flat to try twice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: being framed like a portrait or trailed by a giant tail is a nice dream image. Risk: drifting inside or outside the loop is hard to read and slow to resolve."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: swatting tinsel is believable mischief. Risk: 'shiny ghost' and 'festive referee' are abstract results that a player will not read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: an absurdly long handle is a good visual joke. Risk: the result changes the machine instead of the cat, and 'a little or a lot' is a vague choice."
+    }
+  ]
+}

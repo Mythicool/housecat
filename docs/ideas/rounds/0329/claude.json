@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:24:27.160Z",
+  "digest": "bd56019e72d5496eedce0dc414b737f559db69f255141ca3639575c190564c61",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the cat becomes cargo, and the label it picks sends it low under a shelf or up to the ceiling, both readable at once. Risk: the moving platform needs smooth camera and motion that stays within budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a believable tug-or-release choice with a satisfying zip and Robin's wrong-end search. Risk: tape physics and Robin's search behaviour may cost more than a cheap prototype allows."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: both outcomes are charming, with ears poking through the hole or a card landing on the head. Risk: reaching a hanging apron at cat height needs a clear climb path, or the choice goes unseen."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: labelling yourself as a parcel is a funny fit for the Depot. Risk: being sent back to the entrance can read as a reset or failure, not a payoff."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the carousel ride gives a gentle sight gag, either feather dusters or an absurdly wide gate for a tiny basket. Risk: the two-step swat-then-jump order weakens the cause-and-effect link."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the floured toy mouse is a nice discovery that hints at an earlier history. Risk: the flour stripe toward Robin is a weak payoff, and the alibi idea never becomes clear in play."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the inside or rim choice is cheap to build, and floating up on bubbles feels dreamlike. Risk: the hidden daisy is too small and quiet a reward to make a player try the choice again."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: drifting up to a giant snowflake outside the glass is a lovely Under image. Risk: the inside and outside spaces may confuse players, and the swirling snow particles strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: the smug sun sticker is a good joke. Risk: one press versus two is a counting input, not a spatial choice, so players will not read it as two options at cat height."
+    }
+  ]
+}

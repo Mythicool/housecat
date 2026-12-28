@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:56:51.549Z",
+  "digest": "c124d0ad8b880b0c141b6e3cb79b10ca8b0586a5f6c161dd4f5737efbdce27cc",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: hang timing decides between a sock landing and Robin's hand waving a sock through the gap, a clear and funny choice. Risk: door swing and release timing need tuning to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: very believable kneading, and the ears poking out of the packed case is a payoff worth trying twice. Risk: lumpy shirt deformation may be costly to make procedurally at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: label-obeying scoop fits The Depot, and the peanut crown is a funny, readable result. Risk: many loose peanut bodies could break the 60 fps budget, so fake them with a heightfield."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: swat direction gives a lift over the button or a soft drift into its huge hole, both fun dream outcomes. Risk: floating may need movement the existing cat actions do not have."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the paw flick is true cat mischief, and droplets racing on the pane are calm and lovely. Risk: the coaster outcome is weak next to the window, and water effects cost frame time."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a sinking bellows and rising key give a strong procedural sound moment. Risk: both ends seem to give the same result, so the choice feels empty without distinct notes or keys."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: waving robot arms or a patient shade arm give The Depot warmth and charm. Risk: both outcomes are passive rides, so the cat watches more than it plays."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a giant teabag tag drifting overhead like a roof is a gentle dream image. Risk: a tea-leaf cloud reads poorly at cat height and costs particles, and neither result feels like a reward."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hook: rubbing a paddle to steer a conveyor fits cat behaviour and Depot label logic. Risk: both routes end at the same empty tray, so the choice has no visible consequence."
+    }
+  ]
+}

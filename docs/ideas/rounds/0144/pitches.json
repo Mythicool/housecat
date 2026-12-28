@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "A Pawprint for Robin",
+    "pitch": "You press a paw against the frosted window, leaving a clear little print. When Robin notices it later, they add a fingertip beside it. Swipe a longer streak instead, and Robin peers through your makeshift porthole with one enormous eye."
+  },
+  {
+    "id": "H2",
+    "title": "The Mat's Slow Return",
+    "pitch": "You hook a claw into the bath mat and pull its corner toward the tub. Release it now and it slowly uncurls beneath Robin's foot, making them perform a surprised little hop. Loaf on the corner instead, and Robin carefully steps around you."
+  },
+  {
+    "id": "H3",
+    "title": "A Bookmark With Opinions",
+    "pitch": "You grab the ribbon bookmark dangling from Robin's closed book and tug it free. Later, Robin opens the book upside down and blinks at the pages. Leave the ribbon alone and curl beside the book instead, and Robin rests a hand on your back."
+  },
+  {
+    "id": "U1",
+    "title": "The Eraser's Pale Wake",
+    "pitch": "You jump onto a giant rubber eraser and kick off, sending it drifting across a dark tabletop. It rubs away a pencil line to reveal a doodled face underneath. Stay aboard instead, and the face gains a magnificent, accidental moustache."
+  },
+  {
+    "id": "U2",
+    "title": "Whisker Cage",
+    "pitch": "You squeeze between the wires of a floating giant whisk, then push one outward with your paws. Let go and the whisk gently flips, leaving you perched on top. Hold the wire open instead, and a drifting feather sails through to tickle your nose."
+  },
+  {
+    "id": "U3",
+    "title": "The Teabag's Other Side",
+    "pitch": "You land on a giant teabag floating above a saucer and knead one end. A brown cloud billows out and briefly gives the saucer a lopsided beard. Knead the other end instead, and the cloud curls upward into an extravagant eyebrow."
+  },
+  {
+    "id": "D1",
+    "title": "Return to Sender, Slowly",
+    "pitch": "You bat the loose end of a cord reel against a RETURN label. The reel winds itself in, towing your empty cardboard bed all the way to the packing desk. Bat it onto a HOLD label instead, and the cord freezes mid-curl like a puzzled snake."
+  },
+  {
+    "id": "D2",
+    "title": "The Stamp's Tiny Holiday",
+    "pitch": "You jump onto a rubber stamp and tip it onto a VACATION label. The stamping arm pauses, then lowers a paper parasol over your parcel bed. Tip it onto a NIGHT SHIFT label instead, and the arm briskly tucks the bed's flap around you."
+  },
+  {
+    "id": "D3",
+    "title": "Parcel in a Vest",
+    "pitch": "You grab a reflective safety vest hanging beside a sorting gate and drag it onto an OVERSIZE label. The gate unfolds an absurdly wide lane just for you. Drag it onto a STAFF label instead, and the gate lifts a tiny barrier with a respectful bow."
+  }
+]

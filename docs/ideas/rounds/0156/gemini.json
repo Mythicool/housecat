@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:20:44.376Z",
+  "digest": "29e57eeb2283df410d193652c36efa05ce8d0b7ad22bb10227785265b6626ce6",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Labeling your box so the chute drops a bow on your head or seals a clear lid around your waving tail nails Depot comedy, though the lid risks muddying visuals or feeling like a trap."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a giant abacus bead along a wire between two visible shelves is a readable, replayable Under toy that prototypes cheaply, though the fanned pencils and feather risk feeling like one-shot animations."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Riding a rolling pin through flour or rolling over your own pawprints delivers tactile, cat-height kitchen mischief, though cylinder balance risks physics jitter and unclear push-side telegraphing."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Kicking a floating hairbrush raft toward a ribbon bow or a dusty-mustache powder puff is joyful Under slapstick, though freeform aiming risks aimless drift and fussy procedural cloth or bristles."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Tugging a dangling backing strip to uncover a hidden label is a clever cat-like twist on Depot's machines, though the cushion and slipper destinations feel visually muted and rely on clear icon-backed labels."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Pulling or swatting umbrella handles at floor level offers cheap, clattery household mischief, though staging a readable cat-shaped negative-space gap with procedural umbrellas is fragile from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a pallet jack to earn a chute-dropped bonnet is easy to prototype, though swatting a tall handle feels awkward at cat scale, towels are a dull contrast, and signposts underuse Depot's label-obeying premise."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Spinning a giant snow globe from its base fits The Under's dreamy scale, but curved glass, arbitrary reverse-spin snow piling, and cramped low-angle sightlines hurt readability and tight 60 fps budgets."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hooking a cork coaster off a coffee table is classic cat mischief, but both jokes wait on Robin acting later and pushing a coaster under a mug to swap in your paw has muddled physical causation."
+    }
+  ]
+}

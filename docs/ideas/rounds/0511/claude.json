@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:34:15.314Z",
+  "digest": "921cf71b561b10ddb1525fcbc0c967359f1e36be03d73abdd00c1010f72991a6",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin seeing a squashed cat face through a smeared streak is an instant laugh at cat height. Risk: the frost decal needs a readable reveal moment, or the payoff hides behind glass glare."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The paper tongue at Robin is a strong, cheeky payoff, and the applause option has charm. Risk: the paper flutter sim may cost frame time, and Robin must clearly notice the gag."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Paws magnified into paddles is a delightful dream image worth trying twice. Risk: the rolling frames may read as falling, and the lens distortion shader must stay cheap."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A cat obeying FRAGILE and descending gently is a clean Depot joke with clear label logic. Risk: the STANDARD slide is a weaker payoff, and swatting a label onto its edge is hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The belt landing like a sash is a sweet, believable moment. Risk: no Robin reaction is built in, so the scene may feel small next to other household gags."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The arrow-driven ramp fits the Depot rule perfectly and is cheap to build. Risk: it plays like an elevator switch, and the down choice gives almost no surprise."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding a slow eraser somersault is a pleasant dream image. Risk: the bowing pencil is a vague outcome, and corner-versus-face swat aiming may frustrate at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The feather hammock is soft and cozy. Risk: grabbing a quill is not a natural cat action, and the flag option has no clear payoff or reason to retry."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A cord fence circling the paws is cute. Risk: pulling a label to floor marks is fiddly, the coil outcome is dull, and cord physics may strain the frame budget."
+    }
+  ]
+}

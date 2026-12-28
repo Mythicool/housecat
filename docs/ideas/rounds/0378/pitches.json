@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Coat of Little Footprints",
+    "pitch": "You step onto Robin's snow-dusted coat and choose a straight march or a tight circle. Your paws leave a neat trail in one direction; the circle clears a little nest, leaving a white ring around your very satisfied loaf."
+  },
+  {
+    "id": "H2",
+    "title": "Fly on the Other Side",
+    "pitch": "You swat at the fly on the window, aiming high or low. A high swipe sends it up to the curtain rail; a low swipe lands your nose against the glass, where your flattened reflection appears to kiss it."
+  },
+  {
+    "id": "H3",
+    "title": "The Shy Salad Spinner",
+    "pitch": "You paw the salad spinner's button once or hold it down. One press makes a lettuce leaf peek over the rim; a longer press sends it around again and again, as though the salad keeps changing its mind about saying hello."
+  },
+  {
+    "id": "U1",
+    "title": "North Has Company",
+    "pitch": "You grab a loose compass needle and let go near either end. Release it by the blunt end and it swings beneath you like a slow seesaw; release it by the point and you drift away while it solemnly points after you."
+  },
+  {
+    "id": "U2",
+    "title": "A Prism Full of Feet",
+    "pitch": "You push off a giant glass prism from its flat face or its narrow edge. The face sends you drifting through a broad rainbow; the edge turns the prism, splitting your shadow into colored cats that slide across its surface."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Measuring Spoon",
+    "pitch": "You jump into an enormous measuring spoon or land on its handle. The bowl tips and carries you upward in a slow scoop; the handle sinks, raising the empty bowl above you like a giant waiting to be fed."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet of One",
+    "pitch": "You jump onto the top pallet or squeeze beneath the bottom one. The warehouse reads your parcel label and lifts the top pallet for inspection; underneath, you trigger a careful restacking that leaves a cat-sized doorway in the pile."
+  },
+  {
+    "id": "D2",
+    "title": "Paperwork Takes Shape",
+    "pitch": "You drag crumpled packing paper onto the conveyor or hide inside it. The label reader sends loose paper to a flattening roller; with you inside, it puffs the bundle into a round protective nest and sends it gently toward packing."
+  },
+  {
+    "id": "D3",
+    "title": "The Two-Way Turntable",
+    "pitch": "You swat your parcel label against a low turntable's IN or OUT scanner. IN spins you toward a waiting carton; OUT turns you toward the loading bay, where a mechanical arm politely holds open a door far too big for you."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:06:40.583Z",
+  "digest": "6a4caf86bc952e0232cdea33191e4d70491cd39ad32c1e86e9499abe9b76f2d5",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Labeling a chute SIDEWAYS before hopping in creates a delightful, cheap rigid-body choice between a sideways shelf and a bowing crate, though chute framing risks feeling cramped at cat height without a clean cutaway."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Carrying or dropping a KEEP DRY label under an inspection lamp yields a charming, cheap-to-build umbrella or whisker-dot payoff, though the overhead lamp's scanning beat risks sitting above cat-height sightlines."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Bunny-kicking a giant floating top clockwise or counter-clockwise is a wonderfully active, cheap procedural toy, though making spinning stripes clearly read as a wobbly face versus a head-shake at cat height is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tugging either end of a giant bookmark cleanly contrasts a long perch with a goofy tassel fringe at cat height, though faking unfurling cloth and head-draping tassel physics without clipping risks 60 fps animation jank."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Loafing on Robin's envelope or sitting beside it is peak cat mischief yielding a pawprint portrait or paper tent, though selling Robin's folding hands and subtle paper dents with cheap procedural art is a real risk."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Surfing and swatting a giant floating jigsaw piece's rim is a neat physics verb, though flat top-down mouse art beneath your paws is hard to read at cat height and the push-away tail payoff feels muddled."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Slapping an UP label on a loading door versus leaving it is a cheap, witty Depot gag, though ignoring the label is a passive wait and an arrow projected overhead can easily clip out of a cat-height frame."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Batting a dangling lamp cord for a cozy lighting cue with Robin is cheap and charming, though both paths converge on sitting on the sofa and walking past relies on a passive wait or time-skip."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Sharing or hiding a stray crumb fits Robin's cozy household tone, though tiny crumbs and subtle fossil-inspecting human pantomime barely read at cat height and leaving the crumb hidden is completely passive."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Measuring Lesson",
+    "pitch": "You grab the tape measure as Robin extends it across the rug. Tug once and Robin obediently extends it again, until you have trained a human to play. Let go instead and the tape zips home, leaving Robin measuring an empty rug."
+  },
+  {
+    "id": "H2",
+    "title": "Basket Etiquette",
+    "pitch": "You jump into the laundry basket before Robin folds the shirts. Loaf on the clean pile and Robin carefully folds around you, making a cat-shaped stack. Hide beneath a shirt instead and Robin carries the mysteriously wriggling garment to the wardrobe."
+  },
+  {
+    "id": "H3",
+    "title": "The Refrigerator Correspondent",
+    "pitch": "You swat a loose fridge magnet beside Robin's shopping list. Slide it over the list and Robin keeps peering underneath whenever you touch the fridge. Knock it onto the floor instead and Robin stoops to retrieve it, presenting an irresistible moving shoelace."
+  },
+  {
+    "id": "U1",
+    "title": "The Beam You Can Sit On",
+    "pitch": "You jump onto a giant flat flashlight's switch as it drifts beside an enormous lost mitten. Point its beam into the mitten and its fingers glow like five little windows. Switch it off instead and the mitten slowly floats away, waving goodbye."
+  },
+  {
+    "id": "U2",
+    "title": "One Blink Too Many",
+    "pitch": "You swat the old camera's giant shutter lever beside a floating feather. Hold it open and the feather drifts through the lens, appearing upside down in the viewfinder. Tap it shut instead and the feather sticks out of the lens like an absurd eyebrow."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Eraser's Ghost",
+    "pitch": "You grab a crumb of enormous eraser floating above a lost notebook. Rub it across a pencilled moustache and graphite dust drifts upward, giving you a temporary moustache instead. Leave the drawing alone and the notebook's stern face keeps its magnificent whiskers."
+  },
+  {
+    "id": "D1",
+    "title": "Counterfeit Customer",
+    "pitch": "You jump onto the returns counter beside two labels: RETURN TO SHELF and RETURN TO DESK. Rub against the first and the clerk robot shelves you among the boxes. Rub against the second and it carries you straight back to the counter."
+  },
+  {
+    "id": "D2",
+    "title": "The Dolly's Favorite Parcel",
+    "pitch": "You loaf on a hand truck beneath a label reading KEEP UPRIGHT. Stay still and the machine rolls you past the night clerk like a dignified delivery. Shift your weight sideways and it tilts to match, leaving you and the label conspicuously crooked."
+  },
+  {
+    "id": "D3",
+    "title": "The Scanner's New Greeting",
+    "pitch": "You meow beside a label printer marked GREET PARCEL. Swat its microphone after a short meow and it prints a tiny hello on each passing box. Hold a long meow instead and every box gets a ridiculously long greeting that trails along the floor."
+  }
+]

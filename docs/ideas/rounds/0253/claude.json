@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:32:39.007Z",
+  "digest": "931a9078e1cfb5d89d9cf8152dc2453a580fb5740fba3d9ad1b2ea68dbe6b654",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Help or hide gives two warm, readable payoffs, and taking the warm spot is a lovely reward. Risk: Robin's sofa-patting search must read clearly and not drag on."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A scanner chasing your swishing tail is a distinctive, funny use of label logic. Risk: tracking a moving tail label at 60 fps must stay readable and not feel chaotic."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The ankle-tap hop and the tail posing as an umbrella are both believable gags. Risk: the hidden branch only pays off if players notice the tail joke from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Floating up a giant zipper is a dreamy, tactile control with a sleepy-grin midpoint. Risk: the tunnel needs a clear purpose, and the halfway release may feel like a non-choice."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The ghost-pop tissue is a cute, cheap swat gag. Risk: the leave-alone branch is nearly empty, and cloth motion may cost more than it seems."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "FLOOR or SHELF is the clearest choice here and cheap to build. Risk: it is plain route selection with little surprise or cat personality."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The Priority Loaf pun and the patience-rewarding lift fit The Depot well. Risk: holding a pedal is passive, and the early-exit conveyor outcome feels ordinary."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Whiskers boxed between giant beads is a charming image. Risk: abacus bead logic is hard to predict, so players may not read why the opposite bead moves."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "A chalk door that folds around you is a strong dream image. Risk: knob versus hinge outcomes are abstract and hard to read or anticipate at cat height."
+    }
+  ]
+}

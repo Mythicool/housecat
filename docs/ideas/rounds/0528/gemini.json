@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:06:49.768Z",
+  "digest": "b9ac32056c0bb3ce62a8be30af14d2dd45b109788c7588ccb2f2e5d1dd6bdf14",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Tagging the top or bottom pallet FRAGILE turns a forklift into a smooth lift or wooden seesaw with spot-on Depot logic, though avoiding physics jitter on the tilt is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Contrasting pawing and loafing on a giant eraser to either erase a pencilled spiral or orbit calmly is wonderfully surreal, though gaps risk feeling cosmetic unless erasing opens new sights or paths."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Pulling KEEP DRY onto your crinkly paper hideout or leaving it to shelter bare concrete nails deadpan Depot comedy cheaply, though the gag may lose replay value unless the canopy blocks real hazards."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Poking either end of a balanced teaspoon for a rising handle or crisp mug clink is a cheap, tactile cat-height toy, though dropping it inside ends the toy unless it resets or triggers Robin."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Choosing between an early window swat that leaves a paw smudge and waiting for a cross-eyed nose landing is classic, cheap cat comedy, though passive waiting can drag if the fly's rhythm isn't snappy."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Leaping off a giant prism toward or away from light to stretch or invert your shadow across a rainbow is poetic, though players at cat height may miss the distant wall shadow and refraction adds shader cost."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Patting Robin's snowy coat for a puff versus waiting for a melting drip and Robin's look fits household mischief warmly, though a tiny drop and subtle human reaction are hard to read procedurally at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Tagging a dangling brush EXPRESS to sweep whiskers backward or forward is cute, though both choices feel redundant, whisker direction barely reads procedurally, and EXPRESS misaligns with direction."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Riding a drifting giant compass needle suits The Under's surreal scale, though releasing or holding both just circle the same giant letter, giving weak choice contrast and poor cat-height readability."
+    }
+  ]
+}

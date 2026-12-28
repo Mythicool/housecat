@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:21:10.033Z",
+  "digest": "9ee50cedfadb05edfaaf80cd1274c1a08060c516e3eb33f7762e91c7148858f0",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Spinning your own collar tag to flip a literal turntable from tail-first to face-first is a hilarious, cheap systemic toy, though tiny tag orientation and floor signage risk poor readability at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a bouncing giant stamp for crooked cat prints or bailing for a crisp star offers tactile, cheap timing play, though huge flat imprints risk poor readability from low cat-height framing."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Using your FLUFF tag for a gentle puff or ducking the beam to unleash swirling packing paper is a replayable physical toy, though procedural fur and paper physics risk straining the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Making Robin turn a puzzle around your sun-patch loaf before hopping away to reveal the last piece is peak household charm, though the reveal is a one-shot punchline and Robin's choreography is costly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Chasing Robin's moving duster feels tactile while hiding leaves a cute cat-shaped dust gap, though reactive human dusting is pricey to fake and a floor silhouette under a chair barely reads at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Appearing as a pallet-shaped cat or blinking eyes inside the stack is a cheap, on-theme Depot gag, though screen-only payoffs lack replay depth and are hard to see from cat height between pallets."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a giant floating compass needle or curling inside so it points to your ears fits The Under's dreamy tone cheaply, though the ear-alignment payoff needs an overhead camera that breaks cat-height readability."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Tilting giant floating spectacles by jumping through or pushing the bridge is cheap to build, though procedural transparent lenses muddy cat-height sightlines and a face in empty air is too vague a payoff."
+    },
+    {
+      "id": "H2",
+      "score": 3,
+      "reason": "Shaking snow off Robin's coat or walking underneath as a heap drops behind you is a cozy winter gag, though one-shot snow, a passive alternate path, and high/behind-you action kill replayability and readability."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:15:11.649Z",
+  "digest": "62707e8fd8cb208c064e930e080dc4d9eecf32c30c3760a096742845fb444160",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Stamping parcels or yourself for a robotic chin inspection is hilarious, cheap, and readable at cat height, but self-stamping risks feeling like a one-off gag without follow-up interactions."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting or towing a RING string to turn a packing machine into a politely chiming follower shines with procedural sound, but tight-aisle pathing snags or nonstop chiming could turn charming into nagging."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Sliding a key into a low-table brass bell to send Robin to the door or play innocent nails household mischief cheaply, though holding the key silently risks unclear causality unless a subtle cue draws Robin in."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Swiveling a giant lens to magnify a pebble or meet your own huge blinking eye is unforgettable Under spectacle, yet cheap 60 fps lens optics are tricky and the boulder needs real gameplay beyond a visual gag."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Sticking a suction cup on a HOLD parcel or yourself for a safe crane dangle is cheap slapstick with clear verticality, but it overlaps D1's self-target gag, stretches the label rule, and needs an aerial exit."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Flipping a bath mat into a cat cape to fool or bait Robin is adorable household mischief, yet procedural cloth flips risk 60 fps jank, camera occlusion at cat height, and a muddy still-versus-moving tell."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Bracing giant springy whisk wires open or tumbling playfully inside captures dream scale well, but procedural wire deformation and snag-free collisions are costly to prototype and stretch core cat controls."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tilting a floating shard to sculpt a sand landing mound or wear a temporary sand hump has cozy dream charm, yet granular buildup is expensive at 60 fps and the cosmetic hump lacks a replayable payoff."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tugging a dangling sleeve to wear the laundry or clatter a hanger fits the household mood, but procedural cloth draping is costly and the high hanger tap happens above cat height with no Robin payoff."
+    }
+  ]
+}

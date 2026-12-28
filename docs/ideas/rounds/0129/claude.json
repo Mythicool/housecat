@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:23:50.218Z",
+  "digest": "604a7250421c9addb14c33074c211d412618f46e8a9e01a484708afb61d75eba",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The eye framed in the drainage hole and the gift of a cat cave are two warm payoffs from one cheap prop. Risk: the roll path must reliably line the hole up with Robin's face."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A timer that rings early fools Robin, and the shared jump lands well. Both are cheap, believable and readable. Risk: the still branch is mostly waiting and depends on audio."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stiff strips literally obey DO NOT BEND, and the transparent mane is a lovely image. Risk: the mane result has a weak link to the label, and layered translucent strips may cost 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The UPRIGHT scan that turns the cat into a tiny supervisor shows the label rule clearly. Risk: the askew cushion result is mild, so the skip branch may not feel worth trying twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The paper clip antenna versus the dangling leg is a funny contrast at dream scale. Risk: magnet behavior and slow drifting may read as random rather than caused by the swat."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The tail doorstop is a cute and real cat habit. Risk: the mismatched shoe reveal does not follow from the cat's choice, and the shutting door can look unsafe."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A canopy raised for KEEP DRY is a sweet label gag. Risk: swatting the label off has no clear cause-and-effect link to one giant peanut dropping."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A caboose hat and a cushion tunnel are good dream images. Risk: hold-and-release on a floating train needs new timing input, more art, and outcomes that read poorly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "An upside-down cat in a giant egg cup is a charming picture. Risk: the rotation disorients the camera, and the marble egg is a weak, short payoff for pushing off."
+    }
+  ]
+}

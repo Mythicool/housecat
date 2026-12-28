@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:28:17.121Z",
+  "digest": "3273d3fee7dd11eb197fd981ffeb7d26547edad97c2c59eafdbc9df5f97f86d4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin learning and then waiting on the cat's squeak is a warm social loop worth trying twice; risk is that Robin's copying and waiting need subtle animation and timing to read."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Meowing versus sneaking gives a clear, cheap choice and the puzzled scanner is charming; risk is that the question mark on the floor is too small or too fast to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The striped flower versus the tiny throne is a strong visual payoff and a cheap procedural spiral; risk is that the push versus nudge input feels arbitrary without a clear cue."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The solemn cat standing in the puddle is a good image; risk is water and bobbing physics cost, and a cat choosing to stand in water strains household believability."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The napkin landing on the cat's head is easy slapstick; risk is that cloth simulation is costly at 60 fps, and the early-release outcome is too quiet to tempt a second try."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding the belt to opposite signs is readable and cheap to build; risk is that the payoff is only a sign swap, so the choice feels cosmetic and not worth repeating."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Scale play through a lens fits the dream of giant things; risk is that render-to-texture costs frame time and the effect is hard to see from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A giant clothespin snapping at a sock is a nice dream prop; risk is that pressing either arm logically opens it, so the two outcomes feel unmotivated and confusing."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Framing the loaf like an exhibit is a dry joke; risk is that the balancing platforms are hard to read and the difference between the two sitting spots is weak."
+    }
+  ]
+}

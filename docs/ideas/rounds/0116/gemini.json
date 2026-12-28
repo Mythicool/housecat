@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:54:42.638Z",
+  "digest": "a53e9f68949c844c8ed005ae61c8398c4330d582e86aa41b72edbfcc7fddea1c",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing or walking under a KEEP UPRIGHT scanner yields two hilarious wearable gags cheaply at cat height, though the joke risks feeling one-and-done unless the collar or tall label lingers into nearby play."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hanging on a door lever nails grounded cat mischief with a cheap hinge rig and a great hold-or-drop punchline, though the release window and swinging-door collision could feel fussy rather than deliberate."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Crouching or standing inside a drifting tea strainer creates an unmistakable cat-height sensory toy with starry shadows and ear-poking wobble, though curved mesh camera occlusion and crisp hole shadows can strain 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Claiming an open suitcase lid delivers peak cat-and-Robin comedy whether you block packing or trigger a sock-on-head pop, though abstracting Robin packing around your loaf cheaply without stiff staging is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting an EXPRESS paddle to either sprint to a tray or linger for a tiny tail clock stamp fits Depot cleanly and prototypes fast, though pausing on a moving belt can feel finicky and the fast path is a flatter payoff."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Sitting inside a FILL TO LINE carton pairs classic box-cat humor with a cute whiskers-deep or nose-peanut reveal, though faking loose peanut volume at 60 fps while keeping camera sightlines clear over box walls is tough."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant paper windmill blade past a drifting button suits the sofa-underworld mood cheaply, though rotating-platform timing feels familiar and framing both the high arc and off-axis button at cat height is awkward."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Swatting a spatula into a counter-to-stool bridge or a formal salute has quirky slapstick charm, though rigid-body alignment risks knocking it off the counter and the far-side salute feels awkward to set up."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Stretching a giant accordion toward a waving glove has lovely musical dreamscape flavor, though holding the strap while floating backward contradicts crossing the folds and demands a non-cat floating action."
+    }
+  ]
+}

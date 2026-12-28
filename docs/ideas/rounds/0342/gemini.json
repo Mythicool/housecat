@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:55:44.877Z",
+  "digest": "a593bf1b8dc6cdb01c51d0be7cd9ab103acafeb03a57d402dc62fc10edfe8b19",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Wearing a taped label or ducking out so a literal scanner wraps an empty cushion makes both Depot choices hilarious, though telegraphing the stealth-and-scan trigger without text is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Rubbing versus pulling one hanging tag lets a tender machine pamper either you or a cardboard box cheaply at cat height, though distinguishing both verbs on one dangling prop risks finicky input."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Tilting giant spectacles to grow or shrink a grinning book doodle is an inventive toy you will hop across twice, though keeping lens magnification readable from cat height at 60 fps is hard to stage."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Dragging tinsel for a sneaky ankle tickle versus letting Robin loop it on your paws captures warm household mischief, though procedural rope physics around furniture can tangle or obscure the distant payoff."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Sitting on a sticky note to wear and transfer it onto Robin's sleeve or a kettle is a cheap, unmistakable cat gag, though the kettle outcome feels flat and fur-transfer triggers can fire accidentally."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Pushing OUTBOUND for a broom-closet fake-out or INBOUND for a cozy cat bed is a witty, ultra-cheap gag, though it plays like a one-shot door choice and leans too heavily on readable text signs."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a giant thimble to cast a waking shadow over a sleeping dust bunny has lovely dreamlike mood, but swatting away leaves the bunny unchanged, creating a weak non-choice with fussy shadow reads."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Bouncing on a giant safety pin to spin a paper flower fits The Under's miniature scale, but making the alternate jump send the flower drifting away unopened feels like a miss rather than a second delight."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Swatting a lint roller to stamp a fluff stripe is cheap to prototype, but sock versus cushion outcomes feel nearly identical with little Robin reaction and subtle visual payoff at cat height."
+    }
+  ]
+}

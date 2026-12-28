@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:39:43.784Z",
+  "digest": "054ad86b385422ad8926099396428134a74cf6d06ceff94a01bf1fc0e6d951e9",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Turning hinge-versus-edge jumps on a giant music box lid into ballerina puppetry is cheap, readable, and replayable, though lid tilt and camera framing risk hiding the bow or sliding the cat off."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Tilting a dock leveler between floor-level FISH and PILLOW labels gives instant, replayable Depot comedy at paw height, though spawning loose fish and pillows risks 60 fps clutter and needs icon-clear labels."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Rubbing a barcode roller to stamp passing parcels with cat silhouettes is a standout Depot gag that prototypes cheaply, though swatting it clean for plain stripes feels much less rewarding than smudging it."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Conditioning Robin to answer a cat-height spring doorstop with theatrical bows is iconic, cheap to prototype, and audibly tactile, though ignoring the spring yields nothing and repeated visits risk slow pacing."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant magnet to sculpt drifting keys into a jangling halo or metal bouquet is toyetic and distinct, though pole-specific aiming via cat swats is fiddly and multi-key clustering risks 60 fps physics jitter."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Peeking versus hiding behind a flowerpot for Robin's saucer service frames nicely at floor level and builds cheaply, though putting a saucer under a pot looks like routine plant care rather than an imaginary-tenant joke."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pulling a giant pompom into a landing cushion or wearable inside-out fringe is a charming utility-versus-comedy split, though procedural strand deformation and analog pull tuning are costly at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Meowing inside an AUDIENCE crate to cue a clapping packing arm is a clever Depot pun that builds cheaply, though staying quiet is a passive non-choice and crate walls can block cat-height views of the arm."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Turning a rattling ironing board into a conducted duet with Robin is a cute domestic gag, though conducting happens above cat height, the silent-loaf option reads like an idle state, and folded boards feel unsafe."
+    }
+  ]
+}

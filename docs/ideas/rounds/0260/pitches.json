@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Bag That Follows",
+    "pitch": "You crawl into a paper grocery bag, then walk forward to make it shuffle across the kitchen floor. Robin follows the mysterious moving bag. Back out instead, and it stays put while Robin peers inside for the missing cat."
+  },
+  {
+    "id": "H2",
+    "title": "A Face Worth Framing",
+    "pitch": "You poke your head through the tissue box opening and walk toward Robin, wearing the box like an awkward picture frame. Pull your head back instead, and a tissue clings to your nose as you inspect your abandoned disguise."
+  },
+  {
+    "id": "H3",
+    "title": "The Colander Spectator",
+    "pitch": "You swat a wooden spoon through the holes of an overturned colander while Robin holds the other end. Chase it around the rim and you become the game; sit still instead, and Robin wiggles the spoon hopefully before surrendering."
+  },
+  {
+    "id": "U1",
+    "title": "A Pocketful of Evening",
+    "pitch": "You jump onto a giant pocket sundial and land on its hinged pointer, tipping it across the face. The long shadow sweeps over you like an enormous hand. Land beside the pointer instead, and your own tiny shadow stretches improbably far."
+  },
+  {
+    "id": "U2",
+    "title": "The Chalk Cat Walks",
+    "pitch": "You swat the tail of a giant chalk cat drawn across a floating slab. The drawing curls around you, making you its little pet. Jump across the outline instead, and the chalk cat stretches flat into a bridge beneath your paws."
+  },
+  {
+    "id": "U3",
+    "title": "The Marble's Moon",
+    "pitch": "You grab the edge of a giant floating marble and pull yourself around it, while its colorful swirl makes you look like a moon in orbit. Push off instead, and the marble drifts away with your reflection wobbling inside."
+  },
+  {
+    "id": "D1",
+    "title": "Spin With Care",
+    "pitch": "You jump onto a stretch wrap turntable bearing a SPIN label, and the machine slowly rotates you past its watchful scanner. Loaf through a full turn and it gives you a neat paper rosette. Jump off early, and it awards the rosette to your tail."
+  },
+  {
+    "id": "D2",
+    "title": "The Scenic Delivery",
+    "pitch": "You swat one of two labeled tabs on a route map. HOME sends your parcel cart straight to a cushioned bay; TOUR sends it around a short loop past three scanners, each flashing your whiskered portrait like an increasingly suspicious passport."
+  },
+  {
+    "id": "D3",
+    "title": "Signature Required",
+    "pitch": "You press a paw onto a signature pad labeled DELIVER, and a conveyor carries you to a waiting cushion. Step on the pad labeled COLLECT instead, and a padded grabber gently lifts you onto a shelf marked READY FOR PICKUP."
+  }
+]

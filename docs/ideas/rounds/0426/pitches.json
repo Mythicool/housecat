@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Umbrella Stand Vote",
+    "pitch": "You hide behind the umbrella stand, then swat one crooked umbrella or stay still. A swat makes its curved handle bob into Robin’s view like a question mark; stillness lets Robin hang a raincoat over the stand, giving you a private tent."
+  },
+  {
+    "id": "H2",
+    "title": "Flour on the Move",
+    "pitch": "You nudge a rolling pin across Robin’s floured counter, or loaf beside it. The moving pin leaves two neat tracks and reveals your accidental paw print between them; if you stay still, Robin dusts around you, leaving a remarkably cat-shaped clean patch."
+  },
+  {
+    "id": "H3",
+    "title": "The Dish Towel Disagreement",
+    "pitch": "You grab the corner of a dish towel hanging from the oven handle, or sit perfectly still beneath it. Pulling makes the towel slide onto your head; waiting lets Robin tuck the corner up, leaving you staring at an abruptly vanished curtain."
+  },
+  {
+    "id": "U1",
+    "title": "Beads Above Your Head",
+    "pitch": "You jump onto an enormous abacus rail and swat a bead left or right. In the gentle gravity it glides slowly into its neighbors, squeezing them together; push the other way and the beads spread apart, framing you like a very small portrait."
+  },
+  {
+    "id": "U2",
+    "title": "Forecast Under Glass",
+    "pitch": "You leap inside a giant snow globe through its open base, where a floating ribbon shows the flakes’ current before you jump. Grab the ribbon to drift toward the miniature house, or release it to float upward and wear its chimney like a hat."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Spool",
+    "pitch": "You land on a giant empty thread spool drifting sideways and walk toward either rim. Your weight tips it slowly: choose one edge and a loose thread curls around the spool; choose the other and it uncoils into a floating, crooked mustache."
+  },
+  {
+    "id": "D1",
+    "title": "Peel Here, Please",
+    "pitch": "You grab a loose label backing strip and pull, or sit still on its end. Pulling exposes a label that tells a nearby roller to turn backward, carrying an empty box away; staying put exposes nothing, so the roller delivers the box to your nose."
+  },
+  {
+    "id": "D2",
+    "title": "Forklift for One Paw",
+    "pitch": "You jump onto a parked pallet jack bearing a FLOOR LEVEL label, or loaf on the adjacent LOW SHELF label. The jack lowers its forks around your paws for the first choice; the shelf slowly lowers beside you for the second, presenting an empty box."
+  },
+  {
+    "id": "D3",
+    "title": "Fragile Acoustics",
+    "pitch": "You meow beside a packing station’s sound meter, or stay perfectly still under its QUIET label. A meow makes the station fold a cardboard sound hood around you; silence sends the hood to cover a squeaky conveyor wheel, which keeps squeaking inside."
+  }
+]

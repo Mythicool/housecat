@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:04:01.578Z",
+  "digest": "c11d9e3b548010e8306eb02e0aaa82296d8c8f4a705e445c650937e0f7d28d7b",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: settling in a rustling bag and having Robin carry you is pure believable cat joy, and the ears popping out reads well. Risk: Robin's lift-and-carry animation and pathing could cost too much for a prototype."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a chalk cat that copies your next leap is a distinctive, magical companion moment. Risk: 'through the doorway' and 'across the threshold' look nearly identical at cat height, so the choice may be hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a machine that gets impatient and spins itself is a funny payoff, and the dizzy wobble is easy to read. Risk: GENTLE is a slow wait before its joke lands, so it may feel like the dull choice."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a tissue offering returned as a blanket, or stuck to your tail, is warm and funny. Risk: the payoff comes 'later', so players may not link the delayed result to their choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: forward or backward winding is a clear binary, and a dancer spinning with you is charming. Risk: the backward result of a sinking dancer and a floating hat feels like a loss and gives less to try again for."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a shopping list fluttering onto your head is a cheap, readable gag. Risk: leaving the towel alone gives almost nothing, so the choice is lopsided and players will rarely try it twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a shadow that slowly catches you is poetic and fits the dream world. Risk: shadow-on-dial play is abstract to read at cat height, and dynamic shadows may strain the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: a parcel bench where the depot gently answers your loaf has a cozy tone. Risk: both outcomes are quiet and passive, so it lacks a delightful surprise and needs a stronger second beat."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a platform that rises or lowers when you paw a map label shows that machines obey labels. Risk: an elevator ride plus a camera tilt is mild and generic, so it needs a stronger, more cat-specific payoff."
+    }
+  ]
+}

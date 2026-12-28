@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:27:03.721Z",
+  "digest": "f522de600764f7973851e40d6d2dd634c2ff0f1c7b7bf404272574f5ed233762",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A boing that draws Robin in, then a silent search while the cat sits on the culprit, is cheap, sound-led comedy. Risk: Robin's search must read clearly, or the silent branch feels like nothing happened."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Walking a music box lid like a seesaw to bow or raise the dancer is a lovely, readable weight toy. Risk: the reflection must stay a cheap fake to protect 60 fps, and the hinge pivot must be obvious."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Drawing a path that Robin crawls along is a charming way to author their route. Risk: both branches end at the cat, and an adult crawling after a cord strains belief."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Becoming the KEEP DRY item under a tiny umbrella sells the label rule with a cute payoff. Risk: why a swatted lamp tracks the cat is unclear, and the umbrella means little with no rain."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin puppeting the mitt at the cat is warm and funny at cat height. Risk: the second branch needs the cat asleep, which is a hidden condition, and hand-puppet animation costs more than it looks."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a billowing handkerchief or watching the clothespin float off in a cape is pure dream whimsy. Risk: real-time cloth physics strains the frame budget, and the jump-off timing is fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A crowned box from a placed label fits the Depot rule and is cheap to build. Risk: why a face-down label crowns the handle is muddled, and the stamp is hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a spinning top past a floating key has dreamy scale. Risk: sitting still to flip the top has no readable cause, and the balanced key has no clear purpose."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A tilting dock plate under a loafing cat is a simple weight toy. Risk: both branches just bring cat and trolley together, so the choice changes almost nothing worth seeing."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:31:02.695Z",
+  "digest": "7ec3c390218ba41be3aea3dec9bf6bcdf040dd709f45d7e1e558f5478741a2f1",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Being puppeted out of a mitt is a joyful payoff worth replaying, and both choices read clearly at floor level; the risk is procedural hand and IK animation for Robin."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Being framed as the newspaper's portrait is a funny and believable reward with clear crease placement; the risk is costly paper folding and Robin's arm animation for two outcomes."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A seesaw spoon gives cheap physics and a strong dessert-display image with readable weight shifts; the risk is that tipping and sinking feel the same unless motion is exaggerated."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Labels moving shelves fits the Depot rule and the forward and back slides are easy to build; the risk is that label text and the hanging tail are hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A twitching scarf lump is charming and true to cats; the risk is cloth simulation cost at 60 fps and a player view hidden under fabric."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A printed outline of the cat is a distinctive keepsake and cheap procedural art; the risk is that pull length mapping to tail or nose is unclear and labels play no part."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Meowing to open a locker uses an existing action and peeking is cute; the risk is that the OPEN AT NIGHT label has no link to meowing, so the rule feels random."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Reflection play on a drifting raft is dreamy; the risk is that reflections are costly at 60 fps and the nose dip is too subtle to read as a consequence."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A spinning snowflake collar is a pretty image; the risk is that the clean pass has no real consequence, so the choice feels empty and is not worth a second try."
+    }
+  ]
+}

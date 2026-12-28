@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:03:38.991Z",
+  "digest": "c5fb1503477c13110fecca7220b35a288b21125ce3f9acfef7a960a0d5e86311",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: tug-of-war with a tape measure is real cat behavior, and both endings are funny at floor height. Risk: the tape's retract physics must feel snappy, and the 'measured cat' payoff needs a clear readout."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: the cat gets scanned like a parcel, a big green check versus a puzzled question mark, cheap and readable. Risk: the hidden branch has a passive payoff, so waiting may feel like a non-choice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: giant shadow ears versus a drifting backside is a funny, cheap silhouette gag that suits the dream. Risk: the shadow needs a clean wall and a clear beam, or the outcome reads poorly at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a label-driven lift shows the Depot rule plainly, and the dust-bunny pigeon is a good reward. Risk: parking under the shelf is a weak second outcome, so it needs its own small discovery."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: wearing a swim ring as a huge collar or getting towed belly first is strong visual comedy. Risk: drifting float physics and the climb-through animation could cost more than other prototypes."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: glitter falling in slow gravity is pretty, and the inside-the-globe blizzard is a charming contrast. Risk: both results are spectacle with little cat agency, and particle counts strain a 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: a timed reveal pounce on Robin is good mischief, and the 'guarding baking gear' pose is funny. Risk: a thin rolling pin can't believably hide a cat, which undercuts the whole setup."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a WIDE label that makes a grand gate for one cat uses the Depot rule cleverly. Risk: being turned back outside reads as a soft failure, and the label meaning may not be clear at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a cat wearing a teapot cozy like a crooked hat is a cute image. Risk: the cozy is on a table above cat height, and a cat hidden under it breaks the believable-household premise."
+    }
+  ]
+}

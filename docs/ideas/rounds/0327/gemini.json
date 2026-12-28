@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:21:34.076Z",
+  "digest": "1e0c36253b89b596db2c06d8f38363f1cbab57cb112d7cd37529c32b5e802b3b",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Weight-shifting on a drifting snowflake to steer into a mitten's cuff or thumb turns walking into a crisp, cheap cat-height toy, though tilt steering risks feeling finicky with only two payoffs."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hiding in a grocery bag to peek out upright or swatting to flop and roll nails classic cat-and-Robin comedy on a cheap procedural budget, though bag walls risk occluding the camera at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Riding a stretch-wrap turntable for a clear collar or royal train fits Depot label logic with great wearable comedy, though trailing clear film is tricky at 60 fps and must stay visibly harmless."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Meowing or staying silent under a label printer for a sticker streamer or paper blanket is a fresh, cheap vocal hook, though silence timers risk accidental triggers and bend the label-obeying rule."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tugging Robin's scarf to end up wearing it or letting it slither away is charming household slapstick, though cloth draping and a sustained grab risk janky physics on a tight 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Choosing WINDOW or SHELF inside a parcel locker fits Depot rules and prototypes cheaply at cat height, though sitting or swatting just triggers two passive transport vignettes with modest replay pull."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Popping silicone ice-tray cups with a paw or chin makes a tactile, cheap countertop fidget toy, though it omits Robin's household mischief and relies on a bespoke chin pose and dubious tray physics."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Casting clock-hand shadows beside a giant pocket sundial has lovely dream atmosphere, though a flat dial reads poorly from cat height and swatting the pointer into twin shadow hands feels visually muddled."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Tipping giant floating spectacles to make a cloud stare or wink is a cute visual pun, though the face illusion breaks completely from cat height on the lenses and sky clouds fit The Under loosely."
+    }
+  ]
+}

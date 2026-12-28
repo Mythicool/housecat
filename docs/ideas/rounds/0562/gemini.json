@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:26:06.815Z",
+  "digest": "cbd14db63844f388961f3e778aba01f698304c65fad83aa77013309232fbfdb9",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Active jumps on giant shutter blades turn light into a cat-shaped gap or absurd long-eared shadows cheaply, though framing both paw footing and shadow payoff from cat height is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pulling Robin's tape measure gives two funny floor-level payoffs (a curled finger-arch or tail-measuring) via cheap spline physics, though Robin's reactive hand animation risks feeling stiff."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Flipping a hand truck's label turns a tall perch into a walkable ramp right at floor level, though the passive upright strap-brush risks feeling weak beside the spatial transformation."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Toggling a giant flashlight shapes drifting dust into a sleepy face or floating freckles with cheap particles, though a low cat camera can distort the face and make the switch feel one-note."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a counter label picks between a cozy padded tray or a playful conveyor roll to the floor, though label legibility at cat height and making RETURN feel fun are real risks."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Stealing Robin's bookmark for a tiny sash versus staying put for head pets is warm and cat-true, though the delayed reaction weakens cause-and-effect and sash draping risks clipping."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Peeling a giant eraser's sleeve into a drifting sail is a charming Under toy, though adding floating traversal and unfolding cloth risks camera clutter while pushing it back feels flat."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Flipping a sorting bin to REST triggers an adorable sleepy-eyelid lid cheaply, though leaving OPEN does nothing at all and makes the choice feel like a one-note repeat of D1."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tipping a laundry sleeve over a basket rim for Robin's clothespin is quaint, though sitting centered is a non-event and the rim risks hiding fiddly cloth physics at cat height."
+    }
+  ]
+}

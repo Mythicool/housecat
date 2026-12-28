@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:33:04.132Z",
+  "digest": "c702e80d0bbc67938e29d566efb2fa7b8fb38bc61f5cbde63316bff8ea7473e0",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Fuses cat cord-play, Depot label timing, and two joyful no-fail payoffs—an express zip or tidy spiral—cheaply, though reading the scanner cue at cat height without the spiral dragging is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Iconic cat-in-bag mischief with two hilarious Robin payoffs (stealth ride or whiskered groceries) and cheap crinkle audio, though bag-interior camera framing and making the quiet ride feel active are the main risks."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Distinctive Under vessel pairing a springy cork-pop launch with a cozy rolling ride using cheap procedural wires and twangs, though wire-cage camera clarity and predictable launch physics are the biggest risks."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Charming cat-in-box label puzzle with a cheap, cozy night-shift blanket payoff and crisp Depot fit, though day shift's plain lamp-on reaction feels thin unless lighting also drives crate movement or nearby machines."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tactile, cheap-to-build Under surfing hook where swatting visibly erases a giant pencil line, though staying still feels passive unless gaps alter traffic and 'floating line' over a 'desk' risks spatial confusion."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Heartwarming dual vignette contrasting Robin's silly face with a condensation crown on your reflection, though procedural human expressions and reflections are costly and it risks feeling like a one-off cutscene."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Clean, dirt-cheap Depot label-stamping gag with a funny lonely-sock reveal right at floor height, though it risks playing like a static binary switch with a weak HOLD payoff unless lids feed into wider mechanics."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Playful bath-mat bonnet punchline that fits household mischief, though letting go quickly is a flat non-payoff and convincing flexible rubber-mat folding over a cat risks costly clipping jank at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Whimsical giant-thimble ride with a dizzy spin onto a spool, though it overlaps heavily with U2, hides a small cat behind opaque walls, and offers a dull passive payoff unless something surprising hides beneath."
+    }
+  ]
+}

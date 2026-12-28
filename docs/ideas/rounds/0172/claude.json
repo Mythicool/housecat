@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:50:58.934Z",
+  "digest": "f4582c7119a75e94a20340e07c78d9d12d772f4f353938def4bcdc59b6e1b19e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pinning the tape so Robin reels you in is a two-way choice you would replay, and the cat-shaped gap lands well; the risk is tape tension physics and Robin's reel animation reading clearly."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The head pop between Robin's hands and the cushion hat feel like real cat mischief; the risk is soft cushion deformation and hand placement, which cost a lot to build."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A giant cat shadow on the wall is a strong image that suits The Under; the risk is that the off branch, a small lens reflection, is weak, and a live shadow light costs frame time."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A machine that obeys KEEP UPRIGHT by tilting to keep the cat upright is clear label humor; the risk is that a slow tilt and a saluting empty seat read faintly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Leaning to spin the basket toward Robin is cute and cheap to build; the risk is that it overlaps D3's turntable, and rotating views can blur cause and effect."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding an unwinding thread like a lure gives a fun motion; the risk is thread physics cost and a let-go result, the hollow center, that has no clear payoff."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A DISPLAY turntable is a very cheap prototype and fits The Depot; the risk is low agency, because staying still is the main choice, and it repeats the rotation idea in H2."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing on an OPEN label to lift a flap fits the label rule; the risk is a small payoff, because a flap and a little flag are hard to notice and give little reason to try again."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Petal-like shutter blades around the paws make a pretty image; the risk is that rim versus center landing gives an unclear result, and a framed tail is a weak reward."
+    }
+  ]
+}

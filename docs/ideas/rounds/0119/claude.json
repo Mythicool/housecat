@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:00:55.856Z",
+  "digest": "f618b6a0169390d3b7867420418e32819962468d11f19a3d60a8e4ced1e31ff7",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: a giant snow globe gives two clear, lovely outcomes, a swirl or a slow tip, at cat scale. Risk: the tipped result feels weaker, and the snow particles must stay within the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: pulling a tape measure and wrapping a table leg is very believable cat mischief with a funny yellow belt. Risk: tape wrap physics cost more to build than they appear to."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the label picks the tray, which fits the Depot rule, and the tail joke rewards a second try. Risk: the RETURN result is plain, so players may only want KEEP."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the dull knock against the bright ring makes a cheap choice driven by sound, ending in comic silence. Risk: a spinning player can confuse the view, and two beads hardly make a choir."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: two ends of one dishcloth give a cheap, readable choice at counter height. Risk: showing Robin's mug is a weak payoff, and Robin plays almost no part in it."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: turning a label to steer the pallet jack teaches the Depot rule clearly. Risk: the DOWN result is an anticlimax, and the cat barely takes part beyond pressing the handle."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: riding your own labeled box through a diverter fits the Depot well, and the brushed whiskers are a cute touch. Risk: the LEFT lamp route is bland, and conveyor travel takes away player control."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: shadows of floating keys that march sideways look striking in the Under. Risk: dynamic shadows strain the frame budget, and players will find a square landing hard to tell from an edge landing."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Hook: swatting a rolling pin at slippers gives a quick choice with a physical result. Risk: a pin rolling at Robin's feet suggests tripping, which goes against the no-harm rule."
+    }
+  ]
+}

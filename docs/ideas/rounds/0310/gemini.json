@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:44:05.219Z",
+  "digest": "d54b89edc8d0d10ba5c13fd45af2c9e9106694e1b92c36cdf87d92d22a45b4ab",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Folding a cardboard box into a cat-sized desk or chair via label-reading machines is an instant, cheap, replayable Depot standout, though hinged flaps risk clipping the cat or blocking the camera."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Gliding on a cork coaster to attend Robin's mug or pose beneath a lampshade is tactile, cheap, and super readable at cat height, though push-off steering with simple cat actions risks feeling slippery or canned."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting a swinging OPEN/CLOSED tag to reveal a trolley or drop a shutter like a giant hat is cheap and instantly replayable, though the lowered shutter risks camera occlusion and the trolley needs payoff."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Shifting weight on a giant domino to form a bridge or ride its raised end delivers crisp silhouettes and cheap physics, though slow tipping risks feeling like a plain seesaw without distinct shelf payoffs."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Steering a broken hourglass through falling sand for a sandy crest or glittering tail has vivid dream charm, though procedural sand buildup and glass visuals risk straining 60 fps and clumsy steering."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Tipping an ice tray's near or far edge for a slipper shot or chilly handshake nails household cat mischief cheaply, though the counter-to-floor drop hurts cat-height readability and Robin's timing feels tricky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting striped or plain socks from the drying rack to give Robin a hand puppet or droopy mitten is cute eye-level comedy, though procedural cloth-on-hand rigs are costly and risk feeling like a canned gag."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Literal UPRIGHT versus THIS SIDE UP label comedy fits The Depot well, but attaching a suction cup stretches basic cat actions, obscures why the cat stays stuck, and risks awkward upside-down framing."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Springing off a giant floating hairbrush toward a hat or bristle halo feels surreal, but loafing on the back while swatting bristles is spatially awkward, dense bristles risk 60 fps clutter, and the halo feels thin."
+    }
+  ]
+}

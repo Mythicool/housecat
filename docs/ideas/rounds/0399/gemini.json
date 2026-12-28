@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:55:24.246Z",
+  "digest": "aad605d7215043a04673f486e97959e1a301babd3c8746d7d1cf1917bb34a07e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing sideways on a parcel reprograms the bowing scanner to greet the next upright box crooked right at cat height, though players may wander off before the next box delivers the punchline."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant headlamp shifts between lighting a roof landing and casting a giant shadow companion on the floor, though keeping projected shadows cheap at 60 fps and floating swats easy to aim is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Rubbing under LONG or SHORT labels prints a comical trailing paper tail or tidy collar stripe at cat height, though trailing ribbon physics can snag and feels purely cosmetic if no other machine scans it."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tugging a giant wallet's tab either extends a card shelf or pops it free so you nest inside as a receipt, though distinguishing gentle versus hard pulls on existing cat inputs can feel accidental."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Sliding the wardrobe wide or leaving a narrow gap naturally brings Robin crouching down to cat height, though both outcomes risk feeling like brief one-shot gags unless shoes and negotiations stay interactive."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Dropping a floating paperclip on a giant magnet's tip to plant a tiny flag or in the gap to drift back is a cheap spatial toy, but mid-jump release feels fiddly and the micro-payoff lacks comic punch."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Teaching a strip curtain to part politely or lift extravagantly fits the literal Depot vibe at floor level, but delaying the payoff until the next pass and cleanly reading between-versus-under entry are risky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tucking into a flowerpot or poking your ears out as fake leaves is charming, cheap cat comedy, yet sitting inside a pot cramps cat-height sightlines to Robin's reaction and plays like a one-off cutscene gag."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging one napkin fold into a crooked centerpiece versus pulling it flat is cute, but procedural cloth creases and isolating a single fold with existing cat actions are finicky and costly at 60 fps."
+    }
+  ]
+}

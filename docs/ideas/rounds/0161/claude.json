@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:29:34.304Z",
+  "digest": "ce861b65a7d7635393e79bbe630012637999010cd5456f0e86ecca962c9c788e",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Holding the tape so Robin measures your loaf is believable, funny and readable at floor height. Risk: Robin's measuring animation must read clearly, or the empty-carpet result looks like a bug."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A label reader mistaking a tail for a tag is a distinctive use of the Depot's label logic. Risk: tail-tucking must map to an existing pose, and the lone flag is a weak payoff."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The newspaper sandwich with your face peeking out is a delightful image, and Robin's bow rewards letting go. Risk: procedural paper folding around the cat may clip and cost frame time."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A scanner reading PLAY and lowering a tassel makes the Depot feel cozy and cat-aware. Risk: the cradle versus empty-parcel outcomes look alike, so the choice feels thin."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Ending up wearing the saucer as a hat is a strong, shareable payoff. Risk: ducking under, meowing and jumping on the rim is a chain that is hard to read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Rainbow patches chasing your tail on a rolling prism is pretty and dreamlike. Risk: colored light scattering can strain the 60 fps budget, and stay versus leap has little contrast."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Stamping your own mat RETURN TO SENDER fits the Depot's rule that machines obey labels. Risk: a three-step cause chain and small stamped text are hard to read before the belt moves."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "An empty raft sailing past like it abandoned its captain is a good joke. Risk: hovering beside a drifting raft is vague, and the tipping outcome is a weak reward for climbing back."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Becoming the audience while the fly lands on Robin is a clever reversal. Risk: Robin copying you from across the room is not believable, and a tiny fly reads poorly at cat height."
+    }
+  ]
+}

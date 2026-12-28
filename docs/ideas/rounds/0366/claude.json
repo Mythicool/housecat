@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:46:36.542Z",
+  "digest": "50428b334b8a739929d99ab87f42d56d0b4a93dfe42a2c5b77585b26cf6f6769",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Peeling a label to reroute yourself fits the Depot rule exactly and reads at cat height; risk: the soft mat and squeaky floor are too alike to make the choice feel worth repeating."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Training Robin to play fetch and then mime nudging imaginary toys is funny and believable; risk: a mime with no toy is hard to read and needs costly Robin animation."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding gathering or spreading abacus beads is a tactile, distinct Under toy; risk: both directions may feel like the same ride unless each opens a different place to go."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin copying your tap and later greeting the stand is a charming habit the cat creates; risk: the payoff is delayed and subtle, so players may miss that they caused it."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding a RETURN pallet jack versus exploring its empty spot is a clear ride-or-snoop choice; risk: the cat obeys a label it never changes, so the ride feels passive."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Slowing a giant metronome to swing across a gap is readable and rhythmic; risk: it is a familiar swing platform, and letting it pass gives a weak payoff."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Tipping a giant snow globe versus leaving a cat-shaped flake heap is a lovely image; risk: the heap needs a clear camera angle, and swirling flakes strain the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A scanner learning to bow twice is cute; risk: it repeats the H1 mimicry idea and barely uses labels, so it is weak on Depot identity."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Robin rehanging the shoe horn lower for the cat is a sweet accommodation; risk: leaving it alone does nothing, so this is a single action, not a real choice."
+    }
+  ]
+}

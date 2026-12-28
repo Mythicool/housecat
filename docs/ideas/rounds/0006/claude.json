@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:50:48.798Z",
+  "digest": "3a68b23adfe8c7d49537ff1377911c5b5bc1e5185ab3981f47d3b8bb79a7f932",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Wearing the FRAGILE sticker yourself makes the gate bow with theatrical care, a perfect label-logic joke. Risk: both choices open the gate, so the choice may feel cosmetic."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin waving the mitt hello, or finding a paw inside it, is warm and believable mischief. Risk: 'hide inside' may need a new action, and hand-and-cat contact needs careful animation."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The rolling pin works as a bridge or a gag, and the escaping grape reads well at cat height. Risk: the grape payoff is small, so the gag may not draw a second try."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A scanner bobbing at a blank coiled strip is funny, cheap to build and true to the Depot. Risk: a sticky strip strong enough to bridge belts may strain belief and physics tuning."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Colliding giant beads that squeeze you upward is clear, tactile and cheap to make. Risk: the timing of the squeeze could feel fiddly, and the abacus may not suggest a 'lost thing' strongly."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The umbrella politely taking Robin's coat is a charming image. Risk: an umbrella that opens on its own breaks household realism, and an umbrella ramp to the sill is a stretch."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A spinning teacup that pours floating teaspoons is lovely dream spectacle. Risk: the spoons change nothing, and drifting physics may cost both frame budget and control."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A LIFT label that raises the forks fits the Depot rules. Risk: 'READY FOR COLLECTION' stamped on bare floor is hard to read as a reward, so the alternate branch feels flat."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tipping a giant snow globe into a slope is a readable climb. Risk: the alternate grand landing gives little change or comedy, so few players would try it twice."
+    }
+  ]
+}

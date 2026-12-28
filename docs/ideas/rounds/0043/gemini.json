@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:19:27.877Z",
+  "digest": "764efdf36dd8edbfe665fd6d0713b6a18ef64ab9f270964f64832e9e152b074f",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Varying a strip pull between tiny parcel stamps and a surprise self-portrait delights right at cat height, though separating gentle tugs from hard yanks without tangling ribbon physics is the key risk."
+    },
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Flipping a label to invert a lift, either raising you to a startled clock or lowering it to you, nails Depot logic at eye level, though relying on readable text and clear leave-it-alone timing risks friction."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Kicking off a drifting mitten to free a paper star or light a glowing thumb-lantern creates poetic Under mood shifts, though faking soft cuff motion cheaply and telegraphing push-shut is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting a counter whisk to snag Robin's recipe card or cage your own toy mouse delivers sharp, cat-height physical comedy, though faking clean wire-loop captures without clipping and framing both targets takes care."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Discovering Robin's drawn cat face creates sweet temptation between pulling a tissue heap and holding back, though the passive wait-for-Robin branch risks going unnoticed and tiny tissue art can be hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Re-labeling a route map to ride under a waving arrow or make it point apologetically at itself fits Depot wit well, though linking tiny map actions to giant distant hall reactions cleanly at cat height is risky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Nudging an umbrella handle to greet Robin or snag her scarf is funny household mischief, though procedural scarf-hooking and readable human pantomime are costly to prototype and play above cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Shoving a giant abacus bead left or right offers cheap procedural physics and persistent painted faces, though it feels like a thin cosmetic toggle that is hard to read while standing on the bead."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Rubbing a giant chalk door to make two drawn eyes go cross-eyed is super cheap procedurally, though it works more as a linear two-hotspot gag than a replayable choice and places the eyes well above cat height."
+    }
+  ]
+}

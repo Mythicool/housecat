@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Basket's Single Sock",
+    "pitch": "You jump into Robin’s laundry basket and land on one end of a folded sheet. A sock pops up like a tiny flag. Land on the other end instead, and Robin’s underwear unfurls over the basket’s rim."
+  },
+  {
+    "id": "H2",
+    "title": "Slipper Consultation",
+    "pitch": "You push your nose into one of Robin’s slippers while she searches for them. Nudge the toe and it pivots neatly toward her foot; shove the heel instead and it presents its opening to you, inviting an extremely snug sit."
+  },
+  {
+    "id": "H3",
+    "title": "The Whisk of Disapproval",
+    "pitch": "You swat a whisk lying on the kitchen floor. Hit its handle and the wire loops wobble upright around your face; tap the loops instead and the handle rattles against a cupboard, bringing Robin over to investigate your new moustache."
+  },
+  {
+    "id": "U1",
+    "title": "Aperture Acrobat",
+    "pitch": "You leap onto the leaves of a giant camera shutter suspended in low gravity. Land near the center and they fold around you like a metal flower; land near the rim and they open, revealing a distant upside-down kitchen."
+  },
+  {
+    "id": "U2",
+    "title": "The Ribbon's Loose Opinion",
+    "pitch": "You grab the free end of a giant unspooling ribbon and drift backward. Pull above its spool and the ribbon loops over your head like a towering fringe; pull below it and the spool spins, wrapping your paws in a loose bow."
+  },
+  {
+    "id": "U3",
+    "title": "The Button's Four Skies",
+    "pitch": "You jump through one hole in a giant floating button, nudging it into a slow tumble. Pass through a neighboring hole instead and it spins the other way, turning the view of a distant lampshade into a lazy somersault."
+  },
+  {
+    "id": "D1",
+    "title": "Upright and Apparently Delivered",
+    "pitch": "You swat a hand truck’s dangling label to show either UP or FLAT. Its motor tips the platform accordingly: you ride upright past a mirror like a stern supervisor, or recline as the truck slides you beneath a low scanner."
+  },
+  {
+    "id": "D2",
+    "title": "The Chute Requests a Witness",
+    "pitch": "You grab one of two hanging labels beside a spiral chute: ROLL or SLIDE. The chute tilts its surface to match, sending you around in a dignified seated glide or a slow sideways tumble past the same startled inspection camera."
+  },
+  {
+    "id": "D3",
+    "title": "The Scanner's Imaginary Bow",
+    "pitch": "You swat a label onto a waiting packing machine: WRAP or LEAVE OPEN. Its arms either drape a loose paper band around your middle or fold the paper into a frame around you, making your inspection photo look unusually formal."
+  }
+]

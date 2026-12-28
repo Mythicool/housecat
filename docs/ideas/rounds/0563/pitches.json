@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cord's Crooked Trail",
+    "pitch": "You swat the unplugged lamp cord across the rug, leaving a winding trail. Robin follows it on hands and knees, expecting a toy at the end. Leave the cord straight instead, and Robin follows it directly to your waiting paws."
+  },
+  {
+    "id": "H2",
+    "title": "The Hallway's Tiny Heckler",
+    "pitch": "You flick the spring doorstop and watch it wobble against the wall. Robin pokes their head around the corner to investigate. Hold it down with one paw instead, and Robin searches the silent hallway while you sit on the culprit."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Standoff",
+    "pitch": "You grab an oven mitt from a low kitchen stool and drag it into Robin's path. Robin slips a hand inside and makes it nod at you. Drop it beside the stool instead, and Robin tries to retrieve it without waking you."
+  },
+  {
+    "id": "U1",
+    "title": "A Top With a Passenger",
+    "pitch": "You jump onto a giant wooden top and swat its painted rim. It spins slowly through the air, carrying you past a floating key. Sit still instead, and the top drifts upside down, leaving the key balanced on its tip."
+  },
+  {
+    "id": "U2",
+    "title": "The Lid's Last Word",
+    "pitch": "You land on a giant music box lid and walk toward its hinge, slowly closing it. The tiny dancer inside bows until only her hat shows. Walk back toward the edge instead, and she rises with your reflection on her shiny stage."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Clothespin",
+    "pitch": "You jump onto one arm of a giant wooden clothespin, opening its jaws around a drifting handkerchief. Stay aboard and ride the billowing cloth across the room; jump off early and watch the clothespin float away wearing it like a cape."
+  },
+  {
+    "id": "D1",
+    "title": "Under the Inspector's Nose",
+    "pitch": "You swat an inspection lamp toward a label reading KEEP DRY. Its bright circle follows you, and a machine unfolds a little umbrella over your head. Leave the lamp aimed at the label instead, and the umbrella opens over an empty crate."
+  },
+  {
+    "id": "D2",
+    "title": "The Dock's Gentle Incline",
+    "pitch": "You hop onto a dock leveler beside a label marked LOAD FROM HERE. Loaf near the edge and the platform tilts you toward a waiting trolley. Walk back to the hinge instead, and it levels out, delivering the trolley to you."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp of Distinction",
+    "pitch": "You paw a loose label onto the base of a rubber stamp. If it reads TOP, the machine stamps a crown on your nearby box. Place it face down instead, and the stamp plants a crown on its own handle."
+  }
+]

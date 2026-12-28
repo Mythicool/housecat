@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:26:14.690Z",
+  "digest": "d4b773bea0bb459fce5aaf9e760a63a7346e90c02a4e3d25c5bc4227c95f601f",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Timing a swat against Robin's walk gives two clear, funny results at shoe height. Risk: the swat window must stay readable even when Robin's path or pace varies."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Posting or hiding your own label fits the label-obeying Depot, and the blank card on your head is a cheap gag. Risk: the cat needs a clear reason to own a label it can push."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Choosing to bat the cube or drop it in the glass ends in a warm toast payoff. Risk: the action happens at counter height, and the sliding cube and wet trail cost tuning time."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Riding a RETURN TO SENDER crate is a strong label joke with an easy choice. Risk: a paw wave may not be an existing cat action, and the empty-crate result reads as a non-event."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hiding versus showing the ringing timer turns into a cute alibi pose. Risk: Robin's search needs costly behavior, and the plain-sight result has a weak visible change."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tilting a low-gravity hourglass is a dreamlike choice with a sand-on-head gag. Risk: floating pawprints are hard to read, and the sand particles strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A giant domino that becomes a blanket is cheap geometry with a cozy beat. Risk: a silhouette among dots is an abstract result, and the two outcomes feel too alike."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Holding a switch to light up your label fits the Depot. Risk: the link between the light and the shelf you reach is unclear, and both results feel passive."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The zipper cape is a nice image of a giant lost thing. Risk: drifting fabric needs cloth motion that strains 60 fps, and pull-and-kick may not be an existing cat action."
+    }
+  ]
+}

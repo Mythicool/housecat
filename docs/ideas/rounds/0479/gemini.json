@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:31:39.626Z",
+  "digest": "d5e902abcfce1ad036b4011179c36acb468fa2d25a847ce8a55f6d82052fbb19",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Luring Robin along a rug-level tape trail or snapping it back early is peak tactile mischief, though keeping Robin's sudden confusion funny rather than buggy-looking is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Sticking HOME or DEPOT onto your own fur to ride a conveyor to a doorstep or bowing box stack is a standout cheap-to-build gag, but the ride risks feeling like a passive two-ending cutscene once labeled."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hiding as an obvious curtain-hem lump or waving a paw to blow cover nails cat-height peek-a-boo comedy, though keeping camera visibility clear behind procedural cloth without Robin looking oblivious is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Toggling FLAT or ROUND to shape a cardboard sleeve into a snug cat outline or tube is an instantly readable Depot toy, risking a one-off animation gag unless the press feels clearly cozy and affects play after."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Riding a FORWARD pallet jack or peeling its label for a tiny floor-height loaf lift is crisp and cheap to prototype, though an unlabeled jack lifting feels arbitrary and the tiny lift risks feeling slight."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Switching a giant flashlight into a low-gravity light ramp is dreamy and easy to build, but the alternate ceiling shadow gag is hard to spot from cat height and feels weaker than climbing the beam."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a rolling pin to bridge the sink or hand Robin a tiny referee baton is cheap to prototype, yet Robin's waiting hand feels staged and the baton payoff reads awkwardly high above the counter."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Steering a giant snow globe toward a blizzard or a clear-glass close-up has dreamlike charm, but rolling the globe contradicts an unshaken landing and curved procedural glass is costly and hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Opening a giant pillowcase tunnel or letting it drape a cushion like a bonnet fits The Under's surreal vibe, but holding the mouth open conflicts with entering it and procedural cloth is expensive at 60 fps."
+    }
+  ]
+}

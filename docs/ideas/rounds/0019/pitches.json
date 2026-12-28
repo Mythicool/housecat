@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Unpack Supervisor",
+    "pitch": "You jump into Robin’s open suitcase and settle on one side, tipping its soft lid over your head. Stay still and Robin packs around the mysterious lump; climb out and the lid springs open, revealing a neatly folded pair of socks."
+  },
+  {
+    "id": "H2",
+    "title": "A Tail for the Tree",
+    "pitch": "You swat the tinsel garland where it hangs from a low shelf. One tap leaves it draped across your back like a sparkling tail; ignore it and Robin loops the loose end around a houseplant, giving the plant the same ridiculous decoration."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Glove Guest",
+    "pitch": "You poke a padded oven glove resting on the kitchen floor. Push its cuff and the fingers stand up in a clumsy wave; curl up against its side instead and the glove slowly flops across your back, as if returning the cuddle."
+  },
+  {
+    "id": "U1",
+    "title": "Bellows Balcony",
+    "pitch": "You jump onto a giant accordion’s closed bellows and drift upward as they slowly unfold. Stay loafed on the folds and you ride up beside its enormous buttons; hop onto the keys instead and the bellows close, giving the accordion a startled-looking squeeze."
+  },
+  {
+    "id": "U2",
+    "title": "The Pin's Two Perches",
+    "pitch": "You drift onto the rounded head of a giant closed safety pin and swat its broad clasp. Push once to swing the pin toward a nearby ledge, or leave it alone to reach a floating mitten; both stops have wide, visible landing spots."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Mitten's Thumb",
+    "pitch": "You crawl into the thumb of a giant floating mitten and stay still. It slowly turns upright, presenting you like an unusually furry thumb; back out into the palm instead and the mitten rolls over, leaving you peeking from its enormous cuff."
+  },
+  {
+    "id": "D1",
+    "title": "Parcel With an Opinion",
+    "pitch": "You swat a sorting paddle beneath a label reader, flipping its visible arrow toward a low shelf. The machine deposits you there in an empty crate; leave the arrow pointing toward the floor and it gently delivers the crate upside down beside you."
+  },
+  {
+    "id": "D2",
+    "title": "The Unsticky Dispatch",
+    "pitch": "You sit beside a tape dispenser as it feeds a loose strip across a parcel label. Hold still and the strip seals a paper flap over your head like a tiny awning; paw the strip aside and the machine tapes its own handle instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Weighing Department",
+    "pitch": "You loaf on a parcel scale beneath a label reading LIGHT. Stay still and a little lift raises you to the packing table; jump off before it finishes weighing and the lift rises empty, carrying only the label like a very disappointed passenger."
+  }
+]

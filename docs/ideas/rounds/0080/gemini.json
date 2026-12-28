@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:39:56.212Z",
+  "digest": "9e7757439097b526782da91689b8a6157f11c04bc79f4207afaed5d3f37fe0ca",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Using ride duration to make the turntable spin every parcel or align every label is a clever, floor-readable Depot hook, though telegraphing the one- versus two-turn cutoff without UI clutter is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Loafing for upward rain or scrambling onto the handle to tow the cloud creates a magical, whisker-height dream toy, though umbrella-bowl camera occlusion and particle overdraw risk hurting 60 fps clarity."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Training Robin to greet every grocery bag versus popping out beside a slumping bag delivers two hilarious household payoffs, though keeping Robin's reaction readable from inside an occluded bag is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hijacking a scanner with a meow so it greets every parcel with green flashes and meows is cheap, loud, and hilarious at cat height, though hiding behind a box only yields a plain beep and may not invite a second try."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Half-pulling tissues to loop Robin into tidying versus pulling one free for a fingertip surrender flag is charming mischief, though a tiny fingertip gag is hard to read at cat height unless Robin crouches into frame."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding a conveyor through a tiny curtain shortcut as a loafing cat is adorable and cheap, though pawing map arrows feels like a plain binary switch and risks splitting cat-height framing from the track."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Swatting a giant pocket sundial to fold or stretch its shadow across a floating teacup evokes dreamy lost-object scale, though without a tactile payoff for the shadow, close-versus-ignore feels like a passive toggle."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tapping a bathroom faucet fits everyday cat behavior and prototypes cheaply, though dry-paw tapping barely escalates the initial trick and walking away only shuts the water off with no playful payoff."
+    },
+    {
+      "id": "U2",
+      "score": 3,
+      "reason": "Swatting curl or spike marks to restyle a chalk face is trivial to build with procedural lines, though it plays like a generic cosmetic toggle that weakly fits lost-object dreams and breaks cat-height framing."
+    }
+  ]
+}

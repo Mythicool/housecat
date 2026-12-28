@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:11:09.974Z",
+  "digest": "7ac0e7438e387854ed97a741e45389bf945d5add6e5aa3f7f891da9b6c1266f5",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A stamp marking your own tail is a funny, readable way to show that labels give orders. Risk: PAUSE can feel like nothing happened, so the belt must stop with clear sound and motion."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A shirt that seems to wave at Robin and a shirt tent are both charming, believable results. Risk: real cloth simulation strains 60 fps, so it should be faked with a few bones."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Ambush timing under a bath mat is very catlike and worth trying twice. Risk: a neat wrinkle is a quiet reward, and Robin's reaction must sell the difference between early and late."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being buried in pillows or lifted above the belt are two cozy results that are cheap to build. Risk: pressing a label while loafing gives little agency, so the choice may feel passive."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A flower that folds around you versus a slow spin under the canopy makes a strong dream image. Risk: grabbing a curved rib mid-jump needs precise input and clear targets at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Tipping into Robin's lap is a warm, believable payoff. Risk: the middle landing gives a dull slow slide, and pillow physics need careful tuning to read reliably."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A springy whisk launch and a wobbling wire cage are playful and distinct. Risk: which way you face is an unclear choice, and aiming plus wire collisions add cost and confusion."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Gold stripes on the cat are a lovely result. Risk: the difference between under and above is hard to read, and large amounts of sand particles threaten the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a lifted parcel fits the label theme. Risk: ROTATE turns you to face a wall, which is an anticlimax that makes the choice feel weak and one-sided."
+    }
+  ]
+}

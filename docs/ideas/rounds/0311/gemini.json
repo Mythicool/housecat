@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:46:05.816Z",
+  "digest": "71d056d0ffdc42c04331569e2153aa42bbba0ead5c854ad688047a74b2dc64d9",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting paper onto FLUFF or FLAT creates an instant, cheap-to-prototype toy loop with bold ground-level payoffs, though parcel labels must stay legible from low cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting versus sitting still delivers a hilarious two-branch social gag with Robin at windowsill height, though reading a tiny fly and Robin's phantom-swatting in procedural art is risky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Being treated as a parcel under WAIT or COLLECT delivers deadpan cat comedy with a cheap robot arm, though overhead labels and telling polite waiting from a stalled machine risk readability."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Floating inside a giant pencil shaving gives a sharp release-timing gag with a wearable collar payoff, though procedural uncurling without collar clipping risks the cheap 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Baiting Robin into nodding at a rocking basket before sneaking out is cheap, charming household slapstick, though hiding inside the rim risks blocking sightlines to Robin's punchline."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Getting folded into a newspaper window or leaving a cat-shaped dent is cozy mischief, though procedural paper folding is costly to polish and a flat paper dent reads poorly from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Making a literal-minded HOLD stamp tremble in exaggerated patience is a cheap sight gag, though stepping away only resumes normal stamping and overhead framing hurts label readability."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pushing a cork raft off giant key teeth to thread the loop or spin in a dignified circle is cheap to build, though the two teeth feel arbitrary and slow spinning is a thin second payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Rolling a giant prism to paint a glove or your tail in rainbow bands has dreamy scale, though pushing either end is a shallow choice and convincing procedural refraction risks 60 fps."
+    }
+  ]
+}

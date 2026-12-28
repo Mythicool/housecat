@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:16:21.503Z",
+  "digest": "a9a01e605907b5711d09123ffd4c32498e491fdb8957e4ea2be7ce781259bba4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The snap-back tape gives a crisp sound and instant payoff, and the slow tail measure is warm. Risk: Robin's careful measuring animation and tape tension may cost more than expected."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Becoming a gift is an instant, readable joke that fits label logic, and both choices feel rewarding. Risk: a procedural ribbon loop around a moving cat is hard to keep from clipping and cheap."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Being carried as furry laundry is charming and very believable. Risk: the carried lap takes away control and needs a costly Robin carry animation, so the scene may play like a cutscene."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A huge cat silhouette on the wall is a striking, cheap image that fits the dream. Risk: the loaf choice is flat by comparison, and a dynamic shadow light may strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Procedural iris blades opening like a metal flower look distinctive and are cheap to build. Risk: the timing to jump through is easy to miss, and the shutter may be hard to read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Labels that decide whether you are a prized exhibit is a clever Depot joke. Risk: the clear cover can read as a trap, and the RETURN choice is only an exit, not a second delight."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Drifting up as zipper teeth close behind you is a lovely, dreamlike motion. Risk: a tail stuck in the seam reads as caught, and the grab-and-float control is new physics to tune."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A stately hand-truck ride past the boxes is easy to read and cheap to build. Risk: the ride is passive, and PARK gives only a spinning wheel, so few players would try it twice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Fetch with Robin is believable and warm, but familiar. Risk: a cat wearing a hair tie on its paw needs a new, odd action, and that choice strains believability."
+    }
+  ]
+}

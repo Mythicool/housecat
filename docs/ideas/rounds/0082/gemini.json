@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:44:34.355Z",
+  "digest": "a5029a918f2a9ef3420f7e4261f678735ed68446607ebd3ceade510850def8a2",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Riding upright like regal cargo or sliding flat under a shelf delivers hilarious cat-height traversal with a cheap rig, though both routes need playful sights so they feel active rather than scripted."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Holding or releasing Robin's tape to get measured as a loaf turns tabletop tension into warm household comedy, though selling Robin's reaction at cat height and avoiding ribbon clipping need careful tuning."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Self-labeling to ride a backward belt or pose under a clear display cover nails The Depot's comedy cheaply, though the stationary display branch risks feeling like a passive trap unless exiting stays playful."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Spreading giant floating whisk wires into a nest or bunching them to pop yourself out makes a tactile procedural dream-toy, though mapping pull versus push cleanly and keeping wires out of the camera are tricky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Kneading warm laundry or curling up so Robin folds a cat-shaped gap around you is deeply charming, but procedural cloth folding is costly to prototype and the basket rim can hide both visual payoffs at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Jumping rim versus center on a giant camera shutter gives a crisp procedural iris toy, but both payoffs sit straight beneath your paws where cat-height readability suffers and lens reflections strain 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Swatting a floating flashlight for giant mitten shadow-puppets is poetic, but dynamic silhouette puns are fragile to align, hard to read at cat height, and costly to shadow cleanly at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Getting a ridiculous brushed crest or polished floor around untouched paws is cute, but inverting the clean and dusty label logic muddies The Depot's rules and leaves two passive cosmetic gags."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "A gentle whisker-brushing spring versus flipping a leaf into the pot is cheap and cat-height readable, but it omits Robin entirely and plays like a slight foliage fidget whose bald patch risks looking like clipping."
+    }
+  ]
+}

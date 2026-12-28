@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:17:06.612Z",
+  "digest": "73a08f052a0ac45ab600fa5dea077f74a5bda627af5021226eadbf2a6d235805",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Jump-versus-creep turns a cheap procedural paper bag into two iconic cat-height gags, though tuning the speed split and avoiding camera clipping inside the upright bag are the main risks."
+    },
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Using loaf-versus-stretch posture to fool a SMALL/LONG locker scanner delivers cheap, hilarious Depot comedy, though scanner timing and framing the wide-door reveal from inside need careful tuning."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "One procedural funnel doubles as a tilting cushion chute or giant spinning collar for two kinetic Under gags, though spout camera clipping and separating jump-in from rim-grab inputs are the biggest risks."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Getting politely sorted after a SINGLE tag sticks to your fur is a charming, cheap Depot gag, though how grabbing the tag routes the empty box is causally unclear and waiting by the printer feels passive."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Loafing on a giant sundial rim or jumping onto its pointer creates poetic shadow-puppetry, though keeping elevated lampshade silhouettes readable from cat height is fragile under a 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Spinning a cheap procedural snowflake toward a shelf or riding it into a giant teacup fits The Under nicely, though low cat-height sightlines hide arm alignment and waiting passively weakens the second choice."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Ambushing Robin's trailing scarf for a fake tail or letting it curl into a nest fits cozy household mischief, though passive waiting, finicky procedural cloth curling, and high-up reactions dull the payoff."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Being solemnly presented by a turntable to an empty loading bay is cute deadpan comedy, though swatting a FACE FORWARD label to make it obey the box feels logically inverted and leaves one weak branch."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pivoting a bedside hairbrush to crown your reflection or Robin with bristles is a cute visual gag, though perspective-locked mirror illusions break at free cat-height cameras and strain a 60 fps budget."
+    }
+  ]
+}

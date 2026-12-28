@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:06:16.898Z",
+  "digest": "99d4ac239bba12be2aae31935724777d5fa41d9084a839445602ed0dc3b5f2a1",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin solemnly petting you in a potholder mitten is warm and worth repeating. Risk: the counter-and-mug branch plays above cat height and feels flat next to the mitten payoff."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A floor flap that edits a label and reshapes the chute shows the Depot rule at cat height, and the dizzy box loop is fun. Risk: the straight-chute 'shy bump' outcome is too subtle to feel like a reward."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A believable slipper theft, and Robin wearing one sideways is a readable gag. Risk: the 'leave it' branch is passive, so the choice feels one-sided, and dragging needs clear grab feedback."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Winding yourself into a floating bow is a distinctive dream image that you will want to see again. Risk: ribbon physics and wrapping around the cat could break the 60 fps budget and clip badly."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Very cheap, since scaling a shadow is easy, and the huge-eared speck is funny and readable. Risk: the result is one visual swap with no change to the world, so the novelty may fade on the second try."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A label swap that makes an arm add or remove a bow fits the Depot rule cleanly. Risk: the target is an empty tray, so the cat is a bystander and the brisk pat lacks charm."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Loafing in front of a fan to raise Robin's fringe is a cute, believable idea. Risk: the hair reaction happens far above cat height and needs a costly procedural hair effect to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A wobbling bubble tower is a pleasing dream payoff. Risk: a bath plug fits poorly with lost things under a sofa, and many translucent bubbles strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a ramp into a van is a playful use of a label. Risk: a covered label making the van reverse has no clear logic, and moving the cat into the van breaks camera flow."
+    }
+  ]
+}

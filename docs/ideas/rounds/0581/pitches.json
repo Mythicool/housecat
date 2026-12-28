@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fly's Unpaid Assistant",
+    "pitch": "You swat at a fly on the window, knocking the loose blind cord so the slats tilt and Robin's face appears between them. Swat from the other side and the slats close instead, leaving Robin talking to a striped silhouette."
+  },
+  {
+    "id": "H2",
+    "title": "Breaking News, Broken Fold",
+    "pitch": "You jump onto Robin's folding newspaper as one half rises. Land near the crease and it tents over your head; land on the outer edge and it flops flat across Robin's lap, with your tail sticking out of the headlines."
+  },
+  {
+    "id": "H3",
+    "title": "The Insistent Coaster",
+    "pitch": "You hook a claw under the edge of a cork coaster and flip it toward Robin's mug. Flip gently and it wedges beneath the mug; flip hard and it lands on top, giving Robin's next sip a tiny hat."
+  },
+  {
+    "id": "U1",
+    "title": "Rainbow With a Wrong Turn",
+    "pitch": "You push off a giant glass prism, slowly turning it in the low gravity. Nudge one end and a rainbow slides across a towering wall; nudge the other and it lands on your own whiskers, painting you extravagantly uneven."
+  },
+  {
+    "id": "U2",
+    "title": "Raft With a Passenger Problem",
+    "pitch": "You jump onto a cork raft drifting beside an enormous teacup. Land at the front and its trailing teaspoon swings aboard like a reluctant passenger; land at the back and the spoon stays outside, towing the raft in a lazy circle."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Hair Roller",
+    "pitch": "You grab the bristles of a giant hair roller and kick away in the low gravity. Hold on and the roller follows, slowly wrapping you in its trailing tissue; let go early and the tissue unfurls behind it like an absurdly long tail."
+  },
+  {
+    "id": "D1",
+    "title": "Paperwork With Knees",
+    "pitch": "You burrow beneath crumpled packing paper on a conveyor marked FLATTEN. Stay hidden and a soft press pats the paper into a sheet with a conspicuous cat-shaped lump; pop out first and the press leaves you sitting beside an immaculate paper pancake."
+  },
+  {
+    "id": "D2",
+    "title": "Found in the Wrong Department",
+    "pitch": "You jump onto the lost parcel shelf beside two labeled bins. Settle beside RETURN and a gentle pusher sends you back to the conveyor; choose HOLD and a machine lowers a clear cover over you, displaying its newest found parcel."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp Has Spoken",
+    "pitch": "You swat a loose REJECT label onto a rubber stamp's handle. The stamp reads it and repeatedly stamps its own base instead of your parcel tag; leave the label on the table and it stamps a neat row across your back."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:16:59.043Z",
+  "digest": "a785fe301b61f35b05df7a4f16554f0431cd836b6f986cb1d85dafa444f67840",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Two symmetric UP/DOWN label choices turn the cat into literal parcel comedy with cheap procedural geometry, though timing paddle movement after a swat risks awkward boarding or misread label faces."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Classic cat-in-suitcase mischief gives two punchy active payoffs—popping a sock or hiding with ears peeking—but framing both your tucked ears and Robin's room search at cat height is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Delightful BOW wordplay rewards trying both placements with a wearable ribbon or a politely bowing machine, but the English pun and why hiding the label underneath triggers bowing can feel opaque."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Contrasting cat verbs—rocking versus loafing—unlock witty surreal snow-globe payoffs, though reading tiny interior details through curved glass from on top risks poor cat-height sightlines and shader cost."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Turning or pushing a giant safety pin around a drifting paper moon creates striking dreamlike imagery cheaply, but low-angle depth cues and why the pin trails an untouched moon risk confusing players."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Squeezing giant accordion bellows to puff a handkerchief aloft suits procedural audio well, yet drifting past is a passive non-choice and overhead cloth motion easily drifts out of cat-height framing."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Giving Robin's chair a glittery tail is a cute floor-level prank, but leaving tinsel alone is a weak passive option and clean draping-and-snagging physics are costly for such a slight payoff."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Stopping or spinning under a stern forklift portrait nails deadpan Depot tone cheaply, yet leaving the label untouched is passive and both outcomes essentially repeat the same portrait-staring gag."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Nudging a shelf clock pendulum is cheap and readable right at eye level, but both choices reveal the same painted-mouse gag—undercutting replay—while leaving Robin out weakens its household fit."
+    }
+  ]
+}

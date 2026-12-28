@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:18:51.730Z",
+  "digest": "ce580d9b18ae8f43ee93dc07d6604588a99b41d31e27d9ef9c955a5bd592a074",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Stamping yourself as a parcel nails the Depot premise with hilarious cubby-versus-backward-fur payoffs and a cheap prototype, though getting the jump-or-swat poses to credibly ink your back needs snappy animation."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Choosing between a gentle parcel hoist and an air-paddling rail ride delivers huge try-twice comedy on a simple rig, though the two-step strap setup risks control friction and must read as cozy rather than trapped."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Dragging a bath mat into a dry bridge or a curled foot-flip greeting is charming, readable at floor height, and cheap to fake, though tuning the halfway-versus-all-the-way distance threshold risks accidental overshoots."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Plugging the hourglass for a climbable mound or letting sand fringe your tail in gold pairs utility with tactile delight, though aiming a cork swat cleanly and faking piling sand at 60 fps is risky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "An iconic giant lost button makes a cheap rigid-disc prototype with a neat tunnel-versus-moustache-thread reveal, though telegraphing why opposite edges tilt versus flip without dumping the standing cat is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding labeled crates up a lift or spinning like a shop display is cheap to build and fits the Depot, though the suction cup feels redundant on the turntable and adds carry-and-stick friction for passive rides."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Robin walking off with a trouser-stuck napkin is a great cat-height gag, but pairing an inaction branch with a thin dangling-target payoff and costly procedural cloth draping weakens the loop."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Pulling down a giant springy whisk wire is procedurally cheap and dreamy, but holding a wire down while crossing it is mechanically awkward and the overhead drifting-crumb release feels passive."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Slipping a sock onto a drying rack leg fits the household theme, but the tug-free branch has a flat payoff with muddled bare-foot causality while Robin's reach happens above cat height."
+    }
+  ]
+}

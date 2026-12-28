@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:57:39.348Z",
+  "digest": "e3c24a7c4cfb87fe76f958f21934e8c06f4566b07b99f6f868b544eb74f44e74",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Loafing as a living paperweight creates a hilarious cozy-versus-chaotic contrast with Robin, though procedurally animating the folded awning and keeping the face-flap readable from the sill is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Turning an air curtain into a label-driven cat salon delivers an instant replayable gag, but reaching an overhead sign and reading subtle parted whiskers at cat height could dilute the punchline."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Low-gravity stamp riding offers tactile dream slapstick with a funny self-stamping twist, yet impacts under the stamp face and a star on the cat's belly risk hiding both payoffs at cat eye level."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Acoustic bowl-meowing brilliantly pairs procedural audio with Robin peering down to cat height, though pushing the bowl to spin around your front paws feels physically contrived and weaker on replay."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Getting gift-wrapped in a huge bow is an iconic wearable payoff, but pulling the GIFT label off and still triggering a bow on the wrapper breaks the Depot's label logic and undercuts the second choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting or rubbing a snowy coat is cozy, cheap to prototype, and clear at cat height, yet the boot shower lacks an immediate Robin reaction and Robin watching happens mostly above the camera."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swinging on a giant compass needle between floating gloves nails Under atmosphere, but early palm landing versus late thumb dangling plays like a routine timing jump with thin replay contrast."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Rolling a giant drifting tube with your weight fits cat instincts, yet being inside an opaque cylinder hurts cat-height camera readability and the leap from tube to loose thread ring feels arbitrary."
+    },
+    {
+      "id": "D2",
+      "score": 3,
+      "reason": "Swapping shelf labels to steer a pallet lift fits the Depot setup, but both stops are passive sight gags with weak physical payoff and bemused parcel portraits are hard to sell with procedural art."
+    }
+  ]
+}

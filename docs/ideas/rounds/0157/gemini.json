@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:22:41.149Z",
+  "digest": "22db7c29348c33e055f66fb13215e3105968c48b47e367fd9931c9d83c56a3e3",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Both choices deliver funny floor-level mischief—luring Robin to your bowl or triggering an absurd search—though distinguishing a crumb line from a scatter without fiddly nudging is the biggest risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Swatting the thumb to earn a friendly wave or boarding the puffed cuff as a tiny captain makes both actions delightful, with procedural cloth readability and cat occlusion inside the cuff as the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Turning a completed puzzle picture into a walkable staircase—or flipping it into a pointless floating island—is brilliant dream logic, but reading the top art and matching the gap at cat height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Tipping a tray with cat weight to trigger a gentle THIS WAY UP lift versus loafing to rock fits The Depot well, though keeping the tilted label legible and the centered rock rewarding is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hearing a Depot scanner broadcast your own procedural meow on every crate loop is a hilarious, cheap audio gag, but settling quietly inside feels too passive to match it as a second choice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Coiling a giant tape into a snug nest or unfurling a spiral past huge numbers sells The Under's scale cleanly, though keeping dynamic ribbon physics smooth at 60 fps and giving both states lasting play is risky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Conditioning Robin to answer a ticking kitchen timer is a sharp, cheap sound gag, but waiting quietly is an inert non-choice and conveying his growing habit procedurally without voice acting is tough."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Flipping a WELCOME tag to make a loading door politely bow open is cute, but hiding it merely turns the prop off and making the bow read differently from a normal auto-door is hard."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Swatting a bath plug to puzzle Robin is mild household mischief, but leaving it out produces no reaction at all and framing the tub rim, drain, and Robin's inspection from cat height is awkward."
+    }
+  ]
+}

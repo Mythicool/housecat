@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Wardrobe's Second Cat",
+    "pitch": "You slip behind the sliding wardrobe door and paw it wider or narrower. A wide gap reveals your reflection wearing Robin's enormous slippers; a narrow one leaves only your tail visible. Robin quietly parks a matching slipper beside it."
+  },
+  {
+    "id": "H2",
+    "title": "Sunspot Reservation",
+    "pitch": "You loaf in a patch of sun beside Robin's chair or curl up on the shaded rug. Stay sunny and, later, Robin nudges the chair aside to keep you illuminated; choose shade and a soft sock appears beside you instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Paper Crown Appointment",
+    "pitch": "You swat Robin's folded paper crown off the coffee table or leave it alone. Knock it down and it lands around your water bowl, making it look remarkably regal; leave it and Robin gently crowns a nearby houseplant instead."
+  },
+  {
+    "id": "U1",
+    "title": "The Train's Accidental Conductor",
+    "pitch": "You jump onto a giant toy train's roof or settle inside its open carriage. Your weight tips the roof whistle, sending a huge silent bubble drifting overhead; inside, you float up through the carriage window as the train slowly rolls away."
+  },
+  {
+    "id": "U2",
+    "title": "Rubber Stamp Rebound",
+    "pitch": "You swat a giant bouncing rubber stamp toward its ink pad or let it bounce onto a blank page. Ink it first and its next landing leaves a colossal pawprint; skip the pad and it rebounds cleanly, leaving you wearing its hollow handle."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Spoon's Two Skies",
+    "pitch": "You jump into the bowl of a giant floating spoon or onto its handle. In the bowl, your weight slowly tips your reflection upside down; on the handle, the spoon pivots and presents the ceiling with an enormous helping of empty air."
+  },
+  {
+    "id": "D1",
+    "title": "Curtain Call for a Parcel",
+    "pitch": "You push through the plastic strip curtain beneath a label reading INSPECT or slip around its edge. Push through and a lamp reveals your stretched silhouette on the loading bay wall; go around and the lamp illuminates an empty, very suspicious doorway."
+  },
+  {
+    "id": "D2",
+    "title": "Priority Hairdo",
+    "pitch": "You step beneath an air curtain marked FLUFF or cross beside its stream. The blower gives your coat a magnificent upright crest that stays until you shake; take the sheltered route and the machine puffs a stray packing slip into a tiny crown."
+  },
+  {
+    "id": "D3",
+    "title": "The Scale's Patient Passenger",
+    "pitch": "You jump onto a parcel scale labeled WAIT or sit beside it. If you wait, its display slowly flips to show a picture of a sleeping cat, then a padded platform rises beneath you; sit beside it and the empty platform rises alone."
+  }
+]

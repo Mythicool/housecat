@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Warm Spot Changes Sides",
+    "pitch": "You loaf in a sun patch on Robin’s folded laundry, leaving a warm hollow she mistakes for a freshly ironed crease. Jump onto the rug instead, and she follows the moving sunlight with your bed, only to find you’ve moved again."
+  },
+  {
+    "id": "H2",
+    "title": "A Coat Full of Winter",
+    "pitch": "You swat the fresh snow from Robin’s hanging coat, revealing a forgotten mitten tucked into its hood. Robin pulls it out and shakes a tiny snowfall onto her own slippers. Leave the coat alone, and she discovers the mitten while getting dressed."
+  },
+  {
+    "id": "H3",
+    "title": "The Snake Has a Tail",
+    "pitch": "You grab the loose yarn tail of a knitted draft snake and pull it along the floor. Robin reaches to rescue her unraveling handiwork; drop the yarn and hide behind the snake instead, and she nudges it into place with you peeking over it."
+  },
+  {
+    "id": "U1",
+    "title": "Rubber Moon Hop",
+    "pitch": "You jump onto a giant bouncing rubber stamp and ride it toward the underside of a floating saucer. Release at the top to leave a huge smiley print there; jump off early and the stamp rebounds into your face, printing your nose."
+  },
+  {
+    "id": "U2",
+    "title": "North Has Company",
+    "pitch": "You bat a loose compass needle as it drifts past a giant key. Tap its tip and it slowly spins, pointing at you each time around; push its middle and it glides sideways, carrying your reflection along its shiny length."
+  },
+  {
+    "id": "U3",
+    "title": "The Kazoo’s Lost Hum",
+    "pitch": "You meow into the mouth of a giant lost kazoo, sending a wobbling bubble of humming air across the room. Jump on the bubble and ride it upward; swat it instead and it bursts into a visible ring around your ears."
+  },
+  {
+    "id": "D1",
+    "title": "Express Fur",
+    "pitch": "You step through an air curtain beneath an EXPRESS label, and the blast slicks your fur into a sharp little point as a belt hurries you forward. Crouch beneath the breeze instead, and the belt carries you past slowly, tail first."
+  },
+  {
+    "id": "D2",
+    "title": "A Stack With a View",
+    "pitch": "You jump onto a stack of empty pallets beneath a HIGH PRIORITY label. The lift raises you to a window where another shift of machines waves its grabbers; hide under the stack instead, and it lowers a grabber to wave at floor level."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Label Peel",
+    "pitch": "You grab a loose corner of a PLEASE KNOCK label on a parcel and peel it halfway off. The nearby sorting arm gives the box one tentative tap; press the label flat instead, and the arm delivers three brisk knocks while you watch."
+  }
+]

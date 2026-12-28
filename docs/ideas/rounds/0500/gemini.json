@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:13:34.387Z",
+  "digest": "7b847b205a8cf3620bca8c22f25e0e2069e374fc7c0f39161c284acc1ecf14e8",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Portable rule-bending lets you freeze a floor fan as easily as holding a door open at cat height, though players will expect the label to work on every nearby machine."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A giant doorbell spawns a rideable chime-bubble you can also swat into a self-ringing loop, though timing jumps onto a moving bubble cleanly from cat height takes careful tuning."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Dragging a floor trail for Robin to gather or pulling a tissue overhead to play ghost is hilarious at cat height, though directional pulls and clipping-free procedural cloth are tricky at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Trading bag-crinkle rhythm for a still ear-pop ambush nails cat mischief cheaply, though standing Robin's increasingly serious nods are hard to read from inside a bag at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Baiting a literal scanner with your tail or abandoning an empty spinning turntable reads clearly and builds cheaply, though a static label makes the joke wear thin quickly."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tilting a giant sundial to steer sunlight and wear a pointer-hat shadow feels dreamily distinct, though shadow alignment and distant cushion payoffs are fragile to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Flipping a route tag between a brisk commute and a slow cardboard-beach lap is a charming deadpan joke, though it plays like a passive cutscene switch with little reason to repeat."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Transforming a giant chalk doorway between a portal and a flat welcome mat is whimsical, though overhead pawprints miss a low cat camera and the flattened mat lacks a playful follow-up."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Supervising Robin's brushing or swatting the toothbrush is relatable cat behavior, though tiny targets, passive loafing, and tight-budget mirror reflections hurt cat-height readability and replay."
+    }
+  ]
+}

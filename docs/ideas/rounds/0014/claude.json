@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:11:09.333Z",
+  "digest": "1ebab4616cccb4388e50d1f29d9cf69330aebd34173b65e18c2cddb3bb3625aa",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin learns a silly tiptoe from your squeaks, and jumping the board undoes it, so the choice is easy to read and worth repeating. Risk: Robin must pass the board often enough to feel responsive."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The feather beard under your chin is a funny payoff, and tipping the saucer with your weight is easy to read. Risk: the feather physics can feel random unless the slide paths are scripted."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Each bell tap adds a pillow to a growing stack, and that escalation is fun and fits the Depot's literal machines. Risk: walking past changes nothing, so the second choice feels empty."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin learns to check the flapping pocket, which is believable mischief shown at cat height. Risk: the change in Robin's habit is subtle and needs clear repeat animations to register."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A cheap prototype that fits the Depot rule that machines obey labels, and the robot waiting by the cat is charming. Risk: a two-way arrow is predictable and gives little surprise."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Drifting on a giant tape that curls into a spiral or loops around you suits The Under and is cheap to draw. Risk: the floaty control and timing make the choice unclear."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The plug popping up like a tiny hat is a cute physics toy, and the sloped wall resets it for free. Risk: Robin is absent, so the result is small and lacks a household reaction."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The robot bowing back is charming. Risk: the tray dip and the bow are weakly linked, there are no labels, and players may not see that they caused it."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Changing scale through a lens is a dreamy idea. Risk: a lens view costs extra rendering, is hard to read at cat height, and the push and pull outcomes feel alike."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:58:59.599Z",
+  "digest": "d246b16e4fe74fead5604771a8d04e27b91503f90534d52c47b5eabd0f08b743",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin packing around a loafing cat is instantly believable and both outcomes are funny at cat height; risk is cloth placement looking stiff or costly without a cheap fold system."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The machine literally obeys CUSHION INSIDE and boxes the cat, and scattering gives a joyful flood of tiny parcels; risk is many small parcels straining the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A CAT label summoning a box to collect you is a sharp label joke with a cozy ride payoff; risk is that carrying and placing a label may not fit existing cat actions."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Teaching Robin to elbow the handle is a charming, believable habit change; risk is that the learned elbow is too subtle to read, and the leave-it-alone branch feels flat."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Squeezing an accordion to push a cloud, or making the cloud wear it as a frilly collar, is dreamy and distinctive; risk is that the suction cause and effect reads unclearly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Leaving a slowly closing cat-shaped hole in soap film is a memorable image; risk is the vague swat branch and the cost of transparent film rendering at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin's needless extra spins are a cute copycat beat; risk is a weak still-salad branch and a third teaching pattern that repeats H1 and D2."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "An eager paddle that learns its flourish is readable and cheap; risk is that learning by repetition contradicts the Depot rule that machines obey labels."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a windmill blade to steer a feather is readable and physical; risk is that the alternative feels like a plain miss rather than a second delight."
+    }
+  ]
+}

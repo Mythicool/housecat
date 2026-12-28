@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:44:46.758Z",
+  "digest": "be0f1d4a542d789aeee6e352351ea9c2552be5c3f5d4a597b0675fce0559021b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Kneading a squeaky cushion to baffle Robin or loafing to muffle a belly-squeak nails cat comedy cheaply at sofa height, though timing the switch before Robin reacts risks feeling finicky or one-note."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Batting giant abacus beads for low-g recoil and clacking chains versus a lone wobbling bead is a cheap, tactile dream toy, but floaty rail drift can frustrate control and the solo-bead branch feels thin."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Slapping or peeling an INSPECT sticker on a mirror turns a literal camera into a hilarious face-versus-tail gag, though live mirror rendering strains 60 fps and peeling-to-tail causality needs clear visual logic."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Becoming a giant lost compass's stubborn magnetic north is an ultra-cheap, instantly readable dream toy at paw level, but without a real payoff for nudging the star it risks being a single-outcome gag."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Tugging an umbrella to expose Robin's lost glove or popping it open to hide the evidence delivers crisp household mischief, though peering into a tall stand hurts cat-height sightlines and depth."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Commanding a pallet jack via Near or Far labels delivers a cheap warehouse-ride fantasy and dry backward-return punchline, but the trips risk feeling passive and text labels are hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Rolling a pin to reveal Robin's hidden flour heart or erase it under paw prints is cute, but a pin exposing then re-dusting flour breaks plausibility and a tiny white-on-pale drawing reads poorly at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Winding a giant snow globe to watch a waving figure turn into a snowy shadow has cozy atmosphere, yet it plays like a passive two-click diorama with poor upward sightlines through costly procedural glass and snow."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Dragging a loose label strip across a scanner fits The Depot's machine logic, but landing an empty tray at your feet versus under your tail offers too weak a payoff contrast to justify fussy strip physics."
+    }
+  ]
+}

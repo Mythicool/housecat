@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Plug's Big Entrance",
+    "pitch": "You paw the bathtub plug off its ledge, and it swings on its chain to tap the empty tub. Robin peers around the door at the commotion. Nudge it gently instead, and it settles silently inside the drain."
+  },
+  {
+    "id": "H2",
+    "title": "Crumbs Under the Chair",
+    "pitch": "You follow a crumb trail beneath Robin's chair and bat the last crumb across the floor. Robin bends down to retrieve it and discovers your face under the seat. Eat that crumb instead, and Robin checks the empty floor."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion's Other Side",
+    "pitch": "You knead a loose sofa cushion until it tips forward, exposing Robin's missing glasses beneath it. Robin retrieves them while you occupy the cleared seat. Jump onto the cushion instead, and it flattens into a comfortable, glasses-concealing bed."
+  },
+  {
+    "id": "U1",
+    "title": "Numbers on the Loose",
+    "pitch": "You leap onto a giant coiled measuring tape and push its loose end. It slowly unrolls across a gap, carrying you past enormous numbers that curl behind you. Jump off early, and the tape coils back into a towering spiral."
+  },
+  {
+    "id": "U2",
+    "title": "The Piece That Won't Stay Put",
+    "pitch": "You land on a giant jigsaw piece floating beside its matching hole and swat one corner. It rotates into place with you aboard, leaving your ears above the picture. Push the opposite corner, and it drifts away, spinning slowly."
+  },
+  {
+    "id": "U3",
+    "title": "The Grand Pencil Shaving",
+    "pitch": "You jump inside a giant curled pencil shaving and paddle one edge with your paws. The shaving rolls through the air, briefly framing a distant eraser like a portrait. Paddle the other edge, and you roll backward into its paper spiral."
+  },
+  {
+    "id": "D1",
+    "title": "A Tray With Two Opinions",
+    "pitch": "You step onto a tilting tray beneath a label reading LEVEL. The tray tips, and a machine stacks empty boxes under its low end until you rise into view. Loaf in the middle instead, and the boxes stay neatly stacked."
+  },
+  {
+    "id": "D2",
+    "title": "The Door's Long Goodbye",
+    "pitch": "You carry a WAIT label beneath the automatic loading door, and it holds open while a conveyor parks a row of empty parcels behind you. Drop the label before crossing, and the door closes while the parcels continue past its window."
+  },
+  {
+    "id": "D3",
+    "title": "The Officially Tall Cat",
+    "pitch": "You rub against a height gauge bearing a STRETCH label. Its sliding bar rises, prompting a wrapping machine to pull an absurdly tall sleeve around you. Swat the label off first, and the bar stays low while a short sleeve arrives."
+  }
+]

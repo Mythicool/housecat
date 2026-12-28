@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:23:48.851Z",
+  "digest": "8ad9a7465f308bb657ccacf259b08b64be04b4cac6d530540aad07e5f24a7260",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Cheap procedural shutter blades deliver two instant, replayable gags—a tail collar and a glowing wall silhouette—if the closing iris stays softly comic and avoids tail clipping."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Giant accordion bellows unite procedural reed audio with a shared feather payoff—launching it or popping out wearing it—though hiding inside closing folds risks camera occlusion or a cramped trap feel."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sharp Depot label logic flips expectations as FACE IN makes window shutters pivot inward to watch you at negligible 60 fps cost, though two passive sit-and-loaf poses risk sluggish pacing."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Classic basket mischief delivers two funny Robin reveals—emerging in a sock or guarding a clothespin—but waiting inside a basket for human choreography risks feeling like a passive cutscene."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Using jump and meow to trigger opposite SWIFT and SLOW chute modes yields a charming surprised-clock gag, but a fast spiral ride risks cat-height camera disorientation and three slow turns may drag."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Orbiting a giant chair leg to tie a ribbon bow or trailing it for a nose tickle is dreamy and tactile, yet procedural ribbon-wrapping physics easily snags, strains 60 fps, and reads poorly at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Riding an UPRIGHT hand truck or tipping it for a sideways-reflection gag has cute Depot personality, but real-time mirrors threaten 60 fps and a bare hand truck's puzzled head tilt is hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Nudging a watering can's spout by rubbing or curling up beside it is a cozy Robin vignette, but the delayed payoff and subtle pot-height dribble read weakly from the floor and barely reward a second try."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Floor-level slipper staging is cheap and readable at cat height, but making one choice pure inaction and delaying both mild payoffs until morning breaks cause-and-effect and kills replay appeal."
+    }
+  ]
+}

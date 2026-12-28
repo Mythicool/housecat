@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Potty Little Passage",
+    "pitch": "You swat an empty flowerpot onto its side to make a short tunnel beneath Robin's chair. Robin peers through from the other end, framed by the rim. Leave it upright instead, and you can hop inside and surprise Robin with two ears."
+  },
+  {
+    "id": "H2",
+    "title": "The Moving Patch",
+    "pitch": "You push the sliding wardrobe door with your paw, carrying its mirror's bright reflection across the floor. Chase the patch toward Robin's feet and Robin tries to catch it too; push the door back and the light lands on your own nose."
+  },
+  {
+    "id": "H3",
+    "title": "The Squeaky Guest",
+    "pitch": "You grab the corner of Robin's squeaky bath mat and drag it across the tiles. Each squeak makes Robin peek around the doorway, looking for you. Leave it flat instead, and loaf on it for one long squeak that brings Robin straight over."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Halfway",
+    "pitch": "You jump onto a giant magnetic horseshoe and swat a floating tin lid toward either pole. The lid sticks out as a landing platform, with your reflection stretched like a noodle. Choose the other pole and the platform leads to a hovering key instead."
+  },
+  {
+    "id": "U2",
+    "title": "Carriage for a Cloud",
+    "pitch": "You land on a giant toy train and push its loose carriage along the track. Send it toward a drifting pillow and it scoops up a puff of feathers; send it the other way and it collects you for a very slow, feet-first ride."
+  },
+  {
+    "id": "U3",
+    "title": "The Enormous Egg Cup",
+    "pitch": "You swat a giant egg cup floating beside a ledge. Tip its bowl upward and it catches a drifting mitten, making a soft bridge; turn it downward and the mitten lands on top, giving the cup a floppy five-fingered crown."
+  },
+  {
+    "id": "D1",
+    "title": "A Roll of Recognition",
+    "pitch": "You roll a floor-level barcode roller over your parcel label, leaving a stripe of ink across it. The scanner sees the changed label and sends your box to a shelf marked for striped parcels; leave the label clean and it parks you among plain boxes."
+  },
+  {
+    "id": "D2",
+    "title": "Through the Flaps",
+    "pitch": "You push through a plastic strip curtain with your parcel label facing forward. The reader spots it and opens a short lane to the packing table, where strips cling to your whiskers. Back through instead and the reader sends your box to the returns shelf."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Perch",
+    "pitch": "You jump onto a low weighing scale while wearing a parcel label. Its pointer swings up and a machine delivers an absurdly large empty box around you. Stay beside the scale instead, and the label reader sends over a box just big enough for your paws."
+  }
+]

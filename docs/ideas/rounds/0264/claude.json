@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:55:28.525Z",
+  "digest": "fc3aec5af90ebbc3c8eeae5b93e03abed384fc4ded9cd6fe0044cd9de55cf470",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pounce versus stay still is pure cat, and a breathing mat reads well at floor height. Risk: the pounce must feel playful, never like an attack on Robin's feet."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The giant-eye scare versus the friendly wave is a funny choice to try twice. Risk: the window must sit at cat height, and the eye must read clearly through cheap procedural frost."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stamping HOLD to earn a blanket tuck is cozy and shows the label rule clearly. Risk: the bare-bed option is flat, so players may never want to replay it."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The clatter-and-bow payoff and the confused search both show believable mischief cheaply. Risk: the counter is above cat height, and Robin's bow may feel staged rather than real."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "An OPEN label that pops an umbrella is a clean use of the label rule. Risk: the scanner's purpose and its startled reaction may not read without explanation."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A small cloud inside a giant purse is a charming dream image, and it is cheap to build. Risk: releasing the clasp only loses the reward, so the second choice is weak."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Erasing a doorway into white space is striking, and the mustache is a good joke. Risk: players cannot tell the clean end from the dirty end, so the choice may feel random."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Springy whisk wires give a physical feel with two different landings. Risk: it plays like generic jump timing, and the overshoot can feel like a failure."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A moving bed carried across the floor is a fun idea. Risk: WIND versus a label facing away is confusing, and both results move the bed, so the choice does not read."
+    }
+  ]
+}

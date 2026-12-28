@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:06:29.809Z",
+  "digest": "b70a8913dbf9baa8a64f8495cd9818b1cc791fc07104a6f4638d6dd84ad99b2e",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting an UPRIGHT label turns a solemn lift into an obedient cat-skateboard cheaply, though keeping the label legible at cat height and the flat roll snag-free needs care."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing on an EXPAND pillow to rise to a shelf or biting its tag off to get walled in by polite stacks is peak Depot comedy, though slow pacing or messy pillow collisions could make the fort feel sluggish."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hiding one slipper so Robin emerges wearing a slipper and an oven mitt is hilarious and floor-level readable, though the delayed payoff risks being missed and leaves the untouched branch feeling plain."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Closing a giant camera iris to ride a caught marble or leaving it open for an upward bounce fits The Under with cheap radial art, though syncing the open drop with a floating cat risks finicky timing."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant hinged clothespin sideways like a furry flag is funny and cheap to build, though the feather-nibble alternative feels thin and clamping jaws around a cat risks reading as harm."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Turning a SPIN label toward the wall so a spiral chute straightens is a clever Depot gag, though morphing the chute obscures cat-height readability and both paths dump you in the same spot."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Stretching a spool of ribbon between giant buttons into a walkable bridge fits The Under nicely, though releasing early feels like an aborted attempt and slack-bridge physics is finicky at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Tipping a laundry towel over your ears or having Robin drape it over you is cozy household charm, though both branches are passive waiting beats and believable procedural cloth draping is costly."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Swatting an apron tie into a little cloth tent is tactile, though curling up beneath it puts Robin's discovery mostly above cat height with thin surprise and procedural cloth collapse is expensive."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:03:12.630Z",
+  "digest": "488fee8ffeb8946499d0105aa05e9b89a8aa16f02b6d566b3083cc52b4d3d89e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Slapping HOLD onto the dispenser stretches a tactile tape ribbon at cat height that nails Depot's label rule, though it risks feeling like an on/off toggle unless the ribbon affects paws or parcels."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling a tissue trains Robin into an instant floor-level paper-ball fetch loop with cheap procedural crinkles, though the ignore branch offers no payoff and tosses need arc variety to stay fresh."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting giant abacus beads left or right gives a true two-way choice that tilts the rail beneath your paws into a surreal smile or frown, though the macro face shape may read poorly from low cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Clacking umbrella handles starts a cheap procedural call-and-response beat that Robin keeps drumming, though the tabletop payoff sits above cat sightlines and needs varied rhythm echoes to reward replays."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Dragging a label strip across a scanner creates an ultra-cheap, readable light-and-beep rhythm toy, though a silly flash is purely cosmetic and never makes a machine obey a physical action."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hopping to make a floor-level pallet jack lift parcels and bow back has cute physical timing, though it ignores Depot's core label-obeying premise and needs a spatial payoff beyond one mimicry gag."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Rolling the pin through flour or sparing it for Robin's smile offers a sweet mischief-versus-restraint contrast, though flat powder marks read poorly at grazing cat height and play as a one-shot gag."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Pulling a giant floating button's thread into a spinning collar fits The Under's dreamy scale, though hold-to-wind and release-to-unwind is a one-note fidget with fussy procedural fluff visuals."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Winding a giant snow globe toggles a whimsical umbrella-versus-tall-hat reveal, though watching a tiny diorama behind curved glass is a passive switch that hurts cat-height readability and 60 fps glitter budgets."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:36:54.834Z",
+  "digest": "bab0b3e2ec4393cbdfb38682b312e7a5f50ef4be4d0917fd8cb7e86bc73ea5ef",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Gentle pull vs sharp yank is a clear, true-to-life cat choice, and the box bumping your bottom is a great payoff. Risk: a long trailing streamer needs cheap rope physics that still looks right."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Halo vs flat fur with a bushy tail is instantly readable on the cat itself and fits the label rule well. Risk: procedural fur deformation may cost too much for the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hide-and-seek with a poking tail vs a grand shirt reveal gives Robin a warm role. Risk: Robin's search behavior and the swinging shirts could raise prototype cost past a cheap test."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A floating train that folds until the engine noses its own caboose is a strong dream image. Risk: the zigzag may be hard to read from cat height, and the link to the landing spot may seem arbitrary."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The HOLD portrait framing is charming, and it is very cheap to build. Risk: brisk vs gentle strips differ too little, so the choice may not tempt a second try."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tumbling inside the cup vs being left perched on nothing gives a dreamy contrast. Risk: rotating the camera and the cat inside the cup may disorient players and make the result unclear."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin sharing the sun is cozy and believable. Risk: loaf vs stretch is a weak choice with a slow, quiet result, so players may not notice that their action changed anything."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "An arm that measures the tail is a funny idea. Risk: the label-dragging setup is long, and the two outcomes are hard to tell apart and hard to predict."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A giant stamp in midair fits The Under. Risk: the rebound rules and the star sandwich are abstract and hard to read, and they do not show clearly that the cat caused them."
+    }
+  ]
+}

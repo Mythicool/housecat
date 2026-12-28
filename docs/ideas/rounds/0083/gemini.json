@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:46:37.274Z",
+  "digest": "03d19808bd536b410c9e1beba96fa637a7af85f817dbdd78a5007e4e21c81384",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Wordless hinge-versus-rim leverage turns a giant music box into a float frame or gentle tabletop on cheap hinge physics, but unclear landing zones could trigger the wrong outcome by accident."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Choosing to flatten a cat-sized cereal box into a breakfast bridge or keep it upright for hiding gives two iconic, cheap-to-build payoffs, though finicky jump targeting could accidentally crush the box."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Flicking a baseboard doorstop delivers an irresistible procedural twang and floor-level misdirection on trivial physics, though skipping the spring to tail Robin risks feeling passive."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting HOLD for a whisker inspection or RELEASE for a racing-shadow escape nails Depot's label rule with cheap spotlight tech, but HOLD risks feeling like a one-off gag with no lasting route value."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Steering a chute by its tag for an upright basket landing or upside-down cushion flop is joyful to try twice, yet the bending tube and camera raise prototype cost and loosen Depot's label rule."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Tilting a dock leveler via RAISE or LOWER labels is cheap, readable, and charmed by the sliding parcel, but it risks feeling like a basic ramp switch unless the parcel sparks further play."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tugging a sofa lamp cord to startle Robin or sneaking past in the dark is cheap to build and playfully mischievous, yet ignoring the switch is passive and framing Robin's face from floor level is awkward."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Orienting a giant wooden top into a narrow or rolling bridge fits The Under's dream scale, but tuning conical rolling physics at cat height risks frustrating slip-offs for two overly similar crossings."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Rotating a giant teacup handle into a float-through arch or portrait loop is a cozy Under visual, but hovering as a static pose offers thin replayable choice and fights cat-height camera framing."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:11:50.210Z",
+  "digest": "fd588ebc4646f427d9bebc08b45f5bcba11aad264629db52759fa60733f77a31",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Being the cargo a KEEP LEVEL tray strains to balance is clear label logic, and the square fur print is a great payoff. Risk: the tray's struggle needs readable weight cues, not jitter."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Finishing a sky with a cat-like bird is a lovely reveal, and the square-belly hole is funny. Risk: at cat height the player may not see the whole picture, so it needs camera framing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Quiet loafing earns a believable chin rub, and the swat leads to a comic search. Risk: crumbs are tiny, so the trail and the result must read clearly from floor level."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The shared blanket tuck is a warm moment players will want to cause again. Risk: the knead branch is weaker, and soft cover wrinkles need cheap deformation to hold 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a slowly unrolling tape is a playful traversal toy with a cheap spline build. Risk: the giant-number payoff may not read as a joke without context."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A FAMILY tag on a cat tied to a cushion is touching and shows the label rule well. Risk: tying the cat can look like restraint, and ribbon physics may cost frame time."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin's baffled inspection is good mischief. Risk: a chain that pulls the plug back up is not believable, which works against the realism this setting needs."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The tumbling button halo is a strong image. Risk: four faces framed in the holes needs exact timing and reflections, which makes it costly and hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Treating the cat as the expected parcel is a neat idea. Risk: the welcome mats and the reversed second mat are a weak, unclear result for the choice."
+    }
+  ]
+}

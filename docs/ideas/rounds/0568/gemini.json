@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:37:38.969Z",
+  "digest": "ef992004e5596eae22a9c1492dcc4aba700b2ed83f959e3102904b5683924628",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Loafing or standing tricks a literal scale into two distinct comedic payoffs (a cushion ride or a lamp spotlight), though readable cat-height label icons and a clear stand-up timing window are critical."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Aiming a bounced light patch creates great two-way household mischief between teasing Robin and pulling a wall decoy, but upward framing on a standing shirt and finicky paw-aiming risk hurting cat-height readability."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting or grabbing a giant wind-up mouse's tail gives two lively orbital dream toys around a glowing lampshade, though circular camera follow and clean swat-versus-grab targeting on a moving tail need careful tuning."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being matched with an increasingly offended gray cleaning tool is immediate, cheap cat-height comedy, but the linear meow-then-bat escalation loses replayability quickly unless more gray lookalikes cycle in."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Using your stretched or curled body to control a roller gate is tactile, cheap, and clearly readable, yet it overlaps D1's scale-posture loop and the half-open slot risks feeling like a stuck collision."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Drifting through a floating frame to become its living silhouette is a striking dream image, but tipping the rim lacks a satisfying payoff and seeing yourself framed breaks standard behind-the-cat camera angles."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Play-wrestling Robin's sock serpent reads warmly at cat height, yet letting go is just ending the interaction rather than a true second choice and expressive procedural sock animation is deceptively hard to sell."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Digging beside a buried sailboat for a wind-lift or at its bow for a sand-pile launch offers two distinct spectacles, but deformable dunes and cloth sails strain a cheap 60 fps procedural budget and sofa-underneath fit."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Riding solemnly in a sliding dish rack is a cute household sight gag, yet sitting passively offers thin play and jumping out early just cancels the joke so Robin can perform an ordinary chore."
+    }
+  ]
+}

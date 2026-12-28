@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:30:28.678Z",
+  "digest": "d9f3ab72c43d89f42f518e09b4db764ae31ed2ba06c913be3bc438ec9d45c220",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a live tug-of-war that turns Robin into a crawling puppet, with constant readable feedback. Risk: garland rope physics and Robin's crawl animation may cost too much for a cheap 60 fps prototype."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a tiny gift-or-snub choice that ends in a wave or a sidestep, very believable and cheap to build. Risk: both outcomes are mild, so the second try may feel thin."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a springy launch with a clear aim choice and a funny button-hat payoff. Risk: aiming while floating can feel imprecise, which blurs the readable link between the push and the result."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a contained marble 'moon' toy that is charming and cheap to build. Risk: the camera inside a thimble at cat height can hide the outside peeks, and neither branch gives a strong payoff."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a clean RUSH/HOLD label test with a good tail-first gag, very readable and cheap. Risk: it is only a speed toggle, so the novelty is gone after one use."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: the sock moustache is a good gag. Risk: steering a rolling lint roller is fiddly, and the button reveal is a separate, weaker idea that muddies the choice."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: the machine obeys the label literally, which fits The Depot well. Risk: the default unlabeled spiral is funnier than the result of the cat's action, so acting feels like a loss."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a smiley reveal or a giant paw print shows the cat's mark on the world. Risk: rubbing is not a natural existing cat action, and both outcomes are static images with little play."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Hook: an imaginary loaf twin is a sweet idea. Risk: an empty stand placed beside the cat does not read as a twin at cat height, so the payoff needs explanation."
+    }
+  ]
+}

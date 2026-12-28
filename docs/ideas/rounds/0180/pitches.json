@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Crumb Verdict",
+    "pitch": "You follow a crumb trail to Robin's chair and lick up the final crumb, making Robin inspect an apparently spotless plate. Leave that crumb instead, and Robin follows your stare straight to the evidence on their own shirt."
+  },
+  {
+    "id": "H2",
+    "title": "Cord Undercover",
+    "pitch": "You paw a loose lamp cord out from behind the sofa, revealing a forgotten toy mouse caught beside it. Leave the cord tucked away and squeeze behind the sofa yourself; you emerge wearing the mouse on your back."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Impostor",
+    "pitch": "You jump into a basket of clean socks just as Robin starts sorting. Stay curled up and Robin mistakes your gray back for a sweater; pop your head up instead, and a sock tumbles onto Robin's waiting hand."
+  },
+  {
+    "id": "U1",
+    "title": "A Piece of Elsewhere",
+    "pitch": "You leap onto a giant jigsaw piece drifting beside an unfinished picture. Land on its painted side and it settles into a picture of grass; land underneath and it slots in upside down, leaving one enormous cloud among the blades."
+  },
+  {
+    "id": "U2",
+    "title": "The Top's Last Word",
+    "pitch": "You swat the stem of a giant wooden top, sending it turning slowly across a floating tabletop. Push clockwise and its painted face grins at you; push counterclockwise and it stops with a spectacularly offended frown."
+  },
+  {
+    "id": "U3",
+    "title": "The Umbrella Orchard",
+    "pitch": "You jump onto the curved handle of an enormous floating umbrella. Climb toward its tip and the canopy opens beneath you like a flower; drop toward the handle's end instead and it closes around you, leaving your ears sticking out."
+  },
+  {
+    "id": "D1",
+    "title": "Doorstep Delivery",
+    "pitch": "You sit before an automatic loading door beneath a label reading IN. The door rolls up and a belt carries you inside on a welcome mat. Paw the label over to OUT first, and the mat carries you back outside."
+  },
+  {
+    "id": "D2",
+    "title": "The Inspection Silhouette",
+    "pitch": "You step beneath an inspection lamp beside a label reading PROFILE. Face sideways and the lamp projects your unmistakable cat silhouette onto the wall. Turn toward the light instead, and your round shadow earns a projection of a parcel bow."
+  },
+  {
+    "id": "D3",
+    "title": "A Box of One's Own",
+    "pitch": "You climb into an empty carton beneath a machine that reads OPEN or CLOSED labels. Swat OPEN onto the box and its flaps spring apart like a throne. Choose CLOSED instead, and they fold over, leaving only your tail on display."
+  }
+]

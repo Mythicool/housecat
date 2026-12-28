@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Traveling Warm Spot",
+    "pitch": "You loaf in a sun patch on Robin's newspaper, pinning one corner. Stay and Robin folds the paper around you like a tiny awning; jump off and the released page slowly flops open, putting your warm spot back on display."
+  },
+  {
+    "id": "H2",
+    "title": "A Coat Full of Winter",
+    "pitch": "You rub against Robin's snow-dusted coat hanging by the door. Brush the hem gently and a few flakes settle on your back; give it a vigorous headbutt and a delayed little avalanche lands on Robin's waiting slippers."
+  },
+  {
+    "id": "H3",
+    "title": "The Generous Reading Sleeve",
+    "pitch": "You tuck your nose into Robin's loose cardigan sleeve while they read. Stay tucked in and their hand slowly emerges to scratch your chin; tug the sleeve instead and the whole empty cuff slides over your head like an oversized crown."
+  },
+  {
+    "id": "U1",
+    "title": "A Stamp With Spring Fever",
+    "pitch": "You swat a giant rubber stamp as it bounces beside an enormous sheet of paper. Hit its handle and it lands upright, leaving a neat circle; tap its rubber face and it floats backward, stamping a crooked trail across the paper."
+  },
+  {
+    "id": "U2",
+    "title": "The Needle's Restless Shadow",
+    "pitch": "You jump onto a loose compass needle floating above a giant map. Land near its center and it slowly turns beneath you, sweeping a long shadow around the room; land near its tip and you ride a lazy loop around the map."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Paperclip Perch",
+    "pitch": "You swat the same exposed loop of a giant paperclip resting on a floating envelope. Push it inward and the clip grips the envelope, raising one corner; pull it outward and the clip drifts free, leaving the envelope to glide flat."
+  },
+  {
+    "id": "D1",
+    "title": "Draft Classification",
+    "pitch": "You jump through the air curtain beneath a label reading FLUFF, and the machine gives you a spectacular windblown coat. Crouch underneath instead and its gentle lower jet parts only your whiskers, leaving you looking remarkably formal."
+  },
+  {
+    "id": "D2",
+    "title": "Pallet Pent-Up",
+    "pitch": "You slip between two empty pallets beside a label reading STACK. Stay inside and the lift raises the upper pallet just enough to frame your face; hop out before it moves and the machine stacks the pallets neatly around your abandoned nap."
+  },
+  {
+    "id": "D3",
+    "title": "The Sleeper Sorter",
+    "pitch": "You loaf on a conveyor's removable foam pad beneath a label reading KEEP FLAT. Stay still and the belt delivers you smoothly to a cushion; knead the pad and the machine gently tips it into a shallow packing tray, presenting you like a boxed pastry."
+  }
+]

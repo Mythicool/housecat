@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Stand-Up Routine",
+    "pitch": "You swat an umbrella handle inside the stand, and Robin imitates your tap with a finger. Keep tapping and Robin starts greeting the stand every time they pass; walk away instead, and the umbrellas remain the only silent audience."
+  },
+  {
+    "id": "H2",
+    "title": "Countertop Coach",
+    "pitch": "You drop a toy beside Robin's rolling pin, prompting Robin to nudge it back toward you. Repeat the delivery and Robin starts nudging imaginary toys too; carry your toy away instead, and the rolling pin stays properly employed."
+  },
+  {
+    "id": "H3",
+    "title": "The Shoe Horn Rule",
+    "pitch": "You grab the dangling loop of a shoe horn and pull it from Robin's shoe. Robin hangs it on a lower hook, where it wobbles invitingly; leave the loop alone instead, and the shoe horn stays tucked away."
+  },
+  {
+    "id": "U1",
+    "title": "Beads on Strike",
+    "pitch": "You leap onto an enormous abacus and swat a bead across its wire, sending neighboring beads drifting together with you perched on top. Swat it the other way instead, and the beads spread apart, leaving you riding alone."
+  },
+  {
+    "id": "U2",
+    "title": "A Forecast With Paws",
+    "pitch": "You jump against a giant snow globe and slowly tip it, sending its loose flakes swirling around a tiny house. Land on its base instead, and the globe stays upright while the flakes settle into a suspiciously cat-shaped heap."
+  },
+  {
+    "id": "U3",
+    "title": "The Oversized Metronome",
+    "pitch": "You grab the pendulum of a giant metronome as it swings past, slowing its sweep until it carries you gently across the gap. Let it pass instead, and it taps the far wall twice before swinging back empty."
+  },
+  {
+    "id": "D1",
+    "title": "Peel Here for Service",
+    "pitch": "You grab a dangling label backing strip and tug it through a dispenser, exposing a label that makes the sorter send you to the soft mat. Leave the strip hanging instead, and the sorter directs you onto its squeaky rubber floor."
+  },
+  {
+    "id": "D2",
+    "title": "Jack's New Commute",
+    "pitch": "You jump onto a pallet jack carrying a label marked RETURN, and it dutifully rolls you back to the loading line. Stay beside it instead, and it returns an empty pallet, leaving you free to investigate its abandoned parking spot."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Buzzer",
+    "pitch": "You swat a labeled call buzzer, and a warehouse machine answers by bowing its scanner. Swat twice and it learns to bow twice whenever you pass; leave it alone instead, and its scanner keeps pointing briskly at parcels."
+  }
+]

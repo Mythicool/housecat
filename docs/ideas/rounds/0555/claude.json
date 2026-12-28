@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:00:18.042Z",
+  "digest": "7bf77e2209500670b0eab5f8cad18f04b183e620943090cc6d839a1851e5086e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Labeling yourself HOLD is a perfect expression of the Depot rule and invites a second try; risk is the clamp hug reading as being trapped, so it must look soft and release instantly on wriggle."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin hobbling on one slipper or copying your neat paws is warm, believable comedy; risk is the cost of expressive procedural human animation, which can break the 60 fps and prototype budget."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A lever choice on a hand truck is physical, readable and funny at cat height; risk is the toe-plate branch, where tipping the cat upright is muddled and the label logic gets lost."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Low versus high notes with drifting dust are cheap to build with procedural audio and tempting to compare; risk is a thin outcome difference that feels like a toy, not a choice."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Wearing the empty sock as a hat is a strong reveal moment with Robin; risk is the stretching sock bridge, which breaks the believable household tone and is hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin folding a tiny napkin fan beside your loaf is gentle and believable; risk is the dull move-aside branch, which gives little reason to try the second option."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Comic careful pauses down a spiral chute fit the label rule well; risk is that label facing is hard to see at cat height, so the player may not grasp what caused each outcome."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Floating through a giant camera shutter is a striking dream image; risk is gentle versus hard swats needing new input nuance, and blades closing on a tail can read as harm."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A drifting ribbon spool has nice motion potential; risk is the abstract long handshake payoff, which is unclear to read and gives the choice no clear stakes."
+    }
+  ]
+}

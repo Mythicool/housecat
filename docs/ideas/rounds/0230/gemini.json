@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:47:12.566Z",
+  "digest": "c4e339fe72eb28513baff94ec3db3c891af2a9bb498f0b6b07c62654c19135d6",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Tilting a giant sundial shadow or loafing to wear a pointed hat pairs cheap shadow tech with two unforgettable floor-level payoffs, though the hat silhouette risks missing if loaf alignment is too strict."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a glowing chalk sun or jumping onto a fold-up door to summon a delayed copycat offers joyful, cheap procedural replayability at cat height, though the two toys risk feeling loosely linked."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Contrasting meow with silence to earn a cheeky label or a cozy lowering felt hood is a sharp, cheap Depot gag, though small label text and an un-cued silence timer risk muddying readability at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Poking ear peaks through a paper bag or batting it across the floor nails iconic, cheap household mischief with Robin, though camera framing inside the bag and one-note repetition risk muting the punchline."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a turntable label between a slow ornament spin and bowing boxes fits the Depot cheaply, though passive standing and a high night camera risk making the display branch flat or hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Lifting a plate from under a placemat or launching a napkin into Robin's lap offers tactile twin gags, though mat-plate clipping and tracking an off-table napkin flight at cat height complicate prototyping."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pushing or curling by a giant marble to warp your reflection nails dreamy Under scale, though readable curved reflections at 60 fps and camera angles while pushing make it pricey and passive to prototype."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Picking a short or scenic tray route for a surprise paper crown is sweet Depot humor, though scenic strictly outclasses short and turns the mechanic into a passive two-button ride with weak replay value."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Pulling tissues to reveal eyes or sculpt a surprised eyebrow is a cute Robin gag, though finicky corner targeting, tiny cat-height details, and procedural tissue folding make it poor value to prototype."
+    }
+  ]
+}

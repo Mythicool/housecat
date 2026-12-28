@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:34:21.772Z",
+  "digest": "21ba9123c098ad0cbfe17988d89ee17a51dede359075f0a93eac64922fe3e436",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Squeak to summon Robin's waving hands, or leap the board for a startled double take; a stealth-versus-show choice worth repeating. Risk: Robin's peek and double-take animations need clear timing."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Flip an arrow to win a tiny cardboard hat or wave it off down a chute; labels driving machines fits the Depot well. Risk: the dispatch branch can feel like losing the prize."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Uncoil a giant tape into a glowing spiral to drift through, or cuff a pencil; distinct and dreamlike. Risk: drifting through the spiral needs tuned low-gravity control and must not feel like an empty set piece."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Your weight tips a tray so a box becomes a welcome mat or a little roof; cat-height and cheap to build. Risk: the two outcomes feel alike, and the label reader's cause and effect may read slowly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Telescope a spyglass to see your giant eye, or collapse it to a dot; a funny visual gag. Risk: the reflection in a distant lens is hard to read at cat height and costly to render at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Roll a giant comb neatly or flip it to give a hairball a grand fringe; the fringe is a good payoff. Risk: the push direction between the comb's teeth is hard to read, and the tidy outcome is dull."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Bat a plug toward the drain for Robin's rescue, or off the slope so it comes back to your paws; believable mischief. Risk: tub-slope physics and the 'undoing' payoff may not be clear."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Loaf on RUSH for a lift ride and a flag, or on HOLD for a waiting sign; it is a cozy use of the loaf action. Risk: the HOLD outcome is too thin to make a choice that players would try twice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Drop a clothespin beside the basket or inside it to change where it ends up on a sock; it is cheap to build. Risk: both outcomes look almost the same, so the consequence is weak and easy to miss."
+    }
+  ]
+}

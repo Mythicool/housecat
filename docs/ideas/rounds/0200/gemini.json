@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:46:36.460Z",
+  "digest": "2e7b1a616cef66b9d78ef7ff14a0774d1664624916fba1e9cb5b60addd87e87a",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Using loafing to plug a drifting giant button's whistling holes and rotate it is pure, cheap Under magic, though slow turning risks feeling aimless without enticing exit perches."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a giant sundial needle to swing a walkable shadow-bridge or drifting onto raised numerals is bold, cheap Under traversal, but the shadow needs clear cat-height cues so players trust it is solid."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Knocking a pictured route label off a low map to redirect a sorting cart into orbiting you nails Depot's premise cheaply, though a fixed circle risks feeling passive unless you can keep steering or riding it."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Shuffling toward Robin in a handle-bobbing bag or flattening it to slide under a table is peak household mischief, but crawling inside risks cat-height camera occlusion and a clunky tail-out transition."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting giant chalk along a curve to raise a rideable low wall creates a striking Under toy, but jumping over chalk to flatten it feels causally arbitrary and curved dynamic wall physics can get fussy at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting a ROTATE label off a turntable to leave its indicator arrow spinning in confusion is a deadpan, cheap Depot gag, but both outcomes keep you stuck in place and an overhead text label is hard to read or swat."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Loafing in Robin's sock drawer or dropping a sock for Robin to return has warm charm, but a returned sock acting as an exit step feels muddled and staging Robin's hand inside a cramped drawer is costly."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Flipping a parcel scale from LIGHT to HEAVY with a packing pillow is cheap and readable, but it plays like a routine weight-plate elevator that underuses swattable labels and gives a cat little reason to ride down."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Pulling endlessly popping tissues or pushing one into a paw-cuff is recognizable feline fidgeting, but it omits Robin and spatial payoff while demanding fussy close-up procedural cloth deformation at 60 fps."
+    }
+  ]
+}

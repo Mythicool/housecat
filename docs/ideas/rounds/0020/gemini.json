@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:25:22.795Z",
+  "digest": "c5b10ff8895337a18912704214e00421312fa110ef0ce079c78c8718b0041e24",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Soft-tap hat spin versus loud scatter that summons Robin nails cat-height comedy, procedural clatter, and cheap prototyping, though cleanly separating soft and hard swat inputs is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting a map corner to hide a label and reverse a belt with a sheepish arrow is a clever, reversible Depot loop, but keeping label text and belt reaction readable together at cat height is risky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Slow-unzipping a jumpable V versus yanking a trailing tooth procession gives The Under a distinctive kinetic toy with great procedural clicks, though tuning pull thresholds and spline physics at 60 fps is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pulling a head-draping tissue streamer versus popping up an instant rematch is pure tactile cat joy at paw height, though omitting Robin limits escalation and draped cloth risks ear clipping."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on labeled parcels so a polite periscope peers overhead or waits on tucked paws reads adorably at cat height and builds cheaply, though passive pad-standing may lose replay pull after two tries."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Riding a ROTATE ONCE turntable for a ribbon versus hopping off to spin the parcel is a crisp timing gag, but hopping off falls flat without a hidden-side payoff and clear wrap reads poorly at cat scale."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Shuffling a grocery bag to fool Robin until whiskers spoil the disguise is hilarious mischief, but the muddled closed-end geometry and inside-bag camera occlusion create severe cat-height readability issues."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tilting a giant sundial to aim a shadow for a weightless chase fits The Under's dreamy mood, but the loop contradicts itself if stepping off the lid to chase the shadow resets the tilt."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pushing giant chalk to dust-frame yourself or gain a crooked stripe is a cute visual gag, but cosmetic-only payoffs lack replay pull while outline detection and obscuring dust strain clarity and 60 fps."
+    }
+  ]
+}

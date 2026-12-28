@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:03:56.596Z",
+  "digest": "c6a417a19275fe9d5d5766b96e9564f12d22ec20d44e22e1d47050e7092fe5d4",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Pushing EMPTY or OCCUPIED onto your box triggers two deadpan literal payoffs—a tinier box or an ear-level privacy screen—though the labels risk relying on text to stay readable at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Loafing to be measured as an extra cat or swatting Robin's tape for a zippy snap-back is peak feline comedy, though framing her reaction at cat height while keeping the retract harmless is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Meowing inside a giant drifting thimble to tip a floating spool—or staying silent to ride atop it—turns voice into a dreamy spatial toy, but interior thimble framing risks occluding the spool."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Holding still in a carton so a conveyor tiptoes past, or swatting for an INSPECT mirror, nails cat-in-box comedy, though making the tiptoe legible and the mirror cheap at 60 fps is the top risk."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labeling a pallet jack TALL or FLAT so a bowing scanner greets your face or tail fits The Depot cheaply, but both paths end in nearly the same bow gag after a two-step drag-and-board setup."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a rolling pin into a solemn slipper volley with Robin is dead-simple and readable at floor height, yet the leave-it-alone ambush branch feels passive and awkward to stage without taking control."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Loafing on a giant flashlight switch to pin a teacup's shadow hat to the wall is a cheap, charming Under image, but hopping off merely cancels the effect instead of delivering a funny rival payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Perching on a sideways snow globe to bury a model house under a snow wig or beard has dreamy charm, yet the two payoffs barely differ and dense flakes inside procedural glass risk muddy 60 fps visuals."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hiding in Robin's hanging apron pocket to stow away to the kitchen is cute in theory, but occluded pocket framing, costly procedural cloth-donning animation, and the muddled chair-carrying branch sink it."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:47:33.517Z",
+  "digest": "eee6cffaff00c09c11b0f18e15e7b6b58d950c7d63211f6c14c69a8926e2f148",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Training Robin with a squeak is a choice players will test twice, and Robin's checks read clearly; the risk is that the step-over branch, with the toy left beside you, feels like no result."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin hiring the cat as spoon inspector is warm, believable comedy; the risk is that an empty rack is hard to see at cat height and the Robin animation adds cost."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Moving your own bed with one swat is clear cause and effect and a cheap prototype; the risk is that only two destinations makes the choice shallow after one try."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A machine that mistakes fur for a sticker fits the Depot rule and is funny; the risk is that fur becoming a label is hard to read and the meow branch has a weak payoff."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Loafing until the scale says STANDARD PARCEL is a strong joke; the risk is that it depends on reading text and the folded or raised platform has no clear purpose."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The nose bump from a swinging teaball is a small, real delight; the risk is that chain physics costs frame time and the toy is not very distinctive."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A boat drifting with a train of mittens is a lovely dream image; the risk is that stern versus bow is hard to tell apart and trailing cloth is costly at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Jumping on a spyglass like a seesaw is playful; the risk is that a marble or crown inside the eyepiece is too small to see and gives little reason to choose."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Floating up on a shoe-tree spring is novel; the risk is that aiming the release is fiddly, an upright boot is a small payoff, and the empty clap reads as failure."
+    }
+  ]
+}

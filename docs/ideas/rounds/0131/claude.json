@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:27:50.363Z",
+  "digest": "0b00c4a142da35cb95871c93f00efa6992237fbfb047a4034c34dc866d382755",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Both choices pay off: the bow lands on your head, or the box gets a matching bow. The label logic reads at a glance. Risk: the reward is only cosmetic and the two outcomes may feel too similar."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Patience beats swatting, and the fly lands on Robin's nose as a believable comic payoff. Risk: the fly is tiny and hard to track at cat height, and it needs a clear flight path."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A slow-turning prism paints your tail in rainbow bands, which is distinctive dream imagery. Risk: the light bands must stay cheap at 60 fps, and players may miss the hidden mouse on the far wall."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Your action decides which label the machine reads, which fits The Depot well. Risk: it is unclear why a pounce shows OPEN and a bat shows FOLD, and wrapped paws can read as being trapped."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The button-hole mask is a funny and cheap sight gag at a giant scale. Risk: two threads give a shallow choice, and the stitched wink may be too small a reward to try a second time."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The rattle and the hidden toy mouse make strong household mischief. Risk: the wait branch is weak and passive, and it is unclear how the mouse got inside the tin."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Drifting on a cork raft toward a bottle neck is atmospheric. Risk: floating beneath the raft breaks the physics and suggests a cat under water, so the second choice is confusing."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "A cat photo that seems to stare back is a cute idea. Risk: the joke depends on fine print detail that is unreadable at cat height and hard to draw procedurally, and the player has little agency."
+    },
+    {
+      "id": "D2",
+      "score": 3,
+      "reason": "The reflection in a shiny duplicate box is a faint hook. Risk: the cause and effect are unclear, and an empty matching shelf is an outcome without delight."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:39:34.012Z",
+  "digest": "c4f676cd82b38cf2b8412df79bd89e1670064bdf9a7a71eebd26b7b1caf4b4c9",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: one stamp shows the label rule at once, and a sitting parcel is charming. Risk: the parcel's animal-like pose may hide that the warehouse obeys labels, not the parcel."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: the cape and the ambush are two clear, believable results of one pull at cat height. Risk: a cloth fold that sticks to the cat may cost too much in the frame budget and clip badly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: jumping from the middle or the edge is a clear choice, and the bristles react like a crowd. Risk: the result is only visual, so players may try it once and move on."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a cheap, believable trick at shoe height, and the lace tail is cute. Risk: Robin hunting for a lace end is a small, slow reaction that players may miss."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: riding a pillow on a conveyor is a fun moving reward. Risk: GO is clearly better than WAIT, and empty bays give the ride a weak end."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: the sleeve hood is a good surprise, and it is easy to read. Risk: an empty shirt that raises an arm looks supernatural, and the cloth physics adds cost and timing work."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: aiming high or low gives a clear choice, and a sand hat is delightful. Risk: slow sand clouds need many particles, which strains 60 fps, and the hourglass shard is hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: the label opens a hatch where the cup sticks. Risk: an opened hatch with no clear thing behind it is a weak reward, and both outcomes feel almost the same."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Hook: the whisk wires make a springy cage around the cat. Risk: drifting and stripes of fur are hard to read at cat height, and the choice gives no clear result."
+    }
+  ]
+}

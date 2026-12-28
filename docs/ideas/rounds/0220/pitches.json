@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Sock Stakeout",
+    "pitch": "You hide beneath the drying rack and swat a dangling sock as Robin passes. It swings against Robin’s leg, prompting a startled hop. Wait until Robin stops instead, and the sock settles on their shoe like a tiny flag."
+  },
+  {
+    "id": "H2",
+    "title": "The Patient Cube",
+    "pitch": "You hook a loose ice cube from the tray while Robin fills a glass. Bat it across the counter and Robin follows its watery trail with a cloth; drop it into the glass instead, and Robin raises it in a puzzled toast."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Timer's Alibi",
+    "pitch": "You paw a wind-up kitchen timer across the table toward Robin. Push it behind a cereal box and Robin searches for the ringing box; leave it in plain sight and Robin catches you sitting beside it like an unusually punctual chef."
+  },
+  {
+    "id": "U1",
+    "title": "Sand in Two Directions",
+    "pitch": "You jump onto one rim of a broken hourglass, tilting it gently in low gravity. Sand drifts through the crack and piles on your head; land on the other rim and the sand escapes upward, leaving your pawprints floating overhead."
+  },
+  {
+    "id": "U2",
+    "title": "The Waiting Dots",
+    "pitch": "You crouch behind a giant domino and swat its lower edge. Tip it toward you and its spotted face slowly covers you like a blanket; push it away and it floats upright, revealing your silhouette among the dots."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Zipper Tooth",
+    "pitch": "You grab the pull of a giant loose zipper and kick away in low gravity. Zip it shut and two drifting fabric flaps meet around you like a cape; pull it open and they float apart, exposing your whiskers through the gap."
+  },
+  {
+    "id": "D1",
+    "title": "Adhesive Arrival",
+    "pitch": "You swat a suction cup onto a crate labelled RETURN TO SENDER. Cling to the cup and a machine slides the crate backward with you aboard; knock the cup loose first and the machine sends the empty crate away, leaving you waving one paw."
+  },
+  {
+    "id": "D2",
+    "title": "A Shift in the Spotlight",
+    "pitch": "You jump onto a switch beneath the loading bay light as a belt approaches. Hold it down and the beam reveals your parcel label, sending you to a cushioned shelf; hop off early and the belt parks you beside a row of waiting boxes."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Official Mail Slot",
+    "pitch": "You push your parcel label through a low mail slot marked FORWARD, and the warehouse slides you onto a little outgoing tray. Tuck the label under your belly instead and the slot spits out a blank card, which lands on your head."
+  }
+]

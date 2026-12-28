@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:42:38.378Z",
+  "digest": "24bbf1d2855091a97e5ba851e12bb3368cfb2f74dde96a0d5df52e0127890a4e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The ice cube chase is believable cat mischief, and the sock dance pays off at cat height. Risk: the slide physics must stop or reach the table every time, or the choice feels random."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Riding a receipt and getting rolled into a scroll is a memorable Depot image driven by labels. Risk: a long paper strip could be costly to simulate, so fake it with rigid segments."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Labeled chutes make the low or high tear easy to read, and a buried cushion invites a second try. Risk: hundreds of peanuts can break 60 fps, so use instanced or pooled particles."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Gentle or hard push is a simple choice, and meeting your own reflection is funny. Risk: push strength needs clear feedback, and a mirror reflection costs render time unless it is faked."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The paper hub collar is a delightful reward that rewards a second turn. Risk: holding a blade is not a natural cat action, and release timing in low gravity can feel fussy."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Steering a domino into a mitten cuff is a charming dream image. Risk: weight shifting may need a new control, and a slow drift makes the result hard to predict at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Swatting a handle to tilt the cup uses an existing action and reads clearly. Risk: both results are mild and similar to U1, so the choice lacks a strong payoff or a distinct identity."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Being tracked by a beam suits the Depot theme. Risk: the cause from beam to box to shelf is unclear, and holding still is passive, so neither result feels like the cat's doing."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hanging on a door handle is real cat behavior. Risk: Robin's backward shirt is not caused by the cat, so the reveal feels random and the waving sleeve is a weak alternative."
+    }
+  ]
+}

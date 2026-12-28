@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Two Robins",
+    "pitch": "You swat a little hand mirror flat or tip it against a cushion. Flat, it catches Robin's face on the ceiling; tipped up, it gives you a second Robin at floor level. The real one waves at both."
+  },
+  {
+    "id": "H2",
+    "title": "The Saucer Conversation",
+    "pitch": "You tap the nearest saucer in the dish rack or reach past it to tap the far one. The first wobbles alone; the second sets three saucers nodding in turn. Robin pauses mid-wash to watch their silent agreement."
+  },
+  {
+    "id": "H3",
+    "title": "Cushion with a Memory",
+    "pitch": "You loaf on the center of a sofa cushion or perch on its edge. In the center, your ears sink below the backrest; on the edge, the opposite corner rises behind you like a suspicious green fin."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse in Slow Motion",
+    "pitch": "You grab a giant wind-up mouse by its tail or push its nose. Holding the tail lets its feet paddle furiously in midair; pushing the nose sends it drifting backward, still running forward, past your whiskers."
+  },
+  {
+    "id": "U2",
+    "title": "The Sandbound Captain",
+    "pitch": "You dig beside a buried toy sailboat's bow or stern. Freeing the bow makes it point skyward like a rocket; freeing the stern makes its little flag dip into the sand. You can bury either end again."
+  },
+  {
+    "id": "U3",
+    "title": "A Comb for the Clouds",
+    "pitch": "You jump onto a giant lost hair comb with its teeth pointing up or down. Teeth up, it traps passing wisps around your paws like fluffy slippers; teeth down, it combs the cloud beneath into neat stripes."
+  },
+  {
+    "id": "D1",
+    "title": "The Scale's Big Guess",
+    "pitch": "You sit squarely on the shipping scale or leave one paw on the floor. The scale prints a label reading HEAVY for your whole loaf, or LIGHT for your partial weigh-in; a nearby lamp flashes solemn approval either way."
+  },
+  {
+    "id": "D2",
+    "title": "One Paw over the Line",
+    "pitch": "You cross the weighbridge in one leap or pause halfway across. The machine reads your parcel label and opens the exit flap for a leap; a pause opens the entrance flap behind you, as if you had changed your mind."
+  },
+  {
+    "id": "D3",
+    "title": "The Sorting Flap's Manners",
+    "pitch": "You swat your loose parcel label toward a sorting flap or tuck it under your chest. Seeing the label, the flap bows and lets you through; without it, the flap stays upright while a little sign flips to VISITOR."
+  }
+]

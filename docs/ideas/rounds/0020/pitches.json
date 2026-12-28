@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag With Two Entrances",
+    "pitch": "You crawl into a paper grocery bag and push toward the closed end, making it shuffle across the kitchen floor until Robin addresses it as a visitor. Enter from the other side and your whiskers appear first, spoiling the disguise."
+  },
+  {
+    "id": "H2",
+    "title": "The Tissue Fountain",
+    "pitch": "You grab a tissue and walk backward, drawing out a long white streamer that drapes over your ears. Tug straight upward instead and the next tissue pops up between your paws, presenting itself for an immediate rematch."
+  },
+  {
+    "id": "H3",
+    "title": "The Measuring Cup Concert",
+    "pitch": "You swat a stack of plastic measuring cups on the kitchen floor. A gentle tap spins the top cup like a tiny hat; a harder shove scatters the nested cups, and Robin follows their clatter to discover you sitting innocently among them."
+  },
+  {
+    "id": "U1",
+    "title": "A Shadow to Chase",
+    "pitch": "You jump onto the lid of a giant pocket sundial and tilt it beneath a low floating light. Tip it toward you and its enormous shadow sweeps across your paws; tip it away and the shadow stretches ahead, inviting a weightless chase."
+  },
+  {
+    "id": "U2",
+    "title": "Cloud of Sidewalk",
+    "pitch": "You swat a loose chunk of giant chalk beside a drawn doorway. Push it along the outline and a powdery cloud rises to frame you like a portrait; push it across the middle and you emerge wearing a crooked white stripe."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Zipper",
+    "pitch": "You grab the pull of a giant lost zipper and drift backward. Open it slowly and its two sides float apart into a wide V you can jump through; yank it quickly and the wavering teeth briefly trail behind you like a procession."
+  },
+  {
+    "id": "D1",
+    "title": "Spin Class for Parcels",
+    "pitch": "You jump onto a stretch wrap turntable beside a parcel labeled ROTATE ONCE. The machine turns you both, leaving a loose transparent ribbon around your middle. Jump off before it starts and only the parcel spins, presenting you with its other side."
+  },
+  {
+    "id": "D2",
+    "title": "Directions at Paw Level",
+    "pitch": "You swat a loose corner of the route map against a parcel label. Cover NORTH and the nearby belt carries the parcel south, where a painted arrow waves it along; leave NORTH visible and the belt reverses, making the arrow point sheepishly backward."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Periscope",
+    "pitch": "You loaf on a low parcel marked INSPECT ABOVE, and a small periscope rises to peer over you. Move onto a parcel marked INSPECT BELOW instead, and the periscope dips to inspect your paws, politely waiting when you tuck them underneath."
+  }
+]

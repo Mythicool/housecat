@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T12:59:18.033Z",
+  "digest": "23b29ba1b0ef7a118c75dead92e07b553ec8ec752db12e9270756e3748c8d541",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Push-your-luck ribbon swatting escalates into hilarious literal-minded machine comedy at low cost, though the giant-present wrap must pop open playfully so it never feels like a softlock or failure."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Rewriting your own barcode turns Depot's rule-bound machines into a punchy two-way routing gag, but the half-versus-full threshold and vegetable-shelf punchline risk needing text to read cleanly."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling tissues beside Robin's folded laundry nails authentic, tactile cat mischief with cheap chain physics, yet distinguishing gentle pulls from hard tugs may feel finicky on basic cat controls."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting either end of a giant toy train into a floating soup bowl yields crisp, readable slapstick silhouettes, though balancing hinged cars on the bowl rim reliably without snags will take careful tuning."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Aiming a rolling flowerpot across floor level gives clear physical comedy tied directly to Robin, but making the table-leg sock rebound feel earned rather than scripted is a tricky staging risk."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Snapping magnetic buttons onto a drifting giant horseshoe promises tactile clinking spectacle, yet a symmetric horseshoe obscures why each pole differs and risks hiding the teeth underneath at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Choosing clean center versus dusty edge through a strip curtain fits Depot's automated workflow cheaply, but hanging strips can obscure your cat and both outcomes feel too mild to replay."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Using a giant floating spoon as a seesaw-catapult is charmingly dreamlike, yet modulating gentle versus hard landings on existing jump controls and selling a startled procedural reflection are both fragile."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Hooking a sliding wardrobe door is an authentic cat gesture, but hanging robes and overhead hangers sit awkwardly above cat height and offer passive visual jokes with little reason to try twice."
+    }
+  ]
+}

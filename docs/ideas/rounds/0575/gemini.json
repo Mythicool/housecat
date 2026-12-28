@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:49:58.462Z",
+  "digest": "6279e061f11f983839bcaeced1c7201db5f49f03fd9869ec16f9770cea5e7645",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turns cat-on-copier comedy into a cheap, systemic label-swat toy with hilarious floor-level payoffs, though aiming a tiny sticker onto a parcel risks feeling finicky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Delivers instant cat-in-box slapstick through unmistakable giant-vs-tiny box silhouettes on a cheap scale, though separating two labels on one scale without tiny text is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Turns a giant wind-up mouse into a kinetic timing choice between an upper shelf and lower cushion at cat height, though boarding a moving toy risks fussy jump hitboxes."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pairs cheap balance physics with adorable giant-thimble acrobatics or an ear-peeking drift, though rim-vs-center jump precision and interior camera framing could get fiddly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Gives clear belt-height chain reactions via literal gate labels that overshoot parcels or snag ribbons, though parcel timing and fitting two opposing labels cleanly need care."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Cleverly lures Robin down to cat height with yarn or knits your tail into a scarf, but dynamic wool physics, crawling human animation, and a passive wait branch are costly."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Offers a tactile mirror-aiming toy with two active nudges and authentic mischief, but both the ceiling beam and Robin's squint play high above cat height and tax procedural faces."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Builds a cheap, readable giant-teaspoon lever in The Under, but it feels like a generic seesaw whose center-loaf drift is too much of a non-event to invite trying twice."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Plays with household lint-roller mischief, but a passive wait branch, contrived cushion-mimicry, and tiny trouser-fluff visuals read poorly at cat height and cost too much to animate."
+    }
+  ]
+}

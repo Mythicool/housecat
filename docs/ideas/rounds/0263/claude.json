@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:53:11.874Z",
+  "digest": "e94d47fcd2e32e3a19c6ead421feacb0e1806b4f0a0976d4f83ce721bdd9f9d7",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A buzzing doorstop and a puzzled Robin make a classic, readable prank, and the hold-or-release choice invites replays. Risk: holding a paw still is passive, and Robin's search needs costly AI."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Crinkly paper piling onto a hidden cat is a funny sound-led joke that obeys the label rule clearly. Risk: paper sheets need cheap fake cloth, not a real simulation, to stay inside 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Tug the cord to reveal the mouse, or wait and get Robin's suspicious stare: two good outcomes. Risk: players may not see how the cord's shadow links to the mouse."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A lid that rewards stillness fits a cat and gives a quiet, magical reveal. Risk: the dancer appears beneath the cat's paws, so the camera may hide the payoff."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A feather trailing behind a tissue is a cute visual gag and cheap to build. Risk: both outcomes are mild, and a feather hidden in a tissue box feels contrived."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant top that tips upright or rolls is a distinct spatial toy. Risk: balance physics and camera control are costly, and the link between your position and the result may read as random."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A grand SHIP ritual that moves the cat one cat length is a nice deadpan joke. Risk: both choices feel like nothing happened, so few players will try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A disappointed drooping mitten has charm. Risk: the camera inside the mitten hides the action, and a thumb pointing at a pearl is an unclear payoff."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A cat's shadow getting inspected is a clever idea on paper. Risk: COPY and a second inspection of a shadow are abstract and hard to read at cat height, so the consequence is unclear."
+    }
+  ]
+}

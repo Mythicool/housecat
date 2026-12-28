@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:26:22.824Z",
+  "digest": "9acc2e3f62883de6529b228bdead160ff4c69bfcb082b2b2325e6ab6f0b2cb10",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a swatted onion is true cat mischief, and Robin's two reactions are funny and cheap to fake with physics. Risk: physics aim may send it to neither spot, which blurs the choice."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: a paper copy that follows you, or a parade of paw labels, shows the label rule at a glance. Risk: many trailing sprites could strain 60 fps, and the blank-vs-paw choice needs clear cues."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a nose-cleared frost circle as a shared drawing game with Robin feels warm and new. Risk: nose-press and rubbing may not be existing actions, and procedural drawing looks cheap if crude."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: being jiggled like a rattle bead is a tactile treat you would try twice. Risk: the camera inside springy wires at cat height may clip or hide the cat."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a gentle height swap that leaves a rubber duck presiding is a clear joke with a readable label rule. Risk: the payoff is a still scene, so it may not reward a second try."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: riding a shaken bath mat as a loafed passenger is believable and silly. Risk: sliding the cat on a moving mat needs careful animation, and the empty-ride result is a weak payoff."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: being reeled aboard as a returning parcel fits Depot logic well. Risk: a cart with an empty loop is a flat result, and cord-grab may need a new action."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a lens that misreads your scale is a clever dream joke. Risk: a second view through the lens costs render budget, and a tiny distant cat is hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: riding a floating eraser curl is dreamy. Risk: a slowly turning eraser and a far paw-print flag give weak, slow feedback at cat height."
+    }
+  ]
+}

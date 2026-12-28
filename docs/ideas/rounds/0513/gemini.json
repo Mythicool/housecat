@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:39:10.344Z",
+  "digest": "b9d3b31401d1112fdae1fb38cba8bae4e1983bbc107b67599a9f0b46c523b525",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tactile ice-cube swatting delivers two great floor-level payoffs with Robin crawling to cat height, though a crisp procedural bowl reflection and natural crawl at 60 fps are the main risks."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hilarious literal label logic turns you into a destination that summons a whole shelf cheaply, though placing a label on your own back with basic cat verbs and keeping the inverted rule intuitive is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Playful low-gravity hold-and-release physics lets you ride like a paper blade or trigger a goofy recoil wobble cheaply, though orbiting the hub risks camera dizziness at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Getting boxed up with only your ears poking out is an iconic, cheap-to-prototype cat gag, though a light-beam trigger sidesteps The Depot's label theme and aiming it with a swat feels ambiguous."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Riding a swinging door handle or teasing Robin through the crack nails classic cat mischief cheaply, though keeping both Robin's setup and the crack-peek readable from cat height is a tough camera problem."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Shifting weight on a giant yo-yo to switch between treadmill winding and sideways surfing is a distinct tactile toy, though tangle-free procedural string physics and rim occlusion threaten the 60 fps prototype."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Tricking a FILL chute into molding a cat-shaped peanut statue is a funny literal-machine gag, though readable deformable peanuts risk blowing the 60 fps budget or looking stiff in procedural art."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Cozy basket riding versus a slapstick sock-on-head prank fits household mischief well, though basket walls hide cat-height sightlines, Robin's head sits far above the floor, and the sock snag risks feeling canned."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Giant floating dominoes fit The Under visually, though landing on an edge normally tips downward rather than lifting you up and the level branch feels passive and hard to read at cat height."
+    }
+  ]
+}

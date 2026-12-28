@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:25:57.695Z",
+  "digest": "c3939b2ff38044e7c295e30a8d4e7dc8dab7e8fd7e837e63b01fe8fe55192dda",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loaf versus stand uses existing poses, and the long printed tag is a funny payoff worth a second try. Risk: the outline and tag must read clearly from cat height without small UI text."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A sunbeam crawling up Robin's sock is believable, warm mischief with two clear outcomes. Risk: aiming the reflected light must feel easy, and a live mirror reflection could cost frame time unless it is faked."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Winding a giant toy mouse fits a cat, and the accusing spin is a good joke. Risk: turning a key while drifting may need a new action, and turn counts must be easy to read."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Your own meow returning to puff your fur is cheap, dreamlike and new. Risk: the receiver spinning away is a weak second outcome, and the cat must be able to rotate the receiver."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Getting gift-wrapped like a parcel is a strong cat-in-box joke and fits the Depot. Risk: sticking a label on your own back is awkward to control, and folding around the cat must look gentle."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The square hat on the hidden kitten drawing is charming. Risk: the magnet sits high and is small at cat height, and Robin barely reacts to it."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Making the machine count you twice is a clever use of label logic. Risk: the timing-based input and the WAIT sign can feel like failing, not playing."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "The hidden painted fish is a small, quiet reward. Risk: rocking cups on a rack suggests breakage, and both outcomes are too small to read from the counter."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Digging up a giant sailboat uses an existing action. Risk: bow versus stern gives two outcomes that look alike, with no surprise worth a second try."
+    }
+  ]
+}

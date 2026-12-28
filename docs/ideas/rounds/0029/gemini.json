@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:47:09.277Z",
+  "digest": "aafd4c28ad0e26f91d75453112d676fbe29a56dd3b48fd6fa0c8ae4dfd6e4145",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Tugging bright yellow tape across the rug delivers ultra-readable, cheap snap-or-lure mischief with Robin, though keeping the wait while she follows the line feeling active is the biggest risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Flipping a giant flashlight switch pairs a playful wall-sized cat silhouette with moth-guided darkness at low procedural cost, but framing both switch and wall shadow cleanly at cat height is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Meowing under an OPEN FOR INSPECTION scanner turns a literal parcel gag into a hilarious mouth-scan or chin-receipt choice, though reading mouth and eye cues from a cat-height camera is the key risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing under a ROTATE FOR VIEW camera gives a deadpan contrast between identical sleepy portraits and one startled mugshot, but live procedural snapshots risk 60 fps hitches and quick novelty decay."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Riding a HIGH SHELF pallet jack offers a witty Depot tradeoff between lifting up to peek or hopping off to get the box delivered, though an empty-box payoff and tall vertical framing risk feeling flat."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Surfing a rolling pin into Robin's slippers versus a dignified gentle swat reads great at floor height, but hard-vs-soft swat tuning and procedural paw-riding physics risk feeling janky and cartoonish."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Bouncing Robin's hand like a puppet on a sofa cushion is cozy and cheap to build, but distinguishing firm from soft landings on standard cat jump controls risks muddying an already slight payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Stirring a giant snow globe for a silly white beard is a charming Under image, but drifting clear lacks a real second payoff while curved glass and dense blizzard particles threaten 60 fps clarity."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Wearing a giant lost key ring like a halo is a cute dreamy gag, but letting the key float off alone is a weak non-choice and threading the ring through an aerial keyhole invites awkward clipping."
+    }
+  ]
+}

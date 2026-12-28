@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:24:37.945Z",
+  "digest": "a45b76fbce3e6224c82dbe2f75eff26a05715bd4852172701511e10a13bdf901",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a believable loaf-in-luggage moment where both choices pay off and the lid ramp adds movement. Risk: Robin packing around the cat needs costly cloth and hand animation."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a ceremonial tape sash is funny, readable at cat height and cheap to build. Risk: the stay-or-scoot choice has little agency, and tape on a cat could read as trapping."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: rattle versus patient stare is real cat behaviour, and Robin copying the stare is charming. Risk: the quiet branch has a weak payoff and depends on subtle Robin animation."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a tense hold-or-release pull with a rising elevator of buttons and a big wheeze payoff. Risk: floating strap physics and a convincing procedural accordion sound may cost too much."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a paddle that waves at the cat while boxes queue is cheap and fits the label logic. Risk: one tap versus two taps is hard to read and easy to trigger by mistake."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the mitt-as-handshake escalation is sweet and shows Robin learning. Risk: the stove setting raises safety worries, the title does not match, and leaving it alone is dull."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a dispenser that copies your tosses into an absurd heap is satisfying. Risk: many peanut particles strain the 60 fps budget, and one-by-one retrieval is slow to watch."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a wobbling bubble crown is a lovely dream image. Risk: players cannot easily predict which blade dips into the puddle, so the choice feels random."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: the teacup with a giant earring is a whimsical image. Risk: aiming a swat around a handle versus under a rim needs precision and is hard to read in floating space."
+    }
+  ]
+}

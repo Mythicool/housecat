@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rolling Pin Stakeout",
+    "pitch": "You crouch behind a rolling pin while Robin rolls it slowly across the kitchen floor. Swat early and it wobbles away; wait until it reaches you and it stops against your paws, leaving Robin holding an empty stretch of counter."
+  },
+  {
+    "id": "H2",
+    "title": "Tailor's Little Assistant",
+    "pitch": "You pin the loose end of Robin's fabric tape measure while they pull the other end across the rug. Hold on and it draws a crooked line around your loaf; let go and Robin measures a suspiciously short rug."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Glove Duel",
+    "pitch": "You hide behind a chair as Robin wiggles an oven glove around its leg. Pounce at the fingertips and the glove flops dramatically onto the floor; wait for the thumb and Robin makes it surrender with a slow wave."
+  },
+  {
+    "id": "U1",
+    "title": "Weather You Can Kick",
+    "pitch": "You jump onto a giant snow globe and push off its curved glass. Kick gently and you drift alongside a slow swirl of flakes; kick harder and the globe turns beneath you, putting its tiny upside-down village overhead."
+  },
+  {
+    "id": "U2",
+    "title": "A Beam on Its Back",
+    "pitch": "You swat a giant flat flashlight floating among lost things. Tap one edge and its beam sweeps over a distant wall; tap the other and the light finds you instead, casting an enormous cat silhouette that drifts beside you."
+  },
+  {
+    "id": "U3",
+    "title": "The Accordion Receipt",
+    "pitch": "You land on a giant folded receipt drifting through the air. Walk toward its middle and the folds open into a long paper bridge; jump from its end and it springs shut, sending you floating past a comically tiny total."
+  },
+  {
+    "id": "D1",
+    "title": "Forklift for One Loaf",
+    "pitch": "You loaf on a pallet jack beneath a label reading 'RAISE,' and the forks lift you to a shelf stacked with empty boxes. Swat the label off first and the jack rolls forward instead, delivering you to a row of waiting parcels."
+  },
+  {
+    "id": "D2",
+    "title": "Return to Napper",
+    "pitch": "You jump onto the returns counter beside two labels. Paw 'RETURN TO SENDER' and a belt carries you back to your starting cushion; paw 'WRONG SIZE' and a machine offers you an absurdly large empty box to inspect."
+  },
+  {
+    "id": "D3",
+    "title": "The Sorting Curtain",
+    "pitch": "You creep beneath a warehouse sorting curtain with a label stuck to your fur. Wear 'KEEP DRY' and its strips part around you; swap it for 'DUST COVER' and they drape over your back as you emerge wearing a plastic fringe."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Potato or Cat?",
+    "pitch": "You climb into an empty flowerpot and stay still while Robin waters the plants. She spots your ears above the rim and sets the watering can aside; jump out early and she finds a pot full of loose soil instead."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe's Moving Portrait",
+    "pitch": "You sit in front of the sliding wardrobe as Robin opens it. Stay perfectly still and your reflection glides sideways until it looks like a second cat; swat at the glass and Robin catches you chasing yourself."
+  },
+  {
+    "id": "H3",
+    "title": "The Coaster Collection",
+    "pitch": "You hook a paw around a cork coaster on the coffee table. Pull it toward you and Robin's empty mug slowly follows; leave it alone and she picks up the mug, revealing the coaster stuck underneath like a tiny hat."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Hitch",
+    "pitch": "You leap onto a giant magnetic horseshoe drifting between two banks of lost keys. Stay still and the keys gather beneath you into a dangling beard; jump away and they peel off, floating back to their separate banks."
+  },
+  {
+    "id": "U2",
+    "title": "The Train's Unscheduled Cloud",
+    "pitch": "You grab the chimney of a giant toy train as it drifts through a field of loose stuffing. Hold on and the train collects a fluffy cloud around its nose; let go and the cloud keeps floating without it."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Mitten's Wave",
+    "pitch": "You land on a gigantic lost mitten floating palm up. Walk toward its fingertips and they dip into a slow, friendly wave; curl up at the wrist and the mitten stays flat, carrying you past like a furry raft."
+  },
+  {
+    "id": "D1",
+    "title": "Express Yourself",
+    "pitch": "You rub against the barcode roller beside two waiting parcels. Stay beside it and your fur makes a stripe across an EXPRESS label, sending its parcel into a comically slow lane; step away and the clean label sends it whizzing off."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for a Parcel",
+    "pitch": "You push through a plastic strip curtain beneath a label reading KEEP TOGETHER. Keep walking and the strips cling around you like a clear skirt; sit still halfway through and the curtain closes behind you, leaving your face framed in plastic."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Packing Pillow",
+    "pitch": "You jump onto an inflatable packing pillow marked FILL EMPTY SPACE. Loaf there and a machine gently tucks more pillows around you until only your ears show; hop off and it fills an empty carton instead, puffing its lid open."
+  }
+]

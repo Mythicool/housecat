@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:17:54.079Z",
+  "digest": "41a6f0c7c0b354d4370f8a8cdfec1e5ebdb92890d0f974d65be1c8a623d0aec8",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a bag ambush that fails comedically either way, readable at cat height. Risk: the tip-and-slide physics and Robin's reaction must feel believable, not scripted."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a label flip that presents your face or your tail is a cheap, funny gag. Risk: the payoff is thin unless the night camera matters elsewhere in The Depot."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a giant zipper becomes a bridge or two ladders, so both choices are useful traversal. Risk: floating-backward control and procedural teeth geometry may cost time and frames."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a pad on your head or under your paws is cute, cheap and clearly obeys the label. Risk: the depth is low, and a pad lowering onto the head may read as squashing."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the door slowly follows Robin, a believable chain of cause and effect. Risk: the alternative, a door that stays open, is a non-event that nobody will choose twice."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: pulling tissues is classic cat mischief. Risk: a tissue that retracts breaks household believability, and Robin staring at a quiet box is a weak payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: riding a tilting sundial is a striking dream image. Risk: the main consequence is a shadow on a distant wall, which is hard to read from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a scenic route past identical shelves is a dry joke. Risk: both choices end at the same shelf, so the decision feels like nothing happened after one try."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Hook: a chalk line that becomes a hoop or a lasso is a whimsical idea. Risk: the outcomes are abstract and hard to read, and being encircled may read as being trapped."
+    }
+  ]
+}

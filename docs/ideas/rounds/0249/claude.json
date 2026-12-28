@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:23:58.774Z",
+  "digest": "f2c1a5297c2b3d478e6bfd5821086451129502b760645b5af703fa2bac5122a4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A walking flowerpot with Robin laughing is instant, readable comedy, and the jump-over branch adds a sweet search beat. Risk: steering blind inside the pot may feel clumsy."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A label-obeying dispenser that crowns the cat with a bow states the Depot rule perfectly and cheaply. Risk: the box-decorating branch is a weaker payoff, so players may never pick it twice."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Becoming the world's fluffiest stamp is a memorable dream image with two clear outcomes. Risk: slow page-fold animation and precise low-gravity landing on page versus spine may blur the choice."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Belt-swatting versus hide-and-seek among shoes is believable cat play with Robin responding warmly. Risk: dangling belt physics cost, and the hide branch overlaps with H1's search beat."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Projected barcode stripes on fur are a funny, distinctive Depot hook. Risk: a machine arm pushing the cat could read as handling or failure, and the swat-redirect result is hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Floor-visible picture gaps make the choice readable, and costume reveals are cheap to build. Risk: the outcome is cosmetic for the train only, so the cat's own delight and replay pull stay low."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A curtain that reads RETURN teaches label logic clearly at cat height. Risk: being puffed back onto the floor feels like rejection, close to the failure tone the game avoids."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The ringing timer startling Robin off the chair is a nice payoff. Risk: ticking that follows Robin is unclear causality, and the best result comes from waiting, not acting."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding drifting giant objects suits The Under's scale. Risk: magnetism is hard to read at cat height, and both branches give a similar lift, so the choice feels empty."
+    }
+  ]
+}

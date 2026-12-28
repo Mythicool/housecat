@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:33:49.627Z",
+  "digest": "2097843b1fbd27d3ee96d78305b140072a72c1a50913f55bdab1dc8341fdf76e",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Two punchy label payoffs (a static peanut on your head or a rattling lid-bean) read cleanly at cat height and prototype cheaply, though transferring the STATIC peanut onto you risks feeling contrived."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Tipping a giant accordion with your weight delivers distinct button-cloud and bellows-puff payoffs plus rich procedural audio, though flexing bellows and many floating buttons risk 60 fps and footing jank."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hold-versus-release timing on a door handle makes an iconic, replayable prank on Robin with crisp latch audio, though staging Robin's peek and laundry reveal at cat height risks stiff procedural human animation."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Loafing on shirts to get lifted with a clinging top or taking the empty side so Robin packs around you is pure cat charm at eye level, though procedural cloth cling and Robin's hands risk clipping and passive play."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Diving into a LOOSE or SNUG sleeve marries box-cat instinct with label-obeying machines for a funny hula-hoop payoff, though SNUG risks feeling both less expressive and slightly claustrophobic if mistuned."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Nudging a marble inside a giant snow globe offers vivid dream imagery via face magnification or a paper-tree drift, but real-time glass refraction and overhead framing threaten 60 fps and cat-height readability."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Swatting a sorting paddle to obey FLAT or UPRIGHT labels prototypes cheaply and yields cute box-flap ears, but the FLAT outcome is dull beside UPRIGHT and tall flaps risk rising above cat-height sightlines."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Spinning a giant paper windmill either way is cheap procedurally and frames a feather nicely against bright paper, but feather-to-face versus past-tail reads as a mirrored outcome with weak replay pull."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Swatting a pastry brush into a bowl makes a tiny visual gag, but omitting Robin breaks H's human-mischief hook and aiming bristles versus handle reliably invites finicky physics for a static payoff."
+    }
+  ]
+}

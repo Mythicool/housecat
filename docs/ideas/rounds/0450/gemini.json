@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:37:49.122Z",
+  "digest": "0f34c4050b40823926fdb2405bc639891073e3da7d1e7802aa767e5706f0ccc6",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Label-driven pedal comedy contrasts a polite incremental lift with a box-toppling EXPRESS launch at cat height, though FRAGILE risks feeling tedious without crisp rhythmic audio and visual beats."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a floating jigsaw ferry between two visible dream ledges is instantly readable and cheap to prototype, but both button and spool shores need distinct tactile payoffs so the choice stays rewarding."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Choosing between spilling drifting marbles or riding inside a rolling thimble offers great tactile toy physics, though keeping the cat and marbles readable inside an opaque cylinder risks camera occlusion."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Flipping an envelope versus sitting on it to get belly-stickered delivers peak cat mischief with Robin, but staging the gentle lift so the stickers read clearly at cat height adds procedural animation cost."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Inking a repeating paw strip versus stamping one huge paw on your box nails Depot label humor cheaply, yet the pitch leaps awkwardly from standing on a stamp pad by levers to sitting inside the target box."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Switching a scanner tag between a lingering silhouette and a three-box shadow sweep is cheap to build, but splitting cat-height sightlines overhead and across boxes makes the purely visual gag feel thin."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Uncovering a treat under Robin's placemat fits cozy household stealth, yet leaving it flat relies on passive waiting with ambiguous timing and ends in the same treat reward rather than a distinct payoff."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a giant top's carousel spin versus its crooked wobble has strong dream-toy charm, but leaping off the rim while somehow staying perched on top breaks spatial logic and muddies string-pull controls."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Batting a floor cord to uncover a toy or loop around your paws is authentic cat play, yet procedural rope physics rarely push objects convincingly and getting tangled with no toy reads like a soft failure."
+    }
+  ]
+}

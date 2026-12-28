@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:25:04.423Z",
+  "digest": "1d7ef7923ab0daedcd0fa09d11705b8de8015bd9903f29dd0a3b7bd2c61cac77",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Iconic cat comedy turning one cheap paper bag into a slow bus or pop-up fort right at floor height, though keeping the camera readable and snag-free inside the bag is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a giant procedural paper snowflake into a reversible ferry gives an active two-way traversal toy that fits The Under, though tuning spin speed and landing friction so rides stay breezy is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Moving a RETURN label to box a rubber boot or let it cruise onward nails The Depot's label-driven slapstick cheaply, though hitting a moving target cleanly and resetting the loop is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Slapping a label onto lockers to summon low or overhead padded perches is readable and cheap to prototype, though aiming a cat swat reliably onto a high door above your head is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Tugging either scarf end for a cushion curtain or slipper collar delivers charming linked household mischief, though faking cozy wool draping at 60 fps without finicky cloth physics is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Leaping through a giant button's holes to spin an attached thread has great Under texture, though one hole rewards reach while the other is just a distant sight gag that is awkward to frame at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a ROTATE turntable for a slow spin fits The Depot's humor, though letting an empty box spin instead is a passive weak second choice and sideways-combed fur is too subtle for procedural art."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tilting a giant sundial by weight to stretch or tuck away a shadow is a poetic Under image, though the shadow lacks gameplay payoff and shrinking it beneath the sundial hides the effect from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pulling a sofa throw to uncover a remote or frame its buttons like teeth is a cute sight gag, though the tiny button detail reads poorly at cat height and demands fussy cloth deformation for thin replay value."
+    }
+  ]
+}

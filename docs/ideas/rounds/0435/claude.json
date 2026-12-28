@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:08:30.280Z",
+  "digest": "b5e8237f976e760bf391413cf330438ffb2029e74fe338e840cd41efdd5b738b",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Both outcomes are jokes worth replaying: the stately loop past a baffled scanner, or the label slapped on the forehead. Risk: a passive ride with no control beyond the label choice."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Believable cat logic with a sweet payoff: Robin puzzles over an empty basket while you hide in plain sight. Risk: the towel-ramp branch is hard to read, and Robin's peering needs a solid AI cue."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The scale reading CAT is a great gag, and hiding versus showing off is a clear choice. Risk: the hidden branch (a flap ruffle) feels weak next to it, and the hiding state may be hard to see."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin hopping after a stolen slipper is pure household comedy, and the tassel ambush adds play. Risk: Robin's one-foot hop may read as harassment or near-harm, and dragging a slipper needs smooth physics."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A giant camera iris is distinctive dream imagery, and the procedural blades are cheap to draw. Risk: hold versus release is subtle at cat height, and the star ride upward is a vague payoff."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Cheap physics toy with a cute image of a pea wobbling under holes. Risk: the stakes and spectacle are thin, so players may not replay it to see the other side."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "UP and DOWN labels make the consequence instantly readable, and the grand inspection is funny. Risk: underneath it is a plain elevator, with little surprise or distinctiveness."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The crumb moustache is a charming reward, and one versus six is easy to read. Risk: crumbs collecting into dots is murky cause and effect, and the floating die is hard to swat precisely."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A ribbon stair is a lovely dream image. Risk: floaty ribbon physics is costly at 60 fps, the controls feel vague, and the spiral spin is a weak payoff."
+    }
+  ]
+}

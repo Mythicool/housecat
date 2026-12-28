@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:33:14.775Z",
+  "digest": "404e27d3e36e9a30dcda1825176dd5b5d39532196b09ed5e565a23f6cc16f587",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Swatting a giant wind-up mouse to dive into or wear a huge boot delivers bold, cheap low-gravity slapstick, though making clockwise versus counter-clockwise swat direction intuitive is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing toward a scale's feather or brick label delivers you to a cushion or empty boxes with cheap charm, though making position override weight and keeping the dial readable from the pan takes care."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a sunlit mirror flips the laser-dot prank onto Robin with great innocent-cat comedy on a tiny budget, though a ceiling reflection sits above cat height and fine swat aiming can feel finicky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Jumping onto a giant drifting glove contrasts a cozy curled-finger nest with an accusing teacup gag, though landing reliably on one moving fingertip and framing the distant teacup at cat height is risky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Tugging a RETURN label flips a parcel hood between a cozy fort and a deadpan reveal to the empty night shift, though the passive hanging branch needs an active reset and closing flaps risk blocking the camera."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Gentle versus hard tugs on a hanging sock give readable cat-height mischief up to the slipper flop, though the mild tongue-dangle payoff feels thin and syncing cheap sock physics with Robin's reach is fragile."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Digging out either end of a feathered toy sailboat creates a sweet storybook tilt gag, though both outcomes feel too subtle to replay and parting procedural feather drifts cleanly at 60 fps is deceptively costly."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Seesawing a dish-rack spoon into a conductor or wooden hat is cheeky household slapstick, though the forced-perspective hat gag breaks at cat height and the conductor beat barely reads in procedural art."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Escorting a curled cat through a giant doorway via sliding guides is a cute Depot visual, though overhead labels hurt cat-height readability, the WIDE choice lacks a payoff, and the scale premise overlaps D1."
+    }
+  ]
+}

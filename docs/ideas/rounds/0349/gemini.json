@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:11:52.390Z",
+  "digest": "8a46370a0e9df88b90271a948e710d7d440efb174bc6adadd33c23daa945b6a9",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Playful chaos-versus-sovereign contrast with cheap instanced buttons and clear cat-height framing, though the settled buttons risk reading as random clutter instead of an audience."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Classic cat power-trip pairing chaotic tinsel swatting with polite doorway hostage-taking by Robin, though framing Robin's ducking and holding poses clearly from cat height is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Razor-sharp Depot comedy with a cheap prototype and an iconic cardboard crown payoff, but jumping off early risks feeling like an accidental miss unless the empty-lift coronation is clearly framed."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Great ambush-versus-stealth timing with cute tumbling-sock and whisker-reveal gags, though cramped drawer walls make framing both Robin's hand and your hidden whiskers tricky at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Cheap, readable Depot track-switch with charming box-ride reactions from bowing and eyebrow-raising machines, though swatting left or right feels mechanically thin once both animations play."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Iconic ears-above-clothes suitcase gag with great household charm, but hopping out feels far less rewarding and procedurally stacking folded clothes around a cat risks clipping."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Distinctive grab-and-release timing on a giant spinning safety pin, but making a cheap procedural scrap clearly read as a flag versus a skirt at cat height is a major art and camera risk."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Giant accordion bellows suit procedural sound and Under-sofa scale well, but jumping on either end feels like two similar button triggers rather than a contrasting choice you want to replay."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Tactile tape-pulling and a crisp machine salute have charm, yet leaving it alone is a passive idle droop rather than a fun second choice and procedural tape wrapping adds prototype friction."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:44:50.205Z",
+  "digest": "9fb078060ecc69888191f05b6012c13041586ea633ab89f122373c963f7f0a71",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Floor-level timing prank that delivers warm pets or makes Robin accuse their own foot, though reading Robin's accusing reaction from cat height with procedural art needs careful framing."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Deadpan loaf-or-bail comedy that lifts you to shelf height or ceremoniously delivers nothing, risking feel-bad ambiguity unless the scale's lock-in window is clearly telegraphed."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Iconic giant porcelain silhouette lets one directional swat restore a cup or turn you into a handbag, though the brief cup snap risks feeling slight beside the handbag gag and clipping on movement."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a label arrow to reprogram a conveyor cleanly nails Depot logic and ear-folding charm, but the plain left stop risks feeling flat compared to the playful right outcome."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Ears poking through a gift-wrap bow is a charming hook using hide and meow, but it is unclear why meowing empties the box and procedural wrapping inside a carton risks occlusion and art complexity."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Digging out a buried boat to watch it float backward carrying a sand dune is delightfully dreamy, yet the bow-only branch feels slight and procedural sand deformation risks blowing prototype scope."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Choosing between helping Robin or giving a jigsaw sheep a giant hat is sweet household mischief, but flat tabletop artwork is heavily foreshortened at cat height and hard to sell procedurally."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Shifting weight on a giant spyglass offers surreal scale play, yet showing a through-lens reveal and sky-framed whiskers from cat height beneath a sofa creates severe camera and setting-fit issues."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Rocking a saucer to summon a saluting spoon is cheap to prototype, but Robin is absent, the surreal gag clashes with believable mischief, and stopping gently yields a flat non-payoff."
+    }
+  ]
+}

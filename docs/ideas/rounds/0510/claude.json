@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:32:19.504Z",
+  "digest": "8a58ffbb5ec52e69d08cf93f5517f0846a2ce8d1bd2875ca89ce98b1b9e61ff9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing until cardboard folds up to your ears is pure cat joy and shows label logic plainly; risk is the box branch feeling like a lesser reward."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Smuggling a crumb into a slipper is believable, readable at floor height and invites retries; risk is Robin's pathing and crumb physics making the result feel random."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A spotlight that follows whoever holds EXPRESS is a cheap, legible label joke; risk is the box branch being too flat to tempt a second try."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Completing a giant sky or leaving a square bite in a cloud is striking and dreamlike; risk is drift physics and judging the gap at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Popping your head out of a mitten fingertip is a funny, cheap payoff; risk is camera clipping and readability while inside the puffed cloth."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The cardigan-over-head reveal is a strong gag; risk is that darkness hides the action and both steps feel like one sequence, not a choice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding a giant top has tactile charm; risk is costly rider physics and two outcomes that feel too similar to reward replay."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "HOLD OPEN versus sensor shows label rules clearly; risk is that being shut inside reads as a trap, which clashes with the no-failure tone."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A note stuck to your paw is cute; risk is that watching Robin write at desk height is hard to read from the floor and the payoff is weak."
+    }
+  ]
+}

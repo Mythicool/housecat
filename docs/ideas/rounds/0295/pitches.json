@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Traveling Toast",
+    "pitch": "You loaf in a sun patch on Robin's table and warm a curl in the newspaper until it slowly springs flat. Stay put and Robin reads around you; hop off early and the curled page flips up against your nose."
+  },
+  {
+    "id": "H2",
+    "title": "A Coat Shakes Its Weather",
+    "pitch": "You swat Robin's freshly snowed-on coat where it hangs by the door. A gentle tap drops a neat snowy cap onto your head; a harder swat makes the coat swing, sprinkling Robin's waiting boots with its own little blizzard."
+  },
+  {
+    "id": "H3",
+    "title": "The Napkin Negotiation",
+    "pitch": "You grab the corner of a cloth napkin hanging from Robin's breakfast table. Pull slowly and a spoon slides into view for inspection; tug sharply and the napkin slips free, draping over your face like an exceptionally disappointed ghost."
+  },
+  {
+    "id": "U1",
+    "title": "Bounce Before Breakfast",
+    "pitch": "You jump onto a giant rubber stamp as it bounces between two floating cushions. Land in the middle and it rebounds straight through a suspended breakfast ring; land near the edge and it tips sideways, wearing the ring like a belt."
+  },
+  {
+    "id": "U2",
+    "title": "A Needle's New North",
+    "pitch": "You swat a loose compass needle drifting beside a giant floating mitten. Nudge its blunt end and it swings around to point at your nose; push the sharp end and it turns the mitten instead, making its thumb solemnly point back."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Floating Hiccup",
+    "pitch": "You jump onto a giant lost hot water bottle drifting in low gravity. Land on its belly and its stopper pops out, sending the bottle scooting backward; land on its neck and the belly bulges beneath you, lifting you like a surprised cushion."
+  },
+  {
+    "id": "D1",
+    "title": "Groomed for Dispatch",
+    "pitch": "You walk through an air curtain beneath a machine reading your parcel label. Enter headfirst and the blast slicks your fur toward your tail; back through and it fluffs your cheeks forward, prompting the scanner to pause over your suddenly enormous face."
+  },
+  {
+    "id": "D2",
+    "title": "The Pallet Reception Committee",
+    "pitch": "You jump onto a stack of empty pallets beneath a machine reading your parcel label. Settle on the top and a lift raises you to the loading shelf; hide in a lower gap and it delivers the entire stack, with your ears peeking out."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Whiskers",
+    "pitch": "You grab a loose paper handle on a parcel beneath a machine reading your label. Pull it toward you and a packing arm offers you a handle too; let it fall and the arm folds the parcel's handle flat, leaving yours imaginary."
+  }
+]

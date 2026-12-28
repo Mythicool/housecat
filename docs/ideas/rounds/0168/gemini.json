@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:44:41.076Z",
+  "digest": "3cef8efbf898758ca0d7a6c69a16ba71a19970a7de1ba9c0f16f26e2f6216ea2",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Pure Depot comedy: ride an ever-higher stack or peel STACKABLE for royal forklift etiquette with cheap rigid props, though stacking needs a cap and clear cues so waiting does not look frozen."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Turning the cat into magnetic north or drifting off with the giant needle is dreamy, cheap, and vivid at cat height, though drifting away can hide the empty-compass punchline off-screen."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting RETURN versus loafing into a frozen HOLD portrait marries iconic cat posture with cheap Depot logistics, though staging the cat on the stamp handle while framed on the box is spatially tricky."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Stamping snowy paw constellations or ambushing Robin into checking every coat delivers rich household mischief, though the snowy-hat punchline happens far above cat height while hidden under a coat."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Rolling a giant prism to sweep rainbows or clinging for striped-sock paws is visually delightful, though stable rolling controls and clean rainbow-wrapping shaders on moving paws are costly to fake well."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Rustling to make a packing arm mimic your crinkles versus sitting still for a smoothed paper blanket is charmingly tactile, though clip-free procedural paper deformation around a burrowing cat is fiddly."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting a fly with Robin or watching them keep tapping the glass alone is cheap and readable on a windowsill, though rewarding passivity makes it feel more like a one-off gag than a replayable toy."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Rocking a floating thimble to roll its shadow or perching for a dark grin is poetic, but sitting inside a giant thimble blocks the wall at cat height and faked morphing shadows are fragile and thin."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pulling knit chair corners into floppy ears is relatable household mischief, but leaving it alone yields an ordinary non-event rather than a real second choice and procedural knit deformation is pricey."
+    }
+  ]
+}

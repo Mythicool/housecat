@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:09:48.581Z",
+  "digest": "9221b8303bc646ad10b94156c047061944d62405c1de9bb7e27f13d59a74fdc1",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A clear patch that reveals Robin's huge eye, or a smeared eyebrow, is a funny choice worth trying both ways. Risk: the frost mask must read at cat height and stay cheap at 4K."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Being measured as a flat or an oversized parcel gives loafing a funny, readable result. Risk: the flag result can feel binary, so the arm must react to each pose in a clear way."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A receipt that becomes a bib, or flaps onto Robin's sleeve, is believable and cheap. Risk: paper physics in fan wind can jitter, so the result must be scripted, not simulated."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A reel that patiently winds itself toward a sitting cat is a funny reversal of label logic. Risk: the rope physics cost, and making it clear that sitting causes the reversal."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A cart that rolls out alone and looks stood up is a strong comic beat that is cheap to build. Risk: the hop-off result depends on the cart reading as sad, which needs careful animation."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A drifting spoon that dips your reflection into tea is a dreamy and distinct image. Risk: the reflection costs frame time, and the curl-versus-walk choice gives weak control."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A reluctant dance with Robin's mitt hand is a warm moment. Risk: Robin needs hand animation and dance animation, so the prototype costs more, and the bow result is weak."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Lens magnification is distinct in a world of giant lost things. Risk: a render-to-texture lens is costly, and a button that changes size is hard to read and gives little payoff."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "An eraser that tips or lies flat is simple to build. Risk: a clean stripe versus a bald patch on paper is a weak result that is hard to read, with nothing to try twice."
+    }
+  ]
+}

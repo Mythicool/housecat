@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:48:53.804Z",
+  "digest": "d0f3fdf78ab5caf776e24937d6884912f11d59398b142248536a3bfbcdf33166",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A cheap timing choice gives two clear Robin reactions, and players will want to try both. Risk: the sound must read before the turn, and Robin's double take needs crisp animation to land."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing to obey KEEP FLAT is a pure Depot label joke and doubles as traversal. Risk: the tipped plate's polite bow must look intended, and players must see that loafing is the trigger."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Stillness versus a head push is a strong comic choice, and the wandering pot reads well at cat height. Risk: Robin backing away from a pot could break the believable tone."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The antenna and mustache results are distinct, funny and cheap to build with snap points. Risk: the aim zones between the tips need generous, visible targets, or the outcome feels random."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A pillow that nudges you for its feather gives the Under real charm and a reason to try again. Risk: floating drift physics may feel loose and costly to tune within the frame budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding the slow lid with ears above the rim is a sweet image. Risk: leaping off early only resets the lid, so the choice has one real payoff and little reason to try twice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The limp high five is a lovely gag. Risk: cloth-like finger motion costs a lot procedurally, and the gentle pull's wave toward Robin may not read clearly."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The upside-down silhouette is a mild visual joke. Risk: how TURN TO SCAN relates to rubbing is unclear, and both outcomes are small and hard to read on a roller surface."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "The RING ONCE label obedience fits the Depot. Risk: the double-tap result is a slow reset with an empty tray, so neither choice gives a delightful reward."
+    }
+  ]
+}

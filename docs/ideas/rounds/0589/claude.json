@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:15:16.346Z",
+  "digest": "a31ccb5a65e91d01ecae373036ec5cf54d09d5b93d6b9af19d2f6291da00210f",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Ramp versus landing packed between socks is a funny fork that is easy to read at cat height and cheap to build; the risk is that Robin's discovery reaction needs a strong pose to pay off."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A springy accordion bridge versus a giant hat dropping on you like a roof is distinctive, and it comes with built-in procedural sound; the risk is that fold deformation may cost too much of the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "One swat picks which label the machine obeys, which fits the Depot core, and the ears out of the box is a charming payoff; the risk is that label text is hard to read from cat height without icons."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A tea-string path versus the tag draping your head is a cozy, cheap pendulum toy; the risk is that a rope sim at 60 fps is costly, and a teabag feels less like a giant lost thing."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A paper blanket from the printer is a sweet nap reward; the risk is that the RETURN branch sends you back to the start, which feels like undoing progress instead of a choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin mistaking a loose tuft for you is a good joke; the risk is that Robin must follow the trail and misread the tuft, which makes the AI costly and the result hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Turning the pin gives a clear bridge choice; the risk is that a button parking in a loop rewards the object and not the cat, and a safety pin carries a sharp feel."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A timer holding a page open is believable mischief; the risk is that the payoff happens at Robin's eye level, out of the cat's view, and is too subtle to try twice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A tape loop as a handle is a clever reading of a label; the risk is that 'lifted inside the loop' is spatially confusing, and both outcomes look too much alike to read as a choice."
+    }
+  ]
+}

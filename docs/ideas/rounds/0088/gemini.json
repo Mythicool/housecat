@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:57:06.705Z",
+  "digest": "2afdc179800cba0962b1df3a315df98763722d275cf617c1c476674f59b3981c",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Pranking a literal approach-sensor hatch with a swatted loose label is peak Depot comedy and cheap to build, though the floor sensor and empty welcome need crisp audiovisual cues so the gag lands."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Stealing Robin's sock gives two funny, replayable payoffs—baiting a chase or leaving Robin baffled at the empty pile—though selling Robin's reactions from low cat height via legs and audio is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Flicking a giant drifting key into slow somersaults or clinging on to rise as an indignant keyring is a standout surreal toy, though tuning low-gravity torque and paw-tethering without shelf clipping is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing on a 'HOLD' scale to get boxed in or bailing early to fake it out is charming and cheap, though bailing risks feeling like a plain reset unless the waiting machine reacts clearly at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A 'TWO PASSES' weighbridge rotating a parcel in steps is clean, cheap, and readable at cat height, though it plays like a linear two-step unlock rather than a choice you'd try twice because one pass lacks payoff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Winding a giant dream mouse to ride its slow orbit or let its tail nudge you captures The Under cheaply, though both outcomes feel passive and aimless without a playful destination or escalation."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Rattling a dish-rack tine to warn Robin versus leaping silently onto the counter is grounded and cheap to prototype, though both branches end with Robin spotting you a beat apart, making the contrast too thin."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Digging out a giant buried toy sailboat to tip its deck or set it adrift has strong dream imagery, though deformable sand, tipping physics, and a towering sail hurt 60 fps simplicity, cat-height framing, and payoff."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Peeking ears over a hand mirror versus showing your upside-down face is a cute gag, though real-time reflections strain a 60 fps procedural budget and framing both the mirror and Robin fails at cat height."
+    }
+  ]
+}

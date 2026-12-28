@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Great Plate Parade",
+    "pitch": "You crouch beside the dish rack as Robin slides in a clean plate. Swat its edge and the plates wobble in a tidy domino wave, making Robin freeze mid-reach. Stay hidden instead, and Robin carefully slots in the plate without noticing you."
+  },
+  {
+    "id": "H2",
+    "title": "A Floorboard's Betrayal",
+    "pitch": "You hide around the corner and wait for Robin's slippers to approach. Pounce across the squeaky floorboard and Robin spots you, then tiptoes past with exaggerated care. Step over it instead, and you spring out to find Robin already offering a hand."
+  },
+  {
+    "id": "H3",
+    "title": "The Tape Measure Retreat",
+    "pitch": "You grab the loose end of Robin's tape measure while it lies across the rug. Walk away slowly and the yellow strip follows you like a stiff tail; let go and it zips home, leaving Robin staring at your suddenly empty paws."
+  },
+  {
+    "id": "U1",
+    "title": "A Sail Beneath the Sand",
+    "pitch": "You dig at a toy sailboat buried in a low hill of powdery sand. Uncover its sail first and the boat drifts upward, trailing a sandy veil; clear its hull first and it rolls free, sailing sideways past your whiskers."
+  },
+  {
+    "id": "U2",
+    "title": "Spyglass Surprise",
+    "pitch": "You perch beside an enormous telescoping spyglass and wait for a drifting feather to pass its wide end. Swat the tube closed and the feather pops out beside you; leave it extended and the feather floats through, emerging absurdly far away."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Zipper Crossing",
+    "pitch": "You jump onto the pull of a giant open zipper floating at cat height. Ride it shut and its two sides knit into a narrow bridge beneath you; jump off early and the loose sides drift apart, leaving the pull dangling like a pendant."
+  },
+  {
+    "id": "D1",
+    "title": "The Weighbridge's Second Opinion",
+    "pitch": "You loaf on a weighbridge marked LIGHT and its display flips to HEAVY, sending your platform slowly down until only your ears show above the floor. Hop off and the display returns to LIGHT, raising the empty platform like a tiny stage."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow on Patrol",
+    "pitch": "You swat a direction arrow on the floor until it points toward a waiting conveyor. The conveyor carries your parcel bed past a scanner that stamps a large paw on its side. Point the arrow toward the shelf instead, and a lift parks you among empty boxes."
+  },
+  {
+    "id": "D3",
+    "title": "The Warehouse's Bow Tie",
+    "pitch": "You grab a loose strip from a label maker beside your parcel bed. Pull it across the bed and a robot arm smooths the strip over your back, leaving two ends sticking out like a bow. Drop it early and the arm labels the bed instead."
+  }
+]

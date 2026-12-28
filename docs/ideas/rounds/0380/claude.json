@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:16:05.203Z",
+  "digest": "116fd72dde8e7023444d7c2267d6a9df17b4030127e02e08c927079fe1acf506",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: the pop-up tissue gives a tiny, believable cause and effect, and the hat reveal with Robin is funny. Risk: tissue cloth physics and Robin's reach timing must read clearly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Hook: both choices pay off, because rolling the jack makes a route and curling up gives a calm, regal ride. Risk: the player may not see that the arm can roll unless the pivot is very clear."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the label clearly controls the machine, and the slow scenic loop is a reward instead of a punishment. Risk: a corner of a map is hard to read at cat height, and the scanner salutes need a clear look."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a cat in a grocery bag is classic, and being mistaken for the shopping is charming. Risk: it is unclear how pushing the bag bottom makes the handles flop like ears, which could feel arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: closing the sundial cover makes a clear, cheap stepping stone across a gap. Risk: the slow shadow hand on the open path is pleasant to watch but gives the player little to do."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the tipped colander makes a ramp to the sill, which is a believable household route. Risk: a wobbling reflection on a curved metal surface is expensive to render inside a tight 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: drawing a door that then opens is distinctive and fits a dream logic. Risk: the payoff for leaving a gap, chalky whiskers, is weak, and a cat dragging chalk may need a new action."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: the LOOSE and SNUG labels give a readable choice, and a ribbon train is a pretty image. Risk: a cat wrapped in stretch wrap suggests danger, which conflicts with the no-harm tone."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Hook: the machine obeys a label literally, and the disappointed face on the indicator is a funny touch. Risk: a machine folding a crate around the cat's head looks like harm and needs a full rethink."
+    }
+  ]
+}

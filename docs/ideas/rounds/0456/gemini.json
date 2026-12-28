@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:48:56.987Z",
+  "digest": "353eba39088345a9c062285634160e55c8f3a39933dc61ce7481a85faec14396",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing on FLUFF versus swatting onto FLATTEN pairs iconic cat verbs with cheap, readable label-driven payoffs, though procedural puffing risks looking like plain scaling without tactile cloth and audio cues."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Tugging a giant lost zipper into a closing grin or lint-shedding peel gives surreal Under charm with cheap procedural teeth and synth foley, though framing the grin clearly at cat height is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Kneading Robin's cardigan sleeve versus body delivers a cozy, cat-height choice with warm household fit, though procedural cloth lifting and a waving sleeve hand risk stiff animation or clipping."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Pulling a dangling backing strip left or right nails playful cat mischief with cheap ribbon physics, though making a procedural paper mustache read clearly and tying it to Depot's label rule is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a giant abacus bead on a wire is cheap to prototype and captures The Under's dreamy scale, though the reacting bead above risks leaving cat-height sightlines and the two outcomes feel mechanically thin."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Nudging a rolling pin on the counter keeps the cat's choice at eye level with a sweet dough-sniffing beat, though Robin's procedural hand rolling and jar mustache feel contrived and costly to sell cleanly."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A floor-level pallet jack with a RAISE OR REST label fits Depot cheaply at cat height, but pressing the pedal versus stepping off collapses into a routine on-off toggle rather than a choice you would try twice."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Turning a giant snow globe offers cute miniature gags, but perching on the globe while swatting its base breaks spatial logic and settling snow behind curved glass is hard to read cheaply at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Robin's theatrical umbrella-stand bow is a charming gag, but swatting a tall handle and reading a full-body bow fail cat-height framing while making procedural human balance expensive for a weak second branch."
+    }
+  ]
+}

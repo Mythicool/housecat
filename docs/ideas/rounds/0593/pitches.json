@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cord's Quiet Tenant",
+    "pitch": "You paw a slack lamp cord away from the wall and uncover Robin's missing hair tie curled beneath it. Bat the tie into view and Robin retrieves it; leave it tucked there and Robin searches past your very innocent face."
+  },
+  {
+    "id": "H2",
+    "title": "The Doorstop's Reply",
+    "pitch": "You swat the spring doorstop once and its wobble makes Robin's paper shopping list slide down the door. Swat it again before it settles and the list flutters over your head instead, leaving you wearing tonight's groceries."
+  },
+  {
+    "id": "H3",
+    "title": "The Felt Foot",
+    "pitch": "You hook a loose felt pad from beneath a chair leg. Pull it out and Robin spots a tiny penciled smile underneath; push it back and the chair gives a ridiculous little squeak when Robin sits, apparently laughing at its own secret."
+  },
+  {
+    "id": "U1",
+    "title": "The Top's Lost Horizon",
+    "pitch": "You leap onto a giant wooden top lying on its side and choose which way to push with your paws. Roll it one way and a painted sun rises over its rim; roll it back and a sleepy painted moon appears."
+  },
+  {
+    "id": "U2",
+    "title": "The Lid's Other Room",
+    "pitch": "You jump onto the raised lid of a giant music box and press near either corner. One corner dips to reveal a painted ballroom beneath you; the other reveals its painted kitchen, where a chef appears to be chasing a chicken."
+  },
+  {
+    "id": "U3",
+    "title": "The Cloud in the Colander",
+    "pitch": "You float into a giant colander holding a small cloud and swat its rim. Tip it toward the holes and the cloud escapes as neat little puffs; tip it upright and the cloud stays inside, puffing through every hole like cauliflower."
+  },
+  {
+    "id": "D1",
+    "title": "Inspection by Moonlight",
+    "pitch": "You swat an inspection lamp toward either label on your crate. Under KEEP COOL, a machine slides you beneath a gently spinning fan; under KEEP DRY, it parks you under an umbrella, although the warehouse is perfectly dry."
+  },
+  {
+    "id": "D2",
+    "title": "Dockside Etiquette",
+    "pitch": "You jump onto a dock leveler's two exposed labels. Landing on LOAD raises the platform to a waiting cart, which rolls forward to greet you; landing on UNLOAD lowers it, and the cart politely backs away from your whiskers."
+  },
+  {
+    "id": "D3",
+    "title": "The Label's Little Throne",
+    "pitch": "You grab either dangling label on a warehouse stool and tug it into the scanner's beam. SEAT makes a machine tuck the stool under you; STACK makes it place a second stool beside you, ready for a very short guest."
+  }
+]

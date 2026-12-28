@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan's Paper Audience",
+    "pitch": "You swat a loose shopping list toward Robin's desk fan, choosing whether to leave it flat or fold it over the grille. Flat, it flutters like frantic applause; folded, it sticks out a long paper tongue at Robin."
+  },
+  {
+    "id": "H2",
+    "title": "A Face in the Frost",
+    "pitch": "You press your nose against the frosted window, then choose whether to hold still or rub your cheek sideways. Holding still leaves a tiny clear peephole; rubbing makes a crooked transparent streak, through which Robin sees your enormously squashed face."
+  },
+  {
+    "id": "H3",
+    "title": "The Bathrobe Ceremony",
+    "pitch": "You knead Robin's bathrobe where it hangs from a low hook, choosing the pocket or the dangling belt. The pocket turns inside out like a surprised little mouth; the belt slips free and lands across your back like a sash."
+  },
+  {
+    "id": "U1",
+    "title": "The Slow Blink Bridge",
+    "pitch": "You jump onto one lens of a giant pair of spectacles drifting above a table. Stay on the lens and the frames slowly roll until the other lens faces down; cross the bridge and both lenses bob level, magnifying your paws into ridiculous paddles."
+  },
+  {
+    "id": "U2",
+    "title": "An Eraser's Soft Landing",
+    "pitch": "You swat a giant rubber eraser floating beside an oversized pencil. Push its broad face and it drifts gently into the pencil, making it bow; push one corner and the eraser tumbles end over end, leaving you riding a very slow somersault."
+  },
+  {
+    "id": "U3",
+    "title": "The Feather That Floats You",
+    "pitch": "You grab the quill of a gigantic feather floating beside an open book. Hold near its tip and your weight bends it into a slow hammock; grab the thick end and the feather pivots upright, carrying you past the page like a fuzzy flag."
+  },
+  {
+    "id": "D1",
+    "title": "This End Up the Ramp",
+    "pitch": "You jump onto a parcel at the foot of a van ramp and swat its orientation label. Point the arrow upward and the ramp lifts you into the van; point it downward and the ramp lowers, politely delivering you back to the floor."
+  },
+  {
+    "id": "D2",
+    "title": "The Reel's Short Trip",
+    "pitch": "You grab the loose label on a cord reel and pull it toward either mark on the floor. At the near mark, the reel winds its cord into a neat coil; at the far mark, it unwinds just enough to circle your paws like a tiny fence."
+  },
+  {
+    "id": "D3",
+    "title": "Fragile for a Moment",
+    "pitch": "You loaf on a low packing platform beside two parcel labels, then swat one onto its edge. With FRAGILE facing out, the platform lowers you slowly onto a waiting cushion; with STANDARD showing, it slides you across the floor on the cushion instead."
+  }
+]

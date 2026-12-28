@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cord's Little Bow",
+    "pitch": "You bat the slack lamp cord beneath Robin's chair, choosing which side to pull. One way makes the unplugged lamp's shade nod at Robin; the other turns it toward you, as if the lamp has caught you in the act."
+  },
+  {
+    "id": "H2",
+    "title": "Baseboard Solo",
+    "pitch": "You swat the spring doorstop, then choose whether to hold it down or let it go. Released, it boings and makes Robin's nearby slippers shimmy; held, it stays bent while Robin peers down, waiting for your concert to start."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Puppet Audition",
+    "pitch": "You poke your head into Robin's empty sock, then choose whether to back out or keep walking. Backing out leaves the sock standing like a tiny hat; walking makes Robin wiggle its toe, turning you into the world's least cooperative puppet."
+  },
+  {
+    "id": "U1",
+    "title": "Top of the World, Briefly",
+    "pitch": "You leap onto the rim of a giant wooden top and choose whether to walk with its slow spin or against it. Walk with it and your reflection in its glossy paint sweeps past; walk against it and you appear to march in place."
+  },
+  {
+    "id": "U2",
+    "title": "A Lid Full of Stars",
+    "pitch": "You cling to a giant music box lid and choose whether to climb toward its hinge or its lip. Your weight closes it toward a painted night sky at the hinge, or opens it toward a painted sunrise at the lip."
+  },
+  {
+    "id": "U3",
+    "title": "The Pompom's Pet",
+    "pitch": "You grab a loose strand on a giant floating pompom and choose whether to pull or curl around it. Pulling unravels a soft path behind you; curling makes the pompom slowly turn, displaying you like its favorite fuzzy decoration."
+  },
+  {
+    "id": "D1",
+    "title": "Approved for Cuddling",
+    "pitch": "You step beneath an inspection lamp and choose whether to loaf in its beam or bat its dangling label. The loaf earns you a projected HAND WITH CARE stamp; batting flips the label to TOY, and a soft roller gently rocks you."
+  },
+  {
+    "id": "D2",
+    "title": "This Way Up, Eventually",
+    "pitch": "You bump a labeled dock leveler and choose whether to climb aboard or stay beside it. A label marked LOAD raises the platform with you on it; from the floor, you watch it rise empty and present its edge like a formal handshake."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushioning Department",
+    "pitch": "You jump into a shallow packing tray and choose whether to hide or poke your head above its rim. Hidden, you trigger a label that sends paper curls raining into the tray; visible, you receive one enormous paper bow between your ears."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle's Secret Knock",
+    "pitch": "You jump and grab the bedroom door handle, pulling it down or letting it spring back. Hold it down and the door swings open to reveal Robin folding laundry; release it and the latch clicks, making Robin peek around the door."
+  },
+  {
+    "id": "H2",
+    "title": "The Unpacking Supervisor",
+    "pitch": "You climb into Robin's open suitcase and loaf on either the folded shirts or the empty side. Cover the shirts and Robin gently lifts you out with a shirt stuck to your belly; choose the empty side and Robin packs around you."
+  },
+  {
+    "id": "H3",
+    "title": "Brush Inspection",
+    "pitch": "You swat a silicone pastry brush resting on the kitchen counter, sending it bristles first or handle first into an empty bowl. Bristles first, it fans out like a tiny pink wig; handle first, it stands at a ridiculous angle."
+  },
+  {
+    "id": "U1",
+    "title": "A Breeze in Two Directions",
+    "pitch": "You leap onto a giant paper windmill and swat its sail clockwise or anticlockwise. One way, it blows a floating feather into your face; the other, it sends the feather drifting past your tail, visible against the windmill's bright paper."
+  },
+  {
+    "id": "U2",
+    "title": "Keys With Room to Spare",
+    "pitch": "You land on one end of a giant accordion and walk toward its keys or its bellows. Your weight tips the instrument: the keys dip into a cloud of floating buttons, or the bellows puff them gently around you like oversized bubbles."
+  },
+  {
+    "id": "U3",
+    "title": "The Marble's Slow Escape",
+    "pitch": "You crouch inside a giant lost snow globe and nudge its loose marble toward the glass or the open base. Against the glass it rolls overhead, magnifying your face; through the base it drifts away with a tiny paper tree stuck underneath."
+  },
+  {
+    "id": "D1",
+    "title": "Peanut Postage",
+    "pitch": "You paw a packing peanut onto a box labeled STATIC or one labeled SHAKE. The label directs each box through its matching machine: STATIC leaves the peanut perched on your head; SHAKE sends it bouncing across the lid like a startled bean."
+  },
+  {
+    "id": "D2",
+    "title": "Paddle Preference",
+    "pitch": "You swat a sorting paddle toward a parcel labeled FLAT or one labeled UPRIGHT. The paddle obeys the label it touches, laying the first box neatly on its side or standing the second on end, where its loose flaps resemble enormous ears."
+  },
+  {
+    "id": "D3",
+    "title": "The Banding Department",
+    "pitch": "You jump into a cardboard sleeve labeled LOOSE or one labeled SNUG. A banding machine reads your chosen sleeve and wraps it accordingly: the loose band slips around your middle like a hula hoop, while the snug one hugs the sleeve's edges."
+  }
+]

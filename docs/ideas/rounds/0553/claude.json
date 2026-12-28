@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:56:04.104Z",
+  "digest": "cdc5a2f78e6f20680d6ff283c593c46e206deb18592c2929087a22fa5dc55857",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Sitting proudly on the stolen coaster while Robin searches is pure cat comedy and cheap to build. Risk: Robin's search must stay readable on a cluttered table at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loaf versus paw-down uses cat body language to fool a label-obeying lift, and the bowing scale is charming. Risk: players may mix up label logic and real weight logic."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The pop-up tissue against the nose is a believable, delightful payoff. Risk: Robin's reaction to the half-pulled flag is vague, so the first branch may read as nothing happening."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Bending a chalk fish's path with a smudge is distinctive and cheap with procedural lines. Risk: mapping swat versus rub to a curve or a straight path needs clear, forgiving input."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Riding a giant button like a lazy clock hand is a lovely dream image. Risk: jumping through a drifting hole needs timing, and missed jumps may feel like failure."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Being carried into a waiting box is an irresistible cat reward. Risk: the stop-short branch feels like a dull choice, so players may never try it twice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Waking abacus beads is a whimsical giant-object toy. Risk: the two landing sides give similar results, so the choice is hard to read and weakly distinct."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Blocking Robin's route with an umbrella is plausible mischief. Risk: the inward nudge just removes the event, so the choice has one real outcome and little delight."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Folding a route map to redirect a sorting arm fits the Depot rules. Risk: a printed map is unreadable at cat height, and the cat-as-parcel framing is confusing."
+    }
+  ]
+}

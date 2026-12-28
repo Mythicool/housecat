@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:23:39.194Z",
+  "digest": "fe24b5742e3089b007af4a07ae68bebdde688887727cf80d42fc6c1b4cbfbd1b",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Iconic spring-doorstop timing turns one or two swats into a cheap procedural gag of wearing Robin's groceries, though the re-swat window risks feeling accidental without clear settle cues."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Aiming a lamp beam onto crate labels delivers deadpan Depot comedy with an indoor umbrella and fan in a cheap prototype, though swatting a swinging light onto the intended label can feel finicky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Tipping a giant colander for neat cloud puffs or a cauliflower squeeze makes a vivid, replayable dream toy, though multi-hole cloud overdraw and inside-rim tip controls risk hurting 60 fps readability."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Exposing Robin's hair tie or acting innocent nails believable floor-level cat comedy cheaply, though the leave-it branch relies on inaction that players may miss without clear searching cues."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hopping between floor labels to summon or politely dismiss a cart at whisker height is super readable and cheap to build, though a two-pad lift risks feeling mechanical without lively cart timing and audio."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Tugging dangling tags into a scanner beam fits Depot literalism with a seat for you or a short guest, though threading a tag into a beam risks feeling fiddly and the extra stool is a static payoff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Rolling a giant painted wooden top to raise a sun or sleepy moon is a cozy, cheap procedural dream toy at cat height, though a pure left-right visual flip risks feeling thin after one reversal."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hooking a chair's felt pad promises playful household mischief, but felt pads prevent rather than cause squeaks and a tiny penciled smile beneath a leg is hard to read procedurally at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Tipping a giant music-box lid to peek at a ballroom or kitchen chase is a charming concept, but procedural figurative scenes beneath the lid you stand on break cat-height sightlines and cheap prototyping."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:13:15.729Z",
+  "digest": "245a8ffd4a9b03057d5676ec63328e9d781860cec92ba97b1a868e43db144429",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A forklift politely raises your perch, which delights and invites a second try. Label logic reads instantly. Risk: a machine working next to the cat can feel threatening, and the stacking needs a clear cap."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Cats claim scales, and a display that flickers with each tail twitch is cheap and readable. Risk: both payoffs are mild, and the empty scale being shipped away may read as odd rather than funny."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Pawprints crossing a fresh doormat drift are believable and charming at cat height. Risk: Robin's reaction must read clearly, and the puddle branch feels like a chore rather than a reward."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The cat's own rustle pauses the belt, a playful cause and effect built on existing pounce and settle actions. Risk: stop-start timing may read as lag, and the walk-beside branch is passive."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The tap-drip offer is warm, and both choices reward the player. Risk: Robin performing a routine for a cat strains believability, and full bathroom animation is costly for a small beat."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Dangling inside a rolling keyring like its newest key is a strong dream image. Risk: steering in floaty space is hard to read, and letting go early gives a weak, uncertain payoff."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A fly landing on Robin's nose is a good gag. Risk: the fly is tiny and high above cat height, and Robin chasing it with a cloth suggests harm to the fly."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Seeing your stretched reflection inspect a giant teapot is whimsical. Risk: refraction and reflection effects strain the 60 fps budget, and the interaction is mostly passive viewing."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "A reluctant dance with a compass needle has charm. Risk: the reveal that the boot was turning is confusing, and the consequence is too abstract to read at cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:18:11.938Z",
+  "digest": "ef9101f58b563078f1d4eceafc0a7b9ca7e2aac935f069feb6b3053ead6274c4",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: one cube gives two warm Robin reactions, and the nose-to-nose ending is lovely at cat height. Risk: slippery cube physics and two custom Robin animations could cost more than they seem."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: sitting is a natural cat action, and a scale that believes the label is a clear, funny Depot joke. Risk: the high-shelf result is weaker than the straining arm, so the choices may feel uneven."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: pulling tissues is iconic cat mischief, and Robin stuffing them back is easy to read. Risk: slow versus fast is a choice of degree, and a long tissue chain could strain the frame budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a sock shawl on Robin versus a sock hat on the cat is charming and easy to read. Risk: Robin applauds both results, so the choice has low stakes, and cloth draping may need a cheap fake."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: moving a label onto your own back makes the Depot rule concrete. Risk: a suction cup is a tool, not an existing cat action, so it needs a reframe such as carrying the label in the cat's mouth."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant zipper gives a tactile choice between a walkway and a bounce. Risk: the result of the open zipper is vague, and both outcomes feel more like traversal than like a delightful discovery."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: where the cat lands picks the path, which is cheap and readable. Risk: stepping stones versus a slide is a thin contrast, and the domino image gives little emotional payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: a glittering sand halo is pretty dream imagery. Risk: stream versus halo has no clear meaning to the player, and many floating particles threaten 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a departing-celebrity ride has comic charm. Risk: aiming a light at labels stuck to the cat's own fur is hard to read at cat height, and the setup feels contrived."
+    }
+  ]
+}

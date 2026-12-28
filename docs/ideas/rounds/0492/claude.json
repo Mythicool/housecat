@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:56:23.034Z",
+  "digest": "4dfd97abdf559974dd2caf3c47ffa985604ac25aa033799e85510ed8d49a5b65",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A cat dragging tinsel under a chair while Robin steps over it is funny, believable and easy to read; the risk is the cost of rope physics within the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The cat is routed like a parcel, so the Depot label rule is clear and the prototype is cheap; the risk is that sitting still feels passive and the empty-corner result is weak."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Loafing still to roll a thimble onto its crown gives a strong cat fantasy with simple rigid-body physics; the risk is that jumping out produces almost nothing worth choosing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin lifting a lint strip of cat fur is a charming and believable home moment; the risk is that a procedural fur imprint may not read clearly as a portrait at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The purring-cat stamp on shiny tape is a good fit for label-obeying machines; the risk is that walking forward to lay tape feels like a chore and the two results look alike."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant safety pin badging a mitten, and the mitten waving as it floats away, are good dream images; the risk is that the goal is abstract and the cause of the pin closing is hard to see."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "An upside-down face in a spoon is a sweet small detail; the risk is that reflections are small, costly to render and hard to read from the floor."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Swatting a floating toothbrush to roll or unfold a cloth is a fresh dream image; the risk is that handle and bristle hits are hard to tell apart and cloth simulation is costly."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The literal THIS WAY UP gate is a good Depot joke; the risk is that a gate across the back plus a spinning sign is a confusing result with an unclear cause."
+    }
+  ]
+}

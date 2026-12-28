@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:04:52.062Z",
+  "digest": "1ea7f21ced4f73a585639d4d9f317731484ffdce000a9681a5ef1736d7112b25",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Steering Robin with crumbs feels like real cat scheming, and the stolen warm chair is a great payoff. Risk: Robin's trail-following needs reliable pathing, and nosing crumbs could feel fiddly."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin playing along with the mitt, as a puppet or as clumsy fingers, is warm and worth a second try. Risk: it needs bespoke hand animation, and a mitt beside a book may feel staged."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The link from label to roller to box is the clearest Depot rule, and the wiggling box is charming at floor height. Risk: tagging a moving parcel needs timing, and the GO outcome is plain."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A three-winged or wingless bird is a funny, dreamlike result that is cheap to draw procedurally. Risk: the picture may sit above cat eye level, and both landings send the piece drifting."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The cord click is believable, and Robin holding a puzzle piece in the dark is a good gag. Risk: it is a plain on/off toggle with little reason to try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A sock hanging like a tongue is a strong silly image that fits The Under's giant-lost-things tone. Risk: the two outcomes look alike, and which end does what is hard to predict."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Carts in parcel hats are a nice reveal, and HOLD or RELEASE reads clearly. Risk: dragging a parcel versus carrying a label mixes two verbs, and a half-open door says little."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A winking, somersaulting top has a light charm. Risk: neither swat changes the world, so the choice feels cosmetic, and rim versus tip is hard to aim at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A lamp that grows the cat's shadow a giant tail is a cute idea. Risk: DUST and POLISH map loosely to their effects, so the label rule blurs and the results are hard to read."
+    }
+  ]
+}

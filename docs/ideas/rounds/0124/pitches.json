@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Headline Interruptions",
+    "pitch": "You jump onto Robin’s folding newspaper as she turns a page. Stay put and she learns to fold around you, leaving a cat-shaped gap; hop off and she opens it wide, accidentally hiding her own face behind it."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf Etiquette",
+    "pitch": "You grab the end of Robin’s wool scarf while she winds it up. Tug and she starts offering you an end every time, until she’s wearing a lopsided loop; release it and she coils the scarf neatly out of reach."
+  },
+  {
+    "id": "H3",
+    "title": "The Honking Hanger",
+    "pitch": "You swat an empty plastic clothes hanger on the bedroom floor. Hit the hook and it spins beneath Robin’s reaching hand; press the crossbar instead and the hanger flips upright, making her pause as if it has volunteered."
+  },
+  {
+    "id": "U1",
+    "title": "Cork Current",
+    "pitch": "You jump onto a cork raft drifting beside a giant lost soap dish. Land at one end and the raft tips, spilling a sleeping pile of bubbles into the air; land in the middle and they stay stacked like a wobbling tower."
+  },
+  {
+    "id": "U2",
+    "title": "Snowflake Fold",
+    "pitch": "You grab one point of a giant paper snowflake floating above a lost mitten. Pull it down and the opposite point rises, revealing a little drift of misplaced buttons; let go and the snowflake slowly unfolds across the mitten’s thumb."
+  },
+  {
+    "id": "U3",
+    "title": "The Thimbleberry Bush",
+    "pitch": "You swat a giant lost hairbrush drifting bristles-up in the air. Strike its handle and a cluster of dust bunnies floats free like startled birds; press between the bristles instead and they squeeze together into one enormous, indignant-looking puff."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf Improvement Scheme",
+    "pitch": "You jump onto the lost parcel shelf and nudge a label reading RETURN against the scanner. The shelf begins sending every stray parcel backward, piling them around its feet; leave the label facing inward and it patiently stacks them above your head."
+  },
+  {
+    "id": "D2",
+    "title": "Locker Room Service",
+    "pitch": "You hide in an open parcel locker beneath a label reading DELIVER TO FLOOR. Stay inside and the machine lowers the whole compartment to floor level, presenting you like room service; step out first and it delivers an empty compartment instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Overhelpful Tape Gun",
+    "pitch": "You swat a loose label marked SEAL onto the warehouse tape gun. It learns to tape every passing box twice, wrapping one in a ridiculous paper belt; peel the label off with your paw and the next box gets a single tidy strip."
+  }
+]

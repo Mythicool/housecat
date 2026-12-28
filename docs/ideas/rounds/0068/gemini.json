@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:13:56.040Z",
+  "digest": "bc06f936baab6975b42251ce067e57b8aae3f63178fa70916bf167fb9c883c0c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tactile floor-level slipper gliding offers instant, cheap physics replayability and a great sock-bump gag, though thin hallway targets could let the joke plateau once aim-and-push is mastered."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting bold labels to pick an upright spiral or triple-roll past a stunned scanner nails Depot comedy cheaply, though the passive chute ride risks dragging or disorienting the camera on replays."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hold-to-tow and release-to-coast timing gives dreamy Under traversal a hilarious key-moustache payoff, though procedural ribbon curling could easily tangle or miss the silhouette without heavy faking."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Sticking HEAVY or LIGHT onto your own fur creates crisp hydraulic contrast and a reusable Depot verb, though dragging labels onto fur feels fiddly and the van crate-swap risks muddy framing."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Loafing on a lens versus standing on the bridge turns cat posture into a poetic optical seesaw, though live dual reflections and through-lens framing risk awkward cat-height cameras or 60 fps cost."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Jumping through or curling inside a soft floating yawn is a cheap, charming spring-mesh toy, though an abstract ring offers weak affordances and thin replay value beyond its two shape gags."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting the oscillating fan delivers a relatable desk gag with Robin's solemn fringe or vertical tuft, though the payoff sits high above cat height and relies on tricky procedural hair for a thin toggle."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Combining self-applied time labels with a meow fits Depot's polite absurdity cheaply, though a tiny forward-or-backward clock reads poorly at cat height and leaves the waiting conveyor unresolved."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Turning a dough comma into other punctuation is a whimsical counter pun, though flat dough foreshortens poorly at cat height, stretches household believability, and risks stiff procedural deformation."
+    }
+  ]
+}

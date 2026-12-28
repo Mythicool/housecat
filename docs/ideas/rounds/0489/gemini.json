@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:51:10.704Z",
+  "digest": "f2b374a26c39311d3caf3c06c50cc38312614c95d1a6d4039fb7f602460d6996",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Launching out like a cork versus being playfully chased by a giant funnel is a hilarious, cheap-to-prototype two-way toy, though cramped interior camera framing and wall-push controls risk accidental exits."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Freezing a scale needle with HOLD STILL versus turning paw shifts into a frantic metronome nails Depot's premise on a tiny 60 fps budget, though a flat floor dial may read poorly at cat height unless tilted up."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Seesawing a giant magnet to sculpt paper clips into a crown or untidy tail is a vivid, replayable Under toy, though simulating a readable clip swarm without breaking the 60 fps budget or turning noisy is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Peekaboo paw stretches versus a tail waving through a narrow wardrobe gap delivers irresistible cat-and-Robin comedy, though hiding behind the door risks camera occlusion and fussy procedural pose readability."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Making a parcel roller creep via WALK SLOW versus bobbing along behind a tethered scanner gives Depot sharp physical comedy, though reading the label at cat height and animating the creeping gait and cable add cost."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Wearing a leaf as green hair inside a flowerpot is a cheap, adorable gag, though leaving it off for Robin's watering can feels passive and asymmetric while pot walls can obscure your own silhouette."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Having KEEP TOGETHER make vinyl curtain strips hug you in a squeaky embrace is a witty Depot gag, though the label-free branch is plain and bunching strips risk camera clutter and snagging at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Forcing Robin to use a sock coaster is mildly cute, though knocking things off tables feels generic and the alternate empty-coaster spin is muddled and underwhelming at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Tangling a drifting giant toy train has surreal Under charm, though arbitrary left-versus-right outcomes, awkward midair grabbing, and overhead loops hurt cat-height readability and cheap physics stability."
+    }
+  ]
+}

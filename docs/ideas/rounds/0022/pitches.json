@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Vanishing Inch",
+    "pitch": "You crouch beside Robin's extended tape measure and wait for its metal tip to twitch. Swat it and the tape zips home, leaving Robin holding an empty case; sit still and Robin reels it in slowly, with your paw riding the tip."
+  },
+  {
+    "id": "H2",
+    "title": "Laundry Lookout",
+    "pitch": "You hide in the laundry basket beneath a shirt with one striped sleeve and one spotted sleeve hanging out. Grab the striped sleeve to pull a sock onto your head; grab the spotted sleeve and Robin's trousers stand briefly upright beside you."
+  },
+  {
+    "id": "H3",
+    "title": "The Pencil Escort",
+    "pitch": "You watch Robin set a pencil on the table's edge. Nudge its middle and it rolls into Robin's waiting hand; bat the eraser instead and the pencil pivots, poking a paper note upright like a tiny protest sign."
+  },
+  {
+    "id": "U1",
+    "title": "A Beam to Sit On",
+    "pitch": "You jump onto a flat flashlight floating above a giant rug and swat its switch. The beam reveals a drifting dust bunny as enormous as you; leave it off and the flashlight slowly carries you past the bunny unnoticed."
+  },
+  {
+    "id": "U2",
+    "title": "The Blink Between",
+    "pitch": "You cling to the rim of an old camera's giant shutter and wait for its blades to open. Jump through during the blink and you emerge wearing a floating ring of dust; stay outside and the closing blades neatly comb your whiskers."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Teabag",
+    "pitch": "You grab the tag of a giant teabag drifting above a saucer. Pull it downward and the bag rises, spilling a cloud of tea leaves around you; let go and the tag floats up while the bag settles like a sleepy brown blimp."
+  },
+  {
+    "id": "D1",
+    "title": "Return to Sender, Apparently",
+    "pitch": "You jump onto the returns counter and swat one of two labels onto your fur. A label reading RETURN TO SENDER sends you gently back to the counter; KEEP DRY summons a machine that parks an enormous empty umbrella over you."
+  },
+  {
+    "id": "D2",
+    "title": "The Upright Passenger",
+    "pitch": "You hop onto a hand truck and grab either the THIS SIDE UP label or the LAY FLAT label. The truck tilts you upright for a stately ride, or lowers you onto your back and rolls you past the night watch camera."
+  },
+  {
+    "id": "D3",
+    "title": "Aisle of One",
+    "pitch": "You hide behind a parcel locker and wait for its scanner to sweep past. Jump out wearing a HOLD label and the locker opens a cubby for you; swat the label away and it politely offers the cubby to your shadow instead."
+  }
+]

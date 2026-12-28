@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:35:39.801Z",
+  "digest": "53bdc828b219442b4f6fc2799dbf81faea6b994203cfc8072e22381dd227556a",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Chase or let go is a real cat choice, and both outcomes are funny and easy to read at floor level; risk: the slide under the fridge needs tuned physics so it never looks random."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The label choice makes the Depot rule concrete, and the honk-in-the-face outcome invites a second try; risk: placing a label on a small bulb or bell needs generous snap zones."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A speed-based pass through the wand gives two charming outcomes, and the big-whisker bubble is a great image; risk: the quick-versus-pause timing is subtle, and bubble refraction can cost frame time."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The literal machine that wraps the whole tray is a clear joke about labels; risk: many peanut particles can strain 60 fps, and scattering them into the carton may feel fiddly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Cats really do open doors this way, and revealing Robin is a warm reward; risk: the hang-still outcome with a reflection is weak, and the hinge and hang physics cost more than they seem."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A seesaw domino that becomes a bridge is a cheap, readable choice with a useful result; risk: the reflection-in-a-spot outcome is a small payoff, so players may try only the bridge."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A brief lift from the spinning blades is a delightful dream moment; risk: players can't easily read which way the spin goes at cat height, so the outcome may feel arbitrary."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The stage-star framing fits the label-obeying Depot well; risk: standing still or stepping away is a passive choice with little agency, so few players will try it twice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Robin looking down at the slipper tap is a nice beat; risk: a whisker mustache is hard to read at cat scale, and carrying a brush by its handle feels awkward for a cat."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:34:44.698Z",
+  "digest": "0c1c594fe65b5a4eecd74338365539dddf66725f245de6ea25446c9f187fcdab",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A rustling bag tunnel that walks with you, or a crinkly nest, is pure cat and cheap to build. Risk: the camera and readability inside the bag at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Pulling wrap into a shiny bridge shows the label-obeying machine clearly, and the skirt payoff is funny. Risk: stretch-wrap visuals and collision may need fiddly tuning."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A scarf pulled into a bridge, which Robin later finds as a hammock, is believable and charming. Risk: cloth simulation could strain the 60 fps budget and feel floaty."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pressing a snowflake arm into a ramp, with the other arms rising like eyebrows, reads well and suits procedural paper. Risk: the drift choice may feel like a weak non-choice."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A ringing timer that makes Robin find you by an empty plate is great comic timing. Risk: the silent option is dull, and Robin's reaction logic adds cost."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Being lifted in a tote framed by a handle loop is a cute label gag. Risk: the cat is passive, and scooping up a tail's shadow is hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Puffed cheeks in a fan-filled locker is a strong visual joke. Risk: the conveyor consequences are mild, and the two choices feel only loosely connected."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A grinning squashed cushion is a delightful payoff. Risk: the hairpin action takes several steps and is hard to read from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Standing on a sundial's shadow is a distinctive dream idea. Risk: a shadow as a solid platform is abstract and hard to read, so it needs a rethink."
+    }
+  ]
+}

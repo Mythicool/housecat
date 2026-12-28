@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:24:10.916Z",
+  "digest": "1d7ef7923ab0daedcd0fa09d11705b8de8015bd9903f29dd0a3b7bd2c61cac77",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Cat-in-bag is instantly lovable, and both pushes give clear, physical results at cat height. Risk: the sliding bag needs tuned friction so it doesn't feel floaty or stuck."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A RETURN label that sends a lone boot backward fits label logic and reads at a glance. Risk: the cat mostly watches, so the choice can feel distant from its own body."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Uncovering or burying the remote is believable mischief with a funny reveal. Risk: cloth draping costs frame time, and 'square teeth' may not read without a strong silhouette."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Riding the turntable with a ROTATE label is a charming beat with combed-fur payoff. Risk: a stretch-wrap machine near a cat can read as danger, so the safe outcome must be obvious."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant turning snowflake sells the dream scale well. Risk: it slides toward standard timed platforming, where a missed jump feels like failure."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Leaping through a giant button hole is a strong cat-scale image. Risk: the thread outcome is vague, so the two choices may not feel different."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Labels opening locker doors fits the Depot's rules cleanly. Risk: the high-shelf outcome is unclear and gives the cat little to enjoy."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A wool collar on Robin's slipper is a sweet visual gag. Risk: scarf physics is costly, and the curtain outcome is hard to read from floor height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A tilting sundial is a poetic idea. Risk: a growing or shrinking shadow is subtle, gives little payoff, and is unlikely to tempt a second try."
+    }
+  ]
+}

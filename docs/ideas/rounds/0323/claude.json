@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:11:38.558Z",
+  "digest": "1f6abe3f2fc9d0ef473bd8ef877e3b6153b336e57cfec7256c1cbf65ff729ffa",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Being sorted as a parcel is the Depot's label logic made personal and funny, and you'd try both chutes; risk: chute ride camera and control could feel like losing agency."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Boinging doorstop is pure believable cat mischief, sound-led and readable, with a nice tap-vs-bat escalation; risk: the escape payoff needs Robin's attention model to read clearly."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Lamp click and Robin peering over the book is a cozy, legible cause and effect at cat height; risk: binary outcome and a lighting swap that may strain the frame budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "RAISE vs LOWER labels give a cheap, instantly readable choice, and the astonished carton faces add charm; risk: it may feel like a plain elevator after one ride."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Giant cat shadow versus letters across your fur is a lovely visual reward; risk: no lasting consequence beyond the image, and dynamic projection may cost frame time."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Point vs rim landing on a giant top is a distinct, physical dream toy; risk: low-gravity rolling physics needs tuning and can disorient at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A lagging reflection balancing the lid is poetic and dreamlike; risk: the rule is hard to read, and real-time reflections are costly at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A cleared nose peephole is a cute detail; risk: squeegee pushing is a stretch for a believable cat, and the puddle for Robin is a weak payoff."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Fist vs waving hand is a whimsical image; risk: grabbing a thumb is not a natural cat action, and riding the open mitt has an unclear goal and control."
+    }
+  ]
+}

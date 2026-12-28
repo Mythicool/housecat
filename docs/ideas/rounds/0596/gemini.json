@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:29:31.003Z",
+  "digest": "b3be4890c5dd1c45059a49acc7003e0ef15fba5b855d6e886ede1f1be7ba8f01",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting packing peanuts as live ballast to dip under a shelf or loafing upward to greet a baffled printer is a standout Depot toy, though peanut physics must stay capped and crisp at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Using cat body weight along a giant pinwheel blade to dial rotation speed makes a tactile, cheap Under toy, though camera framing must keep both cat footing and the button below legible."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Tucking into a tape core to roll and peeking out to trigger a whisker-height ramp delivers cozy Depot stop-and-go play, though interior camera framing and early-stop payoffs need care."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Stretching a floating accordion into a striped musical bridge fits procedural sound and Under atmosphere cheaply, though loafing to keep it folded risks feeling passive without a clear height payoff."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tipping a suitcase lid into a privacy fort or swatting it down to leave a conspicuous tail nails believable Robin comedy cheaply, though an upright lid can block cat-height sightlines to Robin."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Tugging an apron tie for a pocket peek or snapping it back to tap Robin's elbow has cheeky mischief, though Robin's elbow sits awkwardly high for cat sightlines and cloth physics can get janky."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant inverted umbrella past a lost marble has dreamy Under charm, though handle-to-canopy physics read awkwardly and letting go strands the cat with little interactive payoff."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Swatting a chute paddle to pivot under a PICTURE SIDE UP label fits the Depot premise, though turning in place between camera and mirror is a shallow toggle with extra mirror rendering cost."
+    },
+    {
+      "id": "H1",
+      "score": 3,
+      "reason": "Hanging from a door handle to startle Robin mid-brush is classic cat mischief, but live distorted mirrors and expressive human faces blow the procedural 60 fps budget and read poorly at cat height."
+    }
+  ]
+}

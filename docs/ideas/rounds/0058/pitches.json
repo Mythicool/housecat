@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Mirror at the Bedroom Door",
+    "pitch": "You swat a little hand mirror across the bedroom floor, angling it beneath the partly open door. Robin sees your reflected ears and greets the mirror. Push it toward the loose robe instead, and its reflection sends Robin looking inside the sleeve."
+  },
+  {
+    "id": "H2",
+    "title": "The Rack's Resident Instructor",
+    "pitch": "You swat a spoon in the dish rack whenever Robin dries a plate. Robin starts tapping the spoon back before putting each plate away, making the rack wobble like an orchestra. Stay loafed instead, and the dishes go away quietly."
+  },
+  {
+    "id": "H3",
+    "title": "Trivet Territory",
+    "pitch": "You jump onto a silicone trivet on the kitchen floor and it clings briefly to your belly when you stand. Robin laughs at your accidental armor. Swat the trivet onto its edge instead, and it rolls away before flopping flat."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse With a Following",
+    "pitch": "You swat a giant wind-up mouse's key, setting its feet pattering against empty air. Grab its tail and it tows you through a slow loop past a floating pillow. Let go instead, and the mouse marches upside down across the ceiling."
+  },
+  {
+    "id": "U2",
+    "title": "The Sandbank Admiral",
+    "pitch": "You dig at a buried toy sailboat until its enormous sail emerges from the sand. Jump aboard and your weight tips the boat into a slow glide, leaving a cat-shaped trench. Keep digging instead, and the freed boat floats away without its captain."
+  },
+  {
+    "id": "U3",
+    "title": "A Comb for the Clouds",
+    "pitch": "You jump onto a giant floating hairbrush and grab a bristle as it slowly turns. Stay aboard and the bristles comb a passing cloud into neat stripes. Leap off early instead, and the cloud slips free wearing one enormous cowlick."
+  },
+  {
+    "id": "D1",
+    "title": "Tare Today, Gone Tomorrow",
+    "pitch": "You loaf on a shipping scale labeled ZERO BEFORE PACKING. When the display settles, the machine treats you as its new zero and stamps an empty box HEAVY. Jump off first instead, and it stamps your departing shadow WEIGHT UNKNOWN."
+  },
+  {
+    "id": "D2",
+    "title": "Bridge Etiquette",
+    "pitch": "You cross a weighbridge marked ONE PARCEL AT A TIME and pause halfway. Its gate learns to wait for your tail, then holds everyone up for a dangling packing ribbon. Dash across instead, and the gate closes promptly behind you."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Printer's Apprentice",
+    "pitch": "You swat a dangling label from a printer marked APPLY TO NEAREST PARCEL. The machine copies you, flicking labels onto passing boxes until one wears a paper mustache. Leave the strip alone instead, and the printer labels each box neatly on top."
+  }
+]

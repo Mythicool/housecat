@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:34:12.619Z",
+  "digest": "a1b554c039ea3ebc1d59ba066950521249e7c8c739e9170199732791594bc8c4",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: Robin traces a cat-shaped curve around you, which is warm, funny and readable at floor height. Risk: Robin's hand animation and tape retraction need careful timing to read clearly."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: labeling yourself PRIORITY and riding the belt is the clearest 'machines obey labels' moment. Risk: the tray branch gives the cat little to enjoy, so it may feel like the wrong choice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: your giant shadow creeping up the wall fits the dream scale and is cheap as a projected sprite. Risk: a flashlight tumbling after you in the dark may read as menacing instead of playful."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: the curtain pop and the bottom-first tip are cheap, believable slapstick with a cat-sized prop. Risk: both outcomes are short gags with little lasting change, so a second try may feel thin."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: upward snow and a village sailing past your face make a strong dream image. Risk: drawing a world inside the globe plus particles could strain the 60 fps budget and blur readability."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: mailing yourself home, or being offered an empty box, is pure cat logic. Risk: sliding back to the starting mat can feel like a reset or quiet failure instead of a reward."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a pallet jack lifting you to counter height gives the label idea a useful payoff. Risk: 'parks beside its own handle' is hard to picture and reads as a bug rather than a joke."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a slow toothy halo and parted fluff give a gentle floating moment. Risk: neither outcome changes much at cat height, so the choice feels abstract and easy to forget."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Hook: a rolling pin that bounces back is a natural toy loop. Risk: the rug branch just stops dead, which is an anticlimax with no reaction from Robin or the room."
+    }
+  ]
+}

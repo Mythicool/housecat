@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:51:45.868Z",
+  "digest": "2154cb820e07f9d520872025080025e838495b5ea192ab2f7235681ac259fbdc",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Wearing a rainbow as striped fur is a gift you'd tip twice, and the effect fakes cheaply with a projected gradient; risk: the upright outcome on a distant wall reads weakly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Choosing middle or edge flips who peeks at whom, true cat mischief with Robin's reaction as the payoff; risk: the paper flop and Robin's face animation need careful, cheap hinged-plane staging."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a label to steer your own ride makes the depot rule clear and funny, and the tail poking out lands; risk: the FOUND path is a plain conveyor and may feel like the obvious, flat choice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Weight placement on a raft is tactile, and a snail captain rising behind you is lovely; risk: both choices reveal the same snail, so the difference is timing, and float physics must stay simple."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Ears on a paper mound versus a paper cape are two charming outfits from one wait-or-jump choice; risk: billowing crumpled paper as particles or cloth could strain the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A turntable that obeys labels is the cheapest prototype here, and the backside gag is cheeky; risk: an empty service window has no witness, so the joke lacks a reaction to land on."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Holding still to fool a fly onto a reflected nose rewards patience; risk: real-time reflections cost frame time, and a two-nosed reflection is hard to read from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Dappled star spots settling on the cat look pretty; risk: it repeats U1's light-on-fur idea with less contrast between its two outcomes, so the choice feels thin."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Muffling a buzzing phone is believable and a nice audio toy; risk: a slow phone creep against your flank is too subtle to read and gives little reason to try it twice."
+    }
+  ]
+}

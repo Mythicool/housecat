@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:31:14.278Z",
+  "digest": "0069d4ea70576e872ee837c141af2f9519447bc4124da40fa6adba21840d18d3",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting a pallet jack's label to swap lowering for a shelf-height lift nails The Depot with cheap rigid motion, though the reveal affordance and shelf payoff must read clearly."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Coaxing a ribbon nest or getting scanned as a labeled parcel is peak Depot comedy, though distinguishing slow pulls from yanks and keeping the scanner icon in cat-height view risk friction."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing a silent umbrella-ear disguise or meowing for Robin's nose bump nails cozy mischief with existing actions, though stand walls and the draped fabric risk occluding the cat-height camera."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Making a warehouse gate wait or a stanchion swivel into a tiny cat lane turns lazy loafing into dry Depot comedy on cheap rigid parts, though subtle on-versus-beside zones and slow waits could drag."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Landing on a folded towel's edge for a paw-burial or center for a Robin laundry-sling ride is irresistible cat comedy, though procedural cloth folding, sling rigging, and tight jump zones risk budget creep."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Counterweighted low-gravity abacus beads deliver instant Under scale on ultra-cheap rail physics, though swapping identical beads risks symmetric ping-pong unless each rise reveals a distinct sightline."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Tipping a giant snow globe from gentle drift into an upside-down blizzard is a cute toy, though transparent glass and dense particles strain procedural 60 fps readability while soft-versus-hard shoves feel familiar."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Rolling flour into a crooked moustache on Robin's apron is a fun kitchen gag, though the bounce-back stamp feels contrived, reads poorly at cat height, and leaves the gentle paw-stripe branch underwhelming."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Tugging a giant floating teabag hints at surreal Under whimsy, though the gentle drift lacks payoff, the cup-to-paws brown cloud feels spatially muddled, and tethered fluid effects cost too much for a murky visual."
+    }
+  ]
+}

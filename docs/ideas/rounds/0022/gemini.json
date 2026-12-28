@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:28:59.708Z",
+  "digest": "d446f5f84906e34fc965030398e9bdd7b5a0c83deb6d22b81fd50b856e7cd9d4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Classic cat-vs-tape-measure tension pits impulsive snap-back mischief against a cozy paw-ride to Robin, though keeping the wait-and-ride path active without making the snap look painful is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Literal shipping-label comedy lets you pick a stately upright dolly ride or a stealthy belly-up roll past a camera, though procedural back-lying poses and non-threatening camera cues need careful tuning."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a floating flashlight turns light versus darkness into a tactile reveal-or-sneak encounter with a giant dust bunny, though the lights-off path needs clear cues and the fuzzy bunny must stay cheap at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Tricking a literal parcel scanner into giving a cozy cubby to either you or your shadow is a witty replayable gag, though making the shadow payoff read clearly at cat height without looking buggy is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A grounded tabletop choice between rolling a pencil to Robin or popping up a tiny protest note is cheap and charming, though distinguishing middle nudges from eraser bats on a skinny prop risks finicky physics."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Summoning a giant umbrella machine with KEEP DRY is a strong Depot gag, though RETURN TO SENDER looping to the same counter feels flat and text-heavy labels are harder to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "An inverted floating teabag creates a dreamy tactile pulley toy, though pulling and letting go collapse into one continuous fidget rather than two choices and falling tea-leaf particles risk 60 fps clutter."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Timing a jump through a giant shutter for a dust ring versus staying for combed whiskers fits the dream theme, though closing blades look hazardous for a no-harm game and combed whiskers barely read on a small cat."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Pulling striped or spotted sleeves for a head-sock or upright trousers feels silly, but magical trousers break household realism, the choice is untelegraphed guesswork, and procedural cloth is costly at 60 fps."
+    }
+  ]
+}

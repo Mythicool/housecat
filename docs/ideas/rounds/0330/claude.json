@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:26:13.076Z",
+  "digest": "3e9f3cc5e74c8acd9a8cb391d35fb3580f542b0dc419ddb189317d49727c381d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Waiting to help versus pouncing early is a clear, repeatable choice that reads well at floor level. Risk: Robin's salute may feel staged, and the patient path may feel slower than the pounce."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Becoming the missing horizon or a framed portrait is a lovely self-in-the-picture payoff. Risk: tab versus hollow edge must read instantly from cat height, or the choice feels random."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Rolling the rug into a cat-sized tunnel gives a playable reward. Risk: procedural rug winding and rolling may cost too much in a 60 fps budget, and the tip versus side target is small."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin playing along with a 'living' plant is warm and cheap to build. Risk: bowing to a houseplant strains believable mischief, and both outcomes are the same joke with a different timing."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Riding a pallet jack because of a label fits the Depot rule well. Risk: both labels end at the same box, so FAR seems cosmetic and players may not try it again."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Rising on a page or folding into a paper taco is a vivid dream image. Risk: the thesaurus has no link to the action, and the ceiling ride may be hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Spotlighting Robin's slippers is a charming kindness. Risk: the cause and effect is unclear; the light above is out of cat view, and the no-tug path gives a better payoff than the tug."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A spotlight on your retreating tail is a good gag. Risk: the consequence is only lighting, so it is weak as play and gives little reason to try it a second time."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Flipping a label to change how a door treats you fits the Depot rule. Risk: both outcomes are a door that opens, so the difference is too subtle to read or enjoy."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Mirror, Mirror, Under There",
+    "pitch": "You swat a little hand mirror lying face up, tipping it toward the ceiling. A bright patch lands on Robin’s forehead, and Robin looks cross-eyed trying to see it. Leave the mirror alone and the patch stays on your paws."
+  },
+  {
+    "id": "H2",
+    "title": "The Rack’s Reluctant Soloist",
+    "pitch": "You reach the dish rack as Robin’s hand pauses beside a spoon. Swat the spoon and it rattles against the plates, making Robin conduct its last wobble. Sit perfectly still instead, and Robin lifts it out before it can perform."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Drawer Observer",
+    "pitch": "You jump into Robin’s open sock drawer and loaf perfectly still. Robin slides it almost shut, then spots your ears above the socks and leaves it open. Pop up early instead, and Robin offers you a sock to inspect."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse on the Moon",
+    "pitch": "You grab the key of a giant wind-up mouse and hang on as it turns. Release quickly and the mouse waddles beneath you, carrying you across a small gap. Hold on longer and you drift upward while it marches in place."
+  },
+  {
+    "id": "U2",
+    "title": "The Harbor in a Heap",
+    "pitch": "You dig around a toy sailboat buried in a mound of lost buttons. Free its bow and it floats nose-first through the buttons, wearing one like a monocle. Dig out its stern instead and it drifts backward, collecting a button necklace."
+  },
+  {
+    "id": "U3",
+    "title": "The Buttonhole Horizon",
+    "pitch": "You jump onto a giant lost cardigan button drifting beside its matching buttonhole. Stay perfectly still and the button slips through, carrying you into a soft fabric hollow. Swat the edge instead and it spins you slowly around the opening."
+  },
+  {
+    "id": "D1",
+    "title": "One Cat, Two Labels",
+    "pitch": "You loaf on a shipping scale beneath a label reading “Round Up.” Stay still and the machine wraps a paper ring around you. Shift your paws before it finishes and the scale prints “Round Down,” then folds the ring into a paper hat."
+  },
+  {
+    "id": "D2",
+    "title": "Bridge of Official Pauses",
+    "pitch": "You walk onto a short weighbridge marked “Hold for Balance.” Freeze in the middle and its rails rise evenly, framing you like a portrait. Step to one side and the rails tilt; a waiting parcel slides over to admire you."
+  },
+  {
+    "id": "D3",
+    "title": "The Envelope Ambassador",
+    "pitch": "You meow beside a label dispenser marked “Return to Sender.” It peels off a label and sticks it to an empty envelope, which rolls toward you on tiny conveyor wheels. Stay silent instead, and the envelope rolls away wearing the label backward."
+  }
+]

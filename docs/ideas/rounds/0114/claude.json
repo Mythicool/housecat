@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:49:49.815Z",
+  "digest": "56e996be7ca92dfe15f6501f188287712b6b9981b74770461de8e51e19b60f8d",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "The cat writes the label that the machine obeys, which is the Depot's purest hook, and roof versus perch is easy to read. Risk: the player must see which carton face will be stamped before jumping."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing a landing end to frame your face or draw a giant moustache is a gag worth trying twice, and a line mask is cheap. Risk: the eraser drag direction must be clear before landing."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A perspective trick where a narrow wipe makes a gnome-hat squirrel is charming and believable. Risk: the sill-height view and the frost-wipe shader must line up exactly, or the joke fails."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Release-or-hold on a springy whisk feels like a slingshot, and both results are funny. Risk: tuning the spring physics and the flick aim could cost more than the prototype budget allows."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "An orbiting box moon and a box that parks over the cat suit cats and labels well. Risk: holding the cord to steer the box onto the cat is a weak cause-and-effect link."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin finding only a tail is warm, believable household comedy. Risk: the flat-mat loaf result is a dull alternative, so the second try gives little reward."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A lettuce passenger circling in a spinner reads well at cat height and is cheap. Risk: the leaf-hat payoff repeats the hat motif used elsewhere, so it feels less distinct."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant zipper slider is a fresh dream image. Risk: a 'fancy fork' made of open zipper halves will not read, so the open choice seems arbitrary."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A paper nest from the shredder is cozy. Risk: a cat near a shredder suggests harm, and pulling a sack back to get a folded hat has no clear logic."
+    }
+  ]
+}

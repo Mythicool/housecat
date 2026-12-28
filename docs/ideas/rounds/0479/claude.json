@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:30:30.640Z",
+  "digest": "d5e902abcfce1ad036b4011179c36acb468fa2d25a847ce8a55f6d82052fbb19",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hide-and-seek with a cat-shaped curtain tent is instantly readable and funny both ways; risk is Robin's search needing believable pacing without bespoke AI cost."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Labeling yourself as a parcel is the purest Depot idea and cheap on a short conveyor; risk is that two fixed destinations feel thin after the first laugh."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A solid flashlight beam as a low-gravity ramp is dreamlike and distinctive; risk is the ceiling-shadow branch reading as a missed jump, not a reward."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Leading Robin by a tape-measure strip, then snapping it away, is a great tease; risk is tape physics plus a crawling human animation straining the budget."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Peeling a label to override a machine shows the Depot rule clearly at cat height; risk is that the fork lift payoff feels small beside the ride."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Rolling pin as bridge or as a toss to Robin offers a fair fork; risk is the bridge reading as a puzzle gate and the baton beat landing weakly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The snow globe blizzard is a charming visible choice; risk is the payoff staying small inside glass, plus fiddly rolling control from on top."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "FLAT versus ROUND sleeve shapes make a good sight gag; risk is the cat vanishing inside and rollers pressing a cat reading as uncomfortable."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The pillowcase bonnet is a sweet image; risk is soft cloth simulation at 60 fps and a vague tunnel goal that needs a rethink."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumbs Under Cross-Examination",
+    "pitch": "You follow a crumb trail and swat the last crumb beneath Robin’s napkin. Robin lifts it to investigate, revealing your guilty face. Leave the crumb alone instead, and Robin wipes the trail away while you supervise from the table edge."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord Behind the Curtain",
+    "pitch": "You bat a loose lamp cord beside the curtain, making the fabric twitch. Robin peeks behind it and finds you staring back. Ignore the cord and hide behind the curtain instead, and your paws stick out beneath Robin’s searching gaze."
+  },
+  {
+    "id": "H3",
+    "title": "The Uncooperative Oven Mitt",
+    "pitch": "You grab an oven mitt by its hanging loop and tug it off its hook. It lands thumb-up like a hand asking a question. Leave it hanging and jump onto the chair instead; Robin puts it on and waves at you."
+  },
+  {
+    "id": "U1",
+    "title": "A Piece of Somewhere Else",
+    "pitch": "You jump onto a giant jigsaw piece floating beside two unfinished pictures. Push off toward the seascape and the piece settles in as a ridiculous square cloud. Push toward the orchard instead, and it becomes a blue patch among the apples."
+  },
+  {
+    "id": "U2",
+    "title": "The Top Takes Its Time",
+    "pitch": "You swat a giant wooden top near its painted tip, sending it lazily spinning through low gravity. Hop onto its broad end for a slow, wobbling ride, or stay on the ground and watch it bow repeatedly to a gigantic boot."
+  },
+  {
+    "id": "U3",
+    "title": "The Wandering Zipper Pull",
+    "pitch": "You grab the ring of an enormous zipper pull drifting beside a closed suitcase. Pull upward and the teeth part, releasing a floating procession of giant socks. Let go instead, and the pull drifts down, zipping one sock neatly inside."
+  },
+  {
+    "id": "D1",
+    "title": "This Side Eventually Up",
+    "pitch": "You sit on either end of a low platform beneath an automatic loading door. An UP arrow lights beside you, and the door raises that end first, tilting your ride. Choose the other end and the door tips you the opposite way."
+  },
+  {
+    "id": "D2",
+    "title": "The Lamp Finds a Feature",
+    "pitch": "You crouch beneath an inspection lamp and choose which paw to place on a LEFT or RIGHT label. The lamp projects an enormous outline of that paw onto the wall, then frames it like a portrait. Swap paws to replace the portrait."
+  },
+  {
+    "id": "D3",
+    "title": "Do Not Stack",
+    "pitch": "You jump onto a low platform beside a DO NOT STACK label. A padded tray begins descending while a visible countdown empties; swat the label to stop it, or wait and ride gently upward through its open roof as it folds flat."
+  }
+]

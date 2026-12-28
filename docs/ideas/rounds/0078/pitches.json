@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "A Winter Coat's Second Weather",
+    "pitch": "You swat fresh snow from Robin's coat onto a boot, making a tiny white hill. If you leave it there, Robin later finds a damp paw print on the floor; swat it into the plant pot instead, and a leaf bows under its snowy hat."
+  },
+  {
+    "id": "H2",
+    "title": "The Fly's Indoor Chauffeur",
+    "pitch": "You chatter at a fly on the window, and Robin opens the curtain wider; sunlight reveals the fly perched on your own reflection's nose. If you swat the glass instead, the fly lifts off and settles on Robin's nose, earning an equally surprised stare."
+  },
+  {
+    "id": "H3",
+    "title": "A Note Kept Warm",
+    "pitch": "You loaf on a sticky note left on the sofa. When you get up, it clings to your fur until Robin spots their reminder walking away. If you swat the note under Robin's hand instead, they read it and scratch your chin."
+  },
+  {
+    "id": "U1",
+    "title": "North Takes a Nap",
+    "pitch": "You jump onto a loose compass needle floating beside its giant case. Land near one end to tilt it toward a floating crumb, or the other to reach a drifting tuft. Either way, jump straight back to the case as the needle slowly spins like a confused weathervane."
+  },
+  {
+    "id": "U2",
+    "title": "The Rainbow Has Knees",
+    "pitch": "You push a glass prism across a giant tabletop, bending its rainbow onto an enormous abandoned doll. Aim for its face and it gains a spectacular moustache; aim lower and its knees wear bright socks. You can change the outfit with another gentle swat."
+  },
+  {
+    "id": "U3",
+    "title": "The Coin That Can't Decide",
+    "pitch": "You leap onto a huge coin balanced on its edge in low gravity. Cling to the head side and it tips toward a soft floating feather; cling to the tail side and it tips toward a dangling thread. Jump off anytime and watch the coin wobble indecisively."
+  },
+  {
+    "id": "D1",
+    "title": "Stacked for Inspection",
+    "pitch": "You climb a stack of empty pallets and swat either of two hanging labels. Choose INSPECT and a scanner shines a square around you; choose SHELVE and a small lift raises your pallet one shelf. Both machines display a cat-shaped parcel icon."
+  },
+  {
+    "id": "D2",
+    "title": "The Paper's Evening Shift",
+    "pitch": "You hide in crumpled packing paper beneath a label reader. Tug the RETURN label and a conveyor slowly brings your rustling bundle back to its start; tug HOLD and it parks beneath a lamp, where your ears cast two enormous, unmistakably feline shadows."
+  },
+  {
+    "id": "D3",
+    "title": "A Box for One Whisker",
+    "pitch": "You poke your paw into an empty packing-tape dispenser and pull one of two loose labels onto its roller. A GIFT label makes the machine wrap a ribbon around the dispenser; a MAIL label makes it print a postage mark on your paw."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:46:57.626Z",
+  "digest": "2a7769cc47663bb4285fc93ff4ace7f645a7f0bac06d57a12de23cbd4c5b04de",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Sticking SPIN onto the chute or your own fur brilliantly turns the cat into a parcel on a cheap rig, though fur-sticking needs an intentional trigger and capped spin speed so the camera stays comfortable."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Peeling EXPRESS off to trade a brisk ramp lift for a polite reversing van delivers two hilarious, cheap-to-build gags, though the backing van must feel unmistakably cozy at cat height rather than threatening."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Parking slippers neatly or stranding Robin in one slipper and one sock is peak paw-level comedy that prototypes cheaply, though the tidy choice feels much quieter unless Robin visibly rewards it."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hopping between giant lenses and the bridge to warp a portrait's eyes into huge or suspicious extremes is a surreal, cheap-to-fake toy, but framing both the cat and eyes legibly at cat height is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Posing in a clear address pouch for a cart pickup or swatting it empty for a delivered cushion is charming and cheap, though an empty scan spawning a cushion feels less logically crisp than D's other label rules."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting a sticky note onto a fan guard creates a funny, buzzy, dirt-cheap kinetic toy, but batting it to the floor is generic and Robin's raised eyebrow happens too high above cat height to read cleanly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Winding a ribbon around a giant lampshade or lifting its rim into a warm wink is a lovely dream image, but reverse orbiting slipping beneath the shade feels unintuitive and procedural ribbon physics are fussy."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Contrasting a corner loaf somersault with a middle pounce that nudges a sleeping mask uses great cat verbs, but the distant mask payoff hides from cat height and soft-body bulges complicate a cheap prototype."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Popping a collapsible laundry basket up around yourself like a tent is tactile cat physicality, but rim-versus-side entry implies conflicting starting states, occludes the cat, and omits Robin from H's loop."
+    }
+  ]
+}

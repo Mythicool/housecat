@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:11:27.762Z",
+  "digest": "4698073f9588a4e8b1d0bd18350bb22d188f9a223cc99e0b0141724241f8fd8c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting an UP stamp to make a lift raise a box whose flaps fold around you nails Depot's premise cheaply, though the unstamped flat-roll branch is far weaker and lift timing needs tuning."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Bunching a bath mat or loafing flat gives two iconic cat choices read purely through Robin's footwork at cat height, though procedural mat folds and leg acting risk feeling stiff."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Spinning a giant key through its bow or riding its teeth sideways gives two distinct, cheap-to-prototype Under toys, though threading the keyhole jump and framing the tail gag at cat height may feel finicky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Using a REWIND cord reel to lasso a carton or let it tie itself into a lopsided bow is charming string play, but procedural cord wrapping risks tangling or looking canned at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Turning a giant floating eraser into either a slow-spring launcher or a squishy cat throne is cheap to deform and fits The Under well, though separating the launch from staying still risks muddled controls."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tricking Robin into waving solemnly at giant plant-shadow ears or an empty plant is a hilarious two-way gag, but the frosted-glass silhouette reads poorly from an indoor cat-height camera."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Peeking out of a rotating ROLL tube under a flashing green lamp is a cute, cheap rhythm toy, but sitting beside it to watch it leave empty is a non-choice and riding inside feels passive."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Flipping or drifting inside a giant springy whisk has playful sound potential, yet both branches are similar passive framing gags and thin procedural wires risk cluttering or clipping the cat at eye level."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hiding Robin's milk reminder or listening to the list is sweet domestic comedy, but tiny handwritten text, squinting, and speech fight cat-height readability and procedural art and sound."
+    }
+  ]
+}

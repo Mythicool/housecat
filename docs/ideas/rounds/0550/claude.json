@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:49:29.225Z",
+  "digest": "e5c67e41cefbc97edad50ac6b90637979f14f4b3d321ea5e7b8d9e4941cd78f0",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swat-or-freeze is a pure cat dilemma and both outcomes are charming; risk is making the hanging towel read clearly without costly cloth simulation."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hiding a label with your shadow is a clever, distinct use of the Depot rule; risk is real-time shadow cost at 60 fps and a passive alternative branch."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pinning a stretching tape is believable, readable mischief with a satisfying snap-back; risk is the cost of animating Robin crawling back."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin stooping after an escaping cube is funny and cheap to simulate; risk is a dull tray-removal branch that gives little reason to choose it."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Waiting for the domino to make a spotted roof is a cute timing choice on cheap rigid bodies; risk is unclear motivation for hiding at all."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Sliding down the chute after your envelope is a fun ride; risk is a flat drop-it branch and thin use of the label rule beyond speed."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Upward-drifting giant sand has dreamy appeal; risk is muddled cause and effect plus heavy particle counts on a tight frame budget."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a turning comb is a pretty image; risk is that lint halo versus fringe is a weak, barely readable consequence."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A tugging return machine could be funny; risk is that a cat using a suction cup breaks fit with existing cat actions."
+    }
+  ]
+}

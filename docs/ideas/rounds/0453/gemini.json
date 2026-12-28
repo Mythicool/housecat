@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:43:42.906Z",
+  "digest": "24bbf1d2855091a97e5ba851e12bb3368cfb2f74dde96a0d5df52e0127890a4e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Riding receipt tape past FOLD and ROLL nails the label-obeying premise with two hilarious cat-height payoffs, though procedurally pleating and wrapping the ribbon cleanly without clipping is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting the desk to dial in a polite stop facing Robin or a full spin into your startled reflection is cheap, replayable comedy, though tuning swat force so both stops feel deliberate is the biggest risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Shifting weight on a giant floating domino to dock in a mitten or strand upright atop its pips captures dreamy Under scale cheaply, though finicky balance physics could make the upright gag feel accidental."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Timing a low-gravity drop onto a floating button or overstaying to wear the paper hub as a collar offers great two-way comedy, though release timing may feel fussy and attaching the collar cleanly risks clipping."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Chasing an ice cube across the kitchen floor into Robin's sock delivers ultra-readable floor-height mischief on a tiny prototype budget, though the rug branch stopping dead feels flat next to the foot dance."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tilting a floating measuring cup to scoop a button or pour yourself onto an oven glove is charming, though swatting an outer handle from inside a concave cup risks awkward physics and cat-height sightline occlusion."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Tearing a peanut sack into labeled FILL or CAT BED chutes offers cute floor-level gags, though simulating fluffy peanut piles at 60 fps strains the procedural budget for what plays like a static two-way switch."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Tricking a loading bay scanner into delivering an empty box to the cat shelf is a cute punchline, though overhead beams read poorly at cat height and how holding still moves you to a shelf feels muddled."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Hanging on a door handle to time Robin's reveal or a waving sleeve has fun mischief energy, though reading a backward shirt on a laundry-folding human from cat height in procedural art is a major legibility risk."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:02:31.243Z",
+  "digest": "f618b6a0169390d3b7867420418e32819962468d11f19a3d60a8e4ced1e31ff7",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Tactile tape-measure pulling yields two hilarious rug-level payoffs, snapping cushion fringe or belting a table leg, though 2D ribbon wrapping and clear pre-release tension cues are the main implementation risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Center-versus-edge landings on a drifting giant flashlight turn one jump into dramatic key-shadow spectacle, but the dark-versus-existing-beam state conflict and finicky edge hitboxes risk frustration."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Grabbing a dangling tag to steer your cardboard box past blinking lamps or a whisker-bending brush nails Depot charm at cat height, though choosing LEFT versus RIGHT needs a clearer action and brisk ride pacing."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting the glass to swirl snow or nudging the base to tilt a giant snow globe offers dreamy two-way transformation, but faking translucent refraction and sideways snow piling could strain the 60 fps procedural budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Jumping onto a draped dishcloth's hanging versus folded end creates an endearing mug-reveal or tucked-paws split, but landing on the hanging edge risks an awkward cat fall or stiff procedural cloth sliding."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Swatting wood or metal beads inside a giant thimble delivers crisp procedural audio comedy and gentle spin, yet cramped interior framing and the metal bead escaping through a hole limit repeat play."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting a label into RETURN or KEEP trays sets up a charming tail-in-shutter gag on a cheap counter setup, but getting the cat inside the box from the counter creates a continuity gap and an uneven RETURN payoff."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Bowling a rolling pin into startled slippers reads cleanly on the kitchen floor, but tapping it harmlessly under a chair feels like a dull miss rather than a second choice worth trying twice."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Pressing a pallet-jack handle to obey UP or DOWN labels fits Depot's rules cheaply, but the literal lift-or-lower gag feels visually flat while splitting attention across handle, label, and an initially hidden box."
+    }
+  ]
+}

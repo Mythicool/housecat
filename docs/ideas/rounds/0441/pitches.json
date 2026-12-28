@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's Little Orchestra",
+    "pitch": "You swat a spoon handle in the dish rack, making it tap a mug; Robin hears the tiny concert and bows to you. Leave the spoon alone and loaf nearby, and Robin quietly drapes a warm tea towel over your back."
+  },
+  {
+    "id": "H2",
+    "title": "The Board That Gives You Away",
+    "pitch": "You jump onto the squeaky floorboard while Robin reads, and Robin looks up to catch you frozen mid-step. Creep around it instead, and you reach Robin unnoticed; a moment later, your tail brushes the board and gives you away."
+  },
+  {
+    "id": "H3",
+    "title": "The Brush Between Friends",
+    "pitch": "You nudge your grooming brush toward Robin, who gives you a gentle stroke and leaves your loose fur standing in a ridiculous tuft. Bat the brush under the sofa instead, and Robin retrieves it wearing a matching dust-bunny moustache."
+  },
+  {
+    "id": "U1",
+    "title": "A Harbor for One Paw",
+    "pitch": "You swat the mast of a toy sailboat buried in a giant drift, and its sail pops upright like a little flag. Dig beside the hull instead, and the boat floats free in low gravity, carrying a single enormous marble past your nose."
+  },
+  {
+    "id": "U2",
+    "title": "The View Gets Ideas",
+    "pitch": "You grab the rim of a giant telescoping spyglass and pull, extending it until your face appears enormously magnified at the far end. Push the rim instead, and the spyglass closes with your reflection squeezed into a comically tiny circle."
+  },
+  {
+    "id": "U3",
+    "title": "The Airborne Keyhole",
+    "pitch": "You jump onto a giant loose key and tip its ring downward, sending a cluster of floating dust motes sailing through it. Swat the key's teeth instead, and the ring turns to frame your face like an absurdly grand portrait."
+  },
+  {
+    "id": "D1",
+    "title": "A Weighty Adjustment",
+    "pitch": "You loaf on the weighbridge beneath a label reading LIGHT, and the machine raises a tiny feather-shaped flag beside you. Jump off before it finishes weighing, and it raises the flag anyway, proudly announcing the impressive lightness of an empty platform."
+  },
+  {
+    "id": "D2",
+    "title": "The Arrow's Other Opinion",
+    "pitch": "You swat a loose direction arrow so it points left, and a label-reading gate opens onto a short lane of neatly lined boxes. Turn it right instead, and another gate opens to reveal boxes lined up facing the wall."
+  },
+  {
+    "id": "D3",
+    "title": "The Night Shift's Name Tag",
+    "pitch": "You rub against a label printer marked NAME, and it prints CAT on a strip that curls onto your back. Swat the strip before it lands, and the printer feeds out another label; it sticks to the first, making a tiny paper moustache."
+  }
+]

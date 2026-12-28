@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:50:00.763Z",
+  "digest": "840879d41969b8224fde4caa43c76eacc008f1d7e1fb94ee651dce0eb1e81a05",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Labeling either carton end to hijack an overhead gripper from inside a box is peak cat-meets-Depot comedy and cheap to prototype, though box walls risk blocking cat-height sightlines of the gripper."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Creeping around a squeaky plank for Robin's dangling lace nails floor-level readability and cheap audio-driven mischief, but tight edge hitboxes risk feeling finicky or making the chirp feel like failure."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing for a giant back sticker versus bailing onto light rollers for a nose sticker is an instant, cheap timing gag players will try twice, though the labels risk feeling cosmetic unless later machines obey them."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Turning a hinged draining board into either a muddy-paw bridge or a snap-shut hiding screen offers great household duality cheaply, but weight physics clash if leaving the board snaps it up mid-crossing."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Extending a giant telescoping spyglass as a collar-granting tunnel or closing it to roll elsewhere makes a distinct, cheap cylinder toy, though interior camera occlusion and shelf sightlines are tricky at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Partially digging out a duvet sailboat to make a sail-hat ramp versus freeing a hull boat is dreamy and tactile, yet procedural duvet/cloth deformation is pricey at 60 fps and partial-pull thresholds feel vague."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Turning a folded napkin into a paw tunnel or giant biscuit bib has cozy slapstick charm, but one branch barely engages the cat's body while procedural cloth folds and end-specific swats are fussy to prototype."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Swatting a parcel arrow to redirect belts fits the Depot cleanly, but it boils down to a generic binary switch whose distant payoffs are blind at cat height and whose peanut shower strains a 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Flipping a giant sun-and-moon passport across a gap has whimsical Under imagery, yet it plays like a thin two-button teleporter with murky page-flip physics and poor cat-height views of both icons and landings."
+    }
+  ]
+}

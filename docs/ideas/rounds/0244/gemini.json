@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:13:50.614Z",
+  "digest": "261372c05714accd372696701821fef111d5e19e678aac961b996e3df982f6f9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Shipping a labeled cardboard tube or hopping inside to ride it delivers a replayable, cheap rigid-body toy, though opaque tube walls risk hiding the cat and tightening the hop-in window."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Slapping a RETURN label onto an entire shelf is hilarious systemic Depot comedy on a tiny prototype budget, but leaving the label alone is passive and moving whole shelves risks level-collision snags."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dragging a scarf past Robin's feet versus loafing into a woolly hammock nails active-versus-cozy household mischief, though procedural cloth physics and Robin's lift risk jittering or feeling canned."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Flipping a giant coat button through its holes versus riding its slow spin makes a tactile, cheap Under centerpiece, yet staying on the face risks feeling passive and hole colliders can easily snag."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a newspaper tent or jumping into a folding paper clam is a cheap two-hinge Robin gag with two clear verbs, but folding pages around the cat risk clipping and blocking cat-height sightlines."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Pushing off giant keys on a cork raft uses key rings and teeth cleverly at dream scale, but combing cork into a crest demands awkward procedural deformation and buoyant push-offs can feel finicky."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Relocating a HOLD label between parcel lockers fits Depot cleanly and cheaply, yet shutting an empty locker is a flat alternate payoff and the window-face gag fights cat-height framing."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Dangling beneath a giant paper snowflake over a lost mug is dreamy and visually distinct, but grabbing one point while swatting another strains existing cat actions and leaves a passive fallback."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Squashing a springy pop-up hamper is relatable cat slapstick, but nothing actually catapults, Robin is absent, and both choices leave you stuck inside walls that block cat-height sightlines."
+    }
+  ]
+}

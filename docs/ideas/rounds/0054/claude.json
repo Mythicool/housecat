@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:43:26.873Z",
+  "digest": "4b6f1db4307897a7dcd2283032aafc4caa3312b0a0229b5e26f4c37ed1fc12f8",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Rubbing frost to coax new faces from Robin is a funny, repeatable choice that reads at cat height; the risk is making Robin's faces varied enough and keeping the frost shader cheap."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Dropping a CLOSED label to turn a chute into a bed shows the label rule clearly and cheaply; the risk is that leaving the label alone feels like doing nothing rather than a real choice."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin wearing the glove upside down is warm, believable comedy; the risk is that fingers waving on their own break the household realism the H set depends on."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stamping symbols that make machine arms copy cat poses is distinctive and on theme; the risks are arms reaching at the cat feeling like a threat and the blank-side rule being unclear."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Wearing a cloud out of an inside-out pocket is the most dreamlike payoff; the risk is that cloth inversion and climbing inside cost too much for a cheap prototype at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Wearing a marble-filled whisk as a helmet is a strong visual gag; the risk is that springy wire physics and cat clipping make the core press-apart action hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Choosing to share or keep the lost mouse is a believable small secret; the risk is that keeping the hiding place gives no visible payoff, so few players would try it twice."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A machine that follows a cord labelled CAT shows the depot's rules well; the risks are cord simulation cost and a machine coming to collect the cat feeling uneasy."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Eraser crumbs orbiting and crowning the ears is a cheap particle charm; the risk is that both options look alike, so the choice feels weak and crumb counts strain the frame budget."
+    }
+  ]
+}

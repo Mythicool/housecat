@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:58:40.657Z",
+  "digest": "c2f29fd48d6619ff9edc023cf1ced8bf33be3ca066374576c71e398b6f461f08",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin's escalating sock pile turns a believable squeak into a two-way choice at cat height. Risk: the pile can look random unless every new sock lands visibly on the board."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Flipping an arrow shows the Depot's label logic directly, and the repeat loop past the scanner is cheap and funny. Risk: the scanner's blink is a weak payoff unless its reaction is exaggerated."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The mitt becoming a play partner that follows the cat is warm and easy to try twice. Risk: Robin's arm tracking the cat needs animation or IK (inverse kinematics) work that could blow the prototype budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Stacking WAIT labels on a patient robot is a clear, label-driven gag that is cheap to build. Risk: the choice is shallow, since pressing more only adds labels and the robot does nothing new."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a giant tape measure and ending up wearing it as a scarf is a delightful dream image. Risk: a smooth unspooling ride and wrap need costly spline physics or careful animation."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A keyboard that bows when the missing key returns gives a gentle sense of restoration. Risk: tipping a floating keycap into a slot is fiddly to aim at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin chasing the plug on their knees is a funny, true household moment. Risk: the tub is a cramped space for the camera, and a full-body chase is expensive to animate."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A sorting arm that mimics the cat's lean reads clearly and invites play. Risk: it ignores labels, so it fits the Depot's core rule poorly and feels like a generic mimic toy."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "The lone button as a surprised moon is a lovely image. Risk: the link from pushing the spyglass to buttons moving is abstract, so players may not read cause and effect."
+    }
+  ]
+}

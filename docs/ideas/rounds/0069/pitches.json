@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pot Luck Tutor",
+    "pitch": "You tap an empty flowerpot from inside or outside. Tap from inside and Robin copies the hollow beat on the table; tap outside and Robin answers with tiny fingertip taps. Soon you can conduct a very confused duet."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe's Wrong Lesson",
+    "pitch": "You hide behind one sliding wardrobe door, then meow from either end. Robin slides it toward your voice, exposing either your face or your tail. Repeat the tail trick and Robin starts greeting your tail as if it were you."
+  },
+  {
+    "id": "H3",
+    "title": "Tea Cosy Tenant",
+    "pitch": "You crawl under an empty tea cosy or sit on top of it. Underneath, you shuffle across the table as a waddling knitted hill; on top, you squash it flat while Robin keeps trying to give the hill a biscuit."
+  },
+  {
+    "id": "U1",
+    "title": "Northbound Whiskers",
+    "pitch": "You swat a giant magnetic horseshoe toward either of two floating tin lids. One lid clings across its ends like a silly grin; the other attaches to one tip and slowly swings around, carrying you past the horseshoe's opposite side."
+  },
+  {
+    "id": "U2",
+    "title": "The Train That Misunderstood Up",
+    "pitch": "You jump onto the roof or into the open carriage of a drifting toy train. On the roof, your weight tips its chimney toward a giant lampshade; inside, you tip its wheels upward, leaving the train pedalling serenely through empty air."
+  },
+  {
+    "id": "U3",
+    "title": "Sieve of Stars",
+    "pitch": "You push a giant floating sieve face-first into a cloud of loose feathers, or turn it edge-first. Face-first, feathers poke through its holes like an enormous moustache; edge-first, they drift around it and settle briefly on your back."
+  },
+  {
+    "id": "D1",
+    "title": "The Roller Learns to Stutter",
+    "pitch": "You swat a barcode roller once or pat it twice as you pass. Its scanner copies your rhythm onto the next label: one long stripe sends a box straight ahead; two short stripes make it take two ridiculously polite little turns."
+  },
+  {
+    "id": "D2",
+    "title": "A Curtain of Frequent Visitors",
+    "pitch": "You push through the plastic strip curtain head-first or back through tail-first. A nearby label reader marks you FRONT or REAR, and the conveyor presents either a parcel's front or its back for you to ride through next."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushion That Takes Attendance",
+    "pitch": "You loaf on a packing cushion or jump off before its label prints. LOAF makes the nearby dispenser offer one plump cushion to every parcel; VACANT makes it present empty air, leaving each box paused beside an invisible seat."
+  }
+]

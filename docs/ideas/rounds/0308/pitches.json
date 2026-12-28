@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper Stakeout",
+    "pitch": "You hide behind Robin’s slippers and wait for a passing foot. Swat the nearer slipper and it scoots ahead like an impatient shoe; swat the farther one and both slippers end up facing each other, apparently discussing your ambush."
+  },
+  {
+    "id": "H2",
+    "title": "Fan Club of One",
+    "pitch": "You jump onto the desk beside Robin’s running fan and bat either edge of a loose sticky note. One edge peels free and flutters against the grille; the other folds over, leaving the note trembling like a tiny flag."
+  },
+  {
+    "id": "H3",
+    "title": "The Waiting Oven Timer",
+    "pitch": "You crouch beside a ticking kitchen timer and wait for its bell. Pounce before it rings and you nudge it across the counter; wait until the bell sounds and your startled hop lands you inside an empty mixing bowl."
+  },
+  {
+    "id": "U1",
+    "title": "Ribbon Runaway",
+    "pitch": "You grab an unspooling ribbon and drift beside its enormous spool. Hold on as the ribbon unwinds and you trace a wide loop around it; let go halfway and the loose end curls around the spool like a surprised eyebrow."
+  },
+  {
+    "id": "U2",
+    "title": "Through the Other Eye",
+    "pitch": "You jump between the lenses of gigantic floating spectacles, choosing the left or right opening before you leap. Through one, a distant sock looks enormous; through the other, it shrinks to a speck while you drift past it."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillowcase Eclipse",
+    "pitch": "You drift toward an enormous floating pillowcase and swat either its open hem or its closed end. The hem billows over you like a ghost costume; the closed end folds inward, making the pillowcase appear to swallow its own corner."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile Spiral",
+    "pitch": "You crouch at the top of a spiral chute beside two parcel labels, then swat one onto your fur. Choose FRAGILE and padded flaps unfold for a slow descent; choose RUSH and you circle down quickly, passing your own tail."
+  },
+  {
+    "id": "D2",
+    "title": "Ramp Weather",
+    "pitch": "You step onto a van ramp and rub against either the KEEP DRY or VENTILATE label. The warehouse responds by extending a rain canopy or switching on a gentle fan, leaving your whiskers either tucked in shade or dramatically swept back."
+  },
+  {
+    "id": "D3",
+    "title": "The Bow Department",
+    "pitch": "You wait beside a ribbon-tying machine until its arms open, then jump under either the GIFT or PLAIN label. The machine ties a huge bow around your middle for GIFT; PLAIN gets you a single, solemn paper band."
+  }
+]

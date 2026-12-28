@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:28:19.948Z",
+  "digest": "d3fddb3a4e98bdd37e94ecf33113ab1c2207cc781bf79340368678080f4b084f",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Crowning yourself or a box are both funny label-logic payoffs worth trying twice; the risk is that clear bubble wrap reads poorly and costs transparency overdraw at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Wearing the cosy as a tent is a strong cat-height gag with believable mischief; the risk is that the inside-out flip needs a cheap mesh swap, not cloth simulation."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Fort versus porch is chunky, readable and cheap to build from boxes; the risk is that a lifter lowering a pallet over the cat feels threatening, and the porch is the weaker outcome."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Striped leaf shadows and a smug plant in your warm spot are gentle and believable; the risk is that the choice is passive and the plant's smugness is too subtle to read."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A FLUFF UP fur ridge is a delightful look at the cat, and a flapping label fits the Depot; the risk is that procedural fur parting is costly, and the crouch outcome is minor."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A needle mustache on a giant portrait is a good dream joke; the risk is that a thin needle reads poorly at distance, and the hold-still result beats the swat, so the choice is lopsided."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin finding you inspecting the snow is a charming caught-in-the-act beat; the risk is that small flurries and a slow-melt puddle are hard to read and need a long wait."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A dust bunny as an honored guest has whimsy; the risk is that both outcomes look alike, and a tiny dust bunny inside a huge shade is hard to see from the floor."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A bouncing giant stamp suits the Under's scale; the risk is that the crooked star and the facing star differ too little, and the slow-motion physics need tuning to read."
+    }
+  ]
+}

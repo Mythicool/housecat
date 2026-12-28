@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:35:09.365Z",
+  "digest": "cfd8474f0eb4eca872afa10a60ae08ff67ce25cd63876ba91646b2a1e629a411",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting the arrow left or right delivers two active, cheap-to-build royal cushion gags, though sending the cushion through grand doors risks feeling like losing it unless framed as an invitation."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning a paw swat into a machine-drawn signature, or leaving it for a deadpan approved dot, is hilarious Depot play, though keeping the flat slip and dot readable at cat height is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Stretching a giant tape measure into a floating runway that curls around either a button or you is a tactile Under toy, though smooth, non-clipping ribbon curling at 60 fps is tricky to tune."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing between squeaky sabotage for a fake stretch and a stealthy leap to catch Robin's clumsy dance is peak household comedy, though framing Robin's upper-body acting procedurally from cat height is hard."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Diving into a giant spyglass to frame your face or swatting it to telescope toward a button is a cheap, active Under gag, though tube camera clipping and a static distant-button payoff are real risks."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Being solemnly lamp-inspected like cargo, or watching an empty crate get the same ceremony, nails Depot deadpan cheaply, though staying beside the tray is passive and risks feeling like a one-joke loop."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Dragging a clattering tub plug to lure Robin makes tactile household hide-and-seek, though high tub walls can block cat-height sightlines to Robin and the curtain while leaving the plug untouched feels passive."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hitching a bobbing ride in Robin's apron pocket is charming, but staying on the floor is a dead non-event with no second-try payoff and cloth-pocket carrying is expensive to build cleanly."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Riding a giant pocket watch's minute versus hour hand is a cheap Under visual, but both branches are passive waiting and barely moving on the hour hand risks feeling dull or broken."
+    }
+  ]
+}

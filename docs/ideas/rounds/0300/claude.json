@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:22:49.112Z",
+  "digest": "e07997d9050da678b12c63b13bfa27a42a79d6d2ba4988379c5d12927c1ce1ab",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: a lamp spotlight follows the carried label, so the Depot's label rule is visible on your ears. Risk: the empty-spot branch may feel too quiet to tempt a second try."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: one push snaps a giant piece home and leaves the cat perched in a nearly complete sky. Risk: the gap may be hard to read at cat height, and 'floats away' needs a clear destination."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: steering Robin with crumbs to win the chair or the floor feels like real cat scheming. Risk: Robin's dustpan and crawl animations cost more, and both branches give a similar payoff."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a literal RETURN label turns the belt into a devoted retriever, which is funny and cheap. Risk: the loop can wear thin fast, and the tray branch barely differs from the envelope."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a growing tissue heap is tactile, believable mischief with a cosy loaf alternative. Risk: Robin handing over more tissues reads oddly, so the cause and effect feel unconvincing."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a door that bows to a waving tail is charming and readable. Risk: the choice is weak, and 'move the label to your side' is unclear as a cat action."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: riding a slow giant top with your circling reflection is a strong dream image. Risk: spinning camera comfort, and the swat-the-tip outcome with a 'dizzy reflection' is muddy."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: loafing in a floating umbrella while beads gather is a pretty, calm moment. Risk: the play is mostly passive, and the sparkle payoff leans on a particle budget at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: Robin misreading a cord tap as a dinner signal is a cute idea. Risk: the association is a stretch, lamp-cord play hints at hazard, and the window branch is unrelated."
+    }
+  ]
+}

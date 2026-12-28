@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Window Inspector",
+    "pitch": "You swat at a fly on the window, and Robin copies your pawing with a fingertip. Keep swatting and Robin starts checking imaginary flies too; sit still instead, and the real fly lands on Robin’s nose."
+  },
+  {
+    "id": "H2",
+    "title": "The Morning Fold",
+    "pitch": "You jump onto Robin’s newspaper as it folds, leaving your face peeking through the crease. Stay there and Robin folds a little window around you; step off instead, and the paper opens to reveal a perfect cat-shaped dent."
+  },
+  {
+    "id": "H3",
+    "title": "The Nodding Basket",
+    "pitch": "You hide in an empty laundry basket and poke its rim with one paw. Robin starts nodding back each time it rocks; jump out instead, and the basket tips upright, leaving Robin politely nodding at nobody."
+  },
+  {
+    "id": "U1",
+    "title": "A Prism of Misplaced Color",
+    "pitch": "You leap onto a giant glass prism and push off one end, slowly rolling it until colored bands spill across an enormous glove. Push from the other end instead, and the bands wrap around your drifting tail."
+  },
+  {
+    "id": "U2",
+    "title": "The Cork Captains",
+    "pitch": "You jump onto a cork raft beside a giant lost key and push against either of its teeth. One sends you drifting through the key’s loop; the other spins the raft slowly, leaving you sailing in a very dignified circle."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Pencil's Floating Shavings",
+    "pitch": "You grab a curled shaving beside an enormous lost pencil and float upward inside it. Let go early to watch it spring into a wide spiral; hold on until it uncurls, and you emerge wearing it like a ridiculous collar."
+  },
+  {
+    "id": "D1",
+    "title": "Paper Ball Protocol",
+    "pitch": "You swat crumpled packing paper onto a parcel labeled FLUFF, and a packing machine fluffs it into an enormous paper puff. Swat it onto a parcel labeled FLAT instead, and the machine presses it into a neat little pancake."
+  },
+  {
+    "id": "D2",
+    "title": "A Shelf Full of Cats",
+    "pitch": "You loaf on the lost parcel shelf beneath a label reading WAIT, and the retrieval arm politely joins you in waiting. Jump onto the shelf labeled COLLECT instead, and the arm brings you an empty basket to sit in."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp Learns to Pause",
+    "pitch": "You place a paw beneath a rubber stamp marked HOLD, teaching the stamping machine to hover whenever it sees you. Step away and it stamps the next parcel; remain underneath, and its raised stamp trembles with exaggerated patience."
+  }
+]

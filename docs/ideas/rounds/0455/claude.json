@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:46:19.419Z",
+  "digest": "b72b0831ba785f5225970a317d62047db5fac523ad5714790e5498d397dd0f13",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Steering one swat through sunbeam or shadow gives a funny, readable payoff, and the dust-bunny wig invites a second try. Risk: rolling physics may make the route feel random, not chosen."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Being solemnly towed by a giant wind-up mouse is the most memorable moment here. Risk: hitting nose versus tail on a floating target needs generous zones, and towing must not take away control."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing versus sitting tall in a box is pure cat behavior, cheap to build and clear at cat height. Risk: both results are easy to predict, so a second try may not surprise."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A throne or a crown from a label-obeying scale fits the Depot and reads at a glance. Risk: center versus edge is hard to judge at cat height, and the binary reward can feel like a vending machine."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Moving star dots and one dot on the nose give a distinctive dreamlike moment. Risk: projected light costs a lot at 60 fps, and inside versus rim landing may be hard to aim."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin politely greeting your reflected face is charming and believable. Risk: reflection and light-patch rendering is costly, and fine tilt aiming is hard to read from the floor."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Being saluted as kitchen inspector is a warm payoff from a familiar towel tug. Risk: cloth draping is expensive to simulate, and corner versus middle grabs are hard to tell apart."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Ears poking out of a bobbing thimble is cute, but spilling onto a button is a weak contrast. Risk: both outcomes feel minor, so the choice may not seem worth making again."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A gate that reads IN or OUT fits the Depot rules. Risk: two similar paper flags give little delight or visual contrast, so the choice feels like a form to fill in, not mischief."
+    }
+  ]
+}

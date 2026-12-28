@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:32:55.020Z",
+  "digest": "a5a2f09fb0e21b990d353b91bbde999115da29cdc6cc9869c82c22e597460d54",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a believable remote nudge gives a gentle channel change or Robin patting the sofa, both clear at cat height. Risk: the two push strengths must feel distinct with existing cat actions."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: your crooked paw stamp makes the machine obey the label and roll the parcel to a cradle, which sells the Depot rule at once. Risk: the blank-label path is a dull contrast."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a timing choice under the bath mat gives a rumpled island or a neat slide against Robin's heel. Risk: Robin's walk timing must be reliable, or the payoff feels random."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: the sand-cloud beard is a delightful result you would try twice. Risk: the parting sand stream and dust particles could strain the 60 fps budget, and the cause is hard to see."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a scanner that sprouts ears and a crinkly tray is a charming label reaction. Risk: it repeats D1's label-obeying idea, and the choice is passive with a slow, distant payoff."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: tugging the sleeve drops a sock onto your head, which is believable and funny. Risk: a twisting shirt needs costly cloth motion, and the swat result facing Robin is hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: riding a springy giant whisk and catching a cork on your back feels dreamy. Risk: the spring physics are fiddly to tune, and the leap-off result happens away from the cat."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a giant zipper that closes into a crooked grin is cheap, readable art. Risk: the two endings differ only by one gap, so the choice has little delight and you would not replay it."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a suction-cup pop that lifts a chute flap is a nice sound beat. Risk: the timing is hard to read at cat height, and the stuck-cup result of a parcel passing your nose feels like nothing."
+    }
+  ]
+}

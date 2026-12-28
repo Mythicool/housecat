@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:52:45.439Z",
+  "digest": "c55c7bd865b48d98af8085f017f3f2ce5b6982b9a0670a81ed4addddecf9301d",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Sticking LIFT or HOLD on a low fan makes a systemic, cat-height airflow toy that nails Depot's rule cheaply, though floor labels risk poor readability without bold icon cues."
+    },
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Kneading out a shirt or loafing under Robin's socks delivers iconic, floor-level cat comedy with cheap props, though the loaf payoff risks feeling passive without brisk pacing and ear-wiggle feedback."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Reversing a giant windmill to push a marble or pull out a grumpy dust bunny makes a bold, cheap Under toy, though slow breeze nudging risks feeling sluggish if keyhole alignment is fussy."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Unrolling a runway for Robin or spinning a paper skirt gives joyful floor-level mischief, though faking continuous paper unrolling and clean holder wrapping risks clipping or janky physics at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labeling a hopper to shower your cat bed or stuff a marching boot is charming Depot comedy, though it risks playing like a static cutscene toggle and needs cheap, non-simulated peanut piles at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hanging on a door handle for a falling scarf or swatting Robin's waving hand outside is classic cat mischief, though high handles hurt cat-height readability and demand pricier scarf and hand animation."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pouring scooped beads into a teapot or scattering a bead halo is poetic Under spectacle, though tilting a giant strainer at cat scale and faking hole-filtering beads risks clumsy controls and physics jank."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a giant accordion's stretching folds fits The Under's musical mood, but bailing early is a soft fail rather than a real second choice, and the wait-grab-release timing risks feeling stiff."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Routing parcels to pop up or solemnly lower conveyor flags is dryly funny and cheap to build, but it plays like a thin binary switch that misses Depot's label-sticking hook and leaves the cat watching."
+    }
+  ]
+}

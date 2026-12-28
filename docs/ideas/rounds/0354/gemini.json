@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:23:05.800Z",
+  "digest": "d6a0db58165e32592d66f63d25b2f2bfd4f58f3a199b515263fdcfbe35157e53",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Tap-or-hold wire swatting turns a giant whisk into a wordless, replayable bounce-or-spin toy at cat scale, though curved wire collisions and sweeping ribs risk snagging movement or the camera."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Timing a meow or silence against a cycling box label delivers two peak cozy cat payoffs on dirt-cheap hinged geometry, though signaling that voice triggers the dispenser without tutorial text is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting a rubber stamp to hack a label-obeying conveyor gives two hilarious, cheap-to-build rides with pure cat logic, though small printed label text can be hard to read quickly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pulling a giant floating zipper to choose between a wobbly hammock and billowing curtains is a standout dreamy hook, but convincing procedural cloth for both states threatens the tight 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swiping window frost for a mutual eye startle or waiting for Robin's doodle is cheap and readable on a sill, though the act-or-wait gag risks feeling one-shot and procedural eyes can turn uncanny."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Balancing on a turning cord reel to steer between neat storage and a tangled reverse ride is cheap and readable, but labels act only as passive lane signs rather than Depot machine commands."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Tugging a bath mat into a hill or loafing flat turns Robin's giant strides and tiptoes into floor-level comedy, though the two avoidance gaits risk blurring together and mat folding adds prototype cost."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Popping a cardigan cuff like a periscope or flopping an empty sleeve onto a slipper is charming mischief, but hiding the cat inside soft fabric breaks visibility and human-height waves miss cat eye level."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Weight-shifting a giant floating eraser is cheap to prototype and fits The Under, but landing centrally offers no competing payoff and a doodle underneath the eraser is occluded from cat height on top."
+    }
+  ]
+}

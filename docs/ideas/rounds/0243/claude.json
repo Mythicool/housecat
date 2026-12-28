@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:10:34.389Z",
+  "digest": "4ed76d674bcafd6349823baa50ab95b9f7cbc9daf854dabfdef61bd6efb748a3",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a small swat now becomes a mystery wet paw print later, which is believable and funny. Risk: players may not link the late patch back to the cube."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: Robin opening the door to find the cat dangling is a strong comic reveal, and meowing gives a warm second branch. Risk: Robin must already be inside, and the hang animation costs time."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: peeling a label visibly rewrites the parcel's route, which shows the Depot rule clearly. Risk: label text and shelf order may be hard to read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: the seesaw launch of a giant teacup is clear, physical and cheap to build. Risk: the blank domino face is a weak payoff for the push branch."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a peanut shower funneled back over the cat is a joyful payoff that follows the label rule. Risk: particle counts can hurt 60 fps, and covering the label feels like nothing happens."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the slow sock slide and wiggling toes are cozy and true to life. Risk: the change is subtle, and the two branches feel too alike to choose twice."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a glowing DELIVERY label on the fur and giant ear shadows look distinctive. Risk: no machine reacts to the label, and dynamic light and shadow costs frame time."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: striped peppermint shadows on the cat are a charming image. Risk: moving shadows are costly at 60 fps, and the revolving windmill is hard to read from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: weight tipping a giant spoon to pour out a button is easy to read. Risk: the button prize is small, and batting the spoon away just removes the toy."
+    }
+  ]
+}

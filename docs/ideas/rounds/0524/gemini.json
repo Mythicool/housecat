@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:59:12.034Z",
+  "digest": "5ece5f5f2a09f1179efc39b0bbe2ecfe60b9cf0343b44fbfccbccf84c620be2f",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Unwinding a giant tape measure turns a release-timing choice into a gentle reel-in or a chasing spool pet, though tuning the snap-back threshold and ribbon collisions cleanly is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Swatting a giant harmonica hole before meowing turns round musical dust rings into a wobbly square sibling, but framing both the near hole and far exhaust at cat height is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A hanging scanner echoes your meow as a crisp chirp or slow blinking syllables after you bat its dangling label, though making the label's speed-switch cause readable at paw height is the key risk."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a parcel's arrow flips your conveyor ride between waving scanner arms and shy double-takes, but both paths risk feeling like passive cosmetic rides without clear cat-height arm framing."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Stepping on a squeaky board distracts Robin mid-fold while jumping it tucks your tail into a sleeve, though staging Robin's height and procedural cloth-tail wrapping without clipping is a steep risk."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Loafing levels a balancing tray while sitting on the edge tips it onto a bumper it happily accepts, but the static tilt risks wearing thin fast without a clear cue for the machine's approval."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hiding inside a cushion cover turns you into a moving sofa lump while poking out earns a floppy collar, yet procedural cloth deformation and camera occlusion inside the cover make prototyping risky."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Batting a tub plug trades a playful chain tug for a sloped slide back to your paws, but the two outcomes feel too similar and omitting Robin weakens the household-mischief premise."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Pushing or pulling a giant spyglass from inside frames your face or huge eye in either lens, but seeing outside the tube contradicts cat-height perspective and demands pricey lens rendering."
+    }
+  ]
+}

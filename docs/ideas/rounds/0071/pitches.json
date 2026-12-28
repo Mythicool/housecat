@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Window Inspector",
+    "pitch": "You crouch on the sill and swat at a fly through the window. It walks away untouched while your nose leaves a round print; if you watch instead, Robin spots the fly and draws a tiny crown beside it."
+  },
+  {
+    "id": "H2",
+    "title": "The Morning Fold",
+    "pitch": "You step onto Robin's newspaper as she folds it, choosing whether to loaf or follow the moving edge. Loafing makes a tent around you; following the fold leaves you standing on a shrinking paper island while Robin reads around your paws."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Basket Test",
+    "pitch": "You jump into an empty laundry basket and settle against one side. It tips gently onto its rim, leaving you peering through the holes; settle in the middle instead and Robin carries the basket a few steps, with your ears poking above it."
+  },
+  {
+    "id": "U1",
+    "title": "Rainbow Steps",
+    "pitch": "You jump onto a giant glass prism drifting beside a floating shelf and swat either end. One tilt sends a rainbow crawling across your fur; the other paints your oversized shadow in stripes, giving you a splendidly ridiculous landing on the shelf."
+  },
+  {
+    "id": "U2",
+    "title": "The Raft's Reluctant Bow",
+    "pitch": "You hop onto a giant cork raft floating over a cushion of air and walk toward either end. One end dips toward a drifting mitten; the other rises until you slide backward into a loaf, facing the way you came."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Toothbrush Ridge",
+    "pitch": "You jump onto the bristles of a giant lost toothbrush suspended in low gravity. Land near the handle and they bend into a gentle ramp; land near the tip and they spring you upward, leaving a comically cat-shaped hollow behind."
+  },
+  {
+    "id": "D1",
+    "title": "Paper Lane Decision",
+    "pitch": "You swat crumpled packing paper onto either of two labeled lanes, both visible from a safe platform beside STOP. One lane unfolds it into a grand paper collar; the other compacts it into a lumpy parcel that follows you to the landing."
+  },
+  {
+    "id": "D2",
+    "title": "Shelf of Mislaid Things",
+    "pitch": "You jump onto the lost parcel shelf and choose an empty space or squeeze between two labeled boxes. The empty space earns you a LOST tag; squeezing in makes the shelf gently push all three of you forward for inspection."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Turntable",
+    "pitch": "You step onto a low turntable marked with two address labels and swat the one you want. The machine turns you toward a mirror labeled RECIPIENT or a basket labeled SENDER, where it politely presents you to yourself or tucks you in."
+  }
+]

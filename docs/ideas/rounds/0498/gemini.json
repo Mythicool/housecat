@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:09:50.559Z",
+  "digest": "0aa0391e4b5e26b797d3264b8f041b7b1a420f99e70182d1fb9e97b772c78c5b",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Chasing elusive prism light versus curling up to wear a rainbow on gray fur is an iconic, cheap cat choice, though sliding colors risk feeling arbitrary or taxing the 60 fps lighting budget."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Bouncing in shaking packing paper versus moving the SHAKE label to rattle an empty belt nails Depot's rule at paw level, though paper physics can jitter at 60 fps and label-tugging needs clear affordances."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Slapping REPEAT onto a dispenser for a self-sticking meltdown is hilarious Depot slapstick, though unbounded stickers could hurt 60 fps and the passive backing branch needs strong comic timing to compete."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Trading fly-chatter clicks with Robin versus triggering a gentle glass-and-card rescue is deeply endearing, though selling Robin's delicate ceremony with cheap procedural art while the player waits is risky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Changing Robin's coat-shaking habit versus stamping wet paw prints in meltwater is charming domestic play, though waiting for snow to melt is slow and the habit payoff requires repeat visits above cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant floating comb into an upside-down static-fur gag is tactile and memorable, though bailing early offers no rival payoff and tight tooth collisions plus camera inversion invite jank."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Wriggling inside an oven mitt to make its thumb wave at Robin is a delightful floor-level gag, though swatting it is just a plain reset and soft-cloth interior crawling risks clipping and camera occlusion."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Riding a labeled pallet stack upward makes a fun cat elevator, though peeling PICK UP off yet still having the lift grab a pallet muddles Depot's label logic and strands the cat below without a payoff."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Balancing on a floating compass needle fits The Under's giant-object dream and is cheap to build, though merely turning a sock in front of or behind you feels thin and hides the second branch out of view."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:47:54.121Z",
+  "digest": "36d2df464a1a0af9a59eca89ebf0e7e6bc1d37472b805f48710bbf2071de8878",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Covering the label with a paw so the machine obeys literally and puts a box helmet on you is clear, funny and cheap. Risk: the box covering the cat could read as trapping, so the exit must be instant and gentle."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin planting a pom-pom like a flower is a warm, believable payoff, and batting it back gives a play loop. Risk: 'leave it in the pot' is a passive choice, so it needs a clear idle trigger to read as intentional."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Cat-in-box plus readable labels fits the Depot's rule well, and the ears through the flap are a strong image. Risk: both outcomes are just box orientation, so the second try may feel like a small variation."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A marble posing as a moon is the most dreamlike image here, and the chimney/caboose swat is simple to read. Risk: riding a cork is active but watching the marble is passive, so one branch feels weaker."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The feather poking accusingly through the gap is a nice comic beat with Robin. Risk: the cat has no clear motive to shut the door, and Robin's hiding spot needs setup to be readable from floor height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Perching on an inside-out pocket peak is distinctive and absurd in a good way. Risk: procedural cloth inversion and a button cloud are costly for a cheap prototype and a tight 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The remote popping up like toast when Robin sits is a great, believable gag. Risk: the sticker-button reveal on the other branch is too small and obscure to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Strip curtains are a good Depot texture. Risk: it is unclear why FRAGILE moves a strip, and carrying and sticking a label stretches existing cat actions, so the label logic needs a rethink."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Riding giant bottle caps has dream scale. Risk: steering a magnetic horseshoe is not a cat action, and the red/blue choice is arbitrary with little to predict or enjoy repeating."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cord's Little Parade",
+    "pitch": "You bat the unplugged lamp cord across the rug, pulling its loose loop into the path of Robin’s slippers. Leave it there and Robin steps over it with a ridiculous high knee; push it aside and the parade ends."
+  },
+  {
+    "id": "H2",
+    "title": "Boing Behind the Door",
+    "pitch": "You swat the spring doorstop once and watch it wobble loudly enough to make Robin peek around the door. Keep your paw on it instead, and Robin searches the quiet room while you sit beside the perfectly still suspect."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron's New Pocket",
+    "pitch": "You jump into the loop of Robin’s apron where it hangs over a chair, tugging its pocket open like a little hammock. Stay put and Robin finds a gray head in the pocket; jump out and the apron swings empty."
+  },
+  {
+    "id": "U1",
+    "title": "Top of the Detour",
+    "pitch": "You swat a giant wooden top from its side onto its tip, sending it spinning slowly beneath a floating shelf. Jump aboard for a dizzy ride to the shelf, or leave it lying down and walk its broad, painted spiral."
+  },
+  {
+    "id": "U2",
+    "title": "Half a Lid of Sky",
+    "pitch": "You jump onto a giant music box lid, pressing it halfway shut until its painted moon lines up with a floating keyhole. Jump through that opening, or close the lid fully and watch a tiny ballerina bow to the wrong moon."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Floating Funnel",
+    "pitch": "You climb inside a giant funnel and push off its wall, drifting toward the narrow spout. Squeeze through to emerge wearing its dangling tag like a bib, or turn back and float out the wide end beneath a shower of harmless dust."
+  },
+  {
+    "id": "D1",
+    "title": "Under the Inspection Lamp",
+    "pitch": "You swat an inspection lamp toward a label reading HOLD, and the nearby conveyor freezes with one box balanced comically on its corner. Aim the lamp at RELEASE instead, and the belt carries the box away with a satisfied little bounce."
+  },
+  {
+    "id": "D2",
+    "title": "A Dock for Very Small Feet",
+    "pitch": "You jump onto a dock leveler labeled RAISE, and it tilts up to meet a loading bay, carrying you past a puzzled parcel scanner. Jump onto the LOWER label instead, and it settles flat while the scanner peers hopefully at your tail."
+  },
+  {
+    "id": "D3",
+    "title": "The Chute's Polite Refusal",
+    "pitch": "You paw a hanging tag marked RETURN on a parcel chute, and its flap flips you gently back onto the sorting table. Paw the tag marked FORWARD instead, and the chute delivers you onto a pile of empty mail sacks."
+  }
+]

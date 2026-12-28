@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:10:54.133Z",
+  "digest": "e26b9a9cbefd8d206fdf19f549c11d1ea27337ad8715133cebadc428835c4ac9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Two active, replayable cat-vs-Robin ambush beats with cheap crinkle-bag physics and a natural reset, though inside-bag camera framing risks hiding Robin's reaction."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Dream-logic chalk strokes create two distinct physical traversal toys with a funny dusty-nose payoff, but free-angle swatting risks messy spline placement unless snapped cleanly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pulling a floor-level tissue tail or popping a box flag gives grounded, readable Robin mischief on a cheap rig, though the flag beat feels slighter and ribbon drag can snag."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A steerable giant lens offers two hilarious visual gags—looming buttons or giant floor whiskers—but faking crisp magnification at 60 fps and mapping tilt to existing cat actions is risky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Riding a labeled tote to a cat-silhouette scale nails Depot's label rule cheaply, but leaving the label off only sends an empty tote away and high scale displays can sit above cat sightlines."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Wearing a shipping sticker for a stately turntable spin is charming at cat height, yet leaving the label alone is a passive watch-only branch with muddled KEEP UPRIGHT logic."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Gliding on a giant sundial needle with a fleeing shadow is a cheap poetic Under image, but overhead dial numbers flatten at cat height and reversing spin feels thin on a second try."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Batting or gently propping a laundry peg fits grounded household play cheaply, yet the tiny prop is hard to read at cat height and neither subtle outcome rewards trying twice."
+    },
+    {
+      "id": "D2",
+      "score": 3,
+      "reason": "Swatting a hanging map to ride a belt toward a bow misses Depot's label-obedience hook, strains cat-height readability, and wastes a second set-piece on an anticlimactic empty bay."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:20:51.549Z",
+  "digest": "5a18c24a9b913df2898a51005f01c02c262bf625c98371bb26045293d481f275",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Pulling a giant measuring tape into a springy bridge or releasing early for a bouncy perch delivers a tactile, replayable Under toy, though tuning spring recoil so the perch lands reliably by the mitten is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Nudging a crumb into Robin's slipper for a startled hop or eating it for a cozy nest nails floor-level mischief with two active payoffs, though tiny crumbs can be fussy to push and Robin's hop risks happening off-camera."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a HOLD tag onto a receipt printer to freeze a climbable paper ramp or letting it print a paper hat nails Depot label rules, though making the wait-for-hat option feel intentional rather than a missed swat is tough."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Swatting a giant hair clip into a toothed bridge or riding it closed like a raft offers a vivid two-way Under choice on a cheap hinge, though players may not read that the closed clip can drift without clear visual cues."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tipping a color-split jigsaw seesaw for a cup or a whiskers-first slide to a mitten is cheap and instantly readable at cat height, though the seesaw feels familiar and precise low-angle landings can get finicky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Batting a lamp pull chain to swing light across Robin's book is authentic cat mischief with cheap procedural visuals, though leaving the chain alone to nap feels passive and swinging light needs careful framing at sofa height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Tipping a tray into a self-wrapping basket is a funny cat payoff, but it repeats U2's seesaw while leaving the overhead FRAGILE sign hard to read at cat height and disconnected from the arbitrary left-right split."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting and surfing a rubber tub plug beneath the tap is a playful micro-stunt, but the passive reflection branch feels awkward in a dry tub and real-time reflections plus tiny moving-plug jumps strain readability and budget."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Pausing a loading door halfway versus opening it to bowing boxes gives a cute sight gag, but sitting under a tall wall label reads poorly at cat height and a cat-sized gap feels redundant when walking past opens it fully."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:05:49.852Z",
+  "digest": "5b0b8a20e36983b78abb61d334d57cfca768ec455af1d95eee7b978c292552a7",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a loose floor arrow to reroute a parcel cushion is a cheap, systemic Depot mechanic, though keeping the arrow, chute, and lift legible in one cat-height sightline is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Unrolling, snap-curling, or riding a giant tape measure offers rich, dreamy tactile play, but procedural coil-wrapping without clipping and telegraphing the passive lift are tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hijacking a two-door box folder for a front porch or tail-out silhouette is cheap, iconic cat comedy, though carton walls risk hiding the overhead label or rear gag at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dragging a tub-plug chain to trick Robin with a washcloth decoy contrasts charmingly with loafing for a tuck-in, but making procedural cloth reliably read as a cat heap is risky."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Using a floating giant toothbrush as a landing-spot seesaw is a cheap spatial verb, but the handle tickling a sewing button feels physically muddled and hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pulling a low potholder to expose Robin's hidden doodle or getting crowned with it is sweet and cheap to build, yet it risks feeling like a one-off scripted gag with thin replay value."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Steering a label-scanned sorting tray by shifting ends fits the Depot cleanly, but tipping into slippers versus mittens feels too symmetrical to reward trying both sides."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Triggering a squeaky floorboard during laundry has crisp procedural audio potential, yet a cat's weight sliding a sock onto its head feels contrived and too close to the back-drape result."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Extending a giant spyglass to magnify a distant button fits the Under's scale dream, but it plays like a passive zoom toggle with a cat-height camera contradiction and extra lens-render cost."
+    }
+  ]
+}

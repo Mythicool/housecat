@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:57:40.552Z",
+  "digest": "e023c20636ea612b5fb1163abeb5f1143fface8c29a9108ed1e2611caa3111c0",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Turning a route map to redirect conveyors into either a box pile or a giant bow nails The Depot's literal-label comedy cheaply, though keeping the floor map and distant bays readable together at cat height is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pulling a tissue gently into a cushion bridge or yanking it into a hat for Robin is peak replayable cat mischief, but tuning pull-force thresholds and faking soft cloth drape cheaply at 60 fps is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Choosing between a centered loaf for an ear photo or an edge hop for a tail portrait is an ultra-cheap, hilarious binary gag, though the payoff needs a bold cat-height portrait display and tighter Depot label flavor."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tilting a giant abacus rod by pushing beads while the others wobble like rubber ducks fits The Under with cheap primitive physics, but signaling which bead opens which ledge at cat height risks feeling muddled."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Dragging a label strip across a conveyor to curl around your tail or fool a scanner as a long parcel has great Depot wit, though ribbon-tension physics on a moving belt risks fiddly feel and overlaps with H1."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting giant chalk into rising bridges or wobbly moon orbits is wonderfully distinctive dream play, yet reliably detecting straight versus curved swats and extruding rising paths cheaply at 60 fps is high risk."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Loafing on a sunlit colander to spot Robin's toes and hopping off to baffle them is cheap and super readable at floor level, but as a simple on-off sight gag it lacks a real two-outcome choice to try twice."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Nudging an umbrella into a wall arch or an absurd collar for Robin has a cute punchline, yet squeezing behind a stand creates tight cat-height camera occlusion and repeats H1's costume gag with awkward rigid clipping."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Swatting a giant pocket watch hand toward a crumb or button on a tilting face is cheap to build, but it plays like a generic rotating switch whose bland rewards barely justify trying both directions."
+    }
+  ]
+}

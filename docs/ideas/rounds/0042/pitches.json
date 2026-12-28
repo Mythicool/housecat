@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Garland on the Move",
+    "pitch": "You bat the loose end of a tinsel garland from Robin's chair. It slides across the rug and drapes over your back like a shiny mane. Bat the other end instead, and Robin's ankle gets the glamorous treatment."
+  },
+  {
+    "id": "H2",
+    "title": "The Furry Roller",
+    "pitch": "You swat a lint roller across the sofa, collecting loose fur until it comes to rest looking remarkably fuzzy. Push it toward Robin instead, and it picks up a stray thread that unspools from their trouser cuff."
+  },
+  {
+    "id": "H3",
+    "title": "Coaster Shuffle",
+    "pitch": "You hook a cork coaster with one claw and pull it from beneath Robin's empty mug. The mug tips and settles on its side. Push the coaster instead, and the mug slides along the table like a tiny train."
+  },
+  {
+    "id": "U1",
+    "title": "Pinwheel Passage",
+    "pitch": "You jump onto a giant closed safety pin drifting above a huge mitten. Land near its clasp and it slowly turns, carrying you through a thumb loop. Land near its bend and the mitten spins around you instead."
+  },
+  {
+    "id": "U2",
+    "title": "Thimble Tumble",
+    "pitch": "You leap inside a giant thimble floating beside a colossal spool. Push against its bottom and it rolls along the spool's rim, revealing a curled ribbon underneath. Push against its wall instead, and the thimble rolls over the ribbon, wearing it like a belt."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Comb",
+    "pitch": "You grab a tooth of an enormous comb drifting beside a giant glove. Pull toward the glove and its fingers slowly splay like an astonished hand. Pull away instead, and the comb slips free, leaving you floating between its teeth."
+  },
+  {
+    "id": "D1",
+    "title": "Addressed to the Floor",
+    "pitch": "You swat a loose label onto the tape dispenser. Its scanner reads FLOOR DELIVERY, and the dispenser sticks a strip across the floor beside you. Swat the label onto your back instead, and the machine tapes your tail to a passing empty box."
+  },
+  {
+    "id": "D2",
+    "title": "Gate With a Greeting",
+    "pitch": "You nudge a swing gate bearing a FACE FORWARD label. The scanner turns it until the printed face points at you, bumping an empty box aside. Push the gate from behind instead, and it turns toward the box, presenting its face to the wrong visitor."
+  },
+  {
+    "id": "D3",
+    "title": "The Weight of a Meow",
+    "pitch": "You loaf on a parcel scale marked HEAVY LOAD. A little hoist lowers its hook, then stops just above your head. Step onto the LIGHT LOAD label instead, and the hoist lifts the empty scale pan, leaving you on the floor."
+  }
+]

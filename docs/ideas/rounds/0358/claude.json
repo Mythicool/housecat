@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:29:49.902Z",
+  "digest": "ef775084f25dce986ae081cd6202153598e75306277eb78246b059b3a3281687",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Chasing a light patch you aimed yourself is pure cat, and the sneeze is a clear, warm payoff. Risk: reflection angles must read at cat height, and a cat dragging a mirror by its handle may feel implausible."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "One swat flips the label and reverses the machine, a cause and effect that teaches the Depot's rule at once, and the empty baskets are a perfect cat reward. Risk: the dispatch-door outcome needs its own delight."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin finding your paws tucked in the slipper is a charming, believable moment worth seeing twice. Risk: a slipper is too low to sell as a step to the armrest, and Robin's foot animation adds cost."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Digging decides between riding the boat and being raised as a flag on its mast, two very different payoffs. Risk: sand digging that changes the ground is costly, and sand under a sofa needs dream framing."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Marbles orbiting your ears is a lovely dream image and the tip-or-crouch choice is simple. Risk: the crouch option is passive to watch, and many floating marbles strain the 60 fps physics budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Your face framed between plates is a funny Robin reaction. Risk: swatting plates suggests breakage, which conflicts with the no-harm rule, and dish rack physics is fiddly to read."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A wind-up mouse paddling across the ceiling is distinctive, and the belly bump is cute. Risk: ceiling travel in low gravity is hard to read at cat height and may need a costly camera."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing on a scale to get labeled HEAVY is a good joke. Risk: the choice depends on timing your step-off, so the cause is unclear and the label seems to choose for you rather than obey you."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Moving a label onto the brush shows label logic. Risk: both outcomes fall flat, since going back to the start feels like a reset and watching an empty crate leave gives the cat nothing."
+    }
+  ]
+}

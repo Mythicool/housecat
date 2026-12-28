@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Fly on the Window",
+    "pitch": "You swat at a fly on the window: tap high and it climbs beyond reach, drawing Robin onto tiptoe beside you. Tap low and it settles near the sill, where Robin crouches and copies your careful stalking."
+  },
+  {
+    "id": "H2",
+    "title": "The Folding News",
+    "pitch": "You jump onto Robin’s folding newspaper. Land in the middle and the pages close around you, leaving your tail waving from the fold. Land on a corner and the paper opens flat, making Robin read around your enormous silhouette."
+  },
+  {
+    "id": "H3",
+    "title": "The Biscuit Tin Drum",
+    "pitch": "You swat the loose lid of Robin’s biscuit tin. Push it flat and it clatters like a tiny drum, earning you an impressed look. Hook its edge instead and it rolls across the rug, with Robin crawling after it."
+  },
+  {
+    "id": "U1",
+    "title": "Prism Passenger",
+    "pitch": "You leap onto a giant glass prism drifting above the floor. Stand near its clear end and your shadow stretches across a wall; move to its colored end and it splits into a parade of cats that follows every paw lift."
+  },
+  {
+    "id": "U2",
+    "title": "Raft of One",
+    "pitch": "You jump onto a floating cork raft beside an enormous bathtub plug. Loaf at the front and the raft noses forward, towing the plug like a royal barge. Sit at the back and the plug drifts ahead, towing you instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Whisk’s Two Ways",
+    "pitch": "You float inside a giant egg whisk with two wide openings: one faces a soft cushion, the other a towering lampshade. Kick toward the cushion and you land in a slow bounce; kick toward the shade and your ears pop over its rim."
+  },
+  {
+    "id": "D1",
+    "title": "Paper Handling Instructions",
+    "pitch": "You pounce on crumpled packing paper beneath a label reading FLATTEN. Stay on top and a padded press gently smooths the paper around your loaf shape. Jump aside and the press flattens it completely, leaving your fluffy outline sticking up."
+  },
+  {
+    "id": "D2",
+    "title": "Shelf Life",
+    "pitch": "You jump onto the lost parcel shelf and choose an empty space marked TALL or WIDE. The shelf raises a little divider above you for TALL; for WIDE, it slides dividers apart until you occupy a ridiculously grand single berth."
+  },
+  {
+    "id": "D3",
+    "title": "The Testing Arch",
+    "pitch": "You step under a padded sizing arch labeled MEASURE WHILE MOVING. Walk through and its soft gauge follows your back, tracing a neat cat-shaped wave on a display. Stop halfway and the gauge waits above you, drawing one extremely long flat line."
+  }
+]

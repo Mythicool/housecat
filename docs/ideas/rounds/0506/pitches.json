@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle Watch",
+    "pitch": "You crouch beside the bedroom door and wait for Robin to lower the handle. Swat it early and the door bumps open onto your nose; wait until it swings and you can slip behind it, making Robin greet an apparently empty room."
+  },
+  {
+    "id": "H2",
+    "title": "The Unpacked Guest",
+    "pitch": "You jump into Robin’s open suitcase while they fold a shirt. Loaf on the clothes and Robin packs around you like a very odd souvenir; grab the loose sleeve instead and the shirt follows you out in a rumpled parade."
+  },
+  {
+    "id": "H3",
+    "title": "Stopper Stakeout",
+    "pitch": "You hide beside the bathroom sink and watch Robin set down the rubber stopper. Swat it flat and it sticks, leaving Robin tugging at the counter; flip it over first and it skitters into the basin like an escaping pancake."
+  },
+  {
+    "id": "U1",
+    "title": "Windmill Weather",
+    "pitch": "You leap onto a giant paper windmill drifting over a lost tabletop. Grab a blade and you ride a slow, lopsided revolution; swat its tip instead and the windmill spins away, fanning a nearby mountain of receipts into a floating blizzard."
+  },
+  {
+    "id": "U2",
+    "title": "Bellows Between Worlds",
+    "pitch": "You land on an enormous accordion drifting beside a floating hat. Loaf on its bellows and a long wheeze gently blows the hat onto your head; jump off quickly and the bellows spring open, sucking the hat down over the keys."
+  },
+  {
+    "id": "U3",
+    "title": "The Spoon That Missed",
+    "pitch": "You balance on a giant soup spoon drifting above a saucer. Walk toward its bowl and it tips, dropping you softly into the saucer; jump from its handle instead and the spoon flips up, landing bowl-first over you like a silver helmet."
+  },
+  {
+    "id": "D1",
+    "title": "Void Fill",
+    "pitch": "You crouch in a box marked FILL TO RIM as a chute dispenses packing peanuts. Swat the flap shut early and the machine sends your sparsely furnished box onward; stay hidden until it finishes and your ears travel through a peanut avalanche."
+  },
+  {
+    "id": "D2",
+    "title": "Aisle of One",
+    "pitch": "You wait beside a sorting paddle as your box approaches its fork. Swat the label to show LEFT and the paddle sends you toward a neat row of empty boxes; leave RIGHT showing and it tucks you between two identical, deeply confused parcel-shaped cushions."
+  },
+  {
+    "id": "D3",
+    "title": "The Receipt Grows",
+    "pitch": "You jump onto a label printer beneath a sign reading PRINT UNTIL CLEAR. Sit on its sensor and it feeds a long receipt across the floor; step off sooner and it stops at a stub, leaving you wearing a tiny paper scarf."
+  }
+]

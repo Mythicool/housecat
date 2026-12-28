@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Suitcase Committee",
+    "pitch": "You jump into Robin’s open suitcase and loaf on one side, tipping the lid up until a dangling luggage tag bops your nose. Settle on the other side instead, and the lid sinks over you, leaving Robin packing around a suspiciously furry lump."
+  },
+  {
+    "id": "H2",
+    "title": "Festive Tail",
+    "pitch": "You grab one end of a tinsel garland and walk under a chair, pulling the middle across its legs. Go around the other side instead, and the garland slips free and trails behind you like a parade you accidentally organized."
+  },
+  {
+    "id": "H3",
+    "title": "The Spoon Conductor",
+    "pitch": "You swat a wooden spoon resting across a mixing bowl. Hit the handle and it flips inside with a clatter that makes Robin peek into the kitchen; tap the bowl end instead, and the handle rises like a tiny conductor’s baton."
+  },
+  {
+    "id": "U1",
+    "title": "The Accordion's Long Breath",
+    "pitch": "You jump onto one end of a giant accordion, squeezing its bellows until a loose feather sails across the gap. Jump onto the other end instead, and the bellows stretch open, gently drawing the feather back to tickle your paws."
+  },
+  {
+    "id": "U2",
+    "title": "Pinwheel Landing",
+    "pitch": "You swat the clasp of a giant open safety pin, spinning it slowly in the low gravity. Hit near the point and its curved end swings close enough to ride; hit the curve instead, and the point plants itself in a giant pincushion."
+  },
+  {
+    "id": "U3",
+    "title": "The Colander Constellation",
+    "pitch": "You jump inside a floating colander and shuffle toward its rim, tilting its holes into a shaft of light. Bright dots scatter over a giant wall; settle in the center instead, and they gather beneath you like an audience watching your belly."
+  },
+  {
+    "id": "D1",
+    "title": "A Paddle Full of Opinions",
+    "pitch": "You swat a sorting paddle toward a parcel labeled LEFT, and the belt sends it left into a curtain of dangling packing strips. Swat it toward RIGHT instead, and the parcel exits cleanly while the paddle redirects your own cat-sized crate into the curtain."
+  },
+  {
+    "id": "D2",
+    "title": "The Dispenser's Short Memory",
+    "pitch": "You grab the loose end of a tape dispenser and walk past a parcel labeled HOLD, sticking the tape to its lid. The dispenser stops the parcel; release the tape before it touches, and the parcel rolls away wearing a long, fluttering tail."
+  },
+  {
+    "id": "D3",
+    "title": "The Label That Found a Lap",
+    "pitch": "You jump onto a low label printer, pressing its feed button until a BLANKET label lands on your back. A nearby packing arm drapes you in tissue; step off sooner, and the label lands on your crate, which receives the tissue instead."
+  }
+]

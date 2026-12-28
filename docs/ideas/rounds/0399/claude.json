@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:54:28.374Z",
+  "digest": "aad605d7215043a04673f486e97959e1a301babd3c8746d7d1cf1917bb34a07e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: a sideways loaf leaves a lasting, funny change, as the reader keeps greeting boxes sideways. Risk: players may not notice the change happens unless the next box comes soon."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: hide or peek gives two warm, believable results, and the ears-as-leaves gag reads well at cat height. Risk: Robin's double-take needs expressive animation, which costs the most here."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the curtain learns your style of entry and repeats it later, which fits a hall where machines obey labels. Risk: slipping between strips and squeezing under may feel like the same input."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a gentle or hard tug splits the result into a new shelf to stand on or a cozy perch, which is clear and cheap to build. Risk: the hard-tug result may feel like losing the shelf."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a giant shadow that rides ahead like a second passenger is a strong dream image. Risk: a moving light that casts a shadow may break the 60 fps budget, and the downward choice changes only looks."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: the whiskered face that blocks the door is a real cat moment, and it starts a friendly standoff. Risk: it is less distinct than the other choices, and Robin's dressing scene costs a lot of animation."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a paperclip stands up like a flag on the magnet, which is easy to read and cheap to build. Risk: the paperclip that drifts back feels like a reset, not a second result you would want to see."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a silly paper tail that trails behind the cat is funny. Risk: it is not clear how a cat chooses a label by rubbing, and a trailing paper tail costs a lot to simulate."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: an accidental centerpiece is a charming result. Risk: a single crooked fold on a tabletop is hard to see from cat height, and folding cloth is costly to build for a prototype."
+    }
+  ]
+}

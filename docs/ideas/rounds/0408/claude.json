@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:13:11.333Z",
+  "digest": "1cbc74f9320e39c98b92961d9f2d18764b95de4d190a5c955bfcecab08167c93",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Putting the label on yourself is a witty twist on the Depot rule, and smoothed fur is a warm payoff; the risk is that a big roller near the cat looks threatening even with no harm."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A seesaw prism that paints your paws or gives a giant teddy a striped mustache is clear and charming; the risk is the cost of the light band and keeping it at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Snow from the coat makes a believable choice between mess and comfort, with a sweet warm-sleeve ending; the risk is that the drip timing feels slow and the snow particles look cheap."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Ears peeking from a hoisted mailbag is a strong image, and the label rule reads clearly; the risk is that the empty bag rising alone is a weak second payoff."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The HOLD label shows the Depot rule simply and is cheap to build; the risk is that both outcomes are mild, so players may not want to try it twice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Asking Robin to free the fly is a kind and believable choice; the risk is that a tiny fly is hard to read at cat height and the tap option has a thin result."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A metal needle that follows you like a tail is a fun dream image; the risk is that the point-toward and turn-away rules feel confusing and the two outcomes blur together."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A cushion that hands Robin the remote is a cute gift; the risk is that kneading has no believable link to a rising corner, so the cause feels arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A twirling corkscrew climbing frame has scale appeal; the risk is that grabbing and pulling a handle goes beyond cat actions, and the unscrewing payoff is unclear."
+    }
+  ]
+}

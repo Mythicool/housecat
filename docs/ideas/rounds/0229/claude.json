@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:44:19.505Z",
+  "digest": "309ccb118f364773b39644ebdbb611a74385a6baa79d92cf2f00f74c2bfa7061",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Being packed around by Robin is a warm, funny choice you'd try twice, and the sock payoff reads clearly; risk is the cost of Robin's packing animation and cat-in-suitcase framing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A cushion trailing you across the floor is delightful and very readable at cat height; risk is that rope-and-tug physics strains the 60 fps budget and resists cheap prototyping."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Wiping a clean streak through giant scribbles is satisfying and cheap with a texture mask; risk is that the jump-away branch feels flat beside it."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Cat sorted as a parcel with an expectant blinking light is a strong Depot joke; risk is that the box-return branch is dull and lane logic needs clear signposting."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Tape on the cat's back is a sharp sight gag about labels; risk is that tape on fur reads as uncomfortable and the neat-seal branch lacks surprise."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding puffing bellows is distinctive dream imagery; risk is that steering in the air goes beyond existing cat actions and the two outcomes feel soft."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A bow swallowing a whole box is a nice visual punchline; risk is that putting the bow beside the cat wastes the obvious cat-as-gift payoff."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A waving mitt is a small, cheap gag; risk is a weak choice, since pointing at Robin has no follow-up and neither outcome invites a second try."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Slow thread loops suit the dream mood; risk is a sharp open pin near paws, which brushes the no-harm rule, and a carried pirouette that is hard to read."
+    }
+  ]
+}

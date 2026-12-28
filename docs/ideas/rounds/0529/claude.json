@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:07:42.053Z",
+  "digest": "2b1ab11212a823c04aaaf5d76fafc15065c7d097fb9207f52946b8a5151840e7",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Both branches reward: a drooping strip gag or a floor-length streamer to chase. Risk: the halfway droop is subtle at cat height and needs a clear pause cue."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A face peeking from a cubby is an instant, cheap image that you will repeat. Risk: stepping off gives a weak empty-shelf payoff, so the choice may feel one-sided."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "An accordion seesaw gives procedural wheeze music and a flag-raising feather. Risk: tuning drift physics so the end and middle landings read clearly apart."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A gentle mitten tug-of-war with Robin feels warm and believable. Risk: Robin's grab and the floppy-finger salute need costly, precise human and cloth animation."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Being lifted in a cotton cradle is a cozy, true-to-life surprise. Risk: the payoff comes later, and lifting a hidden cat in luggage can read as uneasy."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A saucer drifting over the cup like a formal hat is a charming dream image. Risk: a tilting painted horizon is hard to read from cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A tinsel fringe on Robin's head is funny and fits the season. Risk: tinsel is a real hazard for cats, and slow rope physics costs frame budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A label-driven paddle bow shows the 'machines obey labels' rule well. Risk: the empty-bay payoff is vague, and a sweep at whisker height reads as a threat."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A gleaming pin loop is a striking frame for the cat. Risk: the closing pin and spring launch suggest pinching and harm, which conflicts with the gentle tone."
+    }
+  ]
+}

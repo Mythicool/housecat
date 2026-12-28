@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:17:33.349Z",
+  "digest": "cb792d49de5925f26ba73bae8f700d34c73fb4ac9db33921f842c96b113b5b74",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin holding a cat-shaped shirt bundle is a great, believable gag, and the landing choice is clear. Risk: procedural cloth and Robin's carry reaction may cost too much of the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Waiting for the paw-hook handshake is a charming timing choice that players will want to try twice. Risk: the catch could read as a pinch, and the hook's tell is small at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A cat loafing on a conveyor with readable RUSH and WAIT labels is a cheap, cozy prototype. Risk: both outcomes are pleasant rewards, so the choice may feel cosmetic, not tense."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Your giant shadow wearing every glove is a striking dream image. Risk: tail versus lens is hard to read on a flat flashlight, and the six-finger glove may feel eerie, not playful."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A seesaw spoon gives clear physical cause and effect from the landing spot. Risk: the 'overdressed sugar cube' payoff is vague and gives the cat little to react to."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cat stood upright like an alert parcel is funny, and the labels read well. Risk: the upright pose likely needs a new cat animation, and the rolling bed outcome is flat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The whiskers peeking from a KEEP cubby are cute and easy to read. Risk: RETURN slides the cat back to the start, which feels like a reset or soft failure."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The egg timer gives a clear wait-or-pounce choice. Risk: the startle jump frames the bell as a fright, and the slipper landing is weaker than the other household gags."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The camera shutter is a distinctive giant object. Risk: aiming left or right of the edge is abstract, and a dust bunny in a paper ring gives no readable payoff."
+    }
+  ]
+}

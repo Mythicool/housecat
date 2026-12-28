@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Squeak Instructor",
+    "pitch": "You step on the squeaky floorboard whenever Robin passes, and Robin starts tiptoeing theatrically across the room. Jump over it instead, and Robin strides normally until your next deliberate squeak brings the ridiculous tiptoe back."
+  },
+  {
+    "id": "H2",
+    "title": "Plug With Ambitions",
+    "pitch": "You swat the bathtub plug toward the drain or along the sloping tub wall. At the drain it pops upright like a tiny black hat; on the wall it slides back to your paws for another attempt."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Apron Apprentice",
+    "pitch": "You tug Robin's hanging apron string and make its pocket flap open. Keep tugging and Robin starts checking the empty pocket every time it flaps; leave the string alone and Robin walks past without inspecting their mysterious cargo."
+  },
+  {
+    "id": "U1",
+    "title": "A Longer Look",
+    "pitch": "You leap onto a giant telescoping spyglass and push its sliding barrel inward or outward. Push inward and a distant floating button appears suddenly enormous through the lens; pull outward and it shrinks while the barrel carries you gently backward."
+  },
+  {
+    "id": "U2",
+    "title": "The Reluctant Ruler",
+    "pitch": "You grab the loose end of a giant coiled measuring tape and drift away with it. Let go early and it curls into a snug spiral around a floating pebble; carry it farther and it loops loosely around you instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Porcelain Breeze",
+    "pitch": "You land on one edge of a giant floating saucer and tip a feather across its glazed surface. Send it toward the rim and it sails away; tip the saucer back and the feather slides under your chin like an absurd little beard."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow of Persuasion",
+    "pitch": "You swat a reversible direction arrow so either end faces a small sorting robot. Point it left and the robot dutifully parks beside an empty crate; point it right and it parks beside you, waiting patiently to be loaded."
+  },
+  {
+    "id": "D2",
+    "title": "A Tray Learns to Bow",
+    "pitch": "You jump onto either end of a tilting tray while a parcel waits in its middle. One end sends the parcel into a bin; the other makes the tray dip toward you, prompting the nearby robot to bow back."
+  },
+  {
+    "id": "D3",
+    "title": "The Bellhop Problem",
+    "pitch": "You tap a parcel counter's service bell, and a label printer rolls out a tiny pillow for its supposed customer. Tap again and it adds another; walk past silently and the printer keeps its pillows neatly stacked."
+  }
+]

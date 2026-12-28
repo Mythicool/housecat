@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:21:42.301Z",
+  "digest": "692cf7cd9affd7ba9006b87b9c874ead946a8472166ad9b0eec987aa11154dd6",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A gauge that measures cats the way whiskers measure gaps is a strong fit, and both choices pay off. Risk: closing arms may read as a trap unless they look and sound very soft."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Cheek-rubbing a streak into fogged glass is believable cat behavior and cheap with a paint mask. Risk: the reflection plus distortion may cost frame time, and Robin standing outside needs a reason."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Chasing your own breeze-lifted tail is a funny, readable payoff, and the ribbon-to-Robin path is clear. Risk: a cat near a spinning fan may look unsafe, and the tail chase needs new animation."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The camera swiveling to inspect a loafing cat and the printed whisker verdict give a charming Depot joke. Risk: spinning the reel alone is a dull result, so one choice may feel wasted."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A seesaw lens that magnifies or shrinks a lost glove gives a clear dream-scale image. Risk: both outcomes are only visual, and a distortion shader across the frame may break the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A procedural music-box tune and a dancing mouse are an inviting reward for a cat. Risk: a hinge is hard to read at cat height, and swapping the mouse for a reflection is unclear."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A ramp that obeys a literal label fits the Depot, and the solemn tail-first lift is funny. Risk: FEET FIRST versus tail first is confusing logic, and sliding backward can feel like failure."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A cat loafing inside a sock pastry is a cute image Robin can react to. Risk: the hidden fabric tongue is a weak payoff, and a ring rolling around a still cat looks physically odd."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "An eraser with a drawn fish is a gentle dream object. Risk: graphite hiding the fish is hard to read, the title does not match, and neither choice gives the cat a clear reaction."
+    }
+  ]
+}

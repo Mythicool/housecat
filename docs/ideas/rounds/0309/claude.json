@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:41:12.824Z",
+  "digest": "7ab8a218d7931abdc31b21fabdc856246c7e8f4a805b0fabc00475c57a093ee5",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Both gap widths pay off, and the tail growing out of a shirt is a strong visual joke at cat height. Risk: hiding among the clothes needs careful camera framing and cheap cloth shapes."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling out a very long receipt is tactile, believable mischief that you would repeat. Risk: the pin branch, where Robin reads the end, is a weaker payoff than the unfurl, and the paper trail needs a cheap ribbon mesh."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The hollow honk echo is a cheap, charming sound toy, and Robin's peek reads clearly. Risk: the upright branch is passive, and the delayed kiss may feel unconnected to the choice."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "This idea fits the Depot rule that labels drive the machines, and the huge tail dot is a good gag. Risk: it needs a demo to watch first, and the two outcomes are symmetric, so the choice feels cosmetic."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The royal passenger and the ears poking through the roof holes are readable, cheap and charming. Risk: both branches end in the same train ride, so the choice has little effect."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The machine bowing politely to your tail is funny and cheap to build with strip physics. Risk: it ignores the label theme, and the timing choice between rushing and pausing is hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The washer halo is a cute dream image. Risk: both magnet ends catch the washer, so the choice is unclear, and slow magnet rotation can confuse readers of the physics."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The delayed puff that turns you backward is a dreamy idea. Risk: a silent-looking puff is hard to read, and a whistle with no sound payoff feels like a missed joke."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "It fits the label theme. Risk: both outcomes end with a return label in view, so the payoff is flat and the choice hardly matters."
+    }
+  ]
+}

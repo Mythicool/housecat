@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:33:19.560Z",
+  "digest": "a397f03d4439e0d8019d1e89e5f7cbde4fd99b9cc5b0bad25ed295a54058bbd3",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin's searching hand coming out wearing the glove is a great reveal, and sitting on the fingers feels true to cats; the main risk is the cost of animating the hand and glove convincingly."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Squeaks that escalate into sillier stretches invite a second try and read clearly; the risk is that Robin copying each squeak breaks the believable household tone and needs many animations."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Your paw becoming the address label suits a hall where machines obey labels; the risk is that a cart and a cushion are weak rewards that make the clever input feel flat."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a measuring tape as a slide, or ending up framed in its loop, gives two very different results; the risk is that tape uncoil physics costs too much and feels unpredictable."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting an arrow to choose a belt is clear and cheap, and the parcel outline gag is good; the risk is that both routes are passive rides with little cat agency."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A seesaw is easy to understand and cheap to build; the risk is that the lens gag needs a costly distortion effect and is hard to read from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The machine presenting a bow is charming and the tilt is cheap; the risk is that a plain binary drop is not distinctive and is weak on a second try."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Moving the plug is believable mischief; the risk is that both outcomes are small, quiet reactions seen from a high tub rim that cat height cannot read well."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A slow teacup glide sets a dreamy mood; the risk is low agency and a distorted spoon face that repeats the spyglass gag with a less readable result."
+    }
+  ]
+}

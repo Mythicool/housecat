@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Shiny Tail",
+    "pitch": "You grab the loose end of a tinsel garland and walk past Robin’s chair. Let go early and it settles behind you like a magnificent tail; keep walking and it loops around the chair, giving Robin a glittering crown."
+  },
+  {
+    "id": "H2",
+    "title": "Roll Model",
+    "pitch": "You swat a lint roller across the sofa. Aim along the cushion and it collects a neat stripe of fur; send it over the edge instead and it lands sticky side up, wearing a fringe of fallen feathers."
+  },
+  {
+    "id": "H3",
+    "title": "The Bathrobe Throne",
+    "pitch": "You jump onto Robin’s bathrobe where it hangs over a low stool. Land in the middle and the belt slips loose, wrapping the stool like a royal sash; land on the edge and the robe slides down around you."
+  },
+  {
+    "id": "U1",
+    "title": "Pinwheel Passenger",
+    "pitch": "You jump onto an open giant safety pin floating beside a wall of lost buttons. Loaf near the hinge and it turns slowly, carrying you past the buttons; move to the tip and it swings around, presenting your tail first."
+  },
+  {
+    "id": "U2",
+    "title": "A Thimbleful of Cat",
+    "pitch": "You drop into a giant thimble drifting open side up. Stay curled inside and it bobs gently beneath a floating spool; leap onto its rim and it tips, spilling you out in a slow tumble while the thimble floats away upside down."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Teaspoon Ferry",
+    "pitch": "You climb into the bowl of a giant teaspoon floating beside a lost mitten. Swat its handle toward the mitten and you glide there bowl first; push off the mitten instead and you drift backward, looking like a very solemn spoonful."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile Whiskers",
+    "pitch": "You swat a tape dispenser beside two loose labels. Stick FRAGILE to your fur and the packing arm surrounds you with pillows; choose EXPRESS and a conveyor whisks you past the pillows, leaving one perched on your head."
+  },
+  {
+    "id": "D2",
+    "title": "Gatecrasher",
+    "pitch": "You push through a swing gate beneath two parcel labels. Brush the OVERSIZE label and the gate opens extravagantly wide for you; brush SMALL instead and it admits you through a narrow gap, then politely swings back for your tail."
+  },
+  {
+    "id": "D3",
+    "title": "The Bow Applicator",
+    "pitch": "You jump onto a low packing table beside a bow applicator and two labels. Rub against GIFT and the machine places a bow between your ears; choose RETURN and it gently removes the bow, then presents it to you on a tray."
+  }
+]

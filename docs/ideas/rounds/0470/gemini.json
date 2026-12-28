@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:14:55.029Z",
+  "digest": "1816c32358986522b0601433d522efe4c6a6fce2dc5ad8bcc01ccf58985f09f7",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Bending a giant safety pin for a springy flip or a clicked-shut loop ride delivers tactile, replayable dream physics, though tuning the flip camera and release feel to stay gentle and readable is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Walking a bobbing-handle bag or freezing still until buried in groceries nails cat-authentic dual comedy, though an opaque bag risks camera occlusion and hiding Robin's overhead reaction at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Guiding a floating stone by creeping sundial shadow or swatting to reveal its underside gives both choices real spatial payoff, though framing dial and stone together at cat height without a slow wait is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Folding a map corner over a label to reroute a conveyor crate to your paws nails Depot's rule-bending fantasy, though leaving it flat lacks an active payoff and floor labels need bold icons to read at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Holding still to get tagged once or meowing to trick a literal printer into double-labeling is cheap, funny, cat-height comedy, though the gag risks fading quickly unless the extra printed labels affect other Depot machines."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Smudging a giant chalk puddle into floating ripples or leaping to detach the whole drawing is a poetic two-verb toy, though both outcomes risk feeling purely decorative without clear play follow-through."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Loafing on Robin's footstool so her feet bracket you or hopping off to claim a warm seat is cozy household comedy, though Robin sitting to prop her feet contradicts leaving her chair free without careful staging."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Riding a stretch-wrap turntable or crouching under its label to halt it is cheap to prototype, though an overhead camera reads poorly at cat height and neither spinning nor stopping gives much reason to try twice."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Pulling tissues for a pop-up white beard and fluffy trail is cute cat-height mischief, though leaving the box alone so Robin uses a tissue normally is a flat non-choice with little replay pull or low-angle readability."
+    }
+  ]
+}

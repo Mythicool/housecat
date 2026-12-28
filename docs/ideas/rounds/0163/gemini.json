@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:34:40.600Z",
+  "digest": "e4350040a1f50d497dc596db638ca48e11c653fc417b95326c67f073edb64b50",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Landing on or beside a giant chalk staircase morphs it into rising steps or a floating ladder with cheap procedural lines, though tuning the on-versus-beside hitbox so the choice feels intentional is the key risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Slow-pulling a floor streamer for Robin versus sharp-tugging a silly box hairstyle turns one cat verb into a tactile toy, though tuning the pull-speed threshold and faking smooth ribbon physics cheaply at 60 fps is risky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting the spinner to whirl greens versus deadpan sitting on the button to baffle Robin is peak cheap-to-build cat comedy, though the static sit gag can wear thin quickly without escalating reactions from Robin."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Riding a return-labeled mailer back to your shelf versus swatting it shut to ship it empty nails Depot label logic at cat scale, though sending an empty pouch risks feeling much less rewarding than riding inside."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Folding a route-map corner to loop a real conveyor is a clever systemic hook, though leaving the map flat is passive inaction and framing both the map and distant sorting flap at cat height is tough."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Unplugging a floating puddle into a wobbling ring versus leaping onto the plug to raise a glass doughnut is vividly surreal, though faking convincing translucent water and chain motion cheaply at 60 fps is the biggest risk."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Clattering umbrella handles versus hooking one onto your collar as an awkward dance partner has charming slapstick, though tall handles read poorly at cat height and tethered dragging risks snagging or missing Robin."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Bunching giant floating abacus beads versus spreading them like an accordion is trivial to prototype at 60 fps, though the two outcomes feel like a mild fidget toy with little surprise or clear physical contrast."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Peeling a backing strip so a scanner spins your tray fits Depot's label premise cheaply, though leaving it alone is a non-choice and pulling a strip across a beam muddles cause-and-effect readability at cat height."
+    }
+  ]
+}

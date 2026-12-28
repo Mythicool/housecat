@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:05:35.120Z",
+  "digest": "b9f142d3cafc747a3e98d0fb66dca7fea4dbbaaf73eae0db8125d1df1f75c048",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turns shipping icons into two tactile floor toys—an air pillow or paw-popping bubble wrap—that reward walking at cat height, though the pillow risks feeling less replayable than the bubbles."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Contrasts batting a cord to uncover a toy mouse with smugly loafing on it while Robin searches, but reading Robin's hunt clearly from floor level without dialogue or wide camera angles is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pairs pawing a spoon free with settling on a pocket until Robin stitches an absurd spoon antenna, though procedural cloth-mending visuals and keeping the needle feeling safe near a cat add prototype risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Cleverly turns open- and closed-box labels into a cat-height visual toy of giant ear shadows or glowing whiskers, but risks feeling like a brief lighting toggle unless movement plays with the shadow and dark."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Uses cozy kneading on a giant deflated balloon to uncover a marble that rolls to the neck or your nose, but faking convincing rubber-over-marble deformation cheaply at 60 fps is technically finicky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Delivers a crisp floor-level gag where a hidden cracker either pops from under Robin's slipper or rides off on their heel, but making passive waiting feel like an intentional choice is hard to telegraph."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Rewards aiming a swat at a giant top's rim or tip with a spinning or tumbling face, but reading an optical-illusion face beneath your paws or on a tumbling cylinder fights cat-height framing."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Offers a charming surreal punchline giving a painted sheep a boot or a boot-hat, but standing on a giant flat jigsaw piece makes the full picture nearly unreadable at cat height and costly to render procedurally."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Maps clear arrow tabs to two cheap automatic-door motions with a cute parcel-sized doorway frame, but boils down to two animation switches with little surprise, lingering play, or rising-door cat-height focus."
+    }
+  ]
+}

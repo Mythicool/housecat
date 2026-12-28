@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:11:32.682Z",
+  "digest": "c8dc29f1d6d7d6fa4bda36c4560463403df35d12d6379ec78f2c324a732f796b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin trailing a 'haunted' mitt is a funny reveal you'd replay with different routes. Risk: Robin's follow-and-notice behavior needs tuning so the reveal moment reads clearly."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Fooling a literal counter fits the Depot well, and a lamp hunting a fake colleague is a strong joke. Risk: the counter and lamps must stay readable from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a giant stamp gives a clear visual result: your pawprint, or a ring around your shadow. It is cheap to build. Risk: early-leap timing may feel fiddly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Reclassifying yourself by fur shape is distinctive and fits the Depot's label logic. Risk: procedural fur billowing could strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin sharing the sunbeam with you is warm and believable. Risk: the result is subtle, and a hand in the light may not read as a reward."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Lamps that follow you or the divider play on the KEEP APART rule. Risk: the split-lane logic is muddy, and players may not see what they changed."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A drifting caboose through a feather tunnel gives good dream spectacle. Risk: the switch only changes scenery, and track movement adds prototype cost."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Comb-teeth stepping stones are a cute use of scale. Risk: both outcomes end at the same bubbles, so the choice feels weak and is unlikely to be replayed."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Squeezing through a wardrobe gap is believable. Risk: the outcomes are unclear, and 'wearing neither accessory' gives no visible payoff for either choice."
+    }
+  ]
+}

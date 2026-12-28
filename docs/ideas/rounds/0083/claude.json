@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:45:35.432Z",
+  "digest": "03d19808bd536b410c9e1beba96fa637a7af85f817dbdd78a5007e4e21c81384",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: one tag pull bends the chute, and the slide pays off in two funny landings worth trying twice. Risk: the bending chute mesh and the ride inside it can cost frames and hide the cat from view."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: one switch gives a clear choice between revealing Robin's startled face and sneaking past in the dark. Risk: the dark route needs enough readable light at cat height to stay fun."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: RAISE and LOWER labels give a clear high or low route, and the parcel that slides down to join you adds charm. Risk: without that parcel, this is a plain platform switch."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: crushing the box trades a hiding spot for a bridge, a believable cat choice. Risk: the crush cannot be undone and the breakfast reveal is brief, so the second try adds little."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: HOLD gives a whisker-inspection gag and RELEASE opens a lit route that fits the Depot rule. Risk: HOLD is only a joke, so players may feel there is just one real choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: the spring's twang sends Robin away, a believable distraction. Risk: the unexplored curtain is a weak trade-off, and Robin's search route is costly to make readable."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: where you land on the lid decides between a framed float and a tabletop landing. Risk: the result depends on exact landing spots, which are hard to read and can feel random."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: the top's orientation picks a narrow bridge or a rolling crossing. Risk: it is hard to see at cat height which end points where, and the top physics is fiddly to tune."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Hook: the giant teacup handle makes a dreamlike arch or loop. Risk: the loop is only a pose for show, so the choice changes little and gives no reason to try it twice."
+    }
+  ]
+}

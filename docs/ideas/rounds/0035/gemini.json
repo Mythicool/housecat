@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:00:08.524Z",
+  "digest": "b45b6efc24003d1752a030263d4a65e512bbee9e5ba93e026543ff4b4a853adf",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Teasing a fussy scale arm with a swishing tail before curling up for its satisfied bow is pure replayable Depot comedy, though toggling tail-out versus tucked must feel effortless with existing controls."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Flopping sideways to baffle a literal turntable is instantly readable floor-level slapstick on a cheap rig, though its spin needs polite searching pauses so it reads as confusion, not a stuck loop."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting one wind-up key to either ride a giant mouse or watch it parade past your matchbox nails two classic cat fantasies cheaply, though reaching the key cleanly from both spots risks fussy alignment."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Turning a floating colander and glowing bead into either starry fur-spots or a lantern ghost nails Under atmosphere, though faking multi-hole lighting and an interior silhouette cheaply at 60 fps is risky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Giving Robin a reflected cat ear or photobombing her with a giant paw is hilarious household mischief you will toggle twice, though lining up cheap reflections cleanly from cat height is camera-fragile."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Outsmarting an overly polite swing gate so it opens for an empty lane is a cheap, readable Depot gag, though getting repeatedly ushered back risks feeling like annoying pushback with a thin second payoff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Spinning inside a giant thimble or wobbling atop it fits the Under's dreamy scale cheaply, though tall walls threaten cat-height camera sightlines and an open-side-up thimble hides its rounded top."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Rolling a lint roller into a fuzzy coat is a grounded, cheap floor prop, though dragging it backward to leave fur untouched feels arbitrary and lacks a Robin reaction worth replaying."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tucking into Robin's apron pocket with only ears showing is cute household stealth, though swinging an empty pocket is a weak alternate payoff and procedural hanging cloth risks ugly clipping at 60 fps."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Ice Cube Auditions",
+    "pitch": "You swat an ice cube from Robin's tray across the kitchen floor. Chase it and it slides under the fridge, leaving you staring at a puddle; leave it alone and Robin retrieves it with a spoon while you supervise."
+  },
+  {
+    "id": "H2",
+    "title": "Handle With Whiskers",
+    "pitch": "You jump onto the bedroom door handle and your weight pulls it down. Push the door and it swings open onto Robin folding laundry; hang still and it clicks shut again, leaving you facing your own reflection in the handle."
+  },
+  {
+    "id": "H3",
+    "title": "The Pastry Brush Mustache",
+    "pitch": "You grab Robin's pastry brush from the table by its handle. Carry it bristles first and the soft tips sweep your whiskers into a ridiculous mustache; drag it the other way and the handle taps Robin's slipper until she looks down."
+  },
+  {
+    "id": "U1",
+    "title": "The Domino Dilemma",
+    "pitch": "You jump onto a giant domino floating beside an open drawer. Land near its spotted end and it slowly tilts into a bridge; land near the blank end and it tips upright, presenting your tiny reflection in one glossy spot."
+  },
+  {
+    "id": "U2",
+    "title": "Windmill for One",
+    "pitch": "You swat a giant paper windmill turning above a floating button. Hit a blade with its spin and it whirls fast enough to lift you briefly; tap against it and the blades stop, framing you like a very stern portrait."
+  },
+  {
+    "id": "U3",
+    "title": "The Enormous Bubble Wand",
+    "pitch": "You leap through the ring of a giant bubble wand drifting beside a lost marble. Pass through quickly and a shimmering bubble follows your tail; pause inside and a bubble forms around your head, making your whiskers look wonderfully enormous."
+  },
+  {
+    "id": "D1",
+    "title": "Night Shift Spotlight",
+    "pitch": "You jump beneath the loading bay light, where a label reads HOLD IN LIGHT. Stay there and the bay door pauses halfway, framing you like a stage star; step into shadow and it closes, leaving your silhouette on its glowing safety panel."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut Packing Procedure",
+    "pitch": "You swat packing peanuts from a shallow tray marked FILL EMPTY SPACE. Scatter them into an open carton and the sealer gives it a tidy lid; leave them in the tray and the machine wraps the tray, peanuts and all."
+  },
+  {
+    "id": "D3",
+    "title": "The Honking Address",
+    "pitch": "You paw a loose address label onto either end of a rubber horn on the sorting table. Label the bulb and a gripper squeezes it with a grand honk; label the bell and the gripper points it at your face before squeezing."
+  }
+]

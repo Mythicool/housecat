@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:48:27.062Z",
+  "digest": "9dc548a024cef86d61a15839993ae4ebeaa135e681a522e836e2091f3b067fb7",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A slow pull or a sharp tug is true cat mischief with two funny, readable outcomes. Risk: the draped banner can block the view, and cloth physics may strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "The cat's tail becomes the parcel label, which fits the Depot rule best. Risk: tail pose may be hard to read at cat height, and the wide-door outcome is weaker than the hatch and mat."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The cat can swat the piece into either gap to make a silly duck. Players will want to see the other version. Risk: aiming at a floating gap is fiddly, and the choice is only a picture reveal."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The plop that seals the drain and Robin inspecting the dangling plug feel believable. Risk: chain physics is costly, and the trapped puddle may not read clearly from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing to tip a THIS SIDE UP tray uses label logic in a clear way. Risk: the traffic cones feel random, and sliding stacks of cartons need careful physics on a tight budget."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding an uncurling tape past giant numbers is a distinctive dream image. Risk: a deforming coil is expensive to build, and the camera is hard to control during the ride."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin's reaction to the crumb fork is charming. Risk: the left/right mapping is arbitrary, and a brush scooting after the cat can feel like a punishment."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Bubbles or a pea drifting out like a moon look lovely. Risk: the landing spot gives weak agency, and both outcomes have little effect on the cat."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A paper train that follows the cat is a cute payoff. Risk: the two steps, label then scale, hide the cause and effect, and a trailing ribbon of paper is costly to render."
+    }
+  ]
+}

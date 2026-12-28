@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:41:49.096Z",
+  "digest": "abd3965d623403275f0d20301600f1e95905f23afe55d772b3db47c7f9b8aa4a",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: one cuff gives two funny, readable results, Robin blaming the ceiling or fetching a towel. Risk: the snow must read clearly at cat height and the timing must fit a coat that just came in."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: aiming light gives an instant, cheap and gentle payoff, from striped boots to rainbow socks. Risk: turning the prism with existing cat actions can feel fiddly, and the stakes stay very low."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the cat rides a crackling bundle, and the label rule is easy to read. Risk: the stay-behind branch is weak, and a belt carrying the cat can feel unsafe unless the tone stays soft."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: both choices end in a big, clear umbrella moment that reads like a trick. Risk: a paw pull that opens an umbrella is not believable, and a startled Robin can sour the mood."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the giant hand gestures make a clear, charming silhouette. Risk: a curling glove can read as a trap, and the finger animation costs more than it seems."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a seesaw needle gives readable balance physics in a distinct dream space. Risk: the payoff is abstract, and a 'confused compass' is hard to show without text."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: the cat misdirects Robin's attention, which is a believable household joke. Risk: a tiny fly and curtain twitch are hard to read at cat height, and the two branches feel alike."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: riding a pallet past identical stacks is a fun hide-and-ride. Risk: the hidden choice is passive, and identical stacks make the result hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: the HOLD/GO tag is cheap, and its label logic is very clear. Risk: it is a plain door switch with little surprise, so few players would try it twice."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:09:55.460Z",
+  "digest": "bc1d2eccd5ab9ff9136b5270a7535b2e9bb8ba05f98ca2dcc8616ddc08660817",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turning literal weight-and-label logic into a giant box or tiny paw-sized box is peak cat comedy and cheap to build, though the huge box risks blocking a low camera unless walls cut away cleanly."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Sliding a wardrobe mirror to steer floor light onto Robin's feet or your nose is brilliant analog mischief, though faking mirror light cheaply while keeping door, patch, and Robin framed at cat height is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Tipping a pot into a peekaboo tunnel or hopping inside to pop up two ears delivers balanced, ultra-cheap cat-height charm, though it risks feeling like a brief vignette unless the pot supports repeat play."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Dragging a bath mat for teaser squeaks versus loafing for a long summon leverages procedural audio well, though corner-dragging physics without jank and keeping Robin's doorway peek readable at cat height are tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tipping a giant egg cup bowl-up for a mitten bridge or bowl-down for a five-fingered crown reads sharply at cat height, though the crown risks feeling purely decorative and cheap floppy cloth is tricky at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Inking your own label on a floor roller to hijack sorting fits The Depot and prototypes cheaply, though striped versus plain shelves read like a flat cosmetic swap unless each destination yields a distinct payoff."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Pushing a giant toy train carriage to scoop pillow feathers or trigger a slow feet-first ride has charming dream slapstick, though pushing a car away yet getting scooped up yourself muddles physical cause-and-effect."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Walking forward or backing through a strip curtain to trick a reader is funny cat body language, though intentional reverse-walking clashes with standard movement controls and swinging strips obscure scanner feedback."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Swatting a tin lid to either magnet pole for a noodle reflection or a key fits the dream theme, though the choice favors the key and real-time curved reflections are costly at 60 fps and unreadable underfoot."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:14:35.191Z",
+  "digest": "62707e8fd8cb208c064e930e080dc4d9eecf32c30c3760a096742845fb444160",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing to freeze as a mat-ghost or wriggle out for Robin to chase is funny, believable and readable. Risk: Robin must clearly react to a still versus moving mat, or the gag fails."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Stamping your own fur and getting an official chin lift is a joke worth repeating, and it fits the label logic well. Risk: opening the parcel is the weaker branch, so players may ignore it."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A fake doorbell that sends Robin to the door is classic, cheap cat mischief. Risk: the held-key branch, where Robin searches the table, is subtle and may not read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "One huge eye blinking back through a lost lens is a strong, distinctive dream image. Risk: it is mostly visual with little consequence, and a lens render-texture costs part of the frame budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing to dangle safely from the lifting arm or lift the parcel is clear and playful. Risk: it repeats the parcel-or-yourself structure of D1, so it weakens the case for both."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A polite chiming machine that follows you is charming. Risk: the escort pathing costs work, and the box reward is vague, so walking around feels like it has no purpose."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Wearing a sleeve and becoming laundry is cute. Risk: the hanger tap is a weak payoff, and cloth draping on the cat is costly to make look right."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Squeezing through a springy whisk is a fresh dream object. Risk: deformable wires and cat-inside-whisk spatial reads are hard to show clearly and expensive to prototype."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The temporary sand hump is a nice gag. Risk: particle sand is costly at 60 fps, and building a landing mound lacks a clear reason or readable result."
+    }
+  ]
+}

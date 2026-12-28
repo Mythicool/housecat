@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:54:16.722Z",
+  "digest": "11abf6c4ce6b0d0ccb0bb9710a660ae3df7d15c745569f4ea6a05922c6026101",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Choreographing Robin's crouch or tiptoe via wiped window patches is hilarious, readable, and cheap to prototype, though it needs sill-level framing so Robin's reactions stay clearly visible."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Turning paw-raked eraser strokes into a floating caterpillar or wobbly crown is dreamy, expressive, and readable right around the cat, though reliable line-versus-circle detection could feel finicky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Landing near a giant whisk's handle or tips for a blooming flower or sideways bouquet ride is a wonderfully tactile low-G toy, though closing wire loops risk camera clipping or feeling like lost control."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Flipping a reel label to drag an absurd cord-tail or coil a neat floor moustache turns literal Depot rules into a lively floor-level toy, though cord physics risk snagging or losing the moustache silhouette."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting a bread clip to make Robin kneel at cat height or curate a tiny clip audience is crisp, cheap household comedy, though imprecise swat physics and counter-height bread-bin placement could muddy aiming."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Choosing between parting lint on a shoehorn slide or wearing giant fluffy trousers has instant visual charm at cat scale, though layered lint clouds risk 60 fps overdraw and slow climb-to-reset pacing."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Stamping YES or NO to make a sorter cheerily approve or solemnly re-check empty trays nails Depot humor cheaply, though the passive conveyor payoff offers weak replayability and risks sitting above cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Turning bath-mat folds into a superstitious morning ritual is quirky household comedy, though next-morning timing breaks immediate feedback, leaving it flat is passive inaction, and cloth folding is fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Tipping an inspection hatch by jumping fits Depot's literal machinery, but toggling box windows versus square flaps is too visually subtle and detached from cat height to reward trying twice."
+    }
+  ]
+}

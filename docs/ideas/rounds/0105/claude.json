@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:30:25.059Z",
+  "digest": "d93d0fb16919048f6059386536b8f353ab6cd3c87e4ea33ae1b8cd56a3f9c9ce",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: holding the slipper turns a tiny tug into a ride, so you want to try it twice. Risk: Robin's drag animation and the hold-or-release cue must read clearly without feeling like a struggle."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: one label swap visibly changes how the machine behaves, which shows the Depot rule plainly. Risk: the spiral roller chute and the hop timing could cost a lot of art and physics for a small prototype."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: where you stand on the hand works like a readable seesaw with two dreamlike destinations. Risk: the slow rise may feel passive, and the choice could seem like route-picking rather than mischief."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: rocking the basket toward Robin is believable and warm, and it is cheap to build. Risk: the basket tipping upright around the cat after it jumps out breaks the household plausibility."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: pull for a bridge or release for a floating lift gives a clear, playful fork. Risk: ribbon simulation inside a 60 fps budget, and the release path may read as losing control."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: loafing as a valid input that machines react to is charming. Risk: being walled in can feel like a trap or failure, and DO NOT STACK does not logically mean building a wall."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a giant accidental collar is a funny image. Risk: an object snapping around a cat's neck suggests harm, and the pivot physics are hard to believe or to aim at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: shutter blades as moving terrain fit the Under well. Risk: the blade logic is muddled, because closing the shutter also lifts you, so the consequences are hard to predict or read."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a hand truck obeying UPRIGHT fits the Depot. Risk: both outcomes are tilts of the same machine, the difference is hard to see, and the startled clerk payoff is vague."
+    }
+  ]
+}

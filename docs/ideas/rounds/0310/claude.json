@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:43:09.087Z",
+  "digest": "d54b89edc8d0d10ba5c13fd45af2c9e9106694e1b92c36cdf87d92d22a45b4ab",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Your walking direction tips a giant domino into a bridge or a seesaw ride, which reads well at cat height and is a cheap pivot prototype. Risk: a slow tip may feel passive unless the cat stays in motion."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Taking the label literally (UPRIGHT vs THIS SIDE UP) is a sharp, distinctive Depot joke with a funny tail-up payoff. Risk: the joke needs the label text read, and grabbing a suction cup is an odd cat action."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Cats love boxes, and a box that folds into furniture around you fits well and is a pleasure to try twice. Risk: procedural folding is costly to build, and the chair outcome is weaker than the desk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a sock onto Robin's hand to make a puppet is believable, warm mischief. Risk: the two outcomes look alike, and the result depends on a detailed hand animation for Robin."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding half an hourglass through falling sand is a vivid dream image with a fun crest-or-tail reward. Risk: it plays as steering rather than a clear choice, and sand particles strain the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A springy hairbrush that drops a hat over your ears is charming. Risk: the player cannot easily tell which side gives which result, so the choice reads as random."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "OPEN/CLOSED is simple and cheap, and the shutter-as-hat gag fits The Depot. Risk: revealing a trolley is a flat payoff, and a shutter closing over the cat may read as being trapped."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Gliding on a coaster to become a mug attendant is a playful image. Risk: a cat riding a coaster breaks believability in H, and the lampshade outcome is hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Ice in Robin's slipper is a recognizable household prank. Risk: it feels more mean than playful, and the chilly handshake is unclear to show from cat height."
+    }
+  ]
+}

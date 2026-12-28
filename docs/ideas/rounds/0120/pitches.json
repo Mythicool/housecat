@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumbs Lead Upstairs",
+    "pitch": "You follow a crumb trail across the kitchen and paw the last crumb from beneath Robin's slipper. The lifted edge reveals a hidden cracker. Leave the crumb alone and Robin takes a step, carrying the cracker away on their heel."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord's Quiet Audience",
+    "pitch": "You bat the slack lamp cord where it rests on the floor, making its loose loop slide aside and reveal a toy mouse. Curl up on the loop instead, and Robin searches everywhere while the mouse peeks out beside your paw."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron's Second Pocket",
+    "pitch": "You jump onto Robin's lap as they mend an apron. Their hand pauses over a loose pocket: paw inside and a spoon pops out; settle against it instead and Robin stitches it shut, leaving the spoon's handle sticking up like an antenna."
+  },
+  {
+    "id": "U1",
+    "title": "The Piece That Almost Fits",
+    "pitch": "You leap onto a giant jigsaw piece drifting beside an unfinished picture. Push it into the gap and a painted sheep gains a spectacular boot; nudge it away and the piece floats around to give the sheep a boot for a hat."
+  },
+  {
+    "id": "U2",
+    "title": "A Spin With Opinions",
+    "pitch": "You swat a giant wooden top along its painted rim, sending it spinning gently beneath you as its stripes merge into a wobbling face. Swat its tip instead and it tumbles end over end, making the face nod furiously."
+  },
+  {
+    "id": "U3",
+    "title": "The Balloon's Buried Moon",
+    "pitch": "You float down onto a giant deflated balloon and knead its soft surface, pushing a trapped marble into view beneath the rubber. Jump off quickly and the marble rolls into the balloon's neck; stay loafed and it settles beside your nose."
+  },
+  {
+    "id": "D1",
+    "title": "A Door for Every Delivery",
+    "pitch": "You swat either of two dangling label tabs beside an automatic loading door. The upward arrow makes it rise around you like a curtain; the sideways arrow makes it slide aside, leaving you framed in a tiny parcel-sized doorway."
+  },
+  {
+    "id": "D2",
+    "title": "Contents Under Investigation",
+    "pitch": "You step beneath an inspection lamp and bat the label hanging from its shade. The open-box symbol makes the light reveal your shadow's magnificent ears; the closed-box symbol drops a cardboard cover over the lamp, leaving only your glowing whiskers visible."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushioning Department",
+    "pitch": "You jump onto a parcel scale and press one of its dangling label tabs. A feather symbol releases one enormous packing pillow beneath you; a spiral symbol unrolls a long strip of bubble wrap, which announces every step with a pop."
+  }
+]

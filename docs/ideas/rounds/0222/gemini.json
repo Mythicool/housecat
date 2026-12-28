@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:31:00.492Z",
+  "digest": "c672069b87b123d892200b8398cf62217eead0d355814b3eb879bb9b6c0d2daa",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Self-labeling as FRAGILE for a pillow fort or EXPRESS for a speedy pillow-hat zip is a standout, cheap Depot gag, though two-step taping and piled pillows risk fiddly aiming or camera occlusion."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Picking a grand OVERSIZE swing or a snug SMALL squeeze with a polite second swing for your tail is cheap, readable comedy, though closely hung brushable labels risk mis-triggers or finicky tail timing."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Choosing cozy bobbing inside a giant thimble or rim-perching to capsize into a slow tumble is a cheap, tactile Under toy, though deep walls risk hiding the cat and an inverted drift needs a clean reset."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Dropping tinsel early for a shiny tail or looping around Robin's chair to crown them is peak mischief, though Robin's head sits high above cat view and clean garland wrapping is tricky on a procedural budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Rubbing GIFT for a bow between your ears or RETURN to have it politely served on a tray is cheap, charming, and clear at cat height, though RETURN depends on wearing a bow first and feels thin if picked cold."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Gliding bowl-first in a giant teaspoon or drifting backward as a solemn spoonful is charming and cheap, though swatting the spoon's own handle from inside the bowl feels spatially awkward and unintuitive."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Shifting weight on a giant safety pin to turn slowly or swing tail-first is a cheap, readable leverage toy, though passive button scenery gives too slight a payoff between choices to earn a second try."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Jumping center or edge on a draped bathrobe to sash the stool or wear the robe is a cute cat-height gag, though procedural cloth sliding and belt-wrapping are costly to fake cleanly and Robin is absent."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Swatting a lint roller for a fur stripe or knocking it off for feathers is cheap to build, though subtle prop textures read poorly at cat height, the drop ends play, and Robin is missing from the gag."
+    }
+  ]
+}

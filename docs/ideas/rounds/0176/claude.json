@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:58:27.676Z",
+  "digest": "b632d11e4f2f005cf00fdad2a147bbc0c55d4b7e6b0013faf6557ed9f033968f",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "The cat chooses between a shirt on the head and a folded shirt that sprouts a cat, and both are funny at cat height. Risk: cloth folding is costly, so fake it with canned shapes."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "An accordion that breathes in or out under the paws makes a clear push-pull toy with free procedural sound. Risk: the edge-versus-middle rule can feel arbitrary without strong visual cues."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "KEEP TOGETHER read literally as a giant paper belt around the cat and the printer is a strong label joke. Risk: being wrapped up can read as trapped, so the release must be instant."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hang time decides where Robin goes, which makes believable mischief with a human reaction. Risk: an empty hallway or a curtain peek is a weak payoff to try twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The release point on a giant paper windmill sets the shadow result, a strong dream image. Risk: shadow-only results are subtle at cat height and the release timing may feel fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Passing slowly or quickly through a huge bubble wand is a lovely low-gravity image. Risk: the refraction shaders strain the 60 fps budget, and a trapped tail reflection is hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flicking peanuts into a shower that an upside-down umbrella catches is a good KEEP DRY gag. Risk: a burrowed cat cannot see the closed umbrella, and many particles cost frames."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The timing of the swat decides whether the paddle turns the cat or the carton, which is cheap and clear. Risk: the GENTLE TURN link is weak and a turned box is a mild reward."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A flour stripe versus a tapped march gives two outputs from one prop. Risk: a cat carrying a brush by its bristles is not believable, and the march will not read as caused by the cat."
+    }
+  ]
+}

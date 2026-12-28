@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:59:40.919Z",
+  "digest": "c2f29fd48d6619ff9edc023cf1ced8bf33be3ca066374576c71e398b6f461f08",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Turning floorboard squeaks into a sock mountain or tiptoeing past nails cheap, readable domestic comedy, though it risks plateauing fast without a peak payoff or crisp step-versus-tiptoe feedback."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Smacking a service bell to stack fluttering WAIT labels on an obedient robot's forehead is peak Depot comedy, though aligning bell, printer, and forehead at cat height with a clear stack cap is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a conveyor arrow backward to confuse a polite scanner cleanly embodies label-obedience on a tiny budget, though keeping the arrow reachable on a moving belt and adding depth past two passes is a risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Riding a giant unspooling measuring tape to either wrap a pencil or wear it as a striped scarf is dreamy, replayable fun, though preventing spline clipping during wraps without heavy physics is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Batting a tub plug for Robin to chase or leaving it for a solemn pat has authentic cat energy and great acoustics, though high tub walls can hide her kneeling chase and make procedural hand IK expensive."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Steering a floating giant keycap to make an oversized keyboard bow or keep it as a square boat is charming, though weight-based drifting can feel slippery and a huge bowing board strains cat-height framing."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Tugging an oven mitt to start a playful hand chase or leaving it drooping feels warmly domestic, though crouching kitchen navigation and realistic arm IK are pricey for a procedural prototype."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Loafing on a tilting tray to make a shy sorting arm mimic your lean is cute and cheap, but it drops The Depot's label-obedience hook and makes left-versus-right leaning feel mechanically thin."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Telescoping a giant spyglass to ripple or isolate moon-like buttons has lovely dream imagery, but pulling a barrel feels un-catlike and the distant button reaction risks reading vaguely at cat height."
+    }
+  ]
+}

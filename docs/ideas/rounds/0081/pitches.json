@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's Last Plate",
+    "pitch": "You swat a dry plate left or right in the dish rack. One way, it settles upright behind a row of bowls like a tiny sunrise; the other, it leans against them, and Robin finds the dishes apparently applauding."
+  },
+  {
+    "id": "H2",
+    "title": "The Floorboard Informant",
+    "pitch": "You jump onto the squeaky floorboard or step carefully around it while Robin wraps a present. A jump makes Robin whip the wrapping paper over the surprise; a quiet approach leaves the paper open, with Robin hiding behind the bow."
+  },
+  {
+    "id": "H3",
+    "title": "Ice Cube Rehearsal",
+    "pitch": "You push an empty ice cube tray across the kitchen floor, either toward Robin's feet or beneath a chair. Robin slides it back like a waiter presenting a bill, or discovers it under the chair and checks for a very small tenant."
+  },
+  {
+    "id": "U1",
+    "title": "The Excavation Regatta",
+    "pitch": "You dig around a toy sailboat buried in a giant drift of flour. Free the bow and it slowly rises nose first, carrying you like a figurehead; free the stern and you float backward aboard it, captain of a retreating expedition."
+  },
+  {
+    "id": "U2",
+    "title": "The Telescope's Other End",
+    "pitch": "You grab the rim of a giant telescoping spyglass and pull it open or push it shut. Open, its far end reveals your enormously magnified paw; shut, the same paw appears comically distant, as though it has left without you."
+  },
+  {
+    "id": "U3",
+    "title": "A Button's Long Goodbye",
+    "pitch": "You jump onto a giant lost button floating above a soft hill. Land near its edge and it tilts, letting you drift through one enormous buttonhole; land in the middle and it stays level, displaying you like the world's least useful coat."
+  },
+  {
+    "id": "D1",
+    "title": "Declared as Air",
+    "pitch": "You loaf in the center of the weighbridge or perch on its rim. The warehouse reads your parcel label and weighs you: a centered loaf earns a snug foam cradle, while the rim perch gets a comically oversized one."
+  },
+  {
+    "id": "D2",
+    "title": "The Arrow's Ambition",
+    "pitch": "You swat a loose direction arrow on your parcel label until it points left or right. A sorting arm follows the arrow, setting you beside a stack of tiny boxes or a single enormous box that makes you look like its address."
+  },
+  {
+    "id": "D3",
+    "title": "Perforations for a Passenger",
+    "pitch": "You grab either end of a perforated label on a stationary carton and peel it. One end tells the packing machine to tuck you beneath a neat paper flap; the other makes it fold the flap into a little welcome mat."
+  }
+]

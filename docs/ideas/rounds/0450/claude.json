@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:36:49.057Z",
+  "digest": "0f34c4050b40823926fdb2405bc639891073e3da7d1e7802aa767e5706f0ccc6",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "COPY vs ORIGINAL is a witty label pun that turns the cat's own paw into two very different, readable marks; risk is a giant stamp descending on the cat's box reading as a threat, not a joke."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Sitting on paper is true cat behavior, and stickers on the belly plus a gentle lift from Robin is a payoff worth trying twice; risk is the cost of animating the lift and keeping a small sticker sheet readable."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A slow polite rise vs a sudden launch shows clearly that machines obey labels, and it is cheap to build; risk is a one-note gag, and the topple could read as mess or failure."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A cat riding a slow carousel top is a charming dream image; risk is an unclear grab-leap-perch sequence and spin motion that blurs readability at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A crumb trail to a hidden treat feels like believable mischief; risk is weak contrast, since both choices end with the cat getting the treat."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding inside a rolling thimble with rattling marbles is a cozy sound-driven hook; risk is that the walls hide the cat and the rolling view is hard to frame."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Batting a cord to nudge out a toy is cat-true; risk is a dead pull branch, costly cord physics, and a cat tangled in a lamp cord sitting badly with the no-harm tone."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tilting a giant jigsaw raft reads well from a side view; risk is a choice between two landings that differ only in decoration and change nothing."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A lamp revealing a cat outline is a neat idea; risk is the vague cause and effect of a beam stamping shadows, which makes both outcomes hard to read and hard to predict."
+    }
+  ]
+}

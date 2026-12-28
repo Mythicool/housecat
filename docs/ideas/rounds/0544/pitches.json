@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Editorial Fold",
+    "pitch": "You jump onto Robin’s folding newspaper while it lies open on the floor. Land in the crease and the pages fold around you like a tiny tent; land on an edge and one page flips up to hide Robin’s slippers."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf Inspection",
+    "pitch": "You knead Robin’s wool scarf where it drapes over the sofa arm. Work the hanging end and it slides down to pool around your paws; knead the bunched end instead and a woolly loop settles over Robin’s hand."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Scout",
+    "pitch": "You grab a sock from Robin’s laundry pile and choose where to hide it. A mirror shows whether Robin can see behind the cushion: hide there and Robin retrieves it immediately; tuck it under the sofa edge and Robin lifts the empty cushion instead."
+  },
+  {
+    "id": "U1",
+    "title": "Cork Ferry",
+    "pitch": "You jump onto a cork raft drifting beside a giant sink plug. Land near the middle and it glides level past the plug; land at the edge and it tilts, spilling its cargo of enormous crumbs into a slow, floating parade."
+  },
+  {
+    "id": "U2",
+    "title": "Snowflake Sail",
+    "pitch": "You swat a giant paper snowflake floating beside an oversized boot. Tap its center and it sails through the boot’s open top; tap one delicate point and it spins slowly around the boot, dressing it in a revolving paper collar."
+  },
+  {
+    "id": "U3",
+    "title": "The Patient Whisk",
+    "pitch": "You grab a wire loop of a giant lost whisk floating above a huge mixing bowl. Pull inward and the loops gather around you like a cage; push outward and they spring apart, gently bouncing you into the bowl."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf Life",
+    "pitch": "You jump onto the lost parcel shelf and nose either a HOME label or a HOLD label. HOME makes the shelf roll toward the exit with you aboard; HOLD makes it tuck you between two boxes and lower a tiny dust cover."
+  },
+  {
+    "id": "D2",
+    "title": "Locker Roommate",
+    "pitch": "You step into an open parcel locker and swat either the EMPTY or OCCUPIED label beside its door. EMPTY prompts the locker to offer you a folded cardboard insert; OCCUPIED makes it politely slide a second parcel into your lap."
+  },
+  {
+    "id": "D3",
+    "title": "The Padding Press",
+    "pitch": "You loaf on a padded packing press and paw either the FLAT or PUFFY label. FLAT lowers a soft lid until your ears poke out; PUFFY inflates cushions around you until you look like the center of a flower."
+  }
+]

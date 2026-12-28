@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T12:51:47.671Z",
+  "digest": "3a68b23adfe8c7d49537ff1377911c5b5bc1e5185ab3981f47d3b8bb79a7f932",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Tagging the gate or yourself with a meow-printed FRAGILE label nails Depot's rule with cheap decals and hilarious dual payoffs, though wearing it needs other machines to react so it stays more than a one-gate gag."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Giant abacus beads turn one cheap procedural prop into two distinct cat-height moves, riding the wire or colliding beads for a wobbly vertical squeeze, but tuning that bounce to feel reliable without clipping is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting a rolling pin into a bridge or toward Robin's bowl to free a runaway grape nails counter-height mischief, though a rolling bridge feels fiddly and Robin's physics-synced catch is fragile."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A cat-height pallet jack handle cleanly contrasts a cheap LIFT elevator against a literal-minded scanner stamping empty floor, but the stamp branch risks being a one-off gag unless another machine tries to collect it."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Drifting inside a giant teacup or spinning its handle to pour floating teaspoons captures Under whimsy with cheap geometry, yet high cup walls can block cat-height sightlines and the spoons lack a clear gameplay payoff."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Pulling label backing across belts or letting it coil to baffle a scanner fits Depot cleanly at cat height, yet letting go early feels like an accidental miss and a ribbon that both bridges and coils is fiddly to tune."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tipping a giant snow globe into a ramp or hopping atop it for a dramatic flake swirl looks charming for The Under, but the upright choice is purely cosmetic while glass overdraw and particles tax a tight 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Pulling an umbrella into a windowsill ramp versus watching it open to catch Robin's coat has sweet sitcom charm, yet doing nothing is a weak choice played above cat height with costly procedural coat and canopy rigging."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tucking into Robin's dangling oven mitt is an adorable household image, yet both options collapse into the same passive cloth gag with contradictory input logic, hidden cat sightlines, and tricky procedural mitt clipping."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:41:23.510Z",
+  "digest": "1e5fa0d5ff0f82f27dbac3c20fd416187bc055943ab8fa07a67c94170259e89c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin mistaking your tail for an umbrella handle is a gag worth seeing twice. Risk: a tug on the tail can read as harm, and carrying the stand needs careful animation."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Flour paw prints and a lopsided pancake are clear results at cat height. Risk: the rolling pin's physics must stay predictable, or the stop-or-let-roll choice feels random."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A timer that seems to guard a banana is a funny reveal, and the prototype is cheap. Risk: waiting for the ring is dead time, so the countdown must be short or fun to watch."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A barrier that frames you like a performer fits the label logic, and the tail spotlight is a good gag. Risk: the label side and its result are hard to read from under the barrier."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A snow globe blizzard and a cat-shaped clear patch make a lovely image. Risk: the near or far choice feels arbitrary, and snow particles strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding forks that obey FACE DOOR or FACE WALL makes the Depot rule easy to read. Risk: an empty doorway and a brick wall are weak rewards, so the choice may not draw a second try."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Meowing into a giant whistle uses voice in a new way, and the wobble answer is silly. Risk: floating into the whistle needs new movement, and the two results differ too little."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a giant abacus bead is a clear scale joke. Risk: the result is mostly movement, so it plays like a level path more than a delightful choice."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Peeling a label to steer a sorting arm fits the Depot. Risk: a painted smile and cartoon eyes are arbitrary results, so the cat's choice has no consequence you can read."
+    }
+  ]
+}

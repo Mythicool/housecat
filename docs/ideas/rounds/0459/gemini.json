@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:54:37.973Z",
+  "digest": "0cc36a839a467915e468bc78ab4d7ef4e070ff0bf05596fb1a99f1f696b471dd",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Rubbing fur onto a barcode to slow an EXPRESS parcel nails the Depot premise with two hilarious, cheap conveyor outcomes, though keeping the tiny fur stripe legible at cat height is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing on a FILL EMPTY SPACE pillow delivers adorable literal machine comedy whether you get tucked to your ears or watch a carton puff open, but piling pillows around the cat risks camera occlusion."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pawing a cork coaster to drag Robin's mug or reveal it stuck underneath as a tiny hat is authentic, cheap tabletop comedy, though making leaving it alone feel like an active choice is the biggest risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Shifting weight on a giant floating mitten to make its fingers wave or ride it flat as a raft offers tactile, dreamy play, but the waving fingertips may be hard to read as a wave from cat height on the palm."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hiding in a flowerpot until Robin spots your ears is charming, cheap household mischief, yet the pot rim risks hiding both your ears and her reaction while jumping out early leaves a flat loose-soil payoff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Drifting on a giant magnet to gather and shed a musical beard of lost keys has strong Under charm, but keys dangling beneath you are hard to see at cat height and many magnetic bodies risk the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting at your mirror twin as Robin slides the wardrobe door is a cute cat gag, but a flat sliding mirror does not optically glide a reflection sideways and live reflections strain a cheap 60 fps prototype."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Pushing through plastic strip curtains offers tactile cat mischief, but no machine actually obeys the KEEP TOGETHER label and translucent clinging strips risk alpha overdraw, clipping, and awkward camera framing."
+    },
+    {
+      "id": "U2",
+      "score": 3,
+      "reason": "Riding a giant toy train through sofa stuffing fits The Under visually, but the arbitrary link between grabbing the chimney and gathering a nose cloud weakens the choice while fluffy particles risk 60 fps overdraw."
+    }
+  ]
+}

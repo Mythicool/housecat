@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:31:19.756Z",
+  "digest": "8ba6d91317a179b12c737dde7eb5134410e5c48549dea99480b0ffb06c7e8190",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A swat that decides who wears the sticky note is funny, readable and cheap. Risk: oscillation timing may feel random unless the fan's facing direction is very clear at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The machine reads the label literally, so the two outcomes contrast sharply and suit the Depot. Risk: tipping the cat could read as rough unless the paper cushion and serene pacing sell it as gentle."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The lampshade hat is a delightful dream payoff and the two lenses are easy to read. Risk: the link between each lens and its outcome feels arbitrary, so players may not predict their choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A clear porthole with Robin peeking back is warm and believable. Risk: low versus high only changes Robin's pose, so the choice is weak, and a condensation effect may cost frame time."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Treating the cat as cargo fits the label logic well. Risk: being tilted into a van may feel like being shipped away, and Returns gives a flat payoff."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Drifting past in a spool like a barrel is a strong visual gag. Risk: threading physics and timing are costly, a giant needle may suggest harm, and the title does not match the pitch."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Robin squeezing sideways through the gap is good comedy. Risk: a door swinging onto Robin's feet breaks the no-harm tone, and a cat pulling a doorstop out is a stretch."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A cat riding inside an unwinding reel is novel. Risk: both outcomes are just travel and a return to the same scanner, and cable unwinding physics is costly for a slight payoff."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "An eraser used as a raft suits the dream setting. Risk: kicking is not a natural cat action, and ending up facing backward is too subtle to feel like a real consequence."
+    }
+  ]
+}

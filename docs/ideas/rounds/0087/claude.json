@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:53:46.941Z",
+  "digest": "5949be39ae8cb7ae6ced153bdebd3d6206e0c2d0a9952e917e9476214a889249",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Classic cat-in-bag behavior with a funny eye-to-eye payoff that reads instantly and is cheap to build; risk is that Robin's peek animation must look expressive enough when viewed from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "An upside-down label that makes the crate reverse shows the Depot's label logic clearly and invites a second try; risk is fiddly aiming when swatting the label onto the crate."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A mouse riding on Robin's shoulder is a charming delayed payoff for doing nothing; risk is that the cat may never see the shoulder from the floor, so the result needs framing."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The oversized cushion filling the doorway is a good sight gag that follows the labels, but the two outcomes feel like one switch with two settings rather than a real choice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Your face framed in a snowflake hole like a portrait is a lovely dream image; risk is precise landing on a moving object and a flat-glide branch that looks like nothing happened."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Long-eared shadow ears are funny and fit The Under's strange scale; risk is that dynamic shadows are expensive at 60 fps and the doodled fish reveal is vague."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The hidden smiley adds warmth between cat and Robin, but a tiny drawing on a tabletop and a mug base is hard to read from cat height, and the two outcomes feel too alike."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Bristles that bow one by one are delightful; risk is that steering a marble is not a natural cat action and a real-time reflection is weak as a payoff and expensive to render."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A paper crown is whimsical, but STACK gives no reason for it, so the label rule breaks; the result reads as random and does not teach the player why it happened."
+    }
+  ]
+}

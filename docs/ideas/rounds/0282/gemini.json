@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:41:56.841Z",
+  "digest": "6db51506229c0c64e9abc3e723a2ac7d0464a4803b08057e05329e8d19396315",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a live label onto the dispenser or yourself nails Depot's rule with hilarious, readable slapstick, though reliable self-taping aim and clean tape-on-fur visuals are the main risks."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Turning loafing into a sofa-bolster counterbalance gives Robin crisp, cat-height seesaw comedy on a cheap hinge rig, but a procedural cushion can feel plank-stiff and lose steam after two flips."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Deadpan air-pillow packing turns simple loafing or hopping away into an instant, ultra-cheap visual gag under a Depot sign, though the static trigger risks feeling one-and-done if the pillows stay inert."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Shifting your weight inside a floating thimble creates a cozy, tactile center-of-mass toy that fits The Under cheaply, but tall thimble walls risk hiding the small gray cat at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Circling a chair with shiny tinsel offers continuous, readable cat mischief and a great Robin payoff, though procedural garland-chain physics wrapping chair legs can snag or strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting a sticky lint roller into a sock or onto your flank sets up funny household cleanup with Robin, but making a firm shove rebound onto your side feels physically contrived and fiddly to control."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pushing off a giant floating buttonhole delivers a charming Under sight gag that is cheap to prototype, but it plays more like a one-shot pose than a replayable choice and fights a rear cat-height camera."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Spinning off a giant drifting safety pin evokes dreamy Under scale, but drifting backward into a mitten thumb feels overly scripted while zero-g rotation risks camera disorientation and mesh clipping."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Using a swing gate as a tiny revolving door has mild charm, but the THIS SIDE UP label never explains the gate or stray cardboard tray outcomes and backing through feels awkward for cat controls."
+    }
+  ]
+}

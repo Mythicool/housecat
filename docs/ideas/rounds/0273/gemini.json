@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:26:10.712Z",
+  "digest": "8898dfe18fc66130d5d9e77a7da8e387ecb84c46ac1e7636012b34047ab4652e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tactile floor-level comedy contrasts clattering metal bowls and Robin peeking against a dead rug stop in a cheap prototype, though the rug dead-end risks losing replayability without brisk cube resets."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a light onto labels creates two vivid, cheap shadow payoffs—giant silhouette play or sending your shadow outside—though aiming and framing lamp, labels, and shutter at cat height is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Tugging a dangling sleeve to mask PARK or FOLLOW is the purest, cheapest Depot label rule right at cat height, though the static stay-put outcome feels muted next to the cart trailing you."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hold-versus-release door-handle jumps turn Robin's knock into sharp household comedy on a tiny budget, though mid-jump timing can feel fiddly and the closed door hides Robin's visual reaction."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tipping a giant domino to wake pip-matching moon eyes or trigger a blanket hide nails Under dream logic, but giant scale threatens cat-height sightlines to both the domino face and moon."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Kicking peanuts to pop box flaps open or leave one vacuum-spared peanut on your head is a charming Depot gag, but dynamic peanut physics risks the 60 fps budget and overhead chutes hurt cat-height readability."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pushing file pockets open for a rising paper crown or squashing them shut has tactile contrast, yet squeezing behind the file occludes a cat-height view and lacks Robin's grounded household mischief."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Rolling a giant hair roller to wrap or unspool a curly ribbon fits The Under well, yet walking toward open ends contradicts cylinder rolling while the interior hides the ribbon and strains 60 fps physics."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Folding a giant paper windmill into a hat or spinning beneath it like a tassel is whimsical, yet drifting around a hub breaks grounded cat controls, hides the tall hat above eye level, and complicates folding art."
+    }
+  ]
+}

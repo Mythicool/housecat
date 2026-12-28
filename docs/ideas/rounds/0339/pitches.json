@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pot Luck Percussion",
+    "pitch": "You swat an empty flowerpot toward Robin's wooden spoon, making the spoon tip and tap the floor like a tiny drummer. Push the pot the other way and it traps the spoon instead; Robin lifts the pot to find a silent instrument."
+  },
+  {
+    "id": "H2",
+    "title": "Wardrobe Peekaboo",
+    "pitch": "You hook a paw around the sliding wardrobe door and pull it shut, leaving Robin staring at a single paw poking out. Push it open instead and a hanging dressing gown swings forward, giving Robin an unexpectedly enthusiastic hug."
+  },
+  {
+    "id": "H3",
+    "title": "The Receipt Rehearsal",
+    "pitch": "You tug a long receipt from beneath Robin's keys, pulling the keys across the table until they jingle. Grab the other end instead and the receipt curls around your paw; Robin follows the rustling to find you wearing a very long cuff."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Harvest",
+    "pitch": "You jump onto a giant magnetic horseshoe and tilt it toward a floating cluster of spoons, which snap on into a shiny mane. Land on the other tip and the spoons drift past, leaving the horseshoe sporting one lonely teaspoon."
+  },
+  {
+    "id": "U2",
+    "title": "The Caboose That Got Away",
+    "pitch": "You swat the coupling on a giant toy train as it drifts past a cushion-sized station. Leave it connected and the whole train floats through the arch; uncouple the caboose and it gently bumps the station, turning its clock face sideways."
+  },
+  {
+    "id": "U3",
+    "title": "A Comb for the Comet",
+    "pitch": "You grab a giant hair comb drifting beside a cloud of loose feathers. Pull it teeth first through the cloud and the feathers line up like a ridiculous tail; pull its smooth back through instead and they scatter around you like a feathery halo."
+  },
+  {
+    "id": "D1",
+    "title": "Aisle of the Beholder",
+    "pitch": "You swat a barcode roller across a label marked WINDOW, and a warehouse machine raises a little viewing hatch beside you. Roll it across FLOOR instead and the machine lowers a platform, presenting you to an empty aisle like a distinguished guest."
+  },
+  {
+    "id": "D2",
+    "title": "The Doorway's New Fringe",
+    "pitch": "You push through a plastic strip curtain beside a scanner marked LONG. The machine reads your stretched silhouette and sends an absurdly long empty tray past. Loaf behind the strips instead, and it delivers a square tray that fits only your paws."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Turntable",
+    "pitch": "You jump onto a parcel turntable beside two labels. Swat FACE FORWARD and it rotates you toward a waiting camera; swat FACE AWAY and it turns your tail toward the lens, where a flash produces a splendidly unhelpful inspection photo."
+  }
+]

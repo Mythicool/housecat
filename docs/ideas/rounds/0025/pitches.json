@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sunshine Instructor",
+    "pitch": "You loaf in a sun patch until Robin lays a cushion there; after two visits, they keep moving it to follow you. Jump onto the bare floor instead, and the cushion waits in the sun while you occupy Robin's chair."
+  },
+  {
+    "id": "H2",
+    "title": "Coat Check",
+    "pitch": "You swat the fresh snow on Robin's hanging coat, and a little cascade lands on their waiting boot. Rub against the coat instead, and the snow slides neatly into the empty boot; Robin discovers it with one very surprised step."
+  },
+  {
+    "id": "H3",
+    "title": "The Dish Towel Pupil",
+    "pitch": "You grab a dish towel trailing from the oven handle and tug until Robin tucks it back. Repeat, and Robin starts tucking it in before you arrive. Leave it alone instead, and its tempting corner hangs untouched all evening."
+  },
+  {
+    "id": "U1",
+    "title": "The Stamp's Soft Rebound",
+    "pitch": "You jump onto a giant bouncing rubber stamp as it touches a floating sheet, making it spring away with your paw print on its face. Jump off before it lands instead, and the sheet gets the print while you drift upward."
+  },
+  {
+    "id": "U2",
+    "title": "North Has Company",
+    "pitch": "You grab one end of a loose compass needle and drift around its giant pivot, turning the needle until a painted north passes beneath your paws. Let go early, and it swings back, gently carrying you toward the opposite letter."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Spectacle",
+    "pitch": "You leap through one lens of a giant floating pair of spectacles, nudging it into a slow roll that frames you in the other lens. Land on its bridge instead, and both lenses tilt down like an enormous disapproving face."
+  },
+  {
+    "id": "D1",
+    "title": "Windbreak Delivery",
+    "pitch": "You swat an AIR CURTAIN label onto a carton, and the machine blows a neat curtain around it. Sit inside the gust to teach the scanner your favorite spot; leave the label off instead, and your fur stays magnificently flat."
+  },
+  {
+    "id": "D2",
+    "title": "Pallets at Attention",
+    "pitch": "You jump onto a stack of empty pallets beside a THIS SIDE UP label, and a lift turns the whole stack upright with you perched on top. Sit beside the label instead, and the lift leaves the pallets flat for climbing."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Window",
+    "pitch": "You press your nose against a clear address pouch marked DELIVER HERE, and a sorting arm parks a tiny empty carton beneath your face. Paw the pouch onto the floor instead, and the arm carefully delivers the carton to your feet."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:46:40.985Z",
+  "digest": "6f48aa5928b87817d8a34efae8c82970cda9acecdb5d8967fb64130f48ab2191",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Delightful label comedy turns one SOFT tag into either a peanut mound or a box-fort gag with one peanut on top, though faking the mound at 60 fps and framing the top peanut at cat height need care."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pairs tactile floor-level ice batting with a warm water-bowl ice-ship payoff on a cheap procedural budget, but Robin's delayed pickup needs clear cat-height telegraphing so leaving the cube feels responsive."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Contrasting swat-up and cling-down blade rides deliver both dreamy elevation and a goofy paper-moustache gag, though clinging cleanly to moving blades and capping drifting scraps for 60 fps clarity are tricky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Turning a giant floating domino's pips into stepping stones is an iconic, cheap Under toy, yet the blank-back drift risks feeling like a whiff unless face orientation and its playful payoff read clearly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Reprogramming a lamp into a floor-chasing spotlight fits Depot's label rules and invites immediate play, but framing a high ceiling shadow from cat height and controlling arrow orientation cleanly are major hurdles."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Deadpan tape-gun obedience contrasts politely pausing overhead against a slapstick curled tape ring with great procedural sound, though the HOLD wait loop risks feeling slight and curling ribbon physics can look stiff."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Floating on or inside a giant umbrella creates a cozy dreamlike toy, but both branches converge on nearly the same bubble-release payoff while the deep fabric bowl risks camera occlusion and concave collision snags."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Authentic cat door-etiquette brings gentle warmth with Robin, yet it plays like a one-shot scripted vignette whose nuanced human laundry and hand-offer animations are costly to sell with procedural art."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Dragging a napkin into an under-chair fort that Robin joins is sweet, but leaving it on the table rewards doing nothing with a flat fold while convincing procedural cloth dragging and folding are fiddly at 60 fps."
+    }
+  ]
+}

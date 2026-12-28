@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:33:34.820Z",
+  "digest": "25c587b81c1ee05a12b1446d7f818e19837c132e1f632284a6a2470728701013",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Tricking a literal COPY chute into piling a lopsided peanut tower is funny, cat-height, and cheap to prototype, but it risks unclear sensor feedback and jittery 60 fps stack physics."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Turning giant domino pips into a matching row of oversized raindrops is dreamy, readable, and cheap to prototype, though it risks peaking after two flips without extra pip patterns or splash play."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Conditioning Robin into bowing to an empty doorknob is a hilarious, low-cost escalation that fits cat mischief, but its biggest risk is players missing the delayed punchline across repetitions."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Choosing a slipper taxi versus a sock-shuffling blanket bribe is charming and floor-readable, but its biggest risk is distinguishing paw-in versus sprawl inputs and cheaply animating the carry and blanket."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The literal-versus-polite BOW pun pays off with a persistent bowing machine at cat height, though its biggest risk is fragile English wordplay clarity and procedural ribbon-curling around the box."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Contrasting ice-cube fetching with Robin proudly catching a puddle is sweet domestic comedy, but Robin's proud expression reads poorly at cat height and waiting for ice to melt risks sluggish pacing."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Spinning a giant paper windmill to curl or unfurl a silly ribbon fringe is a playful visual toy, though blade-clinging stretches existing cat actions and procedural ribbon physics can clip or obscure the view."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Expressive eyelid shutters and morning stretches give the labeled bay lamp cheap procedural charm, but it plays like a binary light switch with awkward overhead framing at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Tipping a giant coat button to give a cushion comical expressions fits The Under's surreal props, yet the cross-eyed pareidolia relies on fragile perspective that breaks down at cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:38:40.597Z",
+  "digest": "7be9175b6659a90d2718c5c3e703f6ac01822611a0cab517d942793d07e3c705",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: one push gives two visibly absurd results, a square cloud or a blue apple patch, which invites a second try. Risk: steering in low gravity and reading the giant scale at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: the reveal of the guilty face is a strong comic payoff from one swat. Risk: leaving the crumb alone ends in a quiet wipe, so that choice may feel flat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: the mitt lands thumb-up, or Robin waves it at you, and both are warm, readable gags. Risk: the tug and the jump feel unrelated, so the choice may not read as one decision."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a parade of socks against one sock neatly zipped is a charming contrast. Risk: many floating giant socks could strain the 60 fps budget, and letting go may feel like doing nothing."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a slow, wobbling ride on a top is tactile dream play. Risk: spin physics are costly to tune and can feel unstable, and the bow to the boot may read unclearly."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: paws that stick out under the curtain are a classic cat joke. Risk: both choices end with Robin finding you, and batting a lamp cord hints at a hazard in a game with no harm."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a paw portrait on the wall is a fun self-expression beat that fits the label rules. Risk: left and right paws give near-identical results, so the consequence is weak."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: riding up through a roof that folds flat is a neat reversal of the label. Risk: a descending tray with a countdown reads as a threat and fights the no-failure tone."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Hook: an UP arrow that lifts your end of the platform is a clear label rule. Risk: the two choices are mirror images with no difference in result, so a second try gives no surprise."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:08:51.717Z",
+  "digest": "b15c30b19f58111beeeb56837850edcc512870b2fcf5efd67bd6bf33bb7b4e44",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Moving under the paper is real cat stealth, and Robin's reaction tells you clearly that you were seen. Risk: the paper must slide smoothly, and Robin's line of sight must be easy to read."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A door that obeys a label too literally fits The Depot well and works at cat height. Risk: the mop reveal is a weak reward, and dragging the parcel may feel like a chore."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Both choices pay off: one flattens the box into a useful ramp, the other starts a peekaboo game with Robin. Risk: the box squashing must look clear and must not break the cheap physics."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The giant ear shadows are a funny reward for picking the right box end. Risk: a moving light that casts shadows costs a lot at 60 fps, and the result is only for looks."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting either end of the top is a natural cat action that gives two very different results. Risk: which end you hit is hard to see at cat height, and painting stripes adds a drawing cost."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Getting a toy to slide down to you is a nice outcome, and the hoist obeys the tag in a clear way. Risk: players may not see which handle does what, and it feels like a common ramp puzzle."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Flipping the piece to choose between a bridge and a slide is readable. Risk: it plays like an ordinary push-block puzzle and uses little of The Under's dream mood."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin waving at your shadow is a sweet moment. Risk: real-time shadows strain the frame budget, and pulling a lamp cord is close to a household danger."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tipping the thimble to make a shortcut is easy to understand. Risk: the second result, paws seen through the dimples, is unclear and gives the player little reason to choose it."
+    }
+  ]
+}

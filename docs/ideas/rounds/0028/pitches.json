@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Two Robins on the Ceiling",
+    "pitch": "You swat a little hand mirror across the rug and send a patch of sunlight skittering up Robin’s trouser leg. Push it toward the window instead, and the bright patch lands on the ceiling, where Robin searches for the source."
+  },
+  {
+    "id": "H2",
+    "title": "The Plate Parade",
+    "pitch": "You jump onto the counter and nudge a plate in the dish rack, making its neighbors lean together like a row of sleepy dominoes. Nudge from the other end and they settle upright again, leaving Robin checking each one."
+  },
+  {
+    "id": "H3",
+    "title": "The Telltale Doorstop",
+    "pitch": "You hook a paw around the rubber doorstop and pull it free, letting the bedroom door slowly swing shut behind Robin. Leave the wedge in place and squeeze past it instead; the door stays open, exposing your hiding place."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse With a Mission",
+    "pitch": "You grab the key of a giant wind-up mouse and turn it while floating beside its back. Release it facing the nearby cushion and it walks there; face it toward the open suitcase instead, and it marches inside with you aboard."
+  },
+  {
+    "id": "U2",
+    "title": "Sailboat in the Blankets",
+    "pitch": "You dig at the sail of a toy sailboat buried in a giant blanket drift. Free only the sail and it catches a lazy breeze, pulling you uphill; uncover the hull too, and the whole boat floats away with you inside."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Accordion Hiccup",
+    "pitch": "You land on one end of a floating accordion and squeeze its bellows, puffing yourself toward a giant pillow. Jump onto the other end instead and the accordion puffs you toward an open drawer, playing one indignant note either way."
+  },
+  {
+    "id": "D1",
+    "title": "A Parcel of Many Pounds",
+    "pitch": "You loaf on a shipping scale beside two waiting labels. Stay still and the machine prints LIGHT, sending your tray beneath a fluttering feather duster; shift your weight as it measures and it prints HEAVY, summoning a tiny forklift."
+  },
+  {
+    "id": "D2",
+    "title": "One Cat, Two Tickets",
+    "pitch": "You cross the weighbridge in one slow walk, and a machine labels you ONE PARCEL before rolling out a single oversized cushion. Hop off halfway and return, and it records two parcels, delivering two cushions that sandwich you gently."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Sorting Flap",
+    "pitch": "You swat a hanging IN label onto a sorting flap, and the machine swings it inward to usher you into a cardboard cubby. Stick the OUT label there instead, and the flap swings the other way, presenting you to an empty night shift."
+  }
+]

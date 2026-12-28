@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Garland Stakeout",
+    "pitch": "You hide behind the sofa and swat a tinsel garland as Robin walks past. A strand lands across her slippers, making her shuffle like a tiny parade. Wait until she sits instead, and it drapes over her knees like royal trim."
+  },
+  {
+    "id": "H2",
+    "title": "The Persistent Stripe",
+    "pitch": "You bat Robin's lint roller across the rug, picking up a stripe of loose fluff that grows into a ridiculous fuzzy cuff. Nudge it onto the clean floor instead, and it rolls back bare, ready for another inspection."
+  },
+  {
+    "id": "H3",
+    "title": "A Choir of One",
+    "pitch": "You jump beside Robin's dish rack and tap a hanging wooden spoon, making it knock a pan just as she reaches for it. Tap the spoon after she lifts the pan, and it swings silently through the empty space."
+  },
+  {
+    "id": "U1",
+    "title": "Pinpoint Launch",
+    "pitch": "You leap onto the springy arm of a giant open safety pin and ride it down. Jump off quickly and the arm flicks a floating button overhead; stay aboard as it rises and you drift past the button yourself."
+  },
+  {
+    "id": "U2",
+    "title": "The Thimble's Slow Wink",
+    "pitch": "You crouch inside a giant thimble, watching a drifting marble approach its open end. Swat the marble and it plugs the opening like a shiny eye; stay still and it floats past, leaving you peering through an empty socket."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Patient Zipper",
+    "pitch": "You grab the pull of a giant floating zipper and drift along its teeth. Pull toward the closed end and two fabric panels meet around you like enormous lips; tug the other way and they part to reveal a drifting marble."
+  },
+  {
+    "id": "D1",
+    "title": "This End Up, Eventually",
+    "pitch": "You swat a loose label onto a tape dispenser marked UPRIGHT or leave it facedown. The dispenser wraps a passing box with its arrow pointing upward, or rolls the box onto its side to match your upside-down label."
+  },
+  {
+    "id": "D2",
+    "title": "The Gate Takes Sides",
+    "pitch": "You crouch beside a swing gate as a parcel approaches, then slap its PUSH or PULL label. The gate swings away to admit the box, or opens toward it and gently ushers it back down the short conveyor."
+  },
+  {
+    "id": "D3",
+    "title": "The Sleeve Inspector",
+    "pitch": "You jump onto a packing slip sleeve and paw its EMPTY label into view, or tuck it behind the FULL label. A nearby machine opens the sleeve like a gaping mouth, or pats it flat as though approving its paperwork."
+  }
+]

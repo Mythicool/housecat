@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Coat Weather",
+    "pitch": "You swat the fresh snow on Robin's hanging coat, sending a white puff onto the doormat. Stay perfectly still beneath it instead, and the melting snow drops one bead at a time onto your nose, making your whiskers twitch."
+  },
+  {
+    "id": "H2",
+    "title": "Window Seat Tactics",
+    "pitch": "You leap at the fly on the window, and it dodges aside as your paws leave two foggy prints. Crouch perfectly still on the sill instead, and the fly lands between your ears, where Robin can see it but you cannot."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion Folder",
+    "pitch": "You squeeze into Robin's open accordion file, spreading its pockets until receipts fan out around you like a paper tail. Loaf on its closed cover instead, and the elastic slips loose, flipping the cover up into Robin's hand."
+  },
+  {
+    "id": "U1",
+    "title": "North Has Wandered Off",
+    "pitch": "You swat a loose compass needle and ride its slow spin through the air, arriving whiskers first at a giant boot. Sit perfectly still on its tip instead, and the needle settles toward a floating keyhole, with your tail pointing the other way."
+  },
+  {
+    "id": "U2",
+    "title": "A Beam With Corners",
+    "pitch": "You jump onto a giant glass prism and tilt it, splitting a shaft of light into colored patches across a floating glove. Stay still on the flat face instead, and the patches hold steady while your enormous rainbow shadow yawns across the glove."
+  },
+  {
+    "id": "U3",
+    "title": "The Spool's Loose End",
+    "pitch": "You grab the loose thread of an enormous floating spool and pull, unrolling a soft bridge to a drifting hat. Let go halfway and the spool slowly reels the bridge back, carrying the hat along until it settles over you."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Preference",
+    "pitch": "You jump onto a stack of empty pallets beneath a FORK HERE label. A forklift slides under the stack and raises you to a shelf. Hide between the slats instead, and it lifts the top pallet, leaving you framed like an expensive sandwich."
+  },
+  {
+    "id": "D2",
+    "title": "Rustle on Arrival",
+    "pitch": "You burrow into crumpled packing paper beside a FILL BOX label, and a chute sweeps the whole rustling bundle into an open carton. Swat the paper under the KEEP FLAT label instead, and rollers smooth it out around your very unsmoothed body."
+  },
+  {
+    "id": "D3",
+    "title": "The Elastic Address",
+    "pitch": "You hook a claw through a return label dangling from a retractable badge reel and carry it to a waiting tote. The tote rolls backward to returns; release the label early, and it snaps onto your fur, sending you backward instead."
+  }
+]

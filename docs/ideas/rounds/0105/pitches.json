@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket of One",
+    "pitch": "You jump into the empty laundry basket and rock it toward Robin, who steadies it with one foot while you peer over the rim. Jump out instead, and the basket tips upright around you, leaving only your ears visible."
+  },
+  {
+    "id": "H2",
+    "title": "The Footwear Escort",
+    "pitch": "You grab the edge of Robin’s slipper as they slide a foot toward it, pulling it just out of reach. Let go and Robin gets dressed; hold on and you travel a short distance across the floor as an indignant passenger."
+  },
+  {
+    "id": "H3",
+    "title": "The Hanger's New Neck",
+    "pitch": "You swat a plastic clothes hanger lying on the bed. Hit its hook and it pivots neatly around your neck like an enormous collar; hit its shoulder and it spins away, prompting Robin to retrieve it while you watch from the pillow."
+  },
+  {
+    "id": "U1",
+    "title": "Aperture Acrobat",
+    "pitch": "You land on a giant old camera shutter and push one blade with your paw. The opening widens into a route through the camera; push the opposite blade and it closes, lifting you gently on a silver platform past the lens."
+  },
+  {
+    "id": "U2",
+    "title": "The Ribbon's Second Floor",
+    "pitch": "You grab an unspooling ribbon as it floats past a giant sewing tin. Pull it taut to make a narrow bridge to the lid; release it and the ribbon curls upward, carrying you into the tin among enormous, bobbing spools."
+  },
+  {
+    "id": "U3",
+    "title": "The Pocket Watch's Other Hand",
+    "pitch": "You jump onto the minute hand of a giant stopped pocket watch. Walk toward its tip and it dips to a floating glove; stay near the center and it slowly rises, delivering you to the watch’s open lid instead."
+  },
+  {
+    "id": "D1",
+    "title": "Upright and Out for Delivery",
+    "pitch": "You climb onto a hand truck bearing an UPRIGHT label. The machine tilts its platform to keep you vertical, revealing a low doorway; jump onto the handle instead and it stands the truck straight, presenting you to a startled parcel clerk."
+  },
+  {
+    "id": "D2",
+    "title": "The Chute's Careful Corner",
+    "pitch": "You swat a FRAGILE label onto the entrance of a spiral chute, and its rollers slow enough for you to hop between them. Leave the label on the nearby parcel instead, and the chute sends that parcel around with an absurdly stately wobble."
+  },
+  {
+    "id": "D3",
+    "title": "The Do Not Stack Stack",
+    "pitch": "You loaf beside a parcel marked DO NOT STACK, and a packing arm builds a tidy wall around both of you instead. Swat the label onto an empty crate and the arm surrounds that, leaving you a clear path to the break room."
+  }
+]

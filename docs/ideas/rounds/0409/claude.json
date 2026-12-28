@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:15:22.460Z",
+  "digest": "5653d8c8c328a898ba1ee428d17277bdb2e30ac26b3e1346bfc6dcb356a0ce2c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Both outcomes are warm and readable at cat height: a cozy lid roof or Robin finding your face among the shirts. Risk: lid hinge physics and Robin's reaction animation must stay cheap and reliable."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tinsel as a glamorous tail or Robin's scarf is a gift worth trying twice. Risk: rope or cloth simulation and fitting it to Robin's body could break the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Being crowned or crowning the dispenser gives two funny payoffs that show how the Depot obeys its machines. Risk: rolling control inside a spool may feel fiddly at cat speed."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Paddling a giant accordion pairs well with procedural sound and dream scale. Risk: the low and high routes differ mainly in pitch, so the choice may not read as a real choice."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Meeting yourself as a confused parcel in a mirror is a great joke and cheap to build. Risk: the empty loading dock is a flat outcome that players will not want to see again."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The FRAGILE label driving the gate fits the Depot rule clearly. Risk: the unoccupied pillow outcome is mild, and dragging a large pillow may read poorly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A tiny cheek rub that flips a dog into a grinning baby is cheap and charming. Risk: the payoff is a small image change high on the fridge, so it is weak and hard to see."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swinging round a giant marble on a safety pin shows dream scale well. Risk: the result depends on release timing, which feels like a skill test that can be missed."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A yawning case that releases rubber bands is a nice image. Risk: sealing yourself outside is a dud outcome, so only one branch has a reward."
+    }
+  ]
+}

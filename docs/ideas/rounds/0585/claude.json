@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:07:38.294Z",
+  "digest": "68cc3e8add124623c3e6c0380e9adbd3804523d28fe9669a3f42511f194ceb95",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Leaning in a basket that Robin lifts gives a warm, readable discovery gag. Risk: weight-shift may need a new lean action, and Robin's lift animation must sell the ears-peek moment."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Stealing versus placing a slipper gives two funny Robin reactions anyone would replay. Risk: a foot entering a slipper full of cat must read as gentle, not as stepping on the cat."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Printing a label and then mailing the cushion instead of yourself is a clever swap that fits the Depot. Risk: riding back to the start mat can feel like a reset or a failure."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hold versus release on a drifting ribbon gives a lazy ride or a silly mustache. Risk: procedural ribbon physics may be costly at 60 fps and hard to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting labels to steer a chute shows the Depot rule clearly, and the shop-window pose is charming. Risk: the HOLD result is static, and a spiral camera can lose the cat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Loafing versus hanging on an EXPRESS hand truck is a nice pose choice. Risk: the scanner payoff is unclear, so the face-to-scanner result needs a visible machine reaction."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A shutter that closes like a metal flower is striking dream imagery. Risk: precise rim-versus-center landings in low gravity are hard to aim, and closing blades may feel like a trap."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding inside a slowly turning whisk is a distinctive, funny image. Risk: the wires hide the cat and the camera clips, and the empty-whisk choice has a weak payoff."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A clapping lemon squeezer is a believable small toy. Risk: the payoff is minor and the yellow grin does not change anything, so few players would try it twice."
+    }
+  ]
+}

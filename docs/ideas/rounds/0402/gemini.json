@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:01:26.317Z",
+  "digest": "d4803a63b96be1cd819c1715081cd04fb75290b1c3d28f6b34eec5c583ad87b9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Batting off a RETURNS tag to redirect your basket ride under an ear-examining lamp nails Depot comedy at cat height, though the default return-desk route risks feeling flat beside that gag."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a tape bridge so a scanner either labels you a sealed parcel or stamps empty tape is witty and cheap to prototype, but sticky walking risks feeling sluggish without a lively parcel payoff."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Aiming a lint roller over rug for a fur stripe versus bare floor for clean slapstick gives a cheap, replayable surface toy, though Robin inspecting the wrong end risks playing out above cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Rocking a giant floating thimble to either roll through its hollow body or ride its dimpled crown fits The Under wonderfully, though hollow-interior camera occlusion and finicky tipping are real risks."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Arranging tinsel to steer Robin's tiptoeing or ambushing a kicked heap reads delightfully at floor height, yet flexible garland physics and line-versus-heap detection could bloat the prototype."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Reversing a labeled swing gate for a polite mechanical bow is charming and dirt-cheap to build, but it risks feeling like a one-note gag that leans too hard on reading IN/OUT text at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Closing a giant safety pin into a springy walkway versus floating through its open gap is surreal, yet floating stretches existing cat verbs and the eyebrow wobble needs wider framing to read."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Swinging on a gigantic keyring or releasing it to summon the key has neat pendulum logic, but grabbing and pulling a huge ring stretches cat actions and the wide arc reads poorly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 3,
+      "reason": "Nudging a coaster to climb a chair rung feels physically flimsy, and leaving it by Robin's mug turns the second choice into passively watching an off-height tabletop with no mischief to replay."
+    }
+  ]
+}

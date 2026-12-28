@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Peekaboo",
+    "pitch": "You hide in the laundry basket and poke a paw through a hole; Robin mistakes it for a runaway sock and offers it a mate. Stay hidden and the sock dangles there. Pop up instead, and Robin jumps."
+  },
+  {
+    "id": "H2",
+    "title": "The Slipper Salute",
+    "pitch": "You swat the toe of Robin's slipper, tipping it upright against the sofa. Robin slips a foot inside and the slipper promptly flops sideways. Nudge the heel instead, and it stays flat for a perfectly ordinary entrance."
+  },
+  {
+    "id": "H3",
+    "title": "Under the Coaster",
+    "pitch": "You hook a claw under a cork coaster and flip it, revealing the tiny painted mouse on its underside. Robin turns the mouse toward you. Leave it showing for a staring contest, or flip the coaster back to make it disappear."
+  },
+  {
+    "id": "U1",
+    "title": "Aperture Playground",
+    "pitch": "You jump onto an old camera shutter, and its enormous blades close around you like a dark flower. Stay aboard and peek through the shrinking hole; leap off early and the blades reopen, leaving your floating shadow framed below."
+  },
+  {
+    "id": "U2",
+    "title": "Ribbon's Other End",
+    "pitch": "You grab an unspooling ribbon and drift backward, pulling a giant gift tag from inside its roll. The tag bears a drawing of the roll wearing a bow. Let go and it retreats; hold on and it bobs beside you."
+  },
+  {
+    "id": "U3",
+    "title": "The Teapot's Second Spout",
+    "pitch": "You float into a giant teapot through its spout and find a second, smaller spout hidden inside. Meow into it to send a bubble out the lid, or squeeze through it yourself and emerge wearing the lid like a hat."
+  },
+  {
+    "id": "D1",
+    "title": "Upright Delivery",
+    "pitch": "You jump onto a hand truck marked UPRIGHT, and its motor raises the platform until you are standing nose to nose with a wall clock. Loaf down instead, and it lowers you to floor level for a ride past the skirting boards."
+  },
+  {
+    "id": "D2",
+    "title": "The Chute Reads Your Tail",
+    "pitch": "You swat a label marked CURL onto the spiral chute's entry flap. The chute curls into a tight loop, delivering you back where you started. Pull the label off and ride again; the chute relaxes into a straight slide."
+  },
+  {
+    "id": "D3",
+    "title": "Receipt for a Cat",
+    "pitch": "You sit on a packing scale labeled PRINT and a receipt emerges beneath your paws, complete with a sketch of your ears. Step off immediately and it prints a short receipt; remain seated and the paper curls into a roomy paper nest."
+  }
+]

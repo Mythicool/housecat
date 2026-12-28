@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:04:58.831Z",
+  "digest": "0048db9c9f9e7480842d88b8a2daab57e78d2e0962d43c1c65a6d368ead129a6",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Pure landing-position choice turns a cheap two-plane hinge into a cozy fold or airy glide, though the closing leaves must stay gently cushioned and camera-safe at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Bunching a bath mat to launch a hidden mouse or steer Robin's ankles stays cleanly at cat height, though Robin's step-over must read as accidentally guarding the stash rather than ignoring it."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Springy whisk wires create a replayable vertical-or-sideways cat slingshot with cheap splines, but staggered two-paw release risks outgrowing existing simple cat controls."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Pulling or leaving a suction cup over a MOVE label delivers crisp literal-machine comedy both ways, but occluded text legibility and why the machine grabs the cup may be hard to read at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting an OPEN tag for umbrella shelter or letting scraps crown your head offers two charming payoffs, though procedural paper particles and a readable tiny crown risk visual clutter at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Stamping SIT to make passing parcels settle obediently is a cheap, readable Depot verb, but swatting the label away mostly leaves the box doing its default roll and weakens the second choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Balancing on a rack bar to flick a sock or wait for a goofy ear-hat has cute cat-stillness humor, but landing a sock on Robin's head breaks cat-height framing and makes procedural draping fiddly."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Redirecting floating hourglass sand to build a dune or reveal a giant spoon behind a tiny door is surreal, but procedural piling sand is costly at 60 fps and the static reveal lacks replayable play."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Dragging a receipt trail or curling up on Robin's glasses case is a funny household gag on paper, but showing glasses on Robin's face and complex searching fails cat-height framing and cheap procedural art."
+    }
+  ]
+}

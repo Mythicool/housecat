@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:37:48.649Z",
+  "digest": "4b253b14e08ebbe40709b604b8b157035329e49947001b8bc970c93608ca7288",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Center-vs-edge positioning on a giant shutter makes one swat a cheap, readable floor-or-spin toy, though tuning the spin threshold without twitchy collision jitter is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Dragging a slipper for a cheeky doorway snag or cozy bedside tuck delivers cheap cat-height foot comedy, though timing the sock catch so it avoids clipping or a tripping vibe is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting UP or FLAT onto a hand truck delivers instant label comedy and a cheap, readable rigid-body flip, though making the static upright pose rival the flat sled ride is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Weight-shifting inside a floating whisk turns posture into a playful glide-or-feather-beard toy, though wire occlusion and messy feather clumping at cat height pose the biggest risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting OPEN or CLOSED delivers a replayable slow-ramp versus fast-spiral ride with cute ear-flatten cues, though cheaply morphing spiral geometry without physics clipping is the biggest risk."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Bunching a draft stopper into a door-blocking hump earns a charming, cheap cat-height whisker peek from Robin, though leaving it straight feels like a passive non-choice with little reason to try twice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Rubbing TOGETHER for a goofy box-wrapped shuffle is a funny Depot gag, though rendering loose cat-to-box stretch wrap without clipping or a trapped vibe—while SEPARATE stays passive—is the biggest risk."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tugging a trailing ribbon to make a giant mitten thumb salute or bobbing in its cuff is sweet Under imagery, though framing the giant thumb at cat height while keeping ribbon tension glitch-free is a major risk."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Kneading laundry for a towel nest or blanket-sleeve hat is cute cat fluff, though boxing the camera inside a basket hides Robin's reaction and demands finicky procedural cloth draping for a small static gag."
+    }
+  ]
+}

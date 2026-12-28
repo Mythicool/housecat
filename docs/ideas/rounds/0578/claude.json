@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:54:55.166Z",
+  "digest": "67d90d77e23fe0418bfacfc8312e2353ced7278f657998f3bf68daa0a81d07e1",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Labeling yourself as a parcel is the purest Depot idea, and the dizzy photo strip is a payoff worth trying twice; the risk is that the ride is passive and leaves the cat little to do."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Rearranged slippers and Robin's surprised shuffle are believable and readable from the floor; the risk is that Robin's backward step-in needs careful animation to look natural."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Both outcomes feel very cat-like, a perch above Robin or hiding in a pocket; the risk is that a cloth ramp needs physics that strains the 60 fps budget and may look unconvincing."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Lenses that flip scale, so giant becomes tiny, are the most distinctive idea for The Under; the risk is that lens distortion is costly and jumping through a lens is hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Bouncing on springy bristles invites repeat play, and striped fur is a funny lasting mark; the risk is that turning the brush gives two unrelated destinations with an unclear choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Waving sticky notes and Robin waving back are charming; the risk is that the note stuck to Robin's forehead is the funnier result, and both play out at desk height, not cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Laying a ribbon path between giant handles is a lovely image; the risk is that rope simulation is costly and the saluting sock feels arbitrary next to the opening drawer."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A fanfare for a ROYAL cat is a cute use of labels; the risk is that ORDINARY gives almost nothing, so the choice is lopsided and the second try has little reward."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "The tiny house with ears is a good joke and cheap to build; the risk is that the only result is a picture on a display, with nothing physical happening at cat height."
+    }
+  ]
+}

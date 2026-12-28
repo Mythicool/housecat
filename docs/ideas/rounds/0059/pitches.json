@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rolling Pin Patrol",
+    "pitch": "You swat a rolling pin across the kitchen floor while Robin kneads dough. Send it toward the table and it rolls under a chair; nudge it toward Robin and it bumps her slipper, earning you a floury pawprint."
+  },
+  {
+    "id": "H2",
+    "title": "A Most Flexible Visitor",
+    "pitch": "You grab the loose end of Robin’s tape measure as she measures a shelf. Hold it taut and she follows the tape straight to you; let go and it zips back, leaving her measuring her own elbow."
+  },
+  {
+    "id": "H3",
+    "title": "The Crooked Coaster",
+    "pitch": "You paw a cork coaster on the coffee table while Robin reaches for her mug. Leave it flat and she sets the mug neatly on top; tip it against a book and she puts the mug beside your little ramp."
+  },
+  {
+    "id": "U1",
+    "title": "Weather Under Glass",
+    "pitch": "You jump onto a giant snow globe and push off its curved glass. Launch toward the base and loose flakes gather below you; launch toward the crown and they drift past your face, giving you an accidental beard."
+  },
+  {
+    "id": "U2",
+    "title": "The Beam Beneath Your Feet",
+    "pitch": "You land on a giant flat flashlight floating in the dark, with its beam pointing ahead. Jump from the lens end and its beam swings upward; jump from the handle and it dips, revealing enormous lost keys below."
+  },
+  {
+    "id": "U3",
+    "title": "The Featherweight Colander",
+    "pitch": "You leap into a giant floating colander and settle inside. Loaf in the middle and it drifts level, framing you through its holes; climb onto the rim and it tips, spilling you gently into a halo of bubbles."
+  },
+  {
+    "id": "D1",
+    "title": "Forks on Night Duty",
+    "pitch": "You jump onto a pallet jack whose label says PARK AT WALL. Stay on the handle and it lowers, sending you beneath a shelf; jump onto the forks and the jack carries you to the wall, where a bumper gives you a ceremonial tap."
+  },
+  {
+    "id": "D2",
+    "title": "Two Ways Back",
+    "pitch": "You drop onto the returns counter between trays labeled SEND HOME and KEEP HERE. Step into SEND HOME and a belt delivers you to the staff break room; choose KEEP HERE and a machine tucks you neatly behind the counter."
+  },
+  {
+    "id": "D3",
+    "title": "The Crate with Visiting Hours",
+    "pitch": "You swat an OPEN flap on a labeled shipping crate, and its automatic lid rises. Climb inside and a conveyor parks you beside the outgoing parcels; sit on the lid instead and the machine keeps politely reopening your seat."
+  }
+]

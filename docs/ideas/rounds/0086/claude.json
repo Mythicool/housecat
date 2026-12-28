@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:51:43.455Z",
+  "digest": "c55c7bd865b48d98af8085f017f3f2ce5b6982b9a0670a81ed4addddecf9301d",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A cat claiming a suitcase is instantly believable, and loafing while Robin packs around you is a joy to repeat; the risk is the cost of Robin's packing animation."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Backing out a paper runway reads clearly at cat height and costs little to build; the risk is keeping the procedural paper physics and Robin's tiptoeing inside 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Scooping lost beads into a sleeping teapot feels dreamy and the bead constellation is a pretty payoff; the risk is that tilting a strainer stretches the existing cat actions."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The label choice fits the Depot well, and the boot setting off down the belt is a strong joke; the risk is that a cat cannot easily read CUSHION and FILL at floor height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Puffed whiskers give a direct, physical result, and the labels clearly drive the fan; the risk is that both outcomes look like the same loose slips of paper."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hanging from a door handle is classic cat mischief, and the scarf landing on your head is charming; the risk is that a trapped hand reads as harm to Robin."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A giant accordion is a lovely lost thing, and the drift up to the shelf is satisfying; the risk is that the timed grab and the early squeak feel like failing."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Flags popping up one after another are cheap and easy to read; the risk is that PARK only undoes PARADE, so the second choice gives little reason to try it."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "The indignant dust bunny is a funny reveal; the risk is that an invisible breeze pushing a marble makes cause and effect hard to see from cat height."
+    }
+  ]
+}

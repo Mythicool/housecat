@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:25:12.780Z",
+  "digest": "08797de8776b62b2dc3906ff2763c3a139c2b6e18d5d737a08a998bf925f0642",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Wordless magnetic seesaw play turns giant lost spoons or keys into hilarious procedural wearables and audio, though keeping seesaw footing forgiving and metal clumps silhouette-clear is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting barcode labels to trigger an unfolding cat bed or an express conveyor to a cardboard taxi nails Depot's premise, though keeping tiny labels legible at cat height and avoiding mis-swats is the key risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Pushing through ARRIVALS or RETURNS strip curtains delivers ultra-cheap deadpan box comedy at floor level, though distinguishing the two sides through translucent strips and framing the box-over-head state is risky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Directional pot tipping delivers grounded cat-height mischief (returning the toy mouse or smugly sitting on it), though reliable paw aiming and reading Robin's reaction above floor level are the main risks."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hold-and-release riding on a floating train adds a distinctive timing choice between toppling blocks and a conductor's cap, though telegraphing the drift arc and release window from a moving cat camera is risky."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Choosing a shop-window pose or ears-only hiding behind boxes gives a cheap, charming silhouette gag, though dragging a dangling tag across a reader feels fiddly and overlaps D1's label-scanning beat."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Using curl-up weight versus rim-perching turns a giant thimble into a tactile dream toy, though curling inside risks camera occlusion and a nest of needles subtly clashes with the no-harm tone."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Sliding a wardrobe door for a falling party hat or a peekaboo tease has cute slapstick potential, though tall vertical sightlines fight cat-height readability and the pull-back glimpse feels weak."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pawing a desk calendar to reveal a hidden kitten photo is sweet and cheap to rig, though procedural art struggles to render a recognizable cat photo and both choices produce nearly the same payoff."
+    }
+  ]
+}

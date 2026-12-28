@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:44:00.923Z",
+  "digest": "03ca0f4cc922cdd907cb7f89c49c67dd4df20d4e5cd85740b303bef518be539a",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Stillness or swat visibly steers Robin's wipe in a believable way, which invites a second try; the risk is that cloth-path logic must read clearly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling a tissue procession that Robin then gathers is funny and clear; the risk is tissue chain physics costing too much at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tipping toward sky or a watching eye is a strong, odd reveal; the risk is that both outcomes are seen once and lose their pull."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Choosing a label and watching the machine obey fits the Depot well, with a strip to chase; the risk is that two pads feel like a menu rather than mischief."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A door that waits for a still cat and a box that follows you are charming; the risk is a weak, slow payoff for staying still."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Unspooling a golden tape walkway is beautiful and cheap; the risk is that all three outcomes are visual only and carry little meaning."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A tea-cloud disguise against a magnified face is a lovely contrast; the risk is that volumetric fluid rendering breaks the frame budget."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "The plug chain circle is a nice detail; the risk is that a floating plug is not believable and Robin's reaction is hard to link to the cat."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A tray that judges the cat's weight fits the Depot; the risk is that both choices end on a cushion, so the choice barely matters."
+    }
+  ]
+}

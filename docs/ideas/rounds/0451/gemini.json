@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:39:47.446Z",
+  "digest": "940356fe0531750f6b2ded7b98e47127339dd5df0797570c434e87a175568fd3",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Delightful eye-level glass duet where pouncing startles Robin and waiting earns drawn whiskers; biggest risk is telegraphing the wait option so impatient players try both."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Playful oscillating-fan timing turns a swatted receipt into either Robin's sash or a cat hat with cheap wind logic; biggest risk is keeping flutter trajectories readable and natural at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Great two-sided newspaper gag, blinding Robin or making a cozy page tent with cheap hinged panels; biggest risk is clearly teaching bat-versus-pull on a turning corner without clutter or clipping."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Peak Depot cat fantasy of getting sorted like a parcel into a high perch using cheap sliding-box motion; biggest risk is the empty-cubby branch feeling thin and rising above cat-height framing."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Charming buoyant toy where crouching cups a marble to bob upward or leaping lets it spin solo; biggest risk is finicky bowl-weight physics at 60 fps and making the leap-out branch feel equally rewarding."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Evocative dream physics as a push-off slides a giant eraser to carve a doorway in a pencil line; biggest risk is the opposite jump drifting harmlessly away like a dull miss rather than a second delight."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Cute visual of walking a rolling cord reel like a pet on a leash; biggest risk is muddy EXTEND-scanner logic, a drop-early branch that feels like cancelling, and fiddly procedural cord piling."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Surreal giant-spectacles tilt magnifies a lost button beneath the lens; biggest risk is that standing on the bridge hides the puzzled-eyes gag at cat height and leaves that branch feeling passive."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Clear, cheap demo of label-driven machinery lifting a van ramp; biggest risk is that ignoring the label just lets you walk to the same spot, offering little comedic contrast or reason to try twice."
+    }
+  ]
+}

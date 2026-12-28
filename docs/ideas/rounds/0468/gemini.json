@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:11:14.828Z",
+  "digest": "dffa6e341055eede5ebb8add718278836faf9bd733953e3e1e9dee7df23a98a0",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Flipping a dangling pallet label turns a hideout into stairs or a rising wooden fort with cheap rigid transforms, though the tag needs bold cat-height icons and an easy exit from the elevated shelf."
+    },
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Bursting a springy cat tunnel toward Robin's feet or under the sofa delivers peak floor-level mischief and traversal, though camera clipping inside the unfolding tube could hide the pop-open payoff."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Bat-toggling a parcel sizer between a mini conveyor ride and a snug loaf-fitting frame nails Depot comedy cheaply, though the frame must release effortlessly on movement so it never feels like a trap."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Shifting weight or loafing on a giant floating compass needle creates a tactile, ultra-cheap seesaw-and-turntable, though swinging past the opening needs a worthwhile scenic or secret payoff."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Landing inside a giant sofa spring to bend a shelf bridge or curl into cozy parentheses is wonderfully dreamy, though dynamic helical deformation and smooth internal collision risk snagging at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Kneading Robin's snowy coat for a mini hood avalanche or hem paw-puddles is charming household mischief, though both outcomes risk feeling like minor cosmetic vignettes unless Robin reacts clearly low."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting a giant prism to project a rainbow bridge or stripe your own face is playful, though cheap 60 fps refraction is tough and the face gag breaks down unless the mirror or camera frames you head-on."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Contrasting frantic fly-swatting with patient stalking onto Robin's nose is authentic cat comedy, though framing a tiny window fly and Robin's face across the room at cat height hurts readability."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Using QUIET or RUSH labels to flatten or puff a packing-paper nest is cute Depot humor, though convincing procedural paper clouds at 60 fps are fiddly and burrowing obscures both visibility and payoff."
+    }
+  ]
+}

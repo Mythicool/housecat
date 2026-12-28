@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:40:41.184Z",
+  "digest": "7975834c1e72a9587bba121ee3cfe713ee190974a446bc80b02599457613cd0c",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Hijacking a sorting paddle with a FRAGILE label turns Depot's rule into a cheap, hilarious contrast between tender cradling and brisk spins, though the label transfer must read instantly without text."
+    },
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Turning a giant floating accordion into a two-mode musical toy makes procedural sound shine through bellows puffs and key bobs, though tuning impulses so the cat stays playfully in control is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tricking a tape scanner into banding you or ceremoniously wrapping itself is a laugh-out-loud Depot choice you will try twice, though procedural curling tape risks stiff or clippy wrapping visuals at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tugging mantel tinsel under a chair gives classic push-your-luck mischief with a fun sparkle-tail or nose-tickle payoff, though telegraphing the slip threshold from cat height below the mantel is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Uncovering Robin's old photo or letting the suitcase lining fold over your ears creates a sweet household choice, but rendering a recognizable younger face procedurally at cat height is a major readability risk."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Loafing on a warm printer to earn a museum-style tail spotlight is cheap and charmingly bureaucratic, but the CAT: HOLD joke leans on small text and hopping off leaves a flat, low-payoff tray sticker."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Boxing or solemnly watching a clock-dome reflection captures cute cat behavior cheaply, but simply mirroring your own action feels thin to replay and curved glass reflections are hard to read procedurally."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Rolling a tiny upside-down room inside a giant marble is a poetic Under concept, but readable cloudy refraction and interior parallax on a rolling sphere are expensive and disorienting at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Spinning a giant safety pin or letting a floating pillow claim its loop fits The Under's dream imagery, but both outcomes feel slow, passive, and hard to appreciate or notice from cat height."
+    }
+  ]
+}

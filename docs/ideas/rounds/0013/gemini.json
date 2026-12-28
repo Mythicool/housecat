@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:09:50.824Z",
+  "digest": "415c1615b116822d93983a515abbb35265cf1fa2d1269072338162829664683f",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Peeling a backing strip under a scanner to glide flat or get displayed upright nails Depot's premise with cheap, readable comedy, though stopping cleanly on the intended label needs forgiving snap zones."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing between a subtle white flag for Robin and an awkward floor-length tissue train is peak cat mischief at paw height, though tuning gentle tug versus hard yank cleanly without ribbon snags is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Sliding an eraser's paper sleeve like a sail to steer toward a pencil case or shaving is tactile, distinctive Under dream logic, though mapping sleeve direction to steering may confuse players without clear drift cues."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Spinning a kitchen timer from a cozy loaf to summon Robin to an empty counter is cheap, readable slapstick, though the small-tap option risks feeling like a dull non-event beside the big swipe."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting an IN or OUT dock flap for a packing-paper curtain or moonlit doorstep adapts classic cat indecision cleanly at low cost, though a simple binary toggle can feel like a brief cutscene without post-tilt play."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Using a giant abacus bead to glide yourself or launch a dust bunny down the rod offers charming, cheap 1D toy contrast, though swatting a neighboring bead toward yourself feels awkward on a standard swat input."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Turning your cat shadow into a patrolling round wall guard under a revolving light is a great gag, though linking a map swat to riding a parcel bed is spatially clumsy and overshadows the sleepy lamp."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Floating off giant chalk crescent tips in low gravity is poetic and cheap to build, but a flat floor drawing loses its silhouette at cat height and both launches feel like near-identical passive arcs."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Nudging an umbrella to roll free or wear the stand like a hat is a quirky gag, but curved-hook rigid-body physics are brittle and cramped at cat height while leaving Robin out of the mischief."
+    }
+  ]
+}

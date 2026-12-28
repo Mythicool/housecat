@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:04:54.297Z",
+  "digest": "7ff2d8df75bdadf2964b7a11bf9b40748430e29926a04a13d053ea427780c8e8",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: the cat becomes the unit of measurement, a punchline you can read at a glance and want to replay. Risk: tape tension and snap-back need careful tuning so letting go early feels deliberate, not accidental."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: riding the jack as precious cargo obeys the label literally, and the bowing label left alone is a strong gag. Risk: the stay-put branch is passive waiting, so the jack's route must stay interesting."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a sliding landing spot picks the weather, and the hidden keeper rewards a second try. Risk: the curved-glass slide needs controllable physics, and the miniature keeper may be hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: you train Robin like a pet, and the role reversal is distinctive and worth trying twice. Risk: the payoff builds over several repeats, and the quiet branch's reward of being ignored may read as nothing happening."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the machine obeys its REPEAT sign literally, and a label landing on your paw is charming. Risk: once versus twice is a thin choice, and both results are small details that are hard to see at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: flour tracks turn into a readable road you author with a paw. Risk: Robin pushing a toy car strains household believability, and the stranded-car result is a weak, slightly sad payoff."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: crumbs gathering as an audience in the beam is cheap to build and easy to read. Risk: an on/off switch is a shallow choice with little reason to try it twice, and the crumbs need personality to land."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: puppeteering a giant mitten from inside is a strange, dreamy idea. Risk: the cat is hidden inside the mitten, so camera and readability suffer, and wave versus salute differ too little."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: the counter literally rewards TRY AGAIN with a growing welcome mat. Risk: repeated hopping is tedious, the mat is a weak payoff, and the one-visit branch shows almost no change."
+    }
+  ]
+}

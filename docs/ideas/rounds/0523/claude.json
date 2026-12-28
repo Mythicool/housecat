@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:56:48.399Z",
+  "digest": "e023c20636ea612b5fb1163abeb5f1143fface8c29a9108ed1e2611caa3111c0",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Sunlit dots landing on Robin's toes are believable, gentle and easy to read at cat height. Risk: loaf versus hop is a thin choice, so it may feel like a toy, not a decision."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A scanner that reads the strip as a very long parcel fits a hall where machines obey labels. Risk: dragging a floppy strip needs cloth-like physics that may cost frame time and feel fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Loaf and edge-hop are existing actions, so this is cheap, and the ear and tail portraits are charming. Risk: both outcomes are just photos, so the second try may feel the same as the first."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A chalk stroke that rises into a path is the most dreamlike idea here. Risk: steering a straight versus curved line with only a swat is hard to read and hard to control."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The umbrella collar is a funny, believable reveal for Robin. Risk: the arch option is dull next to it, and a cat wearing an umbrella needs costly attach animation."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Turning a map to reroute the conveyor fits the Depot's logic. Risk: a map is hard to read from cat height, and empty boxes versus a bow gives the choice little weight."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "The tissue hat is a good payoff. Risk: a tissue that holds a cat's weight breaks the believable household rule that defines this setting."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Seeing each ledge before you choose makes the result easy to read, and wobbling beads are fun. Risk: why a bead reveals a ledge is unclear, so the choice feels arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A giant watch face is a strong image. Risk: crumb versus button has no clear meaning, and the polite tilt hides what the swat actually changed."
+    }
+  ]
+}

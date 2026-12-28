@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:22:06.291Z",
+  "digest": "3f9164a51a23fede6e80cfc0131219d087cd9c92c21927d0ac4eae64be350d39",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A cat-shaped hill under a shirt is instantly funny and true to cats; risk is the cost of Robin's lay-and-fold animations and reading the pop-up timing window."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A cat raised as a shop mannequin is a strong image of a label obeyed literally; risk is that the empty wobbling sleeve repeats D1's empty-shape payoff."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Being buried to the ears, or leaving a cat-shaped hollow that gets filled, is a playful choice; risk is the frame cost of the peanut particles at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Loafing to play a slow accordion puff gives a cheap, strong sound hook; risk is that the glove's pointing pose is hard to read at giant scale from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hanging from a handle is believable mischief, and the scarf tail is a nice reveal; risk is that holding on to close the door feels physically arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a windmill blade is a pleasant dream image; risk is that the flick into the teacup needs precise physics and the two outcomes feel like timing, not choice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A mat unrolling under your paws reads well at floor level; risk is that the slipper landing on top looks staged and the tap versus shove input is unclear."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A toothbrush bridge is a mild hook; risk is the vague pull direction and a sock payoff that does not connect to what the cat chose."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A belt loop back to you shows the sorting machine; risk is that the passive choice gives a dull bow-turning result with little cat delight."
+    }
+  ]
+}

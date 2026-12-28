@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Roller’s New Assistant",
+    "pitch": "You swat a lint roller across the rug toward Robin, who picks it up and starts cleaning your favorite sleeping spot. Push it under the sofa instead, and Robin searches for it while you keep your furry throne."
+  },
+  {
+    "id": "H2",
+    "title": "A Face Behind the Curtain",
+    "pitch": "You nudge a little hand mirror until sunlight flashes across the curtain, and Robin peeks behind it for the culprit. Tilt the mirror toward the ceiling instead, and Robin waves at a bright spot that politely refuses to wave back."
+  },
+  {
+    "id": "H3",
+    "title": "The Sink Strainer Crown",
+    "pitch": "You grab the dry silicone sink strainer and drop it beside Robin’s slipper. Robin puts it back in the sink. Drop it inside the slipper instead, and Robin steps in, pauses, and pulls out a surprisingly fancy insole."
+  },
+  {
+    "id": "U1",
+    "title": "Thimble Tumble",
+    "pitch": "You jump onto a giant thimble drifting above a sea of buttons. Land near its rim and it slowly rolls, spilling a cloud of lost pins. Land in its hollow instead, and the pins stay tucked beneath your floating tin hat."
+  },
+  {
+    "id": "U2",
+    "title": "Mouse Without a Floor",
+    "pitch": "You swat a wind-up mouse across an enormous floating pillow. Aim it toward a loose feather and it chases the feather in a slow, helpless circle. Aim it into the pillow seam instead, and its tiny feet paddle furiously in place."
+  },
+  {
+    "id": "U3",
+    "title": "The Lens with a View",
+    "pitch": "You loaf in the middle of a giant lost contact lens, bending it until a distant toothbrush appears enormous through the curve. Jump onto the rim instead, and the lens flips over you like a transparent, very surprised jelly."
+  },
+  {
+    "id": "D1",
+    "title": "Gate Manners",
+    "pitch": "You swat the swing gate open as a parcel marked FRAGILE approaches. The gate lets it through, then copies your swat on the next parcel, sending it in a slow circle. Leave the gate alone, and both parcels roll straight past."
+  },
+  {
+    "id": "D2",
+    "title": "A Scale for One Whisker",
+    "pitch": "You step onto the shipping scale beside a parcel, and its weight display jumps as the nearby packing arm wraps both of you together. Step off before the arm reaches you, and it neatly wraps the parcel while you watch."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Peeler’s Apprentice",
+    "pitch": "You grab a dangling label from the automatic peeler and stick it to an empty crate. The peeler starts offering labels to the crate instead of the conveyor. Drop the label back on the belt, and the peeler resumes its ordinary rounds."
+  }
+]

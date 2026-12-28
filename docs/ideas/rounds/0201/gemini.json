@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:48:31.348Z",
+  "digest": "eee6cffaff00c09c11b0f18e15e7b6b58d950c7d63211f6c14c69a8926e2f148",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Training Robin via a squeaky floorboard delivers hilarious cat-height mischief and active counterplay, though Robin's learned habit needs crisp ankle-level tells so it doesn't read like a bug."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting an arrow to reroute your bed to the snack shelf nails Depot's literal-machine theme with cheap, floor-level clarity, though toggling an empty bed risks feeling thin without a destination payoff."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Digging bow versus stern turns giant mittens into a funny, readable spatial choice with a memorable wedding-train gag, though the one-shot drift needs a clean reset and expressive procedural cloth."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Using a giant telescoping spyglass as a reversible jump-pad toy is cheap and magical to prototype, though spotting a marble or tiny paper crown inside risks occlusion from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing until a neighboring scale folds flat to mimic a STANDARD PARCEL is witty and cheap to build, though text labels are hard to read at cat height and jumping off early needs a payoff."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Batting a chained teaball and pinning the chain for a nose boop is a tactile floor-level toy, though smooth tether physics are fussy to prototype cheaply and rolling under the chair can dead-end play."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Turning Robin into an indulgent spoon-inspection assistant is charmingly cat-like, though leaving the spoon alone is a passive non-choice and counter-height dish racks hurt framing and handoff cost."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Making a label peeler stick shed fur onto parcels is a cute literal-machine gag, though meowing again versus walking away isn't a real two-way choice and tiny fur tufts are hard to read procedurally."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Riding a giant floating shoe-tree spring into a boot has quirky Under scale, though releasing elsewhere feels like a dull whiff and mid-air grabbing strains existing cat controls, camera, and scope."
+    }
+  ]
+}

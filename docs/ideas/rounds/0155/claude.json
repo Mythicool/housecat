@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:17:32.134Z",
+  "digest": "9026a5fa425c8071653b3a64968aec2d260f679d65b4f188846cb425e7f07830",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A loaf versus a single paw makes the label logic clear, and the blanket or mitten reward is charming and cheap. Risk: with only two outcomes, it may stop being surprising after the second try."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Closing the zipper into a catwalk is a real traversal tool, and the teeth drifting apart like caterpillars reads well. Risk: the slider pull and the floating strip need tuned physics and collision."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The slow blink and the reflection waiting behind the cushion are tender and easy to believe. Risk: a live mirror reflection can cost too much render time within a 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a mouse that floats upward past lost objects feels dreamlike, and the somersault is funny. Risk: carrying the cat on a moving object is costly to make stable and to read from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The fur trail and the peeled furry ribbon are believable and easy to read. Risk: the roller returning on the slope feels contrived, and the two outcomes are too much alike to tempt a second try."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A label stuck to your flank hints that machines could treat you as a parcel. Risk: as written, the label only follows you, so that promise goes unused and the umbrella is a one-off gag."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The pompom hat is a cute and cheap reward. Risk: a cozy waddling across the room on Robin's foot breaks the believable tone of the household world, and pulling it free has little effect."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "The nose popping through the dimple is a sweet image. Risk: a slow spin is a weak result that is hard to read, and the thimble does little that the other dream objects do not."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "The saluting gate gives a small joke about labels. Risk: being pushed back reads as a soft failure, and both choices end in almost the same place."
+    }
+  ]
+}

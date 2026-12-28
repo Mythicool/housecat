@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:32:28.308Z",
+  "digest": "0706786c6b113ef5ee96be0ff6ed1f1e5feedfbc8efb66b81f7884c5d56bfdeb",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "One swat verb yields two hilarious paw-level toys—a floppy shoe or skittering prey—though reliable corner-versus-center hit detection and Robin's absence are the main risks."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a TILT label onto a ramp turns Depot label-obedience into a slapstick, cheap-to-build verb, though leaving the label alone risks feeling like plain traversal rather than a second joke."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Weight-shifting on a giant snowflake cleanly maps crouch and leap to straight glide versus slow spin for cheap, though circling the same mitten risks feeling thin without new perches to aim for."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Backing under a chair for a gentle tug-of-war nails cozy Robin interplay with great cat-height framing, though procedural cloth physics and letting-go feeling like a mere exit are the biggest risks."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Deadpan machine pride makes posing under DISPLAY or watching a cardboard box get the same spotlight a hilarious, dirt-cheap two-beat gag, though it risks running out of play once both reveals land."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Riding a rustling paper bag pushed by Robin is peak cat mischief with great procedural audio, though inside-bag camera occlusion and passive riding seriously threaten readability and agency."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hanging on a giant teabag string to ride its counterweight tag upward is a dreamy, cheap lift toy, though letting go mostly cancels the trick instead of offering an equally fun second choice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A safe, literal wrap turntable fits Depot humor cheaply, though both choices just spin you passively in place and rotating the parcel without its platform hurts physical readability."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a giant sundial pointer offers poetic dream imagery cheaply, though its two shadow outcomes feel physically muddled and nearly indistinguishable at cat height, giving little reason to try twice."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:40:59.716Z",
+  "digest": "edbe7686f7a5090dc88ca20875ae881b58d18febe77c422d12d772773801b5c5",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a stealth-or-squeak choice gives Robin a clear, warm reaction at cat height. Risk: the hidden-Robin result needs strong staging, or the quiet path feels like nothing happened."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: freeing bow or stern sends you riding forward or backward, which is a memorable image. Risk: flour particles and digging feedback may strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a swat on the label visibly steers a machine, and the scale gag fits The Depot. Risk: the two endings differ only in box size, so the second try may feel thin."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a cheap push toy that gets two charming Robin responses. Risk: an empty tray is a weak prop, and the under-chair reveal may read poorly from a low camera."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant button that tilts or stays level is distinct and dreamlike. Risk: edge versus middle landing is hard to read beforehand, so the outcome can feel random."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: one swat recomposes the rack into a sunrise or applause. Risk: the result at counter height is subtle, and the applauding-dishes joke depends on Robin reacting."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: seeing your own paw huge or tiny is a clever perspective joke. Risk: it needs a camera or lens trick that may confuse players about what they see."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: peeling a label rewrites a packing instruction, which fits The Depot well. Risk: which end gives which flap is arbitrary, so players cannot plan the choice."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a loaf on a weighbridge is a funny cat pose. Risk: a snug versus oversized foam cradle is a weak contrast, so the choice does not tempt a second try."
+    }
+  ]
+}

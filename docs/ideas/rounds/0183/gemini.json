@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:13:52.471Z",
+  "digest": "9e032335ef14d2da4698e8c0cde027f75248a7549840965ac1566d064bc0f34d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Floor-level ice-cube curling into a chair or Robin's slipper delivers hilarious cat-height mischief and cheap tactile replayability, though swat aiming needs gentle assist so cubes do not whiff past both targets."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Grabbing a giant yo-yo's rim to ride a rolling wheel or its string end to become the yo-yo is unforgettable dream scale-play, though procedural string constraints and bobbing camera framing risk feeling janky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Flipping a label to get gift-wrapped as a loaf or chase the trailing ribbon on an empty box nails Depot humor with huge branch contrast, though convincing procedural ribbon wrapping risks clipping or 60 fps strain."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant paper windmill left or right to float into a feather nest or ear-poking hat is readable and cheap to prototype, though the ride risks feeling like a passive two-way cutscene after one try each."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Flipping a loading light to OPEN for a conveyor box or CLOSED for a cozy companion parcel fits Depot logic cheaply, though both outcomes stay mostly passive and the dangling label must hang low enough to read."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Getting buried ear-deep in packing peanuts is an instant cat-height sight gag, though leaping out to watch an empty box fill makes a flat second branch and convincing procedural peanuts are tough to fake at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Jumping at a door handle to surprise Robin mid-stretch or draw a baffled look fits household mischief, though standing reactions read poorly from cat height in procedural art and tug-vs-pat inputs feel finicky."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a balanced floating domino onto striped or spotted cushions is cheap and easy to read, though both branches are merely cosmetic mirrors with too little comedic or mechanical contrast to invite a second try."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Kneading Robin's center or lumpy edge for cheek pats or a swapped cushion aims for cozy comedy, though the confusing oven-timer cushion premise, muddy target zones, and subtle hand animation fit poorly at cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:04:41.344Z",
+  "digest": "093a1031349f0519d956c9fc454a3c591ea2b290b88b21a3849b990bdb86e6d1",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "SLOW versus FAST is an instant, readable choice with two delightful rides worth repeating. Risk: the chute is a passive ride, so the cat may feel like cargo instead of an actor."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Being chauffeured in a laundry basket is warm, believable mischief that is easy to repeat. Risk: Robin's push pathing and pile layout need careful animation to stay cheap and smooth."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Moving a slipper to train Robin's habits gives a lasting, funny result, and the heel wiggle pays it off. Risk: the delayed habit change may not read clearly unless the slipper's new spot is obvious."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Label swats steer the hand truck, and the learned parking spot shows the machine remembers the cat. Risk: the parking habit needs several rides to appear, so players may not notice it."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A scanner that learns to greet the cat is cheap and charming, and it uses meowing well. Risk: a light flash is a small reward, so the choice may feel thin on a second try."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A bowing oven mitt is a cute social ritual between the cat and Robin. Risk: teaching the mitt to bow is a strange premise, and the ignore branch gives almost no visible result."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant camera iris that frames a floating island fits the dream mood well. Risk: holding a button versus jumping off is hard to read at cat height, and the payoff is mostly scenery."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Weighing down a sticky stamp gives a clear crouch-or-leap choice with a funny price-tag result. Risk: both outcomes are flat, still images, so few players will want to try it twice."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Winding a ribbon loop around a giant pencil is a lovely dream image. Risk: rope physics are costly at 60 fps, and a pencil rolling through a loop is hard to read or predict."
+    }
+  ]
+}

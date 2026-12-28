@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:37:52.498Z",
+  "digest": "0c8c83b4e1b59bd21c4d6b975baf02ce02e98cf3832d2d86dc9b80d8eb9c3d72",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Handle-or-face swat gives two clear, replayable prints that make you want to try again. Risk: hitting a bouncing target precisely with an existing swat may feel random."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Peering out as a fake coat is a believable, funny payoff at cat height. Risk: the halfway-door state and Robin's reaction need careful timing to read clearly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant umbrella becoming a spinning bowl or a huge hat is a strong dream image. Risk: drifting-umbrella physics on landing could feel floaty or unclear."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "CAT versus FLAT labels make the Depot rule obvious, and the center part is a funny result. Risk: walking through a curtain is thin interaction, and fur deformation costs effort."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Making Robin tilt the book toward you is a warm, believable trade. Risk: a light angle and a tail shadow are subtle results that may not read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Choosing the carriage or the engine sets a gentle, wistful scene. Risk: a passenger facing backward is too small a change to make the choice feel meaningful."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "LOOSE versus TIGHT paper with crinkle sound fits the label rule. Risk: cloth-like paper is costly at 60 fps, and the TIGHT fan barely involves the cat."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A wind-blown hairstyle on a belt is cute. Risk: the ride is passive and repeats the hairstyle joke of D1, so it adds little."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Collecting your own fur while Robin laughs is charming. Risk: lint rollers do not unroll across a rug, so the main result breaks household believability."
+    }
+  ]
+}

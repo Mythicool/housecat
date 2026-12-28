@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:07:15.434Z",
+  "digest": "53eafdd4526889786d7ee3d1382a1d69f185d67bb9c3aea3fab1a72b66d046f7",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Spring-loaded tape pulling makes floor-level mischief between pencil-cup recoil and chair-leg wrapping endlessly replayable, though tuning the wrap threshold to feel intentional is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Pulling open a giant pleated fan lets you sculpt a shelf bridge or ear-peeking perch cleanly at 60 fps, though backward dragging and giving the halfway perch real utility need careful tuning."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Flipping a pallet jack's label cleanly turns Depot signage into two readable routes under racks or up to shelves, though it risks feeling like a passive elevator unless both levels offer real play."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a returns label to win a cozy loaf tray or a polite conveyor ride back is cheap and immediately legible at cat height, though it overlaps D1's binary loop and loses replay value once seen."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Turning a pillowcase into a roaming bed-ghost or a decoy hollow for Robin to pat is peak cat comedy, though low-height camera occlusion and procedural cloth deformation make prototyping costly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Choosing between rolling to a cushion or standing in a sleepy tube queue nails cat-in-a-box slapstick, though hiding inside a tube obscures cat-height readability and adds sorting-arm rigging cost."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a rolling pin to wrap a towel barrier or reveal Robin's hidden spoon is a cute reversible toy, though convincing procedural cloth winding is expensive for a modest floor-level payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Pushing off a giant snow globe with soft or hard jumps delivers poetic dream imagery, though curved glass reflections and blizzard particles strain a 60 fps budget without clear gameplay payoff."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Turning a giant flashlight's lit dust into a floating bridge fits The Under's dream logic, though requiring a solo cat to stay loafed on the switch makes the bridge impossible to cross without redesign."
+    }
+  ]
+}

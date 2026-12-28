@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:19:56.327Z",
+  "digest": "1966ed8914c94ac8c022438bf51870bddd1075a22abea5fbf9ca46ca361f1d1f",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The cat's own behavior becomes a label that the machines obey, which is the clearest Depot idea. Risk: the brisk brush payoff is much smaller than the slow ride to the padded shelf."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A cat-shaped gap or a wobbly road leaves a lasting, readable mark and is cheap to build with mask painting. Risk: floating controls may feel loose unless the drift is short and well tuned."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A springy doorstop boing is real cat delight, and the wobble lasts long enough to watch. Risk: the distorted reflection in the bowl may be hard to read at cat height and costly to render."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A machine that straightens a crooked cat shows the label logic in a funny way. Risk: aiming the beam may be fiddly, and the straightening must feel gentle, not like the cat is being handled."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A slow, believable lamp bow during Robin's reading is quiet comedy at cat height. Risk: the effect is subtle and slow, and the patient-stare choice may feel like a choice to do nothing."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "HIGH or LOW is instantly readable and cheap to prototype. Risk: it acts like a two-button elevator, with little surprise to make a player try it twice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The cardigan impression and the warm spot are both cozy, believable moments with Robin. Risk: the payoff comes later, so the link between the choice and its result may weaken."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant spinning top is a strong dream image. Risk: spinning and tilting the camera may cause motion discomfort, and keeping a cat stable on the rim is hard to tune."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The painted crown reflection is charming. Risk: the other option only hides the reward, so the choice feels lopsided and players have little reason to pick it."
+    }
+  ]
+}

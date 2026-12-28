@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:05:49.620Z",
+  "digest": "1ea7f21ced4f73a585639d4d9f317731484ffdce000a9681a5ef1736d7112b25",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Classic cat-height mischief lets you lure Robin to her slipper or steal her warm chair, though keeping crumb-nosing responsive rather than finicky is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Both labels deliver hilarious floor-level door payoffs—a frozen half-open mouth or hatted carts—though mixing a dragged parcel with a carried label risks muddying the depot's interaction grammar."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Halting one roller so a parcel wiggles politely is cheap, expressive machine comedy at cat height, though slapping a moving box risks finicky timing and the GO outcome feels flatter."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant floor-level top's rim or tip delivers two charming face gags with cheap procedural motion, though tight hitboxes could misfire and the toy has little systemic reach."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Seesawing a giant clothespin gives two whimsical sock gags tailored to The Under, though faking both draped and balanced cloth cheaply while keeping the tip in frame at cat height is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tipping a floating jigsaw piece creates funny surreal bird mutations from a simple jump choice, though severe cat-height foreshortening could make the giant cloud picture hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Batting a lamp cord offers authentic mischief with dirt-cheap procedural lighting and clicks, though it plays as a thin on-off toggle whose puzzle-piece payoff sits above cat eye level."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Stretching your shadow tail with a sweeping inspection lamp is a clever light gag, though the DUST rule feels arbitrary and the POLISH shade reflection sits awkwardly above cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Dropping an oven mitt for clumsy page-turning or puppet nods is cute, but Robin's reaction feels contrived and procedural hand-in-mitt book animation is costly and hard to read from floor level."
+    }
+  ]
+}

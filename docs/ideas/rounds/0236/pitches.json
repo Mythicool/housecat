@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle Appointment",
+    "pitch": "You leap at the bedroom door handle and hang on. The door swings open, revealing Robin folding laundry; you land in a sock. Let go sooner and the door stays shut, leaving Robin's hand waving a sock through the gap."
+  },
+  {
+    "id": "H2",
+    "title": "Travel Inspection",
+    "pitch": "You climb into Robin's open suitcase and knead either the shirts or the empty lining. The shirts rise into a lumpy cat-shaped hill; the lining crackles loudly enough that Robin packs around you, leaving your ears visible."
+  },
+  {
+    "id": "H3",
+    "title": "The Indoor Fountain",
+    "pitch": "You dip a paw into Robin's water glass and flick it toward the window or the table. On the window, droplets slowly race down the pane; on the table, Robin sets down a coaster for your dripping paw."
+  },
+  {
+    "id": "U1",
+    "title": "Four Blades, One Breeze",
+    "pitch": "You swat a blade of a giant paper windmill forward or backward while floating beside it. One way, its breeze lifts you over a huge lost button; the other, it blows you gently into the button's enormous hole."
+  },
+  {
+    "id": "U2",
+    "title": "The Bellows Balcony",
+    "pitch": "You jump onto either end of a giant lost accordion floating open in the dark. The end you choose sinks, squeezing air from the bellows; a huge key pops up beneath you, lifting your paws like a tiny stage."
+  },
+  {
+    "id": "U3",
+    "title": "A Rather Large Teabag",
+    "pitch": "You grab the string of a giant lost teabag and tug its tag toward you or push it away. Pulling tips the bag and releases a slow cloud of tea leaves; pushing makes the tag drift overhead like a roof."
+  },
+  {
+    "id": "D1",
+    "title": "Contents May Settle",
+    "pitch": "You leap into a shallow bin of packing peanuts beneath two labels: 'Level' and 'Heap.' Swat either label onto the bin, and the warehouse's scoop obeys, smoothing the peanuts over your ears or piling them into a ridiculous crown."
+  },
+  {
+    "id": "D2",
+    "title": "This Side or That",
+    "pitch": "You rub against either face of a sorting paddle, each bearing a different destination label. The paddle turns and sends your little conveyor to the break room or the loading bay, where a machine presents you with an empty parcel tray."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel's Day Off",
+    "pitch": "You pull a 'Deliver' or 'Hold' label from a low rack and drop it onto your cardboard carrier. The warehouse moves you past a row of waving robotic arms, or parks you while one arm patiently holds a shade overhead."
+  }
+]

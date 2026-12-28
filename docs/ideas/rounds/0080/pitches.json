@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag of Manners",
+    "pitch": "You hide in a paper grocery bag until Robin greets the rustling bag instead of you. Repeat it and Robin starts greeting every grocery bag; jump out immediately instead, and Robin greets you while the empty bag slumps beside you."
+  },
+  {
+    "id": "H2",
+    "title": "The Tissue Instructor",
+    "pitch": "You pull a tissue halfway out and leave it for Robin to tuck back. Repeat the lesson and Robin keeps tucking whenever you pull; pull one all the way free instead, and Robin wears it on a fingertip like a tiny surrender flag."
+  },
+  {
+    "id": "H3",
+    "title": "Faucet Etiquette",
+    "pitch": "You tap the bathroom faucet, and Robin turns on a thin stream for you. Keep tapping after drinking and Robin learns to turn it on for every tap, even from a dry paw; walk away instead, and Robin shuts it off."
+  },
+  {
+    "id": "U1",
+    "title": "An Afternoon You Can Carry",
+    "pitch": "You swat the lid of a giant pocket sundial while drifting above it. Close it and its long shadow folds into a dark stripe beneath you; leave it open instead, and the shadow stretches across a nearby floating teacup."
+  },
+  {
+    "id": "U2",
+    "title": "Portrait of a Passing Cat",
+    "pitch": "You float beside a chalk drawing of a giant face and swat one of two bright chalk marks: a curl or a spike. The chosen hairstyle appears on the face; swipe the other mark instead, and its hair changes accordingly."
+  },
+  {
+    "id": "U3",
+    "title": "The Umbrella's Indoor Cloud",
+    "pitch": "You jump onto a floating, oversized umbrella and land inside its bowl. Loaf there and a little cloud gathers beneath you, raining upward; scramble onto the handle instead, and the cloud follows your tail, leaving the bowl dry."
+  },
+  {
+    "id": "D1",
+    "title": "Spin Class for Parcels",
+    "pitch": "You jump onto a stretch wrap turntable beside a parcel marked ROTATE. Stay for two turns and the machine begins slowly rotating every parcel that arrives, including stationary ones; jump off after one turn instead, and it stops when each label faces forward."
+  },
+  {
+    "id": "D2",
+    "title": "A Shortcut Worth Repeating",
+    "pitch": "You paw one of two arrows on a route map. The conveyor sends your parcel-shaped self through a tiny curtain shortcut and starts sending every box through it too; paw the longer route instead, and boxes file politely around the curtain."
+  },
+  {
+    "id": "D3",
+    "title": "The Scanner's Favorite Greeting",
+    "pitch": "You meow beneath a handheld barcode scanner marked SCAN ON ARRIVAL. It flashes green and starts greeting each arriving parcel with a recorded meow; hide behind a box instead, and it scans the box with its ordinary, businesslike beep."
+  }
+]

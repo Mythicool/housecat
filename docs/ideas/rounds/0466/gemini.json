@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:07:41.739Z",
+  "digest": "1671c8fa4d1ff606495fabe56a4098aa0cff8257f48b3e8ef514f2579610cbf9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Iconic contrast between chasing a soil-ring trail and hiding with ears poking out reads cleanly at cat height and prototypes cheaply, though tapered pot arcs can feel awkward to steer."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Tilting a drifting sieve with your weight to gather a crumb island or release upside-down snowfall is tactile and dreamy, but making the catch-versus-sieve flow read naturally is the biggest risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Carrying a KEEP TOGETHER label to band a box tower or gift-wrap your cushion turns walking into a clever Depot toy, though looping around yourself risks tangled ribbons and fussy closure detection."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing on UP or DOWN labels to make parcels bow to you or lean away delivers instant cat-height comedy on a tiny prototype budget, though it risks feeling like a one-note gag after two tries."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a spring doorstop to pin Robin's list or give it a paper tail nails cat-height mischief and audio, but making an away-swat plausibly curl the page without looking scripted is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Timing a jump off a giant music box lid to trade a confetti puff for a floating hat adds playful Under rhythm, but enormous fluttering discs risk blocking a low cat camera and muddying the hat silhouette."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pulling one apron tie to puppeteer an arm or both to wear a cat cape is charming household comedy, but cloth-draping physics and distinguishing one-tie versus two-tie grabs risk blowing a cheap 60 fps prototype."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Reversing a barcode roller with LEFT and RIGHT cartons fits Depot label rules cheaply, but side-versus-top printing feels spatially arbitrary and stripes on a carton's top are hard to read from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Attracting hairpins onto a giant magnetic horseshoe offers neat Under whimsy, but pushing from the cluster's other end barely justifies eyebrows and both static hair gags are hard to read at cat height."
+    }
+  ]
+}

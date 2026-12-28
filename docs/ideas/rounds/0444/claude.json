@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:25:43.918Z",
+  "digest": "bf74ba516831421c0d98a78dde8db42a788b7be7b40c81db5e3f4a94d5c7d40c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A nose-print peephole that becomes a giant eye or a spying plant is cheap and funny. Risk: Robin's reaction and the plant illusion must read clearly from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Giant paws versus a tiny face through a tilting lens is distinctive and well suited to the dream. Risk: the lens distortion pass must stay within the 60 fps budget and remain readable."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A cushion seesaw turns landing weight into a chin scratch or a newspaper over the face, which is believable and replayable. Risk: players need clear control over gentle and heavy landings."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stamping APPROVED or REJECTED to win a crown or its outline uses label logic and a cheap jump. Risk: the REJECTED outcome may feel like a loss rather than a joke."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A crumb crown or beard is cheap particle work with a funny payoff. Risk: the result is only cosmetic and does not use the giant-object dream in a strong way."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A PRIORITY label that lifts the cat like a VIP is readable and fits the depot. Risk: both outcomes are plain platform moves with little surprise."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Fringe moustaches on the faucet or slippers are a charming image. Risk: the gathered fringe strains believability, and cloth behaviour is costly to fake."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A cat in a whisk as a doorway or chandelier is a striking picture. Risk: the spring-wire physics is costly, and the push-or-release choice is hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A reel that drags a surprised cat back is a good gag. Risk: the UNWIND label does not explain the reverse reeling, and rope simulation is expensive."
+    }
+  ]
+}

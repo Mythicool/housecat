@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:22:34.476Z",
+  "digest": "6deddea7e94bdb34728d3fad2f649ff3cd345ff4c5788c3c1cfd2171b0d30104",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loaf versus stretch turns cat posture into a label the machines obey, so the joke reads instantly. Risk: two belts feel like a one-time gag unless more poses print more labels."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Putting a BLANKET label on yourself or on a box is charming and shows the label logic clearly. Risk: forklift tucking animation is costly, and the box outcome may feel like watching instead of playing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting handle or bowl gives a believable, cheap physics toy with a procedural cup chime. Risk: Robin applauding breaks believability, and a cat-height view of the dish rack is hard to frame."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Digging bow or stern on a sofa-sized boat uses a real cat action and gives clear giant-scale results. Risk: the backward, sand-loaded rise is less rewarding, so players may choose the bow every time."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A waving sock toe and a surprise second sock make cute, believable drawer mischief. Risk: gentle versus determined pull is a force threshold, which reads poorly and feels fiddly on a gamepad."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant wind-up mouse is a strong dream image. Risk: wind direction by swat is hard to read, and the walk-in-place outcome is a weak payoff next to the ride."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A soft landing versus a pounce on a weighbridge fits the Depot setting. Risk: the cause of the parcel diversion is unclear, and labels play almost no part, so the Depot rule goes unused."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Peeking through a tipped giant button is a nice scale moment. Risk: landing near a hole versus between holes is too precise and too subtle, and both results look nearly the same."
+    },
+    {
+      "id": "H1",
+      "score": 3,
+      "reason": "A reflected-cat trick on Robin is a clever idea. Risk: a cat cannot believably slide and tilt a hand mirror, and the reflection outcome is confusing to read at cat height."
+    }
+  ]
+}

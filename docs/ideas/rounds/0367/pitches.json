@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Plug on a Chain",
+    "pitch": "You bat the bathtub plug toward the drain or pull its chain toward you. At the drain, it seals with a plop and traps a wobbling puddle; near the edge, it dangles like a tiny medal for Robin to inspect."
+  },
+  {
+    "id": "H2",
+    "title": "The Crumb Junction",
+    "pitch": "You follow a crumb trail to a fork and nose the last crumb left or right. Robin spots your choice: left sends the hand brush scooting after you, while right earns you a dustpan held like a tiny stage."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Box Decision",
+    "pitch": "You grab a tissue and pull slowly or give it one sharp tug. A slow pull raises a long white banner that drapes over your head; a sharp tug flips the nearly empty box onto its side, hiding your prize inside."
+  },
+  {
+    "id": "U1",
+    "title": "Numbers in Orbit",
+    "pitch": "You jump onto a giant coiled measuring tape and push inward or outward. Inward, the coil tightens around you into a numbered nest; outward, it uncurls across the air and gently carries you past a procession of enormous upside-down numbers."
+  },
+  {
+    "id": "U2",
+    "title": "The Piece That Fits Twice",
+    "pitch": "You swat a giant jigsaw piece into either of two gaps in a floating picture. One completes a duck with impossibly long legs; the other gives it a spectacular chin. The finished duck turns to admire whichever part you chose."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Whistle",
+    "pitch": "You leap onto a giant whistle and land near its mouthpiece or its round end. The mouthpiece tips down and releases a slow procession of floating bubbles; the other end tips down and sends its pea drifting out like a moon."
+  },
+  {
+    "id": "D1",
+    "title": "This Side Sideways",
+    "pitch": "You loaf on either end of a tilting tray beneath a THIS SIDE UP label. The tray tips to keep you upright, sending a stack of empty cartons sliding one way or the other; each stack finishes neatly wearing a different traffic cone."
+  },
+  {
+    "id": "D2",
+    "title": "The Door Reads Your Tail",
+    "pitch": "You sit inside the outline marked LONG PARCEL at the automatic loading door, with your tail stretched out or tucked in. The door opens wide for your extended tail; tucked in, it opens a cat-sized hatch and presents a solemn little welcome mat."
+  },
+  {
+    "id": "D3",
+    "title": "The Receipt Dispenser",
+    "pitch": "You swat a parcel label onto either side of a receipt dispenser, then step onto its scale. Marked SHORT, it prints a stub that sticks to your paw; marked LONG, it prints a paper train that follows you around the scale."
+  }
+]

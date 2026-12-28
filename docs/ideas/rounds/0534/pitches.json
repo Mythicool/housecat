@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pawprints at Breakfast",
+    "pitch": "You pat a frosted window beside Robin's breakfast chair, leaving a clear paw-shaped patch. Robin peers through it and finds you staring back. Rub a wider patch with your cheek instead, and Robin's whole surprised face appears."
+  },
+  {
+    "id": "H2",
+    "title": "The Bath Mat Island",
+    "pitch": "You grab the edge of the bath mat and tug it across the smooth floor, making a short path to Robin's discarded sock. Leave the mat flat instead, and Robin steps out of the bath onto a perfectly placed cat."
+  },
+  {
+    "id": "H3",
+    "title": "Carton Acoustics",
+    "pitch": "You drop a dry pasta shell into an empty egg carton, then bat the carton shut. Robin hears a mysterious rattle and opens it to find you waiting. Leave the carton open instead, and the shell skitters away under your next swat."
+  },
+  {
+    "id": "U1",
+    "title": "A Very Correctable Hill",
+    "pitch": "You shove a giant rubber eraser against a drifting pencil, making a ramp to its oversized wooden end. Jump onto the eraser first instead, and it slowly rotates beneath you until your paws point toward a ridiculous pink horizon."
+  },
+  {
+    "id": "U2",
+    "title": "Whisker Orbit",
+    "pitch": "You squeeze between the wires of a giant springy whisk and push outward, opening a gap toward a floating mixing bowl. Stay curled inside instead, and the whisk slowly springs round you, displaying you like the world's least cooperative ingredient."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillowcase Comet",
+    "pitch": "You grab the corner of a giant drifting pillowcase and pull it over an oversized button, making a soft tunnel to the button's far side. Jump inside without anchoring it instead, and the pillowcase drifts away with your silhouette wriggling inside."
+  },
+  {
+    "id": "D1",
+    "title": "Reel Estate",
+    "pitch": "You paw a cord reel beneath a label reading FLOOR DELIVERY, and the warehouse lowers it until its cord forms a bridge to a low shelf. Leave the reel under OVERHEAD DELIVERY instead, and it rises with you dangling safely in its wide handle."
+  },
+  {
+    "id": "D2",
+    "title": "The Nap Gets Authorized",
+    "pitch": "You jump on a rubber stamp marked HOLD, pressing it onto the label beside a moving parcel bed. The bed stops, and a machine tucks a tiny blanket over you. Swat the stamp away instead, and the bed carries you past the blanket dispenser."
+  },
+  {
+    "id": "D3",
+    "title": "A Box with Visiting Hours",
+    "pitch": "You hide inside an empty folding crate labeled OPEN FOR INSPECTION, and a machine unfolds its sides to reveal you sitting primly inside. Scratch the label off before hiding instead, and the machine leaves the crate closed while your tail waves through a handhold."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:56:43.334Z",
+  "digest": "7c5ad8bcfb1d48a00087d5c8082f22b034231fc3aa66a79f3a33947ccb8ab7ec",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Riding inside a nesting carton with only your tail out is iconic cat play and pure label logic. Risk: the swat branch is far less fun than sitting, so players may never try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Light spots climbing your fur is a lovely, cheap cookie-texture effect with a clear either/or. Risk: the pillow branch feels passive, and the scale of the dream may read poorly from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin peeking through a cracked door versus sweeping you into view is believable and readable. Risk: the result depends on reliable door-mat physics and Robin animation, which are costly to tune."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A stamp whose arrow drives the turntable is distinctive Depot logic, and you ride the rotation. Risk: a center-versus-edge landing is hard to tell apart, and labels on the parcel top are hard to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Both branches give a ride, and LIFT versus SLIDE labels are clear. Risk: pressing a suction cup is not an existing cat action, so the verb needs a cat-plausible stand-in."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A springy whisk is a cheap bouncy toy with a nice floating marble. Risk: the rolling-away branch is a weak anticlimax, and the purpose of the marble is unclear."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The chain has a good split and the pan handle under the sofa hints at The Under. Risk: a broom tipping beside Robin can read as a near-miss, and the multi-object physics chain is fragile."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A sock and sleeve hanging as a tiny outfit is charming. Risk: the result is small, high up and has little Robin payoff, so the choice is hard to read from the floor."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A sand cuff on a giant mitten is a whimsical image. Risk: drifting sand needs particles that strain the 60 fps budget, and the two outcomes look too alike to motivate a retry."
+    }
+  ]
+}

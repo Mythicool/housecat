@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:49:00.376Z",
+  "digest": "ae7b2a0002b69ea46b122d0fa1673f50fbdbbe376ee9d37f6f2c386883c3d0a6",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Flipping a floor arrow to send the belt through spinning brushes or a polite mirror-scanner nails Depot's label rule at cat height, though real-time reflections could tax 60 fps without a cheap fake."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Turning one giant spyglass into a stepped staircase or a rolling carriage is bold, dreamy, and cheap procedurally, though ending beneath the button risks feeling like a lesser payoff than reaching the top."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Swatting to unfurl a walkable spiral and jumping to wind a spinning lift creates a self-resetting low-gravity toy, but keeping cat footing and low-angle readability smooth on a moving spiral is risky at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Stamping RECEIVED to wrap yourself or send off a greeted box fits Depot's label rule right at cat height, though procedurally wrapping a moving cat without clipping or breaking controls is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Loafing beside a HEAVY parcel to trigger an oversized crane sling is hilarious cat-verb comedy, but the solo-parcel branch leaves you passively watching while key crane action happens above cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a draining mat for a spoon clatter or a dishcloth hat is cozy, self-resetting household mischief, though the clatter payoff feels slight and procedural cloth draping on a cat risks stiff clipping."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Digging bow or stern to launch a buried toy boat or raise a dust-clump captain's hat is an adorable Under vignette, but it plays like two one-off animations with no easy reset or deeper mechanical payoff."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Using a squeaky floorboard to bait Robin's chair swivel or sneaking past quietly fits household play at cat height, but the curtain tease needs brittle timing and the quiet route lacks a clear payoff."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Batting a laundry peg onto a toy mouse or letting a weighted sock slide onto Robin's hand is cute on paper, but doing nothing is an unclear choice and tiny spring-peg physics read poorly in procedural art."
+    }
+  ]
+}

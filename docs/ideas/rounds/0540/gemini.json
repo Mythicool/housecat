@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:30:25.049Z",
+  "digest": "6b51c4910580569e9b091fbec4f593aeddad50f5378643c63fe6542a05fe68b9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Literal label logic turns one box into a stacked perch or flat lounging mat cheaply at cat height, though procedural folding must read cleanly and STACK needs a climbable payoff."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "The inspection lamp frames crisp slapstick as a brush polishes your box or chases fluff that rides on it, though SPOTLESS feels flatter than DUSTY and fluff-to-brush timing risks clipping."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Steering sunlit crumbs toward Robin's warm hand or a dresser's surprise toy offers heartfelt floor-level contrast, though herding tiny crumbs can feel fiddly and the toy's self-roll strains realism."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Uncorking a giant colander for a bubble lift or a round puffball fur halo is delightfully surreal to try twice, though interior bowl camera occlusion and procedural fur or bubbles may tax 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labeling a loading door to stop at cat-loaf height or reveal politely waiting carts is cheap and witty, though RELEASE is passive on replay and a lowering door must feel gentle, not hazardous."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Light or hard swats on a giant drifting top create a cheap, tactile perch-versus-staring-face choice, though force thresholds can misfire on simple cat controls and the face reveal is a one-beat gag."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Revealing a giant painted fish or its silly backside is a fun dream gag, but foreshortening at cat height obscures flat mural art and pushing a tab versus hollow lacks clear causal feedback."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tugging a bookmark to uncover a tucked feather is charming, but a closed book flopping shut into a wearable paper cape breaks household physics and invites janky procedural cloth clipping."
+    },
+    {
+      "id": "H2",
+      "score": 3,
+      "reason": "Batting a lamp cord for Robin's chin scratch fits domestic life, but leaving it alone is a passive non-choice and realistic cord-plus-hand physics costs too much for a dull electrical-plug gag."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:17:42.203Z",
+  "digest": "ce580d9b18ae8f43ee93dc07d6604588a99b41d31e27d9ef9c955a5bd592a074",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: Robin standing up with a napkin stuck to their trousers is a funny reveal that rewards waiting. Risk: the cloth needs a believable, readable reason to stick, or the gag feels arbitrary."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the cat stamps itself, and the label visibly sends it to a destination, with fur combed backward as a bonus. Risk: stamp words must be legible at cat height, and both outcomes are rides."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: plugging the hourglass to build a sand mound, or getting a golden tail, is a striking and distinct choice. Risk: piling and pouring sand procedurally could break the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a dry path versus a curled mat that flips up at Robin is everyday mischief with a cheap cloth prototype. Risk: the flip can look like a trip hazard and may feel too subtle."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: tilting a giant button into a tunnel, or flipping it to show a thread moustache, is charming dream logic. Risk: players may not read the holes as a route without strong framing."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: riding a crate like a revolving shop display is a delightful label payoff. Risk: a cat gripping a suction cup handle strains belief and may read as a puzzle rather than mischief."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a sock turns the drying rack into a wobbling creature as Robin reaches for it. Risk: the tug-free outcome is a weak payoff, so the choice may not tempt a second try."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: bending a giant whisk wire into an archway is a lovely sense of scale. Risk: a crumb drifting into the cage is a faint consequence, and spring physics add cost."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: dangling with paddling feet beside the parcels is a funny image. Risk: a cat strapped and hoisted by a machine can read as trapped or distressing, and the cat stays passive."
+    }
+  ]
+}

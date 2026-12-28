@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Laundry Tunnel",
+    "pitch": "You slip beneath the drying rack and swat one dangling sock, making it swing against Robin’s leg like a tiny metronome. Jump onto the rack instead, and the socks sway together while Robin peers through them to find you."
+  },
+  {
+    "id": "H2",
+    "title": "The Skating Committee",
+    "pitch": "You bat an ice cube from the tray across the kitchen floor, and Robin slides after it in his socks. Leave the cube alone and loaf beside it instead; Robin fetches a towel and fusses over the puddle around your paws."
+  },
+  {
+    "id": "H3",
+    "title": "Mirror, Mirror, Meow",
+    "pitch": "You meow at a handheld mirror propped on the floor, and Robin tilts it until your reflected face appears to answer. Swat the frame instead, and the mirror tips down, replacing your mysterious companion with a close-up of your own toes."
+  },
+  {
+    "id": "U1",
+    "title": "Sandfall Acrobat",
+    "pitch": "You jump into a broken hourglass and drift through its slow, glittering stream of sand. Grab the narrow neck to hang there like a furry pendulum, or let go and float out coated in grains that trail behind you."
+  },
+  {
+    "id": "U2",
+    "title": "The Reluctant Domino",
+    "pitch": "You swat a giant domino while floating beside it. Push its spotted face and it rolls slowly over you, briefly framing you in a spot; push its edge and it spins flat, leaving you perched on its revolving back."
+  },
+  {
+    "id": "U3",
+    "title": "Teapot Taxi",
+    "pitch": "You leap into the open mouth of a giant lost teapot as it drifts past. Curl up inside and it tips, sending you gently out through the spout; cling to the rim instead and you ride around wearing its lid like a hat."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile Passenger",
+    "pitch": "You swat a suction cup onto a parcel marked FRAGILE, and a nearby lifter gently carries the box away with you dangling from its side. Grab the cup and peel it off first, and the lifter delivers the box while you flop onto a cushion."
+  },
+  {
+    "id": "D2",
+    "title": "Bay Light Limelight",
+    "pitch": "You jump beneath the loading bay light onto a parcel marked INSPECT, and the lamp swings down to follow your every step. Hide behind the parcel instead, and the light searches its corners while your tail keeps giving you away."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Paws",
+    "pitch": "You grab a dangling handle on a parcel marked LIFT, and a small hoist raises the handle with you clinging underneath. Let go and you land in an empty crate; keep holding on and the hoist sets you gently atop the parcel."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:31:08.522Z",
+  "digest": "18b247a14b56b82c13ed39dec740ca0aa8e359a9296adabd4d97630bd43f253d",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Swatting a doorstop once for ankle rubs or rapidly for a phantom-visitor gag is tactile, cheap cat-height comedy, though framing Robin's confusion from floor level is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Aiming an inspection lamp to trigger gentle air pillows or an ear-aligning mat spin is peak Depot comedy, though finicky lamp aiming and making 'ears upward' rotation read clearly are the main risks."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a giant top to wind a shoelace crown or unravel a drifting ring is a dreamy, reversible Under toy, though keeping procedural lace wrapping soft and clip-free at 60 fps is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stepping on RAISE or LOWER boxes for a stately dock-leveler ascent or a slide into empty sacks is clear, cheap physical comedy, though the ascent risks feeling flat beside the sack slide without an upper payoff."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Pushing a giant music-box lid open a crack or wide to summon a bowing dust audience has strong procedural-audio charm, though both outcomes feel similar and tiny dust bows risk poor readability from atop the lid."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Triggering a cheek-fluffing vent or a nose-resting tag via duct labels fits the Depot's literal machines, though both micro-scale reactions are hard to read on a small procedural cat and HOLD feels arbitrary."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Holding Robin's page so they read around your paw is a tender household vignette, though waiting for tea and leaving the rug option as a passive breeze makes it feel one-sided rather than worth trying twice."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Weaving through a giant comb so it drifts behind you gathering a fluff mustache is a quirky gag, though jumping over yields an inert non-choice and tight tooth collision risks snagging."
+    },
+    {
+      "id": "H1",
+      "score": 3,
+      "reason": "Looping a lamp cord so Robin tucks a sock inside like a sleeping pet has whimsical charm, though leaving it straight is a non-choice and the cord-to-fallen-sock causality breaks household believability."
+    }
+  ]
+}

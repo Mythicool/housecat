@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:21:54.328Z",
+  "digest": "4c63bb6debfbd1456626b69a11c31c8f31e42947095336a39725d4b6b4b74435",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Two clear, warm outcomes with Robin, and becoming a surprised foot is a joke players will replay. Risk: the foot-in-slipper moment needs careful animation so it reads as gentle, not squashing."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Shows the label rule at once, both rides are a joy, and the grand bow rewards either choice. Risk: the slow spiral must stay short, or the dignified ride turns into waiting."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Turning a label changes how the machine treats you, and the poking-out tail is a strong payoff. Risk: the sideways nudge is subtle, so the label's angle must be readable from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Holding on for a floaty somersault feels dreamlike, and the ribbon moustache is a cute payoff. Risk: ribbon physics cost frame time, and letting go may feel like the weaker choice."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The swept-back fringe is an instant, cheap delight at cat height. Risk: the note sticking to Robin's arm happens above the cat's eye line, and a small paper sleeve is hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Ballooning cloth and a ghost-drape over the head are charming dream images. Risk: cloth simulation strains the 60 fps budget, and swat versus jump may feel like the same result."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Being escorted aboard as honored cargo fits the Depot well. Risk: the dock outcome only circles you back to the start, so it reads as a non-result instead of a second joke."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin presenting a smug loafed cat like a waiter is a funny picture. Risk: the pull outcome is plain, and all the action happens at table height, not cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Goggle lenses framing the cat's face is a good gag. Risk: the magnifying effect needs costly refraction, and a lens tipping over a button is abstract and hard to read."
+    }
+  ]
+}

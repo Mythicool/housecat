@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "A Place for the Plant",
+    "pitch": "You loaf in a sun patch until Robin slides a houseplant beside you; its leaves cast a striped shadow across your back. Jump away instead, and Robin puts the plant in your warm spot, where it looks suspiciously pleased with itself."
+  },
+  {
+    "id": "H2",
+    "title": "The Coat's Last Snowfall",
+    "pitch": "You swat Robin's snowy coat hem, shaking a little flurry onto the floor; Robin returns with a towel and finds you inspecting the evidence. Sit still instead, and the snow melts into a small puddle beneath the coat."
+  },
+  {
+    "id": "H3",
+    "title": "The Reversible Tea Cosy",
+    "pitch": "You poke your head into a tea cosy on the rug and push forward, turning it inside out so its flowery lining appears. Back out instead, and Robin finds you wearing the plain side like a very small tent."
+  },
+  {
+    "id": "U1",
+    "title": "Stamp of No Particular Approval",
+    "pitch": "You jump onto a giant rubber stamp as it bounces in slow motion, tipping it toward a floating sheet where it leaves a huge crooked star. Stay on the floor instead, and it lands on its own handle, star facing you."
+  },
+  {
+    "id": "U2",
+    "title": "The Needle's Two Landings",
+    "pitch": "You swat a loose compass needle as it drifts past a giant open locket, sending it spinning onto a portrait's nose. Hold still instead, and it settles across the portrait's upper lip; both landings are visible from your ledge."
+  },
+  {
+    "id": "U3",
+    "title": "A Grand Entrance for Dust",
+    "pitch": "You grab the tassel of an enormous floating lampshade and tug it sideways, revealing a tiny dust bunny drifting inside like an honored guest. Let the tassel pass untouched, and the shade settles over the dust bunny like a private dining room."
+  },
+  {
+    "id": "D1",
+    "title": "Express Drying",
+    "pitch": "You step into the air curtain beneath a label reading FLUFF UP, and the machine parts your fur into a magnificent ridge. Crouch behind a parcel instead, and the draft inflates its loose label until it looks like a waving flag."
+  },
+  {
+    "id": "D2",
+    "title": "Pallet Fort Incoming",
+    "pitch": "You jump onto a stack of empty pallets marked NEST, and a lifter lowers the top one around you like a slatted fort. Remain beside the stack instead, and the lifter sets that pallet down as a little porch."
+  },
+  {
+    "id": "D3",
+    "title": "The Bubble Wrap Laurels",
+    "pitch": "You paw a roll of bubble wrap beneath a label reading CROWN, and a dispenser curls a short strip around your head like a transparent wreath. Loaf on the dispenser's footplate instead, and it crowns a nearby empty box."
+  }
+]

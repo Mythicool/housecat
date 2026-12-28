@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:53:22.356Z",
+  "digest": "9f62b96fb76790271e59b5cb1309b32aa879752df3765a7f8a4c4444996e03f9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Active icon-label tagging nails Depot agency with cozy-versus-showoff payoffs that read cleanly at cat height, though swatting loose labels onto the box could feel fiddly without generous snapping."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Tipping floating spectacles into a cat-height seesaw with a magnified face gag is tactile and surreal, but keeping lens distortion cheap at 60 fps and footing readable on tilted glass is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Baiting Robin to kneel at cat height for a sofa-edge ambush is authentic, cheap-to-prototype mischief, though leaving the slipper out feels like a passive non-choice beside the prank."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hold-or-release bobbin riding pairs tactile tension with a charming curly ribbon moustache payoff, but procedural ribbon physics and recoil can jitter or tangle poorly on a tight 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Aiming a desk fan to muss Robin's hair or ripple your own cheek fur is a funny two-way gag, yet swatting a cord to steer the head feels unintuitive and procedural hair-and-fur wind is hard to read cleanly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Nesting in Robin's sock drawer for a wearable ear-sock souvenir is cozy and cheap to build, but the sock attaching on its own lacks clear causality and staying versus fleeing is a thin choice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Color-coded pink and blue ends on a floating eraser make a cheap, readable toy, yet tying which end you push to forward-versus-backward posture feels arbitrary and chasing a swatted slide is fiddly."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Emerging atop or beneath a parcel offers light slapstick contrast, but an enclosed spiral chute hides the cat, text labels read poorly at cat height, and jumping onto a swatted box invites misses."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Riding a van ramp as a tiny delivery is cheap to prototype, but placing UNLOAD beside LOAD on the floor breaks spatial logic and a slow ride to an empty warehouse delivers a flat, hard-to-frame gag."
+    }
+  ]
+}

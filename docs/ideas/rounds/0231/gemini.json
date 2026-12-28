@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:48:56.035Z",
+  "digest": "19978a44a15de062ff4658919f8e3dafd309314eebf7f547e749b0c4b20fdc3a",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting your own label arrow to choose between a neat fur part or ridiculous peak nails Depot's rule with hilarious replay value, though procedural fur silhouettes must read crisply on a small gray cat."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Stalking a squeaky board delivers classic floor-level mischief with two funny startle payoffs for a tiny prototype cost, though mistimed cues or low framing could hide Robin's jump."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning a parcel-folding machine into a snug collar or giant cardboard ears blends cat box-hiding with cheap hinged-plane art, though staying hidden risks trapping the cat-height camera inside the sleeve."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Flipping a floating tea strainer to hang under mesh or perch like a teapot lid is delightfully surreal and cheap to build, though gentle-versus-hard swatting and upside-down framing could feel finicky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Uncovering a buried toy boat's bow or stern cleanly turns a spatial dig choice into riding deck versus mast, though keeping the cat smoothly mounted on rising tilted geometry risks prototype jank."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Teasing a hairbrush over the table edge is cheap and believable cat mischief, but the generic push-off trope and mild rescue-versus-steady outcomes weaken the urge to try it twice."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Fooling a weighbridge by loafing or hopping off fits Depot cheaply, yet closing a curtain around the cat blocks the view while weighing empty floor feels too flat to reward a second try."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Resizing a distant floating sock with a giant spyglass has surreal charm, but pulling the barrel from atop conflicts with looking through the lens at cat height and adds costly lens rendering."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Clattering a spoon through a dish rack promises tactile kitchen audio, but the unclear leave-it-alone branch, arbitrary handle reveal, and cluttered under-cup sightlines hurt cat-height readability."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:38:53.460Z",
+  "digest": "75b35d7e14d906cec790f004e0d5f1d2adbdd50566a2bbfbc38d7b60aa7284c8",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Gentle or hard pinwheel swats create a cheap, readable low-G physics toy with two distinct toy landings, though tuning impulse thresholds so neither push frustratingly overshoots is the biggest risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Negotiating with Robin via remote placement turns a classic swat into a cozy scoop or climbable crouching back, though animating procedural human poses cleanly at cat height without jank is the biggest risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Rocking a giant floating teacup to pour sugar cubes or drift them past your nose is tactile, readable, and cheap to build, though making the upward drift feel physically coherent and interactive is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Curling up or sprawling in Robin's suitcase nails cozy cat comedy with cheap hand-and-shirt staging, though it risks feeling like a passive two-branch cutscene unless posture changes alter packing live."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a sorting paddle to ride upright ears-first or roll sideways with a trailing tail is super cheap and readable, though the two outcomes risk feeling merely cosmetic unless orientation matters downstream."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Jumping on a giant floating accordion's edge or middle offers rich procedural reed audio and clear paw-height motion, though popping several keys up lacks a clear follow-up payoff compared to opening a tiny door."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Holding or releasing a bedroom door handle is an iconic cat verb, though conveying Robin's sock struggle and a door-pinched waving sock feels contrived and is costly to sell with procedural art at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Staying in a box handle hole to ride up or ducking to lose the lid has cute slapstick timing, though the LIFT HERE gripper causality feels muddled and risks looking unsafe around a poking head."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Shimming a LEVEL parcel with packing peanuts is a clever Depot idea on paper, though pawable loose-fill physics risk 60 fps jitter and clutter while the machine's upright-or-glide logic reads muddled."
+    }
+  ]
+}

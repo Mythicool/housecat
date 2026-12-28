@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:01:11.961Z",
+  "digest": "d308c62a2101cb9653ac7afc9fc716660f70a0dc1cf3bfa3f072d08dfb5c9d82",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Making Robin's mug chase a pushed coaster or land beside your possessive paw is hilarious, eye-level cat comedy and cheap to prototype, though mug-descent timing must stay forgiving and legible."
+    },
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting a lamp to TALL or SHORT so machines measure your giant or tiny shadow with absurd rulers is peak Depot comedy, though crisp 60 fps shadows and low-placed labels need careful framing."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Assigning your nap HIGH or LOW priority to ride a cushion up or under the counter with a popping flag is cheap, readable Depot charm, though both spots need distinct payoffs beyond a simple lift."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Bending giant hairbrush bristles into an arch or springing them loose into spiky fur is tactile, eye-level Under magic, though procedural bristle springs and floating drift need tight 60 fps tuning."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Letting a giant jigsaw piece snap upside down or riding it upward like a stubborn balcony is witty and cheap to build, though telegraphing hold-versus-release and framing the gap at cat height are tricky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting the last crumb to frame Robin's slipper or gain a crumb moustache is cute, cheap mischief, though it feels like a one-off gag and tiny crumbs risk poor procedural readability at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a giant spinning top to trace dust trails left or right is a dreamy toy, though corkscrew versus loop paths read poorly from the stem at cat height and feel cosmetic without distinct destinations."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Sitting under IN or OUT for a ceremonial door ride nails Depot deadpan cheaply, though landing on the same platform makes the passive choice feel thin and overhead labels read poorly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Batting a lamp cord off a low table is classic cat instinct, though leaving it to hide behind a thin loop is passive with muddled payoff and fussy cord physics for little comic return."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:58:30.035Z",
+  "digest": "89187aeffd0ce2682535c7f6f195338a8bb718e72874454c636617b3b7aecac0",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Kneading RETURN into TURN turns an iconic cat verb into cheap, systemic label mischief for The Depot, though the wall-turn payoff risks feeling flat if the creased text isn't bold enough at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Loafing on a giant floating keycap makes an ultra-cheap, tactile switch toy whose misty letter and bubble pop both invite replays, though early jumps risk feeling accidental without clear sink-depth cues."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a prism to trade a colossal wall shadow for rainbow-painted fur is vivid cat-height spectacle, but signposting push directions and faking crisp light effects within a 60 fps budget will take care."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Prying a radiator cover to either wear a hair tie for Robin or slingshot it across the floor is prime kinetic mischief, though the bracelet reads tiny on a paw and the snapping cover must never look harmful."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Getting gift-wrapped with ears poking out versus making a machine earnestly wrap an empty paper pile is great slapstick, but procedural paper folding risks clipping and hiding under paper obscures the camera."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Poking your head through Robin's folded newspaper as a headline is a charming visual gag, yet syncing procedural folds with Robin's hands is fiddly and the hidden toy mouse feels loosely tied to the fold."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Aiming for a cork raft's edge versus center is a cheap physics premise, but floating level is a dull miss state rather than a second reward and a tiny underside drawing is barely readable at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Nosing a label toward a shelf scanner fits The Depot cheaply, but choosing between a generic hidden parcel and a passive cardboard divider feels like a dry switch rather than mischief you would try twice."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Tapping a window fly versus waiting for it to land on Robin's glasses is a sweet vignette, but a tiny insect and subtle human facial acting read poorly at cat height with procedural art and leave you passive."
+    }
+  ]
+}

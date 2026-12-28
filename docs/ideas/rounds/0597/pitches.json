@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Scarf School",
+    "pitch": "You tug one end of Robin’s wool scarf across the sofa, and Robin starts pulling the other end back whenever you let go. Leave it alone instead, and Robin wears it to the kitchen with one end dragging invitingly behind."
+  },
+  {
+    "id": "H2",
+    "title": "Bag of Opinions",
+    "pitch": "You hide inside a paper grocery bag and meow; Robin answers by carefully meowing into its opening. Swat the bag flat instead, and Robin smooths it out on the floor, providing you with a satisfyingly crinkly runway."
+  },
+  {
+    "id": "H3",
+    "title": "The Napkin Graduate",
+    "pitch": "You grab a cloth napkin from Robin’s lap and drop it beside your bowl. Robin starts placing it there at dinner, like a tiny waiter. Leave the napkin in place instead, and Robin keeps it safely tucked under one elbow."
+  },
+  {
+    "id": "U1",
+    "title": "Snowflake Elevator",
+    "pitch": "You jump onto one point of a giant paper snowflake, tipping it gently until another point lifts you toward a floating shelf. Land in its center instead, and it drifts level, carrying you past the shelf like an exceptionally polite pancake."
+  },
+  {
+    "id": "U2",
+    "title": "An Hour Behind Your Tail",
+    "pitch": "You swat the hinged pointer on a giant pocket sundial, casting a long shadow across a drifting pillow. Curl beneath the shadow to ride the pillow through a sunbeam; leave the pointer upright, and the pillow floats away without its stripe."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Zipper",
+    "pitch": "You grab the pull of a giant lost zipper and drift backward, opening its teeth into two wobbling lanes. Travel between them for a slow, bumpy passage, or leave it zipped and walk along its tidy ridge as it floats."
+  },
+  {
+    "id": "D1",
+    "title": "Locker With Stage Fright",
+    "pitch": "You swat an OPEN label on a parcel locker and its door swings wide, revealing a mirror that makes you jump. Loaf on the CLOSED label instead, and the door stays shut while a tiny shutter peeks at your ears."
+  },
+  {
+    "id": "D2",
+    "title": "The Spin Instructor",
+    "pitch": "You swat a SPIN label on the stretch wrap turntable and ride one slow revolution before hopping off its low edge. Loaf on the STOP label instead, and the machine holds still, presenting your reflection in a perfectly smooth curtain."
+  },
+  {
+    "id": "D3",
+    "title": "A Machine of Few Words",
+    "pitch": "You meow beside a label reader marked REPEAT, and it begins echoing each meow through its little speaker as parcels pass. Swat its QUIET label instead, and the reader mouths your meows silently, blinking its light with exaggerated seriousness."
+  }
+]

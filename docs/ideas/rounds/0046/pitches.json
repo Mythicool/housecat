@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Doorstop Solo",
+    "pitch": "You swat the spring doorstop once and watch it wobble beneath Robin’s dangling sock. Swat it again before it settles and the sock dances wildly; leave it alone and Robin mistakes your perfectly still stare for an invitation."
+  },
+  {
+    "id": "H2",
+    "title": "Pot Luck",
+    "pitch": "You jump into an empty flowerpot lying on its side. Push with your back paws to roll past Robin, who turns to follow your revolving ears, or stay still and let Robin peer inside to find your unimpressed face."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Pawshake",
+    "pitch": "You grab the cuff of an oven mitt hanging from a low hook. Pull gently and its padded fingers wave at Robin; tug harder and it drops over your head, leaving you walking backward with one enormous hand."
+  },
+  {
+    "id": "U1",
+    "title": "Two Tunes Down",
+    "pitch": "You jump onto a giant music box lid and slide toward one of two visible landing pads. Aim left and the lid closes with a silent curtsy; aim right and it opens wide, revealing a ballerina turning directly toward you."
+  },
+  {
+    "id": "U2",
+    "title": "Horseshoe Ferry",
+    "pitch": "You climb onto a floating magnetic horseshoe beside two giant tin buttons. Swat the nearer button and the horseshoe drifts toward it, carrying you sideways; swat the other and your ferry turns around, putting your tail at the helm."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Spectacles",
+    "pitch": "You jump onto one lens of a giant pair of floating spectacles. Loaf there and the tilted frame magnifies your face for a passing moth; cross to the other lens and the moth appears enormous instead, prompting a startled backward hop."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Recliner",
+    "pitch": "You jump onto a dock leveler beneath a label reading THIS WAY UP. Loaf facing the label and the plate rises into a gentle ramp; turn around and it lowers, delivering you to the dock with your tail first."
+  },
+  {
+    "id": "D2",
+    "title": "Scan and Scoot",
+    "pitch": "You swat a loose barcode label onto one end of a roller, then climb aboard. Face the scanner and the roller carries you past it, earning a puzzled red blink; face away and it reverses, presenting your tail for inspection."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Stapler",
+    "pitch": "You hide inside an open parcel beneath a label reading DO NOT BEND. Meow and a packing machine brings over a giant stapler, which stops politely at the label; pull the label off and it folds the empty lid into a peaked hat."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:28:01.229Z",
+  "digest": "8120d9cc47f66b44284d62b80d066d22ebca20f8fe42da4eecf754d5342b4224",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Paw meeting Robin's through the glass is a warm, believable payoff, and the fly on the nose is a funny alternative. Risk: the Robin pane is so clearly better that the choice feels lopsided."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Labels driving gentle machine care fits The Depot perfectly and is cheap to build. Risk: the WAITING branch is passive, so its delay must feel like a pleasant wait and not a stall."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Loafing on a newspaper is true cat behaviour, and a paper roof or hat reads well at cat height. Risk: crossword versus headlines means nothing to a cat, so the two halves need clear visual cues."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The FLUFF label and the puffing machine make a funny cause and effect: a paper mountain or a riding crown. Risk: the crown appears on the parcel, so the cat's own payoff is weaker on that branch."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A coaster stuck to the cheek is a strong gag, and the hand beside the second coaster adds warmth. Risk: the coaster is small and flat, so the consequences are hard to read from the camera."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A feather riding along as a polite passenger is charming dream logic. Risk: front versus back makes only a small difference, so the choice feels thin on a second play."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A tinted reflection is a striking moment that suits procedural light. Risk: it needs a reflective surface to work, and red versus blue gives the player little reason to care which end they pick."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Making the LONG and SHORT labels literal is good Depot humour, and the tiny tape is a nice reveal. Risk: a tape measure stretching or snapping back near the cat can read as unsafe."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A key coming back with a bow is whimsical. Risk: the consequence happens to the key and not to the cat, and the two holes have no readable meaning, so the choice feels arbitrary."
+    }
+  ]
+}

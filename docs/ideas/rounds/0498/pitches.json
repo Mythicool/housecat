@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Snow on the Welcome Committee",
+    "pitch": "You swat the fresh snow from Robin’s coat onto the doormat, and Robin starts shaking every coat there before hanging it up. Leave the snow alone, and it melts into a tiny puddle where your paw prints appear."
+  },
+  {
+    "id": "H2",
+    "title": "The Window Tutor",
+    "pitch": "You chatter at a fly on the window, and Robin copies your little clicking noises whenever it lands. Stay quiet and watch instead, and Robin fetches a glass and card, carrying the fly outside with great ceremony."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Tenant",
+    "pitch": "You crawl into an oven mitt left on the kitchen floor, making its thumb wave as you wriggle. Robin waves back and leaves it there for you. Swat it across the tiles instead, and Robin retrieves the runaway mitten."
+  },
+  {
+    "id": "U1",
+    "title": "North Takes a Nap",
+    "pitch": "You leap onto a loose compass needle floating between giant bookends. Ride its pointed end and it slowly turns beneath you, aiming your nose at a lost sock. Sit on the blunt end instead, and the sock drifts behind you."
+  },
+  {
+    "id": "U2",
+    "title": "Rainbow on the Move",
+    "pitch": "You bat a giant glass prism through a shaft of light, sending a rainbow crawling across a floating wall. Follow and swat the colors, and they slide away. Curl up beside the prism instead, and the rainbow settles across your fur."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Hair Comb",
+    "pitch": "You jump between the teeth of an enormous floating comb, nudging it into a slow somersault. Stay aboard and you emerge upside down with your fur standing up. Push off early instead, and the comb tumbles away while you remain upright."
+  },
+  {
+    "id": "D1",
+    "title": "Pallets for One",
+    "pitch": "You jump onto a stack of empty pallets beneath a PICK UP label, and a lift raises the whole stack with you perched on top. Peel the label off first, and the lift collects just the loose top pallet, leaving you below."
+  },
+  {
+    "id": "D2",
+    "title": "Paper with Opinions",
+    "pitch": "You pounce into crumpled packing paper beneath a SHAKE label, and the conveyor jiggles you both until paper springs around your ears. Tug the label onto an empty patch first, and the conveyor rattles there while you watch from your nest."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Licker",
+    "pitch": "You swat a REPEAT label onto a dispenser, teaching it to lick and stick labels onto its own casing. Leave the label on its backing instead, and the dispenser applies one label to your waiting platform, then stops to admire its work."
+  }
+]

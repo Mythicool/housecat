@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Garland Across the Hall",
+    "pitch": "You grab a strand of tinsel garland and drag it across the hallway. Robin spots the glittering barrier and steps over it with a ridiculous high knee; drag it beside the wall instead, and Robin walks past while it trails after your tail."
+  },
+  {
+    "id": "H2",
+    "title": "The Roller Takes a Ride",
+    "pitch": "You swat a lint roller along the floor toward Robin's slippers. Push it hard and it picks up a sock, arriving like a tiny uniformed guard; nudge it gently and the sock stays put while the roller returns covered in your shed fur."
+  },
+  {
+    "id": "H3",
+    "title": "The Wobbling Footstool",
+    "pitch": "You jump onto one edge of a low footstool, tipping its loose cushion into Robin's path. Robin sidesteps around the cushion; land in the middle instead and it stays put, leaving Robin a clear route and you perched like a stern supervisor."
+  },
+  {
+    "id": "U1",
+    "title": "Pinwheel Passage",
+    "pitch": "You grab the loop of a giant closed safety pin and kick off from a floating mitten. Hold on and you swing around its curved end like a slow carousel; let go halfway and you drift into the mitten's thumb, which pops upright."
+  },
+  {
+    "id": "U2",
+    "title": "Thimble Taxi",
+    "pitch": "You jump into a giant thimble balanced on its side and push against its dimpled wall. Push near the rim and it rolls you past a floating spool; push near the bottom and it tips upright, leaving only your ears visible above the edge."
+  },
+  {
+    "id": "U3",
+    "title": "The Buttonhole Elevator",
+    "pitch": "You grab one end of a giant shoelace threaded through a floating button and kick away. Pull slowly and the button slides toward you like an elevator; tug sharply and the lace slips free, sending the button drifting past like a startled wheel."
+  },
+  {
+    "id": "D1",
+    "title": "Airmail by Dispenser",
+    "pitch": "You swat a tape dispenser toward a label reader. Send its AIR MAIL label past the reader and a fan lifts you and the dispenser briefly off the belt; turn its HOLD label toward the reader and padded clamps park you both neatly."
+  },
+  {
+    "id": "D2",
+    "title": "Gate With Two Opinions",
+    "pitch": "You push a swing gate bearing two labels with your head. Push through the IN side and a machine slides an empty box under you; approach from OUT and it pulls the box away, leaving you sitting squarely on the painted loading mark."
+  },
+  {
+    "id": "D3",
+    "title": "The Accordion Chute",
+    "pitch": "You jump onto a folded cardboard chute marked FRAGILE and squash it flat. A machine gently lowers a cushion onto your head; land beside it and the chute springs open, making the machine send the cushion sailing over you into an empty bin."
+  }
+]

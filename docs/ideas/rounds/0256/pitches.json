@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Boing for Service",
+    "pitch": "You swat the spring doorstop once, and Robin comes to investigate. Swat it twice whenever Robin leaves, and soon Robin answers every boing with an exaggerated bow. Ignore the spring instead, and Robin walks past without performing."
+  },
+  {
+    "id": "H2",
+    "title": "The Pot Has a Tenant",
+    "pitch": "You hide behind an empty flowerpot while Robin waters nearby plants. Peek out and Robin places a saucer beside you like a restaurant setting; stay hidden and Robin puts the saucer under the pot, serving the imaginary tenant instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Household Orchestra",
+    "pitch": "You jump onto a folded ironing board and make its legs rattle. Repeat the jump when Robin hums, and Robin starts conducting your clattering solos. Loaf beside the board instead, and the concert becomes a solemn, silent performance."
+  },
+  {
+    "id": "U1",
+    "title": "Lullaby Launch",
+    "pitch": "You jump onto the giant music box lid as it drifts open. Ride near the hinge and you rise gently beside its enormous ballerina; leap onto the outer edge and the lid tips, making the ballerina take an unexpected bow."
+  },
+  {
+    "id": "U2",
+    "title": "A Most Unhelpful Compass",
+    "pitch": "You swat a giant magnetic horseshoe toward a drifting cluster of oversized keys. Aim at their rings and they gather into a jangling halo; nudge its other end toward the loose key teeth and they cling together in a ridiculous metal bouquet."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Lost Pompom",
+    "pitch": "You grab a strand of a giant floating pompom and pull. Tug gently and its loose strands spread into a soft landing for your next jump; pull hard and the pompom slowly turns inside out, leaving you wearing its fringe."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Decisions",
+    "pitch": "You jump onto a dock leveler between two trucks, each marked with a matching floor label: FISH or PILLOW. Stand on either label and the platform visibly tilts toward that truck; choose fish and a crate of toy fish surrounds you, while pillows bury your paws."
+  },
+  {
+    "id": "D2",
+    "title": "Roller Call",
+    "pitch": "You rub against a barcode roller, smudging its ink. Let it scan your flank and it prints a row of cat-shaped labels for passing parcels; swat it clean first and the parcels receive ordinary stripes while the roller spins hopefully."
+  },
+  {
+    "id": "D3",
+    "title": "Handle with Applause",
+    "pitch": "You meow inside an open packing crate marked AUDIENCE, and a nearby label reader sends one padded packing arm into a clumsy clap. Meow again to teach it an encore; stay quiet and the arm folds politely against the wall."
+  }
+]

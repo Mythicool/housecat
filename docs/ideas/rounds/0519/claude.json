@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:49:24.507Z",
+  "digest": "a525faf773c103eb81b0e6845cbef9e1a1fd051590ca59e86394f2aa74d51e4c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Gentle versus hard push gives a clear fetch game or a pot helmet, both readable at floor level; the risk is making Robin's roll-back reaction feel responsive and not scripted."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Symbol choice fits the label-obeying Depot, and the umbrella waiting for rain is funny; the risk is that it feels like a menu picker instead of physical cat play."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The wall-stuck perch adds traversal and the smug drift is a strong image, so the choice is cheap to build; the risk is that sideways perching confuses camera and controls."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Front versus back landing works as an intuitive seesaw, and bubbles in the face land well; the risk is that the hoop payoff stays passive with no reason to aim for it."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Getting wrapped in a crinkly curtain coat is a delightful outcome; the risks are a vague timing window for the caught tag and the frame cost of strip-curtain physics."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A slow tug versus a yank is believable tablecloth mischief; the risk is that a spun basket is a weak payoff and the head-cover outcome repeats H1's helmet."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The politely collapsing dressing gown is charming household mischief; the risks are that the choice is only a matter of degree, Robin is absent, and cloth sim strains the budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Lid wheels versus a pirouette is a fresh movement idea; the risks are that a cat gripping a magnet is a stretch and the two-contact rule is hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "The HANDLE label wordplay is clever; the risk is that both outcomes rely on reading text, and the bat result is confusing at cat height."
+    }
+  ]
+}

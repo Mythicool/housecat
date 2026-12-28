@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Weather",
+    "pitch": "You jump into Robin’s laundry basket and knead either the fluffy towel or the smooth shirt. The towel slowly rises around you like a nest; the shirt slides down the pile, leaving you perched on top like a very small landlord."
+  },
+  {
+    "id": "H2",
+    "title": "The Morning Foot Test",
+    "pitch": "You rub your cheek against one of Robin’s slippers or tuck both paws inside it. Robin puts on the rubbed slipper and walks away normally; choose the occupied one, and Robin shuffles across the room with you riding along."
+  },
+  {
+    "id": "H3",
+    "title": "Plant Inspection",
+    "pitch": "You swat the dangling leaf of a houseplant toward the window or toward Robin’s armchair. It springs back either way, but the window tap makes Robin check outside, while the chair tap makes Robin look accusingly at the plant."
+  },
+  {
+    "id": "U1",
+    "title": "Blinking Room",
+    "pitch": "You jump onto one blade of an enormous old camera shutter and push it inward or outward. The opening narrows to frame your face, or widens to reveal you floating upside down in the middle of a perfectly ordinary sky."
+  },
+  {
+    "id": "U2",
+    "title": "The Ribbon Rehearsal",
+    "pitch": "You grab the end of an unspooling ribbon and drift left or right around its giant reel. Each route stays visible as it unwinds: one wraps you in a loose sash, while the other dresses the reel like a lopsided present."
+  },
+  {
+    "id": "U3",
+    "title": "Lost Mitten Landing",
+    "pitch": "You float into the cuff of a giant mitten and push against its thumb or fingertips. The mitten turns slowly in the air: push the thumb to emerge pointing at yourself, or the fingertips to make it wave at nobody."
+  },
+  {
+    "id": "D1",
+    "title": "Upright Citizen",
+    "pitch": "You jump onto a hand truck bearing a label that says KEEP UPRIGHT, then sit tall or curl into a loaf. The truck follows your shape: it stands proudly vertical for your tall pose or tips gently back to match your loaf."
+  },
+  {
+    "id": "D2",
+    "title": "Chute Manners",
+    "pitch": "You meow beside a spiral chute and swat either its FAST or GENTLE label onto your parcel cushion. The chute spins you down in a brisk blur or lowers you with absurd ceremony, pausing at each turn for an imaginary inspection."
+  },
+  {
+    "id": "D3",
+    "title": "The Measuring Tape Salute",
+    "pitch": "You step onto a packing bench and press either the LONG or SHORT label against its measuring tape. The tape extends to measure you: choose LONG and it stretches past your tail; choose SHORT and it proudly measures one paw."
+  }
+]

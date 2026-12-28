@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Plug's Little Parade",
+    "pitch": "You swat the bathtub plug into a shallow puddle and watch it tow its chain in a crooked parade. Swat the chain instead and the plug spins in place, making Robin's rubber duck nod along."
+  },
+  {
+    "id": "H2",
+    "title": "Crumbs at the Crossroads",
+    "pitch": "You follow a crumb trail across Robin's kitchen table to a napkin. Paw its near corner and the crumbs gather into a little hill; paw the far corner and they scatter, leaving you inspecting an apparently spotless table."
+  },
+  {
+    "id": "H3",
+    "title": "The Dishcloth Passenger",
+    "pitch": "You jump onto Robin's dishcloth as it hangs over the table edge. Cling to the high end and it slides you gently onto a chair; grab the low end instead and it flops over your head like a hood."
+  },
+  {
+    "id": "U1",
+    "title": "A Coil for a Cat",
+    "pitch": "You jump inside a giant coiled measuring tape and swat its inner wall, rolling the loose coil slowly across a tabletop. Swat the outer edge instead and the coil unwinds beneath you, leaving you drifting atop a long yellow ribbon."
+  },
+  {
+    "id": "U2",
+    "title": "The Nearly Perfect Fit",
+    "pitch": "You push a giant jigsaw piece toward a gap in a floating puzzle. Fit its rounded tab into the gap and a painted duck gains a spectacular hat; turn the piece around and the duck gets an enormous yellow foot."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Powder Puff",
+    "pitch": "You grab the ribbon on a giant powder puff and kick off from a floating shelf. Pull the ribbon tight to ride the puff like a balloon; let go and watch it drift away wearing the ribbon like a tiny bow."
+  },
+  {
+    "id": "D1",
+    "title": "This Side Eventually",
+    "pitch": "You jump onto a tilting tray marked with two parcel labels. Sit on the side marked UPRIGHT and it tips you gently into a waiting basket; sit on SIDEWAYS and it tips you onto a padded shelf, still sitting upright."
+  },
+  {
+    "id": "D2",
+    "title": "Delivery for the Door",
+    "pitch": "You meow beside an automatic loading door labeled OPEN FOR PARCELS, and it rises to reveal a row of empty parcel carts. Hide behind a cart instead, and the door closes; the warehouse's parcel counter drops from one to zero."
+  },
+  {
+    "id": "D3",
+    "title": "The Ribbon of Approval",
+    "pitch": "You swat one of two hanging ribbons on a packing station. The ribbon labeled GIFT makes a machine drape a bow over your back; the one labeled PLAIN makes it drape a brown paper band around the empty box beside you."
+  }
+]

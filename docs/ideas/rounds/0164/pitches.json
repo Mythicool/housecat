@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Board Knows",
+    "pitch": "You step on the squeaky floorboard beside Robin's chair and a sleeping dog's plush ear pokes out from underneath. Jump over the board instead, and the ear stays hidden while Robin searches the room for the mysterious squeak."
+  },
+  {
+    "id": "H2",
+    "title": "Bathside Investigation",
+    "pitch": "You bat the bathtub plug along the dry tub, uncovering a faded rubber duck painted beneath it. Leave the plug in place and meow instead; Robin comes to inspect the empty bath, while the duck remains your secret."
+  },
+  {
+    "id": "H3",
+    "title": "The Brush's Other Customer",
+    "pitch": "You rub your cheek against Robin's hairbrush on the dressing table, turning it around to reveal a sticker of a very stern kitten. Push it bristles down instead, and Robin picks it up to find your fur decorating the handle."
+  },
+  {
+    "id": "U1",
+    "title": "A View Worth Folding",
+    "pitch": "You leap onto a giant telescoping spyglass and push its outer tube inward, making a tiny painted sailor pop out of a hidden compartment. Pull the tube outward instead, and the sailor disappears as a paper flag unfurls."
+  },
+  {
+    "id": "U2",
+    "title": "The Inchworm Express",
+    "pitch": "You swat the loose end of a giant coiled measuring tape, sending a slow ripple around its floating spiral until a drawn inchworm seems to crawl. Hold the end under one paw instead, and the ripple stops with the inchworm standing on its head."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillow's Passport",
+    "pitch": "You grab the tag on a giant floating pillow and pull it outward, revealing a tiny sewn-on pocket with a picture of the pillow inside. Let go quickly instead, and the tag flips back, making the pillow look suddenly bashful."
+  },
+  {
+    "id": "D1",
+    "title": "Which Way Is Cat?",
+    "pitch": "You swat a direction arrow label on a sorting gate until it points left, and the machine sends your cushion through a curtain of packing paper. Point it right instead, and the cushion emerges wearing a single enormous bow."
+  },
+  {
+    "id": "D2",
+    "title": "Tray of Distinction",
+    "pitch": "You jump onto one end of a tilting tray marked THIS SIDE UP, tipping a parcel onto a belt that stamps it with a crown. Loaf at the other end instead, and the tray delivers the parcel to a machine that ties it a paper necktie."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Knock",
+    "pitch": "You meow beside a parcel marked KNOCK BEFORE ENTERING, and a mechanical knocker taps its lid until a paper hand waves out. Swat the label off first, and the knocker politely taps your head instead; the paper hand stays tucked away."
+  }
+]

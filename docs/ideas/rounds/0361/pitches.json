@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan's Paper Parade",
+    "pitch": "You swat a receipt into the desk fan's gentle breeze, sending it skittering past Robin, who chases it with the wastebasket. Catch it under your paw instead, and Robin brings the basket to you like a tiny rubbish truck."
+  },
+  {
+    "id": "H2",
+    "title": "Frosted Pawprints",
+    "pitch": "You press one paw against the fogged window, leaving a clear print through which Robin peers with one enormous eye. Drag your paw downward instead, and the clear streak reveals Robin's whole face slowly following your paw."
+  },
+  {
+    "id": "H3",
+    "title": "The Collapsible Tunnel",
+    "pitch": "You dive into a fabric cat tunnel and stop halfway, leaving Robin to wonder which end you'll emerge from. Keep crawling and you pop out beside her; turn around inside and both ends twitch before your nose reappears."
+  },
+  {
+    "id": "U1",
+    "title": "The Glasses' Two Views",
+    "pitch": "You jump onto the arm of a giant pair of spectacles and push off toward either lens. One makes a floating mitten look enormous; the other makes it comically small, so you can choose which impossible mitten to chase."
+  },
+  {
+    "id": "U2",
+    "title": "Pink Dust Comet",
+    "pitch": "You rake your claws across a giant rubber eraser, releasing curls that drift behind you like a pink comet's tail. Swat the curls together instead, and they gather around your head in a ridiculous, slowly expanding halo."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleeping Tape Measure",
+    "pitch": "You tug the end of a giant tape measure and ride its curling ribbon past a floating shoe. Let go early and the ribbon recoils into a neat spiral; hold on longer and it gently loops around the shoe like a bow."
+  },
+  {
+    "id": "D1",
+    "title": "Ramp for a Very Important Parcel",
+    "pitch": "You swat an UP label onto the van ramp, and it rises just enough to tip a parcel back inside. Push the DOWN label onto it instead, and the ramp lowers until you slide out beside the parcel, whiskers first."
+  },
+  {
+    "id": "D2",
+    "title": "A Reel Change of Direction",
+    "pitch": "You bat a WIND label onto a cord reel, and it rolls toward you, winding its loose cord into a tidy coil. Stick UNWIND on it instead, and the reel backs away, laying a curly cord trail behind it."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Peephole",
+    "pitch": "You jump onto a scanner with a PEEK label, and its little inspection mirror turns to show your upside-down face. Swat the label onto a nearby parcel instead, and the mirror swivels toward the box, patiently inspecting a very ordinary corner."
+  }
+]

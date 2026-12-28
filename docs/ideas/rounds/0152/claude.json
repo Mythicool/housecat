@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:11:38.436Z",
+  "digest": "b362c7639cf6e197c1d27f2e1fc36e1db125d02b287eea38fb0d77da846bcea9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The visible tail gives a clear, funny reveal that players will want to repeat. The biggest risk is Robin's search animation, which must read as gentle play and must not cost too much."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The hold-or-release timing gives two strong outcomes: a floating jellyfish or a teacup landing. The risk is that holding on feels passive unless the canopy wobble shows how long is left."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The potato that rolls out behind Robin is a believable joke and cheap to build with physics. The risk is the slipper outcome, which is much weaker than the chase outcome."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A measuring paddle that searches for a tiny loaf is a distinct Depot joke, and the whisker-height flap is charming. The risk is that the labels may be hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin turning the book to keep the cat's sun patch is warm and believable. The risk is that the page and shadow changes are subtle and hard to see from a low camera."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The round fur halo is a strong visual reward. The risks are the cost of procedural fur at 60 fps and a second outcome, one tuft, that is too small to feel like a real choice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A huge purple paw print is a delightful result. The risk is that hitting the handle or the base of a bouncing stamp in low gravity needs precision that feels fiddly and unclear."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The slow floating parade of wooden passengers is fun to watch. The risk is the engine outcome, which gives little payoff and makes the choice feel one-sided."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A scanner that reads the cat's silhouette fits the Depot rule. The risks are that standing versus ducking is hard to control and that raising or lowering a platform gives a weak payoff."
+    }
+  ]
+}

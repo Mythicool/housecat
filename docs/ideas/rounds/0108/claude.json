@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:36:59.477Z",
+  "digest": "bfd73ac4e11dad96952b7cdb4219a83e23568605a09e3f2601db2a5d3246af3f",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swat versus nudge gives two clear outcomes on the floor, and Robin tiptoeing in socks is charming. Risk: snow particles on a hanging coat need cheap, readable physics."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Getting packed as SOFT is a funny payoff, and the decoy rewards reading labels. Risk: being boxed must read as cozy rather than captured, and the arm's pickup must look gentle."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loaf to hold and tap to stamp maps cat actions neatly onto machine rules. Risk: press length is a subtle input, and a parcel teetering on the edge can suggest a fall."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "One label moves you down to headlight height or up to shelf height, so it doubles as traversal. Risk: a DOWN label that raises you when placed on the bottom pallet confuses label logic."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A slow, silly crumb snowfall is a cheap spectacle you would trigger twice. Risk: catching crumbs has no clear payoff, so the two choices may feel unequal."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Moving color patches across floating tiles is distinctive and dreamlike. Risk: players cannot easily predict which prism face sends light where, and colored light costs frame time."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A receipt that unrolls like a red carpet is cheap and believable. Risk: the spring against the pencil is a tiny consequence that is hard to see on a busy table."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A key staircase from a compass needle has some charm. Risk: the link from needle to keys is abstract, and the choice plays like a lever puzzle rather than cat mischief."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin bumping a curtain while chasing a fly is a funny scene. Risk: fly paths are chaotic, Robin's chase is costly to animate, and crouching to wait is a passive choice."
+    }
+  ]
+}

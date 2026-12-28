@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:06:50.847Z",
+  "digest": "b364bb9ae47c7ed16e61cdb15b963b149778ef60b565a8af6ce8f82535429d42",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Choosing between helping Robin find the slipper and claiming it as a snug bed is charming and readable. Risk: Robin's search behaviour must clearly react to both outcomes."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A clear label rule gives two rides with distinct payoffs, a stern mirror pose or a low scanner pass. Risk: riding a moving cart can feel passive if the cat has no input."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The shutter vista of an upside-down kitchen is striking and fits The Under. Risk: aiming a precise low-gravity landing is hard to read, and the closing leaves may feel like a trap."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Laundry mischief is believable, and the sock flag is a cute reveal. Risk: cloth simulation strains 60 fps, and the underwear gag is thin on a second try."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A formal inspection photo is a fun keepsake that fits the label rule. Risk: wrap and frame look too alike at cat height, and wrapping the cat may feel restrictive."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The button is cheap to build and the hole choice is distinctive. Risk: the payoff is only a camera rotation, which can cause motion sickness and feel slight."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The whisk moustache that draws Robin over is funny. Risk: wire loops standing up around the cat's face break household believability and are hard to aim."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A label that tilts the chute fits The Depot well. Risk: both rides end at the same camera, so the choice feels minor, and the tumble can disorient."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Drifting on a giant ribbon is dreamlike. Risk: above versus below the spool is unclear at cat height, rope physics is costly, and bound paws feel restrictive."
+    }
+  ]
+}

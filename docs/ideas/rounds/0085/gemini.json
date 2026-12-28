@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:50:37.091Z",
+  "digest": "762b422454c52eeaa37faf03ea1d3ad559aa05a1316f037292f6b2c7aebbd15d",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Sharp label-obeying logic turns hiding versus peeking into two cheap, readable spatial payoffs—fort or perch—though the lowering pallet must clearly read as cozy shelter, not a crush hazard."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Authentic cat-and-Robin comedy rewards both stubborn loafing and page-turn timing on a cheap book-and-light rig, but the page-turn trigger risks feeling opaque if Robin's shift is poorly telegraphed."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A giant compass floor gives ultra-cheap, hypnotic stillness-versus-movement play right at cat height, though the drifting chase state needs punchy visual and audio tells so the needle's confusion feels rewarding."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Strong Under scale pairs two charming outcomes—a giant sheet ear or a polite waist hug—in clear cat-height view, but the closing jaws risk reading as a pinch and the procedural ear fold needs crisp silhouette work."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Low-gravity riding versus early bailing offers bouncy slapstick and cheap decal prototyping, though riding atop a giant stamp can obscure the envelope below and self-stamping needs clear dream physics to sell the gag."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting coat snow into a shared sculpting moment with Robin is warm and readable at mat height, yet procedural snow-cat forming is costly for a choice where staying still mostly yields a flat setup."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Turning a label printer into a wearable paper tail is an easy procedural ribbon gag at cat height, but walking away feels like a weaker short version and keeping the bustle attached without sticky harm is awkward."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Gentle wind resistance gives tactile pushback beneath the air curtain, yet readable procedural fur-parting is expensive at 60 fps on a small cat and the FRAGILE label logic feels loosely bolted on."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Slipping a potholder onto Robin's slipper is a cheeky visual punchline, but releasing early is just a dull miss and wrapping procedural cloth convincingly onto a moving foot is fragile and contrived."
+    }
+  ]
+}

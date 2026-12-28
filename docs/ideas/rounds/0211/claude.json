@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:07:36.758Z",
+  "digest": "830d57463e9f293c6fce330cf859213a9cb885956c0f1b3679d58026e23f2d44",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A sticky note landing on Robin's forehead like a hat is a big, readable laugh. Risk: fan airflow must steer the note to the forehead reliably, and the desk-only branch is weak."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A paw print that Robin answers with two fingers is a tender beat players will repeat. The decal is cheap. Risk: Robin must be staged outside the window, and the frost effect must read at sill height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The arm lifts the umbrella away to reveal a solemn cat, a strong comic reveal that fits label logic. Risk: the arm path and the ride over the stack must stay readable and smooth."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Dragging a mitt that Robin puts on to wave back is warm and cheap, and it fits the cat. Risk: a bobbing empty thumb is hard to read as a wave from floor height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A moustache portrait as the reward for an edge-on swat is a funny, clear payoff. Risk: flipping the eraser onto its edge is not an existing cat action, and the erase mask must stay cheap."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding a reel with its cord trailing like a tail is charming. Risk: the loaf branch is a passive watch, and the ROLL label adds little beyond plain physics."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Steering a spectacles ferry by which lens you sit on is distinctive dream logic. Risk: the destinations are vague, so the choice feels small and the drift is slow to read."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A bowing parcel is a sweet reward for the RETURN label. Risk: both branches end with the same parcel, so the choice barely matters and does not invite a second try."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A slow spin past upside-down lampshades is pleasant scenery. Risk: changing direction changes almost nothing, so the choice lacks a clear consequence and needs a rethink."
+    }
+  ]
+}

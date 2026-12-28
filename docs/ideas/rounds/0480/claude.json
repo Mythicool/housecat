@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:32:37.124Z",
+  "digest": "b511993500802e845e957e8ecbe69d7adc424da8a8429b9fe4de33c9dc26a06f",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A cat-shaped hole is an iconic, readable payoff that makes both choices worth seeing; the risk is making the notch alignment legible at cat height in floaty dream space."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The tuft and the indignant hedgehog brush are cheap, believable comedy with a clear choice; the risk is that swatting feels like the weaker branch, so players stop after one try."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being gift-wrapped by a literal-minded machine fits the label rules perfectly; the risk is that the cat holding and placing a label strains existing actions, and wrapping may read as being trapped."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A slipper lift against a sparrow visit gives two charming, believable outcomes from a tiny swat; the risk is that crumbs are hard to read and players expect to chase the bird."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "An undignified pirouette on a giant top is a funny physical gag; the risk is motion discomfort and loss of control, while the gentle-tap dance partner branch is thin."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A moth using the cat's shelter as a hat is sweet and cheap to build; the risk is low visibility from inside the thimble and a quiet payoff players may miss."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A lamp that freezes or tracks the cat is a good systemic toy for the label rules; the risk is that sneak exposure reads like failing at stealth, and the portrait beat repeats D1."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin confusing the cord for a tail is a fun misdirection; the risk is that it strains believability and needs costly human pathing AI for a punchline that is hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A door pausing to frame the cat is a pleasant image; the risk is that the GO branch's toy duck queue is arbitrary, so neither choice has a consequence worth repeating."
+    }
+  ]
+}

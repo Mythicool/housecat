@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:44:41.892Z",
+  "digest": "4b6f1db4307897a7dcd2283032aafc4caa3312b0a0229b5e26f4c37ed1fc12f8",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Dropping a CLOSED tag to make a chute bed or leaving it to slide empty boxes past your nose nails Depot comedy cheaply at cat height, though the open branch risks feeling passive unless you can bat or hop in the box."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a giant eraser into orbiting crumbs to scatter mid-leap or wear as an ear crown is a cheap, readable Under toy, though both paths risk feeling like passive particle flair without punchy audiovisual payoff."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Cheek-rubbing window frost to reveal Robin's goofy faces or leave one lonely peering eye is witty, cat-height comedy, though making procedural human faces funny across multiple patches is the biggest risk."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Lifting a bath mat corner to reveal a lost toy mouse to Robin or hide it again is grounded floor-level mischief, though keeping the secret risks feeling flat without an oblivious reaction from Robin."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a CAT-labeled cord reel onto a floor sensor to lead or park a polite bot is a cheap, readable Depot toy, though the trigger that makes walking away retract the cord versus leave it stretched is muddled."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Inverting a giant floating pocket to free a tiny cloud or climb in to wear it has lovely Under imagery, though procedural cloth inversion and climbing inside while holding the thread risk costly, clippy visuals."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Stepping on a rubber stamp to make Depot packing arms stretch toward you or fold into a cat-like loaf is a cute sight gag, though stamping the blank side is mechanically unclear for simple cat actions."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Wedging into a giant whisk to pop a marble into orbit or wear a goofy helmet has fun slapstick, though it overlaps U1's orbit beat and risks finicky wire physics, camera clipping, and muddled scale."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Squeezing a sofa cushion to pop out a glove for Robin or waving fingers behind you is quirky, though unexplained waving strains H's realism while rear framing and procedural glove-donning hurt readability and cost."
+    }
+  ]
+}

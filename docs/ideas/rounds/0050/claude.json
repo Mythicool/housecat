@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:34:21.370Z",
+  "digest": "17866e706c7f69d974579158aa6a7fe99dd1a8b5ea4473179f7461a3dde32a11",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: one paw push turns a grocery bag into a ramp or a walking paper tower with ears, and both outcomes are funny. Risk: animating Robin carrying a cat-filled bag must stay cheap and readable."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: loafing on a remote is very believable and both volume and mute make good jokes. Risk: the payoff depends on sound and on a TV far above cat height, and it gives no movement or traversal."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: rubbing a chalk drawing to turn a step into a slope is cat-like and fits the dream. Risk: players may not see that a smudge is walkable, and low gravity adds a new physics mode to tune."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a DO NOT STACK label that a machine obeys literally fits the Depot rule, and the polite tray stacking is funny. Risk: the stacked outcome can feel like being blocked instead of a reward."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: tipping a giant button tin makes floating stepping stones, a cheap and readable prototype. Risk: the rattling alternative is weak, so players may not want to choose it twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: walking along a sundial shadow as a path is distinctive and dreamlike. Risk: shadow edges are hard to read at cat height, and a drifting cushion can feel like a failure."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: pulling a tissue to make a bridge for a toy mouse is a gentle, small choice. Risk: a tissue bridge strains belief, and cloth simulation could cost too much of the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: swatting a label to reverse the turntable makes parcel portraits seem to bow. Risk: the cat mostly rides with little agency, and neither outcome changes where the cat can go."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: folding a route map to join conveyor segments is a clever use of labels. Risk: map folds are abstract and hard to read from cat height, and the repeat-clerk joke is thin."
+    }
+  ]
+}

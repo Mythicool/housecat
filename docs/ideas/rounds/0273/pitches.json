@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Ice Cube Orchestra",
+    "pitch": "You swat an ice cube from Robin's tray toward the tiled kitchen floor or the rug. On tile, it skitters into a row of metal bowls, making Robin peer around the corner; on the rug, it stops dead beneath your astonished paw."
+  },
+  {
+    "id": "H2",
+    "title": "The Handle's Two Greetings",
+    "pitch": "You jump at the bedroom door handle while Robin is on the other side. Hold it down and the door swings open, revealing Robin mid-knock; let go quickly and the latch clicks back, leaving Robin knocking politely at your closed door."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion File",
+    "pitch": "You squeeze behind Robin's freestanding accordion file or leap onto its front edge. From behind, you push its pockets open one by one until a paper crown rises; from the front, you squash them shut and the crown vanishes."
+  },
+  {
+    "id": "U1",
+    "title": "The Domino's Other Face",
+    "pitch": "You leap onto one end of a giant floating domino, tipping either its spotted face or its blank back toward a sleeping plush moon. The spots make the moon open matching eyes; the blank side makes it pull its blanket over its face."
+  },
+  {
+    "id": "U2",
+    "title": "A Windmill Wearing Its Stick",
+    "pitch": "You grab a giant paper windmill's stick and drift around its hub, choosing which side to pull. One way folds its blades into a tall paper hat; the other unfurls them again, gently spinning you underneath like the hat's tassel."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Hair Roller",
+    "pitch": "You jump inside a giant hollow hair roller and walk toward either open end. Your weight rolls it slowly across the floating floor: one direction wraps a loose ribbon around it; the other unspools the ribbon into a curly path behind you."
+  },
+  {
+    "id": "D1",
+    "title": "Night Shift Spotlight",
+    "pitch": "You swat a loading bay light toward either of two parcel labels on the wall. Shine on INSPECT and a scanner projects your enormous silhouette onto the shutter; shine on DISPATCH and the shutter rises just enough to send your shadow outside."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut Forecast",
+    "pitch": "You jump into a shallow bin of packing peanuts beneath two labeled chutes. Kick peanuts toward FILL and a blower stuffs them into an open box until its flaps pop up; kick toward EMPTY and a vacuum leaves one peanut perched on your head."
+  },
+  {
+    "id": "D3",
+    "title": "The Invoice Pocket",
+    "pitch": "You grab a dangling invoice sleeve and pull it over either of two labels on a parked cart. Cover PARK and the cart follows its visible FOLLOW label, trailing you around a post; cover FOLLOW and it stays put as you circle alone."
+  }
+]

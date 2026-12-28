@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:53:45.167Z",
+  "digest": "f7d03a8430cd14d4aa0d1363f5bdef1bb74fe985c7d29d2c5669fcfcc8e6f240",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting a dangling stamp onto shipping labels blends cat instinct with cheap, readable box-flipping comedy, though aiming a swinging pendulum at cat height risks feeling fiddly without assist."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a prism's ends yields cheap, readable spectacle by bending a wall rainbow or striping your gray coat, though the ends need clear visual tells so it plays like a toy rather than a one-shot gag."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Choosing rim-tipping steering or calm loafing with a cork buddy turns cat posture into a cheap physics choice, though a trailing cork can slip out of cat-height view and raft tilt can feel finicky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Spoofing a scanner's FLAT or BULKY label by poking out a paw or staying tucked under paper is hilarious Depot-fit stealth, though hiding under paper risks obscuring the cat, labels, and timing at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pouncing into Robin's folding paper for a tent or headline-paw reveal is charming, readable household comedy, though syncing timing with procedural hands and paper folds risks rigid, clippy staging."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Using a giant toothbrush for bristle rebounds or soap-bar billiards gives fun dual-end physics, though steering a huge prop at cat height risks awkward camera blockage and fiddly procedural bristles."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Summoning a matching boot or a box settling over you is cheap and cat-coded, though the FINDER'S KEEPERS label poorly explains the pairing rule and the boot outcome is far less playful than the box."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Startling Robin at the glass or redirecting their gaze captures authentic cat-and-fly charm, though reading a tiny fly, reflection, and human eye-line together at cat height strains procedural art."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Batting a lint roller's sticky barrel or handle is a tiny, cheap sofa toy, but both outcomes are low-contrast fur micro-gags without Robin's reaction that barely read at cat height or reward trying twice."
+    }
+  ]
+}

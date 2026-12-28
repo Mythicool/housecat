@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:59:53.395Z",
+  "digest": "5a89ec98c1ca8ba58f0fdf7a1a1e7d25cd2f57c5e649c79c404d4e7bfff92d56",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Carving a cat-shaped gap in Robin's suitcase and flipping sides for a new wardrobe is effortless, hilarious comedy, though procedural packing risks looking stiff without varied garment shapes."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Teaching a tape dispenser to mimic your short tug or full shiny belt gives expressive, laugh-out-loud payoff at cat height, though grab-and-pull tape physics risks feeling fiddly around box edges."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Pumping a giant accordion to puff dust stars to a cup or loafing across it to inhale them back is a tactile sensory toy, though particle flow risks feeling aimless if the cup feedback is too subtle."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Faking out a WEIGH scale for a cat-mountain lift crawl versus a rocket-light launch delivers punchy slapstick on pure jump controls, though the read-lock window may be hard to telegraph at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Training a label-obeying sorter to send LEFT parcels right fits The Depot cleanly and prototypes cheaply, though its learned override and passive reset risk reading as buggy without clear machine cues."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Teasing an over-eager Robin with paw raises versus a tucked-paw nap is sharp household comedy, though selling Robin's frozen suspense at cat height without expressive animation risks feeling thin."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Spinning a giant safety pin or snapping it shut into a dignified silver loop is a charming, cheap Under prop, though locking closed risks becoming a one-way sight gag with no easy reset."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Conditioning Robin to dangle tinsel for you fits household mischief, but rewarding restraint by draping the garland out of reach kills the loop and pushes payoff above cat height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Drifting on a giant lost stamp or sticking it to an envelope has dreamy Under charm, but switching flat sides is awkward and an upside-down king reads poorly underfoot at cat height."
+    }
+  ]
+}

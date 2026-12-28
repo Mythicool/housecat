@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:35:32.103Z",
+  "digest": "b757aadc6daca43e92ff2fbaa83e73528daabcb9ec799e992aed8dacb67c2395",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A clear choice between calling Robin over with a clatter and hiding the treat, using cheap rigid-body physics. Risk: the spin and the flip must look different at a glance from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "FLAT vs BULKY routing fits a hall where machines obey labels, and it reads at once. Risk: both endings are soft landings, so the choice can feel cosmetic unless BULKY leads somewhere new."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A simple lever: land near the tip to grab the cloth, or near the spring to ride past it, with a funny result. Risk: the landing zones need a clear tell, or the outcome feels random."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A believable chain reaction, where a jingle or a suspicious silence both draw Robin, is good mischief. Risk: the hooked-handle chain is hard to read, and silence is a weak signal."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Being the moon of a giant snow globe is a strong, distinctive dream image. Risk: snow particles inside a rolling globe, plus orbit camera control, could strain the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A hidden RETURN label that reverses the belt is a clever use of the label rule. Risk: twisting a strip is not a natural cat action, and the reveal depends on reading text."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A pallet jack that bows or offers a little stage is charming. Risk: the LOW CLEARANCE label does nothing, so it misses the core label rule and plays like a generic lever."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A red carpet vs a towel turban is cute. Risk: the cloth simulation is costly at 60 fps, and pushing from the other end to bunch the towel is not believable or readable."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Beads that form a smile or frame a portrait are whimsical. Risk: the bead patterns are abstract and hard to read from cat height, and the payoff is purely visual."
+    }
+  ]
+}

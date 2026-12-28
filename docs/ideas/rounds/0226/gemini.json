@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:39:40.337Z",
+  "digest": "88e90cbae2340c3a50449563ac91948b355a909786ae002defac9b9f80e41901",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Iconic floor-level doorstop swatting yields two active cat toys with cheap spring physics and twangy audio, though wall-vs-room swat direction needs forgiving aim and clear telegraphing so players feel in control."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A dual-use flowerpot delivers pure cat comedy both as a rolling under-chair tunnel and an ear-poking hiding spot for Robin, though rolling inside a tapered pot risks awkward collision snagging and camera clipping."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Pawing labels onto a cat-height cardboard box lets a polite packing arm fold a ramp or hoist a grand entrance cheaply, though placing stickers cleanly with a paw and reading icons without tiny text will need care."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Pulling a label to flip a dock leveler from walkway to miniature delivery stage cleanly teaches Depot rules on cheap rigid geometry, though high labels can sit above cat sightlines and the flat joke may fade fast."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Using the cat's weight on a giant music-box lid to tip a bridge or balance near the hinge for a dancer reflection is wonderfully tactile, though reading an overhead mirror at cat height risks camera and budget strain."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pulling or pushing a curled map corner transforms one giant prop into either a drifting paper pocket or an open lakeside landing, though smooth procedural paper-folding and non-clipping pocket cameras are pricey at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Pattern-coded magnet poles give a cheap, text-free toy that pulls either a spoon bridge or a drifting colander, though the pole-to-object mapping feels arbitrary and the face-framing gag depends tightly on camera angle."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Dragging a cushion to bridge sofa and footstool fits Robin's living room, but hiding behind a flat cushion is a weak non-choice and squashing soft-body drag feels fiddly and too heavy for a tiny cat."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Rolling a barcode across HOLD or MOVE boxes fits the parcel hall, yet both outcomes are low-play dead ends (a static guard reflection or an empty floor) with muddier cause-and-effect than direct label swaps."
+    }
+  ]
+}

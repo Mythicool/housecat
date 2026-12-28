@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:29:24.046Z",
+  "digest": "3273d3fee7dd11eb197fd981ffeb7d26547edad97c2c59eafdbc9df5f97f86d4",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turning meow-versus-silence into a ceremonial green scan or a baffled floor-projected '?' is ultra-readable and cheap, though the overhead label may be easy to miss at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Teaching Robin a squeaky-floorboard duet then withholding the cue is peak floor-level mischief, though Robin's wait timing and line-of-sight hiding rules risk feeling finicky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant coiled tape into a striped flower or tiny throne is tactile, iconic, and cheap as a procedural spline, though cleanly separating outward and inward swat inputs risks physics jitter."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loafing off-center or centered turns a literal self-leveling tray into deadpan museum comedy with trivial physics, though a static pose with two fixed states risks quick novelty decay."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting a belt arrow to switch ARRIVALS and DEPARTURES past the same window is cheap deadpan Depot humor, though overhead text signs are hard to read at cat height and thin after one flip."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging a hanging napkin onto your head or leaving a neat damp fold is great domestic comedy, but procedural cloth folding is pricey to prototype and the tabletop payoff hides above cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Batting a bobbing bathtub plug or pinning it solemnly in a puddle is cheap and floor-readable, but pinning fits poorly with basic cat actions and both payoffs feel too mild to repeat."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Telescoping a giant spyglass to make a lampshade huge or ear-sized is a magical dream toy, but viewing through a lens while standing on its barrel breaks cat-height framing and cheap rendering."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Weighing down a giant floating clothespin to grab a drifting sock fits The Under cheaply, but snapping shut on empty air feels like a flat miss rather than a second choice worth trying."
+    }
+  ]
+}

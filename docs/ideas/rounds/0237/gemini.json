@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:59:53.262Z",
+  "digest": "13abd1e03406170608146df835e4747f99f38c51f1e66275005f39331edebe43",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Tilting a giant sundial to aim a walkable shadow bridge between dream landmarks is magical and cheap to prototype, though keeping the tilt steady and signaling the shadow is solid will take care."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Deep-versus-shallow bag jumps cheaply deliver a framed portrait or tail-steered floor scooter you will try twice, though hitting two tiny landing zones cleanly risks feeling finicky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Placing a label high or low to choose a shelf lift or cardboard tube nails the depot premise cheaply, though swatting accurately onto a small rolling bin risks feeling imprecise without generous snapping."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Meowing for a drawbridge or hiding for a next-bay transfer pairs crisp cat inputs with a cheap build, though text-label readability and a one-off hide gag risk limiting repeat play."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting a giant snowflake's point or center for a revolving bridge or still perch offers intuitive physics and cheap procedural art, though mid-air aiming is finicky and stopping it lacks a strong payoff."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Dragging Robin's scarf into a sofa bridge or surprise hammock nails household mischief, but faking readable 60 fps cloth physics and framing Robin's face from cat height makes prototyping costly."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Morphing a giant keyring into a perch or curved ramp with trailing keys is visually charming, but pulling inward versus outward while drifting through a loop is confusing to read and fussy to collide."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Standing tall or loafing on a stretch-wrap turntable delivers an adorable ear-flag visual gag, but without a spatial payoff or effortless escape it risks playing like a static trap rather than a toy."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Splitting Robin's folded socks for a human reunion ceremony is sweet household comedy, but muddy pull-force input and costly procedural human acting give this one-shot gag little reason to replay."
+    }
+  ]
+}

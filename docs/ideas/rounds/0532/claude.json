@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:14:06.539Z",
+  "digest": "194d13a4938b81d7f02070e744acb939dc8d4b7bd1c116b3808dea3b128f15d4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Holding versus releasing a moving tape gives a tactile timing choice with two clear, funny results at floor level; the risk is tape tension physics and Robin's crawl animation costing more than planned."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A shutter timed against a drifting feather creates a quick skill choice that ends in a big moustache gag; the risk is that a tight timing window feels like failure without a failure screen."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The giant versus tiny self-image suits the dream scale and is cheap to fake with a projected shadow; the risk is that 'push the switch toward' gives unclear aiming, and the reflection costs GPU time."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Two big stamps make the label rule obvious, and the rejected cushion pop rewards the 'wrong' choice; the risk is that the cat only rides passively after one press."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Choosing shirts or socks leads to a lovely cat-in-a-shirt payoff that feels true to life; the risk is cloth on the cat and Robin's folding animations, which make the prototype costly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The face or tail portrait is a charming label gag with a clear cause; the risk is that backing through a frame may not be an existing cat action, and the camera reward is mostly visual."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "This is believable small mischief with a quietly clever human response; the risk is that a receipt swap on a tabletop is too subtle to read from cat height, so the second try is weak."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Showing the belly for inspection is funny, and the labels fit the Depot rule; the risk is that both outcomes put the cat beside the same box, so the choice feels too small."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The hat-or-rattle result has some charm; the risk is a weak link between landing side and outcome, plus drifting physics, which make it hard to read and worth little a second time."
+    }
+  ]
+}

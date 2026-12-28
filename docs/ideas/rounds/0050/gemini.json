@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:35:46.850Z",
+  "digest": "17866e706c7f69d974579158aa6a7fe99dd1a8b5ea4473179f7461a3dde32a11",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Folding a grocery bag into a sofa ramp or marching past Robin as a walking paper tower is peak cheap-to-build cat comedy, though upright-bag camera occlusion and wall-push input clarity are the main risks."
+    },
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Keeping or swatting DO NOT STACK pairs pure label comedy with a cheap prototype—VIP lift versus polite tray fort—though the stacked trays must remain easily escapable to avoid feeling like a trap."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Casting a walkable sundial shadow or letting your lounging reflection drift off is evocative, cheap Under magic, though teaching shadow solidity cleanly and making the idle branch feel intentional are key risks."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Folding a route map to redirect a label-obeying machine or loop past a cardboard clerk is clever Depot comedy, though reading floor-level map lines and linking them to 3D conveyors at cat height is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Loafing on Robin's remote to crank volume or mute a movie is great audio-driven mischief, though targeting tiny buttons under the cat and reading silent TV faces from cat height are tough."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tipping a giant button tin to spill floating stepping stones is tactile, cheap Under traversal, but staying on the rim to hear hidden buttons rattle feels like a weak non-choice with finicky edge-balance physics."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Rubbing giant chalk stairs into a low-gravity ramp is a charming cat action, but jumping over undermines why you need the slope, leaving mostly cosmetic pawprints and tricky procedural smudge readability."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tucking a toy mouse under a pulled tissue is cozy, but a tissue bridge for a toy mouse feels contrived without Robin, and claw-hooked cloth physics are finicky and costly for simple cat actions."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Reversing a labeled turntable past parcel portraits fits Depot lightly, but spinning left versus right has no spatial stakes and subtle procedural bowing cues are hard to read at cat height."
+    }
+  ]
+}

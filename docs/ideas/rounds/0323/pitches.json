@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cord Behind the Sofa",
+    "pitch": "You bat the slack lamp cord against the sofa, making its inline switch click. Leave it alone and Robin keeps reading in the lamplight; bat it again and the lamp goes dark, prompting Robin to peer suspiciously over the book."
+  },
+  {
+    "id": "H2",
+    "title": "Boing Behind the Door",
+    "pitch": "You swat the spring doorstop while Robin stacks folded shirts nearby. One gentle tap makes the spring wobble and Robin glance around; a harder bat sends it boinging long enough for Robin to check behind the door, missing your escape."
+  },
+  {
+    "id": "H3",
+    "title": "The Window Squeegee",
+    "pitch": "You nudge a rubber squeegee across a damp windowsill. Push it toward the glass and it clears a narrow peephole for your nose; push it toward Robin instead and it leaves a little puddle that Robin carefully steps around."
+  },
+  {
+    "id": "U1",
+    "title": "Top of the World",
+    "pitch": "You jump onto the sloping side of a giant wooden top drifting in low gravity. Land near its point and it slowly rolls you around the room; land near its broad rim and it turns in place beneath your paws."
+  },
+  {
+    "id": "U2",
+    "title": "The Lid That Remembers",
+    "pitch": "You push open a giant music box lid and watch its reflection lag behind you. Hold it halfway and your reflection appears to balance the lid; push it fully open and your reflection tumbles backward into a painted cloud."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Oven Mitt",
+    "pitch": "You grab the thumb of a giant oven mitt drifting in low gravity. Pull it inward and the mitt curls into a floating fist around you; push it outward and the mitt opens flat, carrying you along like an enormous waving hand."
+  },
+  {
+    "id": "D1",
+    "title": "Inspection Shadow",
+    "pitch": "You swat a dangling label marked INSPECT toward the warehouse inspection lamp. On your side, the lamp follows you and projects a huge cat shadow; on the opposite side, it shines through the label and projects its tiny letters across your fur."
+  },
+  {
+    "id": "D2",
+    "title": "The Dock's Big Stretch",
+    "pitch": "You jump onto a label marked RAISE or its neighbor marked LOWER beside the dock leveler. The machine tips its platform accordingly: one choice lifts you to a stack of empty cartons, while the other lowers you beneath their astonished cardboard faces."
+  },
+  {
+    "id": "D3",
+    "title": "Diverted by a Whisker",
+    "pitch": "You swat a label marked LEFT or RIGHT onto an empty carton beside a sorting arm. The arm obediently sends the carton down that chute; because it has classified you as a parcel too, the next gentle push sends you after it."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:01:58.389Z",
+  "digest": "dedffe64f74eea1c0e122fcebf15ed0078d9bf5e304b744ed6a588ac0bc0538a",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a tail-in or tail-out choice gives instantly readable, warm reactions from Robin at cat height, and it is very cheap to build. Risk: hiding is passive, so the moment needs good timing."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: loafing on a label as the input is funny, fits the Depot's rules and reads clearly at floor level. Risk: the carton footstool and painted mascot feel unrelated and are weak rewards."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a meow obeyed by a polite machine is charming, and the HOLD or CONTINUE labels read clearly. Risk: film looping near the cat's face can look like a hazard, and transparent film costs extra to render."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: the cat's weight slowly tips a giant lid toward a glowing reflection, which is a lovely dream image. Risk: real mirror reflections strain 60 fps, and the early jump-off result is vague."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a two-pole aim choice that ends in comic facial hair is distinctive and easy to repeat. Risk: it is unclear whose face wears the moustache, and swinging washer chains cost physics time."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: an oven mitt that becomes a tiny person, and a waving thumb that startles the cat, are good household comedy. Risk: the mitt standing up looks contrived, and a mitt by Robin's shoe suggests a trip."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: labels that stretch or squash a carton fit the Depot well, and the shapes are cheap to make procedurally. Risk: the outcome happens to a box, not the cat, so the choice feels distant."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: the release point picks a halo or a wig, which is a neat spatial choice. Risk: grabbing and drifting stretch the existing cat actions, and live thread winding is costly and hard to read."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Hook: the doorstop boing is a believable, satisfying swat. Risk: one swat versus two is an unclear distinction, and the doorstop opening a bag is weak cause and effect."
+    }
+  ]
+}

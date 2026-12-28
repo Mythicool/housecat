@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:07:35.923Z",
+  "digest": "c27df77c8b4bf3c2e943e57daf284e8f2b5cdd9a43547fb5380b0d63897afc80",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a bold parcel arrow to steer belts between tactile packing strips and a box lift is cheap, cat-height readable, and pure Depot, though it risks feeling like a one-shot fork unless swats work mid-ride."
+    },
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Baiting Robin with a creaky board or sneaking onto the last unfolded shirt delivers replayable cat-human comedy cheaply, though Robin's glance sits above cat height and risks flattening into binary stealth."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Threading a giant sofa button's holes to spin it or riding its rim as the room turns nails Under scale with one cheap procedural mesh, though floaty drift and a spinning backdrop risk disorienting rim landings."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Batting a dry-tub plug into a noisy zigzag or towing it by its chain makes a great paw-height toy with crisp procedural clatter, though chain physics can jitter at 60 fps and Robin is absent."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Tugging a HOLD sticker on your back to freeze a teetering parcel, then peeling it off to resume delivery, makes a clever diegetic pause switch, though why grabbing triggers an already-stuck label feels muddy."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Surfing an unrolling giant tape measure or crouching inside its numbered coil pairs lively motion with cozy cat nesting using cheap procedural markings, though curling ribbon physics can clip or feel overly scripted."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Meowing from Robin's lunch bag to alter Robin's later habit or hiding silently for a spare bag gives vocal mischief real charm, though sightlines inside the bag are cramped and the delayed payoff relies on waiting."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Collapsing a giant spyglass for a gentle puff or swatting it open past a shrinking reflection has dreamy scale, though both branches are passive rides and convincing lens reflections strain a tight 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Tilting a KEEP LEVEL tray into a padded corner or loafing flat in the middle is cheap to prototype, though raising the opposite end contradicts the label's logic and leaves a mild, low-replay balance gag."
+    }
+  ]
+}

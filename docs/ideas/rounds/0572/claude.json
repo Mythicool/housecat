@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:44:05.952Z",
+  "digest": "c5e384a8785be277fecbf51ec8e3ba5e647cf0c39903ec422594bea5d7d0c8a9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin folding a shirt wall around a sunning cat is warm, believable and cheap to build; risk: staying still is a passive choice that may not feel like a decision."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Both outcomes delight, the crumpled-bag cape and eyes peering out of the dark, and they read well at cat height; risk: paper bag deformation may cost physics or animation time."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Weight tipping a giant train into a rearing wooden dog is a readable physical toy you would test twice; risk: players may not see why the last carriage lifts the front."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "ROTATE on the turntable shows the Depot rule plainly and is very cheap to prototype; risk: a slow spin is a mild payoff next to the other ideas."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A bouncing stamp that marks the pillow or the cat is funny and dreamlike; risk: the stamp landing on the cat can read as being squashed, and the swat timing may be fiddly."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A FRAGILE tail that slows the conveyor is a clever label joke; risk: the link from tail label to belt speed is indirect and hard to read from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Waiting by the shoes for the reveal is charming hide-and-seek; risk: swatting a sliding door shut with the tail out suggests a pinched tail and conflicts with the no-harm rule."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A pawn turning a cat into its crown is a nice image; risk: being carried upside down under the pawn is hard to read, and the promotion pun is obscure."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A blower lifting fur into a tall ridge is a good visual gag; risk: THIS SIDE UP has no clear reason to trigger the blower, so the label logic breaks."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:51:53.803Z",
+  "digest": "b7ac3013b621eedc1500cc60febb022dab32db93e722cb633cc7b87e21bdebfd",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Iconic table-swatting turns one asymmetric book into a cheap hinged-physics ramp or deadpan Robin gag, though the thick and thin sides must read clearly at cat height before you push."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Unrolling a giant tape measure into a springy bridge or releasing early for a cozy hammock is a standout tactile toy, risking finicky curl-back physics that could feel like clipping or failure."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tipping a seesaw to trick a literal LEVEL machine into building a tiny-box fort or grand pedestal fits Depot brilliantly, though an overhead text label is easy to miss from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Stepping on a squeaky board to freeze mid-stretch or jumping it for a tail betrayal is cheap, readable Robin comedy, but risks playing as a one-off scripted gag with little replayable agency."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting a clear arrow label to route your cradle into paper hats or a giant collar is cheap and instantly legible, yet risks feeling like a shallow binary cosmetic gag after two tries."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Dragging a tub plug chain to form a washcloth bridge or a cozy stranded nest is a charming spatial contrast, but believable chain-and-cloth bunching is costly and brittle at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Resizing a giant telescoping spyglass fits The Under well, but extending wins both the suitcase and lens gag while shortening pays off nothing, plus rear-lens reflections read poorly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Drifting past a giant bowl in a floating wire skirt is a funny image, yet pushing the handle from inside thin wires makes muddled spatial sense and creates camera-occlusion and collision headaches."
+    },
+    {
+      "id": "D3",
+      "score": 3,
+      "reason": "Ringing a parcel doorbell for one chime or ear-flattening rings is cheap to build, but it wastes Depot's manipulable-label fantasy on a passive two-button gag with a potentially annoying audio loop."
+    }
+  ]
+}

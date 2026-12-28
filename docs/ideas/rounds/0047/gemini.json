@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:28:38.790Z",
+  "digest": "b369f9b8d57c00dce249a79b273f7c3bfd10c5e6dd9b69f8ac45724b3c7ec20f",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Turning quick leaps versus patient loafing on a giant whisk into a tactile launch-or-settle choice is pure cat-height play, though the wire relaxation curve must be tuned so both outcomes feel deliberate."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Conditioning Robin into a floor-level mat-tent ritual or superstitious tiptoeing is deeply cat-like and cheap to prototype, though telegraphing the multi-visit habit loop clearly is the biggest risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Swatting hanging socks into a wobbly chorus or triggering Robin's damp rescue delivers instant, cheap physical comedy, though separating gentle nudges from firm bats with existing cat actions risks feeling finicky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Training a literal-minded conveyor to dodge imaginary peanuts before sailing past it is hilariously distinctive, though making phantom dodges and machine bewilderment read clearly without faces or text is risky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Batting a stamp onto labels to mail your box to a cushion or clock-watching hold nails Depot logic cheaply, though two fixed endpoints and small label text risk reducing it to a brief binary gag."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Dragging a giant pillowcase over floating feathers to form a bobbing sky or feather parade fits the Under mood, but real-time procedural cloth over particles threatens the 60 fps budget and cat-height sightlines."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a bobbing suction-lifted box or coaxing a polite empty claw is cute, but sticking and peeling a suction cup stretches existing cat actions and muddies whether the machine obeys the label or the cup."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Endless tissue-tugging versus stopping for a playful payoff has a mischievous spark, but burying Robin strains realism, a head-height tissue hat reads poorly from cat level, and piling tissues taxes 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Tilting a giant broken hourglass for a sand mustache or ear-crown is poetic, but both choices collapse into tiny cosmetic gags that read poorly on a procedural cat while burning 60 fps budget on particles."
+    }
+  ]
+}

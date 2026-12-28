@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:16:07.456Z",
+  "digest": "6dcd3b42a2e3588a0e2d8e723709f73050b8855d72481ed64fdb0fbe8362f30c",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Pulling yarn to build a bridge, then letting go to get a hat dropped on you, gives both choices a funny payoff. Risk: thread physics may cost too much, so fake it with a cheap spline."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Stillness lands the fly on your head, and Robin sees it while you cannot, which is a great joke. Risk: the payoff needs a clear Robin reaction and a camera view the player can read."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "FORK HERE gives clear label logic, and the choice is between a ride to a shelf and a sandwich gag. Risk: the hiding outcome is mostly visual and may not invite a second try."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a spinning needle, or sitting still so it points to a keyhole, is a fresh way to find the path. Risk: the pointing clue is hard to read at cat height, and the tail joke may get lost."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A snow puff versus a slow drip on the nose is cozy and cheap to build. Risk: the still-option payoff is tiny, so players may not feel the choice matters."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Cat-in-a-box is a perfect fit, and the label split is readable. Risk: rollers pressing around the cat can look like harm, so the motion must stay very soft."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A huge rainbow shadow that yawns is a strong dream image. Risk: both outcomes are mostly cosmetic, and colored light patches can strain the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Receipts fanning out like a paper tail is charming. Risk: the slipping elastic is hard to read, and flipping the cover into Robin's hand is a weak, unclear payoff."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A badge reel that pulls the cat to returns is a fun label idea. Risk: the cause and effect is muddled, and a snapping elastic on fur reads as uncomfortable."
+    }
+  ]
+}

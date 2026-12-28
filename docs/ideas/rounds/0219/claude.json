@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:24:12.187Z",
+  "digest": "08797de8776b62b2dc3906ff2763c3a139c2b6e18d5d737a08a998bf925f0642",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A clear social choice between generosity and smugness, readable from cat height and cheap to build. Risk: Robin's reaction must be expressive enough to make returning the mouse feel rewarding."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Showing off versus hiding is a delightful contrast, and the labels make the Depot's rules legible. Risk: the ears-only ending needs careful camera framing so it reads as a joke and not as lost control."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The machines take a barcode literally, which suits the Depot, and both outcomes give the cat a gentle payoff. Risk: the taxi ride adds travel scope, and the swat-to-scan link may not read without clear feedback."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A spoon crown or a key mustache are funny silhouettes that reward a second try, and the scene feels like the Under. Risk: a floating, tilting magnet needs physics tuning that could exceed a cheap prototype."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Wearing a party hat is a charming payoff, and sliding a door is believable mischief. Risk: the Robin-glimpse branch is weak and easy to miss, so the choice feels lopsided."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The strip curtains are a tactile, distinctive way to use labels. Risk: both branches end with the same box, so the choice feels cosmetic and may not invite a second try."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Arriving in a conductor's cap is a cute reward, and the circling train sets a dreamlike mood. Risk: a timing-based hold reads as skill or failure, which does not fit a gentle, branching choice."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A thimble that spins like a moon is a lovely image. Risk: a nest of needles beside a cat clashes with the no-harm tone, and the curl-versus-rim result is hard to predict."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Finding an old photo of yourself has warmth. Risk: both branches reveal the same photo, the payoff is subtle at cat height, and the distinction between flat and upright is confusing."
+    }
+  ]
+}

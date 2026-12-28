@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Ice Cube Escape",
+    "pitch": "You swat a loose cube from the ice tray across the kitchen floor. Send it under the table and Robin kneels to retrieve it; nudge it toward the mat instead and it stops short, leaving Robin chasing a puddle."
+  },
+  {
+    "id": "H2",
+    "title": "Handle With a View",
+    "pitch": "You jump at the bedroom door handle while Robin is nearby. Hold on long enough and the door swings open, revealing Robin folding laundry; drop off early and it swings back, leaving your tail briefly visible through the narrowing gap."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron's Extra Pocket",
+    "pitch": "You tug Robin's apron from a low chair by its dangling tie. Pull it flat to walk across the seat, or leave it bunched and crawl into the pocket; Robin discovers either a tidy bridge or a pocket with ears."
+  },
+  {
+    "id": "U1",
+    "title": "A Dot Too Far",
+    "pitch": "You jump onto a giant domino floating beside a ledge. Land near its edge and it tips into a bridge; land in the middle and it stays level, carrying you past while its enormous dots drift beneath your paws."
+  },
+  {
+    "id": "U2",
+    "title": "The Pinwheel Pause",
+    "pitch": "You grab one blade of a giant paper windmill as it turns slowly in the air. Hold on to ride upward, or let go near the bottom to reach a floating shelf; either way, the other blades wobble behind you like startled eyebrows."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Rubber Band Squeeze",
+    "pitch": "You jump through a giant rubber band stretched between two floating pegs. Slip through the middle and it stays open; catch the lower strand with a paw and it snaps gently off one peg, curling into a springy path to a nearby platform."
+  },
+  {
+    "id": "D1",
+    "title": "A Cat in the Signal",
+    "pitch": "You swat the loading bay light's pull cord beside two labeled doors. Choose OPEN and shutters rise to reveal an empty truck; choose HOLD and they stay down while the truck's patient headlights blink at your silhouette in the window."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut Routing",
+    "pitch": "You dig through a shallow bin of packing peanuts beside a chute labeled FILL TO LINE. Push them over the line and the chute packs a box around you; leave them below it and the box arrives wearing one lonely peanut."
+  },
+  {
+    "id": "D3",
+    "title": "The Unconvincing Barcode",
+    "pitch": "You rub against a dangling barcode tag beside a scanner labeled FACE OUT. Leave the stripes facing the scanner and a machine wraps you in a roomy paper sleeve; flip them inward and it wraps the empty tag while you watch."
+  }
+]

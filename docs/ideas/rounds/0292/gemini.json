@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:06:55.151Z",
+  "digest": "8d8fee097ccb38ad75454cb9bf0ecc09070c30ab6c7b1919c3191f32fe3a03fb",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting shipping labels onto your own fur is an instant comedic hook with two charming, readable Depot payoffs, though both outcomes risk feeling like one-off scripted gags unless they connect to room traversal."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Toggling a hand truck between a floor bridge and a shiny cat-mirror pairs crisp Depot readability with playful contrast, though faking the reflection cheaply at 60 fps while keeping the mirror branch lively is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Tilting a giant camera shutter into a spiral ramp or an opening for a floating hairpin-fish is a striking procedural toy, though cat-height framing can hide the iris symmetry and angled blades risk snaggy collision."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on an URGENT label to be chauffeured on a padded tray is peak cat comedy and dirt-cheap to prototype, though swatting the label onto an empty tray feels thin if the decoy just zips away without a follow-up gag."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pulling a drifting colander over a giant marble offers tactile hold-vs-release timing and a hilarious nose sight-gag, though marble-through-hole physics and bowl occlusion at cat height are finicky to fake cleanly."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A tape measure that works as a narrow bridge or a zip-retract startle toy nails cheap, readable household mischief, though leaving it alone risks feeling like inaction unless Robin telegraphs the snap."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Aiming a giant flat flashlight across a drifting book creates two cheap, whimsical drawer reveals, but both choices stay passive dioramas and cat-height framing struggles to show the flashlight and drawer interiors together."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Diving from the sofa to tip a laundry basket into a shirt ramp is classic cat mischief, but faking soft spilling shirts cleanly at 60 fps is risky and jumping past it removes the prop for a brief sight-gag."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pawing a rolling orange from a rocking fruit bowl is cheap and grounded, but knocking fruit is a familiar cat trope with thin mechanical payoff and Robin's subtle suspicious glare is hard to read at cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:33:19.454Z",
+  "digest": "8a58ffbb5ec52e69d08cf93f5517f0846a2ce8d1bd2875ca89ce98b1b9e61ff9",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Stealing the spotlight or sticking the EXPRESS label onto plain cardboard is hilarious, cheap, and clear at paw height, though lamp timing must sell the deadpan switch."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting rim versus point turns one cheap wooden top into a gentle carousel or a wobbly slide right under your paws, though clear hit zones and smooth sliding physics are needed to avoid camera jank."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Smuggling the last crumb into Robin's slipper versus triggering a full broom sweep delivers sharp floor-level comedy cheaply, though the passive leave-it choice risks dull waiting if Robin's timing lags."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing in a self-folding cardboard nest or redirecting the NEST label onto an empty box is irresistibly cat-like and cheap, though box-to-cradle label logic and enclosed-wall camera framing can get murky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Two mitten entrances deliver delightful contrasts, puffing fingers or popping your head out like a face, at cat scale, though procedural cloth inflation and interior-camera clipping are costly to keep clean."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Using jump push-off direction to finish a sky puzzle or leave a cloud bitten is poetic and cheap to build, though framing both the landing and distant sky payoff clearly from cat height is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Toggling the floor switch to catch Robin frozen with a cardigan over their head is funny, but it plays as a linear gag above cat height with costly procedural clothing animation."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The fluttering curtain under a held-open loading door has cozy sensory fit and cheap logic, but swatting the parcel past the sensor to get shut inside feels anticlimactic and risks a one-way dead end."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Walking around with a sticky note clinging to your paw is charming, but leaving it on the desk to watch Robin write a reminder is passive, flat, and hard to read at cat height."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Towel Tunnel",
+    "pitch": "You crouch beneath a towel hanging from the drying rack and swat its hem as Robin passes. Robin jumps, then lifts the towel to find you. Stay still instead, and Robin walks past while your ears slowly appear above the hem."
+  },
+  {
+    "id": "H2",
+    "title": "Cube Inspection",
+    "pitch": "You hook an ice cube from the tray onto the kitchen floor. Robin spots the sliding cube and follows it with a dishcloth, stooping every time it escapes. Leave the cube in its tray instead, and Robin carries the whole tray away."
+  },
+  {
+    "id": "H3",
+    "title": "The Measuring Tape Chase",
+    "pitch": "You pin the end of Robin’s measuring tape while Robin pulls the case away. The yellow strip stretches across the floor until Robin notices your paw and crawls back to retrieve it. Let go instead, and the strip zips home."
+  },
+  {
+    "id": "U1",
+    "title": "Sand in Slow Motion",
+    "pitch": "You jump through the broken hourglass and send its enormous grains drifting upward around you. Swat a cluster toward the glass to make a lopsided sandcastle inside; leave it alone, and the grains settle on your back like a sandy saddle."
+  },
+  {
+    "id": "U2",
+    "title": "Waiting for the Dots",
+    "pitch": "You hide behind an upright domino as another slowly tumbles toward it. Swat yours early and both tiles fall flat, revealing you between their dots. Wait for the bump instead, and your tile tips gently over you like a spotted roof."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Hair Comb",
+    "pitch": "You leap between the teeth of a giant floating comb and grab one tooth. Hold on as the comb turns, and you emerge wearing a halo of drifting lint. Let go halfway instead, and the lint settles on the comb like a fluffy fringe."
+  },
+  {
+    "id": "D1",
+    "title": "A Very Firm Address",
+    "pitch": "You press a suction cup onto a parcel marked RETURN. The return machine tugs the parcel along until the cup pops free, leaving the box wobbling on the belt. Stick the cup to the belt instead, and the parcel glides away smoothly."
+  },
+  {
+    "id": "D2",
+    "title": "The Night Shift Shadow",
+    "pitch": "You jump in front of the loading bay light as a parcel marked FRAGILE approaches. Your shadow falls across its label, and the machine pauses with padded arms outstretched. Jump aside instead, and the arms gently carry the parcel through."
+  },
+  {
+    "id": "D3",
+    "title": "The Envelope Escort",
+    "pitch": "You grab a dangling envelope marked EXPRESS and carry it onto a small sorting platform. The machine rushes the envelope down a chute, with you sliding after it. Drop it before the platform instead, and it waits there while you walk away."
+  }
+]

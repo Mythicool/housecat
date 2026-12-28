@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pot Luck for Robin",
+    "pitch": "You paw an empty flowerpot upright and hop inside, leaving Robin to water a pot with ears. Knock it onto its side instead and crawl through; Robin finds you emerging from the other end with a dusty nose."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe's Spare Sleeve",
+    "pitch": "You nudge the sliding wardrobe open and hide among Robin's hanging shirts, making one sleeve twitch like it's waving. Push the door farther before hiding and the sleeve stays still, but your tail pokes out below."
+  },
+  {
+    "id": "H3",
+    "title": "The Remote's Nap Button",
+    "pitch": "You loaf on the sofa remote while Robin watches television. Settle on the volume button and Robin scrambles to quiet a suddenly booming presenter; curl up across the mute button instead and Robin mouths along to a silent broadcast."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Shuttle",
+    "pitch": "You jump onto a giant magnetic horseshoe drifting beside a shelf of enormous keys. Crouch near either tip to swing it toward a different key; each sticks with a wobble, leaving you riding a ridiculous one-key chariot."
+  },
+  {
+    "id": "U2",
+    "title": "The Caboose Has Ideas",
+    "pitch": "You jump into a giant toy train's open wagon and swat its direction lever. Send it forward to emerge slowly through a huge boot; send it backward and the wagon carries the boot away, with its laces trailing like streamers."
+  },
+  {
+    "id": "U3",
+    "title": "An Eggcup for a Helmet",
+    "pitch": "You float beneath a giant eggcup and grab its rim. Pull yourself inside and it drifts past a enormous lampshade like a tiny boat; tug it over your head instead and your paws paddle blindly beneath your new helmet."
+  },
+  {
+    "id": "D1",
+    "title": "Scan of Distinction",
+    "pitch": "You swat a barcode roller across your parcel label. Roll it over the long code and a machine wraps you in a neat paper band; roll over the short code instead and it stamps a giant check mark beside you."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for a Parcel",
+    "pitch": "You push through the plastic strip curtain wearing a return label. Squeeze between the middle strips and a return chute slides you back through; slip around the edge instead and the chute sends your abandoned label through alone."
+  },
+  {
+    "id": "D3",
+    "title": "The Envelope's Big Moment",
+    "pitch": "You jump onto a padded envelope beside a machine reading your parcel label. Loaf on it and the machine seals the envelope around your middle; paw it open instead and the machine politely inserts your label while you watch."
+  }
+]

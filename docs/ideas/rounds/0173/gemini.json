@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:53:50.897Z",
+  "digest": "904e16d490fad249423bc5e5f17f9b7878e01ec2474b3b95761e618e3554a22a",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Using cat weight on a giant music box lid as a reversible pause-and-release toy pairs cheap procedural chimes with comic timing, though the lid rim risks hiding the tiny dancer at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A baseboard spring doorstop is an iconic, cheap procedural toy with two charming Robin reactions, but staging her bow and tiptoe legibly at cat height without awkward camera framing is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting the FRAGILE label to redirect a spotlight-guided cushion genuinely bends Depot rules at floor level, though making the tail-wrap swap read logically without text risks feeling arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Grabbing a giant zipper pull gives a distinct tug-and-release verb with a hilarious trapped-feather moustache payoff, but procedural fabric gaps and drifting feather clouds risk blowing the 60 fps art budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on a parcel turntable for a deadpan cardboard-bow delivery, or hopping off to gift the bow alone, is funny and cheap to build, though its static label misses Depot rule-play and slow spins could drag."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Rolling a giant wooden top beneath your paws or letting its painted eye stare back nails dreamy Under mood, but somersaulting the horizon risks motion discomfort and fiddly curved-surface physics."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Elevated to stool height, sliding Robin's shopping list or watching her doodle whiskers on a fruit magnet is cozy mischief, but tiny drawn whiskers risk being unreadable in procedural art and less replayable."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Pulling a lamp plug from under the sofa uses a natural cat swat at floor height, but Robin mistaking a plug for a biscuit feels contrived and hard to sell clearly with simple procedural art."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Riding a dock leveler to a van is cheap to build and fits Depot visuals, but stepping off to lift an empty floor reads like a cancelled action rather than a payoff and leaves the label passive."
+    }
+  ]
+}

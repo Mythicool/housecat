@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag of Opinions",
+    "pitch": "You crawl into a paper grocery bag and shuffle toward Robin, making the handles bob like antennae. If you swat it flat instead, the bag slides under the table, leaving only your tail sticking out."
+  },
+  {
+    "id": "H2",
+    "title": "Box Office",
+    "pitch": "You pull one tissue from the box and watch another pop up where the first one stood. If you push the loose tissue back instead, it bulges through the opening around your paw like an oversized cuff."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Drawer Treaty",
+    "pitch": "You jump into Robin’s open sock drawer and loaf, leaving just enough room for one sock beside you. If you grab that sock and drop it outside, Robin puts it back, creating a tiny doorstep for your exit."
+  },
+  {
+    "id": "U1",
+    "title": "A Shadow to Stand On",
+    "pitch": "You swat the needle of a giant pocket sundial and its long shadow swings across a gap, becoming a narrow bridge. If you leave the needle alone and jump instead, you drift onto the dial’s enormous raised numbers."
+  },
+  {
+    "id": "U2",
+    "title": "Drawn to the Edge",
+    "pitch": "You swat a loose piece of giant chalk along an existing curved line, raising it into a low wall you can ride around on. If you jump over the chalk instead, it rolls away and the wall gently flattens."
+  },
+  {
+    "id": "U3",
+    "title": "The Humming Button",
+    "pitch": "You jump onto a giant sewing button and drift across a small gap, with air whistling through its four holes. If you loaf over the holes instead, the whistling stops and the button slowly turns beneath you."
+  },
+  {
+    "id": "D1",
+    "title": "Spin Cycle for One",
+    "pitch": "You jump onto a stretch wrap turntable beneath a label reading ROTATE, and the machine gives you a slow, ceremonial spin. If you swat the label off first, the platform stays still while its confused indicator arrow revolves around you."
+  },
+  {
+    "id": "D2",
+    "title": "Aisle of Confusion",
+    "pitch": "You swat a loose route label from a low map onto the floor, and a sorting cart follows it in a neat circle around you. If you leave the label on the map, the cart parks beneath its pictured destination."
+  },
+  {
+    "id": "D3",
+    "title": "The Weigh Station",
+    "pitch": "You jump onto a parcel scale marked LIGHT, and a conveyor raises you gently to a low shelf. If you drop a packing pillow onto the scale beside you, the display flips to HEAVY and the conveyor returns you to the floor."
+  }
+]

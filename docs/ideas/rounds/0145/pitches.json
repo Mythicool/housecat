@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sun Moves In",
+    "pitch": "You loaf in a sun patch on Robin’s open newspaper, and Robin folds the page around you like a tiny awning. Jump onto the windowsill instead, and the uncovered page catches the breeze and flaps against Robin’s face."
+  },
+  {
+    "id": "H2",
+    "title": "Coat Weather",
+    "pitch": "You swat Robin’s snow-dusted coat as it hangs by the door, shaking a white shower into an empty boot. Rub against the hem instead, and a neat stripe of snow slides down your back while Robin watches."
+  },
+  {
+    "id": "H3",
+    "title": "The Uninvited Duet",
+    "pitch": "You meow into Robin’s empty mixing bowl, and your voice comes back with a hollow wobble that makes Robin peer inside. Push the bowl across the floor instead, and it spins to a stop around your front paws."
+  },
+  {
+    "id": "U1",
+    "title": "Rubber Stamp Rodeo",
+    "pitch": "You jump onto a giant rubber stamp as it bounces through the low-gravity air, riding it until its broad face lands on a floating envelope and leaves an enormous star. Swat it sideways instead, and the star appears on your belly."
+  },
+  {
+    "id": "U2",
+    "title": "Needle Ferry",
+    "pitch": "You grab a loose compass needle and ride its gentle swing between two enormous floating gloves. Release it near the first glove to land in its palm, or hold on longer and arrive dangling from the second glove’s thumb."
+  },
+  {
+    "id": "U3",
+    "title": "The Hollow Roll",
+    "pitch": "You jump inside a giant cardboard tube drifting beside a floating spool, and your weight sends it rolling slowly through the air. Climb out early onto the spool, or stay aboard and emerge wearing a ring of loose thread."
+  },
+  {
+    "id": "D1",
+    "title": "Express Fur",
+    "pitch": "You step through the Depot’s air curtain under an EXPRESS label, and the gust combs your fur into a dramatic backward sweep. Swat the label to reveal FRAGILE first, and a gentle puff parts your whiskers down the middle."
+  },
+  {
+    "id": "D2",
+    "title": "Pallet Penthouse",
+    "pitch": "You jump onto a stack of empty pallets beneath a HIGH SHELF label, and a lift raises you level with a row of bemused parcel portraits. Swat the label to LOW SHELF first, and the lift presents you to a row of shoes."
+  },
+  {
+    "id": "D3",
+    "title": "The Bow Department",
+    "pitch": "You loaf on a parcel wrapper beneath a GIFT label, and the Depot’s ribbon machine ties an enormous bow around your middle. Pull the label off with your teeth first, and the machine ties the bow around the wrapper instead."
+  }
+]

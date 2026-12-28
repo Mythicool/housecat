@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Stand-In Umbrella",
+    "pitch": "You hide inside the empty umbrella stand while Robin tidies nearby. Stay still and Robin drapes a dry umbrella over you, leaving your ears poking out; meow instead and Robin discovers you, then offers a finger for a nose bump."
+  },
+  {
+    "id": "H2",
+    "title": "The Floury Rolling Pin",
+    "pitch": "You swat a rolling pin across Robin's flour-dusted counter. A gentle tap leaves a short white stripe on your paw; a stronger shove rolls the pin through the flour and back, printing a crooked white moustache on Robin's apron."
+  },
+  {
+    "id": "H3",
+    "title": "The Soft Landing Agreement",
+    "pitch": "You jump onto one end of Robin's folded bath towel. Land near the edge and it unfolds over your paws; land in the middle and it stays put until Robin lifts both ends, gently carrying you like a very small laundry delivery."
+  },
+  {
+    "id": "U1",
+    "title": "The Bead Elevator",
+    "pitch": "You jump onto a giant abacus bead suspended in the low gravity of The Under. Your weight immediately slides it down its tilted rod, lifting the opposite bead into view; jump onto that bead instead and the first one rises beneath you."
+  },
+  {
+    "id": "U2",
+    "title": "Snow Globe Moonwalk",
+    "pitch": "You paw a loose snow globe across a giant tabletop. Nudge it gently and its tiny house stays upright beneath drifting flakes; shove it harder and the globe rolls slowly over, leaving the house upside down under a sparkling indoor blizzard."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Teabag",
+    "pitch": "You grab the paper tag of a giant lost teabag floating beside its cup. Pull gently and the bag drifts up like a polite guest; pull hard and it bobs into the cup, sending a slow brown cloud curling around your paws."
+  },
+  {
+    "id": "D1",
+    "title": "Peel Here, Apparently",
+    "pitch": "You grab a label backing strip trailing from a dispenser. Pull it slowly and the machine feeds out a neat ribbon around your loafing spot; yank it and a label flips onto your back, prompting a nearby scanner to blink an enormous parcel icon."
+  },
+  {
+    "id": "D2",
+    "title": "A Lift for One Parcel",
+    "pitch": "You jump onto the forks of a parked pallet jack marked FLOOR LEVEL. Stay there and its motor obediently lowers you until your whiskers brush the floor; swat the label to reveal RAISE, and it lifts you just high enough to inspect a shelf."
+  },
+  {
+    "id": "D3",
+    "title": "The Queue Has Ears",
+    "pitch": "You loaf on a small warehouse queue divider labeled SINGLE FILE. The night-shift gate rolls up and waits for you to pass; sit beside the divider instead and it slowly rotates toward you, forming a tiny lane for its reluctant cat parcel."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:56:36.048Z",
+  "digest": "ddb8700dd00fdd3b2f3aeda83508e69f8b82cf6983231a578207ddc96b4cba0c",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Stand versus loaf maps cleanly onto the label, and a tall cat or teapot silhouette reads instantly at any height. Risk: the lift and scan may feel like a single gag with no reason to return."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A head framed by the weather is a perfect cat-sized joke, and the half-to-step-on choice is clear. Risk: Robin's folding animation around a moving cat is costly, and the clamshell must never look like trapping."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The visible air curl telegraphs a real choice of two destinations, and the cork drift is cheap to build. Risk: arriving upside down is a weak payoff, so the right lid needs its own reward."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A staircase of aligned light is a striking dream image, and rainbow whiskers make a fun alternative. Risk: the swat outcome is only cosmetic, so stillness can feel like the only correct answer."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A shelf that pairs lost things obeys its label in a warm way, and it is very cheap to prototype. Risk: a box beside the cat or a pawprint is subtle, and players may not see that anything happened."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Opening a zipper onto starry sky is a lovely image in the Under. Risk: releasing early reads as a timing failure, not as a second choice, and the stray star is a small consolation."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A fly as a moving nose on a smiley doodle is charming and cheap to simulate. Risk: the glass is above cat height, and a peeling smile reads as sad, which pushes players away from the swat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Ear peaks pressed into paper are a funny hint of the hidden cat, and the label logic is clear. Risk: a roller passing over a hiding cat suggests harm, even when it is gentle."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A ticking dial gives natural tension near the floor. Risk: batting the dial has no clear causal link to the single oven mitt, and startling Robin into a dance edges toward mean-spirited."
+    }
+  ]
+}

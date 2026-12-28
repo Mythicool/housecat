@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:11:27.204Z",
+  "digest": "034034a0c3747f43c1174ec7e782227320072b6b309ec1d2d837fd3b27b043d2",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Rubbing a barcode roller turns the cat into a scannable parcel with playful brush-vs-blower payoffs, though making stripe width feel intentional from a rub and clear in procedural fur is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Drifting between giant magnet poles by your collar tag to hang like an ornament or spin free is a dreamy, cheap physics toy, though overstrong torque could feel mushy or steal player control."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a spring doorstop toward Robin or the wall pairs cheap procedural twang with great social comedy you will try twice, though Robin's high head bob risks reading poorly from cat eye level."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Using edge-vs-hinge landings on a giant music box lid to release a star cloud or one shy star is tactile and dreamy, though the subtle hinge lift risks feeling like a botched jump without clear cues."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pulling PEEK or COVER tags to control a waiting box flap around your poking tail fits Depot humor cheaply at cat height, though it is mostly a two-state visual gag that leans on readable label icons."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Gliding a felt coaster under Robin's mug keeps slapstick readable on one tabletop plane, though sitting stationary on it is a thin second choice and mug-lift timing could easily look clipped."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Rolling inside a floating giant measuring cup or swinging from its handle delivers playful dream scale, though curved-interior physics and cat-height camera framing risk clipping and disorientation."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Loafing or standing in a flowerpot for Robin's paper-leaf or finger-measuring gags is charming household comedy, though it plays like a passive emote trigger whose overhead hand cues hide behind the rim."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Swatting RAISE or LOWER on a dock leveler ties parcel labels to vertical movement cheaply, though it boils down to a generic elevator where the tiny refusing hatch feels like a dead end."
+    }
+  ]
+}

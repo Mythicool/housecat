@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:09:20.926Z",
+  "digest": "6c04a87618d154465ed43a8f7c73caf6b4a4e0bf7cd4269025dfe4de8c8e661a",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Loafing on a giant cork to tow a boot like a duckling—or dipping it into a lace ramp—is pure cat magic, though buoyancy alignment under the lace risks feeling finicky without forgiving snap zones."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Jumping into a silicone colander to skid under chairs or swatting its rim into a goofy paw cuff is a cheap, distinct kitchen toy, though the cuff risks being a brief gag unless it alters movement or swatting."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Landing on Robin's newspaper to raise a sofa ridge or fold into a cat sandwich is iconic, cheap mischief, though pressing the center down to raise a ridge risks feeling physically backward without clear crease cues."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Using meow versus silence to print a WINDOW door or trigger a shy closing curtain nails Depot's literal-minded humor on dirt-cheap tech, though staying quiet is passive and risks feeling like a one-off punchline."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Catching a DELIVERY label on your fur to hijack a wrap dispenser—or shaking it off so it wraps its own handle—is hilarious Depot mischief, though the clear exit ribbon risks vague gameplay value and visual clutter."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Unzipping a giant fabric wall or puffing it into a tail-poking-out tent delivers tactile audio and cozy Under charm, though faking supple cloth inflation at 60 fps and giving the tent playful utility are tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a loose label to flip a shelf between a drop-down ramp and a polite parcel-parting roller ride is a clean, cheap Depot machine, though edge-versus-inward label orientation is hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting a giant paper snowflake into a shelf bridge or a star-framed cat-face wrap is cute and cheap to hinge, though radial symmetry hides which arm does what at cat height and it overlaps H1's fold-or-wrap loop."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Dragging Robin's scarf into a footstool bridge or sliding Robin's glasses off the chair is cozy comedy, though soft walkable cloth carrying balanced glasses is janky at 60 fps and hard to read from cat height."
+    }
+  ]
+}

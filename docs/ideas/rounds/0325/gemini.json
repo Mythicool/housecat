@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:17:08.334Z",
+  "digest": "f88ccf86cf394d2afa647bd510d1a2cad32b5f6e930876763fba711008a5129b",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting FRAGILE into BULK turns Depot label logic into a cheap, replayable two-route puzzle, though making the layered tag read as swattable at cat height without text cues is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Chasing a shifted sunbeam or stubbornly loafing as a shadow is peak Robin-and-cat comedy worth trying twice, though selling Robin's tilt and silhouette cleanly with procedural art is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Walking into the air curtain as a puffed EXPRESS fur-ball versus crouching onto the slow belt is instant cat-height slapstick, though it risks feeling like a one-beat gag unless both lanes diverge meaningfully."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Threading a floating compass needle through boot laces into a bridge or nudging it into a halo is pure Under whimsy, though fussy swat aiming risks making the halo feel like a miss rather than a choice."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pulling a HANDLE sticker onto the floor so a literal-minded hand truck scoops you up is sharp Depot humor, but the pun depends on English text and leaving the label alone may not read as an intentional choice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant bouncing stamp or leaping off to ink a floating sock is whimsical and cheap to prototype, yet it risks playing like a routine moving platform whose dismount gag lands out of cat-height view."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting a silicone strainer into a jar step-stool or a cozy rubber hat delivers funny countertop mischief, but making a swat reliably control flip orientation and jar placement risks feeling accidental."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Drifting down a giant floating doorbell cord to pop its tongue-like button has surreal charm, yet releasing early sends the bell out of cat-height view with no real payoff and a silent ring wastes procedural audio."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tugging Robin's snowy coat off a chair for a snowy-slipper punchline is cute household mischief, but the damp-footprints branch feels muddled and dragging procedural cloth with snow trails adds prototype cost."
+    }
+  ]
+}

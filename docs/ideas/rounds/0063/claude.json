@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:02:09.216Z",
+  "digest": "01f00af0ea35cb95645bd80fa5626e1877053fe4ba70a45015c97e9677e1078c",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Procedural note clusters and Robin hunting for the musician make a funny, readable choice. Risk: the still branch's tail gag may be too subtle to notice at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The literal CUSHION label and the peanut moustache give a strong laugh, and the lonely peanut rewards waiting. Risk: being boxed may feel like losing control."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dangling feet against staged innocence is a great Robin payoff. Risk: hanging from a handle may need new animation beyond the existing cat actions, which raises prototype cost."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The swat and clatter are cheap and instantly readable household mischief. Risk: the melt branch is slow and weak, and Robin barely takes part."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A thread spiral you can jump through is a distinctive dream path. Risk: floating thread physics could strain the 60 fps budget, and the let-go branch is flat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The light labels make clear, visible routes, and a box following you home is sweet. Risk: it reads as a menu choice rather than mischief, so it lacks a strong laugh."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Rotating paws-up to obey THIS WAY UP is a neat literal gag. Risk: an upside-down camera or cat is hard to read and may feel like being handled, not a choice."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A domino dot that drifts off like a balloon is charming dream logic. Risk: the cause and effect is abstract, and the still branch shows almost nothing."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A fur crest and a paper collar are cute visual gags. Risk: procedural fur lift is costly, and both outcomes are cosmetic with little consequence."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:40:28.132Z",
+  "digest": "8f1e3ff4ad91153dc4b416e3ab3bc327a287d3631f0c941009ecfe46304afb09",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Batting ice is true cat behavior and stealing Robin's warm spot is a lovely payoff; risk: a cube near slippers can read as a slip hazard, so the hop-aside needs clearly playful animation."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Being filed into a snug cubby or lost on a huge pallet is pure cat-box joy and shows labels in control; risk: the sorting-arm carry costs animation work and may feel like losing control."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Landing a giant hat on your own head is a moment players will chase twice; risk: a gentle tap versus a strong swat needs swat strength that existing actions may not read reliably."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A giant APPROVED mark across your fur is cheap with a projected decal and reads well at cat height; risk: the question-mark branch feels like the lesser result, so few will pick it on purpose."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin following crumbs to find you in a slipper is warm, believable mischief; risk: swatting many crumbs is fiddly, and ants as the other result lean toward a pest problem, not a gag."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The eyebrow versus mustache-on-a-teapot gag is funny and very Under; risk: the joke lives in a floating picture above cat height, so camera framing and procedural art must sell it."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Button moons orbiting the cat are pretty and dreamlike; risk: the two buttonholes do not signal what each will do, so the choice feels random and the smile is hard to read up close."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A door that reads labels fits the Depot rule; risk: inward just returns you and outward shows an empty platform, so neither result rewards the choice or invites a second try."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "The tag peeking like a tongue is a small visual joke; risk: it models a cat tugging lamp cords, which clashes with the no-harm tone, and Robin tidying it away gives a flat payoff."
+    }
+  ]
+}

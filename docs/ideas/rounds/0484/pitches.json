@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Morning Edition",
+    "pitch": "You hide beneath Robin's folding newspaper and wait for a page to lift. Pounce early and the paper opens around you like a giant collar; wait until Robin folds it flat and you emerge wearing a neat paper hat."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf at the Threshold",
+    "pitch": "You crouch beside a wool scarf as Robin pulls it from a chair. Swat the passing end and it coils around the chair leg; grab and hold it instead, and Robin stops, leaving you with an absurdly long wool moustache."
+  },
+  {
+    "id": "H3",
+    "title": "The Colander Audience",
+    "pitch": "You nudge a colander on the kitchen floor. Push its rim and it rolls in a noisy half circle before settling over your head; tap its middle instead and it rocks in place, making your ears bob through the holes."
+  },
+  {
+    "id": "U1",
+    "title": "Captain Cork's Landing",
+    "pitch": "You jump onto a cork raft drifting beside a giant lost boot. Land near its edge and the raft tilts, sliding you into the boot's open tongue; land in the middle and you float past, standing like a very solemn captain."
+  },
+  {
+    "id": "U2",
+    "title": "Snowflake Detour",
+    "pitch": "You wait on a giant mitten as a paper snowflake drifts toward you. Swat one point and it turns sideways, carrying you through its cutout; jump onto its center instead and it floats down with you spread across it like a decoration."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Sunglasses",
+    "pitch": "You leap through one lens of a giant pair of sunglasses floating in the dark. The tinted world briefly turns purple around you; land on the bridge instead and the glasses tip, giving the enormous moon a pair of eyebrows."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf for the Unclaimed",
+    "pitch": "You hide on the lost parcel shelf as a scanner approaches. Stay tucked between boxes and its LOST label sends the whole shelf trundling to a waiting desk; leap out before the scan and only your abandoned box takes the ride."
+  },
+  {
+    "id": "D2",
+    "title": "Locker Room Service",
+    "pitch": "You slip into a parcel locker and meow as its door swings shut. The locker prints a LIVE ANIMAL label and rolls out a shallow water dish; stay silent instead and it stamps COLLECTED, then politely opens the door for you."
+  },
+  {
+    "id": "D3",
+    "title": "The Upright Requirement",
+    "pitch": "You bump a parcel carousel carrying a THIS SIDE UP label. Strike the low side and the machine tips its tray upright, depositing you seated in an empty box; jump onto the high side instead and it rotates the box around you."
+  }
+]

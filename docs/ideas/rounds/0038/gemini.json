@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:07:28.468Z",
+  "digest": "99d4ac239bba12be2aae31935724777d5fa41d9084a839445602ed0dc3b5f2a1",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Leaping through giant spectacle lenses to warp your wall shadow between towering and tiny-eared is a cheap, endlessly replayable toy, though framing both lenses and wall cleanly at cat height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a floor flap over SPIRAL to straighten or recurl a parcel chute nails Depot's label-obedience hook cheaply via splines, though rapid mid-delivery toggles risk box clipping or high sightlines."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Flipping a low PLAIN/GIFT label so an arm ties a floppy bow or unties it with a brisk pat adds lively no-fail timing comedy, though a too-tight tray departure window could feel fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Swatting a giant bath plug to stack a wobbling bubble tower or drain bubbles one by one is a readable, cheap physics toy, though a draining basin stretches the under-sofa theme and needs clean bubble refills."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Dropping a potholder at Robin's feet for solemn mitten-petting is charming household comedy, though the counter mug branch is flatter, sits above floor height, and procedural hand-petting is costly to sell."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Drifting around a giant spool to wrap yourself or the spool in a slow-motion bow has dreamy Under imagery, but simulating clean procedural ribbon bows at 60 fps without clipping or tangling is expensive."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Loafing in front of or beside a desk fan offers a cheap, cozy contrast between Robin's hair and your whiskers, though blocking a fan to blow air upward feels physically backwards and cramps cat-height framing."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Dragging one slipper for a sideways-foot reaction is readable at cat height and cheap to prototype, but leaving slippers alone is a passive non-choice that gives players little reason to try both paths."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Covering ENTER so a van politely inches back is cute Depot humor, but stepping on the ramp versus hiding its label under your paws is muddy input and a whisker-length shift reads poorly at cat height."
+    }
+  ]
+}

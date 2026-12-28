@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:35:12.676Z",
+  "digest": "fdb6f65578909e5c926aad1e8e4888114c12896f1da05975de01838745149418",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Cat plus box with two polite label readings is instantly charming and cheap to build. Risk: both outcomes end in a box, so the choice may feel cosmetic unless entering versus being covered reads very differently."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The snapping tape measure is a believable, tactile toy with a clear route choice. Risk: dragging a tape and its retract path needs rope physics that could strain the 60 fps budget and read poorly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Gifting a sock to Robin feels true to cats and gives warm human reactions. Risk: the payoff rests on Robin's animation, and the cat's influence over the outcome is mostly passive."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The spoon works as a seesaw you steer with your body, so the cause is easy to read. Risk: a bump versus a scoop is a subtle difference and may not feel worth replaying."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A pallet jack that bows to you like a waiter fits the label logic and has comic timing. Risk: the handle route ends with empty forks, so the second outcome feels thin."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A towel landing on Robin's head is good slapstick with a clear left-or-right swat. Risk: cloth draping is costly, and pushing a towel with a rolling pin strains believability."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Moving a label to choose which flap rises fits the Depot rule well. Risk: the alternate reveal is an empty belt and a shadow, which is too abstract to give a satisfying payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Rolling a giant snow globe has dreamlike scale and appeal. Risk: the tiny scene inside is hard to read from cat height, and upside down versus sideways is a weak contrast."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A lint parade in a flashlight beam is a pretty, unusual image. Risk: it is a pure on-off reveal with no lasting consequence, so it offers little real choice or reason to try twice."
+    }
+  ]
+}

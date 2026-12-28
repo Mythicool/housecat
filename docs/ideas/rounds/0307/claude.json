@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:37:42.281Z",
+  "digest": "cffc05a5d76580335fa83580b7da9c58c4bd86141384feba8c1dd15cff4c4fa5",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sticking APPLAUSE on your own fur makes the machine praise every step, a funny and repeatable reward. Risk: constant clapping may grate, and a stick-to-self action may need new animation."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The cat's own weight picks a label, and the machine treats the cat as a parcel, which shows the Depot rule clearly. Risk: the slow FRAGILE path must stay charming and not feel like waiting."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Both choices reveal a hidden toy, and asking Robin gives a warm shared moment. Risk: the timing where you sat on the partner fish feels contrived, and drain-scale props are hard to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "An empty box as the 'reward' is a strong cat joke, and one label flip changes the route. Risk: players may not know what INCOMING versus OUTGOING means, so they cannot predict the result."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The tape coil works like a seesaw, and the comet drift is a lovely dream image that rewards curling up. Risk: the unwinding tape is hard to model cheaply and hard to read at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A hidden sky of giant buttons inside a tin is a striking reveal for the Under. Risk: both paths are spectacle with little consequence, and moving the camera into the tin is costly."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The crumb trail is easy to follow, and the indignant stare is a good cat moment. Risk: the eat path ends flat, and Robin sweeping is a small reward for a choice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Joining the jigsaw pieces is clear and cheap to build, and the cause and effect are easy to read. Risk: the drift-apart path does nothing, and a puzzle piece bridge feels plain for a dream."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Nudging a cup toward Robin's newspaper is a believable bit of mischief. Risk: the whisker and hat-stand payoffs are too small to read at cat height, so the two choices feel almost the same."
+    }
+  ]
+}

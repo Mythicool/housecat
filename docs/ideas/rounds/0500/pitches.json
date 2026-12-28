@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Bag Has a Voice",
+    "pitch": "You step into a paper grocery bag and knead its bottom, making it crackle. Robin answers each crunch with an increasingly serious nod. If you sit perfectly still instead, Robin cautiously checks the bag, and your ears pop up."
+  },
+  {
+    "id": "H2",
+    "title": "One Tissue at a Time",
+    "pitch": "You hook one tissue from the box and drag it across the floor; Robin follows, gathering the long white trail. If you pull it upward instead, it settles over your head, and Robin briefly addresses you as a ghost."
+  },
+  {
+    "id": "H3",
+    "title": "The Toothbrush Watch",
+    "pitch": "You jump onto the bathroom counter and swat Robin's toothbrush handle, making its bristles bounce against the mirror. If you loaf beside it instead, Robin brushes carefully around you, and your reflection appears to supervise every stroke."
+  },
+  {
+    "id": "U1",
+    "title": "A Little More Afternoon",
+    "pitch": "You jump onto a giant pocket sundial's raised pointer, tipping its face through the air. Its enormous shadow sweeps across a nearby floating cushion. Jump onto the rim instead, and the cushion drifts into sunlight while your shadow wears the pointer like a hat."
+  },
+  {
+    "id": "U2",
+    "title": "Exit Through the Doodle",
+    "pitch": "You swat the chalk end of a giant drawn doorway, opening a floating outline you can jump through. Cross its threshold and your pawprints appear overhead. Rub out the handle instead, and the doorway folds flat beneath you like a welcome mat."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Doorbell",
+    "pitch": "You jump onto a giant lost doorbell button, sending a round chime drifting away like a bubble. Ride it to a nearby shelf and it leaves you gently seated. Swat it instead, and it circles back to ring the bell again."
+  },
+  {
+    "id": "D1",
+    "title": "A Turn for the Inspector",
+    "pitch": "You step onto the stretch wrap turntable beneath a label marked SPIN, and it slowly rotates you past a watchful scanner. Loaf there and the scanner follows your tail; hop off early and it keeps inspecting your empty patch of platform."
+  },
+  {
+    "id": "D2",
+    "title": "The Long Way to Lunch",
+    "pitch": "You swat a dangling route map label toward SHORT, and the conveyor carries your parcel bed straight to the break-room door. Push it toward SCENIC instead, and the belt takes one slow lap past a cardboard painting of a beach."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Patient Door",
+    "pitch": "You grab a label marked HOLD OPEN from a low dispenser and drop it beside the loading-bay door. The door obediently waits while you stroll through. Drop it on the floor fan instead, and the fan holds its blades perfectly still."
+  }
+]

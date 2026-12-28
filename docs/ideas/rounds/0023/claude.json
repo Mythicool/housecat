@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:30:03.958Z",
+  "digest": "18b247a14b56b82c13ed39dec740ca0aa8e359a9296adabd4d97630bd43f253d",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a sound-driven choice where restraint earns an ankle rub and excess sends Robin hunting a phantom visitor. Risk: telling one swat from a flurry needs clear input timing and audio feedback."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: Robin reads around a cat's paw, a warm and believable moment. Risk: the breeze branch is weak, and page detail is hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the cat is handled as FRAGILE and wrapped in air pillows, a strong visual gag. Risk: aiming the lamp is an indirect step, so the label-to-cat link needs very clear staging."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a sock curled in a cord loop like a sleeping pet is charming and cheap to build. Risk: the payoff is delayed and the straight-cord branch gives almost nothing to see."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a dust audience bowing to the cat is dreamy and distinctive. Risk: the crack and full-open outcomes look too alike, and particle crowds can strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: clear labels drive a big, readable tilt of the platform. Risk: the slide into sacks can read as a failure state, and the result is more spectacle than charm."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a paper tag landing on the cat's nose is a cute small gag. Risk: a puff that lifts cheek fur is too subtle to read without costly fur animation."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a drifting comb that grows a fluff mustache is funny. Risk: the jump-over branch does nothing, and threading the comb's teeth is fiddly to read and to build."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: riding a spinning top that winds a shoelace crown. Risk: lace physics is expensive, and the chain from swat to spin to crown is too long to read at a glance."
+    }
+  ]
+}

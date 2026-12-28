@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:21:59.578Z",
+  "digest": "323f16f73d7c16fad357aa17c9f1ba6b2cbc0101be8d5ba895a348fa78af4835",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: staying hidden as a lump Robin packs around is believable, funny and worth trying twice. Risk: the lid hides the cat, so the lump must stay readable and Robin's packing needs clear animation."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: a LIGHT label obeyed literally, with the label riding up alone, fits the Depot well and reads clearly. Risk: the stay branch is just a lift ride, so the trip needs a small payoff."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: riding the unfolding bellows up to giant buttons, then a startled squeeze, has strong scale and procedural sound. Risk: bellows deformation and vertical camera framing at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: becoming a furry thumb is charming dream logic with two clear poses. Risk: the cat is hidden inside the mitten, and the mitten repeats a U2 prop, so camera and silhouette need care."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: flipping a visible arrow to route yourself like a parcel shows the label-obeying rule directly. Risk: the upside-down crate outcome is less clear and less funny than the ride."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a tinsel tail that Robin copies onto a houseplant is a sweet echo. Risk: garland physics cost at 60 fps, and the ignore branch is passive with a weaker cause and effect."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a tape awning over the cat's head is a cute machine misread. Risk: taping near the cat can read as trapping, and thin tape is hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a glove that returns a cuddle is warm. Risk: a glove moving on its own breaks the believable household tone, and the wave branch is vague about cause."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: clear wide perches make a readable route choice. Risk: it is a traversal switch with no surprise or character, and a giant safety pin suggests a sharp hazard."
+    }
+  ]
+}

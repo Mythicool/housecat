@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:33:30.834Z",
+  "digest": "466efc3970252a0fa5dcd5d00c6520200db4867798bad6e07244de299a8165e2",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pinning the tape so its tip pops up like a head is a quick, readable gag, and both choices pay off. Risk: tape tension and reel physics must feel tactile without jitter."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Rolling versus holding the globe gives a clear cause and a charming reveal. Risk: blizzard particles inside a curved glass volume may cost too much of the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Label-driven fence versus hat shows Depot logic at cat height and rewards napping. Risk: the machine's folding animation must read instantly, or the labels feel arbitrary."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The bolster seesaw and the warm cushion wall make a strong pair of contrasting outcomes. Risk: the cushion landing on Robin must read as soft comedy, not harm, and seesaw physics can misfire."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A HEAVY jack that strains to lift a tiny cat is a clean label joke with a polite ramp payoff. Risk: the cat may treat it as a lift, not a choice worth repeating."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Revealing a hatted dust bunny by beam or by nose brush is a sweet idea. Risk: a dynamic spotlight is costly, and the unlit branch may go unnoticed."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Steering Robin by nudging the pin is believable mischief. Risk: a crawling human under furniture is expensive to animate, and leaving the pin alone gives a flat result."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A canopy catching giant leaves is a funny image. Risk: an umbrella opening beneath the cat is hard to read spatially, and the two branches look too much alike."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Bureaucratic peanut payment has dry wit. Risk: the near-identical outcomes give almost no reason to choose or replay, so the joke lands once."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:32:08.414Z",
+  "digest": "e2c5d5691bfc901ba970c98d5712a550f725b020f412cb7b2c04d9cd4f52b0f5",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Forging a barcode with shiny backing tape for a roller ride or snug carton nails The Depot at cat height, though telegraphing the wide-versus-narrow scanner rule without text is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Balancing on a giant measuring cup to spill bubbles or bounce inside them is a tactile, cheap procedural toy, though finicky weight-tipping thresholds risk making the choice feel accidental."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Stealing Robin's mitten to trade for a floor pillow or lure Robin down to cat height is peak household mischief, though animating Robin sitting smoothly with procedural art is the biggest prototype risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Turning loafing and meowing into deadpan printed parcel labels is instantly funny and ultra-cheap to prototype, though keeping label text legible at cat height and sustaining replay past two gags is risky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting giant chalk so dust blooms into a moon or drifting caterpillar is a poetic procedural-particle showcase, though reliably classifying sloppy swat circles versus lines from a low camera is risky."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Pulling a tissue halfway versus fully out creates believable, delayed cat-and-Robin comedy at nose height, though communicating the stop-halfway threshold without UI and avoiding cloth clipping is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting route tags to summon a floor robot fits The Depot and prototypes cheaply, though choosing between an empty tray and a lone boot risks feeling like a flat two-button dispenser with little surprise."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Sharing an umbrella stand with Robin offers a cozy floor-level vignette that fits the household tone, though staying put versus shifting over is too passive and lacks a mischievous hook you would try twice."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Pushing giant abacus beads is ultra-cheap to build at 60 fps and clearly readable on a wire, though pairing left and right ends with an arbitrary dust puff or bottom-bump lacks cause-and-effect payoff."
+    }
+  ]
+}

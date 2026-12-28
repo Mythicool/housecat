@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Window's Temporary Whiskers",
+    "pitch": "You swipe a paw across a fogged patch of the frosted window, revealing one clear stripe. Robin's eye appears in it, startling you both. If you leave the patch alone, Robin draws a crooked cat face instead."
+  },
+  {
+    "id": "H2",
+    "title": "The Mat That Fits Nobody",
+    "pitch": "You grab one corner of the bath mat and tug it toward the tub, folding it into a tiny hill. Robin steps around your mountain with absurdly long strides. If you loaf on the flat mat, Robin tiptoes around you instead."
+  },
+  {
+    "id": "H3",
+    "title": "A Sleeve With Ambitions",
+    "pitch": "You crawl into the loose sleeve of Robin's cardigan and push forward until the cuff pops upright like a periscope. Robin waves at it. If you back out instead, the empty sleeve flops across Robin's slipper and gets a puzzled wave."
+  },
+  {
+    "id": "U1",
+    "title": "The Rubber Ferry",
+    "pitch": "You jump onto a giant rubber eraser floating beside a tabletop and shift your weight to steer it through the air. Land near one end and it tilts, revealing a forgotten doodle underneath; land centrally and the doodle stays hidden."
+  },
+  {
+    "id": "U2",
+    "title": "Whisker Launch",
+    "pitch": "You crouch inside a giant whisk and swat one springy wire outward. Let it go quickly and you bounce gently through the next loop; hold it with your paw and the whole whisk slowly rotates around you like a ridiculous cage."
+  },
+  {
+    "id": "U3",
+    "title": "The Mismatched Zipper",
+    "pitch": "You grab the pull on an enormous floating zipper and drift backward, drawing its teeth together behind you. Close it halfway and two enormous fabric flaps become a wobbly hammock. Let go early and they billow apart like startled curtains."
+  },
+  {
+    "id": "D1",
+    "title": "The Reel's New Passenger",
+    "pitch": "You jump onto a slowly turning cord reel beside two labeled parcel lanes. Walk forward to keep it rolling toward the label marked STORAGE, where it parks you neatly. Sit still and it reverses toward DISPATCH, trailing a comically long cord."
+  },
+  {
+    "id": "D2",
+    "title": "Certified Nap",
+    "pitch": "You swat a rubber stamp onto the waiting parcel label marked HOLD. The machine reads it and slides your box beneath a dangling sleep mask. Leave the stamp upright and the original MOVE label sends you past a row of waving conveyor flaps."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushioning Department",
+    "pitch": "You hide inside an open parcel beside an air pillow dispenser. Meow while the label reads FILL and the machine tucks one enormous pillow around you, leaving only your ears visible. Stay quiet until the label turns to CLOSE and the box folds into a snug little tent."
+  }
+]

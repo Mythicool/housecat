@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:16:39.477Z",
+  "digest": "446f16e44d3a88047c1334dc23124bb9610dc91f6eaa42f49b827764fc588fe3",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting a label to bend a chute into a return loop vs a box slide nails Depot's rule-literal premise cheaply at cat height, though the loose label's snap affordance and loop camera need careful signposting."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Tugging a giant wind-up mouse's tail to air-paddle backward or riding its frantic forward run offers kinetic, iconic Under play, but mounting and steering a moving toy risk awkward physics jitter."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Confusing a SINGLE scale with a cardboard tube to earn twin ear tags instead of one giant badge is hilarious and cheap to prototype, though players may miss the tube branch without clear signposting."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a lint roller onto the rug for a fur coat or under the sofa for a lone feather is cheap and crystal-clear at floor level, though making the roller return naturally in grounded household physics is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hopping into a floating thimble to tumble with peeking ears or swatting it into a paw-orbiting spin delivers rich procedural silhouette and sound, but tumbling inside risks camera disorientation or feeling stuck."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Stretching Robin's sock puppet into a grin or letting it slip off a still-talking bare hand is peak household comedy, yet pull-versus-release blurs into one gesture and a procedural bare hand risks looking stiff."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Deadpan depot comedy shines when bypassing an INWARD gate lets it politely admit a packing peanut, but the tiny peanut payoff is easy to miss behind the cat and the interaction feels thin."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Catching Robin mimicking your serious face in a propped hand mirror is charming, yet rendering crisp procedural expressions inside a tiny reflective surface at cat height threatens readability and the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A giant floating key fits the Under's dreamlike mood cheaply, but whiskers emerging first reads like normal jumping or clipping at cat height and both outcomes feel too subtle to replay."
+    }
+  ]
+}

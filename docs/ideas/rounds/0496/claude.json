@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:04:27.547Z",
+  "digest": "53766159fd159d293330548966df69a734bf600b16dc8f65a4456892d38662a4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Delayed boing framing the wall as guilty is believable comedy, and holding it still flips the joke; risk is the delay blurring cause and effect unless Robin's glance clearly lands."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing earns a bubble-wrap blanket, and leaving earns solemn wrapping of nothing, so both branches please; risk is a slow tuck feeling like idle waiting without clear progress cues."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin talking to a meowing pot is a warm, readable gag built from cheap actions; risk is the in-pot camera hiding Robin's reaction at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Walking a map open to find an absurdly tiny island is a strong scale joke for The Under; risk is procedural paper-fold animation costing more than its payoff."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "An officious recheck beep and a stamped tail shadow fit Depot label logic with dry humor; risk is the shadow stamp being too subtle to read and grabbing feeling unnatural."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant lid as it opens is a lovely dream image; risk is that being clapped shut can read as trapped and that both outcomes feel passive."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Label-obeying platforms read instantly and a paper crown is a cute reward; risk is that it plays like a two-button menu with little cat character."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Robin decorating a blanket with a peg is sweet and domestic; risk is that grabbing the peg back yields almost nothing, so the choice feels lopsided."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A tilted magnetic smile is a gentle visual pun; risk is an abstract, low-stakes payoff and physics fiddliness that will not invite a second try."
+    }
+  ]
+}

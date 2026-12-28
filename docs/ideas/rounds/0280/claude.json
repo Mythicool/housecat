@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:37:18.808Z",
+  "digest": "be9697588e718e6be175a6195af10be0cddbf3ed58d238f801efc72a15f321a7",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Riding a zipper up into a crooked grin or down into a lint parade is vivid, readable and cheap with instanced teeth; the risk is that drifting with no direct control feels passive."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Batting an ice cube in a chosen direction is instantly believable and replayable with simple slide physics; the risk is that the sock spin reads as making Robin slip, which edges toward harm."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A label swat that visibly sets the gate's rule fits the Depot's core idea and the whole cause-and-effect stays in view; the risk is that laying a box flat or upright is a mild payoff."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Pulling a label to cast a huge posing cat shadow on the bay door is a strong and cheap lighting moment; the risk is that the NIGHT result looks dull next to DAY, so players pick one side."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Shirt sleeves hugging Robin's trousers is a charming laundry gag; the risks are that gentle and hard rubs are hard to tell apart with existing actions, and cloth simulation strains 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Floating sand grains and a turning hourglass frame give dreamy, distinct images; the risks are that the portrait payoff is vague and that dense particle clouds cost frame time."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A wall of domino dots that turns toward the cat is a nicely eerie idea; the risks are that the blank-side result is weak and the dots are hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The suction cup on a FACE UP parcel is a clever label joke; the risk is a long, indirect chain of belt, camera and arm that blurs what the cat actually caused."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Kneading a guest towel is cozy and true to cats; the risk is that both results are small, and ending up on a care label is not a payoff worth trying twice."
+    }
+  ]
+}

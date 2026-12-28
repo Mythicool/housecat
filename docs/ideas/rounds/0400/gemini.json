@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:56:57.161Z",
+  "digest": "45d311051a63e5b35d22b62a153e4cfa8a295e6f05d11094ed34a8ce44235c71",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Pulling a giant lost zipper to stitch a bridge or open a drifting cloth canyon gives tactile, cat-height spatial drama on a cheap spline rig, though floaty grab controls risk snagging on the teeth."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Jumping on priority versus economy stickers turns Depot label logic into instant cat-height comedy—plush cushion or stingy paper—at tiny prototype cost, though it risks feeling one-note without quick sticker resets."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Swatting a slick ice cube between Robin's feet or under the cabinet nails authentic floor-level mischief with cheap physics, though losing the cube under the cabinet risks cutting the toy's loop short."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Sticking a suction cup on yourself for a padded shelf or on a box for a polite delivery nails Depot humor and cat desires, though overhead lifting risks losing sightlines from a low cat-height camera."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Dragging a floppy oven mitt to wave at Robin or leaving it to become a live puppet creates charming active-versus-reactive play, though procedural soft flop and Robin's pickup animation raise prototype cost."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Ducking under a rack towel to hood Robin's slippers or backing out for peek-a-boo fits cozy mischief, though cloth-draping physics strain a cheap 60 fps prototype and dangling sleeves clash with a towel silhouette."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a giant hourglass into floating gold dust or a pawprint dune offers dreamy spectacle, but the arbitrary side-to-outcome link weakens choice and sand particles risk blowing the 60 fps procedural budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a giant drifting domino to reveal six surprised dots is whimsical and dirt-cheap to build, but flipping to a blank back feels flat and turns the mechanic into a shallow two-state toggle."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Redirecting a loading-bay light to summon a polite stop line fits Depot's dry humor cheaply, but swatting a beam onto your own label is awkward to aim and both outcomes stay too static to invite replay."
+    }
+  ]
+}

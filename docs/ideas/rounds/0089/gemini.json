@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:58:58.896Z",
+  "digest": "a287db6af50b374356737bd8c36adeef2e837c6c2d26cba6c72c7cc94f1ed61a",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Aiming the giant flashlight before clicking it trades a mysterious wall keyhole for a hilarious giant cat shadow at low cost, though it risks feeling like a two-beat gag unless barrel angles reveal more."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Tipping the UPRIGHT label to trick a literal sorting gate into a cozy loaf-slide ramp nails Depot's premise cheaply at cat height, but players may miss the rule without crystal-clear non-verbal signage."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Fishing Robin into a lap with a tape measure or letting it snap back for a startled hop is peak cat mischief, though selling Robin's reactions and sit-down transition procedurally from floor height is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Redirecting a returns conveyor to loop and double-stack cozy blankets is cheap, readable, and fits Depot neatly, yet risks feeling like a simple two-button dispenser without playful stacking physics or escalation."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Meowing rhythmic dust puffs through a giant thimble or batting it into a drifting cloud gives tactile Under charm on a tight budget, but both branches are gentle toys with thin replay depth and quirky physics."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Cuddling on Robin's book versus wearing the stolen bookmark while Robin searches has real sitcom charm, but the chin-rest branch is passive and dangling whiskers plus high human searching read poorly at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding pallet-jack forks up to inspect a shelf is cheap and empowering at cat scale, but tugging the handle label to park under an empty pallet is an asymmetric dead end with an unclear label rule."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Rocking a giant snow globe or waiting beside it for one chimney flake feels cozy, yet the interaction is predictable and passive while refracted glass and a tiny distant flake strain readability and 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Nudging a rolling pin to uncover a toy under a tea towel offers mild warmth, but doing nothing yields nearly the same payoff while convincing cloth unrolling and human tucking are costly and physically awkward."
+    }
+  ]
+}

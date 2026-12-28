@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag of Cat",
+    "pitch": "You crawl into a paper grocery bag and push it across the kitchen floor, making Robin chase the mysteriously travelling groceries. Stay still instead, and Robin sets the bag upright; your ears pop out like the world's least helpful shopping list."
+  },
+  {
+    "id": "H2",
+    "title": "The Tissue Magician",
+    "pitch": "You pull one tissue from the box, and another pops up for Robin to offer back to you. Keep tugging and you become the star of a growing paper scarf; swat the box instead, and the next tissue springs into Robin's face."
+  },
+  {
+    "id": "H3",
+    "title": "Spin Cycle Supervisor",
+    "pitch": "You jump onto Robin's empty swivel chair and push off the desk, slowly revolving while Robin tries to catch your eye. Curl up before pushing and the chair stays put; Robin circles you instead, presenting each side of your royal inspection."
+  },
+  {
+    "id": "U1",
+    "title": "The Shadow Hand",
+    "pitch": "You leap onto a giant pocket sundial and bat its raised pointer, turning the broad shadow across a floating pebble. Ride the pointer instead, and your own enormous shadow sweeps over the dial, briefly making you the clock's most bewildering hand."
+  },
+  {
+    "id": "U2",
+    "title": "Chalk Catapult",
+    "pitch": "You swat a loose piece of giant chalk across a drawn seesaw, and its line becomes a raised ramp that sends you drifting upward. Rub out the middle with your paws instead, and the two halves tip apart like a surprised moustache."
+  },
+  {
+    "id": "U3",
+    "title": "The Button's Other Side",
+    "pitch": "You jump through one hole of a giant floating button and emerge wearing it around your middle, slowly spinning like a furry coin. Push the button away instead, and it tumbles across your view, framing your face in each hole."
+  },
+  {
+    "id": "D1",
+    "title": "Wrapped for Display",
+    "pitch": "You step onto a stretch wrap turntable marked DISPLAY, and it rotates you past a row of mirrors like a very reluctant shop mannequin. Swat the label to reveal STORE instead, and the turntable parks you facing a blank wall."
+  },
+  {
+    "id": "D2",
+    "title": "A Route With Ears",
+    "pitch": "You grab a dangling corner of the route map and pull it over your head. A scanner reads the visible arrow and sends your little carrier left, past a waving mechanical arm. Leave the arrow uncovered, and the carrier goes right for an awkward high five."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Window",
+    "pitch": "You hide inside an open carton beneath a label marked PORTRAIT, and a camera snaps your face through its address window for a giant shipping sticker. Turn around before it flashes, and the printer proudly produces a sticker of your backside."
+  }
+]

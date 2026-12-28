@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:29:23.197Z",
+  "digest": "6a8360e6ede65b6d22cc1158287c4e9723ae19e54a3670377d66ba9bedfcb868",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Landing on the open half or crease delivers instant cat-height comedy—paper beard versus solemn stare—on a cheap hinged prop, though paper clipping or stiff procedural expressions could dull the gag."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Flipping the arch between TALL and SHORT turns literal depot machines into cat-centered slapstick—giant collar or paw-tray—though keeping the label readable and reachable at cat height is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Choosing the prism's flat or sloped face lets you project rainbows or slide into briefly striped gray fur, though faking crisp glass at 60 fps and making the flat outcome equally fun are key risks."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Burrowing under packing paper to trigger FRAGILE tucking or a KEEP FLAT wide-cat silhouette nails Depot literalism, though procedural paper morphs risk looking janky or making the press feel unsafe."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Leaping onto a hanging teaspoon's bowl or handle makes a cheap pendulum toy contrasting a swaying choir with solo conducting, though subtle silent motion and perched balance risk making both outcomes feel samey."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a window fly for a smudge-wiping gag or waiting to pounce Robin's sleeve fits household mischief well, though players may miss the passive wait option and lose tiny fly or duster cues at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Dropping a sock for a hand-puppet bow or holding on for a clumsy dance turns fetch refusal into cat-height banter, though procedural hand-and-sock tug animation is costly and the held-sock puppet gag reads muddily."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Nudging a box toward RETURN or HOLD fits Depot label rules cleanly and prototypes cheaply, though a simple conveyor loop and an upward shelf move above cat eye-line yield mild, low-contrast payoffs."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a cork raft into spinning or bubble-tilted saucers aims for whimsical physics, though swatting a raft you somehow ride is contradictory and a hidden under-saucer bubble hurts readability and budget."
+    }
+  ]
+}

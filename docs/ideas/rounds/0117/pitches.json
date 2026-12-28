@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Scarf Tug of War",
+    "pitch": "You grab the end of Robin's wool scarf and pull: Robin gently wiggles the other end, making you skid across the rug like a toy mouse. Let go instead, and the scarf slithers away while Robin searches for its missing passenger."
+  },
+  {
+    "id": "H2",
+    "title": "Bag With a Mysterious Engine",
+    "pitch": "You hide inside a paper grocery bag while Robin nudges it across the floor. Stay tucked in and Robin gives the rattling bag a puzzled pat; poke your head out instead, and Robin stops short, laughing at the bag's furry driver."
+  },
+  {
+    "id": "H3",
+    "title": "The Kitchen Mitt Duel",
+    "pitch": "You swat Robin's oven mitt as it peeks around a chair leg. Keep swatting and the mitt retreats in exaggerated little hops; flop down instead, and Robin slips the mitt over your front paws, leaving you wearing one enormous glove."
+  },
+  {
+    "id": "U1",
+    "title": "Snowflake Passenger",
+    "pitch": "You jump onto a giant paper snowflake drifting through the air and choose where to land. Perch on a long point and it slowly tips you upside down; settle in the middle instead, and the snowflake carries you along like a solemn royal cushion."
+  },
+  {
+    "id": "U2",
+    "title": "A Shadow in a Hurry",
+    "pitch": "You swat the upright pointer on a giant pocket sundial, sending it slowly spinning. Chase its shadow and it seems to drag you around the dial; sit still instead, and the shadow sweeps over you like a very slow hand waving hello."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Doorstop",
+    "pitch": "You jump onto a giant rubber doorstop drifting beside a lost door. Push off its sloping face and it shoots backward, wedging the door open; loaf on its flat end instead, and it floats away with you posed like a crooked ornament."
+  },
+  {
+    "id": "D1",
+    "title": "Signature Required",
+    "pitch": "You meow beside a parcel locker marked SIGNATURE REQUIRED. The locker slides out an inkless pad for your paw; step on it and your pawprint appears enormous on the door. Walk away instead, and the locker patiently presents the pad at ankle height."
+  },
+  {
+    "id": "D2",
+    "title": "Revolving Exhibit",
+    "pitch": "You jump onto a stretch wrap turntable labeled DISPLAY MODEL. Stay aboard and it slowly turns you toward a bright inspection window, where your reflection parades past; jump off early instead, and the empty platform keeps revolving for its imaginary audience."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Whiskers",
+    "pitch": "You bump a parcel tag marked LIFT HERE against a lifting hook. The hook gently raises the tag and its attached cat harness, leaving your paws pedaling above the floor; tug the tag free instead, and the hook lifts an empty harness like a baffled puppeteer."
+  }
+]

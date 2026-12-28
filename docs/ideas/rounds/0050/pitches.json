@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag With a Balcony",
+    "pitch": "You jump into Robin’s paper grocery bag, then push one side down with your paws to make a ramp onto the sofa. Leave the side standing instead, and Robin sees your ears sail past inside a walking paper tower."
+  },
+  {
+    "id": "H2",
+    "title": "The Tissue Box Footbridge",
+    "pitch": "You hook a loose tissue with one claw and pull it across the gap between Robin’s desk and a chair, making a soft bridge for a toy mouse. Pull it toward yourself instead, and the mouse vanishes beneath a tiny blanket."
+  },
+  {
+    "id": "H3",
+    "title": "Remote Control Chauffeur",
+    "pitch": "You loaf on Robin’s remote control and hold down a button, making the television volume climb while Robin scrambles for it. Shift your weight to the mute button instead, and Robin’s dramatic movie continues with everyone silently mouthing their lines."
+  },
+  {
+    "id": "U1",
+    "title": "A Place in the Shade",
+    "pitch": "You swat the lid of a giant pocket sundial until its shadow reaches a floating cushion, then jump along the dark strip. Leave the lid open instead, and the cushion drifts away in sunlight with your reflection lounging on it."
+  },
+  {
+    "id": "U2",
+    "title": "The Chalk Catwalk",
+    "pitch": "You rub against a giant chalk drawing of stairs, smudging one step into a slope that carries you across a gap in low gravity. Jump over it instead, and the untouched drawing releases a parade of chalky pawprints behind you."
+  },
+  {
+    "id": "U3",
+    "title": "The Button Tin Sky",
+    "pitch": "You jump onto the lid of an enormous lost button tin and tip it, sending buttons drifting out as stepping stones toward a floating shelf. Stay on the rim instead, and the buttons remain inside, rattling like an impatient audience."
+  },
+  {
+    "id": "D1",
+    "title": "Wrap Star",
+    "pitch": "You jump onto a stretch wrap turntable beneath a label reading SPIN SLOWLY, and the machine turns you past a row of startled parcel portraits. Swat the label to SPIN BACKWARD instead, and the portraits appear to bow as you pass."
+  },
+  {
+    "id": "D2",
+    "title": "Map of Misplaced Confidence",
+    "pitch": "You paw the fold in a route map, lining up two printed conveyor segments; a machine reads the attached ROUTE label and carries you across. Flatten the map instead, and it sends you past the same waving cardboard clerk twice."
+  },
+  {
+    "id": "D3",
+    "title": "Do Not Stack",
+    "pitch": "You hide inside an empty parcel cage bearing a DO NOT STACK label, and a machine lifts its shelf to carry you over a low barrier. Swat the label off first, and the machine politely stacks empty trays around your cage."
+  }
+]

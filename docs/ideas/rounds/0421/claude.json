@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:40:25.897Z",
+  "digest": "76eafa359df99e663c3cb5267d3176d1049067d3aa172eb2ba20b75855ba7de1",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a nose-sized clear circle, then a wider streak that reveals Robin's silly face, is a cheap mask reveal that reads well at cat height. Risk: the two outcomes may feel like one gag at two sizes."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: you train Robin to fetch, which reverses the usual roles in a believable way that invites repeats. Risk: the second outcome, Robin settling to read, is quiet and could feel like no outcome at all."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: riding the clothespin like a flag and the empty pin floating off on the handkerchief are both strong dream images. Risk: the jump-off timing window may be unclear and could feel like a missed input."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a tug-of-war with a reel that obeys KEEP TIDY, plus a machine that bows to nobody, is a good tactile choice. Risk: cord and attachment physics are costly to prototype and to keep stable at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a ramp that obeys THIS WAY UP to the letter suits the Depot rule well. Risk: sliding in and walking in after the ramp lowers end in the same place, so the choice may feel weak."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the fan pins a receipt to Robin's sleeve as a cuff, which is a believable household accident. Risk: the breeze physics is fiddly, and a small receipt on a sleeve is hard to read from floor height."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: an empty cage gets the same eager welcome, which is a gentle gag. Risk: the lift ride is passive, and the link between the midnight label and the rooster is too loose to read clearly."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: tilting giant spectacles to magnify lost buttons into spots on the cat. Risk: lens magnification depends on camera angle, so the joke is hard to read and costly to render convincingly."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Hook: an eraser that changes a drawn figure's story. Risk: the walking-backwards illusion is abstract and confusing, and the link between the cat's action and the result is too weak to read."
+    }
+  ]
+}

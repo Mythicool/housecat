@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Plug's Big Entrance",
+    "pitch": "You bat the bathtub plug along its chain, choosing whether to stop it near the drain or send it swinging over the rim. At the drain, it lands with a wet plop; over the rim, it dangles and taps the tub like an impatient visitor."
+  },
+  {
+    "id": "H2",
+    "title": "A Trail for Two Noses",
+    "pitch": "You follow a crumb trail across the kitchen and paw at the last crumb, choosing whether to flick it toward Robin or under the table. Robin kneels to investigate the first; under the table, you emerge wearing a cobweb moustache."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Box Critic",
+    "pitch": "You grab a tissue protruding from its box and pull gently or give it a sharp yank. A gentle tug leaves one tissue draped over your head; a yank pulls out a fluttering chain that makes Robin look as if she's applauding."
+  },
+  {
+    "id": "U1",
+    "title": "The Tape's Tiny Performer",
+    "pitch": "You jump inside a giant coiled measuring tape and push against its inner wall, choosing a slow walk or a bounding leap. The slow walk turns the coil around you; the leap unwinds it, leaving you drifting inside a huge numbered ring."
+  },
+  {
+    "id": "U2",
+    "title": "A Piece with a Passenger",
+    "pitch": "You swat a giant jigsaw piece toward a gap in a floating puzzle, choosing its broad edge or its knob. The edge slots neatly into place with you perched on top; the knob sends it spinning past, making you its bewildered figurehead."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Mitten's Puppet",
+    "pitch": "You crawl into a floating mitten and push a paw into either its thumb or a fingertip. The thumb pops upright like a giant hitchhiker; the fingertip bends and waves, making your whole drifting body look like a puppet greeting itself."
+  },
+  {
+    "id": "D1",
+    "title": "Sideways Service",
+    "pitch": "You loaf on a tilting tray beneath a label reading KEEP LEVEL, choosing to stay centered or shuffle to one edge. Centered, you glide through a low doorway; at the edge, the tray tips and parks you beside a stack of perfectly upright boxes."
+  },
+  {
+    "id": "D2",
+    "title": "The Door Holds a Pose",
+    "pitch": "You meow beneath an automatic loading door marked HOLD OPEN, then choose to sit in its beam or hop clear. While you sit, the door stays raised and a row of parcel flaps waves in the draft; hop clear and the flaps collapse together."
+  },
+  {
+    "id": "D3",
+    "title": "Please Rotate Gently",
+    "pitch": "You jump onto a small turntable beneath a label reading ROTATE, choosing to loaf in the middle or cling to the rim. In the middle you revolve like a dignified display; at the rim your tail keeps brushing a hanging brush, which solemnly combs it."
+  }
+]

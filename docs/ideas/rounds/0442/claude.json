@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:21:37.535Z",
+  "digest": "bf31aa90a76203154f4fedc7aecbbcb0dd70210c47309c38881b53e1a45bc0bc",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A cat riding hidden laundry, with a sleeve waving like a passenger, is delightful and believable; the risk is that cloth simulation for the sleeve and bonnet strains the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The slow tape retraction hugging the mouse versus a pounce that sends it under the slipper is readable at floor height; the risk is tuning tape physics so both outcomes trigger reliably."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Return to Sender treats the cat as a parcel, which shows label logic perfectly; the risk is that sliding back to the starting mat reads as a setback rather than a joke."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Iris blades framing a serious cat portrait is a distinctive dream image; the risk is that the timing window for early versus late closing feels opaque and fiddly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin serving a toy as a tiny dessert is charming and cheap to build; the risk is that the stakes feel small and Robin's reason to join in feels thin."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A dust bunny moustache is a funny payoff, and over versus under is easy to read; the risk is that both branches only reach a ledge, and fluffy rendering costs frame time."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Choosing between a beam reveal and a mirrored giant face has charm; the risk is that the reflection and dynamic light are costly and the two choices are not clearly linked."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A machine obeying Upright Only fits the Depot; the risk is that leaning over versus sitting gives weak, similar results with little label wordplay to savor."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "A paper beard from a literal label is a funny idea; the risk is that a cat sitting by an active shredder implies danger and clashes with the no-harm tone."
+    }
+  ]
+}

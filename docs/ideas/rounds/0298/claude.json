@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:18:12.181Z",
+  "digest": "0af3388196a23d44830c776ca889261df68f68bed36e6f181b3b57556ef56255",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A label swap turns one hum into a silly fanfare, a clear and cheap use of the Depot's core rule. Risk: the box's bigger payoff may make the cat feel upstaged."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Rolling inside a giant thimble until the ears peek out is pure cat joy with a rattling contrast. Risk: rolling physics and camera at cat height could wobble the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A tail as an extra utensil and a warm towel reward are believable, gentle comedy. Risk: Robin's washing loop must read clearly without long idle waits."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The bookmark landing like an award ribbon is a sweet, readable payoff. Risk: hiding under a book as a reading stand is a muddier image than the closed-book branch."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A paper collar and a ribbon pile are cheap procedural props with label logic. Risk: the pedal branch is passive, and a wearable collar needs a costume layer."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A mouse paddling solemnly through empty air is a strong dream image. Risk: tilt and circle motion may read as small at cat height, and the choice is weak."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A sunlight patch on a sock is a nice lure. Risk: the propped-mirror kiss is confusing to read, and live reflections are costly to render."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A hollow under a giant sailboat could be a cozy find. Risk: dig and jump outcomes overlap and read as limits, not as delight, so it needs a rethink."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A HOLD label freezing a bridge fits the Depot rule. Risk: freezing or rocking is too subtle to read, and neither branch gives a payoff worth a retry."
+    }
+  ]
+}

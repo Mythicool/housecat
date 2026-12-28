@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Mat That Greets First",
+    "pitch": "You hook a claw under the bath mat and flip its corner whenever Robin enters. After a few flips, Robin starts flipping it for you, leaving a tiny triangular tent. Leave it flat instead, and Robin tiptoes around your perfectly ordinary mat."
+  },
+  {
+    "id": "H2",
+    "title": "Sock Conductor",
+    "pitch": "You swat one sock on the drying rack, making its neighbors sway in a wobbly chorus. Nudge it gently and only one sock nods; give it a firmer bat and Robin rushes over to catch the whole damp audience."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Box Lesson",
+    "pitch": "You pull a tissue from the box and watch another pop up. If you keep tugging, Robin learns to offer you a fresh one, then gets buried under the growing pile. Stop after one and Robin wears it as a tiny hat."
+  },
+  {
+    "id": "U1",
+    "title": "Whisker Launch",
+    "pitch": "You jump onto a giant springy whisk and squash its wires together. Leap off quickly to send a loose button floating upward like a slow balloon, or stay loafed until the wires relax and the button settles beside your paws."
+  },
+  {
+    "id": "U2",
+    "title": "Sand Between Seconds",
+    "pitch": "You swat the broken hourglass rim to tilt its two giant halves. Tip them together and a slow golden stream pours through the gap, giving you a sand mustache. Push them apart instead, and the drifting grains crown your ears."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillowcase Constellation",
+    "pitch": "You grab the corner of a giant lost pillowcase and pull it across a cluster of floating feathers. Cover them to make a lumpy, softly bobbing sky, or let go early and watch the feathers escape in a feathery parade around you."
+  },
+  {
+    "id": "D1",
+    "title": "Return to Sender's Lap",
+    "pitch": "You bat a rubber stamp onto a label marked RETURN TO SENDER. The sorting arm delivers your box straight back to your starting cushion. Stamp the label marked HOLD instead, and the arm parks you beside a blinking clock."
+  },
+  {
+    "id": "D2",
+    "title": "Handle With Bounce",
+    "pitch": "You stick a suction cup onto a parcel label marked LIFT HERE, then jump inside the box. The machine lifts the cup and your box bobs underneath. Pull the cup off first, and the machine politely offers its empty claw to you."
+  },
+  {
+    "id": "D3",
+    "title": "The Machine Learns a Detour",
+    "pitch": "You drop a packing peanut onto a label marked DETOUR. The conveyor dodges it, and after several drops it starts dodging imaginary peanuts, too. Leave the belt clear and it travels straight, carrying your box past the bewildered machine."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:06:44.698Z",
+  "digest": "77604749de6fb192097d2793f1261c09a7dde82773f219a67181c17fd5f15c1f",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Conducting a squeaky call-and-response duet with oblivious Robin is delightful, zero-text audio mischief and cheap to build, but it risks feeling like a one-off gag unless Robin resets and escalates."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Shifting weight on a self-leveling tray turns simple movement into funny, cheap-to-build counterweight comedy, though overhead label readability at cat height and box clutter on the tray are key risks."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a floor arrow to trick a rolling bot into mislabeling boxes as cats nails Depot comedy at cat height, though pointing at the reader vs. a box muddles arrow logic and tiny labels may be hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing where to land on a floating giant spyglass to shrink or stretch your ride fits The Under with cheap tube art, though judging middle vs. end zones at cat height and smooth resizing physics are tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Varying pull speed on a bathtub plug chain creates tactile cat-toy play with great porcelain acoustics at eye level, though it misses Robin's presence and chain physics risk jittering or snagging on quick tugs."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Tricking a literal tying machine into gifting you an oversized bow is a charming punchline, but reliably detecting paw-looping with basic drag controls and rendering procedural ribbon wrapping cleanly is fragile."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Twanging a giant measuring tape to trigger a caterpillar ripple offers dreamy tactile audio, but the outcome is mostly cosmetic and showing a giant spiral wave clearly at cat height strains a cheap procedural budget."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tipping a giant floating ladle to drift beside your reflection has dreamy atmosphere, yet offers thin, passive agency while curved-metal reflections are costly or muddy to fake cheaply at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tugging Robin's bookmark tassel reads like two small scripted beats rather than a repeatable toy, and a crooked page is unclear at cat height while procedural book-opening animation costs too much for weak payoff."
+    }
+  ]
+}

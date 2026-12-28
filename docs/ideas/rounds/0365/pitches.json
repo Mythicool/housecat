@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Hairy Wheel",
+    "pitch": "You swat Robin’s lint roller along the rug, then chase it toward either the sofa or the hallway. On the rug it gathers a ridiculous furry belt; on the smooth floor it spins away clean, leaving you to catch a very naked wheel."
+  },
+  {
+    "id": "H2",
+    "title": "A Face in the Flowerpot",
+    "pitch": "You paw a little hand mirror on the windowsill, tipping it toward a flowerpot or Robin’s chair. Your face pops up among the leaves like an unusually furry bloom; tip it the other way and Robin gets a whiskered reflection on their shirt."
+  },
+  {
+    "id": "H3",
+    "title": "The Biscuit Tin Drummer",
+    "pitch": "You drop a toy onto an empty biscuit tin or onto the rug beside it. The tin answers with a hollow bang that makes Robin peek around the door; the rug swallows the sound, leaving you alone with your apparently well-mannered toy."
+  },
+  {
+    "id": "U1",
+    "title": "Thimble Landing Gear",
+    "pitch": "You jump into a giant thimble drifting beside a cloud of loose buttons, then push off from either its rim or its base. Rim first, it wobbles through the buttons like a clumsy moon; base first, it glides past them upright."
+  },
+  {
+    "id": "U2",
+    "title": "Mouse With a Passenger",
+    "pitch": "You grab the key of a giant wind-up mouse and turn it a little or a lot before climbing on. A small turn sends you bobbing gently across the gap; a big one leaves its feet pedaling furiously while you drift backward."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Key's Slow Pirouette",
+    "pitch": "You land on a giant house key floating over a shallow bowl, then walk toward its teeth or back toward its ring. Your weight turns it slowly: the teeth comb the bowl’s drifting dust, while the ring scoops a little dust halo around you."
+  },
+  {
+    "id": "D1",
+    "title": "Gatecrasher by Appointment",
+    "pitch": "You swat a swing gate toward either of its two stops. The warehouse reads the arrow on your parcel tag and sends you through whichever way it points; choose the wrong stop and the gate politely swings back, ushering you through backward."
+  },
+  {
+    "id": "D2",
+    "title": "The Very Light Parcel",
+    "pitch": "You loaf on the shipping scale, or place one paw on it and keep the rest of yourself off. A full loaf makes the label printer issue a long, curling weight slip; one paw produces a tiny slip that sticks to your toe."
+  },
+  {
+    "id": "D3",
+    "title": "The Conveyor's Bubble Bath",
+    "pitch": "You jump onto a roll of bubble wrap beside a conveyor and paw the label marked ROLL or HOLD. The machine obeys: ROLL unspools a bumpy carpet beneath you; HOLD clamps the roll still, so your next step makes one loud, solitary pop."
+  }
+]

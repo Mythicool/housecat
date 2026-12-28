@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:22:42.807Z",
+  "digest": "589d9d4fb044af37f10bf78def881c43fdf6d5246e096fd935d13ec26f6b104c",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Peeling versus pressing a PLEASE KNOCK label gives one tap or three brisk knocks, a clear, funny label-logic choice. Risk: the knock gap is small, so the arm's timing must sell it."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Tugging the yarn tail and then peeking over the draft snake feels true to cats and reads well at floor height. Risk: unraveling yarn physics could cost too much frame time."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A meow turns into a rideable humming bubble, a strong dream image with sound as the key. Risk: riding the bubble needs new movement tuning beyond the existing cat actions."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A HIGH PRIORITY lift to a waving window crew is a charming reward, and the floor-level wave mirrors it nicely. Risk: the window scene needs a second set of machines, which adds art and draw cost."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting snow off a coat to find a hidden mitten is cozy and believable. Risk: the leave-it branch happens later and off-screen, so the choice feels unequal."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant stamp ride with a smiley print or a nose print is a lively timing choice. Risk: the early-jump face rebound can read as a failure, against the no-failure brief."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Fur slicked into a point by an EXPRESS air curtain is a funny visual gag. Risk: crouching to ride slowly tail-first has no clear link to the label, so the rule feels arbitrary."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Robin chasing a cat that keeps moving with the sun is a sweet idea. Risk: the ironed-crease confusion is hard to read, and the payoff is slow and spread out."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A compass needle that points at the cat is a gentle dream detail. Risk: both outcomes are passive and subtle, and a live reflection is costly within the 60 fps budget."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:31:34.069Z",
+  "digest": "d9f3ab72c43d89f42f518e09b4db764ae31ed2ba06c913be3bc438ec9d45c220",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tug-and-release garland fishing creates a replayable teasing loop that pulls Robin down to cat height, though keeping procedural crawling and sofa-edge rope physics snag-free is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Slapping DO NOT BEND on a tape dispenser for a stiff strip versus a sticky spiral nails Depot comedy cheaply, though retreating behind a crate could obscure the punchline at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Springing off a giant safety pin into dangling buttons or a huge button hat delivers kinetic Under joy cheaply, though keeping the open pin cozy and tuning directional aim are the key risks."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting a lint roller to reveal a button or stick a tuft moustache on Robin's sock hits ankle-height comedy cheaply, though tiny visual details risk getting lost and replay value fades quickly."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Batting a marble inside a giant thimble to orbit your paws or peek through holes from outside makes a cheap tactile toy, but cramped interior camera framing risks hiding the outside orbit."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Picking RUSH or HOLD on a swing gate creates a cheap, readable timing joke at cat height, though waiting through HOLD can feel tedious on repeat tries and fixed buttons lack movable-label mischief."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Pulling an oven glove off its hook to trigger a Robin wave or floor dodge is cozy, but bespoke glove-donning animation is costly procedurally and the passive drop-location choice reads weakly."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Climbing a drifting giant eraser to reveal a smiley or stamp a huge paw print is cheap to build, but static floor decals read poorly at cat height and an oversized paw print muddies the scale."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Loafing under a scanner to trigger a literal-minded twin stand fits Depot deadpan, yet both PAIR targets yield nearly the same empty-stand outcome, leaving little contrast or reason to try twice."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:08:13.962Z",
+  "digest": "941fff093bb665de231f2ac7fc04043863e5ca93db1dc53916358a83deda067e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Meowing to earn a FRAGILE label is a perfect Depot joke, and both outcomes are gentle. Risk: the cat is hidden inside a tube, so the camera may not read the scan clearly."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Holding or releasing the pin gives a ridge or a cat-shaped dent, which is believable mischief worth repeating. Risk: dough deformation costs frames, and counter height is hard to see from cat level."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Pulling the strip turns the cat into a labeled parcel, which fits the rules of the Depot. Risk: the sash and the streamer depend on strip length, so the moment to let go may feel unclear."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Both outcomes are funny: the thumb gives a silly wave and the cuff drops a defeated hand. It is cheap to build. Risk: it is thin and similar to many other cat-batting toys."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Being squeezed up like a cork by giant beads is a fresh dream image. Risk: tuning bead physics against a floating cat is costly, and the gap outcome reads less clearly."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The ambush tension behind the umbrella stand is charming. Risk: the umbrella pivot is subtle, and waiting feels passive, so the second choice may not land."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "LOW and HIGH labels give the clearest, cheapest test of machines that obey labels. Risk: the payoff is flat, so players may not try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Choosing where to jump on a giant lost toothbrush suits The Under. Risk: the crown and the somersault feel unrelated to the jump point, so the cause is hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A tiny house in a snowy hat is a lovely reveal, and the particles are cheap. Risk: tapping the glass gives weak agency, and flakes gathering by the face are hard to read through the glass."
+    }
+  ]
+}

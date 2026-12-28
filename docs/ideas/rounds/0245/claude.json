@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:14:59.752Z",
+  "digest": "69e6e179755141e976beedbc08b56c59bb32dbddc9042aa3f744b6a08d44c6ba",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: protecting your nap spot by hiding the roller gives a clear cat motive and two readable Robin reactions. Risk: Robin's search needs pathing and pacing that do not feel slow."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: the slipper reveal is a funny, believable payoff for a precise drop. Risk: a small strainer inside a slipper may be hard to read at cat height, and the step-in animation costs work."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: hijacking a label machine fits The Depot's rule directly and is cheap to build. Risk: the drop-back choice only restores normal rounds, so the second try feels empty."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: Robin waving at a polite light spot is charming, and a reflected light spot is cheap to draw. Risk: the ceiling payoff sits outside a cat-height view, and mirror aiming can feel fiddly."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a helpless wind-up mouse gives cheap, readable comedy with two clear aims. Risk: both outcomes are small loops, so the choice may not feel different enough to try twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: loafing in a lens that magnifies the world, then flipping it like jelly, is very distinctive. Risk: a real refraction effect strains the 60 fps budget, and a cheap fake may not read."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a gate that copies your swat is a charming imitation gag. Risk: it ignores the label rule, and the leave-alone choice gives a null outcome."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: a rolling giant thimble on a button sea is a strong dream image. Risk: spilled pins hint at harm, the tin-hat outcome is unclear, and floating rolling physics cost a lot."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hook: a scale that registers the cat and wraps it with the parcel is a funny surprise. Risk: being wrapped by a machine reads as a trap or harm, and it ignores the label rule."
+    }
+  ]
+}

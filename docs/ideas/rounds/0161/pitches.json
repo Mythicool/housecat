@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Window Duty",
+    "pitch": "You swat at a fly on the window, and it sidesteps each paw while Robin copies your movements from the other side of the room. If you sit still instead, the fly lands above Robin's head and you become the audience."
+  },
+  {
+    "id": "H2",
+    "title": "Editorial Assistance",
+    "pitch": "You pounce on Robin's folding newspaper and hold one corner down. Robin lifts the other, turning you into a snug newspaper sandwich with your face peeking out. If you release it, the paper folds neatly and Robin bows to their helpful assistant."
+  },
+  {
+    "id": "H3",
+    "title": "The Measuring Tape Appointment",
+    "pitch": "You grab the end of Robin's soft measuring tape as it slides across the floor. Hold on and Robin gently measures your impressive loaf instead of the table; let go and the tape slithers away, leaving Robin measuring an empty patch of carpet."
+  },
+  {
+    "id": "U1",
+    "title": "Prism Playground",
+    "pitch": "You jump onto a giant floating glass prism and ride it as it slowly rolls, scattering colored patches across your fur. Leap off early and it settles with one enormous rainbow whisker on your face; stay aboard and the colors chase your tail."
+  },
+  {
+    "id": "U2",
+    "title": "Captain of the Cork",
+    "pitch": "You push off a giant cork raft with your hind paws, sending it drifting away while you hover beside it. Climb back aboard and your weight tips its far end upward; stay floating and the empty raft sails past like it has abandoned its captain."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Teacup",
+    "pitch": "You duck under a giant floating teacup and meow, making its loose saucer wobble overhead like a startled hat. Stay hidden and the saucer settles crooked; jump onto its rim and the cup slowly rises, leaving you wearing the saucer instead."
+  },
+  {
+    "id": "D1",
+    "title": "Paperwork With Ears",
+    "pitch": "You swat crumpled packing paper into a label sensor, and the machine stamps your nearby mat RETURN TO SENDER. Pull the paper away before the belt starts and the stamp flips to HOLD; leave it there and the mat carries you one short loop."
+  },
+  {
+    "id": "D2",
+    "title": "Shelf Life",
+    "pitch": "You jump onto a lost parcel shelf, where a label reader mistakes your tail for a dangling tag and slides your whole shelf forward for collection. Tuck your tail in and it slides back, leaving a tiny collection flag waving at nobody."
+  },
+  {
+    "id": "D3",
+    "title": "The Night Shift's Cat Toy",
+    "pitch": "You bat a loose luggage tag beneath a scanner, which reads PLAY and lowers a dangling felt tassel. Grab the tassel and a padded cradle gently rocks you; let it swing untouched and the cradle rocks an empty parcel instead."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Roller Has Evidence",
+    "pitch": "You swat Robin’s lint roller across the rug or push it under the sofa. Across the rug, it returns wearing a thick fur coat; under the sofa, it emerges with a single forgotten feather stuck to its nose."
+  },
+  {
+    "id": "H2",
+    "title": "A Face in the Washing Basket",
+    "pitch": "You paw a little hand mirror flat or prop it against the laundry basket. Flat, it shows you a puzzled face between your paws; propped up, it reveals Robin behind you, silently copying your very serious expression."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Puppet's Day Off",
+    "pitch": "You grab the loose sock on Robin’s hand and pull it toward you or let go. Pull, and the puppet’s mouth stretches into a ridiculous grin; release it, and the sock slips off, leaving Robin’s bare hand still talking."
+  },
+  {
+    "id": "U1",
+    "title": "The Thimble's Traveling Bell",
+    "pitch": "You jump inside a giant floating thimble or swat its rim from outside. Inside, your landing sends it slowly tumbling with your ears peeking through its open end; outside, it spins like a coin around your outstretched paw."
+  },
+  {
+    "id": "U2",
+    "title": "The Mouse Takes the Long Way",
+    "pitch": "You grab a giant wind-up mouse by its tail or jump onto its back. Tugging its tail makes it paddle backward through the air; riding it sends you forward, with its little feet running furiously against nothing."
+  },
+  {
+    "id": "U3",
+    "title": "A Keyhole With No Door",
+    "pitch": "You jump through the bow of a giant floating key or swat one of its teeth. Jump through, and your whiskers appear first on the other side; swat it, and the key slowly turns around you like a halo."
+  },
+  {
+    "id": "D1",
+    "title": "Gate With Strong Opinions",
+    "pitch": "You push a swing gate marked INWARD with your head or squeeze around its end. Push it, and the gate swings you neatly into a waiting crate; go around, and it swings empty, politely admitting a drifting packing peanut."
+  },
+  {
+    "id": "D2",
+    "title": "A Weighty Misunderstanding",
+    "pitch": "You step onto a shipping scale labeled SINGLE or bring a cardboard tube with you. Alone, you get one enormous parcel tag; with the tube, the scale prints two tiny tags and a machine carefully tags each of your ears."
+  },
+  {
+    "id": "D3",
+    "title": "The Chute's Bedtime Reading",
+    "pitch": "You swat a ROLL label onto a short dispatch chute or leave its existing SLIDE label showing. With ROLL, the chute curls into a loop and returns you to the start; with SLIDE, it gently delivers you into an open box."
+  }
+]

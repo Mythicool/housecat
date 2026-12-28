@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:48:57.246Z",
+  "digest": "6279e061f11f983839bcaeced1c7201db5f49f03fd9869ec16f9770cea5e7645",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Dragging wool turns Robin into a crawling playmate at cat height, and the tail scarf is a charming idle payoff. Risk: wool rope physics and the crawl animation may strain the budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a wind-up mouse is a timing choice that opens a high or low route, so it reads as both a toy and a path. Risk: catching a moving platform can feel fiddly and turn into failed retries."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Cat-meets-box absurdity is a strong hook, and a huge box versus a head-only box is easy to read. Risk: the joke depends on reading ROUND UP and ROUND DOWN, and it may land only once."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A light patch and Robin's big squint are cheap to build and easy to read, and they draw on real cat habits. Risk: the ceiling result sits outside cat-height view, so one branch may go unseen."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin copying the cat's swipe is a lovely bond moment, and the fluffy trousers are a good quiet outcome. Risk: the copied motion needs costly bespoke animation, and the link may be unclear."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Labels printed with the cat's rump are a funny, cheap procedural joke with a rising payoff. Risk: the two choices use unlike actions, and 'crooked duplicates' is hard to read at a glance."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A tumble versus ears peeking from a thimble gives cheap physical comedy with clear landing zones. Risk: neither result changes the route or the world, so players may have no reason to try again."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Gates that obey their labels fit the Depot's rules well and are cheap to prototype. Risk: a parcel sailing past or a caught ribbon is a weak payoff that is hard to see at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A seesaw spoon that lifts a sugar cube is cheap and readable. Risk: it is a generic lever puzzle with little Under flavor, and the middle-loaf branch does almost nothing."
+    }
+  ]
+}

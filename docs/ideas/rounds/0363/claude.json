@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:39:52.704Z",
+  "digest": "d684f160eeac532e4d27f15e9f5730c14b46f28dd577df53a5fb9c40d5b731b2",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A cat buried to the ears in a box, or with one peanut on its nose, is an instant delight with a clear label cause. Risk: many peanut particles may break the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Chase or wait is a true cat dilemma, and the sock nudge gives a warm Robin moment at floor height. Risk: a skittering cube and foot animations need tuning to read clearly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Popping into a giant teacup and peeking over the rim is iconic and fits the dream well. Risk: grab-and-pull controls and the somersault camera could disorient players while floating."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Watching the handle dip builds tension, and pouncing on time feels great. Risk: the guard and follow outcomes look alike, so the choice may not feel different enough to try twice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The floppy mitt hat is a strong comic payoff. Risk: the hook sits above cat height, and the swing-back pat needs Robin in an exact spot, which makes it fragile to stage."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The springy curly loop that settles as a silly collar is charming and fits the label rules. Risk: procedural ribbon physics is costly, and the FLAT outcome is a weak twin."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Two clear swat targets on a large prop give readable, different results. Risk: a paper windmill feels less like a lost sofa object, and the bow payoff is mild."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "DAY and NIGHT labels read clearly and fit The Depot. Risk: a sun visor and blanket are arbitrary gifts with little cat logic, so the choice does not invite a second try."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A floating domino is a cheap prop to build. Risk: a blank underside is a flat reveal and the chaperone image is vague, so neither outcome gives much delight."
+    }
+  ]
+}

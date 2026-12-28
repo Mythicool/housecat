@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:50:10.220Z",
+  "digest": "cadc746afbbf8d69d5294a785842da7a73b059f901a5f39a116ad8f9369a2ea1",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Scooting stealthily in a crinkly bag with your tail out or spinning to peek at Robin is peak household comedy on cheap geometry, though camera clipping inside an opaque bag at cat height is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting SOFT or FLAT labels to inflate a seat or squeak it into a pancake turns Depot's label rule into tactile slapstick, though tiny label aiming needs forgiving snapping to stay effortless."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Weight-shifting across a giant snowflake to carve sideways with a skating shadow gives The Under a dreamy, cheap traversal toy, though imprecise landing steering could feel drifty against the bowl rim."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Facing or mooning a literal-minded scanner for a dignified spin versus a tail presentation is cheap, deadpan Depot comedy, though the gag may feel thin once you trigger both poses."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Balancing on a floating cork to roll toward a giant bottle or tip nose-first with a waving tail offers crisp low-gravity slapstick, though it overlaps with U1 and risks awkward exits from the bottle neck."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Contrasting a slow pull and sharp tug to drape Robin's scarf on a wrist or your own shoulders is charmingly tactile, but faking readable wool-curling physics reliably at 60 fps is fragile."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Meowing under FACE OUT to frame yourself inside a locker window or mirror yourself outside is a witty Depot twist, but readable procedural reflections at 60 fps and shutting the cat inside are risky."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Swatting a laundry peg to spin or flip upright is a cheap tactile fidget, but it lacks Robin's reaction and risks fiddly broad-side versus tip hitboxes at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a giant sundial hinge to toggle a sweeping shadow fits The Under's surreal scale, but the binary toggle is thin and the mustache visual pun is hard to read at cat height."
+    }
+  ]
+}

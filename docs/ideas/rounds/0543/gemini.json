@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:36:44.110Z",
+  "digest": "53bdc828b219442b4f6fc2799dbf81faea6b994203cfc8072e22381dd227556a",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Active bulb-vs-bell label placement delivers instant Depot slapstick right at eye level, though coarse paw swipes risk finicky snapping between the two ends."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Chasing an ice cube under the fridge or supervising Robin's spoon rescue nails cat-height household comedy cheaply, though leaving it alone risks feeling like passive waiting."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Weight-shifting a giant floating domino into a bridge or monolith offers a crisp Under choice on cheap hinge physics, though the tiny glossy reflection is hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant paper windmill for brief lift or an abrupt stop is tactile and cheap to prototype, though reading spin direction cleanly and selling the static portrait gag are tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Scattering packing peanuts versus letting the machine wrap the whole tray fits Depot literalism well, though loose-peanut physics, procedural wrap, and carton sightlines strain 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hanging on a bedroom handle to swing open onto Robin is classic cat mischief, but lever-clinging stretches existing controls and the tiny handle reflection is a weak second outcome."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Triggering a loading bay door with light and shadow is cheap and on-theme for Depot, but both branches reduce to passive posing and framing a tiny cat against a huge door breaks scale."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Trailing a tail-bubble or wearing a whisker-magnifying head-bubble is charming Under imagery, but pausing mid-leap breaks jump physics and procedural refraction hurts 60 fps readability."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Sweeping a whisker mustache or tapping Robin's slipper with a pastry brush is endearing, but picking carry orientation muddies simple grab inputs and bristle deformation is hard to read."
+    }
+  ]
+}

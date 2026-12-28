@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Tissue Box Magician",
+    "pitch": "You grab a tissue and pull slowly, drawing a long white streamer across the floor for Robin to follow. Tug sharply instead, and the next tissue pops upright, giving the box a ridiculous little hairstyle."
+  },
+  {
+    "id": "H2",
+    "title": "The Umbrella Chorus",
+    "pitch": "You rub against one umbrella in the stand, making its curved handle tap the next until they clatter together. Squeeze behind the stand instead, and one handle catches your collar lightly, following you like an awkward dance partner."
+  },
+  {
+    "id": "H3",
+    "title": "The Salad Spinner Supervisor",
+    "pitch": "You swat the salad spinner's button while Robin dries lettuce, sending leaves whirling behind the clear lid. Sit on the button instead, and the spinner stays still while Robin peers inside, waiting for vegetables that have apparently gone on strike."
+  },
+  {
+    "id": "U1",
+    "title": "A Line With Other Plans",
+    "pitch": "You jump onto a giant chalk drawing of a staircase, and its steps lift from the floor one by one beneath your paws. Land beside the first step instead, and the loose chalk lines float upward as a crooked ladder."
+  },
+  {
+    "id": "U2",
+    "title": "Beads in a Traffic Jam",
+    "pitch": "You swat a huge abacus bead along its rod, bumping its neighbors into a slow, floating pileup at one end. Push the outer bead from the opposite side instead, and the row spreads apart like a very patient accordion."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Bath Plug",
+    "pitch": "You grab the chain of a giant bath plug and drift backward, pulling it free from a floating puddle. The puddle curls into a wobbling ring; jump onto the plug instead, and the water bulges around you like an enormous glass doughnut."
+  },
+  {
+    "id": "D1",
+    "title": "The Map's Shortest Route",
+    "pitch": "You swat a dangling corner of the route map, folding the marked path onto itself. The conveyor follows the new loop and brings an empty box back twice; leave the map flat, and the box disappears through the distant sorting flap."
+  },
+  {
+    "id": "D2",
+    "title": "Backing Strip Ballet",
+    "pitch": "You grab the loose label backing strip and pull it across a scanner's beam. The machine reads the exposed label beneath and sends your empty tray spinning; leave the strip in place, and the tray glides solemnly through the straight lane."
+  },
+  {
+    "id": "D3",
+    "title": "The Return Address Cushion",
+    "pitch": "You jump into an open padded mailer bearing a return label, and the conveyor carries you gently back to your starting shelf. Swat the mailer closed before climbing in instead, and the belt delivers the empty pouch while you watch it depart."
+  }
+]

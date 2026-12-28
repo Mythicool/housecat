@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:56:52.888Z",
+  "digest": "8ebb0b31bd3ec004a5e46b6b40960ea57d314ec213f3a565c610d9fcfa6372ab",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the cat's two loaf poses become labels LONG or ROUND, and each label gives a costume, so the result is clear and you want to try both. Risk: the pose difference and costume fit must read from across the room."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a gentle pull or a hard pull gives a believable result that you can feel, and Robin's ghost reaction pays it off. Risk: a heap of tumbling tissues needs cheap cloth physics, and tissue boxes are a familiar cat joke."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the IN mirror makes the cat into a parcel that the machines scan, which shows the Depot's label rule well. Risk: a live reflection costs frame time, and players may not see that the arrows control the conveyor."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: where you land on the mat decides a slide ride or a still pose, and both are easy to read and cheap to build. Risk: the middle landing does almost nothing, so the monarch pose must feel like a reward."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: you push a bead toward you or away, and you either get squeezed between beads or ride off on yours, which shows simple cause and effect. Risk: at cat height, players may not see the rod's direction or the giant abacus."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: you tip a giant needle with your own weight and sail toward a place that you chose. Risk: the two results are both rides, so they feel alike, and the floating destinations make the prototype bigger."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: the float bubble gives a strong dream moment. Risk: a chalk drawing does not show players that the center and the edge act differently, so the result can feel random instead of chosen."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: Robin thinks it is raining indoors, which is a funny idea. Risk: an open umbrella in a stand is hard to believe, and the ceiling glance is too small to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: the backing strip can roll into a wheel that you ride. Risk: the cat's own label is never shown, so the zigzag result is confusing, and the two rollers look too much alike."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:48:27.478Z",
+  "digest": "bdb98c18c42e2929d2fb5dd1ef931677a76945185b6bd1da99d43060d794bda4",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A cat in a basket peeking or waving a paw through the weave is instantly believable and cheap to build; the risk is that both outcomes are subtle, so Robin's reaction must sell them."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Being weighed and labeled 'one cat' is a funny, readable payoff that fits the Depot's label logic; the risk is making a procedural label wrap cleanly around a moving cat body."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Kiting behind a giant toy or making its wheels paddle in the air gives two clear, playful physical outcomes; the risk is tuning the drift so the mouse ride reads as fun, not as loss of control."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A dignified ride while Robin rolls the handle is a charming duet with a human; the risk is the swat branch, a plain fetch, which feels much weaker than the ride."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Getting packed and carried down a belt is delightful machine theater; the risk is that being sealed in an envelope could read as being trapped, so the cat must stay visible and the exit must be easy."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Moon-hopping between giant dimples is a strong dream image and is cheap to build; the risk is the tilt-hat branch, which is hard to read from below and gives less to play with."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A light flash that sends Robin searching is believable cat mischief; the risk is that a reflected chin on the wall is hard to read at cat height and costly to render well."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Traveling bumps inside the fabric and a comet ride are lovely ideas; the risk is that cloth simulation strains the 60 fps budget and the two outcomes blur together."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A gate that salutes or escorts the cat shows label obedience; the risk is that the IN/OUT difference needs reading and the choice feels like routing rather than mischief."
+    }
+  ]
+}

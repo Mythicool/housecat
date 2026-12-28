@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:42:33.545Z",
+  "digest": "63faebbd35f042d9ec698b50df5599d1329918620e9213cc3d3ded98fa32e4d2",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A fly landing on a cross-eyed nose rewards stillness with a big laugh. Swat versus wait is a clear choice. Risk: fly flight and smudge must read at cat height without fiddly timing."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Ear peaks pressed into flat paper show label logic in one funny image. Risk: a press coming down on a hidden cat can look like harm, so it needs very soft motion and sound."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A needle that follows whisker twitches feels intimate and fits The Under. It is cheap to build. Risk: the effect is subtle and needs a close camera so it does not go unnoticed."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A paper duck that seems to stare back is quiet, believable mischief, and Robin's reaction pays off. Risk: a small card is hard to read, and the stakes may feel too low to try twice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Showing the door your tail is a clean joke about labels taken literally, and it is very cheap. Risk: one rotation is a thin result, and it may not surprise players a second time."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A cat-shaped dry patch and a melting paw outline make a lovely image. Risk: the slow melt tests patience, and snow plus melt simulation strains the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A striped shadow and walking through colors are pretty and dreamlike. Risk: moving light and shadows cost frame time, and the two choices give similar results."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Only ears showing above a sunk lift is cute. Risk: staying beside the stack gives a dull result, and the joke repeats ideas from other Depot cards."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Squeezing through a drifting needle eye is a novel low-gravity image. Risk: tuning float physics is costly, and a sharp needle near the cat can read as danger."
+    }
+  ]
+}

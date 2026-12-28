@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:11:10.473Z",
+  "digest": "f5785399de8571dc9d9f2157b5490921db3c69e6ef00b82011cabd844fe2f7cc",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Being dressed as cargo makes the label rule personal and gives a clear silhouette at cat height. Risk: many clinging peanut particles could strain the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Batting an ice cube is real cat mischief, and Robin's two responses are funny and easy to read. Risk: the floor gets crowded as Robin's chase pathing meets a sliding cube."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hanging off a door handle is believable, and the slow reveal followed by a peeking face is a strong gag. Risk: hold versus let-go timing may feel arbitrary, and the mid-sock joke could feel intrusive."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin searching while wearing one slipper is a great payoff. Risk: steering a slipper with the hind legs probably needs a new movement mode, and it may stretch believability."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A cheap jump with a clear choice between two ends, and the waving thumb is a sweet surprise. Risk: dotted versus blank has no reason behind it, so the choice reads as a coin flip."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A pull cord is a natural cat target, and a robot standing the box upright is charming. Risk: the link from light to label reader is unclear, and counting tugs is fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Being tipped out 'like breakfast' is a lovely dream image with a readable result. Risk: paddling an egg cup's rim is close to a new action, and the drift controls may feel mushy."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Relabeling an object shows the Depot's logic clearly. Risk: the cat only watches the outcome, and the empty bowl reads as a little sad rather than delightful."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The surprised-worm laces are cute. Risk: swat direction to fan path to landing spot is hard to predict while drifting, so the result reads as random."
+    }
+  ]
+}

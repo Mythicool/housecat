@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:13:21.782Z",
+  "digest": "9e032335ef14d2da4698e8c0cde027f75248a7549840965ac1566d064bc0f34d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a believable swat whose aim reads clearly at cat height, and Robin's kick-back is a funny payoff. Risk: the ice-cube slide physics must be predictable, or the aim feels random."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: being buried in peanuts with only your ears showing is pure cat delight, and the machine obeys FILL either way. Risk: the peanut particle count may break the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: choosing a label to become a wrapped present uses the Depot rule well, and chasing the ribbon gives a second toy. Risk: wrapping a ribbon around the loaf is a costly cloth or rope effect."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: both landings are visible before you swat, so the choice is readable, and ears through the hat is charming. Risk: the two outcomes mirror each other, so there is little reason to try twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: becoming the yo-yo yourself is distinctive dream logic. Risk: grab points on the string are hard to read, and orbit camera and animation work make the prototype costly."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a believable cat habit, and Robin's baffled face rewards patience. Risk: the door opens in both outcomes and Robin is hidden behind it, so the result of the choice is weak."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: a tipping domino fits the giant-lost-things dream. Risk: stripes versus spots is a matching exercise with near-identical outcomes, so the choice gives little delight."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a parcel parked beside you for company is sweet. Risk: the link from OPEN or CLOSED to an empty box or a parcel is arbitrary, so players cannot predict or enjoy the result."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hook: kneading is a core cat act with a human reaction. Risk: an oven timer cushion is confusing, and the soft and lumpy outcomes are hard to read and do not obviously follow from the choice."
+    }
+  ]
+}

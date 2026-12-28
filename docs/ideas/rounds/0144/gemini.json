@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:55:22.672Z",
+  "digest": "e221fb5ee70ec9537ca4028098e5ff5110629ba9ca554510551574e511b7f784",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Expressive tap-vs-swipe frost clearing delivers an eye-level fingertip or giant-eye payoff on a cheap 2D mask, though delayed timing risks players wandering off before Robin notices."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Dragging a vest onto OVERSIZE or STAFF turns literalist label logic into bold, cheap-to-hinge gate comedy at cat height, though dragging cloth onto small label pads could feel fiddly without snap assist."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Pushing a giant whisk wire offers a tactile release-to-flip versus hold-for-feather choice right in front of your face, though tight curved wire collisions and camera framing could easily feel snaggy."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pulling a bath mat to either spring a surprise hop or loaf as a cozy obstacle reads cleanly at ankle height, though syncing Robin's stride with the slow uncurl and cheap cloth folding will be finicky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Tipping a stamp onto VACATION or NIGHT SHIFT turns a cheap hinged arm into a deadpan caretaker with a parasol or flap tuck-in, though both payoffs risk feeling like passive bed cutscenes."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Batting a cord reel onto RETURN or HOLD gives cheap, floor-level Depot slapstick by towing your cardboard bed, though HOLD's frozen snake pose is a thinner static joke than moving the bed."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Kicking off or riding a giant drifting eraser is a playful cheap-mask toy, but flat tabletop doodles and facial details suffer severe foreshortening at cat height and the moustache logic feels fuzzy."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging a dangling ribbon versus curling up for pets is cozy and cheap, but pitting action against inaction feels weak and Robin blinking at an upside-down book later is hard to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Kneading either end of a floating teabag offers a charming dream image, but it only swaps fleeting particle shapes that rarely read as a beard or eyebrow procedurally from atop the bag at cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:52:37.293Z",
+  "digest": "f7d03a8430cd14d4aa0d1363f5bdef1bb74fe985c7d29d2c5669fcfcc8e6f240",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "The cat-in-a-newspaper tent is an iconic, try-twice payoff with clear timing. The biggest risk is procedural paper folding that reads well yet stays cheap at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "The label logic is clear, and the empty box settling over the cat is a strong reward that is cheap to prototype. The risk is that the conveyor's choice of delivery may feel arbitrary instead of earned."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Steering Robin's gaze with a tail twitch is a subtle, believable choice. The risk is that a fly walking on a reflection is too small to read at cat height and costly to render."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Giant rainbow stripes on a gray coat are a distinctive dream image. The risk is that refracted-light effects strain the 60 fps budget, and the crooked band may read as noise."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The two labels give two clear machine outcomes, and peering out of a sideways box is charming. The risk is spatial confusion about whether the cat is in the box while it swats the stamp."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A machine that reads a hidden cat as BULKY fits the Depot well. The risk is that the paw-to-FLAT link is unclear, and pressing paper around the cat can read as squashing."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Loafing while a devoted cork follows is sweet. The risk is that tipping toward the handle has no clear payoff, so the two moods feel uneven."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Fur on the sticky side is believable household mischief. The risk is that both outcomes are small, look alike and are hard to read from the floor."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The smug soap boat is a funny image. The risk is that a springy physics push and a drifting bar feel like mild toys, not a meaningful choice, so the hook needs a rethink."
+    }
+  ]
+}

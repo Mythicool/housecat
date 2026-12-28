@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag of Broccoli",
+    "pitch": "You crawl into a paper grocery bag and push it toward Robin, who sees the broccoli stalks poking out and sets the bag by the fridge. If you poke your head out instead, Robin puts the broccoli away and offers you the empty bag."
+  },
+  {
+    "id": "H2",
+    "title": "The Tissue Understudy",
+    "pitch": "You tug a tissue from the box while Robin folds laundry, revealing a toy mouse tucked underneath. Keep pulling and the mouse rides a tissue onto the floor; swat the tissue back instead, and Robin folds the mouse into a tiny towel."
+  },
+  {
+    "id": "H3",
+    "title": "Coaster Inspection",
+    "pitch": "You slide a cork coaster off the coffee table, uncovering the tiny paper fish Robin drew beneath it. Bat the coaster back and the fish disappears; leave it on the floor and Robin adds a second fish beside the first."
+  },
+  {
+    "id": "U1",
+    "title": "Noon in Your Paws",
+    "pitch": "You jump onto a floating pocket sundial and tilt its face toward a drifting marble sun. A giant shadow cat appears on the dial; tilt it the other way and the shadow shrinks until it fits neatly under your paw."
+  },
+  {
+    "id": "U2",
+    "title": "The Chalk Exit",
+    "pitch": "You swat a giant chalk drawing of a door on a floating blackboard. The drawn door swings outward and a chalk doormat slides into space; scratch the drawn handle instead and the door opens inward, revealing a ridiculously small chalk cupboard."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Glove's Secret",
+    "pitch": "You squeeze into the thumb of a giant floating glove and make its other fingers curl around a lost marble. Jump onto the palm instead and the glove opens flat, sending the marble drifting away while its fingers wave after it."
+  },
+  {
+    "id": "D1",
+    "title": "Wrapped for a Spin",
+    "pitch": "You step onto a stretch wrap turntable labeled KEEP TOGETHER, and the machine loosely wraps you beside an empty carton. Leap off before the next turn and it wraps the carton alone, leaving two pointed, cat ear folds at the top."
+  },
+  {
+    "id": "D2",
+    "title": "The Map's Missing Corner",
+    "pitch": "You paw down a curled corner of the route map, exposing a hidden label marked RETURN TO SENDER. The conveyor reverses a cushion toward you; leave the corner curled and it carries the cushion past, with a cardboard box perched on top."
+  },
+  {
+    "id": "D3",
+    "title": "The Hat Rack Dispatch",
+    "pitch": "You jump onto a wheeled hat rack labeled HANG HERE, and a machine clips your loose blanket to a hook above you. Knock the label face down first and the rack rolls off with the blanket trailing behind like a royal train."
+  }
+]

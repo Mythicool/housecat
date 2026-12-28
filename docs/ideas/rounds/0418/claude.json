@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:34:29.611Z",
+  "digest": "1573155abdca0902319f8c3280bead5bb05d4093ee7f0bcf3c03e4a7f8407f0e",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Both outcomes are floor-level and funny, and the mismatched slipper and sock is a joke you replay. Risk: timing the pounce against Robin sitting down needs clear audio and animation cues."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Curling up and being cradled by a sleepy giant hand is cozy and distinctive. Risk: the procedural mitten must deform convincingly, or the thumbs-up reads as a glitch."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A cat loaf obeying FRAGILE with ears poking out of a padded dome is an instant, shareable joke. Risk: the step-off branch cushions an empty platform and feels like no reward."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Rolling belly-up to satisfy FACE UP is clever label logic and very cheap to build. Risk: a forehead sticker versus a belly sticker may feel too similar to try twice."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Cats and light patches are a natural match, and Robin's search adds play. Risk: cause and effect between the swat, the mirror angle and Robin's reaction may be hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A dishcloth carried off inside a cup is believable mischief. Risk: the counter-height payoff and Robin's second inspection are hard to read from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Digging decides how the boat rises, and the empty captain's seat adds a gentle mood. Risk: the two outcomes look alike, so the choice feels cosmetic."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Orbiting a giant wind-up mouse is dreamy and the tail loop invites a float-through. Risk: drift physics are costly to tune, and a tight spiral is a weak alternative payoff."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A barrier that politely waits for your tail is a sweet idea. Risk: the difference between lifting for you and lifting behind you is subtle and almost invisible in play."
+    }
+  ]
+}

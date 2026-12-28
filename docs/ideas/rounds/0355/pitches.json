@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Moving Sun",
+    "pitch": "You loaf in the sun patch until Robin quietly shifts your blanket to follow it. Stay put and Robin keeps inching the blanket along, even after you leave; jump away early and the blanket stays crooked across the floor."
+  },
+  {
+    "id": "H2",
+    "title": "A Pocket of Winter",
+    "pitch": "You swat fresh snow off Robin’s hanging coat, choosing the sleeve or the pocket. The sleeve drops a little snowfall onto Robin’s slippers; the pocket tips a neat white mound into the empty umbrella stand."
+  },
+  {
+    "id": "H3",
+    "title": "The Biscuit Jar Audience",
+    "pitch": "You tap the loose lid of a biscuit jar while Robin makes tea. Tap twice and Robin copies you on the counter, starting a ridiculous duet; walk away after one tap and Robin answers a silent jar."
+  },
+  {
+    "id": "U1",
+    "title": "Stampede in Slow Motion",
+    "pitch": "You jump onto a giant rubber stamp as it bounces above a broad sheet. Lean toward the pad and it leaves a huge spiral; jump off before it lands and the stamp prints a tiny corner of its own handle."
+  },
+  {
+    "id": "U2",
+    "title": "Needle With Opinions",
+    "pitch": "You swat a loose compass needle drifting beside a giant compass face. Send it toward the painted north and it settles politely; send it sideways and it points stubbornly at your tail as you float around it."
+  },
+  {
+    "id": "U3",
+    "title": "The Folded Paper Horizon",
+    "pitch": "You push a giant folded paper fan across a sloping tabletop, steering it with either paw. It leaves two broad, distinct dust trails visible from cat height: one straight, one wobbly. Push the other side and their positions swap."
+  },
+  {
+    "id": "D1",
+    "title": "Draft Handling",
+    "pitch": "You meow beneath an air curtain marked KEEP FLAT, and the warehouse sends a gentle gust over your fur. Crouch and your fur stands in a ridge; leap through and the gust flips your dangling parcel tag over your eyes."
+  },
+  {
+    "id": "D2",
+    "title": "Pallet Manners",
+    "pitch": "You hide under one of two empty pallets while a scanner reads their labels. Choose STACK and the machine places the other pallet neatly on top; choose DISPLAY and it props your pallet up, revealing you like a tiny shop window."
+  },
+  {
+    "id": "D3",
+    "title": "The Repeating Beeper",
+    "pitch": "You swat a dangling parcel tag against a label reader. One tap teaches the reader to beep once whenever you pass; two taps teach it a double beep, which it proudly repeats for every passing empty crate."
+  }
+]

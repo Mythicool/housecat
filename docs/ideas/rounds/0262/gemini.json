@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:52:05.013Z",
+  "digest": "be5f12c1ac8d9dac77985e4cb14319e5cb55b06f887e38d33fffad3bc667a991",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Landing position drives a giant button-wall silhouette or a dark tumbling ride using cheap procedural parts, though keeping the tumbling camera readable and switch zone clear is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Tactile tape-measure mischief turns drag-to-cover or snap-release into punchy Robin comedy with cheap ribbon physics, though framing her empty-floor reaction cleanly from cat height is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning the cat-in-a-box urge into a tissue bonnet or a growing box army delivers huge Depot comedy, though making procedural tissue read cleanly and capping box spawns at 60 fps is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Dangling tags turn a hand truck into a regal ride or a paws-up lounge with cheap rigid-body comedy, though making both tags reachable at cat height and giving the ride lasting payoff is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Meowing inside a giant rotating whistle creates a charming audio-driven choice between a chaser pea and a quiet companion, though tight tunnel camera framing and a passive silent branch are the main risks."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A literal returns counter measuring or mirror-inspecting a mislabeled cat nails Depot humor, though text-reliant labels, static payoffs, and 60 fps mirror cost are the main risks."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Ambushing Robin from a laundry basket or riding a sliding towel stack is cute mischief, though inside-basket camera occlusion and fussy procedural cloth and towel-stack physics are the main risks."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Pushing out a slipper so Robin thanks a footstool is a sweet punchline, though hiding under a dust cover blocks Robin at cat height and makes selling her thanks without dialogue very risky."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a floating shutter for a feather mustache or a nose tickle is a whimsical gag, though a passive do-nothing branch and subtle feather payoff feel weak for the procedural iris and particle fuss."
+    }
+  ]
+}

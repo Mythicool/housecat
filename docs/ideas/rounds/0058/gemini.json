@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:52:28.896Z",
+  "digest": "103a7327753fc629572a5e7dc989ac179654a158d47460fb9ed44fdc9eaad5ab",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Angling a floor mirror under the door gives two playful Robin misdirections right at cat height, though faking clear procedural reflections and sightlines cheaply at 60 fps is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing to hijack a scale's tare yields two hilarious stamp gags in a cheap prototype, though zeroing on the cat logically reads negative rather than heavy and demands floor-level display clarity."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Winding a giant lost mouse to either ride its tail loop or loose it onto the ceiling nails the under-sofa vibe cheaply, but the tow can feel passive and the ceiling march risks leaving a cat-height view."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Riding a giant floating hairbrush to comb clouds into stripes or a goofy cowlick is delightfully original, but procedural cloud deformation is hard to sell at 60 fps and read from inside giant bristles."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Jumping onto a silicone trivet for brief belly armor or batting it rolling on edge is cheap, floor-level cat slapstick, but it risks feeling like a one-joke prop gag once the rolled trivet just flops flat."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Excavating a buried toy sailboat to either tip-glide aboard or launch it unmanned has charming slapstick, but deformable sand and a cat-shaped trench are costly at 60 fps, hard to read low, and feel beachy."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting a printer strip so it flicks paper mustaches onto passing boxes is a cheap, readable sight gag, but leaving the strip alone is an unfunny non-choice and mimicry blurs the Depot's literal-label rule."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Pausing on a weighbridge so its polite gate later holds up traffic for a dangling ribbon has dry bureaucratic charm, but dashing across offers no funny payoff and gate learning is hard to read without text."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting a dish-rack spoon into a wobbling call-and-response orchestra with Robin suits procedural audio nicely, but staying loafed is a dead non-choice and a counter-height rack fights cat-level readability."
+    }
+  ]
+}

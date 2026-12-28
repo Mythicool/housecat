@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:45:43.024Z",
+  "digest": "805748d06f5c8766e61abb6f18a6e5c04230e8f853acb5d82f1793511d897a33",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: pull for a number parade or let go for a cozy numbered nest, and both outcomes invite a retry. Risk: a long coiling tape needs stable rope physics that fits the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the cat obeys the label and gets a box, or defies it and slides into the box, which is a clear cat fantasy. Risk: players may not see that swatting the label changes what the tray does."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a giant teabag as a silly hat is a strong, readable payoff in low gravity. Risk: the release branch is vague, so the bag overtaking the cat may read as nothing happening."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: riding a slow pallet jack to its parking square is calm and cheap to build. Risk: an empty jack that moves breaks its own MOVE WHEN LOADED label and the Depot rule."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the ambush from beside the tub is a believable cat moment with a reaction from Robin. Risk: Robin pulling the plug of an empty tub feels staged, and the plug is hard to read from the floor."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: waiting silently, then springing out beside a parcel, rewards patience. Risk: a meow opening an OPEN ON ARRIVAL door is unclear logic, and the empty bay is a weak result."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: eat the crumb or use it as bait is a real choice. Risk: crumbs are tiny at cat height, and Robin following a trail to their own foot is a confusing payoff."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a wobbling tomato pincushion and an ambush on its leaf are cute. Risk: Robin sets upright a cushion that never fell, and a sewing table suggests pins, which clashes with the no-harm rule."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a giant staring pigeon eye on a jigsaw piece is a striking dream image. Risk: a slow flip and a static stare give little agency or reason to replay, and the eye may feel unsettling."
+    }
+  ]
+}

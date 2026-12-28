@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:28:25.135Z",
+  "digest": "d446f5f84906e34fc965030398e9bdd7b5a0c83deb6d22b81fd50b856e7cd9d4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A real cat temptation with two lovely outcomes: the tape snaps home, or the cat rides the tip. Risk: the thin tape and tip may be hard to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Labels steer a cart cleanly, and a cat rolling past on its back is funny. Risk: the night camera has no clear payoff, so LAY FLAT may feel like an empty joke."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A timed jump through a giant shutter feels dreamlike, and both outcomes are cute. Risk: closing blades near the cat can look dangerous, which works against the no-harm tone."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A label stuck on fur makes the cat the parcel, a strong fit for the Depot. Risk: RETURN TO SENDER loops back with little payoff, so the choice feels lopsided."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A sock landing on the cat's head is a great gag. Risk: upright trousers stretch believability, and cloth motion may strain the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Choosing to reveal or drift past a giant dust bunny is a nice mood choice. Risk: the dark path is passive and hard to read, and dynamic light costs frames."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Cheap rigid-body physics with a believable setup and a gentle helpful outcome. Risk: the protest-sign pivot is fiddly to tune and too subtle to read."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Inverted teabag physics is whimsical and cheap to build. Risk: the reversed cause and effect confuses players, and neither outcome rewards the cat much."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Offering a cubby to the cat's shadow is a charming idea. Risk: hiding from a scanner implies getting caught, and the shadow payoff is hard to see or stage."
+    }
+  ]
+}

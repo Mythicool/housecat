@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:34:24.053Z",
+  "digest": "25c587b81c1ee05a12b1446d7f818e19837c132e1f632284a6a2470728701013",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hiding the peanut makes the COPY chute pile peanuts into a lopsided tower, a funny literal reading of a label that you can see at cat height. Risk: players may not see why hiding the peanut causes repeats."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin proudly catches a puddle, a believable and warm payoff that rewards waiting. Risk: the melt takes time, so the payoff comes late, and Robin's fetch path costs effort."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin learns over time to greet the door handle, a funny habit the cat creates. Risk: the best moment happens when the cat is away, so players may miss it unless it is staged."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The domino face sets the weather: a blank face clears the cloud and the spots make rain dots. It is a clever, distinctive dream rule. Risk: players must decode the abstract mapping before the second try feels intended."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin shuffling around in socks to bargain for the slippers is charming household comedy. Risk: animating Robin carrying the cat and the slipper is costly for a cheap prototype."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The BOW label has two meanings, a tied ribbon or a polite bow, and the spool learns to greet you. Risk: the pun may not read, and the strapping animation costs more than the idea gives back."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Winding a ribbon into a curl or a fringe gives a playful visual result. Risk: ribbon physics is expensive, and the result is only cosmetic, so a second try adds little."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The shutter acts as an eyelid in an exaggerated morning stretch, which gives a cute lamp a personality. Risk: it is a plain on/off toggle with little reason to try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Button holes become eyes for a cushion, a gentle trick of seeing faces in objects. Risk: the stare versus cross-eyed difference is too subtle to read from cat height."
+    }
+  ]
+}

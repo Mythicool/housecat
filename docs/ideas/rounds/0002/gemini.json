@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T12:14:33.598Z",
+  "digest": "30afd16b9b0691e82924c35944c9a893067ce208ecae5fa9f4afd053c86296f0",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Turning a movable mat into a cat-stamped target makes obedient movers both a cheap routing puzzle and slapstick keep-away, though teasing the robot risks plateauing into a one-note gag without varied belt layouts."
+    },
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Pinning a dust bunny's shadow to slingshot it into brass bells delivers instant cat-height clarity and tactile musical payoff, though erratic hopping could make aimed shots feel lucky instead of skillful."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Fail-forward doorway peek-a-boo lets you flank Robin or catch them tiptoeing in socks using cheap sightlines, though making procedural peeks readable at cat height without feeling solved is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Kneading two pads into a four-beat plunger loop turns cat biscuits into a cheap rhythm sorter and box-hat trick, though syncing loop timing to belt speed while racing to catch the box may feel finicky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Zipping a giant purse seam creates a strong risk-reward choice between metering coins and racing a bursting bridge, though watching coins hit a scale below while running the top seam splits cat-height sightlines."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Kneading rising dough to herd a flour-puff bubble or bake cat-ear crusts is irresistibly feline, but volume-preserving dough deformation is pricey to make readable over a bowl rim for a mostly two-ending gag."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Nesting an EXPRESS box inside a FRAGILE one to spoof a robot arm fits cats and labels well, but hiding inside two opaque boxes hurts cat-height visibility and makes nested physics handoffs brittle to prototype."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Winding a giant watch to replay pawsteps as moving bumps is an imaginative spatial toy, but the wind-walk-dismount loop reads poorly at cat height and steering marbles or walking a bed with tiny bumps is brittle."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pawing Robin's turning page to flick a bookmark or earn a book tent is an adorable cat moment, but it risks playing like a thin scripted gag whose tent and procedural hands block cat-height sightlines."
+    }
+  ]
+}

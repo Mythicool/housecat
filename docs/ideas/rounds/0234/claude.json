@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:53:24.801Z",
+  "digest": "11abf6c4ce6b0d0ccb0bb9710a660ae3df7d15c745569f4ea6a05922c6026101",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: one swat gives two warm Robin reactions, a kneel or a tiny clip audience. Risk: the clip is small, so it may be hard to read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: Robin copies the height of your paw patch, so the cat sets the scene. Risk: fog-wipe painting must look cheap but convincing, and the result may feel thin on a second try."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a cord tail that follows you is instant comedy, and the label flip is clear. Risk: a trailing rope simulation may break the 60 fps budget or tangle badly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a machine that cheerfully approves or solemnly rejects empty trays is funny and on theme. Risk: the trays are empty, so the change may look like animation only."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: drawing shapes in floating crumbs is a direct, expressive toy. Risk: recognising a line or circle from cat scratches is unreliable, and many particles cost frame time."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: fluffy lint trousers are a strong comic image. Risk: a soft lint cloud that parts and follows is costly to render and hard to read from the slide choice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a whisk that blooms or carries you sideways is a charming dream image. Risk: a low-gravity landing spot is hard to control, so the result may feel random."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: Robin copying your mat fold is sweet household mimicry. Risk: the result appears the next morning, so cause and effect is weak and slow to test."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Hook: windows on boxes show the label rule clearly. Risk: a window versus a flap is a weak, low-delight difference with little reason to try both."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Floorboard Pianist",
+    "pitch": "You step on the squeaky floorboard while Robin folds laundry. Press it once and Robin freezes mid-fold, peering at you; keep shifting your paws and Robin starts matching each squeak with an increasingly ridiculous stretch."
+  },
+  {
+    "id": "H2",
+    "title": "Bath Plug Bellhop",
+    "pitch": "You hook the bathtub plug by its chain and pull it onto the rim. Leave it there and Robin returns it with a puzzled glance; drop it back into the empty tub and Robin peers over the edge to find you inspecting your handiwork."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Glove Guest",
+    "pitch": "You grab an oven glove dangling from a kitchen chair. Pull it onto the floor and Robin tries to retrieve it while you sit on the fingers; drag it beneath the table instead and Robin's searching hand emerges wearing it."
+  },
+  {
+    "id": "U1",
+    "title": "Spyglass Seesaw",
+    "pitch": "You jump onto a giant telescoping spyglass balanced across a low floating crate. Land near the wide end and it dips toward a drifting hat; land near the narrow end and it rises, giving the hat an enormous, startled-looking lens."
+  },
+  {
+    "id": "U2",
+    "title": "The Unspooling Comet",
+    "pitch": "You swat the loose end of a giant coiled measuring tape. Push gently and the tape uncurls into a floating slide you can ride; give it a harder bat and it loops back around the coil, framing you like a very smug portrait."
+  },
+  {
+    "id": "U3",
+    "title": "Teacup Moonwalk",
+    "pitch": "You leap into a giant floating teacup and shift your weight. Lean toward its handle and the cup slowly glides past a hanging spoon; lean away and it turns in place until the spoon gives you a hugely distorted face."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow With Ambitions",
+    "pitch": "You swat a direction arrow on a low conveyor sign. Point it left and a belt carries you through a curtain of dangling packing slips; point it right and another belt delivers you beneath a scanner that projects a giant parcel outline around you."
+  },
+  {
+    "id": "D2",
+    "title": "Tray for a Very Important Parcel",
+    "pitch": "You jump onto either side of a tilting sorting tray marked with two destination labels. One side slides you into a nest of crinkly paper; the other tips you onto a padded platform where a machine gently presents you with a bow."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Window",
+    "pitch": "You poke your paw through one of two address windows in a low sorting booth. The label reader treats whichever paw appears as the destination: one window summons a tiny parcel cart, while the other brings a cushion on a conveyor."
+  }
+]

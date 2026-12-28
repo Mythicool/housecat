@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Scarf in the Spotlight",
+    "pitch": "You grab one end of Robin’s wool scarf and pull it off a chair. Tug gently and it drapes over Robin’s slippers like a tiny red carpet; yank harder and both slippers slide together, making Robin shuffle after you."
+  },
+  {
+    "id": "H2",
+    "title": "The Bag That Applauds",
+    "pitch": "You jump into an empty paper grocery bag while Robin puts groceries away. Stay inside and the bag slowly tips over with a triumphant crinkle; jump straight back out and it springs upright, startling Robin into applauding your entrance."
+  },
+  {
+    "id": "H3",
+    "title": "The Mitten's Two Faces",
+    "pitch": "You swat Robin’s oven mitt across the kitchen floor. Hit the cuff and it spins with its thumb waving at Robin; hit the thumb and it flips palm up, inviting you to plant a paw in its oversized hand."
+  },
+  {
+    "id": "U1",
+    "title": "A Flake With Opinions",
+    "pitch": "You land on a giant paper snowflake drifting above a lost teacup. Crouch near its center and it settles neatly over the cup; walk to a point and it tilts, sending you and the teacup gliding apart like offended dancers."
+  },
+  {
+    "id": "U2",
+    "title": "Afternoon Takes a Detour",
+    "pitch": "You jump onto a giant pocket sundial floating beside a key. Land on its rim and the dial turns, sweeping its shadow across the key like a pointing finger; land on its lid and the shadow folds in half instead."
+  },
+  {
+    "id": "U3",
+    "title": "A Case of Gentle Nonsense",
+    "pitch": "You paw open a giant lost eyeglass case drifting beside a sleeping cloud. Push the lid wide and the cloud billows inside, making a fluffy spectacle case; nudge it halfway and the cloud squeezes through, emerging as two round puffs."
+  },
+  {
+    "id": "D1",
+    "title": "Locker Room Service",
+    "pitch": "You meow at a parcel locker labeled DELIVER TO OCCUPANT, then choose an open compartment. Hide inside and its door presents a pillow on a tray; sit outside and the locker extends the same tray to you through the neighboring door."
+  },
+  {
+    "id": "D2",
+    "title": "The Rotating Reception",
+    "pitch": "You step onto a stretch wrap turntable beside a parcel labeled FACE FORWARD. Stay on it and the machine gently turns you toward the loading dock; jump off early and it presents your abandoned toy mouse instead, as though nothing went wrong."
+  },
+  {
+    "id": "D3",
+    "title": "Express Lane for a Whisker",
+    "pitch": "You swat a loose ROUTE TO DESK label onto a rolling warehouse step stool. Ride the stool and it carries you to the night clerk’s desk; leave it empty and it arrives alone, prompting the clerk to politely offer it a seat."
+  }
+]

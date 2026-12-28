@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:46:06.079Z",
+  "digest": "63fdb2710beff9e4873319eda02fa48a13968a64be7a00d6e52167ea33695cb0",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A loaf turned into a CAT-SHAPED label is a charming, cheap and very Depot gag; risk: printed text must stay legible at cat height, and the payoff may fade after one look."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin hunting with one socked foot raised is believable, funny and readable at floor level; risk: the morning-habit payoff needs a multi-day loop and Robin search animation."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin learning to lay crooked treat trails is a warm mimicry hook; risk: crumbs are tiny to read, and the payoff comes late, so the choice may feel invisible at first."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A machine that copies your weight to every parcel shows label logic and a visible pile-up; risk: stacked cushions and tilting parcels can strain physics and the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Cloud versus grinning fish is a clear, repeatable choice with a big visual reveal; risk: flipping a piece may need a new cat action and can feel like a jigsaw puzzle."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin copying the hung plug is a sweet mimicry beat; risk: both outcomes are subtle, and a filling tub near a cat can read as a threat, not as mischief."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A rising striped tower or a slow giant eyebrow is cheap procedural spectacle; risk: neither outcome changes anything later, so a second try gives little reason to choose."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Smile and frown faces that follow you add whimsy; risk: the choice feels arbitrary, and the frown can read as a mild penalty in a game with no failure."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A literal threshold delivery fits the label-obeying theme; risk: a small mat is a weak payoff, and the inside-versus-outside difference is hard to see from cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:50:11.636Z",
+  "digest": "8e44dfe959dde362361db0e08f933c411f5d53e3b6345523181ad668ae39614e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: one grab gives a find or a comic zip-back while Robin searches the rug. Risk: tape drag physics and Robin's search must stay crisp and cheap at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: a giant whisker shadow is a funny, distinctive payoff next to the feather reveal. Risk: dynamic shadow cost, and aiming a big flashlight with only cat actions."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: spelling CAT above your own head is a charming, readable surprise. Risk: precise sideways pushes on a vertical door, and keeping letters legible at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: labeling yourself turns the cat into a parcel, which shows the Depot rule clearly. Risk: being carried feels passive, and the cubby peek needs a concrete payoff."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a squeaky duck sorted by your label is a cheap, toy-like loop. Risk: the cat only watches, and repeat HOLD swats may feel thin after the first squeak."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a waving shirt sleeve is a sweet small gag. Risk: the two outcomes read as subtle, and cloth animation strains a tight frame budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a button spinning around the cat like a planet is a striking image. Risk: two buttonholes are hard to tell apart, and the thread routes may confuse the player."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: giant shutter blades are a strong visual set piece. Risk: blades closing near the cat can read as danger, which works against the no-harm tone."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: the label changes your perch, so the Depot rule is clear. Risk: upright versus flat gives weak, similar payoffs that few players would try twice."
+    }
+  ]
+}

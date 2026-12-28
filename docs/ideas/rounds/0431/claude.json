@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:59:50.017Z",
+  "digest": "033f3ff946bb164c12bf8557c4d866f4a4e2d5beb26ace78181e1aadfac0fca9",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hiding under paper to fool a label reader is a clever, distinctive use of the Depot rule. Risk: the label on top must read clearly at cat height, and the outbound flap needs a visible destination."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Bunching the mat versus loafing to get a gentle ride is believable, readable at floor level and cheap to build. Risk: Robin's step-over and slide animations carry the whole joke and must land."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Crouching and staring at a strolling fly beside Robin is a warm shared moment. Risk: the fly is a tiny target, and the cloth chase must stay playful so it never implies swatting it dead."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Parking yourself in a giant teacup is a strong payoff, and two edges give a clear choice. Risk: the push direction may feel fiddly unless the glide path is shown or snapped."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Steering a rainbow that a baffled moth follows is a lovely inversion of the laser pointer. Risk: the paw-rainbow option is a weaker payoff, and light effects may strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A paper throne rising around the cat is charming. Risk: the newspaper sits at Robin's lap or hand height, so timing the fold window is hard to read from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A whisk returning with a bread slice is whimsical. Risk: grabbing and riding a wire may need a new action, and the loop ride gives the player little to do."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Riding a DELIVER platform to soft mailbags is cozy and cheap. Risk: the swat option leads to nothing happening, so the choice feels like a wrong answer rather than a second delight."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Nudging a RETURN label to ride home fits the Depot rule. Risk: being presented to the ceiling is an unclear payoff, and the two outcomes are not readable or desirable enough."
+    }
+  ]
+}

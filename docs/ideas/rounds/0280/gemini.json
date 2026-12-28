@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:38:24.414Z",
+  "digest": "be9697588e718e6be175a6195af10be0cddbf3ed58d238f801efc72a15f321a7",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Riding a giant floating zipper up into a crooked grin or down to spill trapped lint is an iconic, cheap procedural toy, though keeping midair drift controls fluid and the grin readable up close is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Batting a slippery ice cube toward Robin's sock or under a chair delivers instant floor-level slapstick on a tiny physics budget, but losing the cube under furniture risks clunky resets that stall replay momentum."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tugging a DAY or NIGHT label to cast an enormous cat shadow across the bay door is dramatic and cheap to render, though it risks feeling like a plain light switch unless the shadow reacts playfully to movement."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Leaping into a broken drifting hourglass for giant floating sand or onto its rim for a portrait frame nails dreamy scale, though low-gravity rim-vs-interior landing precision and glass overdraw could get fussy."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting a gate label between FLAT and UPRIGHT so a pusher flips your empty box nails Depot label logic with clear floor-mat framing, but novelty may fade after two tries unless the box becomes playable in both stances."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Rubbing a hanging shirt gently onto Robin's trousers or harder onto a laundry basket is charmingly catlike, but believable procedural shirt draping at 60 fps and distinguishing rub intensity are expensive, fragile hurdles."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Slapping a suction cup on a parcel's top or side for machines to showcase is a playful prank, but why the side triggers a turning arm muddies Depot label logic and aiming on a moving belt is finicky."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Kneading a bathroom towel's middle to nest or its edge to expose the care label is cozy and clear at cat height, yet the quiet, Robin-free payoff lacks replay pull and soft procedural folding easily looks stiff."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a floating giant domino so its dots turn like staring eyes has surreal charm and a cheap prototype, but it reduces to a one-note back-and-forth flip whose ceiling-and-wall payoff reads poorly at cat height."
+    }
+  ]
+}

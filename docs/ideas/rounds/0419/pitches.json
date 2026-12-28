@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Rolling Pin Roadblock",
+    "pitch": "You nose a rolling pin across the kitchen floor, choosing whether to stop it against Robin's slipper or let it reach the cupboard. At the slipper, Robin rolls it gently back; at the cupboard, a forgotten recipe card flutters down."
+  },
+  {
+    "id": "H2",
+    "title": "The Measuring Tail",
+    "pitch": "You swat the loose end of Robin's tape measure while it lies on the rug. Pin it and Robin marks your impressive length with two socks; let it slide away and the socks become a crooked little finish line."
+  },
+  {
+    "id": "H3",
+    "title": "The Blanket's Small Tenant",
+    "pitch": "You burrow beneath Robin's folded blanket or loaf on top while Robin reads. Underneath, your moving lump slowly earns a gentle pat; on top, Robin tucks one corner around you, leaving your face looking unusually official."
+  },
+  {
+    "id": "U1",
+    "title": "Weather in Your Wake",
+    "pitch": "You leap onto an enormous snow globe and choose to land near its stopper or its rounded crown. The stopper tips it, sending glittering flakes drifting upward inside; the crown sends you floating away with your reflection wearing a snowy wig."
+  },
+  {
+    "id": "U2",
+    "title": "A Beam With Two Shores",
+    "pitch": "You swat the switch of a flat flashlight on a giant tabletop, then jump into its beam or stay beside it. In the beam, your shadow floats across the wall like a vast cat; beside it, only your twitching ears appear."
+  },
+  {
+    "id": "U3",
+    "title": "The Thimble's Tiny Orbit",
+    "pitch": "You push a gigantic thimble from its resting place and choose to ride inside or cling to its rim. Inside, you tumble slowly past its circular opening; on the rim, you orbit the room like an unusually furry clock hand."
+  },
+  {
+    "id": "D1",
+    "title": "Please Keep Your Paws Inside",
+    "pitch": "You jump onto a parked pallet jack and swat either of two dangling labels: HOLD or MOVE. HOLD makes its forks settle around you like a chair; MOVE sends you slowly past a row of machines that all turn to watch."
+  },
+  {
+    "id": "D2",
+    "title": "Refund for One Cat",
+    "pitch": "You hop onto the returns counter and sit on either the KEEP or RETURN label. KEEP makes a machine tuck a neat paper collar around you; RETURN sends the collar sliding back across the counter, where it lands around a stapler."
+  },
+  {
+    "id": "D3",
+    "title": "The Carton's Bedtime",
+    "pitch": "You paw a SLEEP label onto a small empty carton, then choose whether to hide inside or sit beside it. After a pause, the sealing machine folds its flaps into a roof over you or a tiny peaked hat for itself."
+  }
+]

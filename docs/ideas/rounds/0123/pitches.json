@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Ice Cube Escape Committee",
+    "pitch": "You hook an ice cube from the tray and bat it across the kitchen floor. Send it toward Robin and they scramble after it with a tea towel; leave it beside the tray and they fetch the whole tray instead."
+  },
+  {
+    "id": "H2",
+    "title": "A Handle Full of Cat",
+    "pitch": "You jump and hang from the bedroom door handle. Hold on and the door swings open, revealing Robin mid-sock; let go quickly and it closes again, leaving Robin's bewildered face peeking through the narrowing gap."
+  },
+  {
+    "id": "H3",
+    "title": "The Missing Slipper's Alibi",
+    "pitch": "You crawl into Robin's empty slipper and push along the hallway with your hind paws. Steer toward Robin and they try to put it on; steer under the table and they search the room wearing its lonely partner."
+  },
+  {
+    "id": "U1",
+    "title": "The Dot You Can Ride",
+    "pitch": "You leap onto a giant domino floating beside a lost glove. Land on the dotted end and it tips you gently into a glove finger; land on the blank end and it carries you to the thumb, which waves as you arrive."
+  },
+  {
+    "id": "U2",
+    "title": "A Breeze With Two Directions",
+    "pitch": "You swat one blade of a giant paper windmill while drifting beside it. Hit upward and its slow turn fans you into an oversized bonnet; hit downward and you drift into a boot, where the laces bob like surprised worms."
+  },
+  {
+    "id": "U3",
+    "title": "The Thimble's Bigger Cousin",
+    "pitch": "You climb into a giant floating egg cup and paddle its rim with your paws. Paddle toward the saucer and you arrive upright for a tiny bow; paddle toward the pillow and the cup tips, depositing you like breakfast."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Disco",
+    "pitch": "You jump against the loading bay light's dangling pull cord. Tug once and the label reader spots your RETURN label, sending your box toward the door; tug twice and it spots KEEP UPRIGHT, making a robot carefully stand your box on end."
+  },
+  {
+    "id": "D2",
+    "title": "A Particularly Fluffy Shipment",
+    "pitch": "You dive into a box of packing peanuts and emerge wearing a static-clung coat. Walk under the label reader fluffy and its BULKY label sends you through wide doors; shake first and its SLIM label sends you through a cat-sized hatch."
+  },
+  {
+    "id": "D3",
+    "title": "The Box That Goes Moo",
+    "pitch": "You swat a loose shipping label onto a cow-shaped tape dispenser. Place FEED on its side and a machine offers it an empty bowl; place PARK instead and a forklift tucks the dispenser neatly between two much larger machines."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:09:13.483Z",
+  "digest": "1102f5ed223a1a3b69a5a4ffc926aa21ee5b08c1b0fb8918c14b73a07050731c",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A meow turned into a chute's repeating echo, or a silent mouthing chute, is funny and readable through label logic; risk is the echo grating on players once many boxes pass."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Curl or stretch maps cat poses onto a portrait or a soft pour, so both outcomes are clear and cozy; risk is the feather cloud straining the 60 fps particle budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin's sock-puppet mimicry versus a warm laundry stack gives two lovely payoffs; risk is the puppet nod reading as random rather than as Robin's reply to the swat."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A loafing cat stamped as a cat-shaped barcode is a strong, shareable hook; risk is that the swat branch only gives plain stripes, so few players will choose it twice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A bottle-cap beard or crown on a giant magnet is striking and has a clear left-or-right choice; risk is a weak reason to float beneath it and the cost of simulating many caps."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin copying the dishcloth drag fits household mischief, and the cork chase adds play; risk is that timing the drop feels fiddly and the cork result reads as a small change."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The FLAT or FOLD label swap is cheap and readable at cat height; risk is that a bent plate is a mild payoff that lacks the surprise of the other Depot ideas."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Peeking ears that earn a pretend drink are charming; risk is that an imaginary flower crown is hard to show clearly, so the second branch may read as nothing happening."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant bewildered cat face above the player is a memorable image; risk is murky lid physics, because hinge versus rim and the reflection are hard to read at cat height."
+    }
+  ]
+}

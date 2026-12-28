@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:27:06.780Z",
+  "digest": "ea8af10da7e05d2507e5770d59ef9f9dd7192e8cb0337f058e05ca454c65641a",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Floor-level ice batting for Robin's towel chase versus a wobbly-eared puddle reflection delivers peak cat comedy cheaply, though the melting wait risks sluggish pacing if not briskly telegraphed."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a waving sleeve that escalates into a shirt twist versus freezing so Robin waves back is prime domestic comedy, but staging Robin's wave clearly from cat height without heavy cloth rigs is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Letting a literal depot machine mistake your cat for cargo and fit a back handle is a hilarious, cheap payoff, but how staying under the suction cup puts a scannable label on your back needs clearer causality."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Turning a giant hourglass's sand into either a spinning halo or an absurdly tall wig is a delightful, readable visual gag, though making procedural grains stack cleanly at 60 fps without looking blobby is a real risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Redirecting a bay spotlight and polite parcel cart with a swatted label is a clean, floor-readable Depot toy, yet text-based markings and an under-rewarded delivery basket branch weaken legibility and replay."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Squeezing a rude air puff from a padded envelope versus loafing for a chin pillow is tactile and cheap, but both outcomes feel like brief one-off vignettes and Robin's hand placement risks awkward clipping."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tipping a giant teacup into a wobbling silver moon or seeing a round-bottom reflection has dreamy charm, but a cat on the saucer cannot see inside a giant cup and liquid reflections strain a tight 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Raising a tiny cardboard parade canopy over your cat or a tape dispenser is visually sweet and cheap, but nosing a label onto the dispenser to shelter yourself inverts label causality and muddles Depot's core rule."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Spinning a giant floating domino to face its many-eyed dots versus pulling past its blank back is cheap to build, but a blank 'shy wall' is a flat payoff that obscures sightlines and lacks replay pull."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "A Clear Patch for Robin",
+    "pitch": "You rub your cheek against the frosted window, clearing a small patch of condensation. Robin appears on the other side, wearing a ridiculous towel turban. Rub a lower patch instead and you reveal her slippers, pointed in opposite directions."
+  },
+  {
+    "id": "H2",
+    "title": "The Mat's Missing Corner",
+    "pitch": "You paw the bath mat aside and uncover a rubber duck Robin tucked underneath; it squeaks as it pops free. Leave the mat alone and loaf on its corner instead, and Robin steps on the hidden duck herself."
+  },
+  {
+    "id": "H3",
+    "title": "The Humming Fruit Bowl",
+    "pitch": "You swat an orange in the fruit bowl and it rolls aside, revealing Robin's phone humming beneath it. Leave the orange in place and meow instead; Robin searches her pockets while the whole bowl buzzes across the table."
+  },
+  {
+    "id": "U1",
+    "title": "Pink Crumb Constellation",
+    "pitch": "You scratch a giant rubber eraser and kick loose a cloud of pink crumbs that drift upward around your face. Jump off without scratching and the eraser slowly drifts after you, leaving one enormous clean rectangle in the dusty air."
+  },
+  {
+    "id": "U2",
+    "title": "Whisker Observatory",
+    "pitch": "You leap into a giant springy whisk and its wires spread, revealing a tiny painted face on the handle's underside. Stay inside and the wires gently close around you; jump back out and they boing shut around the face instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Teacup's Other Passenger",
+    "pitch": "You hop onto a giant floating teacup's rim and tip it enough to reveal a lost sugar cube inside, wearing a tiny paper crown. Settle on the opposite rim instead and the cube drifts out, crowning your head."
+  },
+  {
+    "id": "D1",
+    "title": "Cordially Redirected",
+    "pitch": "You grab the loose cord on a reel marked HOLD and pull it across a conveyor. The belt freezes with a parcel balanced on edge. Let go instead, and the belt resumes, delivering the parcel neatly over your head like a hat."
+  },
+  {
+    "id": "D2",
+    "title": "The Self-Stamping Inspector",
+    "pitch": "You swat a rubber stamp onto a label marked INSPECT, and a machine raises a mirror to your face. Paw the stamp onto a label marked APPROVED instead, and the machine proudly presents the mirror with its own reflection."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Small Dispatch",
+    "pitch": "You jump onto a dispatch hatch marked OUTGOING and the warehouse gently slides you into a waiting parcel tray. Hide behind the hatch instead, and it sends your abandoned toy mouse down the belt, tucked into its own little tray."
+  }
+]

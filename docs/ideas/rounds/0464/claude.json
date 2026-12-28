@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:02:54.185Z",
+  "digest": "233328cc7d58afe2075822470d8ec6fd75bb35532a84fca655e56b006ce3b3b7",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a label to steer the machine is the Depot premise at its clearest, and the quiff is a funny payoff. Risk: the result is only cosmetic and needs a cheap but readable fur-brush effect."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Ears poking through the cloth like rolls is a perfect cat-height visual gag, cheap to stage. Risk: both outcomes are the same joke, and the waiter drape needs careful Robin animation to read."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A squeaky board versus a silent jump is a believable stealth choice with a clear sound cue. Risk: the empty bowl and the walk-past are subtle payoffs that may not read as reward or mischief."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing an end of the tray turns cat weight into a label choice, and the result is easy to see. Risk: being presented to a wrapping machine can feel close to harm unless it is clearly gentle."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Sticking on PRIORITY and overtaking astonished parcels is a funny label rule. Risk: the slow-belt choice has little payoff, so the second attempt feels like the worse branch."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A lint halo gathering on a flying spool is a charming Under image. Risk: the choice is weak, and drifting cleanly offers no reason to try the quieter option."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Recoil from a spyglass sending the cat into a giant hat is a playful idea. Risk: floating telescopes and push-back physics are hard to read at cat height and costly to tune."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A plug clattering to bring Robin over has noisy charm. Risk: a plug rolling from an empty tub is implausible, and the quiet squeak option is a flat alternative."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a measuring tape spiral is a distinctive giant-object ride. Risk: spiral motion is hard to read and may cause nausea, and the inward and outward results feel too alike."
+    }
+  ]
+}

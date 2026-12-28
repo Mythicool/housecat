@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:28:33.447Z",
+  "digest": "b3be4890c5dd1c45059a49acc7003e0ef15fba5b855d6e886ede1f1be7ba8f01",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Cats loafing in suitcases is instantly true, and the hidden-versus-tail reveal reads well at cat height. Risk: the lid must flop softly so it never looks like it traps or hurts the cat."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting peanuts out as ballast is a clear, physical choice that shows Depot label logic. Risk: players must see the carton height change before they reach the shelf, or the outcome feels random."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Moving along a blade to change torque is a fresh, readable lever toy in a dreamy setting. Risk: the tuning between too slow and too fast, plus the cat tipping off the blade in a way that feels like failure."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The umbrella as a slow boat, or the marble left in the seat, is a lovely image with a real trade-off. Risk: the hanging-and-pulling motion is hard to read in space and may need a custom animation."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Cats that open doors by the handle are believable, and the mirror reveal of Robin is charming. Risk: mirror rendering costs frames, and the squashed-reflection outcome is vague."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Being rolled to a loading mark under a ROLL label is cute and on theme. Risk: the poke-out result, a small ramp, is a weak reward, and rolling the cat can look like harm."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Walking outward to stretch the bellows into a bridge is cheap to build and easy to read. Risk: one branch is plainly better, so few players will choose the folded staircase twice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging an apron tie and tapping Robin's elbow is gentle and believable mischief. Risk: the pocket and spoon sit above cat height and are hard to read, and the two outcomes feel very alike."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Facing a camera or a mirror gives the cat a nice self-inspection gag. Risk: the PICTURE SIDE UP label does not drive the outcome, so the choice is arbitrary and weak on Depot logic."
+    }
+  ]
+}

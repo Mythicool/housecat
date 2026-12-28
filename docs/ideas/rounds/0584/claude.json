@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:06:03.009Z",
+  "digest": "77604749de6fb192097d2793f1261c09a7dde82773f219a67181c17fd5f15c1f",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Redirecting the reader toward yourself or a box is a clear choice, and the tiny cat label is a funny payoff. Risk: the reader's pathing and inspection must stay legible on a busy floor."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A call-and-response rhythm with Robin invites replays, and the look-down reveal is warm. Risk: the squeak timing and Robin's reaction must sync tightly, or the duet reads as random noise."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Looping the ribbon round your paws to earn an oversized bow is delightful and fits label logic. Risk: ribbon simulation is costly, so it needs a faked spline to hold 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Choosing between a gentle lift and tipping into a quiet face-to-face reflection gives The Under a poetic beat. Risk: real reflections strain the budget, and the center/rim zones may feel fuzzy."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A plug that follows like a duckling is cheap physics with an instant, readable payoff. Risk: it is a familiar drag toy, and the slow-versus-quick contrast may not invite a second try."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A delayed caterpillar ripple around a giant tape coil is satisfying to watch. Risk: both outcomes are passive animations with little consequence, so the choice can feel shallow."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a collapsing or stretching spyglass suits the low-gravity dream. Risk: the landing spot only changes ride length, a weak and hard-to-read difference at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Balancing on a STAY LEVEL tray uses the label rule well. Risk: the tilt contradicts the label, and a sliding box is an arbitrary reward, so the logic feels muddled."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A gentle tug versus a yank on a bookmark is believable mischief. Risk: a crooked page is nearly unreadable from cat height, so the main payoff barely lands."
+    }
+  ]
+}

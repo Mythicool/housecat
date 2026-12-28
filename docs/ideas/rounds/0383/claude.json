@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:22:16.733Z",
+  "digest": "e78677d08f51c115040df7a81dd8847c9ac29990a392035cbf6c7ca1b6c4a295",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The ears poking through crinkly paper is an instant, shareable payoff that fits the label rules; risk: AIR's lone pillow is a flat second option, and draping the sheet may need costly cloth simulation."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "The maraca rattle turns a push into a sound toy you will repeat; risk: aiming at the rounded or open end is hard to read at cat height, and floating buttons strain the physics budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Riding a label-ruled lift to a delivery portrait fits the Depot well and is cheap to build; risk: the FLOOR result is dull next to the TRUCK, so the choice feels one-sided."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A persistent glove high five with Robin is warm, believable and cheap; risk: down versus sideways pulls are hard to tell apart, and the dropped glove ends the joke too soon."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Edge versus center landing on a spinning top is readable physics with a grinning face payoff; risk: a rotating platform can cause camera nausea, and the center result may feel like nothing happened."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin trying to turn a cat shadow like a page is charming mischief; risk: the book sits above cat height, so the shadow result is hard to see, and shadow projection adds render cost."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The tail shadow question mark is a strong image that fits the obeying machines; risk: it repeats H1's shadow idea, and the label side is hard to read while swatting."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Dancers standing at attention when the lid rises is a sweet music-box reveal; risk: it is a simple open-close toggle, not a real choice, so a second try adds little."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "The boing of a rubber doorstop performer has comic sound appeal; risk: hidden versus visible is a thin choice, and Robin's peek is too small a payoff to try twice."
+    }
+  ]
+}

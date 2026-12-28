@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:16:13.894Z",
+  "digest": "a31ccb5a65e91d01ecae373036ec5cf54d09d5b93d6b9af19d2f6291da00210f",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Two active paddle choices nail literal-machine slapstick—gentle cushion ride or ear-poking flip—with a cheap prototype, though labels need bold pictograms to read cleanly at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "One hinged lid cleanly splits ramp traversal from a cozy sock-packed hideout in a cheap rigid prototype, though jump-in collision and Robin's discovery timing need crisp staging to feel intentional."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Giant accordion folds make a tactile, cheap-to-build musical bridge or hat-roof toy, though compressing bellows to pull the hat closer instead of blowing it away risks feeling counterintuitive."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning a label printer into a RETURN ride back or a cozy paper blanket over your paws is pure cat charm, though the passive blanket branch needs clear printer cues and clean ribbon draping to land."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant safety pin to bridge buttons or dock a drifting one in its loop is a crisp, cheap rigid toy, though parking the button risks feeling underwhelming unless it creates a playful new perch."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Sticking a tape loop to get hoisted inside a box versus riding a tiny trolley is a playful label gag, though aiming the dispenser and rigging a reliable liftable loop risks finicky prototype physics."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Luring Robin with a tinsel trail or faking a loose-tuft decoy under the sofa is funny mischief, though flexible garland drag physics and readable human search AI are costly to prototype cleanly at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tugging a floating teabag's string into a bridge or letting its tag drape over your head is dreamy, though thin-string walking and clipping-free tag draping are finicky and overlap stronger Under bridges."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pinning Robin's recipe page with a timer or letting it curl onto their nose is a mild gag, though the passive choice and tiny countertop-height face payoff read poorly at cat height and lack mischief."
+    }
+  ]
+}

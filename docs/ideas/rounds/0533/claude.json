@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:15:58.696Z",
+  "digest": "8ae315fdc8299eac9964a95b8c0c44c978f9b1dc64f5ece199c5e1b0499eaaed",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tap count becomes a rhythm game with Robin, and the mid-boing stare is a great payoff. Risk: Robin's peek timing must ramp clearly, or the escalation reads as random lag."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The paper moustache is a memorable payoff from a believable object. Risk: unfurl and curl physics are costly, and the moustache must not look like it was teleported onto the cat."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "It fits the Depot rule well: the same label read from two sides gives two cosy reactions. Risk: aiming at the label's other side is hard to read at cat height without strong visual cues."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The cushion portrait and the air baton are warm, quiet Robin moments. Risk: the two branches feel unrelated, and slack cord physics are a costly test for a subtle result."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A seesaw lid that reacts to where the cat stands, with music box sound for free. Risk: choosing by position is subtle, so players may not notice that a choice was made."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Gentle versus hard swats sending the top to spin or roll suits the dream scale well. Risk: a rideable top is a physics problem, and the 'two skies' payoff is vague at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Cheap and clear, since the labels map directly to the outputs. Risk: a feather or a cushion is a thin joke with little reason to try twice. It needs a stronger second beat."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A feather fringe and a whisker brush are lovely dream images. Risk: pushing from the spine versus a tooth is a fiddly distinction, and drifting comb movement is hard to control."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Labels that literally drive the machine fit the Depot. Risk: both outcomes are near-identical slopes with the same green light, so the choice has almost no visible consequence."
+    }
+  ]
+}

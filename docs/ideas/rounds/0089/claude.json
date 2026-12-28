@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:58:12.008Z",
+  "digest": "a287db6af50b374356737bd8c36adeef2e837c6c2d26cba6c72c7cc94f1ed61a",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a label sideways so the gate obeys it literally is the Depot rule made funny at cat height. Risk: the loaf-shaped slide may need a new animation beyond existing cat actions."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pulling the tape to draw Robin toward a lap is believable, warm and easy to read, and the startled hop is a fun alternative. Risk: tape retraction physics and Robin's pathing must feel clear."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Turning the torch to reveal your own huge round shadow is a funny payoff, and the keyhole adds a hint of mystery. Risk: real shadow casting is costly at 60 fps, so it needs a faked projection."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Resting your chin on the book is a perfect cat moment, and Robin reading around your ears charms. Risk: a bookmark hanging from whiskers is hard to read at cat height, and Robin's room search needs AI work."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Rocking flakes versus waiting for one lonely flake is a lovely, quiet choice that fits the dream. Risk: the resting outcome may feel like nothing happened, and glass rendering could cost frame time."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding the forks up to inspect a shelf is a useful, readable reward, and the label tug fits Depot logic. Risk: a jack that parks and waits is a weak payoff, so few players would try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Paw-on-label control fits the Depot, and a blanket delivered beside the cat is cosy. Risk: REDIRECT gives strictly more blankets, so the choice has a dominant answer and no tension."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A meow that puffs dust from each hole in turn is a nice sound-to-visual echo. Risk: both outcomes are small dust effects, the drifting cloud is unclear, and the payoff feels thin for The Under."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Revealing a hidden toy is a fine goal. Risk: a rolling pin that unrolls a towel, and Robin tucking the toy in, form a confusing cause chain that is neither believable nor readable."
+    }
+  ]
+}

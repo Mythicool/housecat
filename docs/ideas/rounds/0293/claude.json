@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:08:21.114Z",
+  "digest": "bc239cf5f44ab577be8eebcff6fbb21a0db0257176ed61dbaa2a2f1840560342",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A springy boing and Robin waiting for a concert make a sound-led, truly cat-like choice to replay. Risk: the slipper shimmy may read as magic and strain the household's believability."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Your weight tips a lid between a night sky and a sunrise, a bold dream payoff with a music-box sound. Risk: lid tilt and climb position must read clearly at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Box-loving hiding pays off with falling paper curls or a giant bow between your ears, cheap and charming. Risk: the link from hiding to a label trigger is unclear in Depot logic."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The lamp turning to 'catch' you is a funny, readable payoff from a simple cord bat. Risk: an unplugged shade swiveling from a cord pull is hard to make believable."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Unraveling a soft path or becoming the pompom's ornament taps yarn instinct and gives a new route. Risk: live strand unraveling could cost physics budget and feel fiddly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing for a HAND WITH CARE stamp fits label-obeying machines perfectly. Risk: the two outcomes feel unrelated, and projected text may be hard to read from the floor."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Marching in place on a giant spinning top is a clear, cheap treadmill gag. Risk: the reflection outcome is too subtle, and the treadmill effect is familiar rather than distinctive."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A cat in a sock is cute, and the sock-hat aftermath is a nice image. Risk: Robin's toe in an 'empty' sock you walk through is confusing to read and awkward to animate."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a platform up shows the label rules plainly. Risk: the stay-behind branch, an empty platform rising, gives almost no payoff, so the choice is lopsided."
+    }
+  ]
+}

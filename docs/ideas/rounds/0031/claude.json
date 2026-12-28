@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:50:41.292Z",
+  "digest": "26a770e68622f4c5c5eed5a0ffd65780be3a2f75dc2f72df5ce3d12d55dc4514",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A nose print that reveals Robin's peering eye is intimate, readable and cheap with a frost mask. Risk: Robin standing outside the window strains household belief and needs a clear staging reason."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Sitting on a pillow that puffs you into a box rewards a cat's love of boxes, and the INFLATE/DEFLATE flip reads instantly. Risk: the deflate branch ends flat, and the empty box leaves little reason to replay."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A receipt that becomes a surrender flag or skids into Robin's hand is believable mischief with two clear outcomes. Risk: light paper physics near a fan can turn erratic and blur the cause-effect."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A springy tuning fork launch with a procedural hum fits The Under and gives sound a central role. Risk: the dancing hat stays just out of reach, which can read as a tease without any payoff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Seeing your body stretched or squashed through giant lenses is a distinctive dream image. Risk: a real-time lens distortion pass costs GPU time, and the reflection is hard to read mid-fall at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A paper tent rising around the cat is a charming payoff. Risk: folding page simulation is costly to prototype, and a perfume sample springing out like a tongue is odd rather than funny."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding a perch past the table after leaving the label on LONG is a fun accident. Risk: the link between reel length and where the perch stops is indirect and hard to see at floor level."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Eraser curls that land as a pencil moustache or on your own head are cute details. Risk: both outcomes are small particle effects with weak contrast, so the choice feels thin."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "An UP/DOWN label on a ramp is very readable and cheap to build. Risk: the result is a plain elevator ride with little surprise, so few players would try it twice."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:54:47.354Z",
+  "digest": "a10534ea880f77de8d4e21078588c1fe414b65b33b8d5cccba7a4dcaba56a64d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The doorstop boing is instant cat mischief, and staying still so Robin hunts a phantom musician is a joke worth replaying. Risk: the stillness branch needs clear timing cues so it does not read as idle."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing to be presented as a prize is a lovely joke about labels and costs only a turntable. Risk: a slow rotation may feel passive, and the empty-cushion payoff needs a strong staging beat."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Your weight hiding the ballerina is a tactile dream toy with a clear timing choice. Risk: the giant scale and the top-of-lid camera could hide the ballerina from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting a towel off the oven is believable, and patience earning a second target gives a nice escalation. Risk: cloth sim cost at 60 fps, and Robin re-hanging towels may feel repetitive."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Making a carton's smile face the ceiling or face you is charming. Risk: the swat-to-roller link is loose, and a rotating carton is hard to read at floor height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Ears framed by a pot and an offended face is a strong image. Risk: head-in-pot is likely a new animation, and the pencil-cup branch is a flat payoff."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Posing as a tiny shipment fits the Depot. Risk: both outcomes are low-energy, and an empty carton sliding away gives little reason to try the other choice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant button upside down is a fun dream image. Risk: spinning and inverted framing can disorient the player, and the two choices feel weakly linked."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A beard of flying keys is delightful. Risk: grabbing and aiming a magnet is not an existing cat action, and a cloud of magnetic keys strains the frame budget."
+    }
+  ]
+}

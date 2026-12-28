@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:14:44.551Z",
+  "digest": "ca7c7fe97ed373426a62577545d613eb95ebb3ddba062fa8ad7435c231c7b80c",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Two floor-level hit zones turn one cheap rigid hanger into crisp comedy with Robin's reaching hand, though tight hook-versus-crossbar hitboxes risk frustrating mis-swats."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Scattering startled dust-bunny birds or squishing them into one grumpy puff is peak Under comedy, but a drifting mid-air brush risks awkward reach and overdraw-heavy procedural fuzz at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sticking a SEAL label onto the tape gun itself is a brilliant Depot twist with readable paper-belt comedy, though swat-aiming and peeling the label can feel finicky and resetting to tidy tape is quieter."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Aiming edge versus center landings on a buoyant cork raft cleanly trades spilling bubbles for a wobbling tower at cat height, though the loop risks feeling thin without follow-up play with the bubbles."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Orienting a RETURN label to reverse a parcel shelf delivers strong systemic Depot slapstick, but parcels stacking overhead can leave a low cat camera and small label text may not read cleanly."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Claiming Robin's newspaper for a cat-shaped fold or hopping off to hide her face is iconic mischief, yet procedural paper folding around a cat silhouette is pricey to prototype cleanly at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Levering a giant paper snowflake to uncover lost buttons has dreamy Under charm, but revealing rewards on the far side splits cat-height focus and letting it unfold is too passive to try twice."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tugging Robin's scarf into a lopsided habit is a cute escalation, but releasing just ends the toy out of reach, the neck loop reads poorly from cat height, and winding wool cloth is expensive to prototype."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hiding in a locker for room-service delivery is a cute one-off gag, but the static label wastes Depot's core rule and stepping out only delivers an empty box with little reason to replay."
+    }
+  ]
+}

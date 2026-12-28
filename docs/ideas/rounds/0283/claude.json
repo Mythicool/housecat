@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:42:53.205Z",
+  "digest": "8838472019f4d39ea41b6eb7cb960beb3f5fcb43e0059dd3f9e7652630bb0ac4",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the cat reroutes itself by turning a map arrow into a label, and REPACK's giant bow is a joke worth trying twice. Risk: arrow and chute text must read clearly at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a believable tissue gag where pulling and staying still both pay off with a cute nose or chin moment. Risk: the cheap cloth flop and stick must look convincing at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a chalk line that peels up like ribbon and lets the cat dangle under a drawn fish is dreamlike and distinctive. Risk: line physics and the 'wears your shadow' payoff may read poorly."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: patience is rewarded when HOLD stops the line and a tiny clock pops up, a nice still-versus-move choice. Risk: an empty box leaving without the cat can feel like a quiet failure."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant stapler jaw works as a clear seesaw launch that its shadow telegraphs well. Risk: it is a generic bounce pad, and an open jaw overhead may feel threatening rather than playful."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the cat's head tracking the whirling leaves is a charming, readable cat beat. Risk: both choices end in the same spin, so the decision has little weight beyond Robin's eyebrow."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: peeling a strip to reveal RETURN fits the logic of a hall where labels rule. Risk: backward and forward rides past the scanner look too alike to make the choice feel distinct."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: drifting giant abacus beads give a cheap, readable chain-bump physics toy. Risk: the breakfast-table framing is thin, and the loaf outcome is a small whisker tickle."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: hooking Robin's sleeve with a spun umbrella handle is a sly piece of mischief. Risk: the rotate-and-hook physics are fiddly to tune, and the still outcome is just an empty stand."
+    }
+  ]
+}

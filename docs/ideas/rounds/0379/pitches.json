@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Suitcase Inspection",
+    "pitch": "You jump into Robin’s open suitcase and knead either the packed sweater or the empty lining. The sweater rises into a lumpy little throne; the lining sinks around you until only your ears appear above the rim."
+  },
+  {
+    "id": "H2",
+    "title": "A Garland With Two Faces",
+    "pitch": "You swat the tinsel garland hanging from a chair, choosing the silver side or the colored side. It twists and stays put, turning the chair either into a shiny ghost or a very festive referee."
+  },
+  {
+    "id": "H3",
+    "title": "The Bathmat Curl",
+    "pitch": "You scratch at the curled edge of the bathroom mat, either pulling it toward you or pushing it away. Pulling wraps your paws in a soft tunnel; pushing unrolls it beneath you and leaves you standing on a perfectly flat runway."
+  },
+  {
+    "id": "U1",
+    "title": "Bellows Boulevard",
+    "pitch": "You jump onto one end of a giant floating accordion, then choose to walk toward its middle or stay at the edge. Your weight squeezes its bellows into a squat zigzag, while staying put makes the far end slowly rise like a surprised eyebrow."
+  },
+  {
+    "id": "U2",
+    "title": "The Pin’s Other Side",
+    "pitch": "You grab the blunt coil of an open giant safety pin and drift either inside its loop or outside it. The pin slowly follows your pull: inside, it frames you like a portrait; outside, it trails behind like an enormous bent tail."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Eraser’s Nap",
+    "pitch": "You land on a floating giant eraser and swat its dusty end or its clean end. The dusty end releases a slow cloud that gives you a temporary gray beard; the clean end spins the eraser beneath you like a tiny pink planet."
+  },
+  {
+    "id": "D1",
+    "title": "Paddle for One",
+    "pitch": "You swat a sorting paddle toward the label marked UPRIGHT or the one marked SIDEWAYS. The warehouse reads your choice and gently rotates your padded carrier, leaving you either sitting like a proper passenger or peering out from a sideways throne."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Long Handle",
+    "pitch": "You grab the loose end of a tape dispenser’s paper label and pull a little or a lot. A short label makes the machine present a shallow tray; a long one makes it extend the tray’s handle absurdly far past you."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Reader’s Greeting",
+    "pitch": "You jump onto a low label reader and place your paw over either the UP arrow or the DOWN arrow. The machine obeys by raising or lowering its little parcel platform, leaving you eye to eye with either a clock or its dangling power cord."
+  }
+]

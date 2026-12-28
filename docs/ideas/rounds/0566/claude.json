@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:32:57.442Z",
+  "digest": "2097843b1fbd27d3ee96d78305b140072a72c1a50913f55bdab1dc8341fdf76e",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Loafing in a suitcase is instantly recognizable, and the shirt stuck to your belly is a great payoff. Risk: Robin lifting the cat and the shirt cloth need costly bespoke animation."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A classic cat trick with clear cause and effect, and Robin's peek is charming. Risk: both outcomes end with Robin appearing, so the choice may feel the same twice."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The labels make the rule clear, and a peanut perched on your head is a funny result at cat height. Risk: the peanut is small, so the result may be hard to read at a distance."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Being inside a snow globe with your face magnified is a distinctive dream image. Risk: the glass magnification effect may break the 60 fps budget, and the base outcome is weak."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A tipping accordion gives good procedural wheeze sounds and a sense of scale. Risk: both outcomes float buttons around you, so the choice is hard to tell apart."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A feather in the face is a good comic beat. Risk: spin direction is an arbitrary choice, and a cat weighing down a paper sail is hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Knocking things off counters is true cat behavior. Risk: a brush landing in a bowl is a small, low-energy result that players may not notice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The label rule is clear, and box flaps that look like ears are a cute touch. Risk: the cat only watches boxes move, so the reward feels remote and mild."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "The hula-hoop band is a fun image. Risk: a machine banding a sleeve with the cat inside can read as trapping or squeezing, which clashes with no harm."
+    }
+  ]
+}

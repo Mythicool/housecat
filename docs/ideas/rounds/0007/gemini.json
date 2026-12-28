@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T12:54:26.148Z",
+  "digest": "e7897f6ea8145d02f20af58b688450348a66cf0628f41d970a80638c5fe5f3cf",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Labeling yourself to turn a giant loading door into a polite whisker-sized cat flap is a brilliant, cheap-to-prototype Depot twist, though self-wearing a label needs an intuitive cue using existing cat actions."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Turning a giant jigsaw piece into either a wobbly painted puddle or a portal to its raw cardboard belly delivers strong Under contrast cheaply, though pushing an oversized slab into an exact cutout risks fussy snagging."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Batting a tub plug to pick between slowly rising water and a dancing chain under the tap stays playful right at paw height, though chain-and-water physics must stay light at 60 fps and keep wet paws cozy, not stressful."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Dragging a label to flip a tilting sorting tray cleanly expresses Depot logic at low prototype cost, though opposing brush reactions may feel too symmetrical to make trying both ends equally rewarding."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Steering crumbs to earn a gentle broom sweep or summon a dust-moustachioed vacuum nozzle delivers great cat-height slapstick, though herding loose crumbs can feel fiddly and the vacuum risks reading as scary."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Bouncing from a springy stamp to a cushion or an inspecting desk lamp is cheap and readable at cat height, though picking between two preset labels reduces Depot label play to a basic binary catapult."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant glass marble or batting it to warp the ledge is a memorable Under visual toy, though real-time refraction and underside reflections threaten the 60 fps budget and are hard to read beneath your paws."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Pulling a giant coiled tape measure creates a striking Under prop, though immediately letting go feels passive and curling a ribbon smoothly around a cat without clipping or camera clutter is costly at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hitching a laundry-basket ride or baiting Robin with a clinging sock feels authentically cat-like, though both outcomes leave you passive while basket walls and human-height comedy fight the camera and procedural budget."
+    }
+  ]
+}

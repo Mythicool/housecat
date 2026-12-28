@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:27:10.057Z",
+  "digest": "e563f2298cb206f9c2c459d7d2424f2669b3c3ff489612982efafe99c7f78344",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: you choose a room, and Robin's half-dressed reaction is funny, believable and easy to read. Risk: the under-blanket and one-slipper animations of Robin could cost more than the rest of the prototype."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the cat becomes the parcel, so the 'machines obey labels' rule pays off directly and you want to try both trays. Risk: basket versus shelf may feel too alike unless each ride differs clearly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a giant mitten that waves or points at you is funny, readable and cheap to fake with stiff fingers. Risk: the pull-to-peg input must look clear at cat height, and a limp mitten needs good weight."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the label picks your hairstyle, which fits the Depot and changes the cat's own look. Risk: deforming fur procedurally into a halo or a sweep within the 60 fps budget needs an early technical test."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: you steer a giant toy train to a visible destination, and the conductor's topple gives a warm payoff. Risk: toy trains are a familiar idea, so the two platforms must feel strange enough for The Under."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a slow bouncing stamp gives a timing swat with two odd results, a moon print or a jelly wobble. Risk: the outcome depends on aim and physics timing, so players may not see why each result happened."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: a second gray cat appears in the mirror to 'supervise', which is charming. Risk: a real-time reflection is expensive at 60 fps, and the shirt branch is much weaker than the mirror branch."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: a cozy tail-glow or toasted-loaf pose. Risk: the choice is passive, and Robin opening the blinds is not a consequence of anything the cat did, so the cause and effect is weak."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a fringe or a cape made of curtain strips is a cute costume. Risk: no label or machine is involved, so it misses the Depot rule, and strips that cling to fur need costly cloth work."
+    }
+  ]
+}

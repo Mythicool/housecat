@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Mat on the Move",
+    "pitch": "You crouch beneath the bath mat's loose edge as Robin approaches. Pounce early and the mat skids into a rumpled island; wait until Robin steps past and your surprise attack sends it sliding neatly against their heel."
+  },
+  {
+    "id": "H2",
+    "title": "The Suspicious Sleeve",
+    "pitch": "You watch a shirt sleeve sway from the drying rack. Swat the cuff and the whole shirt slowly twists to face Robin; grab and tug it instead, and a sock perched above drops onto your head."
+  },
+  {
+    "id": "H3",
+    "title": "The Remote's New Seat",
+    "pitch": "You find Robin's remote balanced on the sofa arm. Nudge it gently and it lands button-side down on a cushion, changing the channel; shove it harder and it disappears into the cushion gap, leaving Robin patting the sofa."
+  },
+  {
+    "id": "U1",
+    "title": "Whisker Orbit",
+    "pitch": "You jump onto a giant springy whisk and ride a wire as it bends. Leap off immediately to watch it fling a floating cork past you; stay until it rebounds and the cork bounces gently onto your back."
+  },
+  {
+    "id": "U2",
+    "title": "A Pause in the Pour",
+    "pitch": "You swat a drifting pebble of sand toward a broken hourglass. Knock it through the narrow neck and the slow stream parts around it; nudge it against the glass instead and a tiny sand cloud gives you a magnificent beard."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Zipper's Smile",
+    "pitch": "You grab the dangling pull of an enormous open zipper and drift backward. Tug once and its teeth close into a crooked grin; let go halfway and the pull floats forward, leaving the grin with one conspicuous gap."
+  },
+  {
+    "id": "D1",
+    "title": "Stamp of Disapproval",
+    "pitch": "You swat a rubber stamp onto a parcel's blank label, leaving a crooked paw mark. The sorting machine flashes a matching paw and gently rolls the parcel to a padded cradle; leave the label blank and it slides onto the ordinary belt."
+  },
+  {
+    "id": "D2",
+    "title": "Cup Against the Clock",
+    "pitch": "You press a loose suction cup onto a parcel chute and crouch beside it. Release it as a parcel passes and the pop makes the chute lift its flap; leave it stuck and the flap stays down, sending the parcel under your nose."
+  },
+  {
+    "id": "D3",
+    "title": "The Label That Grew Ears",
+    "pitch": "You bump an existing CAT label onto a scanner. Its display immediately sprouts two pointed ears, and the next tray arrives lined with crinkly paper; push a plain label through instead and a bare tray arrives with a businesslike beep."
+  }
+]

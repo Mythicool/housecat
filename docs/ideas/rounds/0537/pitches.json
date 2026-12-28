@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Scarf Negotiations",
+    "pitch": "You tug one end of Robin’s wool scarf off the sofa, drawing the other end up over the cushion like a tiny curtain. Tug the opposite end instead and the scarf pools around Robin’s slipper, giving it an extravagant wool collar."
+  },
+  {
+    "id": "H2",
+    "title": "The Bag's Big Entrance",
+    "pitch": "You jump into an empty paper grocery bag lying on its side. Push against the bottom and it slides across the kitchen like a very slow bus; turn around and push against the opening instead, and the bag pops upright around you."
+  },
+  {
+    "id": "H3",
+    "title": "The Couch Has a Tongue",
+    "pitch": "You hook a claw under a loose sofa throw and pull it toward you, uncovering Robin’s forgotten TV remote. Pull from the other corner instead and the throw slips over the remote, leaving only its buttons poking out like square teeth."
+  },
+  {
+    "id": "U1",
+    "title": "Snowflake Weather",
+    "pitch": "You swat one point of a giant paper snowflake suspended between two floating shelves. It turns slowly enough to jump onto a broad point and ride across; swat the opposite point and it turns back, presenting a different shelf for landing."
+  },
+  {
+    "id": "U2",
+    "title": "A Particularly Patient Clock",
+    "pitch": "You land on one side of a giant pocket sundial and tilt its face toward a floating beam of light. Its long shadow stretches across a cushion; land on the other side instead and the shadow shrinks beneath you like it’s hiding."
+  },
+  {
+    "id": "U3",
+    "title": "The Button's Other Hole",
+    "pitch": "You leap through one hole of a giant floating button, nudging it into a slow spin that brings a loose thread within reach. Go through the other hole instead and the thread drifts away, trailing behind the button like a silly moustache."
+  },
+  {
+    "id": "D1",
+    "title": "Locker Room Service",
+    "pitch": "You swat a loose delivery label onto one of two parcel locker doors. The chosen door pops open and a padded shelf slides out for you; choose the higher door instead and its shelf arrives above your head, offering your ears first-class seating."
+  },
+  {
+    "id": "D2",
+    "title": "One More Revolution",
+    "pitch": "You jump onto a stretch wrap turntable beside a parcel marked ROTATE. The machine gives you both one slow spin, leaving your fur neatly combed sideways; swat the label onto the empty platform instead and only your abandoned cardboard perch gets the treatment."
+  },
+  {
+    "id": "D3",
+    "title": "The Conveyor's Sole Guest",
+    "pitch": "You grab a RETURN label from a parcel and drop it onto a lone rubber boot on the conveyor. The belt carries the boot backward into its box; leave the label on the parcel instead and the boot travels onward, upright and apparently in charge."
+  }
+]

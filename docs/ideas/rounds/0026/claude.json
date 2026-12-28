@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:37:55.413Z",
+  "digest": "75b35d7e14d906cec790f004e0d5f1d2adbdd50566a2bbfbc38d7b60aa7284c8",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: curl or sprawl decides whether Robin packs around you or gives up the suitcase, a warm and believable choice. Risk: Robin's packing animation must adapt to the cat's pose without looking canned."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: helping or hiding the remote produces two clear reactions from Robin, and the crouch opens a climb. Risk: climbing Robin's back may need new contact animation beyond existing cat actions."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the gripper obeys LIFT HERE literally and hoists the box with your head poking out, a strong visual joke. Risk: the exposed-cat outcome can read as failure unless it is staged as a funny reveal."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: riding a slow pinwheel blade and choosing push strength gives a dreamy, readable arc with two clear landings. Risk: tuning low-gravity trajectories so soft and hard pushes reliably separate is fiddly."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a cheap, label-literal paddle that sends you ears first or tail trailing like a flag. Risk: both outcomes are just box rotations, so the choice feels thin unless each leads somewhere different."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: shifting weight in a giant teacup to spill sugar cubes or float them past your nose is lovely spectacle. Risk: neither outcome changes what the cat can do next, so a second try may feel pointless."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the sock waving through the gap is a charming, believable gag. Risk: hold versus release is a timing input more than a decision, and the room reveal is hard to read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: pawing peanuts to tilt or cushion your box ties neatly to the LEVEL label. Risk: many loose peanuts are costly to simulate at 60 fps, and the uneven versus even placement is hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a giant accordion suits procedural sound and gives playful wheezes. Risk: edge versus middle landings produce vague results, and the opened key doors have no clear purpose for the cat."
+    }
+  ]
+}

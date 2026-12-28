@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan's Paper Parade",
+    "pitch": "You swat a loose note toward the running desk fan, and it flutters onto Robin's head like a tiny hat. Hide behind the fan instead, and the note circles its base while Robin searches the desk for it."
+  },
+  {
+    "id": "H2",
+    "title": "A Nose in the Frost",
+    "pitch": "You press your nose against the frosted window, clearing a round peephole just as a bird lands outside. Wait beneath the sill instead, and Robin spots the nose print first and peers through it at an empty branch."
+  },
+  {
+    "id": "H3",
+    "title": "The Patient Oven Mitt",
+    "pitch": "You hide behind a chair until Robin sets down an oven mitt, then pounce and send it skidding across the kitchen floor. Bat it before Robin arrives instead, and the mitt spins neatly into a waiting slipper."
+  },
+  {
+    "id": "U1",
+    "title": "Two Views Before Breakfast",
+    "pitch": "You jump onto a giant pair of spectacles drifting beside a floating shelf. Land on one lens to magnify a lost button into a huge yellow moon; land on the other to shrink it to a speck. Both views remain visible through the lenses."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Slow Pink Wedge",
+    "pitch": "You shove a giant rubber eraser off a floating book, then drift after it as it gently wedges open a giant pencil case. Ride the eraser instead, and your weight tips it sideways, closing the case around your astonished reflection."
+  },
+  {
+    "id": "U3",
+    "title": "The Teabag Takes Flight",
+    "pitch": "You grab the tag of a giant floating teabag and pull, drawing its string taut until the bag bobs up like an awkward jellyfish. Let the tag drift instead, and the bag slowly settles over you like a floppy hat."
+  },
+  {
+    "id": "D1",
+    "title": "Ramp With a Destination",
+    "pitch": "You crouch at the top of a van ramp beneath two parcel labels. Swat HOMEWARD and the ramp lifts you into an empty van; swat FLOOR LEVEL and it lowers you beside a row of surprised parcel scanners."
+  },
+  {
+    "id": "D2",
+    "title": "Reel Estate Agent",
+    "pitch": "You paw a cord reel marked UNWIND, and a label-reading machine rolls it out until the cord sketches a crooked cat on the floor. Loaf on its REWIND label instead, and the reel gathers the drawing into a tidy coil."
+  },
+  {
+    "id": "D3",
+    "title": "The Night Shift's Hat Check",
+    "pitch": "You wait inside a shallow packing tray until the label reader approaches. Swat the HAT label and a machine places the tray on your head; swat TRAY and it slides you along the counter beneath a stack of empty boxes."
+  }
+]

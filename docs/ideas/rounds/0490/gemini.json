@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:53:13.304Z",
+  "digest": "d75276efb70d4e2a804a9ceaf764b22660cfdb7d293cf3547830e4ea1c5cf4b9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Swatting an ice cube into a chaotic towel chase or a quiet shared fridge-puddle vigil is peak cat-height comedy and cheap to build, though selling Robin's contrasting reactions procedurally is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Hiding in a packing collar to trick literal machines into lifting or sliding you nails The Depot with distinct traversal, though text labels risk poor legibility at cat height without bold icons."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Crouching for giant bag-handle ears or tipping over as a rolled loaf is iconic, cheap-to-prototype cat comedy, though opaque paper walls risk hiding the silhouette and Robin's reaction at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Tugging a plunger string to unfold a peanut-spilling ramp versus riding the parcel intact offers tactile Depot contrast, though leaving it attached feels passive and loose peanuts risk physics clutter."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tipping a giant hourglass to pour drifting golden stairs captures The Under's dreamy scale, though the two shelves feel like a symmetric route toggle and procedural walkable sand risks the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Loafing on a floating handbell's rim to tilt a resonant tunnel with a bobbing clapper-tongue is delightfully catlike, though shelf markings feel unintuitive and un-loafing to enter could reset the tilt."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Brushing ears under dangling socks or pulling one down for Robin has cute tactile charm, though act-versus-skip is a weak choice and a walkable sock bridge strains household believability and cloth tech."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Riding a giant floating domino up to a ledge or down to a lost marble is cheap to build, but choosing between its spotted face and blank back is spatially awkward at cat height and plays like a generic seesaw."
+    },
+    {
+      "id": "D2",
+      "score": 3,
+      "reason": "Swatting a delivery tag between spotlight and shadow is a crisp, cheap floor-level verb, but both choices awkwardly deliver a box anyway, breaking the light-sensor logic and removing any reason to try both."
+    }
+  ]
+}

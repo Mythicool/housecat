@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:40:16.564Z",
+  "digest": "2ebdb4b63e8a7314463f67e83815556c07f3e95c51c4ac8b20766043dff0fccc",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tactile hold-and-release spring physics with a comedic Robin peek make a cheap, cat-height toy you'll poke repeatedly, though it risks feeling one-note without varied charge lengths or reactions."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swapping HIGH and LOW labels creates crisp, floor-level physical comedy as the parcel glides past or bumps the label back, though finicky label targeting and slow parcel resets could dull replays."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Magnetic push-and-pull offers a fresh, cheap dream verb where a giant spoon cradles or salutes you, though the rising spoon risks clipping above cat-height framing or feeling overly binary."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The cozy wait-versus-peek choice delivers two sweet Robin payoffs that fit household mischief, yet hiding inside an opaque flowerpot risks passive downtime and blocked sightlines to Robin's cues."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Turning floor-height forks into a cat-loaf throne or gentle bay ride is cheap and readable, but PARK and MOVE risk feeling like disconnected static animations unless the next bay invites further play."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Stamping custom stripes with blank paw prints underfoot is an adorable Depot gag, yet choosing WIDE versus NARROW is mostly cosmetic and risks weak mechanical payoff after one try each."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Using jump placement on a giant music box lid for reflections or dust bunnies is evocative, but standing atop a closing lid makes an interior reflection awkward at cat height and costly at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Contrasting kneading with tugging on Robin's glove taps great cat verbs, but self-curling fingers feel uncanny for believable mischief and procedural cloth deformation risks stiff, unreadable waving."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Letting go early to turn a giant pillowcase into a cape is a delightful timing gag, yet dynamically inverting cloth around the cat is a procedural 60 fps and camera-clipping nightmare."
+    }
+  ]
+}

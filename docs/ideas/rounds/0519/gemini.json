@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:50:26.129Z",
+  "digest": "a525faf773c103eb81b0e6845cbef9e1a1fd051590ca59e86394f2aa74d51e4c",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a barcode roller to fold a cardboard pillow or pop-up canopy nails Depot comedy cheaply, though keeping curved symbols legible at cat height is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Rolling a flowerpot into Robin's foot for a gentle volley or a hard-shove pot helmet is warm, readable, and cheap, though tuning the force split and helmet camera is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Snapping a giant magnet onto two tin lids to roll sideways or one to pirouette offers distinct dream locomotion cheaply, though spin-camera nausea and sticky detachment are the main risks."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tipping a floating toy train from the front to dive through a hoop or the back for soap bubbles is a charming cheap seesaw, though aligning a drifting train with the hoop is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on a sticker roll to get a HANDLE label or batting it to mislabel the grip fits Depot humor well, though making small label text and the grip's aftermath clear at cat height is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Swatting a giant plunger's handle to wall-perch sideways or drift backward is funny and cheap, though reaching an exterior handle from inside an opaque cup breaks cat-height sightlines."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging a napkin slowly to spin a basket or yanking it into a centerpiece repeats H1's helmet gag, with finicky procedural cloth-tug physics and an unreadable slow-pull spin as the main risks."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Sliding a wardrobe door to sway sleeves or drop Robin's dressing gown has cozy mood, though convincing procedural cloth collapse at 60 fps and a weak one-shot payoff are major risks."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Pausing in a strip curtain to get wrapped in a crinkly coat is cute, though procedural strip-wrapping without clipping at 60 fps and a flat walk-through branch make it a costly, lopsided prototype."
+    }
+  ]
+}

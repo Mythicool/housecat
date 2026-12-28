@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:00:02.300Z",
+  "digest": "d308c62a2101cb9653ac7afc9fc716660f70a0dc1cf3bfa3f072d08dfb5c9d82",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin tailing a sliding mug is believable comedy, and the possessive paw is a great payoff. Risk: Robin must set the mug down at the right moment, or the gag reads as scripted."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Slipper crime scene versus crumb moustache gives two clear, funny endings from one swat. Risk: crumbs are tiny, so the trail and the swat target may be hard to read at 60 fps camera distance."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Label-obeying scale turns a nap into a lift, and the urgency flag adds Depot wit. Risk: it can read as a plain elevator unless the up and down destinations feel different."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Springy procedural bristles and static-spiky fur are cheap to build and fun to look at. Risk: hopping between bristles may need precise platforming, and the two outcomes can blur."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a drifting puzzle piece past a shelf is strong dream imagery. Risk: the release option is a flat outcome, so most players will only ever hold on."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A stretched or shrunk shadow beside an absurd measuring stick reads well on a wall. Risk: nothing changes afterwards, so the joke may not earn a second try."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Clinging to a spinning giant top is a lively image. Risk: the corkscrew and loop trails look too alike, and top physics can cost frame time."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A dangling cord makes a cosy hiding loop. Risk: it is unclear what the empty tabletop reveals, and cord play may suggest a safety hazard that hurts the tone."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Ceremonial door entrances are a cute idea. Risk: both choices lead to the same platform, so the decision feels empty."
+    }
+  ]
+}

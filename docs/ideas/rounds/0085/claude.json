@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:49:43.243Z",
+  "digest": "762b422454c52eeaa37faf03ea1d3ad559aa05a1316f037292f6b2c7aebbd15d",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A cheap, floor-level, believable payoff where tug length decides if Robin walks off with a dressed slipper. Risk: the cloth snapping onto a moving foot must look natural without heavy physics."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Stillness makes a giant needle choose you, which is dream logic in its purest form and cheap to build. Risk: the still option may feel passive, and the 'which cat is north' joke may not read."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "An official paper bustle is a funny, readable reward built from one ribbon mesh. Risk: the tail length is decided by walking, not by a label, so it weakens The Depot's rule that machines obey labels."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A STACK label turns a cat into cargo and gives a private ceiling or a second chair. Both outcomes are clear and cheap to build. Risk: a pallet lowered over the cat can read as a crushing threat."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin building a tiny snow cat is a strong reward for repeated swats. Risk: indoor snow strains belief, and sculpting the mound into a cat shape costs procedural art."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A cozy standoff over the sun patch, where Robin bends the book around the cat. Risk: subtle page and sunlight cues are hard to read from cat height, and the empty rectangle feels like a loss."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant bouncing stamp through low gravity has playful motion. Risk: a stamp printing a star on itself is a confusing outcome, and the timing of the jump may feel like a skill test."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A clothespin that gives a giant ear or a polite hug is a charming dream image. Risk: jaws closing on the cat's middle can read as a pinch, which conflicts with the no-harm goal."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Fur combed by the breeze is a lovely tactile idea. Risk: parting fur by direction needs costly fur shading at 60 fps, and FRAGILE is a weak reason for an air curtain to act this way."
+    }
+  ]
+}

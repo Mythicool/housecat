@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumbs for Company",
+    "pitch": "You swat a crumb trail toward Robin's slippers or the kitchen mat. At the slippers, Robin follows the crumbs and finds you waiting inside one shoe; at the mat, a little line of ants marches past your unimpressed face."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord Behind the Curtain",
+    "pitch": "You tug a loose lamp cord where it rests safely on the floor, pulling its attached fabric tag into view. Tug it toward the curtain and the tag peeks out like a tongue; tug it back and Robin tucks it away."
+  },
+  {
+    "id": "H3",
+    "title": "Ice Cube Diplomacy",
+    "pitch": "You bat an ice cube across the kitchen floor toward Robin's slipper or the fridge. At the slipper, Robin hops aside and you inherit the warm spot; at the fridge, the cube vanishes underneath while you inspect its shrinking puddle."
+  },
+  {
+    "id": "U1",
+    "title": "The Piece That Won't Fit",
+    "pitch": "You jump onto a giant jigsaw piece and nudge it toward either gap in a floating puzzle. In one gap, the picture gains an enormous misplaced eyebrow; in the other, it becomes a mustache beneath a very surprised teapot."
+  },
+  {
+    "id": "U2",
+    "title": "Wobble Weather",
+    "pitch": "You swat the tip of a giant wooden top as it drifts beside you. A gentle tap makes it wobble beneath a floating hat, which settles neatly on top; a stronger swat sends the hat sailing onto your head instead."
+  },
+  {
+    "id": "U3",
+    "title": "Cloud of Unmatched Buttons",
+    "pitch": "You grab a thread dangling from an enormous floating button and pull it toward either of two nearby buttonholes. One pull gathers a loose cloud of buttons around you like moons; the other draws them into a crooked, drifting smile."
+  },
+  {
+    "id": "D1",
+    "title": "The Door Reads Your Tail",
+    "pitch": "You drag an arrow label onto either side of an automatic loading door, then walk through as the door scans you. Point inward and it ushers you back inside; point outward and it opens onto a tiny loading platform with nobody waiting."
+  },
+  {
+    "id": "D2",
+    "title": "Inspection by Moonlight",
+    "pitch": "You swat a label marked APPROVED under the inspection lamp, then stand in its beam. The machine projects a giant approval mark across your fur; move the label aside first, and it projects a puzzled question mark onto the floor."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Accordion",
+    "pitch": "You grab the end of a folded address label from a packing bench and pull it short or all the way open. The sorting arm delivers you to a snug cubby for the short address or a comically oversized empty pallet for the long one."
+  }
+]

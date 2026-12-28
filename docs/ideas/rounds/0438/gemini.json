@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:15:16.832Z",
+  "digest": "93eb67d62a60d0af263375e69bc9fdf083c06a53bf6540aa8fa61c236a37608a",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Routing a retractable tape around furniture to aim its snap-back impulse offers true spatial mischief at floor height, though corner-wrapping physics can snag or feel fussy without generous guidance."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Flipping a shipping label to turn a pallet lift from a vertical window lookout into a wide porch nails Depot's premise, though spreading pallets under the cat risks awkward camera or physics jank."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a giant compass into a dust spiral or loafing to claim north as your belly is pure cat poetry at eye level, though it risks feeling like an isolated toy unless the alignment affects nearby things."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Shaking a snow avalanche with followable paw prints or burrowing for a cat-shaped outline is witty floor-level comedy, though hiding beneath the coat can obscure your own view of the silhouette payoff."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Contrasting a brisk conveyor-and-bow run with a gentle roller tuck-in gives Depot machines real warmth, though burrowing into paper turns both branches into brief passive cutscenes with obscured sightlines."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Choosing between conducting Robin's dishcloth or waiting for a nose-landing gag is sharp cat comedy, though framing a tiny fly and Robin's reaction clearly at cat height with procedural art is fragile."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Bouncing on corners versus the center to float between twin feather clouds is tactile and smug, though dense procedural feather bursts risk cluttering sightlines and reducing it to a one-note trampoline."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Popping bubble wrap has great procedural audio feel, but swapping a tiny apologetic light for a tiny flag is too small and cosmetic at cat height to make trying both label states genuinely rewarding."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Tilting a giant prism to stripe or spotlight a floating feather fits Under's dream logic, but making a bright glare read as a bald feather in procedural art while perched on the prism is unlikely to land."
+    }
+  ]
+}

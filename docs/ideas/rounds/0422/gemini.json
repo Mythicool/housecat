@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:43:31.844Z",
+  "digest": "1325ecf0871d2d3afd43c15e498e211aa3ca405e4c553b97dd6566244a17d84b",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Carry-or-drop label play turns Depot's literal rules into a fast-belt ride or zooming box prank with cheap procedural art, though the released label risks whiffing off-target without gentle wind-aiming."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Using your own loaf or stretch pose to bend Robin's floor-level footwork is peak repeatable cat mischief, though procedural legs risk reading as stiff pathfinding rather than comic deference."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "One directional table swat splits cleanly between cooperative biscuit volleying with Robin and classic flying-saucer gravity mischief, but the rug drop stalls the loop unless Robin resets the coaster."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting a destination label before the scanner fires creates a brisk, charming Depot routing gag, though legible icons on a spinning disk at cat height and one-shot destination payoffs need careful tuning."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Flipping a slow-bouncing giant stamp into a star imprint or floating paper hat delivers bold surreal slapstick at cat height, but steering face-versus-handle hits with a simple swat risks feeling accidental."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Sliding a closet door to reveal swaying trousers or a tumbling slipper fits floor-level household mischief well, yet paw-hooking a sliding track stretches basic cat verbs for two quick one-off reveals."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Tricking a warehouse scanner through a strip curtain matches Depot's premise, but backing through tail-first clashes with standard cat movement while the strips obscure the modest trolley payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a giant floating toy train into surreal prop tunnels has strong dream charm, but weight-shifting feels arbitrarily tied to the outcomes and giant occluding tunnels break cat-height sightlines."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Spinning a giant floating key through dream feathers sounds evocative, yet grabbing an end to wall-kick demands bespoke zero-G controls and leaves the passive halo outcome feeling thin and cluttered."
+    }
+  ]
+}

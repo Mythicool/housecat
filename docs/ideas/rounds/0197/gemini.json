@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:40:47.664Z",
+  "digest": "c2795e0722eb9df728051b06cdf1bb7bb75dbe908dd151377b67ac2f674189cd",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Hilarious label-literalism turns whiskers into a cheap, ultra-readable forward-or-back gag between soft rollers and a giant box, though tiny whiskers risk being hard to read as combed flat at cat distance."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Stamping REST to fold a belt into a cot—or hopping off past a disappointed pillow—nails Depot humor cheaply at cat height, but tuning the step-off window and selling pillow emotion procedurally is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Pushing inside a giant whisk to bloom wires or snap shut into a metal egg delivers a tactile, cheap silhouette toy for The Under, though separating gentle from hard pushes on digital inputs risks misfires."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting a biscuit tin to tap Robin's slipper or trap a rattling marble is dirt-cheap, floor-level household gold, but nudging a rolling marble back under a loose rim risks feeling fiddly without assist."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Meowing soft or loud into a giant horn for a floating halo or wobbly hat gives sound a playful, cheap visual payoff, though keeping the giant record readable from a cat-height camera is a framing hazard."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Shuffling on a drying rack to swing a sock at Robin or wear falling underpants is funny slapstick, but Robin's face sits high for a cat camera and procedurally framing the cat's head risks ugly clipping."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Lifting by suction cup and dropping onto a seat-belt trolley has cute Depot charm, but it plays like a linear mount-and-exit ride with a vague shelf payoff rather than a true two-way label choice."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Uncovering a brass bell in broken hourglass sand to bat or bury under a moving mound feels dreamy, but deformable floating sand strains a 60 fps procedural budget while silent tumbling mutes bat feel."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Flipping a bath mat to snap a clinging hair tie or leave a curly tail is grounded and floor-readable, but inaction as half the choice, tiny visual stakes, and Robin's absence make it too slight to replay."
+    }
+  ]
+}

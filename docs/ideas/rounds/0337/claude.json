@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:42:56.181Z",
+  "digest": "6976d346b2e120d09de24a8eeeda8986ab6daa48216605eeb62ef835adf5e464",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Classic, believable cat mischief with an instantly readable pull-strength choice and a funny Robin reaction. Risk: a fluttering tissue chain needs cheap cloth that still reads at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The solemn brush combing the tail is a delightful, cheap and very readable payoff to a clear position choice. Risk: the centered option is plain, so few players may choose it twice."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Two noses on one trail gives a warm shared moment and the cobweb moustache is a strong comic reward. Risk: the kneeling Robin animation adds cost, and crumb flicks are tiny at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A drifting mitten that waves at itself is a distinct dream image with a clear two-hole choice. Risk: a cat hidden inside the mitten can make the cause and the result hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Walking a giant tape coil like a wheel, then floating in a numbered ring, suits the dream scale well. Risk: coil and unwind physics may feel fiddly and blur the walk-or-leap difference."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The plug tapping the tub like an impatient visitor is charming and household-true. Risk: chain swing physics are fussy, and the drain option gives a weak plop payoff."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding a puzzle piece as a bewildered figurehead is a fun image. Risk: swat aim on edge versus knob is hard to read, and the neat slot result feels like a pass or fail outcome."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A KEEP LEVEL label that tips the tray fits the Depot logic clearly. Risk: both outcomes are flat, because gliding through a door or parking by boxes gives little delight."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Sitting in a HOLD OPEN beam shows that machines obey labels. Risk: waving parcel flaps are a weak payoff, and the cat mainly waits instead of making mischief."
+    }
+  ]
+}

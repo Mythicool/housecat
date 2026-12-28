@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:32:35.332Z",
+  "digest": "72c0435a452df4b3b8d8911242b8622ebce70de8be860a5630b1aff154f624ac",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Pulling RESERVE tape backward turns cat mischief into a readable Depot tool that halts belts or parks boxes, though release timing and backing-up controls need clear cues."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Shifting weight on a giant safety pin offers a clever physical choice between billowing sail and slow swing, though faking the cloth catch cleanly at 60 fps is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A giant thimble doubles as a percussive pebble toy and a cozy ear-peeking boat with cheap procedural rattle audio, though swat aim needs generous assist and the drift ride risks feeling passive."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The KEEP FLAT press creates a cheap, readable comedy loop between sliding off and earning an inviting square throne, though the press must clearly read as gentle rather than hazardous."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Stamping a sticky paw print versus prompting Robin's fur-comparison gag is endearing household mischief, though tiny roller decals and human pantomime are hard to read at cat height with procedural art."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Loafing under a SINGLE PARCEL gate versus earning a polite tail salute is super cheap and readable at cat height, though it plays like a minor doorway gag unless held flaps affect passing parcels."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Meowing into a floating whistle is a distinctive dream hook, but projecting a readable face onto a procedural bubble and animating upside-down hanging strain existing cat actions and the art budget."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Draping tinsel across Robin's glasses or wearing ear party hats is cute holiday slapstick, but glasses sit awkwardly above cat height and procedural garland physics will easily clip."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Wearing a toast rack as a tiny crown is a silly gag, but squeezing through thin metal bars breaks believable collision and existing actions while jumping over yields a weak, unmotivated rocking payoff."
+    }
+  ]
+}

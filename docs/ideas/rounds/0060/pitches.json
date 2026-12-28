@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Last Crumb",
+    "pitch": "You follow a crumb trail across the kitchen and swat the final crumb toward Robin's slipper. Robin lifts one foot and finds the whole trail behind it. Eat the last crumb instead, and Robin keeps searching while you wash your face."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord's Final Inch",
+    "pitch": "You paw an unplugged lamp cord out from under the sofa, drawing the last inch into view. Robin crouches to retrieve it, and you tuck it back underneath. Leave it out instead, and Robin finds you sitting proudly beside the plug."
+  },
+  {
+    "id": "H3",
+    "title": "The Receipt Inspection",
+    "pitch": "You pin a long grocery receipt with one paw while Robin tries to pick it up. Its free end curls over your head like a paper hat. Lift your paw instead, and Robin walks away with the receipt trailing behind."
+  },
+  {
+    "id": "U1",
+    "title": "Piece of the Picture",
+    "pitch": "You jump onto a giant jigsaw piece floating beside an unfinished picture. Land on its painted side and your shadow completes a tiny face below. Land underneath instead, and the piece covers the face, leaving only its enormous surprised eyes."
+  },
+  {
+    "id": "U2",
+    "title": "A Top-Notch Seat",
+    "pitch": "You grab the stem of a giant wooden top as it turns slowly through the air. Hang on and your paws trace a neat circle around its painted stripes. Let go halfway, and you drift backward watching the stripes chase your tail."
+  },
+  {
+    "id": "U3",
+    "title": "The Missing Thimble",
+    "pitch": "You jump into a giant thimble floating open-side up, sending it tumbling gently through the air. Stay inside and your ears appear through its opening with each turn. Jump out instead, and it drifts away looking like an empty little helmet."
+  },
+  {
+    "id": "D1",
+    "title": "Delivery for the Door",
+    "pitch": "You swat a loose OUT label onto yourself and approach the automatic loading door. It opens for your departure, revealing a row of waiting empty trolleys. Peel the label off before reaching it, and the door stays shut while the trolleys roll past outside."
+  },
+  {
+    "id": "D2",
+    "title": "Under Scrutiny",
+    "pitch": "You rub against a parcel marked INSPECT, pressing its label onto your fur. The inspection lamp follows you, projecting your whiskers across the wall. Shake the label onto an empty box instead, and the lamp solemnly examines the box while you slip past."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Roller",
+    "pitch": "You grab a HOLD label and drop it onto a short conveyor roller. The roller stops with one box balanced on top like a hat. Drop a MOVE label there instead, and the roller sends the box gently into a waiting stack."
+  }
+]

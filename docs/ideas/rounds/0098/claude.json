@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:16:26.637Z",
+  "digest": "157d0a0190749663fb2dc733e71b0b9d2b56e63a0ba63b90ebf4332cce461926",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Rows of rubber ducks silently watching you is a great punchline, and the tail-out hide is cheap and readable; risk is that many visible ducks strain the 60 fps budget without instancing."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A believable prank with a clear cause and a warm payoff in Robin's suspicious look; risk is that a mismatched pair of slippers is hard to read from cat height without a close-up beat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Both outcomes deliver strong physical comedy, from the pop-up cake to Robin's nose catch; risk is that the catch needs exact timing and costly bespoke animation for Robin."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A meow turned into a giant kazoo buzz is a toy you would play twice, and the feather is a gentle reward; risk is the cramped camera when the cat crawls inside the mouthpiece."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Cheap and funny, the dignified backward loaf suits the label-obeying Depot well; risk is that the link from the sideways label to the loaf pose is unclear before the player tries it."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Your huge face in a lens is a vivid dream image; risk is that real magnification needs a render-to-texture pass that is expensive at 60 fps, and the coin-eyes gag reads weakly."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Streaming whiskers is a nice sensory reward from a small swat; risk is that wind effects and a saluting sticky note are subtle and repetitive, so the choice feels low-stakes."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Label logic fits the Depot, but a seat belt around an empty box is a confusing joke; risk is that neither outcome gives a clear, delightful payoff at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Drifting with a giant ribbon has a dreamy mood, but a bow or a tickled button reads abstractly; risk is that ribbon physics is costly and the consequences are too soft to notice."
+    }
+  ]
+}

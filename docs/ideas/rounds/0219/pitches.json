@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Pot's Other Resident",
+    "pitch": "You tip an empty flowerpot with your paw, revealing a toy mouse Robin thought was lost. Tip it toward Robin and the mouse rolls to her feet; tip it toward yourself and you can sit triumphantly on the evidence."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe Gap",
+    "pitch": "You slide the wardrobe door with your paw and discover Robin's forgotten party hat hanging inside. Push the door farther and the hat tumbles onto your head; pull it back and Robin gets a glimpse before it disappears again."
+  },
+  {
+    "id": "H3",
+    "title": "The Crooked Calendar",
+    "pitch": "You jump onto Robin's desk and paw a crooked desk calendar. Push it flat to uncover a photo of yourself tucked underneath; flip it upright instead and the photo pops out, leaving your younger face peeking over the dates."
+  },
+  {
+    "id": "U1",
+    "title": "Two Ends of a Horseshoe",
+    "pitch": "You leap onto one end of a giant magnetic horseshoe and float as it tilts toward a cluster of spoons. Choose the other end and it tips toward keys instead, giving you a rattling crown or a wobbling silver mustache."
+  },
+  {
+    "id": "U2",
+    "title": "The Last Carriage",
+    "pitch": "You grab the loose coupling of a giant toy train while its engine circles slowly in the air. Let go early and the carriage drifts into a stack of blocks; hold on longer and you arrive wearing its tiny conductor's cap."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Thimble",
+    "pitch": "You jump into a giant thimble floating beside a spool. Curl up inside and your weight turns its open end toward the spool, revealing a nest of lost needles; jump onto its rim instead and the thimble spins like a dimpled moon."
+  },
+  {
+    "id": "D1",
+    "title": "The Roller Reads You",
+    "pitch": "You swat a barcode roller against one of two dangling labels. Scan CAT BED and a machine unfolds a padded tray beneath you; scan EXPRESS and it extends a short conveyor, delivering you gently to a waiting cardboard taxi."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call at Receiving",
+    "pitch": "You push through a plastic strip curtain marked ARRIVALS, and the warehouse opens a receiving hatch to present you with an empty box. Slip through the RETURNS side instead and a machine politely slides the same box back over your head."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Lifter",
+    "pitch": "You grab a dangling label on a small lifting platform and pull it across the reader. Choose DISPLAY and the platform raises you into a shop-window pose; choose STORAGE and it lowers you behind a row of boxes, leaving only your ears visible."
+  }
+]

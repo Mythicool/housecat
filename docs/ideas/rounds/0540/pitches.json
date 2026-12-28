@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumbs for Company",
+    "pitch": "You nose a crumb trail across the sunny floor toward Robin’s sock or beneath the dresser. Follow it to Robin and she rests a hand beside you; send the crumbs under the dresser and a forgotten toy rolls out after a pause."
+  },
+  {
+    "id": "H2",
+    "title": "Cord at the Door",
+    "pitch": "You bat the slack lamp cord beside Robin’s chair, making its loose plug slide across the floor. Nudge it toward Robin and she gathers it away, then scratches your chin. Leave it alone and she drapes it over the chair herself."
+  },
+  {
+    "id": "H3",
+    "title": "The Bookmark's Other Reader",
+    "pitch": "You tug the ribbon bookmark dangling from Robin’s closed book. Pull gently and the book opens to a page where she has tucked a feather; pull harder and the book flops shut around the ribbon, leaving you wearing a paper cape."
+  },
+  {
+    "id": "U1",
+    "title": "Piece Offering",
+    "pitch": "You leap onto a giant floating jigsaw piece and push off either its tab or its hollow. One push sends it drifting into a matching gap, completing an enormous painted fish; the other turns it around to reveal the fish’s ridiculous backside."
+  },
+  {
+    "id": "U2",
+    "title": "A Top for Two Landings",
+    "pitch": "You swat the stem of a giant wooden top drifting beside you. A light tap leaves it slowly spinning, so you can settle on its broad shoulder; a harder swat flips it over, exposing a tiny painted face that stares back."
+  },
+  {
+    "id": "U3",
+    "title": "The Colander Constellation",
+    "pitch": "You jump inside a giant floating colander and paw at one of two loose corks plugging its holes. Remove the upper cork and a ribbon of bubbles lifts you out; remove the lower one and bubbles puff your fur into a round halo."
+  },
+  {
+    "id": "D1",
+    "title": "Doorstep Delivery",
+    "pitch": "You grab a loose label marked HOLD or RELEASE and drop it beneath the automatic loading door’s scanner. HOLD makes the door pause just high enough for you to loaf underneath; RELEASE raises it fully, revealing a queue of empty carts waiting politely."
+  },
+  {
+    "id": "D2",
+    "title": "The Inspection Lamp's Verdict",
+    "pitch": "You sit beneath the inspection lamp and swat a label marked SPOTLESS or DUSTY into its beam. SPOTLESS makes a small brush polish your empty box; DUSTY sends it after a drifting fluff, which escapes by settling on the brush."
+  },
+  {
+    "id": "D3",
+    "title": "A Carton's Day Off",
+    "pitch": "You push a label marked STACK or REST onto an empty carton beside the packing machine. STACK makes the machine place a second carton neatly on top; REST makes it fold the first carton flat, producing a perfectly sized lounging mat."
+  }
+]

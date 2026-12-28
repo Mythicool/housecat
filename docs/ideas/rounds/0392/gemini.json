@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:40:42.482Z",
+  "digest": "9215f45f55cbdb12965fb44fc8f24ab992b31ecd31e3d2de7a36411d1c725029",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Weight-shifting on a flexing giant comb tooth turns simple walking into a catapult or gentle ramp, though tuning tooth springiness so launches feel crisp rather than slippery is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Slipping inside for an under-door paw concert with Robin or staying out to chase your reflection delivers two replayable cat gags, risking cramped closed-door framing and mirror cost at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Riding a bouncing rubber stamp creates a snappy timing choice between stamping a paw dent or becoming its furry handle, though rapid bounces risk finicky grab timing and dizzying cat-height framing."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Pushing through or ducking under a RETURN strip curtain creates funny cat-height slapstick with a literal scanner, risking cheap-looking or jittery strip physics at 60 fps and unclear escort motion."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pulling a dangling teabag tag into a soggy puppet versus batting it onto the mug gives a cheap, tactile Robin prank, though tiny tag hitboxes and damp-paw feedback risk feeling finicky to read at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting a PRESENT label onto a ribbon dispenser nails The Depot's label-hijacking hook by gift-wrapping you, but leaving it alone is a passive watch branch and procedural bows risk clipping."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hovering in an air curtain or loafing on its edge to puff your tail is a cheap physical toy, but cheek ripples barely read from behind at cat height and the LIGHTWEIGHT label feels purely decorative."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Drifting on a giant toy train inside a glowing lampshade tunnel or atop its roof sells dreamy Under scale, but both choices collapse into passive scenic rides whose empty-carriage joke reads poorly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Loafing or stretching in a sun patch while Robin stages a houseplant around you is cozy and cheap, but waiting passively on scripted animations for subtle furry-pot and leaf gags reads poorly as a cat-height mechanic."
+    }
+  ]
+}

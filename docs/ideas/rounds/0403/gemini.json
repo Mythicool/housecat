@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:03:20.207Z",
+  "digest": "c75ee14b85fa8d4bf9713fb11d5282eecaaea126b41cb8b567ea9498f2c63c62",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Walk-vs-jump turns core cat movement into hilarious, readable Depot misreads you will replay, though tuning the height trigger and keeping the procedural display legible is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting one prop delivers tactile bowl-spinning or deadpan countertop comedy with Robin at cat height, though separating handle and bowl hitboxes cleanly without finicky aiming is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Pushing off the giant chalk cat gives both choices a playful wearable silhouette change at cat height, though keeping procedural chalk readable under a 60 fps budget is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Choosing a gentle umbrella tip-slide or a clean dismount makes a charming, cheap hallway stunt, though selling smooth umbrella physics and framing Robin's applause at cat height is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Kicking a giant abacus bead on a cheap 1D rail creates an evocative audience-versus-solo-stage mood, though abstract beads risk reading as plain motion unless lighting, sway, and audio sell the theater."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Pulling a label backing strip offers a playful Depot ribbon toy right around the cat, though both outcomes feel similar and procedural paper looping around a moving cat risks ugly clipping."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Auto-refilling tissues promise silly slapstick with Robin, though landing a tissue mustache from a paw pull strains household believability, sits above cat height, and risks janky procedural cloth draping."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant pocket watch nails The Under's dreamy scale cheaply, though gripping an hour hand that barely moves risks feeling like broken input rather than comedy and leaves both choices too passive."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Swatting conveyor map arrows creates a cute parcel-hall photo gag, though both branches are passive, overly similar screen gimmicks sited above cat height that risk render-to-texture 60 fps overhead."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fur Collector",
+    "pitch": "You rub your cheek against Robin’s lint roller, then swat it across the rug or leave it by the sofa. Rolling it gathers a ridiculous furry coat; leaving it still lets Robin clean a sleeve before you decorate it again."
+  },
+  {
+    "id": "H2",
+    "title": "Mirror Inspection",
+    "pitch": "You paw a little hand mirror flat or tilt it against a cushion. Flat, it catches Robin’s surprised face as they lean over you; tilted, it reveals your own ears twitching above the cushion like two suspicious gray sails."
+  },
+  {
+    "id": "H3",
+    "title": "The Coaster Question",
+    "pitch": "You hook a cork coaster off the coffee table and carry it to Robin’s chair or drop it beside your food bowl. Robin puts a mug on the chair coaster; at the bowl, they inspect it for a missing snack."
+  },
+  {
+    "id": "U1",
+    "title": "A Thimbleful of Sky",
+    "pitch": "You jump into a giant thimble or push it onto its side. Inside, your weight slowly sends it drifting upward with your ears poking out; sideways, it rolls lazily through the air with you paddling after its open end."
+  },
+  {
+    "id": "U2",
+    "title": "Mouse on a Mission",
+    "pitch": "You swat the key of a giant wind-up mouse clockwise or anticlockwise. One way, it paddles through the air with its tail spinning behind it; the other, its feet cycle backward while its painted grin sails toward you."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Whisk",
+    "pitch": "You jump between the wires of a giant kitchen whisk or cling to its handle. Between the wires, your drifting weight makes them wobble around you like a silver cage; on the handle, the whole whisk pirouettes with you aboard."
+  },
+  {
+    "id": "D1",
+    "title": "Gatecrasher",
+    "pitch": "You push through a swing gate under a label reading IN or wait until it swings back under OUT. The warehouse sends your padded parcel bed toward the loading belt or the packing table, where a bow lands on your head."
+  },
+  {
+    "id": "D2",
+    "title": "Light Reading",
+    "pitch": "You loaf on the shipping scale alone or drag a paper label marked HEAVY onto it first. Alone, you receive a dainty tissue wrap; with the label, a machine lowers an absurdly large cushion for your supposedly enormous contents."
+  },
+  {
+    "id": "D3",
+    "title": "Return to Cuddler",
+    "pitch": "You swat a RETURN label onto your back or leave it stuck to the dispenser. Wearing it sends your parcel bed back to the sleepy clerk, who tucks you in; leaving it sends the empty dispenser trundling over instead."
+  }
+]

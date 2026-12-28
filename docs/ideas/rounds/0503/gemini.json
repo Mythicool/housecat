@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:19:35.891Z",
+  "digest": "98e42de9b4f679f7771d3b714e1d339189239eee4ae44e6e12edef17da0f447a",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Cat-height doorstop boing and loaf-vigil comedy make both Robin reactions irresistible to replay cheaply, though selling the spoon mimicry and knee-balance in minimal procedural art is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Routing a mailer onto OPEN for a tiny red carpet or SEAL to trap one runaway peanut delivers crisp, cheap Depot slapstick, but paw-push aiming can feel finicky and the tiny peanut may be hard to spot."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Aiming a lamp beam at STACK for a box fort or basking over WAIT for a polite box blends cat instincts with systemic Depot rules cheaply, though sitting on WAIT can hide the label and both box payoffs feel close."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Floor-level LOWER and RAISE labels give instant cat-height ramp and trolley physics that prototype cheaply, but the jump-versus-crouch verbs feel arbitrary and the waiting trolley needs charm to land the joke."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a giant tipping striped top or pushing its point to hover spinning overhead creates a cheap, kinetic Under toy, though tilting camera motion can disorient and an overhead spin risks leaving cat-height view."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Clamping a floating sheet into a clothespin hammock or making a wooden-footed ghost is delightfully replayable Under whimsy, but convincing dual-state cloth at 60 fps and a grab-and-drift verb raise prototype cost."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Shutting a giant music box for a glossy reflection or opening it to an upside-down sky nails dreamy Under mood, but it plays more like a static photo-op whose reflection and overhead sky strain cat-height 60 fps clarity."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a lamp cord so Robin chases its wall shadow is playful household mischief, but staying still yields a flat step-over non-event and wall-high shadows pull focus above cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Nudging a silent timer fits classic table-clearing cat mischief cheaply, but Robin shelving it ends play above cat height and sitting beside it so Robin places it beside you barely changes anything."
+    }
+  ]
+}

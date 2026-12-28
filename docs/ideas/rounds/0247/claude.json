@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:19:20.407Z",
+  "digest": "cc60abfab3c52af608c289ad492f925371f32b7ae5071ac04758b283384c48b0",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Choosing between a trail that brings Robin and a dustpan you can sit in is warm and worth a replay, but crumbs are tiny and Robin's path must read clearly at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "The waking duck eye and the polite teacup head are both funny and cheap, but players must see that the two gaps lead to different results before they push."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A coaster as a one-paw bed, or a coaster that rolls to Robin so you steal their spot, is simple and believable, but the edge roll needs reliable physics."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A striped tape nest against a floating runway is striking and distinct, but the spring motion may cost frames and being stranded can feel like a failure."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Diligent wedges that grow into absurd stacks reward repeated switching, but the loop needs a clear end and the stacks must not strain physics or the frame budget."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A cape or a paper collar is a cute payoff, but cloth simulation is costly and wrapping a cat can read as restraint, not play."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "The ankle tap is a believable prank, but the plugged empty tub is a weak and unclear payoff, and the chain physics add cost."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A floating wooden bonnet is an odd, pleasant image, but the shaving boat is hard to read and spinning in place gives little reason to try again."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A door that obeys an arrow fits The Depot, but both outcomes are flat, and empty carts give the cat nothing to enjoy or claim."
+    }
+  ]
+}

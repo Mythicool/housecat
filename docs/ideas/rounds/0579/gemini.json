@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:57:43.796Z",
+  "digest": "af69fe951fc1f8f16464dc49c8c17176b703bc6e003ff8db30ba1a536793627e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Turns classic pot-hiding into a warm two-beat comedy with Robin—pretend plant or pop-up surprise—on a tiny asset budget, though camera framing inside the pot risks hiding Robin's lean-in cue."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Giant magnetic keys snapping into a crown or spinning skirt deliver unforgettable dream-scale spectacle at cat height, though distinguishing and reliably swat-aiming teeth versus heads could feel finicky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing under a bow machine for a tiny ear bow or nose-only giant bow is cheap, hilarious, and instantly readable at cat height, but risks feeling like a one-joke cosmetic toggle with little follow-up play."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Routing a return label through a strip curtain to loop yourself back or summon an empty box nails Depot logistics, though mid-jump strip placement and arbitrary left-versus-right rules risk confusing players."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Cracking a wardrobe door to bat a bobbing robe belt or get caught between hanging coats frames cat-height mischief naturally, but analog gap thresholds and why the belt stops risk feeling fussy or arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Floating off a giant pencil in an eraser cap versus skating paw smudges over notebook paper feels cheaply dreamy, yet the detached-cap logic is odd and low-gravity drifting risks disorienting controls."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Tricking a parcel scanner into projecting a wide or skinny outline around you fits Depot humor, but dangling stripe widths and flat floor projections read poorly at cat height for a thin visual gag."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Gentle-pull versus sharp-yank mat physics offers tactile expression, yet a sliding or spinning spoon on a flat counter has weak cat-height silhouette, minor comic payoff, and fussy friction tuning."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Driving a giant toy train between a lampshade shadow cone and a mirror gag is a clever visual pun, but the backward-mirror spatial logic is muddled and real-time reflections plus aligned shadows strain 60 fps."
+    }
+  ]
+}

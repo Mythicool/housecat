@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:45:28.360Z",
+  "digest": "310f43319727b3b2311eced583348c522db3437b73eb49cb9a15270d364f0037",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Shifting your weight on a giant cork to tilt-dock or center-drift is a tactile, replayable toy, but tuning buoyancy so steering feels snappy without sluggishness or slip-offs is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Flopping Robin's newspaper over your ears or springing it into peekaboo delivers instant, readable cat mischief, though camera occlusion under the pages and a fussy jump-timing window are key risks."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Riding a FOLLOW trolley or swatting STOP so it later brakes on every tail flick nails Depot's label rule with sharp comedy, though staging the resume loop so tail-flick causality reads clearly is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Spinning a giant teacup from its handle or freezing an astonished painted flower from the rim offers vivid surreal contrast, but curved-handle collision and camera motion risk feeling cramped or dizzying."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tugging Robin's scarf so she learns to leave a loop or checks for your paw anyway is warmly charming, though pacing a quick habit payoff and keeping procedural cloth folding crisp are key risks."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Meowing to make an eager sorting arm push out every box or neatly tidy up when you leave is cute, but it ignores Depot's label-obeying premise and risks cluttering cat-height space with boxes."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting a rubber duck to bob under a dripping tap or stare solemnly at Robin by the drain is funny, but finicky swat aim, tub-height geometry, and Robin's delayed reaction weaken immediate feedback."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Swatting OPEN and CLOSE labels to swing a welcome mat out or tuck it in with fringe showing fits Depot cleanly, but it plays like a simple two-button door toggle with little reason to retry."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a giant snowflake's blue or orange tip to land a different arm on a floating mitten fits the dreamy scale, but the symmetrical spin payoff is too abstract and low-stakes from cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:00:31.031Z",
+  "digest": "6435b944b0832a1532bc05a63d2fcddfcc0f60890cb665ea3bb4edc37acaed71",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting a label onto a rolling stool makes Depot's rule systemic with two hilarious payoffs, though reliable sticker-aim and framing the clerk's reaction over a desk at cat height are the main risks."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Balancing on a giant snowflake to either lid a teacup or glide apart delivers a cheap, tactile Under physics toy, though the snowflake can hide the cup below at cat height or tip too easily before players settle."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Jumping into a grocery bag turns exit timing into cheap, crinkle-rich comedy with Robin, though camera occlusion inside the bag and seeing Robin applaud from cat height are the biggest risks."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Graduated scarf pulling creates grounded, cat-height slipper slapstick that makes Robin shuffle after you, though stable 60 fps cloth draping and clear gentle-versus-yank force thresholds are tricky to prototype."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Opening a giant eyeglass case wide or halfway to tuck or pinch a cloud into twin puffs is a charming dream pun, though believable 60 fps cloud deformation and reliably hitting a halfway nudge are major risks."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Choosing to hide inside or sit outside a literal-minded parcel locker delivers a neat, cheap Depot pillow gag, though it risks feeling like a static two-state animation with cramped camera framing inside the cubby."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting an oven mitt's cuff or thumb for a waving spin or a paw-plant invite is cute and cheap to build, though distinguishing tiny hit zones on a sliding floor prop from cat height can feel accidental."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Bailing off a literal-minded turntable so it solemnly presents your toy mouse is a funny Depot joke, though staying put feels passive and the punchline relies on an awkward, unstated toy-mouse setup."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Landing on a giant sundial's rim or lid to sweep or fold its shadow is poetic Under imagery, though flat shadow geometry reads poorly at cat height and lacks a tactile payoff worth repeating."
+    }
+  ]
+}

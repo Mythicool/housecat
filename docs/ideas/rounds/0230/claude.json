@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:45:59.961Z",
+  "digest": "c4e339fe72eb28513baff94ec3db3c891af2a9bb498f0b6b07c62654c19135d6",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: two cat instincts, hiding and swatting, give a moving bag of ears and a skidding bag, with a warm Robin line. Risk: Robin's reaction must change with each outcome, or the second try feels hollow."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hook: a late chalk cat copies your jump, and that echo is a surprise worth a second try. It is cheap with delayed input replay. Risk: the sun choice feels unrelated and weaker than the doorway."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: your own shadow wears a giant pointed hat, which is a funny, readable reward. Risk: a sundial needs a clear light source under a sofa, and the tipping-pointer outcome is less charming than the loaf outcome."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the label system plays out clearly, with a slow showpiece spin or a row of bowing boxes. Risk: the cat rides passively on DISPLAY, and the night-camera payoff may not read at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the printer comments on your voice, and the felt hood that drops like a lampshade is a good visual joke. Risk: silence is not an action, so the trigger needs a clear timer or cue."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a tissue box that suddenly looks surprised is a cute visual pun. Risk: printed eyes under a tissue break household believability, and a box on a table is hard to read from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant marble stretches or shrinks your reflection, which suits the dream of lost things. Risk: real-time refraction strains the 60 fps budget, and the two outcomes are only mildly different."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a napkin sails into Robin's lap, which is good believable chaos. Risk: a cat hiding under a placemat and lifting a plate is not physically plausible, and the stage idea lands weakly."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a scenic route ends with a paper crown, which is a small, kind joke. Risk: both branches give the same cushion on a passive ride, so the choice has little visible consequence."
+    }
+  ]
+}

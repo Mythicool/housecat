@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Unmatched Commute",
+    "pitch": "You grab one of Robin's slippers and drag it beneath the chair. Robin hops across the room wearing its partner, then fetches the missing one. Leave both slippers alone and Robin walks normally, with no complimentary hopping show."
+  },
+  {
+    "id": "H2",
+    "title": "Fan Club of One",
+    "pitch": "You sit perfectly still in front of the desk fan, letting its breeze puff your cheek fur into a magnificent mane. Move aside and the breeze catches Robin's sticky note instead, plastering it across the fan grille."
+  },
+  {
+    "id": "H3",
+    "title": "A Very Private Appointment",
+    "pitch": "You jump into Robin's open umbrella as it dries on the floor. Your weight tips it shut around you, leaving a cat-shaped bundle. Stay beside it instead and Robin picks it up, revealing a perfectly ordinary, catless umbrella."
+  },
+  {
+    "id": "U1",
+    "title": "The Bow That Got Away",
+    "pitch": "You grab an unspooling ribbon and kick off a giant spool. Hold on and the ribbon wraps you in a drifting bow; let go and the loose end curls around the spool, tying it shut with a gigantic knot."
+  },
+  {
+    "id": "U2",
+    "title": "Through the Looking Lenses",
+    "pitch": "You leap through one lens of a giant pair of spectacles and emerge looking enormously magnified to a tiny floating rubber duck. Leap through the other lens and you appear tiny instead; the duck turns to follow you either way."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleepy Stapler",
+    "pitch": "You land on the raised jaw of a giant stapler and stay perfectly still. It slowly closes around you like a yawn, leaving your tail sticking out. Jump off early and its jaw springs back, launching a lazy cloud of staples."
+  },
+  {
+    "id": "D1",
+    "title": "Spiral Special Delivery",
+    "pitch": "You swat a SPIRAL label onto a waiting parcel, and the sorter sends it down the spiral chute, where it circles past you again and again. Put the label on yourself instead and you take the dizzy ride while the parcel goes straight ahead."
+  },
+  {
+    "id": "D2",
+    "title": "The Patient Pickup",
+    "pitch": "You loaf perfectly still on a WAIT label at the foot of the van ramp. The loading machine parks beside you, blinking politely. Step off the label and it resumes loading, carrying you up the ramp on an empty tray."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Paws",
+    "pitch": "You press a HANDLE label onto a parcel beside the lifting crane, and its hook picks the parcel up by a pop-up handle. Wear the label yourself and a soft loop rises around your middle; the crane lifts you gently into a waiting basket."
+  }
+]

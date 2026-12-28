@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:13:17.281Z",
+  "digest": "30afd16b9b0691e82924c35944c9a893067ce208ecae5fa9f4afd053c86296f0",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Freeze-or-scuttle peekaboo with a role flip is instantly readable and worth replaying. Risk: Robin's peek timing and sight lines must feel fair, not random."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Pinning a stretchy shadow and slingshotting it into bells is distinctive, dreamlike and tactile. Risk: players may not see the link between shadow and bunny at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Nesting boxes to fool label-obeying machines fits both cats and the Depot, and the empty-shell wave lands well. Risk: hidden state inside boxes may be hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Herding a dough bubble ends in a cat-ear loaf, a lovely domestic payoff. Risk: a soft dough simulation may cost too much of the 60 fps budget and feel mushy."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A paw-print mat that summons movers is a clear, cheap rule with a cute chase. Risk: mat-dragging between lanes may become fiddly logistics, not mischief."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Very true-to-life book blocking with a sweet tent reaction and a cheap build. Risk: the choices are thin, so a second try may feel the same as the first."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Zipping a bridge across a giant purse is a strong image with a timing choice. Risk: the bursting purse reads like a failure state and the coin-scale goal is vague."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Four-beat paw replay on plungers with a box-on-head finish is charming. Risk: delayed indirect control makes the consequences hard to read and to plan."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Recording pawsteps on a watch face for playback is a novel puzzle. Risk: it is abstract and hard to explain, and the 'walking bed' goal is unclear at cat height."
+    }
+  ]
+}

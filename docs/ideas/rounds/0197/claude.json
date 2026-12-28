@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:39:56.310Z",
+  "digest": "c2795e0722eb9df728051b06cdf1bb7bb75dbe908dd151377b67ac2f674189cd",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: one stamp turns a belt into a cot, which shows the label rule clearly, and stepping off early adds a funny choice. Risk: players need to learn early that the cat carries a parcel tag."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a hidden marble gives two believable payoffs, a slipper tap for Robin or a mysterious rattling tin. Risk: the marble may roll unpredictably, and the tin's rattle needs a visible cause."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: shuffling left or right picks who wears the laundry, and Robin's reaction is easy to read. Risk: the cloth must swing and slide convincingly on a cheap budget, or the gag falls flat."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the warehouse mistakes whiskers for packing, and backing out earns a giant box, which suits a cat. Risk: at cat height, players may not see their own combed whiskers."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: a hair tie found under the mat is believable, and the curly mat tail is a cute alternative. Risk: both outcomes are small, and Robin barely takes part, so players may not try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a visible meow puff that knocks a record into a hat is distinctive, dreamy and funny. Risk: soft and loud meows may not exist as current actions, and mapping them could feel fiddly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a silver flower or a metal egg around the cat is a strong image for The Under. Risk: gentle versus hard pushes are hard to read, and animating many wires could cost frame time."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a silent bell drifting through floating sand is a lovely dream contrast. Risk: thousands of grains could break the 60 fps budget, and the mound that follows the paw has an unclear purpose."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: being lifted like a parcel and then offered a seat belt is a gentle joke. Risk: the shelf view gives no clear payoff, and grabbing a suction cup may need a new action."
+    }
+  ]
+}

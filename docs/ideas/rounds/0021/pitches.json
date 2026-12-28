@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Drip Committee",
+    "pitch": "You swat a spoon in the dish rack, tipping it so its last drop lands on Robin’s sleeve. Leave the spoon upright instead and the drop lands on your paw; Robin watches you inspect the rack for the culprit."
+  },
+  {
+    "id": "H2",
+    "title": "Board Meeting",
+    "pitch": "You jump onto the squeaky floorboard, and Robin peeks around the doorway expecting you. Creep across the silent edge instead and you reach Robin unseen, just as a second squeak reveals the board’s forgotten rubber duck underneath."
+  },
+  {
+    "id": "H3",
+    "title": "The Tea Towel Fold",
+    "pitch": "You grab a corner of the tea towel hanging from a drawer and pull it down to uncover Robin’s missing recipe card. Tug the other corner instead and the towel settles over your head; Robin reads the recipe to a very attentive little ghost."
+  },
+  {
+    "id": "U1",
+    "title": "A Harbor Underfoot",
+    "pitch": "You paw loose the sand around a buried toy sailboat, exposing a tiny painted passenger waving from its deck. Jump onto the buried stern instead and the bow rises free, carrying the passenger upward while you drift slowly away."
+  },
+  {
+    "id": "U2",
+    "title": "Close Enough to Sniff",
+    "pitch": "You grab the rim of a giant telescoping spyglass and pull it open, revealing a painted eye on the hidden tube. Push it closed instead and a puff of trapped air sends you floating backward while the eye slowly disappears."
+  },
+  {
+    "id": "U3",
+    "title": "The Loaf That Floated Away",
+    "pitch": "You jump onto a giant floating oven dial, turning its pointer toward a painted loaf; a hidden bread picture pops out of the dial’s rim. Swat the pointer the other way and a painted fish appears, wearing a chef’s hat."
+  },
+  {
+    "id": "D1",
+    "title": "The Heaviest Little Parcel",
+    "pitch": "You loaf on the weighbridge beside a parcel labeled LIGHT, and a lamp flashes TOO HEAVY above you both. Jump off before the reading settles and the lamp changes to LIGHT; the parcel rolls onward while the bridge waits for you to return."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow with Stage Fright",
+    "pitch": "You swat a loose direction arrow on a parcel label so it points left; the conveyor sends the parcel through a little left-hand door. Flatten it pointing right instead and the right-hand door opens, revealing a machine holding an identical arrow."
+  },
+  {
+    "id": "D3",
+    "title": "The Borrowed Bow",
+    "pitch": "You grab the loose end of a parcel’s GIFT label and pull it onto your fur. A bow-tying machine drops a bow onto your head; leave the label on the parcel instead and the machine decorates its intended customer."
+  }
+]

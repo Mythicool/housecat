@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag Full of Cat",
+    "pitch": "You jump into a paper grocery bag and rock it toward Robin, who sees the handles rise like startled ears. If you hide quietly instead, Robin peers inside and finds you staring back. The bag settles flat for another ambush."
+  },
+  {
+    "id": "H2",
+    "title": "The Tissue That Wouldn't Leave",
+    "pitch": "You grab a tissue and pull slowly, drawing a long white tail across the floor for Robin to follow. Swat the box instead and the tissue pops upright like a tiny flag. Robin tucks it back through the opening."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Peg's Decision",
+    "pitch": "You paw a loose laundry peg on Robin's rug, sending it skittering beneath a chair. Nudge it gently instead and it tips upright against a chair leg like a tiny guard. Robin retrieves it and sets it down again."
+  },
+  {
+    "id": "U1",
+    "title": "A Shadow to Ride",
+    "pitch": "You jump onto a giant pocket sundial's loose pointer and push off, gliding across its face as the shadow sweeps over the numbers. Jump from the opposite side and you drift backward, making the shadow appear to run away from you."
+  },
+  {
+    "id": "U2",
+    "title": "Chalk's Detour",
+    "pitch": "You swat a giant chalk stick across a drawn puddle, adding a bridge that lifts you gently over it. Bat the chalk sideways instead and it draws a curling bank; you float along the curve and emerge with a comically dusty nose."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Lens",
+    "pitch": "You hop onto a giant magnifying glass and paddle its handle, drifting over a field of forgotten buttons. Point the lens down to make one button loom absurdly large; tilt it toward yourself and your whiskers balloon across the floor below."
+  },
+  {
+    "id": "D1",
+    "title": "Turntable Passenger",
+    "pitch": "You jump onto the stretch wrap turntable beside a parcel and bump its existing KEEP UPRIGHT label onto your fur. The machine carries you in a stately circle; leave the label on the parcel and it wraps the box while you watch."
+  },
+  {
+    "id": "D2",
+    "title": "Map of the Night Shift",
+    "pitch": "You swat a hanging route map so its arrow points toward the packing bench, and a conveyor delivers you beside a waiting bow. Push it toward the dispatch door instead, and the belt presents you to an empty loading bay."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Paws",
+    "pitch": "You climb into an empty delivery tote and bump a NEAREST STATION label onto its side. The conveyor carries you to a scale that displays a cat-shaped silhouette; leave the label on the floor and the belt carries the empty tote away."
+  }
+]

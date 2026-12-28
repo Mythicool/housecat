@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:23:13.311Z",
+  "digest": "469ced1e21bb6812faff26f9efd17ed0875e30639871652899a7cd838c8647e7",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling a stiff tape tail and letting it zip home is real cat play and needs only a line renderer; risk: the choice is thin, and the snap back must never look like it hits the cat."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A loaf that turns the scale to HEAVY and sinks until only ears show is funny, cheap and easy to read; risk: a passive on/off choice, and the label rule is not clear at once."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin freezes mid-reach while the plates wobble like dominoes, which is good believable mischief; risk: wobbling plates suggest breakage, so the wave must end safe and look safe."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Riding a giant zipper shut to make a bridge is clear dream logic you can read at cat height; risk: jumping off early gives a weak non-event, and the bridge needs somewhere to go."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting an arrow to send your bed to a paw stamp or a shelf fits a hall where machines obey labels; risk: both results are passive rides, and the conveyor and lift cost more to prototype."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A feather that pops out beside you or far away is a distinct dream gag; risk: the far exit is hard to read from cat height without camera help, and waiting for the feather is dull."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A label strip that becomes a bow is a charming reward; risk: a robot arm that smooths tape on the cat can feel invasive, and contact animation is costly."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Digging order decides how the boat escapes, which is a nice idea; risk: players will not see that order is the cause, and the sand particles strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "A squeaky board that gives away the pounce is believable; risk: the hidden path ends with Robin already prepared, so success and failure feel alike and the choice is unclear."
+    }
+  ]
+}

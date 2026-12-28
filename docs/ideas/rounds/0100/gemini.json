@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:21:13.296Z",
+  "digest": "37d816feadad06af14981950b7c3c6f86f76e957efe8bad1092d3c033ec7f2cb",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Hijacking a HOLD suction cup to airlift a parcel or yourself is a standout Depot gag with cheap arm kinematics, though catch timing and gentle collar-lift posing risk feeling fussy or awkward."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning a SEPARATE divider into a personal cat lane gives crisp floor-level feedback and cheap sliding physics, though hiding behind cardboard risks obscuring the cat and dulling the payoff."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A giant velvet glasses case that frames your face or slowly applauds you is effortlessly charming and trivial to prototype, though it risks feeling like a one-off toy that briefly hides the cat."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Summoning an empty box via an ARRIVING light or ditching it to wave goodbye is a playful timing choice, though framing switch, beam, label, and conveyor cleanly at cat height is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Batting a slick ice cube to Robin for head rubs or watching it slide back in a puddle feels genuinely feline at floor level, though a floor-bound ice tray strains believability and hand rigs add scope."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tipping a drying-rack sock to drip on Robin's wrist or your own nose is classic two-way mischief, though a tiny water drop and Robin's high reaction are hard to read cleanly from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Getting a paw salute or paper-hat fold from Robin's magazine nails cozy household charm, though loafing feels passive and deforming a page around paws without clipping is brittle to prototype."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Seesawing a giant domino or balancing it upright has dreamy scale, though overhead ceiling circles fight cat-height sightlines and solid dots casting projections muddies physical readability."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Spilling glittering sand from a giant broken hourglass is poetic, but concave rotating glass collisions, transparency, and sand clouds strain procedural art and a tight 60 fps budget."
+    }
+  ]
+}

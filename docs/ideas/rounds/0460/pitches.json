@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Trousers Take a Step",
+    "pitch": "You swat one trouser leg hanging from the drying rack, making its partner swing into a slow, empty walk. Swat both legs together and they march in place; Robin looks up to find the laundry apparently exercising."
+  },
+  {
+    "id": "H2",
+    "title": "A Cube for the Kitchen",
+    "pitch": "You paw an ice cube from Robin’s freshly filled tray. Push it toward the table leg and it spins neatly around; send it across the tiles instead and Robin follows its shiny trail with a dishcloth."
+  },
+  {
+    "id": "H3",
+    "title": "The Doorway Whisker Arch",
+    "pitch": "Robin has made a little cardboard arch with soft yarn strands across its opening. You push through the middle and emerge wearing a momentary yarn fringe; squeeze around the side and the whole arch gently follows you across the floor."
+  },
+  {
+    "id": "U1",
+    "title": "The Hourglass Has Two Shores",
+    "pitch": "You jump onto the broken hourglass rim and dislodge a slow stream of floating sand. Land near the wide crack and it spills in a sparkling ribbon; land by the narrow crack and it puffs out like a tiny sandy sneeze."
+  },
+  {
+    "id": "U2",
+    "title": "Dots on the Ceiling",
+    "pitch": "You swat a giant domino standing beside two others, sending the row tumbling slowly upward. Start at the spotted end and the final tile lands dots-up on the ceiling; start at the blank end and it lands blank-side down."
+  },
+  {
+    "id": "U3",
+    "title": "The Toothbrush Ferry",
+    "pitch": "You jump onto the bristles of a giant lost toothbrush drifting beside a shelf. Land near its head and it bows, brushing a trail through floating dust; land on its handle and the bristles bounce you gently back to the shelf."
+  },
+  {
+    "id": "D1",
+    "title": "Temporary Attachment",
+    "pitch": "You swat a loose suction cup onto a parcel marked “ATTACH TO NEXT PARCEL.” The sorter sticks that parcel to you, and both of you glide down one belt. Leave the cup loose and the sorter sends it riding alone."
+  },
+  {
+    "id": "D2",
+    "title": "The Bay Has a Bedtime",
+    "pitch": "You jump against a dangling label beneath the loading bay light, flipping it from “DAY” to “NIGHT.” The light dims and a nearby conveyor tucks its empty belt under a cover. Flip it back and the belt stretches out again."
+  },
+  {
+    "id": "D3",
+    "title": "The Hiccup Sleeve",
+    "pitch": "You crawl into a short packing sleeve marked “INFLATE TO FIT.” A machine puffs it into a snug cat-shaped cushion around you. Swat the label over to “LEAVE FLAT” first and the sleeve slides along the belt like a very determined pancake."
+  }
+]

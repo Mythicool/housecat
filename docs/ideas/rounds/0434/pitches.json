@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Squeak Appointment",
+    "pitch": "You step on the squeaky floorboard while Robin folds laundry, and Robin looks up just as your paw rises again. Step around it instead, and Robin keeps folding until you settle on the last unfolded shirt."
+  },
+  {
+    "id": "H2",
+    "title": "Plug at the Edge",
+    "pitch": "You bat the loose bathtub plug across the dry tub, and its chain follows in a noisy zigzag that makes you jump sideways. Grab the chain instead, and the plug creeps after your paw like a reluctant shadow."
+  },
+  {
+    "id": "H3",
+    "title": "The Empty Lunch Bag",
+    "pitch": "You hide in Robin’s open lunch bag and meow; Robin peers inside, finds you, and later checks the bag before packing it. Stay silent instead, and Robin reaches for the bag, spots your ears, and fetches another."
+  },
+  {
+    "id": "U1",
+    "title": "A Very Long Look",
+    "pitch": "You jump onto a giant telescoping spyglass, and it slides shut beneath you, gently puffing you toward its enormous eyepiece. Swat it open first, and you drift past the far end as your reflection shrinks into the distance."
+  },
+  {
+    "id": "U2",
+    "title": "The Springy Inch",
+    "pitch": "You land on a loop of giant coiled measuring tape, and it unrolls beneath you, revealing numbers as you float forward. Crouch inside the coil instead, and it curls around you until only your ears peek above the numbers."
+  },
+  {
+    "id": "U3",
+    "title": "The Button Moon",
+    "pitch": "You push off an enormous loose button and drift through one of its holes, leaving the button slowly spinning behind you. Jump onto its rim instead, and you ride around the holes while the room turns lazily overhead."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow with Stage Fright",
+    "pitch": "You swat the direction arrow on your parcel label toward an open chute, and the belt carries you through a curtain of dangling packing strips. Leave it pointing at the lift, and you rise beside a stack of identical empty boxes."
+  },
+  {
+    "id": "D2",
+    "title": "Level Best",
+    "pitch": "You jump onto one end of a tilting tray labeled KEEP LEVEL, and its motor raises the other end until you slide gently into a padded corner. Loaf in the middle instead, and the tray carries you across perfectly flat."
+  },
+  {
+    "id": "D3",
+    "title": "The Perforated Pause",
+    "pitch": "You grab the loose corner of a HOLD label stuck to your back, and a nearby conveyor stops with a parcel balanced at its edge. Pull the label off completely, and the belt resumes, delivering the parcel beside you."
+  }
+]

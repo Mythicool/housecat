@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:06:44.235Z",
+  "digest": "d8ebd26a7622f91b93dded5c0562d213ba6c82a9d2f77dccab0a6f67471c38a2",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The cat gets labeled like a parcel and the reader keeps announcing it, a perfect fit for the Depot's label logic. Risk: repeated announcements may annoy, and the tape strip trailing the tail needs cheap physics."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A lint roller swatted either under the chair (dust moustache) or onto Robin's sock is believable, readable at floor level and cheap to build. Risk: the two outcomes need clear aim feedback before the swat."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Choosing between Robin's glittery tail and a festive sash for the cat is charming, and both endings reward you. Risk: tinsel cloth and strand physics may cost too much for the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A shy snail in a giant thimble, reacting to a swat or to the cat settling in, makes a cosy surprise that is cheap to build. Risk: the link between each action and the snail's response may feel arbitrary."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hogging the heated cushion or sharing it gives a warm, honest cat moment with Robin. Risk: heat is invisible, so the choice needs a clear visual cue, and both outcomes may feel too alike."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A giant shoelace that ends as a bow or as floppy whiskers has strong comic payoffs. Risk: rope simulation is costly at 60 fps, and the loop's shape is hard to read from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Moving a HOLD label to make the shelf obey uses the Depot's rules well. Risk: slowly lowering to the floor is a weak payoff, and the lonely cushion needs more charm to make a second try worthwhile."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A press-and-release timing choice on a giant safety pin gives tactile play. Risk: it reads as a generic spring pad, and a pin point near the cat may feel unsafe despite the blunt cap."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A gate that bows or hands you a parcel hat is polite and cute. Risk: entry direction is a weak, arbitrary choice with little cat-height readability, so it needs a rethink to tie into the label rules."
+    }
+  ]
+}

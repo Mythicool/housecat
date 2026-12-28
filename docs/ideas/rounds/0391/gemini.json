@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:38:42.322Z",
+  "digest": "1ac8cd9fd3bd9c6364c32bb27cb2e318d0207b634312dd10a6d8f81b88b4f936",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Tactile nose-peephole and cheek-whisker frost gags break the ramp rut with charming Robin reactions, though selling the giant-nose outside view cleanly from cat height is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Scanning LONG or SHORT reel labels cleanly splits into an unwind walkway or gentle rewind ride, though clarifying how you pick labels and keeping the narrow cord forgiving is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Rolling a giant eraser onto its edge for a ramp or leaving it flat as a pencil seesaw yields two crisp tactile toys, though making the corner-grab roll feel reliable without physics jank is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labeling a van ramp ROLL for a parcel-cat slide or HOLD for a proud mannequin display is funny and cheap to prototype, though HOLD risks feeling like an inert pause without readable payoff."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Landing on giant floating spectacles' lens to tilt a key-bound ramp or on the bridge for a startled-owl bob uses pure jumping cleanly, though the owl silhouette is hard to read from cat height on the bridge."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Curling up in a giant ladle to tip a bridge or leaping out to flip a bashful helmet is peak cat fantasy, though sitting inside a deep bowl blocks sightlines and contradicts walking across the tipped handle."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Labeling a packing cradle WAIT or GO fits Depot's literal machine grammar cheaply, though WAIT lacks a playful payoff and its rising gate around the cat contradicts staying raised until you return."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Swatting a desk fan to scatter Robin's notes fits household mischief, but leaving it off is a non-choice and loose paper forming a climbable cat ramp breaks physical believability and 60 fps simplicity."
+    },
+    {
+      "id": "H3",
+      "score": 3,
+      "reason": "Tipping a leaning folding chair into a workbench step fits a household prop, but staying on the floor is a passive non-choice with a contradictory payoff and another generic ramp risking articulation jank."
+    }
+  ]
+}

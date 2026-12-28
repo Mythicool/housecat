@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Coat Flurry",
+    "pitch": "You wait beneath Robin's snowy coat, then swat its dangling cuff. A little flurry lands on Robin's shoe, and they look up at the ceiling. Jump onto the coat instead and snow slides down your back, making Robin fetch a towel."
+  },
+  {
+    "id": "H2",
+    "title": "The Fly's Second Audience",
+    "pitch": "You crouch beside the window and wait for the fly to land. Swat the glass and it darts behind the curtain, where Robin watches the fabric twitch. Meow instead and the fly takes off, leaving Robin searching the empty pane."
+  },
+  {
+    "id": "H3",
+    "title": "Umbrella Audience",
+    "pitch": "You hide behind Robin's closed umbrella and hook its curved handle with a paw. Pull it toward you and the umbrella opens across the floor, startling Robin. Push the handle away instead and it spins neatly, making Robin applaud your accidental trick."
+  },
+  {
+    "id": "U1",
+    "title": "North Takes a Nap",
+    "pitch": "You leap onto a loose compass needle floating above its giant dial. Land near the tip and it slowly swings you toward a towering N. Loaf across the middle instead and both ends dip, leaving you hovering over a very confused compass."
+  },
+  {
+    "id": "U2",
+    "title": "A Rainbow at Your Feet",
+    "pitch": "You grab the edge of a giant glass prism and turn it in the slow drift. Point its beam at an enormous boot and colored stripes crawl up its toe. Turn it toward yourself instead and your paws wear mismatched rainbow socks."
+  },
+  {
+    "id": "U3",
+    "title": "The Gigantic Glove Wave",
+    "pitch": "You jump into a giant glove drifting palm-up and press a paw into one finger. It slowly curls around you like an enormous beckoning hand. Jump into the thumb instead and the whole glove tips, giving the empty air a solemn thumbs-up."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Peekaboo",
+    "pitch": "You hide between empty pallets beneath a label reader and wait for its beam. Swat a SHIP label into view and a forklift carries your pallet past a row of identical stacks. Leave it hidden and the forklift passes, leaving your ears poking out."
+  },
+  {
+    "id": "D2",
+    "title": "Paper Parcel Orchestra",
+    "pitch": "You burrow into crumpled packing paper beside a chute, then swat its visible RUSH label. A belt whisks the crackling bundle through a scanner that flashes EXPRESS. Flatten the label first and the belt leaves you there, rustling grandly to an empty aisle."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Whiskers",
+    "pitch": "You grab a loose luggage tag beside the sorting gate and drag its HOLD label under the reader. The gate closes and a waiting lamp blinks above you. Flip the tag to GO instead and the gate opens, inviting you through with a cheerful ding."
+  }
+]

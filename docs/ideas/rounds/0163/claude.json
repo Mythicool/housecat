@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:33:37.558Z",
+  "digest": "e4350040a1f50d497dc596db638ca48e11c653fc417b95326c67f073edb64b50",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a slow pull versus a sharp tug gives two funny, readable results with a real household object. Risk: the tissue streamer physics and Robin's follow path must stay cheap and clear."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: riding a padded mailer is a very cat-like choice and shows that machines obey labels. Risk: going back to the start shelf can feel like a reset, and the empty-pouch option is weak."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: sitting on the button and watching Robin peer inside is a believable, warm joke. Risk: the payoff depends on Robin's reaction animation, and swat versus sit is a small difference."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: chalk lines that rise into steps or a ladder make a distinct dream climb. Risk: jumping on the drawing versus landing beside it is hard to tell apart at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the glass-doughnut water bulging around the cat is a memorable dream image. Risk: the water shader and deformation strain the 60 fps budget, and the drift control may feel vague."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a chain of clattering umbrellas and an awkward dance partner are funny sounds and motion. Risk: chained handle physics is fiddly, and a handle on the collar can read as the cat being stuck."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: giant abacus beads are cheap, readable 1D physics with a clear pileup or spread. Risk: the result is tidy but not delightful, so players may not try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: pulling the backing strip across the beam fits the label logic and gives a spinning tray. Risk: why the hidden label changes the route is unclear, and the result is hard to predict."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Hook: folding the route map to loop the conveyor is a clever label-logic idea. Risk: a map read from cat height is abstract, and a box that comes back twice is a weak payoff."
+    }
+  ]
+}

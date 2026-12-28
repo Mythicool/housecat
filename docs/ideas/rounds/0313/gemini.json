@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:49:58.978Z",
+  "digest": "5dfa3abf546af9b02f364f5b10dad7216f0de6f775f0aa8cf7cf465e096984e5",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Swatting giant chalk into a flat lounge ledge or sloped slide offers expressive, cheap spatial play at cat height, though tuning swats so line angles feel intentional rather than fiddly is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Meowing into an umbrella stand for a hollow echo or swatting it to summon Robin pairs procedural acoustics with warm social play, though off-screen vocal replies risk losing punch for muted players."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Stretching a giant spring toward a lamp turns a floor shadow into a cat-height tension gauge with two playful tumbles, though telegraphing the short-versus-long release threshold without UI is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a hinged route flap to ride toward Robin's chair or a cozy nightlight cleanly nails Depot label logic on a budget, though it risks feeling like a one-click menu unless the ride stays lively."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Batting a peg to Robin or hoarding it under a chair sparks charming domestic mischief, though a tiny peg on a standing shirt hem is hard to read at cat height and the kneeling negotiation could feel canned."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Gliding a giant abacus bead to bob with a neighbor or tip the whole frame is a funny low-gravity toy, but the towering frame risks breaking cat-height sightlines and making bead stopping feel accidental."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Tugging a loose backing strip to line up WAIT or GO is a wonderfully feline Depot verb, but the mild payoff contrast between a standing and waving attendant may not motivate trying both."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "The back-and-forth tissue tuck treaty is sweet cat mischief, but the flimsy mustache payoff sits far above cat height and depends on delicate facial readability that procedural art rarely sells cleanly."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "The role-reversal box gag is witty on paper, but plain UP and DOWN lift buttons waste Depot's label premise and presenting a cat to an empty box is tough to stage wordlessly in procedural art."
+    }
+  ]
+}

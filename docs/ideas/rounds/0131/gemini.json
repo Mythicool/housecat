@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:28:46.167Z",
+  "digest": "0b00c4a142da35cb95871c93f00efa6992237fbfb047a4034c34dc866d382755",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Flipping a two-sided OPEN/FOLD label lets two active cat moves trigger hilarious hat or paw-wrap gags, though signposting the hidden side and faking crisp folds cheaply at 60 fps will take care."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Tugging either thread on a giant floating button creates an ear-framing mask or stitched wink cheaply, but aligning the holes with the cat's ears at cat height without rigid camera framing is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Contrasting impulsive swatting against a patient crouch delivers authentic reflection and Robin's-nose comedy, though reading a tiny fly and Robin's distant reaction at cat height in procedural art is risky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Batting a giant prism to paint your tail in rainbow bands is a gorgeous sensory toy, but the passive settle branch and a tiny painted mouse on a distant wall risk weak legibility at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Pulling a DRESS bow onto your ears or loafing beside the box gives a cheap, readable Depot gag, but the second branch's 'match yours' logic feels muddled when you never took a bow."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Pinning Robin's newspaper versus letting it fold creates a witty hat-alignment gag, but legible procedural newspaper photography and a purely passive wait branch are tough sells at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pushing a cork raft past a giant bottle captures Under's dreamy scale, yet confusing underside push physics and awkward upside-down framing for a carved smiley face need a rethink."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Rattling a biscuit tin lid to reveal a missing toy mouse is a warm tactile beat, but leaving it alone turns the second branch into a dull wait with an anticlimactic payoff."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Scanning a MATCH box for a shiny reflection has dry Depot charm, but leaving the box alone breaks scanner cause-and-effect for a visually flat empty-shelf gag while reflections strain 60 fps."
+    }
+  ]
+}

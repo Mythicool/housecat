@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:19:23.185Z",
+  "digest": "48fac65ffec28e4aa3121a2992bac50594bdfe5a226029210bd69671d49c1413",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Both branches pay off warmly: a tiny concert with a bow, or a quiet tea-towel reward for calm. Risk: Robin's bow and drape need gentle animation that stays readable from the floor."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A printer that labels you CAT fits the Depot's rule perfectly, and the paper moustache gag is cheap and wearable. Risk: the strip must curl and stick to the cat cleanly at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A believable stealth moment with a funny twist, since even careful creeping ends with the tail giving you away. Risk: both paths end in being caught, so the choice may feel hollow."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A scale that trusts its label over the facts is a clean Depot joke that is cheap to build. Risk: the empty-platform punchline is subtle and may not read without a clear flag beat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Matching silly looks, a fur tuft or a dust-bunny moustache, give a sweet shared joke with Robin. Risk: the sofa retrieval needs costly Robin animation, and the payoff happens off-screen."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A drifting boat carrying a giant marble past your nose sells the dream scale well. Risk: low-gravity float physics add cost, and the link from digging to floating is unclear."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A giant or tiny reflected face is a strong visual joke. Risk: real-time reflection or magnification is costly for procedural art at 60 fps, and the two results differ only in size."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A swatted arrow steering gates uses the label rule directly. Risk: boxes facing a wall is a weak, hard-to-read payoff, so neither choice delights much."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Dust motes drifting through a key ring is a pretty image. Risk: cause and effect are abstract, and the portrait frame feels arbitrary rather than earned."
+    }
+  ]
+}

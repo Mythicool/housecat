@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:18:52.444Z",
+  "digest": "8595752adf7766f6be7ef90d88a34ebdc64795ecfea634ebacd156660142fc00",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Springy giant bristles turn creeping and jumping into a tactile, cheap-to-build dream toy, though the backward tip-flick risks feeling accidental if bristle tension does not clearly telegraph the launch."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "The popping next tissue creates an irresistible, cheap-to-build mischief choice between helping Robin and hoarding a heap, though repeated pulls risk feeling one-note without escalating sound or Robin reactions."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting or peeling a RETURN sticker nails Depot's label logic on a cheap, readable turntable, though two fixed destinations risk exhausting the gag quickly unless the rotation invites playful re-sticking."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Pulling a strap to see how far the umbrella leans before Robin catches it is readable, cheap brinkmanship, though it risks feeling like a soft reset unless strap tension and Robin's catch feel lively."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Tilting a giant snow globe so tiny villagers hang sideways or inverted is wonderfully dreamy, though reading them through procedural glass from the base strains both cat-height clarity and the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Tricking a packer into folding a label backing strip is clever Depot humor, though dynamic paper folding is fiddly to prototype cheaply and pulling early versus waiting only scales length, not behavior."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Shoving a giant abacus bead in low gravity is cheap to prototype and fits the dream scale, though framing a distant doorway feels passive and pushing to the end awkwardly hides the cat behind the bead."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tracking flour prints on Robin's worktop fits household mischief, yet flat marks read poorly at cat height, the rolling pin feels disconnected, and walking back reads as more mess rather than crossing prints out."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Getting scanned as a parcel is a cute, cheap warehouse gag, but meowing to raise a pallet jack breaks the label-driven premise and lifting just above the floor offers too slight a payoff to repeat."
+    }
+  ]
+}

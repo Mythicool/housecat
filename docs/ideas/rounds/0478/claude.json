@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:28:41.157Z",
+  "digest": "8ae9497657fbad227d307b9b33612a17fbafc9de07ef55914adc47b16fc2cc67",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Knead or loaf gives two believable payoffs, and the cat-shaped hollow is a warm reveal. Risk: the cloth must look soft with cheap procedural deformation, not a costly cloth simulation."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Choosing how many turns to wind is a playful choice, and the ceiling scamper invites a second try. Risk: the jump from one turn to a ceiling run can feel arbitrary unless the dream gravity is shown first."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A cat startled by its own reflection is instantly readable at cat height and true to life. Risk: a live reflection costs frames, and a flat-or-upright toggle may not lead to more play."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Moving a label to command a machine is the clearest use of the Depot rule, and the ribbon over the ears is cute. Risk: batting a label onto a small mark with a paw may feel fiddly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The LIGHT pun pays off when the lamp beam chases the cat's tail, which is a pleasing light-chase loop. Risk: the weigh-time window is unclear, so leaping off in time may read as luck."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A dreamy slow flip and a cozy fold-over both suit the Under's giant scale. Risk: a believable napkin needs cloth motion, which threatens the 60 fps budget, and landing zones are hard to judge."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Digging out a buried boat is satisfying, and the backward captain adds a small joke. Risk: bow versus stern gives a subtle result that players may not see or care to try again."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The conveyor is cheap and readable and fits the label rule. Risk: it plays like a plain treadmill, and the backward-whiskers payoff is too weak to make a second try worth it."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin catching a drip is a believable small moment. Risk: one bead of water is hard to read from cat height, and the two outcomes feel almost the same."
+    }
+  ]
+}

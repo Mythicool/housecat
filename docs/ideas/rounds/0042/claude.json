@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:16:07.131Z",
+  "digest": "453f86a04a74efe41fdb2752780ff6966a2253afa31f8c0113f5f86cd920d80d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing who gets the shiny mane, you or Robin's ankle, is funny and easy to read at cat height. Risk: the cloth physics of tinsel draping on a moving body could cost too much and look messy."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A gate that greets the wrong visitor shows the label rule clearly and makes a good joke. Risk: the gate's facing turns more on push direction than on the label, so the label can feel decorative."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pull versus push gives two clear, believable mug outcomes, and it is a very cheap prototype. Risk: it is mild, so the 'tiny train' slide needs good timing and sound to be worth trying twice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a thimble that ends up wearing a ribbon belt has a charming dream logic. Risk: push direction inside a rolling object is hard to show, so players may not see why each outcome happened."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Putting the label on yourself makes the cat the parcel, which fits The Depot perfectly. Risk: taping a tail to a box can read as restraint or harm, so the tone must stay gentle."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a turning pin through a thumb loop is a distinctive dreamlike ride. Risk: clasp versus bend landing zones are fiddly to aim, and a spinning mitten may hurt readability."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A fuzzy roller and an unspooling thread are believable household mischief. Risk: the fur payoff is subtle at cat height, and damaging Robin's trousers may feel mean instead of playful."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Having a cat loaf count as a heavy load is a cute premise. Risk: a hook stopping above your head feels ominous, and the LIGHT LOAD outcome is a dull nothing-happens beat."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A glove that splays like an astonished hand is a nice image. Risk: the pull-away choice just leaves you floating, so one of the two options gives the player no real payoff."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:15:40.367Z",
+  "digest": "4e3e9d96d71c1292505a814391e51fdbfb12eda3513d5db0385a7ba260509c3c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a paw bursting through the page makes Robin lift both feet, a believable gag that reads at cat height. Risk: the page-turn swat window may feel random unless the timing cue is clear."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a button orbiting you versus a tidy spool gives two clearly different physical results. Risk: the thread needs a rope simulation, which could break the 60 fps budget or tangle unreadably."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: labels the machines obey make a cheap and clear Depot choice, with a cozy hiding result. Risk: meowing is a passive input, so both results may feel like watching a cutscene."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: where you land on the raft decides between threading the key and a silly salute, a neat weight choice. Risk: landing on the bow or stern needs precise, readable zones on moving water."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a receipt trailing from your collar is a funny result you would want to try twice. Risk: the ENCLOSE frame is a weak result, and paper-strip physics may cost too much frame time."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: turning around inside a THIS SIDE UP locker is a clever label joke. Risk: the inside of the locker hides the cat from the camera, and the tail result is vague."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: scarf-loop eyebrows on the cat give a charming result for waiting. Risk: a scarf that unravels from one tug is not believable, and a yarn simulation is expensive."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a many-pointed paper hat is a cute dream image. Risk: the napkin delivery gives no clear goal, and procedural paper folding is costly and hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a mat flopping over your head is a simple household gag. Risk: a mat that carries a loafing cat across the floor is not believable, and the title does not match the scene."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Handle Inspector",
+    "pitch": "You jump at the bedroom door handle while Robin folds laundry. Hang on and the latch clicks, letting the door swing open around you; swat and release instead, and it stays shut while Robin peers over the laundry."
+  },
+  {
+    "id": "H2",
+    "title": "The Packing Supervisor",
+    "pitch": "You climb into Robin's open suitcase and settle on one side. Stay there and Robin packs around you, leaving a cat-shaped gap; hop out before the next shirt arrives and the shirt lands neatly over your abandoned spot."
+  },
+  {
+    "id": "H3",
+    "title": "Curtain Call",
+    "pitch": "You grab the bottom of a loose shower curtain and pull it across the dry bathtub. Keep pulling to reveal Robin's rubber duck sitting alone; let go early and the curtain swings back, leaving only the duck's beak poking out."
+  },
+  {
+    "id": "U1",
+    "title": "Four Paper Seasons",
+    "pitch": "You swat one blade of a giant paper windmill and drift toward it. Push gently and its slow blades carry you onto a nearby windowsill; push hard and they spin past, leaving you floating inside its turning paper frame."
+  },
+  {
+    "id": "U2",
+    "title": "Bellows Passage",
+    "pitch": "You land on a giant accordion floating above a lost mitten. Walk toward its middle and the bellows fold into a short bridge to the mitten; jump off the end instead and they stretch open, revealing a passage between the pleats."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Clothespin",
+    "pitch": "You leap onto one jaw of a giant floating clothespin beside a suspended blanket. Stay on the jaw and it opens, releasing a blanket corner that drifts within reach; jump off quickly and it snaps gently shut on empty air."
+  },
+  {
+    "id": "D1",
+    "title": "Peanut Procession",
+    "pitch": "You bat packing peanuts beneath a chute labeled FILL. Nudge a few in and the machine fills a waiting box; jump into the chute yourself and it fills the box around you, leaving your ears above the cheerful white mound."
+  },
+  {
+    "id": "D2",
+    "title": "Two Sorts of Passenger",
+    "pitch": "You carry a label marked ROLL or LIFT to a sorting paddle and rub against its sticky face. Choose ROLL and the paddle tips you onto a slow roller; choose LIFT and it raises you like a very smug tray."
+  },
+  {
+    "id": "D3",
+    "title": "The Weighing Ceremony",
+    "pitch": "You jump onto a parcel scale beside two labeled platforms: LIGHT and HEAVY. Loaf on LIGHT and a machine lifts the platform with a flourish; step onto HEAVY instead and it lowers you solemnly to floor level."
+  }
+]

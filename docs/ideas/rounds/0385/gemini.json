@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:27:17.753Z",
+  "digest": "67d66b8a44945e95b54a55db2404cb69e8a86f5ccd8f70c0dea35afbf09761ea",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Classic predator-vs-cozy choice—pounce Robin's hand shadow to startle spider-fingers or loaf for chin scratches—but pacing the hand's arrival and telegraphing finger animation cleanly at cat height is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Wearing a flippable NOW/LATER label to freeze a conveyor mid-paw or ride past the stool nails Depot logic, though swatting a tag onto your own fur before the scanner triggers risks feeling fussy without generous snap."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Flipping a TOP SHELF/GROUND FLOOR label turns stacked pallets into a cozy slatted elevator to eye level, but lowering back down feels more like an undo than a fresh surprise and the slats risk crowding the camera."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Meowing into a funnel delivers a hilarious procedural megaphone gag versus a clattering cone roll, yet Robin seeing a huge nose plays to Robin's POV rather than cat height and outshines the roll-away choice."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Choosing an EXPRESS air-curtain racing crest or a gentle cheek ruffle is cheap, tactile comedy at cat height, though loafing changing the blast muddies the label-obedience rule and stays purely cosmetic."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Aiming a bouncing giant stamp at a soft pillow for a fluffy crown or the hard floor for a ceiling star offers real swat control, but an overhead ceiling mark is easy to miss at cat height and procedural fluff can look messy."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting a snowy coat hem for a head flurry versus rubbing for a white racing stripe is cute winter charm, yet finite snow and no reaction from Robin turn it into a one-off cosmetic gag with weak replay pull."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Orbiting a giant compass needle to elect a boot or letting it snap back accusingly at you is cheap and readable, but an elected boot is prose humor that falls flat without a real reaction and release feels like a cancel."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Sealing yourself inside a drifting tea infuser with poking whiskers is a sweet dream image, but leaving the lid open feels anticlimactic and enclosing the cat in a perforated ball risks camera occlusion and mesh aliasing."
+    }
+  ]
+}

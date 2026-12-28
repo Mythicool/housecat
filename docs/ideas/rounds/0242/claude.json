@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:08:48.009Z",
+  "digest": "65d19b9e3501c7b12e912d03b08eac6d480ed88e5917bfdaa2274e633015eab1",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hook: two clear swat targets give two distinct results that leave a visible mark. Risk: the ceiling stamp happens above cat-height view, so the camera must tilt up or the payoff is lost."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the huge magnified cat nose is a funny reward seen right at cat height. Risk: doing nothing gives the better joke, so the HOLD swat needs its own strong laugh."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: both choices leave a lasting mark, a moustache in the frame or white-dusted ears. Risk: grabbing a bristle and pulling may need a new cat action, not an existing one."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a believable ambush with a warm reveal of the cat sitting like a coat. Risk: Robin waving back at a sleeve can look odd unless the animation sells it as a playful joke."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: riding the drifting carriage gives a choice with a button-parade payoff. Risk: staying aboard is clearly better, and many button physics bodies can break the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: very true-to-life cat behavior, with a cozy towel or a recipe read aloud. Risk: the choice is passive, so the player may not feel like they did much."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: the fur crest puts the result on the cat's own body. Risk: the two results look alike, and procedural fur movement may cost too much frame time."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the clothespin clap is a sharp, readable sound cue tied to timing. Risk: a pin snapping near Robin's reaching hand suggests a pinch, which strains the no-harm rule."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: hiding and poking a paw through the strip curtain feels very catlike. Risk: a robot rolling forward or waiting is a weak payoff, and tickled sensors are hard to read."
+    }
+  ]
+}

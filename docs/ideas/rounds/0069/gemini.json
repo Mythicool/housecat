@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:17:01.512Z",
+  "digest": "1f9d6ab290f15e742325818bceb905d0b6cc8e2ce707e8ee10d15b0d971edc94",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swat-rhythm barcodes turn a quick tap into crisp, funny parcel choreography with cheap procedural audio; the main risk is tuning the double-pat timing and giving the detour a payoff."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Conducting a confused percussion duet with Robin from inside or outside a pot is a replayable procedural-audio toy; the main risk is keeping Robin's replies feeling responsive and visible at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tricking Robin into greeting your tail via a sliding wardrobe door is peak cat comedy with an escalating gag; the main risk is door occlusion and reading Robin's mistake without text."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing or hopping off before a label prints creates deadpan Depot comedy as boxes get cushions or pause by empty air; the main risk is making VACANT read as polite humor, not a stalled conveyor."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting a giant horseshoe magnet to cap it with a tin-lid grin or ride a swinging lid combines dreamlike comedy with traversal; the main risk is signaling how the two lids differ before you swat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Waddling as a knitted tea-cosy hill or squashing it flat while Robin offers the hill a biscuit is an endearing, readable sight gag; the main risk is thin replay depth once you see both states."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Using your weight to tilt a drifting toy train's chimney or leave its wheels pedalling in air is a charming dream toy; the main risk is the wheels-up state feeling passive or awkward to exit at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Pushing a giant sieve face-first for a feather moustache or edge-first to catch feathers is poetic; the main risk is awkward sieve steering, poor sightlines behind it, and costly 60 fps feather physics."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Letting a strip-curtain scanner tag you FRONT or REAR fits The Depot's label logic, but the main risk is awkward tail-first backing controls and a parcel front-versus-back payoff too subtle to enjoy twice."
+    }
+  ]
+}

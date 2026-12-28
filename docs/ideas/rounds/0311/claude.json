@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:44:59.910Z",
+  "digest": "71d056d0ffdc42c04331569e2153aa42bbba0ead5c854ad688047a74b2dc64d9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: Robin mimics the cat, and a patient pause pays off with the fly on Robin's nose. Risk: the fly path and Robin's copied pawing must read clearly from the floor."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: one swat gives two clear label results, puff or pancake, and it is cheap to build. Risk: two outcomes feel thin, and the labels must be readable at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a cozy face-through-the-crease moment with a cat-shaped dent as the payoff. Risk: procedural paper folding and the dent need to look believable without costly cloth simulation."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the absurd shaving collar is a reward players will chase twice. Risk: float timing and the uncurl threshold must be legible, or letting go early feels random."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a polite machine loafing beside the cat fits the Depot's label logic. Risk: waiting is passive, and the empty basket payoff may feel slight."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: Robin nodding at an empty basket is a good closing joke. Risk: why Robin nods at a rocking basket is unclear, which weakens household believability."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: colored light on a giant glove or your own tail looks lovely. Risk: the result is mostly visual with little consequence, and light bands may strain the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: a trembling, patient stamp is funny. Risk: a paw under a stamp suggests harm, and teaching the machine conflicts with machines that obey labels."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: the dignified circle is charming. Risk: pushing a key's teeth from a cork raft is spatially confusing, and drifting on water adds physics cost."
+    }
+  ]
+}

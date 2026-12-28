@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Endless Tissue",
+    "pitch": "You grab a tissue and pull gently, drawing a long white trail across the floor; Robin follows, trying to gather it without tearing it. Swat the tissue instead, and it pops free, leaving Robin holding an empty box."
+  },
+  {
+    "id": "H2",
+    "title": "Umbrella Antennae",
+    "pitch": "You rub against an umbrella handle in the stand, making its curved tip wobble above Robin's shoes. Jump against the other side instead, and two handles knock together, prompting Robin to look up as though someone rang a bell."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Timer's Audience",
+    "pitch": "You swat the knob of an unwound kitchen timer, turning it until it ticks. Robin pauses mid-stir and watches you as though you've started dinner. Leave the knob alone and loaf beside it, and Robin quietly sets it for actual dinner."
+  },
+  {
+    "id": "U1",
+    "title": "A Door Drawn Sideways",
+    "pitch": "You jump onto a giant chalk drawing of a door, and your landing lifts its loose outline like a floating ribbon. Grab the ribbon to drift through the doorway, or let it go and watch the door gently close on empty air."
+  },
+  {
+    "id": "U2",
+    "title": "The Bead Who Came Back",
+    "pitch": "You swat a giant abacus bead along its rod, then float after it as the whole frame slowly tilts. Push the bead back and the frame levels; leave it at the far end and the abacus hangs diagonally like a crooked picture."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Mitten's Fingers",
+    "pitch": "You crawl into a giant lost mitten and jump against its palm, sending its five floppy fingers waving overhead. Hide in the thumb instead, and the mitten slowly rotates until that one thumb points proudly toward the ceiling."
+  },
+  {
+    "id": "D1",
+    "title": "A Shortcut for One Parcel",
+    "pitch": "You swat the loose corner of a route map, exposing a label underneath that reads LOCAL. The nearby sorter sends you around one short loop. Leave the map flat, and its visible LONG ROUTE label sends you on a slow lap past the same machine twice."
+  },
+  {
+    "id": "D2",
+    "title": "The Tail of the Strip",
+    "pitch": "You grab a label backing strip and pull it under the scanner, revealing a printed HOLD label stuck to its underside. The conveyor stops with you aboard. Release the strip before it reaches the scanner, and the belt carries you onward."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Sized Pillow",
+    "pitch": "You loaf on a padded mailer marked FLATTEN, and a nearby press gently squeezes its air pockets with a ridiculous series of pops. Jump onto its unmarked side instead, and the press stays raised while the conveyor carries your crackling cushion away."
+  }
+]

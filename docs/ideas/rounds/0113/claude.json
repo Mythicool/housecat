@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:47:58.803Z",
+  "digest": "f44a03b597355db31bfc1cd5e1075fd8ef737e82f95c81be443588ec482214c7",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hiding under a blanket while Robin folds around you is instantly readable and very cat. Biggest risk: cloth deformation around a moving cat may strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin's lasting hop habit is a funny result you would replay. Biggest risk: the early versus late timing window must read clearly, and Robin's pathing must stay reliable."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Choosing where to land on the lid is simple, and the deep bow is a charming payoff. Biggest risk: two fixed outcomes may feel shallow after the first try."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The applicator copying your label placement shows the Depot's rule clearly and cheaply. Biggest risk: a badge or a paper ear is a small payoff for a whole beat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A glowing word at cat height makes cause and effect clear. Biggest risk: it repeats the basic label rule, and jaws that yawn or stay shut is a thin outcome."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin copying your cord loops is a quiet, believable joke. Biggest risk: rope physics cost, plus it shows cats playing with a live lamp cord."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a floating top to spill giant crumbs suits the Under's sense of scale. Biggest risk: the physics are fragile, and circle versus single file is hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The RAISE and LOWER labels are cheap and readable. Biggest risk: the action is a plain lever with little that is new, and the cart flap carries the whole joke."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Wearing comb teeth as a crown is a good image. Biggest risk: the causes are unclear, the comb drift is costly to simulate, and the moustache is hard to see from cat height."
+    }
+  ]
+}

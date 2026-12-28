@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's Tiny Avalanche",
+    "pitch": "You swat a wooden spoon in the dish rack, sending it clattering into the cutlery cup; Robin appears with a dishcloth draped over one shoulder like a cape. Leave the spoon alone and Robin quietly finishes drying up."
+  },
+  {
+    "id": "H2",
+    "title": "The Board That Announces Dinner",
+    "pitch": "You step on the squeaky floorboard outside the kitchen, and Robin pops out carrying your dinner before you've reached the doorway. Crouch perfectly still beside it instead, and Robin walks past, calling your name into the empty hall."
+  },
+  {
+    "id": "H3",
+    "title": "The Knitted Teapot Hat",
+    "pitch": "You tug the wool pompom on Robin's knitted tea cosy, pulling the cosy over the teapot spout until it looks like a drooping nose. Leave it alone and Robin lifts the cosy neatly, revealing a perfectly ordinary pot."
+  },
+  {
+    "id": "U1",
+    "title": "A Sail Beneath the Sand",
+    "pitch": "You uncover a toy sailboat buried in a drifting mound of sugar, then jump onto its bow or stern. The bow dips to reveal a tiny painted captain; the stern dips instead, and a painted fish appears to chase you."
+  },
+  {
+    "id": "U2",
+    "title": "The Spyglass Breathes",
+    "pitch": "You climb inside an enormous telescoping spyglass and hold perfectly still. Its loose sections drift apart, framing you in separate golden rings. Walk forward instead and they slide together around your tail, leaving you wearing a ridiculous brass tunnel."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Button's Shadow",
+    "pitch": "You land on a giant coat button floating beside a lampshade and swat it through a slow half turn. Its shadow changes from four little moons to one enormous oval; stay still and the moons drift across your fur."
+  },
+  {
+    "id": "D1",
+    "title": "Contents May Settle",
+    "pitch": "You loaf perfectly still on a weighbridge beneath a label reading SETTLED CONTENTS, and a machine wraps you in a comically oversized paper collar. Shift your paws instead and it keeps extending the collar, building a tall, wobbling chimney."
+  },
+  {
+    "id": "D2",
+    "title": "The Arrow's Other End",
+    "pitch": "You swat a loose direction arrow on a parcel label before the conveyor reads it. Point it left and a machine slides you toward a miniature loading door; point it right and it presents you to an enormous empty loading bay."
+  },
+  {
+    "id": "D3",
+    "title": "The Perforation Inspector",
+    "pitch": "You grab the dangling tab on a perforated label marked TEAR ALONG DOTTED LINE. Pull it and a machine unfolds a paper runway beneath you; leave it hanging and the machine repeatedly unfolds one tiny flap against your nose."
+  }
+]

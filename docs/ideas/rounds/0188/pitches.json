@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Slipper Reunion",
+    "pitch": "You grab one of Robin’s slippers and drag it beside the other, or tuck it under the sofa. Later, Robin finds the pair and shuffles around happily; if you hide one, Robin shuffles past wearing one slipper and one sock."
+  },
+  {
+    "id": "H2",
+    "title": "The Fan Club",
+    "pitch": "You swat the desk fan’s swing switch while Robin works. Leave it still and your whiskers flutter steadily; make it oscillate and the breeze takes turns ruffling your fur and Robin’s hair, until you both look equally startled."
+  },
+  {
+    "id": "H3",
+    "title": "The Quiet Appointment",
+    "pitch": "You jump onto Robin’s open notebook and loaf across a blank page, or settle beside it. After a moment, Robin draws around you; if you sit beside the notebook, Robin draws a tiny portrait instead and shows it to you."
+  },
+  {
+    "id": "U1",
+    "title": "Ribbon Runs Ahead",
+    "pitch": "You grab the end of an unspooling ribbon and drift toward a giant lampshade, or let it slip from your paws. Hold on and the ribbon gently pulls the shade over you like a hat; release it and the shade crowns a floating marble."
+  },
+  {
+    "id": "U2",
+    "title": "A Different Kind of Lens",
+    "pitch": "You jump onto one lens of a giant pair of spectacles, or the other. Your weight tips that lens toward a floating checkerboard: through one, the squares look enormous; through the other, they shrink until the board resembles a postage stamp."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Toothbrush Ferry",
+    "pitch": "You swat a giant toothbrush by its bristles or its handle as it floats beside you. Hit the bristles and it slowly ferries you backward; hit the handle and it turns, offering you a ridiculous upright ride among its bristles."
+  },
+  {
+    "id": "D1",
+    "title": "Spiral for One",
+    "pitch": "You jump onto a parcel marked SPIN or one marked STRAIGHT at the top of a spiral chute. The first takes you around with its label facing outward; the second triggers a padded lane that slides you down the middle, looking faintly offended."
+  },
+  {
+    "id": "D2",
+    "title": "Ramp Manners",
+    "pitch": "You meow beside a van ramp’s label reader, then swat either the IN or OUT label into view. IN makes the ramp lift your cushion into the van; OUT lowers it to the floor, where you remain seated like a departing executive."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Awning",
+    "pitch": "You hide inside an open carton beneath a label reader, or sit beside it and swat the lid shut. The OPEN label makes a machine fold the flaps into a little awning; the CLOSED label makes it add a neat paper bow."
+  }
+]

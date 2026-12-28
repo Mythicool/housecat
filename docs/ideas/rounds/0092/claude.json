@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:04:15.075Z",
+  "digest": "8f7e321333a1a9e88e1116ec5338b9798345c6d31fc251de62703019c1882dee",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: the tail-as-handle gag and the reveal among the shoes are both funny and easy to read. Risk: tail and door clipping, plus Robin's reaction animations, may cost more than expected."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: a machine that sizes a box to your pose turns the Depot's label rule into cat delight. Risk: the crouch result, a shallow tray, pays off less than the tall box."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: dragging a towel train across the floor is classic mischief, and it reads well at cat height. Risk: cloth simulation may break the 60 fps budget, and the crooked-towel result is subtle."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: bending the handle for a crooked twin star is a playful choice with a visible print you want to repeat. Risk: the bend input and the second bounce need clear feedback, or the player misses them."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a shiny strip cape and static whiskers are fresh and very cat-like. Risk: strip-curtain physics is costly, and the scanner reacting to doubling back feels only loosely tied to labels."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: being folded into a newspaper tent is charming and believable. Risk: the moving sun patch is slow to read, and the late-cushion gag depends on timing that the player cannot see."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: the arrow flips to obey your fur, a cheap and clear form of machine obedience. Risk: the payoff is small, and a fur puff with an arrow may not be worth a second try."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: landing on either end of a giant toy train is easy to grasp. Risk: a chimney puff and a pop-up flag are cosmetic, so the choice has little consequence and little dream strangeness."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Hook: a giant comb that turns into a fence has dreamlike scale. Risk: the fence and fringe results are abstract and hard to read from cat height, and their appeal is unclear."
+    }
+  ]
+}

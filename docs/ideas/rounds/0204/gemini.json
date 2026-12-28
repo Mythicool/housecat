@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:54:04.757Z",
+  "digest": "6a1e6a4af9d0838bb9720c0567940ab4f5b715d3c3db18d6060bc58293664c47",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Kicking a giant eraser to reveal a doorway or peel chalk stairs into a drifting caterpillar is magical, distinct, and cheap to fake; biggest risk is keeping erase-to-reveal vs. detach rules legible."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Cheek-rubbing frost to frame Robin's reflection onto a pigeon creates hilarious, cat-height sight-gag comedy with a dirt-cheap mask shader; biggest risk is brittle parallax alignment or one-joke novelty."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Jumping onto HOLD or RELEASE stamps to freeze a ledge or ship a parcel with your paw print nails Depot's literal-label charm cheaply; biggest risk is making top-printed stamp text readable at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Swatting a giant folding ruler into a book bridge or a marble chute gives crisp, dual-purpose physics and clear cat-height sightlines; biggest risk is framing the far marble so it feels playful, not binary."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Tugging a REWIND cord to ride across a gap or snap back solo with your toy feels delightfully cat-like and cheap to build; biggest risk is telegraphing the let-go timing window and toy attachment cleanly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Nudging a sieve to bridge a gap or sneak your toy into Robin's hand creates believable household mischief; biggest risk is telegraphing Robin's reach at counter height so getting caught mid-way feels fun."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Squeezing inside a TUNNEL tube to lift it versus riding on top to roll it is a cute cat contrast; biggest risk is that TUNNEL poorly telegraphs rolling while being inside blocks cat-height sightlines."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Bending a giant whisk into a bridge or springing upright as a mug garnish has cute physical slapstick; biggest risk is that both choices reach the same mug while interior wires clutter cat-height view."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Curling a bath mat to ramp a toy mouse into Robin's slipper is grounded floor-level mischief; biggest risk is that flattening the mat sends the mouse under the sink as a dull dud few players would retry."
+    }
+  ]
+}

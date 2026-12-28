@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's Standing Ovation",
+    "pitch": "You jump onto the dish rack and choose which end to land on. The plates tip together toward Robin, as if applauding dinner; land at the other end and they turn toward you for a distinctly more personal ovation."
+  },
+  {
+    "id": "H2",
+    "title": "The Floorboard Informant",
+    "pitch": "You creep across the squeaky floorboard while Robin searches for you. Step on its loose edge and the board lifts a corner of the rug, revealing your tail; jump over it instead and Robin peers accusingly at an innocent cushion."
+  },
+  {
+    "id": "H3",
+    "title": "The Paper Crown Commission",
+    "pitch": "You grab a paper crown from Robin's craft table and drop it onto either the sleeping robot vacuum or a nearby plant pot. One wakes and cruises off looking royal; the other becomes a leafy monarch with suspiciously uneven hair."
+  },
+  {
+    "id": "U1",
+    "title": "The Sailboat Excavation",
+    "pitch": "You dig at the buried toy sailboat until its enormous sail rises above the sand. Jump aboard early and the half-buried boat slowly pivots in place; dig the hull free first and it glides across the low-gravity room, carrying you past a clear landing."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Selective Telescope",
+    "pitch": "You swat a giant spyglass resting on a floating stool, aiming its wide end at either a towering mitten or an enormous marble. Looking through the narrow end reveals your chosen object framed like a grand portrait, complete with your ears at the bottom."
+  },
+  {
+    "id": "U3",
+    "title": "The Colander Gondola",
+    "pitch": "You jump into a giant floating colander and swat either of two dangling strings. One opens a cupboard, releasing a cloud of oversized feathers that carry your vessel upward; the other releases a single enormous feather that slowly spins you in place."
+  },
+  {
+    "id": "D1",
+    "title": "The Heavyweight Department",
+    "pitch": "You loaf on the weighbridge beneath a HEAVY label, or stand with two paws on its edge. The scale sends a full forklift to escort your loaf; the lighter reading summons a tiny trolley that parks expectantly beside your feet."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow's Day Off",
+    "pitch": "You swat a swinging direction arrow until it points at either of two loading doors. The scanner reads its label and sends your cat-sized parcel cart through your chosen door: one reveals a room of waiting carts, the other a room of waiting cardboard cats."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Periscope",
+    "pitch": "You jump onto a low inspection periscope and press its foot pedal once or twice. The warehouse treats you as a parcel requesting inspection: one press raises a mirror to examine your face, while two raise another behind you to inspect your tail."
+  }
+]

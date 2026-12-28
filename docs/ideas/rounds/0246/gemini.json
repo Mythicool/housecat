@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:18:07.920Z",
+  "digest": "898a098fc093940aa061282d5cab6d97553af6d4f47977605d1c7d3e768cd4c8",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "An overly dutiful KEEP LEVEL pallet jack turns cat weight into immediate floor-level slapstick with two active jumps and cheap tilt physics, though tuning the slide to stay playful rather than jittery is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pushing tracks or pulling a flour ridge delivers classic cat-and-Robin mischief and a great moustache reveal right at counter height, though keeping procedural flour deformation crisp and cheap at 60 fps is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Leaping between giant comb teeth to spin them in low gravity and part lint nails The Under cheaply at cat height, though fiddly rotating-tooth collisions and redundant opposite-spin outcomes are key risks."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting a rolling tube to aim an INSPECT INSIDE spotlight at your nose or a lone whisker is a sharp, cheap floor-level Depot gag, though reliably framing the cat's nose after a swat without rigid staging is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Popping an umbrella open to make Robin peek around it is instant, cheap cat-height slapstick, though the second branch's awkward 'new stripe' payoff is visually muddy and Robin's peek must stay low enough to read."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Dragging blank backing paper under a scanner to stamp question marks on boxes nails Depot's literal machines cheaply, though 'leave it alone' is a passive second choice and dragging ribbons risks snagging."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Sliding or parting giant low-gravity abacus beads around the cat is serene, readable at cat height, and dirt-cheap to build, though both outcomes feel like passive tableaus with little comedic escalation on replay."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Batting a dangling oven mitt into a waving toy or tugging it down into a thumbs-up is cheap to prototype, though the upright landing feels contrived and lacks a clear Robin reaction to reward repeating."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Tilting a giant snow globe to sculpt flake beards or doormats on a tiny house is a cute pun, though swatting from the base ruins cat-height readability through curved glass and convincing shaped snow strains 60 fps."
+    }
+  ]
+}

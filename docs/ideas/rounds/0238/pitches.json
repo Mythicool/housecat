@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Face on the Ceiling",
+    "pitch": "You swat Robin's little hand mirror toward the window and a bright patch jumps onto the ceiling; Robin reaches up to catch it. Nudge the mirror toward the sofa instead, and the patch lands on Robin's nose."
+  },
+  {
+    "id": "H2",
+    "title": "The Dishwasher's Apprentice",
+    "pitch": "You jump into the empty dish rack and make its wire dividers wobble around you. Stay standing and Robin carefully places a tea towel over you to dry; crouch low and she mistakes the rack for empty."
+  },
+  {
+    "id": "H3",
+    "title": "The Slipper's New Foot",
+    "pitch": "You push your head into Robin's fluffy slipper and walk forward, making it shuffle across the floor. Back out and Robin puts it on; keep walking and she follows the slipper, calling your name behind you."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse With a Cat Attached",
+    "pitch": "You grab the key on a giant wind-up mouse and float behind as it toddles across a tabletop. Let go early and land on its head; hold on longer and your dangling body swings in front of its painted eyes."
+  },
+  {
+    "id": "U2",
+    "title": "The Boat Beneath the Dunes",
+    "pitch": "You dig beside the mast of a buried toy sailboat, freeing its bow to bob above the sand. Climb aboard and it rises with you; dig around the stern instead and the boat tips upright, gently burying your paws."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Zipper's Passenger",
+    "pitch": "You grab the pull of an enormous lost zipper and drift along as its teeth part beneath you. Release halfway and land inside a soft fabric fold; hold on to the end and the pull lifts you onto the other side."
+  },
+  {
+    "id": "D1",
+    "title": "A Very Light Shipment",
+    "pitch": "You loaf on the shipping scale beneath a label reading LIGHT or HEAVY. Swat LIGHT and the machine puffs a paper collar around you; swat HEAVY and it lowers an oversized carrying handle over your back."
+  },
+  {
+    "id": "D2",
+    "title": "Traffic on the Cat Bridge",
+    "pitch": "You cross the weighbridge under a label marked STOP or GO. Swat STOP and its striped barrier lowers behind you like a tail; swat GO and the barrier rises, revealing a green arrow that follows you across."
+  },
+  {
+    "id": "D3",
+    "title": "The Sorting Gate's Guest",
+    "pitch": "You jump onto a short conveyor beside a sorting gate labeled LEFT and RIGHT. Swat LEFT and the gate gently turns you toward a padded shelf; swat RIGHT and it turns you toward a mirror, where another parcel appears to arrive."
+  }
+]

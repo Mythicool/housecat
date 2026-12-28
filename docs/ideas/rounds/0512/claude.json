@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:36:10.073Z",
+  "digest": "859ab7fb54d75a0814f0378f36e27cedd69b798ba6cb50d0e0e62e9948206d07",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A square hit leaves a giant paw print and an edge hit leaves a dotted trail. Both results read at once and invite a second try. Risk: players may not see what makes a hit square or edge."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Door width gives two good results: a belt to bat, or Robin finds your face in the gap. Risk: a live mirror reflection is costly at 60 fps, and Robin's reaction needs exact timing."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "You choose between letting the scanner read you and hiding under the strips with a funny transparent wig. Risk: many soft strips cost frame time, and riding back can feel like a setback."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Loafing on paper that moves Robin's glasses is believable, calm mischief. Risk: the curl and the slide are small, so players may miss them at cat height, and paper bending costs effort."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The tug gives a clear choice between a new path to the seat and a spoon to play with. Risk: it is the least special idea here, and the fabric slope must look solid enough to climb."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Flipping the label changes how the machine turns you, which shows the Depot rule clearly. Risk: the result is only which way you face, and the startled clock joke is weak."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding backward through a giant teapot handle is a charming dream picture. Risk: after the jump you only drift, so the choice feels small and there is not much to try again."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Turning a floating key by its tooth fits a dream of lost things. Risk: holding and swinging may not match existing cat actions, and players can lose track of space while floating."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Fur that stands up in the draft is a nice touch. Risk: the label only changes how fast the gate opens, so the choice is easy to ignore and gives little reason to replay."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:10:11.444Z",
+  "digest": "f14b9d639af89e1f16fda03e2e9d1fd7efe66d6be9bb8878b67744905586bb5d",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Shifting cat weight to steer a floating train delivers two thrilling, readable payoffs on cheap primitives, though scattered block physics must stay capped to keep 60 fps and avoid snags."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a label to reprogram the dispenser nails Depot's fantasy with a funny wear-or-decoy bow choice, but the two-step setup risks accidental platform triggers or hiding obscuring the reveal."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A feather test-puff telegraphs an instant jump-or-duck choice with hilarious cat-height silhouettes and cheap tech, though it risks feeling like a brief cosmetic gag without a follow-up reaction."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Luring Robin from a creeping sunbeam into the shade is pure floor-level cat mischief that prototypes cheaply, though its slow pace risks feeling passive unless Robin's mimicry reads immediately."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a bouncing stamp for star trails versus pouncing for one giant belly-star is a tactile, readable toy, but catching a moving handle risks fiddly timing or needing a new grab verb."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A literal sorting arm peeking through rustling strips gives quirky Depot personality at low height, but slipping around yields a passive payoff unless you can exploit the distracted arm."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Playing peekaboo with Robin via a wardrobe mirror is a cute paw-slide gag, but Robin waving high at a reflection strains household believability and adds mirror-rendering cost for one joke."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Orbiting buttons versus a cozy heap fits The Under's dreamy scale, but curling inside the bowl conflicts physically with pushing the handle and dense button piles risk 60 fps physics jitter."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Ringing Robin's slipper with a swatted mold is cheeky household slapstick, but leaving it alone is a passive non-choice whose stove-top pancake payoff is unreadable from cat height."
+    }
+  ]
+}

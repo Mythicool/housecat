@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:28:11.428Z",
+  "digest": "cce53710387b79591394e53300aa31fd48b0e0d7f7b4242d5932edc52e488cc6",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Being showered until only your ears show is a funny, readable payoff that also teaches the label rule. Risk: the peanut particles may strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "One huge note from a landing is an instant, cheap procedural-sound delight that you want to repeat. Risk: the hide branch's slow reveal on a key feels weaker than the jump."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Your weight opening a door is believable mischief, and both branches end warmly with Robin. Risk: the delayed payoff needs a later scene, so the cause and effect may feel disconnected."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A receipt longer than the cat, versus a tiny one on your nose, is a clear and cheap visual joke. Risk: pushing a label onto a box may not map to an existing cat action."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Emerging with a sock on your head is charming and easy to read at cat height. Risk: both outcomes centre on the sock, so the choice feels thin and you may not try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding a folded paddle like a reclining parcel fits the label logic well. Risk: the polite-nudge branch is flat, and belt transport adds systems work to the prototype."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Drifting backward with a giant windmill following you is a lovely dream image. Risk: floating movement is hard to control and read, and the swat branch is mostly passive."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A potholder pulled off a hook is believable mischief. Risk: Robin sliding it back as a rug or waving it like a pancake is unclear, so the consequences do not read as rewards."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A giant button ferry has a nice scale idea. Risk: the two choices overlap and their results are muddy, so a player cannot easily predict or enjoy either branch."
+    }
+  ]
+}

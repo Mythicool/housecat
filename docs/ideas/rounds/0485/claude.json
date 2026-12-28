@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:42:29.428Z",
+  "digest": "2f0d7c73f25f56f355a7b546da8ef0e3b7931449c59dc8bed70292ea717db070",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Both outcomes land as gags: tail poking from a shut compact, or a whisker outline in powder. Risk: being closed inside can feel like a trap and block the camera."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hiding the timer pays off with Robin peering under the chair at cat height, a lovely shared moment. Risk: the delayed bell may not read as the result of your earlier choice."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A gate that mistakes a sitting cat for a wide parcel shows the Depot's label logic cheaply. Risk: the squeeze-through salute is thin, and gentle closing could read as pinning the cat."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Your wobbling face on Robin's shirt, with Robin holding still, is tender and distinctive. Risk: reflection effects strain the 60 fps budget, and the shirt sits above cat-height view."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A clean cat silhouette left on a furry sofa is a strong visual payoff. Risk: the fur-stripe branch is weaker, and fur buildup on the sofa needs a convincing cheap shader."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A wind-up mouse marching solemnly along a book's underside sells dream gravity. Risk: the hold branch, with feet paddling uselessly, feels passive and may not tempt a second try."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Light dots across your belly as you drift in a thimble make a pretty moment. Risk: the two branches look alike, and dot projection through holes costs more than it shows."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cat taking a little bow on a scale is charming. Risk: the heavy-end label reverses expected physics, so players may struggle to tell what caused what."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Being stamped 'hold' and shaded for a nap fits the Depot. Risk: the untagged branch is a non-event, and a shade lowering over you reads unclearly at cat height."
+    }
+  ]
+}

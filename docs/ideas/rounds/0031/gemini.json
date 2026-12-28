@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:51:19.958Z",
+  "digest": "26a770e68622f4c5c5eed5a0ffd65780be3a2f75dc2f72df5ce3d12d55dc4514",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Tactile frost-wiping turns a cheap alpha mask into an intimate peek-a-boo toy with Robin at nose height, though keeping Robin's eye expressive rather than uncanny with procedural art is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a receipt over or under a desk fan delivers two distinct, cat-height comedy payoffs with Robin, but lightweight paper physics in airflow zones can easily feel finicky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Bending or vibrating a giant tuning fork pairs cheap spring physics and procedural resonance with a playful floating hat, though players may trigger the two-prong wobble by accident instead of choice."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Inflating a packing pillow to slide into a box is pure cat slapstick with cheap procedural squash-and-hiss, but the deflate branch risks feeling like an empty miss and an overhead label hurts cat-height clarity."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Turning a magazine into either a pop-up perfume gag or a cozy paper tent is peak household cat mischief, yet hinged page folding and camera occlusion inside the tent can get fiddly fast."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Adjusting a cord reel's label to control where your box perch stops fits The Depot cleanly on a tiny tech budget, but leaving it at LONG is passive and sequencing label-dragging with boarding feels clunky."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Clawing or rolling a giant eraser to style a pencil moustache or curl wig is whimsical Under comedy, but selling tiny settling shavings cleanly at cat height without messy particle physics is risky."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing on a label-driven van ramp is cheap to prototype and fits The Depot's rules, yet an UP/DOWN lift feels generic, offers a flat warehouse-floor outcome, and puts its sign overhead out of cat sightlines."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Funhouse distortions through giant spectacles fit The Under's dreaminess, but framing your paws through the opposite lens while falling is spatially muddled and refraction plus reflections strain a 60 fps budget."
+    }
+  ]
+}

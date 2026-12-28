@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Barber",
+    "pitch": "You jump into Robin's laundry basket and knead either the towel or the knitted blanket. The towel bunches into a tidy nest; the blanket lifts a sleeve over your head, giving Robin a glimpse of a cat wearing a very long hat."
+  },
+  {
+    "id": "H2",
+    "title": "Slipper at the Threshold",
+    "pitch": "You grab a slipper by its fluffy lining and drag it across Robin's bedroom doorway, or tuck it beside the bed. Across the doorway, it catches Robin's sock and travels briefly on one foot; beside the bed, it receives a grateful toe."
+  },
+  {
+    "id": "H3",
+    "title": "The Crooked Draft Stopper",
+    "pitch": "You swat the fabric draft stopper along the bottom of Robin's door. Leave it straight and the door opens smoothly; bunch it into a hump and Robin nudges the door twice, then peers around it to discover your whiskers in the gap."
+  },
+  {
+    "id": "U1",
+    "title": "Shutter Sled",
+    "pitch": "You jump onto an old camera shutter floating between two giant cushions and swat its release. From the center, the blades close beneath you like a moving floor; from the edge, they nudge you gently into a slow, ridiculous spin."
+  },
+  {
+    "id": "U2",
+    "title": "Ribbon Wake",
+    "pitch": "You grab the loose end of an unspooling ribbon and drift past a giant mitten. Pull it taut and the ribbon lifts the mitten's thumb in a solemn salute; let it trail and the thumb stays still while you bob inside the cuff."
+  },
+  {
+    "id": "U3",
+    "title": "Whisk Basket Gondola",
+    "pitch": "You jump inside the wire loops of a giant floating whisk and shift your weight. Loaf near its handle and it glides handle first through a cloud of feathers; move to the round end and the feathers collect around you like a startled beard."
+  },
+  {
+    "id": "D1",
+    "title": "This Side Up, Apparently",
+    "pitch": "You climb onto a hand truck beside two parcel labels and swat one onto its frame. The UP label makes the truck raise its handles like ears; the FLAT label tips it gently onto its back, leaving you riding a very dignified sled."
+  },
+  {
+    "id": "D2",
+    "title": "Chute Seat Selection",
+    "pitch": "You jump into a shallow tray at the top of a spiral chute and swat either its OPEN or CLOSED label. OPEN makes the chute spread into a broad, slow ramp; CLOSED curls it tightly, carrying you down with your ears briefly flattened by your own speed."
+  },
+  {
+    "id": "D3",
+    "title": "The Stretch Wrap Attendant",
+    "pitch": "You rub against one of two labels on a stretch wrap dispenser. The TOGETHER label sends its arm around you and an empty box, loosely joining you for a shuffle; the SEPARATE label makes it wrap the box alone while you supervise from outside."
+  }
+]

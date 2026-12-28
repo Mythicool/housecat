@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:32:19.735Z",
+  "digest": "c702e80d0bbc67938e29d566efb2fa7b8fb38bc61f5cbde63316bff8ea7473e0",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Bag-in-a-bag is pure cat truth, and both quiet and meow choices end in a warm reveal worth replaying. Risk: Robin carrying a rustling bag needs convincing pickup animation and bag deformation."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Flipping the mat into an ear, then a bonnet, gives a tactile timing choice with a big readable silhouette gag. Risk: cheap cloth flip and draping it believably over a cat head may look stiff."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Jumping to get corked out versus curling to roll ashore is a springy, distinct dream image. Risk: the cat colliding inside thin wires may read poorly at cat height and cost physics time."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Waiting for a crown over your reflection is a lovely patience payoff that contrasts with the silly-face reveal. Risk: frost and reflection shaders are costly at 60 fps, and the crown may be hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The shift label choice is cheap and readable, and the dropped tiny blanket is a cute bedtime payoff. Risk: the day outcome, a lamp clicking on, is too flat to tempt a second try."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A stamp that makes parcels obey is a clear fit for the Depot, and the lonely sock is a good joke. Risk: the HOLD outcome is dull, so the choice feels lopsided rather than tempting."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Timing a release on a zipping reel is lively, and the tidy spiral image is funny. Risk: the cat being wound up in a cord reads close to harm, and the scanner-label link is confusing."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A spinning thimble cab is a playful giant-object ride. Risk: sitting still only yields a view of the spool's bottom, a weak payoff that makes the choice feel one-sided."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Rubbing a gap in a floating pencil line is a fresh dream idea. Risk: swatting the desk beneath you to steer is abstract, and a small erased gap is hard to read at cat height."
+    }
+  ]
+}

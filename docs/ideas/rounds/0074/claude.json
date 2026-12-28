@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:27:05.411Z",
+  "digest": "af7d9073747c8b1a30ebec60d824335b29b4edc9513bda33fa540c3d3ecc3506",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Squeak versus stillness is an instant, readable choice with a sweet sock payoff; risk is that floor-noise stealth feels familiar unless Robin's search reacts in charming detail."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hiding in an EMPTY envelope is pure cat logic and the label joke lands; risk is that inflation around the cat reads as trapping, so it needs soft, playful timing and an easy exit."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A slow door swing that snags the belt is believable and easy to read at floor level; risk is that the loaf branch only gives a small payoff compared to the bat branch."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "HOLD versus RELEASE makes the Depot rule clear, and the brush dusting empty air is funny; risk is that the player must read labels, and the two trays may feel like a switch, not a choice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The springy tape path and early let-go both pay off with tactile physics; risk is that backward floating may need a new movement action, outside the existing cat actions."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Pulling a giant view close is a lovely dream idea; risk is that pushing a tube to move a distant mitten has weak cause and effect, and depth is hard to read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Wearing a label to steer a machine fits The Depot well; risk is that upright versus sideways delivery look too alike, so the choice feels small."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The cup hat is a delightful reward for patience; risk is that Robin catching a plug in a cup is not believable, and the title promises water that the scene lacks."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a rising paper ballerina has charm; risk is that the watch branch is passive and dull, and turning a key with a cat may need precise, costly animation."
+    }
+  ]
+}

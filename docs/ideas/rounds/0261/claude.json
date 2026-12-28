@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:49:13.826Z",
+  "digest": "74f3dfa1d5ee5c00622041a29e279d4a8e68c015ae362db7afbca719a7893555",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Stealth versus reveal uses the cat's sneak instinct, and both outcomes are funny and readable. Risk: Robin calling into an empty hall could feel lonely unless the timing stays comic."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A cat in a tube is an instant hook, and the rings versus brass tunnel contrast reads well. Risk: the drifting telescope sections need clear motion so stillness feels causal, not random."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The bow or stern seesaw is a clear and playful choice with a dreamlike reveal. Risk: a fish that chases the cat may read as a threat unless it is plainly playful and slow."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A wobbling collar chimney is a strong visual gag that fits machines obeying labels. Risk: both branches end in wrapping, so the choice may feel like one outcome at two sizes."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The clatter and Robin's dishcloth cape give believable cause and effect. Risk: leaving the spoon alone is a flat result, so there is little reason to try both paths."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A flap that taps the cat's nose again and again is a charming idle reward. Risk: the runway payoff is vague and gives the cat nothing clear to do next."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Changing the arrow is a direct and readable use of the label rule. Risk: a small door versus an empty bay is a weak contrast, so the choice may feel like a menu."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A tea cosy with a drooping nose is a cute and cozy image. Risk: a teapot on a counter is hard to read from cat height, and Robin's reaction is too mild to bring players back."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Moon-shaped shadows drifting on fur make a lovely quiet moment. Risk: player agency is weak, and shadow changes are hard to read without costly lighting."
+    }
+  ]
+}

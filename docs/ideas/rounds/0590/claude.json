@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:17:08.099Z",
+  "digest": "aee16db9fd6ad2b0f184dfb2a17521efb173a81c7314ea54111da45b883fa079",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Moving grocery bag with ears is instantly readable and real cat behavior, with two funny outcomes; the main risk is Robin's chase pathing in a cluttered kitchen."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A label drives the machine and the cat's facing chooses a face or backside sticker, a payoff worth trying twice; the risk is a flash timing window that is hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A slow chair spin with Robin circling is cheap and charming at cat height; the risk is low agency, because the curl-up branch feels passive next to the push."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Tissue pulling is believable and the face pop is a good gag; the risks are that Robin handing tissues back feels odd and a paper scarf strains the physics budget."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Rubbing out a chalk line to change the object suits the dream world well; the risk is that ramp-versus-split cause and effect is hard to read from a drawn seesaw."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Using the cat's body to hide a route arrow is a clever label rule; the risk is muddled causality, since it is unclear which arrow shows and why the carrier turns."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Wearing a giant button like a furry coin is a strong image; the risk is a weak choice, because both branches are visual gags with little lasting effect."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Swapping DISPLAY for STORE fits the Depot rule; the risks are that the stretch-wrap image suggests the cat is trapped and the STORE outcome is a dull blank wall."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Becoming the clock hand is a poetic idea; the risk is that shadows on a floating pebble are abstract and hard to read from cat height, so the payoff may go unnoticed."
+    }
+  ]
+}

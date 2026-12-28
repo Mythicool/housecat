@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:58:43.141Z",
+  "digest": "81fa629f54a2da598154e5e00ddf5b536385f3d345b2296b0878329d3008081d",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Rewriting a label to change how a machine treats your hiding spot shows the Depot rule well, and the tail pop is funny. Risk: procedural paper crumple and flatten could strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Three giant shadow cats chasing each other is a dreamlike payoff that is cheap to fake. Risk: the faded paw print is a weak reward next to the shadow gag, so players may ignore it."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A fly landing on Robin's nose and making Robin go cross-eyed is a great household gag. Risk: Robin's face is hard to read from cat height, and the mirrored escape could confuse players."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A snow moustache on a shoe is believable and readable at floor level. Risk: the leave-it-alone option is slow and passive, and the waving mitten feels too magical for H."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Sitting on the needle and riding the map as its landmark is a distinctive dream image. Risk: the cat-shaped hole has no clear meaning, so the swat choice feels unrewarded."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A camera that politely swivels to follow a displayed tail is charming. Risk: what DISPLAY does to the pouch is unclear, so cause and effect are hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A reflection that bows when you withdraw slowly rewards gentle play. Risk: the effect is tiny on screen, and a bowing reflection breaks the believable-household tone."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A compact lid settling like a bonnet is a cute curl-up payoff. Risk: the puff boop is minor, mirror rendering costs budget, and it overlaps H3's reflection idea."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "HIGH and LOW labels driving a lift is the clearest and cheapest Depot prototype. Risk: both outcomes are bland, and a hidden toy mouse is a generic reward."
+    }
+  ]
+}

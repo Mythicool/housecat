@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:04:52.253Z",
+  "digest": "2a935cc8ba637e2cf8b388cd3942ce1e4c0007758408c8125ec814efddb6ad76",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A giant mouse paddling midair or drifting backward is funny, readable and cheap to animate; the risk is that a tail grab may not fit the existing cat actions."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The saucers' nodding chain and Robin's pause give a warm, believable payoff; the risk is that near and far taps look too alike at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A flap that bows to a label and flips a VISITOR sign suits the Depot's rule well; the risk is that the no-label branch feels like a refusal and that swat aim is fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Cloud slippers versus combed stripes is a dreamy, distinctive choice; the risk is that wisp particles cost too much and that comb orientation reads poorly from above."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A second Robin who waves back is a lovely surprise; the risk is that real-time mirror rendering strains the budget and that the ceiling version is hard to see."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The rising corner like a suspicious fin is a true household detail and cheap to make; the risk is a subtle payoff with no Robin reaction, so few players would try it twice."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being labeled HEAVY or LIGHT is a good Depot joke; the risk is that the label changes nothing afterward, so the machines-obey-labels hook stops at a printout."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Burying or freeing either end is reversible and easy to build; the risk is a mild payoff that sits on a beach toy rather than the giant lost-thing wonder."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A machine that guesses your intent from your pace is clever; the risk is that the result happens behind the cat and the label link is unclear, so it reads as random."
+    }
+  ]
+}

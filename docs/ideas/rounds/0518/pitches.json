@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper Reunion",
+    "pitch": "You grab Robin’s slipper and drag it beside its partner, or leave it under the table. When Robin gets up, the reunited pair faces neatly toward the door; the hidden slipper earns a one-footed hop and a puzzled look."
+  },
+  {
+    "id": "H2",
+    "title": "Paper Wings",
+    "pitch": "You swat a paper butterfly toward Robin’s desk fan, or pin it beneath your paw. In the breeze, its wings flutter against Robin’s cheek; under your paw, it stays still until you lift it, then springs upright."
+  },
+  {
+    "id": "H3",
+    "title": "The Warm Bookmark",
+    "pitch": "You loaf across Robin’s open book or settle beside it. If you cover the page, Robin slips a bookmark beneath your chin and reads around you; if you stay beside it, Robin turns the page and rests a hand on your back."
+  },
+  {
+    "id": "U1",
+    "title": "Ribbon Returns",
+    "pitch": "You grab the end of an unspooling ribbon and drift around a giant spool, or let the ribbon float free. Wrapped around the spool, it slowly hoists you back to your starting perch; left loose, it curls into a floating tunnel."
+  },
+  {
+    "id": "U2",
+    "title": "A Frame of Two Skies",
+    "pitch": "You jump onto one arm of giant spectacles or the other, tipping the lenses toward different patches of sky. One lens gathers a drifting cloud into a fluffy eyebrow; the other catches a floating moon that looks suddenly cross-eyed."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleepy Umbrella Stand",
+    "pitch": "You hide inside a giant lost umbrella lying on its side, or jump onto its closed tip. Inside, your weight opens the canopy slowly into a floating tent; on the tip, it drifts upright and deposits you on its handle."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Swirls",
+    "pitch": "You swat a label onto the spiral chute’s rim or leave it on the entry tray. On the rim, the chute turns like a slow carousel with you aboard; on the tray, it sends you gently down in one long curl."
+  },
+  {
+    "id": "D2",
+    "title": "Return to Sender, Eventually",
+    "pitch": "You meow beside the van ramp’s RETURN label or jump past it into the van. The ramp carries you back to the dock, then lowers a parcel beside you; aboard the van, you find its empty shelf shaped suspiciously like a cat."
+  },
+  {
+    "id": "D3",
+    "title": "The Signature Box",
+    "pitch": "You press a paw onto a signature pad labeled DELIVERED, or step across the pad without pressing. A firm print makes the nearby packing arm tuck a paper blanket around you; without one, it patiently holds the blanket open for your return."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:18:37.004Z",
+  "digest": "9026a5fa425c8071653b3a64968aec2d260f679d65b4f188846cb425e7f07830",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Zipping a floating catwalk or scattering teeth like startled caterpillars is iconic Under play, though keeping slider-pull movement synced with spline teeth without snagging is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Loafing versus placing one paw to earn a blanket or tiny mitten is hilarious Depot label play, though cleanly detecting single-paw input and framing printer plus dispenser at cat height is the key risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Wearing a pompom hat or turning Robin's foot into a waddling target is super readable household mischief, though tugging the cozy onto a moving foot without clipping or costly cloth sim is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Riding a rising wind-up mouse or swatting its tail into a frantic somersault pairs travel with slapstick, though keeping the cat cleanly perched mid-climb without sliding off is the biggest risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Slapping a KEEP DRY label onto a chute for a tiny umbrella fits Depot charm well, though letting it stick to your flank feels under-paid unless nearby machines also react to the wearable label."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Rolling a fur-collecting lint roller or pinning it for Robin's ribbon peel is tactile at floor level, though the sloped-rug return feels contrived and pinning risks playing like a passive animation."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being ushered back by a FORWARD gate or slipping past its hinge is a cheap slapstick joke, though reading overhead signage at cat height and making an empty-floor salute land comically is risky."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Spinning a giant drifting thimble or peeking a nose through its dimple is an evocative Under image, though hiding inside a rotating opaque cup risks severe camera occlusion and thin mechanical payoff."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Exchanging slow blinks with Robin or meeting your own cushion reflection is endearing, though real-time mirror reflections at 60 fps, tiny readable blinks at cat height, and waiting on Robin risk breaking flow."
+    }
+  ]
+}

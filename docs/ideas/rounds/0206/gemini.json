@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:58:30.765Z",
+  "digest": "6e08305d74f7e99e5ff54abf5439342c4b73e7463af0cb2489fc5e2362a163ce",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Shifting cat weight on a flexing paper blade makes a tactile, cheap scoop-or-pass choice at cat height, though keeping the rotating camera comfortable and pass-through timing clear is the key risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Cleverly reading TURN as loaf-to-rotate or swat-to-flip gives two crisp, cheap floor-level rides, though the calm tray ending risks feeling dull beside the startled cartons."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A floating accordion turns loafing into a musical lift and hopping off into a snappy feather puff using cheap pleats, though aiming the puff back at the cat after they jump off is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hijacking Robin's suitcase pairs cozy stillness with a cheeky sock-launch timing game, though keeping Robin's nose readable at cat height and faking soft sock draping cheaply are key risks."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Deadpan FILL comedy nails both payoffs—buried to the ears or one peanut in your cat-shaped dent—but faking a hollow-holding peanut pile at 60 fps and seeing inside the tray after jumping out are risky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting a low-hanging peg for a wearable tea-towel cape frames brilliantly at cat height, yet the passive leave-it branch feels weaker and procedural cloth draping over a moving cat risks ugly clipping."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Shedding a gray fur moustache onto a CLEAN brush and reversing it onto a carton is cheap and funny at belt height, but the second branch depends on the first happening and stretches the literal-label premise."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Hanging from a bedroom door handle is an iconic cat verb, but letting go simply cancels the gag and a shirt-on-Robin's-head punchline reads poorly from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Aiming swats at a giant marble's swirl versus clear glass beside a hairbrush is striking imagery, yet the orbit-versus-pass-through rule feels arbitrary and clear-glass plus flexing-bristle rendering is costly."
+    }
+  ]
+}

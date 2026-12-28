@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:33:41.819Z",
+  "digest": "931a9078e1cfb5d89d9cf8152dc2453a580fb5740fba3d9ad1b2ea68dbe6b654",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Pulling a label strip onto your back or swishing tail creates an unforgettable, readable scanner-chase toy, though straight-versus-sideways tug inputs need crisp distinction and real room impact."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Nudging the remote to Robin or behind a cushion to steal their warm spot nails believable sofa-height mischief, though signaling Robin's reactions purely via hands and cushions is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant abacus bead for an opposite nose-boop or ducking into a cozy wooden sandwich gives tactile, eye-level dream scale, though getting boxed between beads risks feeling like an awkward stall."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on a pedal for a VIP lift or hopping off early for a rattling parcel conveyor is charming and cheap to build, though waiting can feel passive and stepping off may read as an accidental cancel."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting a giant chalk doorway's knob to swing a flap or its hinge to fold the frame around you is a clever, cheap dream twist, though the fold risks confusing perspective if it lacks traversal payoff."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Poking a paw through an umbrella stand to make Robin hop or hiding with a decoy tail delivers crisp floor-level slapstick, though its act-versus-wait binary feels like a one-off joke with thin replay depth."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting FLOOR or SHELF tabs before a scan offers clean cat-height route branching on a tiny budget, though it feels like a generic timed switch and leans heavily on readable text labels."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Floating up a giant sleeping bag zipper to form a sleepy grin or starry tunnel has great surreal charm, though readable billowing cloth and macro framing strain a tight cat-height procedural budget."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a tissue corner for a startled-ghost pop is a cute household gag, though leaving it alone puts Robin's glasses-wiping payoff above cat height and makes the passive branch unrewarding."
+    }
+  ]
+}

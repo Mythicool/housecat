@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:20:01.669Z",
+  "digest": "9ee50cedfadb05edfaaf80cd1274c1a08060c516e3eb33f7762e91c7148858f0",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: your warm loaf secretly hid the last puzzle piece, which rewards both choices. Risk: the tabletop puzzle and the slow board turn may be hard to read from floor-level cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a literal scanner counts the cat as a pallet layer, and the blinking eyes in the stack are a funny reveal. Risk: both payoffs live on a small display that must read clearly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: the neat cat-shaped gap in the dust is a charming, believable trace of hiding. Risk: the chase branch needs careful duster and handle animation to sell the self-dusting joke."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: crooked cat prints against one big perfect star make a clear, repeatable choice. Risk: jump timing may feel like a skill test, and the ordinary star payoff can seem flat."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the machine obeys a FLUFF label, so the gentle puff versus the paper storm fits the Depot well. Risk: billowing fur and many paper particles could strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a snow flurry onto your own head is a cute self-inflicted joke. Risk: snow on an indoor coat and a heap falling into your empty spot strain household believability and cause."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the robot is presented with your tail, and that is a good label-literal gag. Risk: a collar label is too small to track at cat height, so players may miss why the result flips."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a drifting compass needle that crowns your ears is a gentle dream image. Risk: the ears-as-direction payoff is subtle, and swatting the needle gives no clear consequence."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: giant floating spectacles that give empty air a serious face are surreal. Risk: the payoff is abstract and brief, and the lens geometry is hard to read from cat height."
+    }
+  ]
+}

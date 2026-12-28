@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:57:41.691Z",
+  "digest": "c124d0ad8b880b0c141b6e3cb79b10ca8b0586a5f6c161dd4f5737efbdce27cc",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Hold-vs-release door-handle timing turns one physical cat leap into two hilarious, cheap-to-prototype sock payoffs, though tuning the early-drop window so it never feels like a failed jump is key."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Bidirectional pinwheel swats create a crisp, ultra-cheap 60 fps wind toy sending you over or through a giant button, but directional swat input and reverse airflow must feel unmistakably intentional."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting 'Level' or 'Heap' labels makes an obedient scoop sculpt packing peanuts around your ears or into a crown, though simulating peanuts cheaply as procedural mounds without hurting 60 fps is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Paw-flicking water contrasts soothing window droplet races with Robin's deadpan coaster response on a cheap tabletop set, but aiming flicks cleanly and keeping tiny droplets readable at cat height are tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Self-labeling your carrier 'Deliver' or 'Hold' offers a cozy contrast between waving robotic arms and patient shade, yet both outcomes risk feeling like passive cutscenes once the label drops."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Suitcase kneading delivers classic household charm with a lumpy shirt hill or ears poking from packed luggage, but faking cloth deformation and Robin packing around you cleanly at cat height is costly."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tugging or pushing a giant teabag shifts between a drifting leaf cloud and a paper-tag canopy, but pushing a string feels awkward for cat actions and loose leaf particles risk cluttering a 60 fps view."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Jumping onto a giant floating accordion to pop up a key stage promises lovely bellows audio and scale, yet choosing either end produces the exact same outcome, removing any reason to try both."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Cheek-rubbing a sorting paddle fits cat behavior nicely, but both rooms converge on the same empty-tray gag while two-sided paddle labels read poorly at cat height and bloat prototype scope."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:57:59.264Z",
+  "digest": "6653f28f8a1eaae5574f7921ace7057550d032b1f4b8e98df0779105cba6e5f8",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Scattering cubes against one dignified chase is a clear choice that is fun at cat height and cheap with rigid bodies. Risk: tuning many sliding cubes to stay readable and inside the frame budget."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A machine obeying a label you placed is the core of the Depot, and an eager belt reaching for your paws is charming. Risk: placing the cup precisely with a swat may feel random."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A domino that snubs you or squashes a cushion into a grin gives two readable outcomes from cheap rigid bodies. Risk: the snub may read as nothing happening, not as a joke."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A sock dropping on Robin's head is a believable gag, and the chin-scratch gives a warm alternative. Risk: the payoff depends on Robin's reach animation and drop timing landing together."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Kissing cartons against a carton parked beside you is a clear, label-driven choice that is cheap to build. Risk: the outcomes are mild and may not invite a second try."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A golden sand cloud and a crowned marble give strong dream imagery from one jump. Risk: the sand particles could break the 60 fps budget, and the cause of each result is unclear."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A watery moustache is a funny reward for holding on longer. Risk: a choice based on hold time is hard to read, and the drifting and water effects need extra systems."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cat wearing a label that the warehouse obeys is distinctive. Risk: both outcomes are lighting spectacle with little to play with, and the HOLD result is weak."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A cardigan wrapped around you and Robin is touching. Risk: the folded sleeve appears much later, which breaks the link to its cause, and cloth simulation costs too much."
+    }
+  ]
+}

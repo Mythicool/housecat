@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:36:31.601Z",
+  "digest": "055488e56df1f7f5cdb37a9c25efcc3120789b67abee8811d2208b297091bfa1",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting the label off to turn a waving-hand knocker into polite head-pats nails Depot's label logic at cat height, but risks a one-way state unless the label resets and meow-triggering reads clearly."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a gate's arrow label to dress your own cushion in packing paper or a giant bow is a crisp, reversible Depot toy at cat height, though long off-screen belt loops could slow down trying both routes."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant coiled tape to ripple a crawling inchworm or pinning it upside down under a paw delivers tactile Under toyetics, but making the moving drawing legible and cleanly posed procedurally is risky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Using jump versus loaf on a tilting tray to earn a parcel a crown or paper necktie makes a cheap, readable physics toy, though the THIS SIDE UP label is mostly flavor and posture may reduce to left-versus-right."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pushing or pulling a giant spyglass tube to swap a popping sailor for an unfurling paper flag is a clean, reversible Under prop, but outward pulling can feel awkward on cat controls and flatten into a two-state toggle."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pulling a giant pillow tag for a tiny portrait or snapping it bashful has sweet Under charm, but reading both details procedurally and differentiating snap-release as a real second choice is risky."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Cheek-rubbing Robin's hairbrush for a stern-kitten sticker or pushing it bristles-down fits tabletop cat mischief, but fur landing on the handle feels muddled and Robin's pickup reaction drifts above cat height."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Batting a dry tub plug to reveal a painted duck or meowing to lure Robin has cozy cat flavor, but high tub walls obscure Robin at cat height and the static reveal lacks replayable juice."
+    },
+    {
+      "id": "H1",
+      "score": 3,
+      "reason": "Stepping on a squeaky board to pop out a plush ear beside Robin's chair has a cute surprise, but jumping over it still triggering a mysterious squeak breaks causality and requires costly off-height human searching."
+    }
+  ]
+}

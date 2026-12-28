@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:57:28.053Z",
+  "digest": "df5a1daf07eb82012fd1230cf5c5c472e4e3ba695370fedc39027feebb8aa6dd",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Turning cat postures into steering on a giant floating compass dial is tactile, cheap to prototype, and endlessly replayable, though the center-spin camera risks dizzying players if not carefully damped."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Reprogramming a turntable with a swatted THIS SIDE UP label delivers sharp, readable Depot comedy at low cost, though making flat versus sideways placement feel deliberate rather than fiddly is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Using a meow inside packing paper to trigger a FRAGILE versus STANDARD conveyor ride is clever Depot play, though hiding the cat inside paper risks blunting visual readability and making silence feel passive."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Trading a giant backlit fly-monster shadow for a nose-landing gag turns pounce-versus-crouch into peak household comedy, though keeping Robin's face readable from cat height without heavy animation is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Tugging FLOOR or SHELF labels for a forklift ride to a bay or startled clock is clear, cheap Depot design, though a two-stop lift risks feeling like a brief cutscene rather than tactile play."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Discovering two thread-linked socks by dragging one out or watching Robin's ankles mid-step plays cleanly at cat height, though leaving the drawer alone feels passive and the stumble must clearly avoid looking harmful."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Steering a giant floating eraser to rub a pencil line or wear it as a shadow mustache has charming surreal wit, though aligning the mustache punchline reliably from cat height and live physics is fragile."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting coat snow into a doormat mound versus triggering an indoor snowfall behind Robin is a cozy image, though doing nothing is a weak branch and procedural snow piles plus Robin's height complicate readability."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a floating prism to dye your shadow blue or give it red long ears is cheap to build, though an asymmetric cosmetic color swap lacks tactile depth and feels arbitrary compared to richer Under toys."
+    }
+  ]
+}

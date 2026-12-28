@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Boing, According to Robin",
+    "pitch": "You swat the spring doorstop once, and Robin peeks around the door, copying its wobble with their head. Swat it repeatedly and Robin tries to keep up, until you stop and their head gives one last, unnecessary wobble."
+  },
+  {
+    "id": "H2",
+    "title": "The Pot Has Ears",
+    "pitch": "You hide under an empty flowerpot while Robin searches the room. Stay still and Robin checks behind the sofa; poke one paw out and they follow its little taps, only to find a flowerpot apparently walking away."
+  },
+  {
+    "id": "H3",
+    "title": "Sock Puppet Negotiations",
+    "pitch": "You grab a clean sock from Robin's folded laundry. Drop it at their feet and they wiggle it for you to chase; hold on and Robin gently wiggles the other end, making you the world's most stubborn sock puppet."
+  },
+  {
+    "id": "U1",
+    "title": "A Lid for Looking",
+    "pitch": "You jump onto a giant music box lid floating on its hinge. Land near the edge and it tips open, revealing your tiny reflection inside; land near the hinge and it barely moves, leaving your ears peeking over the rim."
+  },
+  {
+    "id": "U2",
+    "title": "The Horseshoe's New Prize",
+    "pitch": "You swat a giant magnetic horseshoe toward either of two drifting metal buttons. One button sticks to its tip and carries you along as you cling to the horseshoe; the other sticks underneath, turning your ride into a slow sideways tumble."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Lost Yo-Yo",
+    "pitch": "You grab the loop of a giant floating yo-yo. Hold on as it unwinds and you orbit its round wooden body; let go early and the loop drifts back, briefly framing your face like a very surprised portrait."
+  },
+  {
+    "id": "D1",
+    "title": "Mind the Cat-Shaped Gap",
+    "pitch": "You jump onto a dock leveler's raised edge beneath a label reading LOWER FOR PARCELS. Stay aboard and the platform gently lowers you beside a waiting truck; jump off midway and it rises again, leaving the truck facing an empty ramp."
+  },
+  {
+    "id": "D2",
+    "title": "Rolling Your Own Instructions",
+    "pitch": "You swat a barcode roller toward one of two waiting labels: HOLD or ROLL. Print HOLD on your parcel and the belt politely stops beneath you; print ROLL and it carries you past the same puzzled scanner twice."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel With a Fan Club",
+    "pitch": "You drag a VENTILATE label onto either side of your box beside a small warehouse fan. Put it on top and the fan lifts your fur into a ridiculous crest; put it on the side and your whiskers stream sideways instead."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Tissue Tail",
+    "pitch": "You grab a tissue and back away, pulling a white trail from the box across the rug. Keep walking and Robin finds you wearing a paper cape; let go early and the tissue springs back, leaving your grand entrance inexplicably unfinished."
+  },
+  {
+    "id": "H2",
+    "title": "Stand-In Umbrella",
+    "pitch": "You squeeze behind the umbrella stand, nudging one folded umbrella until its hooked handle swings into view. Push farther and it catches Robin’s scarf like a tiny cloakroom attendant; retreat gently and the hook settles empty, guarding your hiding place instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Lint Roller Gambit",
+    "pitch": "You swat a lint roller across the floor toward Robin’s chair. Send it rolling and it gathers a fluffy stripe of shed fur; stop it with your paw and the stripe ends abruptly, as though you signed your work with a bald patch."
+  },
+  {
+    "id": "U1",
+    "title": "A Line to Lean On",
+    "pitch": "You jump onto a giant chalk drawing of a ladder, lifting its loose lines off the floor in low gravity. Climb the lines and they carry you to a floating eraser; kick away instead and the ladder drifts upright like a puzzled scarecrow."
+  },
+  {
+    "id": "U2",
+    "title": "Beads on the Loose",
+    "pitch": "You jump between the enormous beads of an abandoned abacus, pushing them along their rods. Gather them together to make a stepping-stone route across; scatter them instead and each bead slowly slides back, leaving you bobbing between very unhelpful stepping stones."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Zipper",
+    "pitch": "You grab the pull of a gigantic fallen zipper and drift backward, closing its teeth into a narrow bridge. Cross before letting go and you reach a floating hat; release the pull halfway and the open halves curl apart like two enormous grins."
+  },
+  {
+    "id": "D1",
+    "title": "Map With Traveling Arrows",
+    "pitch": "You swat a route map’s sliding arrow toward either labeled lane, then chase it back and redirect it again. Each time, the conveyor carries your parcel-sized self to the chosen exit; the other lane’s empty belt keeps politely delivering nothing."
+  },
+  {
+    "id": "D2",
+    "title": "The Backing Strip Parade",
+    "pitch": "You grab a label’s slippery backing strip and drag it beneath the scanner. Pull the attached “FRAGILE” label into view and the machine cushions your parcel-sized self; leave it hidden and the conveyor gives you a brisk ride past the unused cushions."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp Pad Detour",
+    "pitch": "You jump onto a warehouse stamp pad, then step onto either of two blank labels. A paw print marks your choice: the machine routes your parcel-sized self to the low shelf or high shelf, where identical toy mice await at absurdly different heights."
+  }
+]

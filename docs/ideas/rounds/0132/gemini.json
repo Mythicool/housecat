@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:30:25.022Z",
+  "digest": "77f8eadddaf52393433c40511619e6334c422ab01c355483139c51ffabc9dbde",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Springy timing turns a cheap, iconic safety pin into a two-way catapult that either flicks the button or rides you past it, though a finicky dismount window could make outcomes feel accidental."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Slapping a swing gate's PUSH or PULL sign creates hilarious, cat-height parcel slapstick that is cheap to prototype, though toggling the same box back and forth risks wearing thin without varied parcel timing."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Timing a tinsel swat for Robin's shuffling slippers or royal lap trim delivers two warm, eye-level household gags, but procedural draping and waiting on her walk-to-sit loop risk feeling stiff or slow."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Flipping a sleeve between EMPTY and FULL gives a literal machine funny gaping-mouth and approval-pat reactions right beside you, yet distinguishing paw-out from tuck-behind swats risks feeling fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pulling giant zipper teeth into enclosing lips or open to reveal a marble has surreal tactile charm and procedural audio, though grab-tug input and closing fabric risk clunky controls and camera occlusion."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Watching a literal tape dispenser roll a box sideways to match an upside-down label is funny Depot comedy, but tiny label orientation is hard to read at cat height and the upright branch feels like a dull default."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Batting a lint roller into an oversized fuzzy cuff is a cheap, tactile floor-level toy, but rolling back bare on clean floor feels like a flat reset rather than a second payoff and strains household logic."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Plugging a giant thimble with a drifting marble creates a quirky blinking-eye visual in The Under, yet staying still offers no active second payoff and sitting inside the thimble risks poor camera readability."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tapping a hanging wooden spoon to clang Robin's pan is cheap, believable kitchen mischief, but the silent empty-air swing feels like a missed timing check instead of a second joke worth trying twice."
+    }
+  ]
+}

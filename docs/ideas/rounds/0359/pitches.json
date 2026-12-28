@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rolling Pin Chauffeur",
+    "pitch": "You step onto a rolling pin lying on the kitchen floor, then walk forward or stay still. Walking sends you slowly past Robin like a very furry log roller; staying still lets Robin nudge you gently back toward the cupboard."
+  },
+  {
+    "id": "H2",
+    "title": "Tailor's Assistant",
+    "pitch": "You grab the loose end of Robin's tape measure and carry it under a chair or across the rug. Robin follows the stretched tape with the casing: under the chair, you make a tiny doorway; across the rug, a runway."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion Cat",
+    "pitch": "You squeeze between two sofa cushions or leap onto the nearer one. Squeezing makes the cushions close around you until only your face shows; leaping tips one cushion upright, leaving Robin facing a perfectly ordinary cushion with four paws underneath."
+  },
+  {
+    "id": "U1",
+    "title": "Weather on a Leash",
+    "pitch": "You grab a giant snow globe's winding key and drift around it clockwise or backward. One way makes its huge flakes rise around you; the other makes them settle on the miniature house, leaving your floating silhouette conspicuously unsnowed."
+  },
+  {
+    "id": "U2",
+    "title": "The Beam's Reluctant Star",
+    "pitch": "You jump onto a flat flashlight's broad switch or cling to its rim. The switch lights your enormous shadow across a floating wall; the rim tilts the flashlight so the beam follows your drifting paws like an overeager spotlight."
+  },
+  {
+    "id": "U3",
+    "title": "The Thimble's Little Passenger",
+    "pitch": "You hide inside an enormous floating thimble or perch on its closed end. Inside, your paws poke through its decorative holes as it turns; on top, your weight tips it until you slide slowly around its rim like a misplaced hat."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Cat",
+    "pitch": "You jump onto a pallet jack's forks or bat its handle down. The warehouse reads the label on the forks: aboard, you get wheeled to a padded shelf; from the handle, you send the empty jack to the shelf alone."
+  },
+  {
+    "id": "D2",
+    "title": "A Return of Sorts",
+    "pitch": "You meow at the returns counter or hide beneath it. A label reader hears you and prints KEEP on a cushion, which slides over for you; hiding makes it print RETURN, sending the same cushion trundling away on a conveyor."
+  },
+  {
+    "id": "D3",
+    "title": "The Box Sizing Department",
+    "pitch": "You loaf on the warehouse's box-sizing platform or stretch across it. A machine reads its size label and lowers a box around you: loafing earns a snug little box; stretching earns a comically long one with your nose at one end."
+  }
+]

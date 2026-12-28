@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Window Acrobatics",
+    "pitch": "You swat at a fly on the window. If you reach high, it darts upward and Robin stands on tiptoe to inspect your target; if you reach low, it settles beside your paw and Robin crouches too."
+  },
+  {
+    "id": "H2",
+    "title": "The Morning Fold",
+    "pitch": "You jump onto Robin’s folding newspaper as it closes. Land near the crease and the pages spring up around your ears; land near an edge and the whole sheet slides onto Robin’s lap, delivering a very smug reader."
+  },
+  {
+    "id": "H3",
+    "title": "Whisker Dishwasher",
+    "pitch": "You paw the spinner on a salad spinner left on the counter. A gentle tap turns the basket just enough for your reflection to peek through; a harder swat makes the reflection whirl past while you chase it around."
+  },
+  {
+    "id": "U1",
+    "title": "A Small Piece of Rainbow",
+    "pitch": "You leap onto a drifting glass prism beside a giant lampshade. Land on its broad face and a rainbow pools beneath your paws; land on its tip and the prism slowly tumbles, painting the lampshade in revolving stripes."
+  },
+  {
+    "id": "U2",
+    "title": "The Raft Picks a Shore",
+    "pitch": "You jump onto a cork raft floating between two giant teacups. Land at the front and it noses through the nearer handle; land at the back and it drifts sideways into the other cup, where you bob like an unexpected biscuit."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Hairbrush Ferry",
+    "pitch": "You grab a bristle on a giant floating hairbrush and pull. Tug near the handle and it swings around to carry you past a huge mirror; tug near the tip and it tilts, giving your reflection a magnificent spiky crown."
+  },
+  {
+    "id": "D1",
+    "title": "Official Paperwork",
+    "pitch": "You swat crumpled packing paper onto a label marked FLATTEN. The press gently irons it into an enormous sheet; leave the paper beside the label instead, and the press flattens the empty belt while the paper watches from safety."
+  },
+  {
+    "id": "D2",
+    "title": "Found in the Wrong Place",
+    "pitch": "You hide on the lost parcel shelf beside two labeled bays. Curl up in FOUND and a conveyor carries you proudly to the counter; curl up in LOST and a machine shines a searching light directly over your perfectly visible ears."
+  },
+  {
+    "id": "D3",
+    "title": "Please Knock Before Sorting",
+    "pitch": "You swat a hanging parcel tag against a machine’s bell. Ring the side marked ARRIVED and a flap opens to reveal a waiting cushion; ring DEPARTED and the flap closes, leaving the cushion visible through a window as it travels away."
+  }
+]

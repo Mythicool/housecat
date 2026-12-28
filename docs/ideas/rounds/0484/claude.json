@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:40:33.685Z",
+  "digest": "14d31a1de6288a8bb1a125b8faf351ecee421d5bee949216dd477330b15bf576",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Meow versus silence makes the label logic personal and charming, with two kind outcomes. Risk: the cat is hidden inside the locker, so the camera and sound must show the change clearly."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A cheap rigid body gives ears bobbing through colander holes, and both outcomes are funny and believable. Risk: the roll that lands it on the cat's head must feel natural, not forced."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Timing the pounce gives a collar or a paper hat, both clear at cat height, and players will want to see both. Risk: folding paper procedurally around the cat is costly and fiddly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The long wool moustache is a strong, silly reward, and swat versus hold is easy to grasp. Risk: a rope sim for the scarf must stay stable and cheap at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Edge versus middle landing is easy to read, and the solemn captain pose is a lovely beat. Risk: the idea is less distinct, and sliding into the boot may feel like a fall."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The purple tint is a cheap and dreamy effect, and the moon eyebrows are a good joke. Risk: the eyebrows happen far from the cat, so the result is hard to read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The whole shelf moving on a LOST label is a fun spectacle that fits the Depot. Risk: one option is passive waiting, and leaping out feels like missing the reward."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a paper snowflake is a pretty dream image. Risk: the swat point versus center choice is hard to aim, and the cutout ride is unclear in motion."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "THIS SIDE UP suits the label rules well. Risk: the two outcomes look too alike, and low side versus high side is a confusing input at cat height."
+    }
+  ]
+}

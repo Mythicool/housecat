@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Window Patrol",
+    "pitch": "You swat at a fly on the window: hit low and it climbs, drawing Robin into a comically crouched pursuit; hit high and it settles near the sill, where you can sit nose to nose while Robin searches overhead."
+  },
+  {
+    "id": "H2",
+    "title": "The Editorial Fold",
+    "pitch": "You jump onto Robin's folding newspaper before the last crease. Land on the near half and the far half rises like a paper wall; land on the far half and the near edge flips over Robin's hands, briefly hiding their breakfast."
+  },
+  {
+    "id": "H3",
+    "title": "A Very Thorough Drink",
+    "pitch": "You paw the water in Robin's glass before drinking. Tap gently and a floating ice cube spins within reach; swat hard and it bobs against the rim, sending Robin scrambling for a cloth while you inspect your damp paw."
+  },
+  {
+    "id": "U1",
+    "title": "Rainbow Underfoot",
+    "pitch": "You jump onto a giant glass prism drifting in low gravity. Land near its blunt end and it slowly rolls, painting rainbow stripes across your belly; land near its tip and it tilts upright, projecting your enormous shadow onto a nearby cushion."
+  },
+  {
+    "id": "U2",
+    "title": "Cork in Orbit",
+    "pitch": "You grab the edge of a giant cork raft and kick away from an oversized mug. Push gently and the raft glides across the opening; kick harder and it circles the rim, leaving you watching the same teabag drift past twice."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Thimble's Rim",
+    "pitch": "You swat an enormous floating thimble while its bright rim stays visible. Push the near side and it rolls into a dimpled stepping stone; push the far side and its open end faces you, inviting you inside for a slow, ridiculous spin."
+  },
+  {
+    "id": "D1",
+    "title": "Special Handling, Apparently",
+    "pitch": "You hide under crumpled packing paper beside a label reader. Poke your head out beside the UP label and a machine lifts the paper into a peaked hat; stay hidden beneath FLAT and a broad paddle gently spreads it into a crackling blanket."
+  },
+  {
+    "id": "D2",
+    "title": "The Shelf of Wrong Addresses",
+    "pitch": "You jump onto the lost parcel shelf beside two address labels. Stand by KITCHEN and the shelf slides you toward a stack of empty lunchboxes; stand by OFFICE and it delivers you to a desk lamp, which swivels to inspect your whiskers."
+  },
+  {
+    "id": "D3",
+    "title": "This Side Toward Cat",
+    "pitch": "You grab a dangling orientation tag on a padded parcel cradle. Pull the arrow upright and the machine tips the cradle into a little chair; turn it sideways and the cradle rotates you onto your back, paws pointing at a startled label scanner."
+  }
+]

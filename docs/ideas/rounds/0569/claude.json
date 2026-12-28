@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:38:31.319Z",
+  "digest": "2b34caff1e9393089ede94000ae180e72c12397bfe6bc4a71ef674e18ae7e107",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pulling a bright tape strip is a cheap, readable floor-level toy, and the early release makes Robin react. Risk: the strip must curl reliably around the chair leg, or the release payoff gets muddled."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Both choices give a funny costume (a paper quiff or a tail strip), and a printing strip is very cheap to build. Risk: the choice is only a timing choice, so it may feel thin on a second try."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Clean flour tracks and dough rolled around paws are a funny trade between staying still and swatting. Risk: dough deformation and flour marks need careful procedural work to stay readable and cheap."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being shelved as a plush toy is a charming, label-true joke, and the meow gives a distinct second choice. Risk: the cat hides inside the chute, so its pose and the coming outcome are hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Ear peaks in a sheer curtain and a trailing curtain train are lovely, believable images. Risk: cloth simulation strains the 60 fps budget, and faked cloth may lose the charm."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A dust bunny that casts a giant rabbit shadow is a strong dreamlike image, and shadow tricks are cheap. Risk: stepping off only gives a planned letdown, so the choice is weak."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Weight-shift steering ends in a funny thimble helmet. Risk: the destinations have no clear stakes, and the camera inside a floating thimble makes the drift hard to read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Display versus a ride to packing fits the label rule of the Depot. Risk: both outcomes are mild, and the label text does not clearly tell the player what a swat will do."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A sledding house in a snow globe has some charm. Risk: landing on edges to pick a dish or a book is fiddly, the targets mean little, and the centered result is a non-event."
+    }
+  ]
+}

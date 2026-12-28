@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:25:13.840Z",
+  "digest": "8898dfe18fc66130d5d9e77a7da8e387ecb84c46ac1e7636012b34047ab4652e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Surface choice gives an instantly readable, believable split: a skittering clatter or a dead stop under the paw. Risk: Robin's peek is a thin payoff, and the ice slide physics needs careful tuning."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Covering one label to reveal the other shows Depot logic at its purest, and a cart that trails you is charming. Risk: players may not read the inversion, and the follow pathing around the post can look stiff."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Cats really do work door handles, and the two Robin reveals are warm and funny. Risk: the hold-versus-release timing is hard to read, and the payoff happens on Robin's side of the door."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tipping the domino face to set a moon's mood is a clear, gentle dream cause and effect. Risk: the matching eye count is hard to read at a distance, and floating tilt physics can feel floaty."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The lone peanut left on your head is a great comic beat that you would want to see twice. Risk: aiming kicks into chutes is imprecise, and many peanut particles strain the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Sending your shadow outside is a poetic use of the labels, and a giant silhouette is a fun image. Risk: the DISPATCH outcome reads weakly, and the dynamic shadows cost frame time."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Walking a giant roller to lay a curly ribbon path is a tactile dream traversal. Risk: wrapping and unspooling feel like one outcome reversed, and procedural ribbon meshes add cost."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pushing pockets open has a nice tactile feel. Risk: the paper crown breaks household believability, and opening pockets one by one is slow and fiddly at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Spinning as a hat's tassel is whimsical. Risk: the hat transformation feels arbitrary, the pull direction is unclear, and both outcomes are hard to tell apart in play."
+    }
+  ]
+}

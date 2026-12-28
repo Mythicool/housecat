@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:34:41.974Z",
+  "digest": "174aa545e543abe7d503968e5a7b4924facbbbaf61bc971d1c082895e7467cfe",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A delayed squeak decoys Robin, a clever social trick that is readable and cheap. Risk: players may not link the second squeak to waiting, so its timing needs a clear cue."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pulling the spyglass to swap a giant feather for your own giant nose is a distinctive perspective gag. Risk: the lens view costs render time and is hard to read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting the arrow makes the machines obey your choice, which fits the Depot well, and the mirror gag is funny. Risk: both results are passive conveyor rides with little play."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The plug returns as a tiny boat, a believable bathtub toy loop. Risk: the loud and quiet outcomes are too alike to make the choice feel meaningful."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The tail left out like a bookmark is a cute stealth image. Risk: a machine closing over the cat can read as being trapped or hurt, and the empty-carton branch is flat."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Wearing a paper loop from a slowly curling tape is whimsical. Risk: procedural tape curling is costly to animate, and the choice to hop off early is unclear."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A coat that seems to offer a hug is warm. Risk: the reward is a small visual with no mischief, and an empty coat moving by itself can feel eerie, not believable."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A tilting tray has a simple choice between two sides. Risk: the printer decorates the cushion, not the cat, so the payoff is weak and hard to see."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Riding a giant stapler into a bow has a calm charm. Risk: neither outcome changes much, and a nodding jaw is too slight to make a player try it twice."
+    }
+  ]
+}

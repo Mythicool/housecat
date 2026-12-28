@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:54:30.254Z",
+  "digest": "e221fb5ee70ec9537ca4028098e5ff5110629ba9ca554510551574e511b7f784",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a paw mark becomes a quiet exchange with Robin, and the giant eye makes a funny payoff. Risk: Robin notices it later, so the delay can break cause and effect unless the frost stays clearly in view."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the cat labels itself, and the gate treats it as a parcel or as staff, which shows the Depot rule well. Risk: dragging a vest onto a label is clumsy for a cat, and the lane can be too wide to frame at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: two cozy machine responses to the label meaning, both cheap arm animations. Risk: both results are soft care gestures, so the choice can feel cosmetic rather than worth a second try."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: riding an eraser shows a hidden doodle and then adds a comic moustache, a strong surprise. Risk: the drift path must stay predictable, or the moustache looks random instead of earned."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: RETURN pulls your bed away and HOLD freezes the cord mid-curl, a clear demo of labels. Risk: cord winding and towing physics are costly at 60 fps, and losing the bed can read as a small loss."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: believable mischief with a delayed payoff, plus a kind option where Robin steps around you. Risk: a hop on a slipping mat can read as a near-fall, close to the no-harm limit."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: kneading either end of the teabag draws a beard or an eyebrow, a cheap and silly reward. Risk: the cloud fades quickly, and the saucer needs a visible face for the joke to read."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: the curl-up option gives a warm moment with Robin. Risk: pulling the ribbon does not logically cause an upside-down book, so the consequence feels arbitrary."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: squeezing into a giant whisk is a fun body-scale fantasy. Risk: the camera inside wires is hard to read at cat height, and the flip and feather results feel weakly related to the choice."
+    }
+  ]
+}

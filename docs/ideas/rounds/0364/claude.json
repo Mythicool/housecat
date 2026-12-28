@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:42:13.823Z",
+  "digest": "8f1fde7e77b8da2c1fdae439d472d9a386e98ab5cf1de6d38092197d234029a5",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: labels make sitting choices pay off as cozy fur-fluff or a comic spotlight pose, cheap with a shader and a light. Risk: the choice is passive, so it may not invite a second try."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: loafing on the newspaper is iconic, and staying or leaving both pay off with a tent or a cat-shaped crease. Risk: a folding-paper sim is costly, and the tent may hide Robin's reaction."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: you feel the result under your paws as a flat mat or a slow inflating puff, cheap with mesh scaling. Risk: dragging an envelope under a machine is a plain fetch task with little surprise."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a meow becomes a breath through the funnel that sends the feather away or back to tickle whiskers. Risk: turning a floating funnel with existing cat actions may feel unclear."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a believable, cheap swat exchange where Robin answers with playful precision. Risk: a full push and a half push look too alike, so the two outcomes are hard to tell apart."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: simple tilt physics on a giant cork raft are readable at cat height. Risk: a small wave over a toe or rim is a weak payoff for the choice, and the buoyancy needs tuning."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a gentle tug on the scarf and a delayed nose tap are charming. Risk: scarf cloth sim is costly, and the delayed cause is hard to connect to your release."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a striking shadow frame with a baffled duck makes a strong dream image. Risk: dynamic shadows strain 60 fps, and 'pull toward the light' is hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: an ironic swap of RING and QUIET is a good label joke. Risk: the payoff happens while the door is shut and you are inside, so you cannot see the result."
+    }
+  ]
+}

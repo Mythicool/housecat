@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Box Has a Basement",
+    "pitch": "You hook a paw under the tissue box and tip it toward Robin, revealing a toy mouse tucked beneath. Tip it toward yourself instead and the mouse stays hidden while the box slides onto your head like a square hat."
+  },
+  {
+    "id": "H2",
+    "title": "Stand by for Rain",
+    "pitch": "You swat an umbrella handle sticking out of the stand. Push it left and a folded umbrella opens just enough to shelter your head; push it right and the handle catches Robin's sleeve, making you both look ready for a walk."
+  },
+  {
+    "id": "H3",
+    "title": "The Purring Photograph",
+    "pitch": "You rub your cheek against a framed family photograph on the low table. Push the frame back and a hidden snapshot of kitten-you appears behind it; push it forward and the frame flops flat, leaving Robin talking to the tabletop."
+  },
+  {
+    "id": "U1",
+    "title": "A Door Drawn in Dust",
+    "pitch": "You jump onto a giant chalk drawing of a door, sending its loose chalk lines drifting upward. Land on the knob and the lines form a floating doorway; land on the step and they assemble into a crooked staircase leading nowhere."
+  },
+  {
+    "id": "U2",
+    "title": "Counting the Uncountable",
+    "pitch": "You grab a bead on a giant abacus and drift along its wire. Pull it toward the frame and a second bead emerges from a hollow end cap; pull it away and the beads gather around you like an enormous necklace."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Waffle's Pockets",
+    "pitch": "You leap across an enormous floating waffle, landing in one of its deep square pockets. Choose the pocket with a glint and a tiny spoon floats out; choose the empty-looking one and a fluffy dust bunny slowly rises wearing your pawprint."
+  },
+  {
+    "id": "D1",
+    "title": "You Are Here, Apparently",
+    "pitch": "You swat a dangling corner of the route map beneath a scanner marked MAP. Flatten it and the machine projects a neat arrow along the floor; curl it instead and the arrow loops around your feet, sending a courier robot in circles."
+  },
+  {
+    "id": "D2",
+    "title": "A Strip of Special Instructions",
+    "pitch": "You grab a loose label backing strip and pull it past a scanner. Pull slowly and a hidden KEEP UPRIGHT label is revealed, prompting a robot to steady you; tug fast and EXPRESS flashes past, sending you sliding gently onto a padded tray."
+  },
+  {
+    "id": "D3",
+    "title": "The Hatch Takes Requests",
+    "pitch": "You meow into a parcel drop hatch beneath a label marked LISTEN. One short meow makes it open just wide enough for your paw; a long meow makes it swing fully open, revealing a robot inside holding an equally surprised plush cat."
+  }
+]

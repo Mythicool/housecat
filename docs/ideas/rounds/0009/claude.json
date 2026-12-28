@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:58:22.602Z",
+  "digest": "23b29ba1b0ef7a118c75dead92e07b553ec8ec752db12e9270756e3748c8d541",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Pulling the ribbon gives a clear short-vs-long choice, and the giant present is a great payoff that fits the Depot. Risk: being trapped can read as failure unless escape is instant and playful."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Dragging tissues is very believable mischief, and the procession is cheap rope physics that reads well at cat height. Risk: the link to Robin's shirt is vague, so the consequence may feel weak."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Landing position decides beard or teeth, which gives a funny, readable face from simple magnet snapping. Risk: magnet rules may feel arbitrary unless the attraction zones show clearly."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The rolling pot gives two charming, physical outcomes and involves Robin directly. Risk: rebound aim may feel fiddly, and the sock pickup may seem random rather than earned."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting engine or caboose gives two comic train poses that are cheap to simulate. Risk: tipping physics may vary between tries and blur the cause and effect."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Opening the wardrobe has believable charm and the watching hangers are funny. Risk: the reveal is passive, with little to do after the first pull."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Label edits that reroute the carrier fit the Depot, and the vegetable shelf is a good joke. Risk: partial barcode coverage is hard to read, and a cat with a roller strains belief."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A gentle or hard landing on the spoon lever is a simple, readable input. Risk: the flip payoff and the floating reflection are unclear, so the hook may not land."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Brushing through the strip curtain is tactile and fits the Depot's tone. Risk: both outcomes are small cleaning acts, so the choice has little delight or difference."
+    }
+  ]
+}

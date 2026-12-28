@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag Full of Evening",
+    "pitch": "You crawl into a paper grocery bag and settle, or swat it across the kitchen floor. If you settle, Robin quietly carries the rustling bag beside the sofa, where your ears suddenly emerge. If you swat, the bag skates away empty."
+  },
+  {
+    "id": "H2",
+    "title": "A Guest at the Tissue Box",
+    "pitch": "You pull one tissue from the box and either leave it beside Robin or drag it under the chair. Robin later finds the offering and drapes it over your sleeping paws; under the chair, it reappears stuck to your tail."
+  },
+  {
+    "id": "H3",
+    "title": "The Missing Dishwasher Towel",
+    "pitch": "You grab the towel hanging from the dishwasher and either tug it free or leave it dangling. A tug reveals Robin's handwritten shopping list clipped underneath, which flutters onto your head; left alone, the towel gently brushes your back as you pass."
+  },
+  {
+    "id": "U1",
+    "title": "Late for Noon",
+    "pitch": "You leap onto a giant pocket sundial and land either beside its pointer or on its rim. Beside the pointer, your shadow stretches across the dial and slowly catches you; on the rim, you drift off while the shadow stays behind."
+  },
+  {
+    "id": "U2",
+    "title": "The Chalk Cat's Escape",
+    "pitch": "You swat a loose piece of giant chalk through a drawn doorway or across its threshold. Through the doorway, a chalk cat floats out and copies your next leap; across the threshold, the doorway closes and the cat waves from inside."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Music Box Key",
+    "pitch": "You grab a giant wind-up key floating beside its music box and turn it forward or backward. Forward, a paper dancer rises and spins with you; backward, the dancer slowly sinks, leaving its enormous hat floating above the box."
+  },
+  {
+    "id": "D1",
+    "title": "Revolutions per Cat",
+    "pitch": "You jump onto a stretch wrap turntable and swat either the EXPRESS or GENTLE label beneath its scanner. EXPRESS gives you one brisk spin and a dizzy wobble; GENTLE turns so slowly that the watching machine impatiently spins itself instead."
+  },
+  {
+    "id": "D2",
+    "title": "A Map with an Audience",
+    "pitch": "You paw either the UPSTAIRS or DOWNSTAIRS route label on a warehouse map. The sorter reads your selection and raises or lowers your parcel platform; at the top, a camera politely tilts up, while at the bottom it peers between its wheels."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel's Waiting Room",
+    "pitch": "You loaf on a small parcel bench beneath either the WAIT or COLLECT label. The depot reads your choice: WAIT dims the lamp until a tiny night light pops on; COLLECT summons a trolley that patiently parks beside you."
+  }
+]

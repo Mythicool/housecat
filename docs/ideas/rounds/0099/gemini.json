@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:19:22.578Z",
+  "digest": "8e04b9a810ac1b53fbdcb45c53c67a0dcbb1c8b40d935bffac5b40f6b3ab6780",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Cheeky label-driven weight comedy turns cat height itself into an instant, dirt-cheap toy, though the stationary gag risks plateauing unless peeking over the counter reveals something fun."
+    },
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Stealing Robin's slippers versus loafing for a gentle chauffeured glide nails cozy household play at floor height, though pushing a basket from inside risks finicky physics and Robin-staging costs."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Ambushed pot-spinning footwork versus silently watching Robin water an empty pot is a hilarious floor-level choice, though waiting on Robin's patrol timing and readable leg animation could drag."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Giant magnet-and-paperclip seesaw physics offers a crisp, cheap Under toy with distinct rides, though the counterintuitive tip-lift logic and swat-aiming precision risk confusing players."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Dramatic curtain parting versus a squeaky clinging plastic skirt delivers big cat-height slapstick, though faking clinging strips cleanly at 60 fps and justifying the trolley's role are risky."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Shifting weight to roll a giant floating die or crouching to lock the six-face is iconic and cheap to render, though rolling-cube grounding and thin face-change payoffs risk quick repetition."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Label-controlled rollers fit the parcel hall cheaply at cat height, though a stopped belt making paws march in place feels physically backward and the express gag is brief."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Perching on a giant toy train has strong Under charm, though tiny painted passengers facing a wall versus open space is too obscure to read at cat height and leaving it alone feels passive."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "A wardrobe ambush fits sneaky cat play, though trousers dangling at Robin's head happen far above cat height, strain household logic, and leave the passive outcome flat."
+    }
+  ]
+}

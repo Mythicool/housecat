@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:29:06.062Z",
+  "digest": "740176710e58cdf4fe8e320307991b1c6172c309a5da32c24132347097be9a94",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing to hide a word is pure cat and edits the label rule in a clever way; the sheet billowing over you pays off at cat height. Risk: the uncovered 'PULL GENTLY' giving a big billow reads as illogical."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin turning your swipe into a moustache or a worried brow is a warm, funny payoff you'd repeat for new faces. Risk: Robin's drawing animation cost and keeping the window face readable from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Erasing a drawing into real tiny rain, or making a figure reach for a leaf, is a magical either/or that fits lost stationery. Risk: peeling procedural strokes into weather may strain art time and the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin learning a habit from one raised corner is subtle, believable mischief, and the feet sit right at cat height. Risk: the delayed, lingering consequence may be too quiet for players to link back to their choice."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A stamp that bows apologetically after every press is a charming, readable gag. Risk: weight, not the label, drives the result, so it weakens the Depot's machines-obey-labels hook and may feel like sabotage."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flipping WIND to UNWIND and watching two machines twist, then carefully untwirl, is a satisfying visual. Risk: the packing arm copying the reel breaks the label rule and makes the cause hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin cooking at a tilt is a sweet, gentle joke built on one paw tap. Risk: a head tilt and card angle up at counter height are small and hard to read from the floor, so the payoff may be missed."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Landing spot deciding cradle or button parade is a clear physical choice on a fun dream prop. Risk: springy whisk physics is costly to tune, and the outcome feels abstract, with no character to react to it."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A floating insole hammock for a paper boat has dreamy appeal. Risk: both outcomes look alike because the boat flies either way, so the choice is muddy, and drifting on a thread is a weak cat action."
+    }
+  ]
+}

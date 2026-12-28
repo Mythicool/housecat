@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Robin's Wandering Eyebrow",
+    "pitch": "You swat a little hand mirror on the rug, tilting a patch of sunlight onto Robin's face. Keep tapping and the bright patch hops over one eyebrow; leave it alone and Robin cautiously moves their head to follow it."
+  },
+  {
+    "id": "H2",
+    "title": "The Saucer Orchestra",
+    "pitch": "You reach into the dish rack and hook a drying saucer with one paw. Pull gently and it gives a tiny clink that brings Robin over; let go quickly and it wobbles against its neighbors in a ridiculous little chorus."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock That Stood Up",
+    "pitch": "You grab the toe of a sock draped over Robin's shoe and tug. Pull it all the way off and the empty sock flops over your paw; release it halfway and the toe sticks up like a startled ear."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse Without a Floor",
+    "pitch": "You jump onto a giant wind-up mouse drifting past a floating spool. Swat its key and ride its slow, looping crawl around the spool; leave the key alone and the mouse drifts backward, its enormous felt ears folding over you."
+  },
+  {
+    "id": "U2",
+    "title": "The Boat Beneath the Buttons",
+    "pitch": "You dig at an oversized toy sailboat buried in a mound of loose buttons. Clear its bow and jump aboard to glide downhill through them; uncover its stern instead and the boat tips upright, spilling buttons over its tiny captain."
+  },
+  {
+    "id": "U3",
+    "title": "The Vanishing Ruler",
+    "pitch": "You leap onto a giant folding ruler floating between two lost mittens. Land near its hinge and the ends fold around you like a slow wooden sandwich; land at the tip instead and the ruler swings you gently toward the other mitten."
+  },
+  {
+    "id": "D1",
+    "title": "A Label for Every Loaf",
+    "pitch": "You loaf on a shipping scale beneath a label printer. Stay curled and the machine prints a compact parcel label beside you; stretch your paws over the edge and it spits out an absurdly long label that trails across the floor."
+  },
+  {
+    "id": "D2",
+    "title": "Bridge Toll",
+    "pitch": "You swat a HEAVY label onto one end of a toy pallet and jump aboard as it crosses the weighbridge. The bridge tips your ride toward a low shelf; put the label at the other end and you roll back to the start."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Sorting Flap",
+    "pitch": "You grab a KEEP DRY label and drag it beneath a sorting flap. The machine raises a little canopy over you; leave the label on the other side and the flap opens instead, revealing a row of empty rain hats."
+  }
+]

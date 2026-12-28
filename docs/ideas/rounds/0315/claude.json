@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:52:53.289Z",
+  "digest": "8700e4e4aa9a3ffaffcb1eca76fe8d3e6da48260ef429fbfdc200524ceb95d74",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hiding in a slipper until Robin's push reveals your face is a believable, funny reveal at cat height. Risk: the partner slipper following the drag needs a plausible cause, such as a shared lace."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "One ribbon gives two clear results, a walkway or a swing, and both are cheap to show with a rope sim. Risk: rope physics can jitter and cost frame time, and being looped may read as tangled."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Seesaw cushion physics are believable, and ears poking out of a folded cushion is a strong image. Risk: Robin's elbow rising is subtle at cat height, and soft-body folding is costly at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Peeling a label to choose your ride fits The Depot's rule perfectly and is easy to build. Risk: fast versus slow is only a speed change, so the second try teaches little new."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being shipped as a parcel, upright or flat, makes a funny label joke with a clear choice. Risk: both results are mild poses, so the payoff is the wheel squeak rather than anything to discover."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant iris shutter is distinctive and cheap to build procedurally, and the photo framing is charming. Risk: blades closing around the cat's middle can read as pinching, which breaks the no-harm tone."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The lopsided sock crown is a great payoff, and Robin's steadying foot is warm. Risk: both choices are kneading, and kneading a towel to rock a basket has weak cause and effect."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A cup orbiting like a helmet is a lovely dream image. Risk: the cause of the orbit is hard to read at cat height, and it is unclear before trying how the rim and the saucer differ."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Labels steering a table is on-theme for The Depot. Risk: a carry and a small wobble are generic, low-contrast results, and they add little that D1 and D2 do not already cover."
+    }
+  ]
+}

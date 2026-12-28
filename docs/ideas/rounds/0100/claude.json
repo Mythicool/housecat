@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:20:28.359Z",
+  "digest": "37d816feadad06af14981950b7c3c6f86f76e957efe8bad1092d3c033ec7f2cb",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A believable, tender gag: the paw rises in a salute or the page folds over your head, both easy to read. Risk: a convincing procedural page bend with the cat's weight on it."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "One hinge gives two charming payoffs: a velvet portrait frame or a slow clap. It is cheap to build and fits the dream. Risk: the empty case clapping may read as a random flap, not applause."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Clear label logic pays off with your own little lane, a clever and distinct outcome. Risk: from cat height, hiding behind the divider may hide the parcels' polite reroute."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The HOLD cup obeys literally, and getting lifted by your tag is a great twist to try twice. Risk: a dangling cat can look distressed, so the lift must read clearly as gentle and safe."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The drop lands on Robin's wrist or on your own nose, a neat reversal with a solemn look. Risk: one tiny drop is hard to see at cat height and needs strong camera and sound cues."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cat meeting an empty box is iconic, and the waving flaps sting gently. Risk: the alternative is a timing window, not a clear choice, so players may miss that it exists."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A sliding ice cube is cheap physics, and the puddle return is funny. Risk: Robin catching the cube and offering a head rub feels staged, which weakens the believable household tone."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Sand pouring over your ears is lovely dream imagery. Risk: large particle clouds strain the 60 fps budget, and the push versus grab outcomes differ too little to invite a second try."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Giant dot shadows overhead are a striking image. Risk: both outcomes are passive tilts with no clear payoff for the cat, so the choice feels flat and needs a rethink."
+    }
+  ]
+}

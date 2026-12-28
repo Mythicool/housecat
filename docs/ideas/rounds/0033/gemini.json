@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:55:22.562Z",
+  "digest": "7e1bd566c2b1a3bc58643e94ca3f1b165c6ef945e58a6a3421115f2aa003bfc3",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Floor-level ice-sliding slapstick gives replayable physical mischief on a cheap prototype, though tuning Robin's sock overshoot so it stays funny without pathing jank is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "One giant paper windmill yields two clear spatial paths—swat to uncover a perch or ride upward—on cheap kinematics, though slow blade cycles and moving-platform handoffs risk feeling sluggish or snaggy."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a label onto either ramp face gives clear, cheap machine cause-and-effect with cozy payoffs, though returning to the starting bubble wrap risks feeling like a mere reset if boarding timing is tight."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant hair clip pairs peak Under whimsy with two tactile spring outcomes—clamping a cushion or popping wide to ride—though cleanly separating jaw-versus-hinge landing zones and avoiding pose clipping is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Leap-versus-meow ambush comedy creates two charming Robin reactions on a tiny state machine, though the high door handle and Robin's face sit awkwardly above cat eye level while waiting for the cue can drag."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Triggering a packing-peanut snowstorm versus quietly burrowing is a hilarious sensory toy, but simulating convincing swirling and burrowable foam at 60 fps without obscuring the cat is a costly prototype risk."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Using a lamp beam to trigger a RETURN conveyor fits The Depot's label logic, but reading text while juggling a neighbouring crate gets cluttered at cat height and leaving the box shaded feels passive."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a giant floating domino offers cheap physics and a cute punctuation-mark gag, but both ends are mechanically identical tilts and riding close to the slab obscures the dots and visual punchline at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Dragging a long unrolling shopping list is a sweet cat verb, but pairing it with passively leaving it alone lacks a real second choice while believable floor-ribbon paper physics is finicky for the thin payoff."
+    }
+  ]
+}

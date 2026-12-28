@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:08:35.589Z",
+  "digest": "012fad5215b42bd336c8a215e2ba1fadc08dac0de518b6cdc3a8da53ca1c680f",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a bobbing row of socks or a sock hat is instant, readable, cat-height comedy that is cheap with pendulums. Risk: cloth on many socks may strain 60 fps, and both outcomes are mild."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: stamping yourself or the cushion turns label logic into a funny choice, either a ride or watching the cushion leave. Risk: an automatic conveyor ride takes away control and may confuse players."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: kneading is a true cat action, and footprints or a sinking foot is believable mischief. Risk: the payoff depends on Robin's timing and animation, and the wet deformation may cost too much."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant teabag floating slowly after you has dream charm and a cheap tether. Risk: a plop and a flop are too similar to make the choice matter, so a second try adds little."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a springy whisk that snaps back and sails a giant boat is distinctive Under physics. Risk: bending wires toward a boat to puff it is a hard chain to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a hoist up beside the ceiling lamps is a striking view change. Risk: the warehouse obeys the arrow you cover, which inverts intuition and makes the choice hard to predict."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: an absentminded place mat or a politely tucked tail is warm, believable domestic humor. Risk: both payoffs are subtle and need careful animation of Robin to read at all."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a glittering sand ribbon or a sandy hat looks lovely. Risk: balancing on a floating saucer is a fiddly action, the outcomes change nothing, and particles strain the budget."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: a meow amplified into an address is a cute fit for the Depot. Risk: one option is doing nothing, so it is a weak choice, and the link between sound and label is unclear."
+    }
+  ]
+}

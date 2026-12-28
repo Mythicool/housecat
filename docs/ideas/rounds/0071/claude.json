@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:20:05.156Z",
+  "digest": "cb20571e42e203bb7f87b8c4144f19f5922b8155c655d8b80be56325c0a0f7f2",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Loafing into a paper tent versus riding a shrinking island is a funny, believable choice with clear stakes; the risk is that a procedural fold and Robin reading around the paws may be hard to animate cleanly."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tipping onto the rim versus being carried with ears poking out is warm and readable at cat height; the risk is that Robin's carry needs pathing and camera work that a cheap prototype may not afford."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Ramp versus spring from one physical object is cheap to build and the cat-shaped hollow is a good payoff; the risk is that landing position feels like an accident, not a deliberate choice."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labels driving collar versus parcel suits the Depot's rules, and a parcel following you has charm; the risk is that the labels and lanes must read clearly from cat height before the swat."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A seesaw raft is cheap and readable, and the backward slide into a loaf is funny; the risk is that the mitten end lacks a clear payoff, so the choice feels thin."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Choosing an address label fits the Depot well, and meeting yourself in a mirror is sweet; the risk is that swatting a label works like a menu, and a mirror reflection costs frame time."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Rainbow fur and striped shadows are pretty dream images; the risk is that both outcomes are cosmetic, so the choice has little effect, and refraction strains the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Squeezing between boxes to get inspected is a cute cat idea; the risk is that a LOST tag and a gentle push are weak, vague payoffs that players will not try twice."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a fly through glass is true cat behaviour, and the nose print is a nice detail; the risk is that Robin drawing a crown is not believable and neither outcome feels rewarding."
+    }
+  ]
+}

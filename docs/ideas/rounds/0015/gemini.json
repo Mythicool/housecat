@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:14:24.153Z",
+  "digest": "403808ba9f41bd5fcd1812f96a5d1fcf72cdb0ccf5ffe75bf95a4216e8ea20f6",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Floor-level comedy pairing helpful alignment against a couch-gap heist for Robin's mismatched sock payoff, though timing Robin's arrival without tedious waiting is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Applying upright or flat parcel icons to the cat's own posture on a hand truck is an instant, cheap Depot gag, though it risks feeling brief unless posture changes scanner or route outcomes."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Giant radial iris blades offer a striking, cheaply rendered choice between entering a bright room or blinking your silhouette, but bridging the release button to riding the blades risks awkward timing."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting one cupcake liner into a banana hat or water-glass boat is a charming, low-cost sight gag, yet swat aiming needs subtle magnetism and a tall glass rim can hide the boat at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swapping coil icons to trade a frantic drop for a slow spiral past a baffled forklift fits the Depot well, but a morphing spiral chute risks expensive tuning and dizzying cat-height camera clips."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Getting buried ear-deep in packing peanuts then vacuumed clean is cute and literal to the labels, yet the empty-box option acts mostly as an undo button and risks occlusion or heavy physics."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Surrendering shirt sleeves versus a folded-laundry avalanche is pure household mischief, but convincing procedural cloth physics at 60 fps and basket-wall occlusion make prototyping costly and fragile."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tying a giant coat button bow or coiling a pencil barber pole nails the Under's lost-things dream, yet procedural ribbon tying is costly to prototype and letting go risks feeling railroaded."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Scattering or doming floating peas around a giant colander has playful motion, but a colander stretches the under-sofa theme and jumping beneath it hides the pea dome from cat-height sightlines."
+    }
+  ]
+}

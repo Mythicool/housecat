@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cord Under the Rug",
+    "pitch": "You hook a paw under a loose lamp cord and pull, making the rug edge creep toward Robin’s sock. Robin lifts a foot in surprise. Leave the cord alone and hide beneath the rug instead, and Robin carefully steps around your suspicious lump."
+  },
+  {
+    "id": "H2",
+    "title": "Boing Before Breakfast",
+    "pitch": "You crouch beside the spring doorstop and wait for Robin to pass. Swat it early and its wobble makes Robin look behind the door; wait until Robin kneels to investigate, then swat, and Robin jumps back wearing an embarrassed grin."
+  },
+  {
+    "id": "H3",
+    "title": "The Napkin Stakeout",
+    "pitch": "You hide beneath a cloth napkin on the sofa and watch Robin reach for it. Pounce before Robin touches it and the napkin lands on Robin’s head; stay still and Robin lifts it to discover your very serious face."
+  },
+  {
+    "id": "U1",
+    "title": "A Spin to Somewhere",
+    "pitch": "You jump onto a giant wooden top and swat its tip while drifting in low gravity. Spin it gently and ride its broad shadow across a wall; strike harder and the wobbling top nudges you into a slow, undignified somersault."
+  },
+  {
+    "id": "U2",
+    "title": "The Lid That Waits",
+    "pitch": "You float beside a giant music box and choose when to land on its lid. Land while it opens and ride upward past a painted dancer; land as it closes and the dancer disappears, leaving your reflection bowing in the shiny lid."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Marble",
+    "pitch": "You grab a floating marble as large as a beanbag and push off a giant book. Release it early and watch it drift through a paper arch; hold on longer and both of you squeeze through, with your cheeks briefly flattened against the marble."
+  },
+  {
+    "id": "D1",
+    "title": "Light Work for a Parcel",
+    "pitch": "You sit beneath an inspection lamp marked SCAN TOP, then choose whether to loaf or stretch upright. The lamp lowers to inspect your flat back, or rises after your ears when you stretch, leaving a neat spotlight chasing their tips."
+  },
+  {
+    "id": "D2",
+    "title": "Dockside Catwalk",
+    "pitch": "You jump onto a dock leveler beside two parcel labels, HIGH and LOW, and swat one. The machine tilts the platform to match, sending an empty carton sliding toward or away from you; either way, its lid flaps like a startled mouth."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Diverter",
+    "pitch": "You hide behind a conveyor diverter and wait for an empty carton labeled TURN LEFT. Swat the label before it arrives and the machine guides the carton into a tidy spin; leave it alone and the carton slides past with the diverter bowing after it."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:31:22.198Z",
+  "digest": "588207d119a765cb32abbc6bfde690a4ef86c36fc1ec73966a6266bd5b8ff5e2",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin's uneven duet grows with each tap, and walking away gives a sweet sheepish ending, so the choice is worth trying twice. Risk: procedural clink timing must sound charming, not random."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A turning boot with a marching mouse is a distinct dream image, and a miss still delights. Risk: slow orbit motion around a floating boot may be hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labels change the scale's drawing of you, which is a clear Depot joke and cheap to make with procedural icons. Risk: the result is a passive display, so the cat may do too little."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin's patient tuck-back loop is believable mischief and very cheap to prototype. Risk: each repeat looks the same, so it needs a small escalation to stay fun."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin bowing to your reflection is a lovely payoff. Risk: live reflections and sunlight flashes threaten the 60 fps budget, and the flat-mirror flash is easy to miss."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant spinning dial is playful and fits the dream. Risk: the backward choice only resets you, so it feels like no result, and the somersault may confuse the camera."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Being nosed through the air by a toy boat is a good hook. Risk: the sail outcome ends flat with an upside-down boat, and digging adds work before any payoff."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The grand barrier that traps nothing is a dry joke. Risk: both results are small props near the cat, with weak cause and effect between labels and outcomes."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "The polite machine fits the Depot's label logic. Risk: the blank choice gives an empty tray, and both outcomes are too similar to invite a second try."
+    }
+  ]
+}

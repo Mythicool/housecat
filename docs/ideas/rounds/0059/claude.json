@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:53:44.397Z",
+  "digest": "c5755705b9e053a885b5881ea68c5fb526d357cb342174fbb1c11f944731aec6",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sitting on a lid that keeps politely reopening is a cat-like loop gag the label explains well. Risk: a lifting lid may feel like the cat gets bumped off, and the conveyor branch is plain next to it."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pulling Robin along the taut tape, or letting it snap back to the elbow, is funny and distinctive. Risk: the follow pathing and the elbow gag need clear animation that reads at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A rolling pin is cheap, believable physics, and the floury pawprint is a warm reward. Risk: the under-chair branch is a dull dead end, so only one branch rewards the second try."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Loafing in a floating colander with light through its holes is a charming image, and tipping is simple balance. Risk: the level branch is passive and the colander has little dream meaning."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The accidental snow beard is a strong payoff, and particles are cheap. Risk: flakes outside a glass globe confuse the logic, and pushing off curved glass may feel imprecise."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A clear binary with a nice SEND HOME pun is the cheapest to prototype. Risk: picking a tray is a menu choice in disguise, and text labels are hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Tilting a beam to reveal giant lost keys is a good discovery hook. Risk: the seesaw direction feels inverted, and a dynamic light in the dark strains the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Riding forks to a ceremonial bumper tap fits the Depot's obedient machines. Risk: a handle that lowers and sends the cat under a shelf has muddled cause and effect, so it needs a rethink."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A tiny ramp beside Robin's mug is believable but too subtle. Risk: the payoff is small, it sits above cat eye level, and the choice is hard to read or replay."
+    }
+  ]
+}

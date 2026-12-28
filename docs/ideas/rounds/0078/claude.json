@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:34:50.779Z",
+  "digest": "753e3635f9a59f13a0881ba5c2d65c0dfcba5cfe35edbfeb57d000600a5931d0",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: Robin sees their own reminder walk off on the cat, a funny and believable reveal. Risk: the note on the fur must read clearly at cat height and at a distance."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hook: a rainbow moustache or bright socks on a giant doll invites a second play to restyle it. Risk: the doll can look creepy, and the light beam must stay cheap at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: one swat gives two charming results later, a paw print or a leaf with a snow hat. Risk: the time gap can hide the link between the swat and the result."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: two huge cat-ear shadows under the lamp are a strong, distinct payoff. Risk: the RETURN result is flat next to HOLD, and the dynamic shadow costs frame time."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a postage mark on the paw is a cute way for the cat to become mail. Risk: a paw inside a machine can feel unsafe, and the ribbon result is small at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: the machines obey the label and treat the cat as a parcel. Risk: the scanner square and the one-shelf lift are mild results that give little reason to try again."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: the fly lands on Robin's nose and gets a matching surprised stare. Risk: the reflection is costly to render, and the link between the chatter and the curtain is unclear."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a spinning compass needle works as a moving platform in a giant dream. Risk: the crumb and tuft goals feel the same, so the choice has little effect."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a giant coin wobbles on its edge. Risk: it repeats the U1 tilt mechanic, and the feather and thread goals are arbitrary with no clear reward."
+    }
+  ]
+}

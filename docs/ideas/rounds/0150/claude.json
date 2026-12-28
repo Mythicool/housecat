@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:08:17.043Z",
+  "digest": "21ac74495b64fd7194a24b3127a14c43051cfc8437c30072ca6c5fc20564cbcf",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Wearing FRAGILE and getting a slow nose-to-tail scan casts the cat as a parcel, which is funny and fits the Depot. Risk: the shadow option is much weaker."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling tissues so the next one pops up is true cat mischief, and the peekaboo with Robin adds warmth. Risk: tissue cloth physics may cost too much of the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A crumb trail ending in Robin wiping a path around you is gentle and readable, and the ant gives a reason to replay. Risk: tiny crumbs and ants are hard to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A meow returned as a tiny chorus is a cheap, delightful sound hook. Risk: the tap branch, with the cat-shaped shadow, is abstract and hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The labels-obey-machines rule reads instantly, and HOLD framing your face in the doorway is charming. Risk: carrying a label to the door is a clumsy two-step input."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A tilting jigsaw piece with a sky end and a staring sheep end is distinctive dream imagery. Risk: picking a landing end on a floating piece needs precise, readable jumps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin applauding a serious duck-under expedition is sweet and cheap to build. Risk: playing near a live lamp cord sends a mixed safety message, and stepping over is bland."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A reluctant ride on a giant top has stately charm. Risk: circling camera motion can cause nausea, and the wink payoff from the shelf is thin."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "The two turntable labels give similar results. Risk: live mirror and window reflections are costly at 60 fps, and the payoff is weak for a repeat try."
+    }
+  ]
+}

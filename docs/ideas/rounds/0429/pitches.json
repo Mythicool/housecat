@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Pot That Answers Back",
+    "pitch": "You hide behind an empty flowerpot while Robin reaches to pick it up. Swat through its drainage hole and a startled finger retreats; stay quiet instead, and Robin lifts the pot to discover you staring solemnly underneath."
+  },
+  {
+    "id": "H2",
+    "title": "Wardrobe Stakeout",
+    "pitch": "You crouch beside the sliding wardrobe as Robin opens it, then leap through the widening gap to make a row of hanging shirts sway like an audience. Wait outside instead, and Robin slides it shut on your reflected glare."
+  },
+  {
+    "id": "H3",
+    "title": "The Waiting Oven Glove",
+    "pitch": "You watch Robin reach for an oven glove hanging from a hook. Tug its dangling loop first and the glove flops over your head; leave it alone and Robin puts it on, then discovers your paw tapping its padded thumb."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Halo",
+    "pitch": "You jump onto a giant magnetic horseshoe floating beside a cluster of steel paperclips. Loaf between its ends and the clips gather around you like a spiky crown; swat the horseshoe instead and they follow it in a wobbling parade."
+  },
+  {
+    "id": "U2",
+    "title": "The Train Takes a Bow",
+    "pitch": "You wait atop a giant toy train as it drifts toward an oversized tunnel. Jump off before it enters and its lightened nose tilts upward, bumping the arch; stay aboard and it glides through with you flattened like a furry roof ornament."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Hairbrush",
+    "pitch": "You grab a giant hairbrush drifting bristles first toward a floating soap bubble. Turn the brush by its handle and the bubble settles on its smooth back; let go instead, and the bristles pop it into a sparkling, soap-scented mist."
+  },
+  {
+    "id": "D1",
+    "title": "Aisle of One",
+    "pitch": "You swat a loose barcode label onto the roller as it passes beneath a scanner. The machine reads it and diverts your little platform into an empty lane; leave the label alone and you roll past a row of identical boxed fans."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain with a Job",
+    "pitch": "You hide behind the plastic strip curtain as a labelled parcel approaches. Jump through early and your SHIPPING label makes the curtain part for you; wait until the parcel arrives and its HOLD label freezes the strips around its corners like a transparent fringe."
+  },
+  {
+    "id": "D3",
+    "title": "The Box That Takes Attendance",
+    "pitch": "You hop onto a carton labelled COUNT CONTENTS beside a counting machine. Stay there and its lid opens, then closes with your tail still sticking out; jump away before inspection and the machine opens the empty carton twice, looking increasingly doubtful."
+  }
+]

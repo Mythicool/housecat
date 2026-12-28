@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:39:17.990Z",
+  "digest": "e3c6d54cf9f2e09be1ab1a3177cca970c89035a5a3564cc88024b83a5393477d",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hiding versus peeking is a natural cat choice, and the label stamp shows the Depot rule at once. Risk: the EXPRESS ride takes control away, so it must be short and fun to watch."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A cheap seesaw gives a clear choice between a ramp and a shiny hammock, both readable at cat height. Risk: the tip physics must feel gentle and predictable, not slippery."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Ears poking through the crease is a strong image, and the lap delivery gets a warm reaction from Robin. Risk: procedural paper folding is costly, and players may not see the choice."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The UNKNOWN tag that leads to a mirror is a sharp joke that fits the label rule. Risk: pushing tags feels more human than cat, and a real-time reflection strains the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The huge painted shadow is a lovely, memorable result that fits the giant-object dream. Risk: the rainbow and shadow lighting is costly, and the push gives little interaction depth."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A raft that turns to wait for its passenger is charming. Risk: both shores give nearly the same result, so the choice feels empty, and swat-steering may be fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The flap literally obeys CLOSE BEFORE MOVING, which suits the Depot. Risk: leaving it open just stalls play, so that branch feels like a failure with a nose bob attached."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin laughing at a fly on the cat's ear is a sweet, believable moment. Risk: the reflected nose is hard to read at cat height, and the fly behavior needs careful timing."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A colander crown is a funny image. Risk: it spinning on a paw and rolling neatly over a mouse feels arbitrary, and the two outcomes do not follow clearly from push versus pull."
+    }
+  ]
+}

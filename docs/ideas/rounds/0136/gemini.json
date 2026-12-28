@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:38:24.869Z",
+  "digest": "ac1e3f4ece778df9cc246f4d9f324493334810d4019d1f8fa07f88bbefb48b15",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting a roller to print short or long barcodes creates a wordless conveyor-vs-giant-shadow toy that nails Depot's theme, though signaling how stripe length drives the machine without text is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Flicking a baseboard spring for a hidden rattle or an open-sight concert that pauses Robin is an iconic, cheap tactile toy at cat height, though wallward vs. sideways input on a tiny prop can feel finicky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sticking a HANDLE label on a crate or your own blanket for instant shopping-bag loops is peak literal-machine comedy, though icon readability and clean procedural folding around a moving cat are tricky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Color-coded magnetic poles pulling a giant spoon close to board or shoving it away offer a cheap, systemic Under toy, though repulsion risks feeling like a miss and curved-spoon reflections tax 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tipping a flowerpot to hide with poking ears or paddle-roll across the rug delivers pure cat comedy, though hollow-cylinder clipping, cramped camera framing, and Robin's absence add friction."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tipping a giant music box lid to glide over its comb or reveal an upside-down reflection has dreamy scale, though real-time mirrors strain 60 fps and a silent comb wastes its musical toy potential."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Popping a giant lunchbox open for afternoon sky or stomping it shut onto a sandwich image has a cozy reveal, though it plays like a thin light switch and a top-of-lid graphic hides from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Perching on a couch cushion's edge or center to frame your loaf while Robin bargains for a seat fits Household warmth, though both states look too similar and wordless negotiation is hard to read cheaply."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Tipping a dock leveler to the floor or a welcoming parcel lamp is cheap to build, though it plays like a generic seesaw that underuses Depot's label rules and relies on overhead text unreadable to a cat."
+    }
+  ]
+}

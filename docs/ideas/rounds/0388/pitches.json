@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Mirror Manners",
+    "pitch": "You swat a little hand mirror flat or leave it propped against a cushion. Flat, it flashes sunlight onto Robin's knee and earns a startled pat; propped, it shows your own face, and Robin bows to your silent double."
+  },
+  {
+    "id": "H2",
+    "title": "The Rack's Music Lesson",
+    "pitch": "You tap a spoon in the dish rack, and Robin copies the clink with another spoon. Keep tapping and Robin develops an enthusiastic, uneven rhythm; walk away instead, and the performance ends with one sheepish little clink."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Box Instructor",
+    "pitch": "You pull a tissue from the box, and Robin tucks it back in with a corner sticking out. Pull it again and Robin keeps presenting fresh corners; leave it alone, and Robin gives the box a suspicious sideways look."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse on a Loose Orbit",
+    "pitch": "You swat a giant wind-up mouse toward a floating boot or let it toddle past. A hit sends the boot slowly turning, with the mouse marching around its rim; a miss leaves the mouse walking proudly in midair."
+  },
+  {
+    "id": "U2",
+    "title": "Sails from the Sand",
+    "pitch": "You dig beside a buried toy sailboat, freeing either its bow or its sail. The freed bow rises and noses you gently through the air; free the sail instead, and it catches a breeze, leaving the boat upside down."
+  },
+  {
+    "id": "U3",
+    "title": "The Enormous Oven Timer",
+    "pitch": "You jump onto a giant lost oven timer, turning its dial forward or backward under your paws. Forward, its hands spin and toss you into a slow somersault; backward, they unwind and settle you neatly back where you started."
+  },
+  {
+    "id": "D1",
+    "title": "The Scale's New Hobby",
+    "pitch": "You step onto a shipping scale wearing a FRAGILE label or a HEAVY label. FRAGILE makes its display cradle a picture of you in two padded mitts; HEAVY makes it draw a tiny forklift struggling beneath your loaf."
+  },
+  {
+    "id": "D2",
+    "title": "Bridge of Great Importance",
+    "pitch": "You cross the weighbridge with a LIGHT label or pause on it with a HEAVY label. LIGHT raises a little paper parasol over you; HEAVY lowers a grand striped barrier behind you, trapping absolutely nothing on the bridge."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Label Peeler",
+    "pitch": "You bump a RETURN label onto a parcel beside the label peeler, or leave its blank side facing the sensor. RETURN makes the machine peel the label and offer it back on a tray; blank makes it politely offer the empty tray."
+  }
+]

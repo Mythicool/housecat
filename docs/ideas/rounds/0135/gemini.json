@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:36:21.447Z",
+  "digest": "056d44bea48360d9b05cae4e6efbb345557715ed06ad445aab8b32b53759e2ef",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Center-vs-rim landings turn giant shutter blades into a cheap, vivid flower-or-reveal toy at cat height, though telegraphing the zones and giving the closed flower a fun exit is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Loafing for a cushion stack or swatting the REST HERE label into a wobbly chute parade nails the Depot's label rule cheaply, though stack stability and cleanly resetting the loose label are the key risks."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Nestling into a towel castle or popping up for socks is an irresistible household choice at cat height, though procedural cloth folding and giving handed socks a playful follow-up are the biggest risks."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Teaching a scanner to squeak via timed meows or earning a tail bow by hiding gives lasting, cheap payoffs, though skipping Depot labels and making flash timing and tail exposure reliable are the key risks."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting a slipper to make Robin kneel or learn a polite foot-inspection ritual fits floor-level mischief, though clearly telegraphing the learned habit with cheap procedural human animation is the biggest risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Sailing away on a giant floating eraser crumb or batting it back as a pink bump is cheap and readable, though the stick-back branch feels minor beside the raft ride and drifting away risks stranding the cat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding a hand truck upright or dangling off its handle like a flag is cute comedy, though both choices feel like passive rides, tilting clashes with KEEP UPRIGHT, and handle-dangling risks extra animation."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Pulling a giant ribbon into a jumpable hoop or coiling it into a reel hat is whimsical dream play, though reliable 60 fps procedural ribbon physics and assuming midair drift controls are heavy prototype risks."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Getting a whisk handle tucked under your chin as an antenna is a silly sight gag, but the other choice merely resets the whisk to a high hook above cat height, leaving a lopsided, static toy that needs a rethink."
+    }
+  ]
+}

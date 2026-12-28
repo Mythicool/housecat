@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:55:46.699Z",
+  "digest": "a10534ea880f77de8d4e21078588c1fe414b65b33b8d5cccba7a4dcaba56a64d",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Weight-driven peek-a-boo on a giant music box lid pairs cheap hinge and chime play with great cat-height clarity, though it risks feeling like a one-note seesaw without a crisp full-close payoff."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a baseboard spring or playing innocent to bait Robin's toe nudge is peak cat-height mischief with cheap spring physics, though the wait branch risks stalling if Robin's cue is poorly telegraphed."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Waiting on a chair so Robin hangs a second oven towel creates a clever double-target escalation with cheap cloth physics, though sitting still for Robin's routine risks dragging the pace."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Steering a giant horseshoe magnet to collect a key beard or flank armor is a hilarious, active silhouette toy, though carrying and rotating it cleanly without key clutter or physics jitter threatens the budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Stepping off a PRIORITY turntable so it solemnly presents an empty cushion is a cheap, cat-height comedy gem, though both branches rely on slow passive waiting that risks feeling one-note after two tries."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Bailing off a LEVEL LOAD ramp to slide a carton away versus loafing flat is a cheap timing gag, though settling level is a muted payoff and overhead labels are hard to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Threading a giant buttonhole to spin it or riding its rim upside down offers memorable Under surrealism, though clean hole collisions and inverted camera grounding make prototyping costly and finicky."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Flipping a smiling box skyward with a barcode roller versus letting it roll past fits the label premise, though turning the smile upward hides the punchline at cat height and doing nothing is passive."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Framing your ears in a sideways pot for Robin to upright is a cute visual gag, though head-in-pot clipping, forced camera occlusion, and the dry pencil alternative weaken replayability and fit."
+    }
+  ]
+}

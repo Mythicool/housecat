@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Plug's Secret Passenger",
+    "pitch": "You hook the bathtub plug with a claw and pull it from the drain, revealing a stranded toy fish beneath it. Leave the plug alone and meow instead, and Robin lifts it for you, then discovers you were sitting on the fish's partner."
+  },
+  {
+    "id": "H2",
+    "title": "Crumbs Undercover",
+    "pitch": "You follow a crumb trail across the kitchen and swat the last crumb beneath a cabinet, exposing a forgotten toy mouse. Eat that crumb instead, and Robin notices the trail and sweeps it up while you stare indignantly at the cabinet."
+  },
+  {
+    "id": "H3",
+    "title": "The Wobbly Egg Cup",
+    "pitch": "You nudge an empty egg cup across the table until it wobbles in front of Robin's newspaper. Push it gently and it settles upright like a tiny hat stand; swat harder and it rolls away wearing your shed whisker."
+  },
+  {
+    "id": "U1",
+    "title": "A Measure of Moonlight",
+    "pitch": "You jump onto a floating coil of measuring tape and press one loop down, making the opposite loop rise toward a glowing ledge. Curl up instead, and the coil slowly unwinds around you until you drift past the ledge like a striped comet."
+  },
+  {
+    "id": "U2",
+    "title": "The Almost Island",
+    "pitch": "You land on an enormous floating jigsaw piece and swat its projecting tab toward a matching gap in a nearby piece. Join them to make a broad crossing, or push away and watch both pieces drift apart like shy dancers."
+  },
+  {
+    "id": "U3",
+    "title": "The Button Tin's Other Sky",
+    "pitch": "You leap onto a giant floating button tin whose loose lid shows a bright reflection underneath. Pry up the near edge to float inside among enormous buttons, or leave it closed and ride the gleaming lid as it gently spins."
+  },
+  {
+    "id": "D1",
+    "title": "Express or Extremely Careful",
+    "pitch": "You jump onto a tilting tray between two chutes, each marked with a parcel label. Stand by EXPRESS and it tips you into a brisk ride; choose FRAGILE and it lowers you so slowly that a waiting conveyor politely reverses."
+  },
+  {
+    "id": "D2",
+    "title": "The Door's Two Deliveries",
+    "pitch": "You swat a dangling label beside an automatic loading door, turning it from INCOMING to OUTGOING. The door opens onto a conveyor carrying you into the warehouse; leave it unchanged and the conveyor presents you with an empty box instead."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Applause",
+    "pitch": "You grab a loose APPLAUSE label and stick it to a nearby packing machine. As you loaf beneath its scanner, the machine claps its flat cardboard flaps; stick the label to your own fur instead, and it applauds every time you move."
+  }
+]

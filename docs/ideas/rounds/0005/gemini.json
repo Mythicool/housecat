@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T12:49:28.277Z",
+  "digest": "5ffaa451667155651fae624a7d3576765ff5bf0dfcd70802d9ae5e48e91dd319",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Rigging a scale with a HEAVY label for a giant cushion instead of dainty tissue is peak Depot comedy, though dragging flat paper without triggering weigh-in early risks fiddly collisions."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Turning a lint roller into a furry rug caterpillar or baiting Robin into re-cleaning a sleeve nails cat mischief, though procedural fur buildup risks 60 fps overdraw and high-up sleeve framing."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Winding a giant toy mouse forward for a spinning-tail chase or backward for a grinning moonwalk is pure Under whimsy, though making clockwise versus anticlockwise swats feel intentional is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Mailing yourself back for a clerk tuck-in versus shipping an empty dispenser is a sweet Depot gag, though swatting a label onto your own back and animating a procedural clerk raise prototype cost."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Floating upward inside a giant thimble or chasing it tumbling through air nails dreamy Under scale, though inverted buoyancy and an opaque cup risk confusing physics and hiding the cat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Moving a coaster to prompt a mug or a guilty snack check is cheap, believable household comedy, though telegraphing Robin's subtle inspection at cat height without dialogue is hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Routing your bed through an IN or OUT swing gate for a loading belt or a bow on your head is playful, though overhead signs read poorly at cat height and the belt branch lacks a matching punchline."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Wobbling inside a giant whisk or spinning on its handle offers neat Under motion, though thin flexible wire loops invite collision snagging, visual flicker, and costly tuning on a 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Propping a hand mirror to catch Robin's face or your twitching ears is a sweet vignette, though real-time reflections tax 60 fps and render too small at cat height without intrusive camera cuts."
+    }
+  ]
+}

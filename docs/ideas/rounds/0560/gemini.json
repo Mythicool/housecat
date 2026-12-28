@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:22:12.551Z",
+  "digest": "8c6949b4f23420533679d16715d34da66bd4a76649f2779afa8eebb7d6f6de65",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Tilting a floating sundial to grow a giant shadow cat or shrink it under your paw is a fresh, cheap toy, though low cat-height framing can foreshorten or clip the giant silhouette."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Flipping a HANG HERE sign to trade overhead blanket clipping for a runaway royal-train ride makes Depot's label rule delightfully playable, though the high hook can pull action above cat height."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Nestling in a giant glove thumb to clutch a marble or bouncing on its palm for a waving send-off brims with dreamlike charm, though thumb occlusion and procedural finger rigging risk muddy readability."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hiding in a grocery bag for a broccoli delivery or peeking out to win the empty bag is peak household cat comedy, though staying inside the bag risks hiding Robin's reaction at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Turning a chalk door on a blackboard into a floating doormat or tiny cupboard delivers crisp, cheap eye-level gags, though separating swat-door from scratch-handle on one surface risks fiddly targeting."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Staying to get wrapped beside a box or leaping off to leave cat-eared folds is funny active timing, though procedural stretch-wrap that reads cleanly without clipping or feeling like a trap is pricey at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Flattening a curled map corner to reveal RETURN TO SENDER and summon a cushion is a cheap, clever Depot gag, though the passive leave-it branch feels weak and flat label text reads poorly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tugging tissues to launch a hidden toy mouse captures pure cat mischief with a sweet towel-folding twist, though swatting a tissue back is an awkward verb and procedural towel folding reads poorly on a tight budget."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Sliding a coaster off a table to reveal Robin's fish doodle is cozy and cheap, though batting it back just resets the gag while waiting is passive and flat tabletop art reads poorly at cat height."
+    }
+  ]
+}

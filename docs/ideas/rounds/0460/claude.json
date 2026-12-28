@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:55:29.783Z",
+  "digest": "e82607e1df1cb3cdb423170425365a978902679d69687eef1af0f5ac543de67d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Laundry marching on its own is a funny, readable payoff that Robin can notice, and two pendulums are cheap to build. Risk: the swing timing for both legs must feel forgiving, or players will think it is broken."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Flipping the label before entering gives a clear, funny fork: a snug cat cushion or a pancake slide. Risk: the cat loses control inside the sleeve, so the ride must stay short and easy to leave."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "An ice cube that slides or spins is believable cat mischief, and its physics are cheap. Risk: Robin wiping up the trail can read as cleaning up a mess, which feels like scolding."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Riding a belt while stuck to a parcel shows the label logic well and is a funny thing to do twice. Risk: players may not see the suction cup on the parcel at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant toothbrush that is either a ferry or a springboard gives two clear, distinct ways to move. Risk: it can feel like a plain platform puzzle and lose the dream feel of The Under."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The DAY/NIGHT label is a cozy, clear switch, and the belt that tucks itself away is cheap to animate. Risk: it is only an on/off toggle with little reason to try it a second time."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Wearing a yarn fringe is a charming result. Risk: an arch that follows the cat across the floor strains household realism, and many yarn strands cost frame time."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Dominoes that fall upward are good dream logic. Risk: the result is dots-up or blank-down on the ceiling, which is hard to read from cat height and matters little to the player."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Floating sand looks pretty. Risk: a ribbon versus a sneeze is a small cosmetic difference, so the choice gives little reason to explore and few readable results."
+    }
+  ]
+}

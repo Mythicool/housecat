@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:15:58.380Z",
+  "digest": "73a08f052a0ac45ab600fa5dea077f74a5bda627af5021226eadbf2a6d235805",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a scarf becomes Robin's discovery of a very long tail, or wraps your hiding spot. Risk: cheap but convincing scarf cloth and Robin's reaction timing."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: loafing or stretching changes the label the machine obeys, ending in a funny oversized reveal. Risk: SMALL/LONG text and the scan window must read clearly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a fast leap versus a slow creep gives an eared bag or a tail giveaway, a tiny believable choice. Risk: players may not notice the speed difference or find the upright pop plausible."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the funnel works as a slide or as a giant collar, a strong silhouette gag that is cheap to rotate. Risk: the slide branch feels like plain traversal next to the collar joke."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a sticky SINGLE tag makes the sorter route you, which fits the label rule well. Risk: forced cat movement can feel like lost control or harm, so the arm must stay gentle and slow."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: pushing points rotates the snowflake toward new reach, with a calm centerpiece ending. Risk: a rotating platform is a familiar idea, and the waiting outcome has a weak punchline."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a brush gives you or Robin a bristle hairdo. Risk: the reflection needs costly mirror rendering, and the gag is hard to read from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: shadows turn the sundial into cat-ear and cat-hand jokes. Risk: it relies on dynamic shadows on a floating shade, which is costly at 60 fps and easy to miss."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: the turntable presents the box or your face. Risk: an empty loading bay gives no audience, so the reward is flat and the swat choice has little to show."
+    }
+  ]
+}

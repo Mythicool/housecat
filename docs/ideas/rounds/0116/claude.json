@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:53:45.937Z",
+  "digest": "a53e9f68949c844c8ed005ae61c8398c4330d582e86aa41b72edbfcc7fddea1c",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A cat loafing in a suitcase is instantly believable, and Robin packing around you is a lovely payoff. Risk: Robin's packing animation is costly, and the bridge to the bed feels tacked on."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Being buried to the whiskers by a literal-minded dispenser is funny, and both outcomes read well. Risk: many peanut particles could break the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "KEEP UPRIGHT turns cat posture into a label rule, and both results are easy to see. Risk: walking through on all fours is the default action, so players may never find the loaf ride."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hanging from a handle is real cat mischief, and the polite knock is a charming failure. Risk: the door swing timing needs tuning, and a cupboard door makes the space small."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Round shadows crossing the cat's face are a striking dream image at cat height. Risk: the projected shadows cost GPU time, and the earring wobbling away is a weak consequence."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a lazy windmill blade is a calm, clear timing choice, and the spinning button adds comedy. Risk: it plays like a generic moving platform and uses little of The Under's lost-things theme."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A tiny clock stamped on your tail is a cute, readable mark. Risk: pausing is a passive choice, and the ramp-and-belt ride feels close to ordinary conveyor puzzles."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Stretching bellows into a bridge is an inventive giant-object image. Risk: floating backward on a strap is hard to read, and the glove waving is a weak reason to release."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The spatula salute is whimsical. Risk: a spatula holding a cat breaks the believable-household rule, and the swat-from-the-far-side choice is unclear."
+    }
+  ]
+}

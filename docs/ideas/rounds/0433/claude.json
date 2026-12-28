@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:04:18.940Z",
+  "digest": "b91073ada8dfdbe5e27ac8da4292e9e49ab9cbe512d00a95ca8d5b6bd607679f",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: slow peek versus yank is an instant, funny choice with Robin's reaction readable at cat height. Risk: the tissue chain draping Robin needs cheap cloth that still reads well."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: where you settle decides between a springy launch and a soothing fur-comb, both tactile and replayable. Risk: players may not see that the tip and the handle are separate choices."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: one swat finishes a door or a window, and the dream drawing comes alive in a distinct way. Risk: an unfinished chalk drawing on a tall slate may be hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: covering an arrow shows the Depot's rule that machines obey labels, and the back-and-forth shuttle is funny. Risk: it may be unclear whether the cat rides in the box."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a cozy loaf-or-stand choice with a gentle label joke and a cheap chute. Risk: both outcomes only move the cat to another spot, so it feels passive and not worth a second try."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a believable bread-bin perch with Robin saving the loaf, and the stern inspector pose is charming. Risk: jump versus crouch-on-edge is a small input difference, and the lid physics strain belief."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: the clattering umbrella orchestra that calls Robin is a lovely use of sound. Risk: umbrellas opening when a handle is pushed down breaks the household realism."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: giant abacus beads that squeak to each other are whimsical. Risk: the cobweb hammock has no clear cause, so the consequence feels random and needs a rethink."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: the machine mistakes your tail for a parcel end, which is a funny idea. Risk: the link between strip, sensor and band is hard to read, and the early-release result is dull."
+    }
+  ]
+}

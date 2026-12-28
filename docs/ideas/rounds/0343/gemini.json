@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:57:32.156Z",
+  "digest": "8ebb0b31bd3ec004a5e46b6b40960ea57d314ec213f3a565c610d9fcfa6372ab",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turning stretch-or-loaf cat poses into deadpan machine-issued sleeves or giant hats is an instant try-twice gag, though the overhead readout risks sitting above cat-height sightlines unless echoed on the mat."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Walking a giant compass needle to tilt and sail toward crumbs or a saucer makes simple movement a dreamy spatial toy, but needle torque and gliding physics need careful tuning to feel deliberate and rewarding."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Rerouting a conveyor into a mirror so the warehouse solemnly scans your reflection as a new arrival is peak Depot comedy, though the OUT bay feels thin beside it and reflections need a cheap 60 fps trick."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Edge-jumping to surf Robin's bath mat versus perching dead-center is crisp, cheap cat-height physics you want to replay, but the center landing risks feeling flat without strong regal feedback or Robin reacting."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Gentle versus hard tissue pulls culminating in a walking ghost for Robin nails household mischief, but procedural paper draping risks clipping at 60 fps and hiding Robin's reaction from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Giant abacus beads offer cheap 1D momentum comedy between a whisker sandwich and an unhurried glide, though distinguishing toward-vs-away swats while perched on a rounded bead could feel fiddly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Leaping onto a chalk puddle for a floating bubble or chalky ring is cheap and whimsical, yet flat floor zones foreshorten badly at cat height and both outcomes risk feeling like brief one-off gags."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Feeding a backing strip into rollers for a rideable wheel or popped label fits the Depot well, but procedural winding and accordion folds are tricky at 60 fps and the zigzag payoff reads weakly."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Swatting umbrellas to make Robin check the ceiling for indoor rain is a cute premise, but the folded umbrella is a dull dud branch and Robin's upward glance plays well above cat-height sightlines."
+    }
+  ]
+}

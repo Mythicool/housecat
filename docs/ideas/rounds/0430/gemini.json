@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:58:52.426Z",
+  "digest": "6653f28f8a1eaae5574f7921ace7057550d032b1f4b8e98df0779105cba6e5f8",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Sticking PULL on a carton or the floor turns literal warehouse logic into a hilarious, cheap floor-level gag, though keeping the label legible and signaling floor targeting at cat height is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Swatting an ice shower past Robin's feet versus nudging one cube for a dignified chase gives cheap, replayable floor play, though cleanly separating swat-vs-nudge inputs and counter-to-floor framing is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant domino's face for a snub versus pushing its edge to grin-squash a cushion extracts huge charm from cheap primitives, though tuning face-vs-edge hits and readable cushion deformation is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Wearing RETURN or HOLD to command a dramatic warehouse spotlight either home to bed or onto your pose is cheap and ultra-readable on the floor, though adding upstream label-swapping setup risks slowing down the joke."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Using GROUP tape to make two boxes kiss or to pair one solo carton with your loafing spot is a sweet, cheap conveyor gag, though aiming beside-two versus on-one tape placement with cat paws risks feeling finicky."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tipping either half of a giant hourglass for a slow golden sand cloud or a sand-crowned floating marble creates vivid cat-height wonder, though passive spectacle and cheap 60 fps procedural sand effects are major risks."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Drifting on a giant umbrella to dimple a puddle early or earn a watery moustache offers playful timing, though an underwhelming early release and reading a tiny moustache on a small gray cat are the main risks."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Dragging a sock so its partner lands on Robin's head is classic slapstick, but pairing it with a passive do-nothing branch and placing the payoff far above cat height on Robin's head hurts both choice and readability."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Kneading a cardigan for a folded-sleeve gag versus loafing to be wrapped together nails cozy cat behavior, but the delayed high-up payoff and complex procedural cloth wrapping fail cat-height clarity and prototype budget."
+    }
+  ]
+}

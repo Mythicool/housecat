@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:56:50.236Z",
+  "digest": "fc3aec5af90ebbc3c8eeae5b93e03abed384fc4ded9cd6fe0044cd9de55cf470",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Swatting clean or dirty eraser ends yields two hilarious, active doorway gags cheaply at cat height, though both hit zones need crisp readability so the mustache feels intentional rather than a dead end."
+    },
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Erupting like a mat-turtle or staying a suspiciously breathing rectangle nails floor-level comedy cheaply, though hiding under the mat risks blocking sightlines to Robin's approaching feet."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pawing a frost peephole for a giant-eye jump versus a fuzzy-silhouette wave offers two charming window payoffs cheaply, though the passive untouched branch risks going undiscovered without clear timing cues."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Nudging an OPEN label onto a bedside umbrella to startle a scanner nails Depot's literal label rules, though leaving it on the floor feels passive and sliding flat labels onto hitboxes can turn finicky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Flipping a WIND reel to pull your parcel bed close or unspool across the floor gives real two-way travel cheaply, though reading label orientation and the obeying machine together at cat height is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Stamping HOLD on your bed for a robot-tucked nap is charming and on-theme, but jumping beside the stamp merely skips the gag for a bare belt ride and procedural blanket tucking risks stiff clipping."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Opening a giant coin purse to ride a tiny cloud or puff it out fits The Under wonderfully, but holding a clasp stretches cat actions and creates a control clash when trying to jump inside without letting go."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Clattering a stolen spoon into a bowl versus sneaking it away has playful stealth-or-noise contrast, but carrying it off breaks cat-height sightlines to Robin and the theatrical bow feels forced and costly."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Riding inside a springy giant whisk to time a cushion bounce is visually quirky, but jumping early reads like a mistimed miss and crouching inside deforming wires risks camera occlusion and fussy physics."
+    }
+  ]
+}

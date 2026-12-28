@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:42:01.032Z",
+  "digest": "7ab8a218d7931abdc31b21fabdc856246c7e8f4a805b0fabc00475c57a093ee5",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Teaches Depot's label rule diegetically via a try-twice stripe-or-spot costume gag using cheap procedural patterns, though text labels and purely cosmetic markings risk weak readability or short-lived payoff."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Cheap procedural audio turns a tipped pot into a hilarious honk-meow toy contrasted with Robin's affection, though leaving the pot upright is passive and risks feeling unresponsive without a prompt cue."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Rush-or-pause movement through a cheap spring strip curtain creates great cat-height slapstick with a polite bowing machine, though paused strips risk obscuring the camera and the link to labels is loose."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Unfurling an absurdly long receipt versus pinning it for Robin gives bold cat-height comedy on a cheap ribbon mesh, though cleanly separating pull and pin actions without ribbon-physics jank is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Immediate versus delayed air puffs from a giant floating whistle make a distinctively dreamy timing toy, though silent-looking puffs and procedural fur ruffling risk being too subtle to read at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Cracking a wardrobe door to peek versus hiding until a shirt sprouts a tail is quintessential household mischief, though interior cat-height camera framing and procedural cloth-tail clipping are fragile."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding an open giant toy train versus poking ears through its roof is a cozy, cheap dream sight gag, though batting the roof shut before boarding creates an entry-flow snag and a mostly passive payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Swatting a washer to wear it as a halo via a giant rotating magnet has whimsical Under flair, though asymmetric pole behavior feels arbitrary and aligning a halo onto a free-moving cat invites brittle scripting."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Getting stamped RETURN or spinning a parcel on a turntable fits Depot's label theme cheaply, though both branches deliver nearly the same flat sticker gag with hard-to-read text and no real routing payoff."
+    }
+  ]
+}

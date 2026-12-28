@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:41:05.011Z",
+  "digest": "6db51506229c0c64e9abc3e723a2ac7d0464a4803b08057e05329e8d19396315",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the label is obeyed literally, so the cat becomes the cushioned contents and is snug, not hurt. Risk: loafing is passive, and pillows around empty air may feel like a weak payoff."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: Robin's view of a cat chased by festive spaghetti is a clear, funny image. Risk: real-time tinsel rope physics around a chair may break the 60 fps budget and tangle in ways players cannot read."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a seesaw bolster that acts like a spectator and then flops onto Robin's lap is readable and cheap. Risk: one end rising may look unbelievable for a soft cushion and hurt household realism."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: the tiny cat-in-a-cup pose is charming and easy to repeat. Risk: the rolling outcome that shows one paw at a time is hard to read from inside the thimble and may feel like losing control."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the fold choice decides who gets taped, which fits the label rule well. Risk: tape wrapping a cat can read as restraint or harm unless the result is clearly loose, decorative and easy to shake off."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: tap versus shove is a clean force choice with a tidying reaction from Robin. Risk: a roller stuck to a sock is a small payoff, and a roller pressed on fur blurs which result came from the choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant button framing the cat's face is a strong dream image. Risk: it repeats the floating orbit idea of U1, and a slow turn around the cat is hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: drifting into a mitten thumb is a soft, cozy landing. Risk: zero-gravity orbiting gives weak cause and effect at cat height and overlaps U3, so the choice may not feel worth a second try."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a revolving gate that carries either the cat or an empty tray. Risk: THIS SIDE UP does not explain the headfirst versus backward rule, so players cannot predict the result or see why it happened."
+    }
+  ]
+}

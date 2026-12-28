@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:15:52.643Z",
+  "digest": "446f16e44d3a88047c1334dc23124bb9610dc91f6eaa42f49b827764fc588fe3",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Moving a label to change the chute shows the Depot rule, and the loop invites a second try. Risk: the loop returns the cat to the start, so it can feel like nothing happened."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Riding a giant wind-up mouse reverses the chase and is a joy at cat height. Risk: the ride can need a new movement state, which breaks the rule to use only existing cat actions."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Cheap and easy to believe: the roller shows proof of where it went, and the feather links to The Under. Risk: both results only change how the roller looks, so the payoff is small."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A gate that obeys its label is easy to read, and the peanut it lets in politely is funny. Risk: the path around the gate gives a weak result, so players can see one choice as the 'real' one."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin who copies your serious face behind you is a warm surprise. Risk: a live mirror reflection costs a render target in the 60 fps budget, and a cat face is hard to read at that small size."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A cat with ears out of a tumbling thimble is a strong image, and the physics prototype is cheap. Risk: the two results do not relate, and the camera inside the thimble can confuse the player."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The bare hand that keeps talking is a good joke. Risk: a cat that grabs a sock on a human hand can look like a bite, and the puppet mouth and hand animation cost more than the joke gives."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The scale's literal reading of SINGLE fits the Depot. Risk: the logic from tube to two tiny tags is unclear, and tag text is hard to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The key that turns like a halo is a nice image. Risk: neither choice has a clear result, and 'whiskers first' is too small to see. It needs a rethink."
+    }
+  ]
+}

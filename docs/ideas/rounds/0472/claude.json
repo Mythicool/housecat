@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:17:55.795Z",
+  "digest": "5b7e994e46b787ac5640949f8bbcbf68b046392febc4a57ffc29d11625732072",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A stately upright ride versus being wheeled off flat while the carton stands alone is funny and obeys the label clearly; risk is making the two sit spots distinct at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A huge cat shadow that opens a door under your paws is a dream image you would try twice; risk is dynamic light and shadow cost on the 60 fps budget and clear lens-turning control."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A DO NOT STACK sticker on a loafing cat makes the machine build around you or build stairs, which is clever label logic; risk is the wall reading as being trapped instead of cozy."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Being carried off in the basket with the sock is warm, believable cat mischief; risk is the cost of Robin carrying animation and the unclear sock-wearing-basket-as-hat payoff."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swapping RETURN to KEEP with a toy mouse waving goodbye is cheap and readable; risk is that both outcomes feel small and the label flip may need an action cats lack."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A snapping tape measure is a believable tug toy; risk is that a crown tied to the tape is contrived and both outcomes end with the crown visible, so the choice feels weak."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A surprised reflection in a giant lens is a charming reveal; risk is that edge-versus-center landing zones are hard to read and land by accident."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A card popping up behind Robin like a fan is cute; risk is that one branch is pure inaction and the jar opener and card link feels arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Floating drops in a lost umbrella are pretty; risk is a low-stakes choice with subtle results that barely change what the cat sees or can do."
+    }
+  ]
+}

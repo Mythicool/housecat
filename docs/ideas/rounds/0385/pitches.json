@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Sunbeam Stakeout",
+    "pitch": "You hide beside a sun patch and wait for Robin’s hand to cross it, then pounce on its shadow; Robin’s fingers leap away like startled spiders. Stay loafed in the light instead, and the fingers quietly scratch your chin."
+  },
+  {
+    "id": "H2",
+    "title": "The Coat's Last Flurry",
+    "pitch": "You wait under Robin’s freshly hung snowy coat, then swat its hem to release a tiny indoor snowfall onto your head. Rub against the coat instead, and the snow slides down your back, leaving you with an accidental white racing stripe."
+  },
+  {
+    "id": "H3",
+    "title": "The Funnel Announcement",
+    "pitch": "You poke your nose into a kitchen funnel and meow; your voice comes out oddly loud, and Robin peers through the wide end at your enormous-looking nose. Push the funnel away instead, and it rolls across the floor, announcing itself with a clatter."
+  },
+  {
+    "id": "U1",
+    "title": "A Stamp With Somewhere to Be",
+    "pitch": "You swat a bouncing rubber stamp toward a giant pillow, where it lands face down and slowly rises wearing a fluffy crown. Bat it toward the hard floor instead, and it rebounds high enough to print a crooked star on the ceiling."
+  },
+  {
+    "id": "U2",
+    "title": "Needle in a Dream",
+    "pitch": "You grab one end of a loose compass needle and drift around it until its other end points at an enormous boot, which looks suddenly elected. Let go halfway instead, and the needle swings back to point accusingly at you."
+  },
+  {
+    "id": "U3",
+    "title": "The Drifting Tea Infuser",
+    "pitch": "You jump inside a giant open tea infuser and push its lid shut, sending the whole silver ball drifting gently away with your whiskers poking through its holes. Leave the lid open instead, and you float out while the empty ball sails on alone."
+  },
+  {
+    "id": "D1",
+    "title": "Express Whisker Service",
+    "pitch": "You crouch at the air curtain until the scanner reads your EXPRESS label, then jump through; the blast slicks your fur backward into a ridiculous racing crest. Loaf beneath the reader instead, and the slower setting ruffles only your cheeks."
+  },
+  {
+    "id": "D2",
+    "title": "The Pallet Penthouse",
+    "pitch": "You hide between stacked empty pallets while a lift reads your TOP SHELF label, then peek out as it raises your slatted apartment to eye level. Swat the label to its GROUND FLOOR side instead, and the lift lowers your hiding place to the floor."
+  },
+  {
+    "id": "D3",
+    "title": "The Conveyor's Waiting Game",
+    "pitch": "You crouch beside a conveyor and swat a LATER label onto your fur just before the scanner sees you; the belt pauses with one paw still on it. Wear the NOW side instead, and it carries you straight past the waiting stool."
+  }
+]

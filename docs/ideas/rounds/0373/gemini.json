@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:02:04.049Z",
+  "digest": "b9592c9a39b197034a94d14ac4dce3589ce561320032aa32ea9fbcd5f1357a4a",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a map to bend a floor arrow and loop a courier bot around your paws is a cheap, repeatable cat-height toy, though separating flatten from curl cleanly on one swat is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Tipping a tissue box away for a toy mouse or onto your own head as a square hat is iconic, cheap cat comedy, though the hat state risks blocking sightlines or feeling like a penalty if hard to shake off."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Pulling a label strip slowly for careful steadying or fast for an express tray ride is a tactile Depot gag, though tuning the speed threshold and making labels legible without tiny text at cat height is risky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Modulating a short or long meow to crack a hatch or reveal a surprised robot with a plush cat is expressive and cheap to build, though both outcomes risk feeling like one-shot sight gags without follow-up play."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Choosing a glinting or empty giant waffle pocket to conjure a tiny spoon or pawprint dust bunny nails The Under's whimsy cheaply, though deep pockets risk hiding the glint at cat height and feeling like a flat A/B pad."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting an umbrella to shelter yourself or hook Robin's sleeve for a walk is sweet household mischief, though hooking a sleeve sits above cat sightlines with fiddly alignment and left-versus-right feels arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Landing on a chalk door's knob or step to raise a floating doorway or crooked staircase is dreamlike, though a giant floor drawing is hard to read at cat height and animated dust lines strain the 60 fps prototype budget."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Cheek-rubbing a photo frame to reveal a hidden kitten snapshot or tip it flat is cozy cat behavior, though tiny photos clash with procedural art at cat height and Robin talking to the tabletop needs fragile staging."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Drifting along a giant abacus wire to spawn a hidden bead or gather a bead necklace fits The Under's scale, though giant beads crowding you risk camera occlusion and the pull-direction outcomes feel physically arbitrary."
+    }
+  ]
+}

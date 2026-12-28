@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:55:38.983Z",
+  "digest": "4a9966eceebe153f16b833a36894f36631f78ea662ea54eb434bd2c50856994c",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Label-on-parcel vs label-on-self is a clear, repeatable choice with two funny outcomes that teach the Depot rule; risk is a dizzy loop camera that blurs readability or causes nausea."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin hopping in one slipper is believable, readable mischief at cat height; risk is the costly hop-and-fetch animation and a flat 'leave it alone' branch that offers no payoff."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Both branches pay off: a windblown mane or a note stuck to the grille, cheap to fake; risk is that fur puffing reads poorly at a distance and stillness feels passive."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Ribbon bow vs giant knot gives two surreal, distinct results that suit The Under; risk is that ribbon wrapping physics strains the 60 fps budget and is hard to keep legible."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A crane that lifts by label is charming and fits the Depot logic; risk is that it repeats D1's parcel-or-self structure and that a pop-up handle is hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A cat-shaped umbrella bundle is a cute image; risk is that the alternative (an ordinary umbrella) is a non-event, so the choice is not worth trying twice."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Lens size-flipping is a striking dream idea; risk is that both choices end in the duck turning, so the consequence is weak and lens distortion costs GPU time."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A machine that waits politely is sweet; risk is muddy causality, because stepping off still carries you up the ramp, so the player's choice barely matters."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A yawning stapler is a fun image; risk is that jaws closing on a cat and flying staples suggest harm, which clashes with the no-harm rule."
+    }
+  ]
+}

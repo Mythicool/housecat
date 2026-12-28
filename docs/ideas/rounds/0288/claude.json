@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:57:15.703Z",
+  "digest": "df5a1daf07eb82012fd1230cf5c5c472e4e3ba695370fedc39027feebb8aa6dd",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Both outcomes are funny and easy to read: a giant monster silhouette or a fly on Robin's nose. Risk: a tiny fly is hard to see at cat height, and backlit curtain shading may cost frame time."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Rubbing a gap versus making a pencil-line mustache is a choice players will try twice. Risk: the mustache only works if the light angle lines the shadow up with the line."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A tiny snow mountain versus a snowfall that follows Robin is cozy and believable mischief. Risk: leaving the coat alone is a passive choice, and the snow particles need a strict budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The label-obeying turntable fits The Depot well and is cheap to build. Risk: two outcomes on one turntable feel alike, and a slow roll onto the cat's side must never look like a fall."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The hidden thread rewards curiosity, and Robin's mid-step discovery is a great payoff. Risk: thread physics is costly, and the leave-it branch may happen out of the cat's view."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Meowing to change a FRAGILE stamp is a clever, distinct use of an existing action. Risk: the cat is hidden in paper, and creeping versus gentle rolling is a weak, hard-to-read contrast."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The FLOOR and SHELF labels are clear, and meeting a startled clock is charming. Risk: the forklift does the work, so the cat becomes a passenger with little agency."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Captaining a giant compass needle is a strong dream image of a lost thing. Risk: spinning and tipping are both rides, so the choice changes little that the player can see."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Colored shadows with long ears are a cute visual. Risk: blue versus red is a low-stakes choice that feels arbitrary and gives no reason to come back."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Newsroom Tent",
+    "pitch": "You jump onto Robin's folding newspaper and hold still, keeping its two halves propped like a tent. Robin peers through the little tunnel at you. Step away instead, and the paper folds shut over Robin's reading glasses."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf With an Opinion",
+    "pitch": "You grab the loose end of Robin's wool scarf and pull it off the chair, making the remaining loops uncoil around a cushion like a woolly snake. Release it early instead, and the cushion keeps its oversized woolly hat."
+  },
+  {
+    "id": "H3",
+    "title": "The Slipper's Passenger",
+    "pitch": "You tuck a paw into Robin's empty slipper and push, sending it sliding across the smooth floor with your paw aboard. Hold still instead, and Robin steps toward it, notices your paw, and hops away on one sock."
+  },
+  {
+    "id": "U1",
+    "title": "Cork Raft, Two Captains",
+    "pitch": "You jump onto one end of a giant cork raft, tipping it so a huge bottle cap slides toward you. Land in the middle instead, and the cap stays put while the raft drifts slowly through a ring of floating bubbles."
+  },
+  {
+    "id": "U2",
+    "title": "A Flake Takes Attendance",
+    "pitch": "You settle perfectly still on a giant paper snowflake, and its slowly turning cutouts frame your face one after another. Swat a point instead, and the snowflake spins briskly, flashing your tail through every opening like a furry clock hand."
+  },
+  {
+    "id": "U3",
+    "title": "The Button's Balcony",
+    "pitch": "You leap through a hole in a giant floating button and catch its edge with your paws. Your weight turns it upright, revealing a tiny lost sock stuck behind it. Stay on top instead, and the button remains flat, hiding the sock."
+  },
+  {
+    "id": "D1",
+    "title": "Unclaimed Until Further Purring",
+    "pitch": "You loaf perfectly still on the lost parcel shelf beneath an UNCLAIMED label. A scanner reads you and slides a little lost-and-found flag beside your head. Meow instead, and the shelf raises a FOUND flag while its light blinks cheerfully."
+  },
+  {
+    "id": "D2",
+    "title": "Locker Room Service",
+    "pitch": "You step into an open parcel locker and remain still beneath its HOLD label; the door closes gently, leaving your tail visible through the slot. Step back out before it closes instead, and the locker offers its empty compartment a delivery slip."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Umbrella",
+    "pitch": "You swat a hanging ADDRESS label onto a folded packing umbrella. The warehouse mistakes the umbrella for you and opens it over a parcel. Leave the label on your back instead, and the same umbrella opens over your head."
+  }
+]

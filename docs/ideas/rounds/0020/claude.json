@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:24:37.790Z",
+  "digest": "c5b10ff8895337a18912704214e00421312fa110ef0ce079c78c8718b0041e24",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin talking to a walking bag is a funny, believable payoff, and the two entrances give a clear choice. Risk: the bag's shuffle and Robin's reaction must stay readable from cat height."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A real cat habit with a quick loop: walk back for a streamer, or tug up for a rematch. Risk: the long tissue cloth can cost too much frame time and look stiff."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A cheap, readable choice between spinning one cup and scattering the stack, with Robin's arrival as the reward. Risk: it may feel like generic knock-things-over play."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Riding a machine that obeys ROTATE ONCE fits the Depot well, and the wrap ribbon is a clear reward. Risk: the parcel's 'other side' payoff is thin unless it reveals something."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A polite periscope that waits for tucked paws is charming and cheap to build. Risk: the choice between parcels is shallow, so players may not try it twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Chasing a giant swinging shadow suits cats and the dream setting. Risk: the chase goal is vague, and a moving shadow from a large object strains the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Editing labels is the Depot's most systemic idea. Risk: covering NORTH to send a parcel south is confusing, so the cause and effect are hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Opening a floating zipper into a gate you jump through has a nice dream feel. Risk: drifting backward while holding the pull may feel floaty and imprecise with existing cat actions."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Chalk dust that frames the cat or paints a stripe is a pleasant image. Risk: the two results are weak and hard to tell apart, so the choice has little reason to repeat."
+    }
+  ]
+}

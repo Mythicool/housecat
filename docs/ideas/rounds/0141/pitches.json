@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Dish Rack Domino",
+    "pitch": "You swat the dish rack's loose draining mat toward the sink or the counter. One way, a spoon slides into a bowl with a tiny clatter; the other, it nudges Robin's dishcloth onto your head. Both routes leave the spoon ready for another try."
+  },
+  {
+    "id": "H2",
+    "title": "The Board Beneath the Chair",
+    "pitch": "You jump onto the squeaky floorboard beside Robin's chair, or creep around it. The squeak makes Robin swivel toward you just as your tail disappears behind the curtain; the quiet route lets you arrive at the chair before Robin notices you."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Peg's Last Stand",
+    "pitch": "You bat a loose laundry peg off the low drying rack, or leave it clipped to a sock. On the floor it springs open and grips the edge of your toy mouse; left alone, it sends the sock slowly sliding over Robin's hand."
+  },
+  {
+    "id": "U1",
+    "title": "Sailboat in the Dust",
+    "pitch": "You dig beside a buried toy sailboat and choose which side to uncover first. Free the bow and it drifts nose-first out of the dust; free the stern and its little flag rises first, carrying a wobbling dust clump like a captain's hat."
+  },
+  {
+    "id": "U2",
+    "title": "The Spyglass Shortcut",
+    "pitch": "You grab the rim of a giant telescoping spyglass and pull it long, or leap onto its closed end. Extended, its sections make a floating staircase to a lost button; closed, the tube rolls gently and delivers you beneath the button instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Vast Lost Yo-Yo",
+    "pitch": "You swat one side of a giant yo-yo suspended in low gravity, or jump onto its other side. A swat unwinds the string into a slow spiral you can walk; your jump winds it up, lifting you as the yo-yo turns beneath your paws."
+  },
+  {
+    "id": "D1",
+    "title": "The Weighbridge's Light Lunch",
+    "pitch": "You loaf on the weighbridge beside a parcel labeled HEAVY, or push the parcel onto it alone. Together, you make the overhead crane fetch an enormous sling that scoops you both; the parcel alone gets a dainty cradle and leaves you watching from below."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow on a Roll",
+    "pitch": "You swat a loose direction arrow left or right before stepping onto the conveyor. The belt follows its label: left brings you past a row of spinning parcel brushes, while right delivers you to a mirror where a scanner politely inspects your reflection."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp That Welcomes You",
+    "pitch": "You jump onto a low rubber stamp marked RECEIVED, or push it beneath an empty box. Your paws press the stamp onto a paper strip, prompting a machine to wrap the strip around you; the box gets wrapped instead and trundles away wearing your greeting."
+  }
+]

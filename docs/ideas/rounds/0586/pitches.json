@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Boing Instructor",
+    "pitch": "You swat the spring doorstop while Robin folds laundry. He imitates its wobble with a sock puppet, which nods back at you. Leave the spring alone and he finishes folding instead, making a tidy stack you can immediately sit on."
+  },
+  {
+    "id": "H2",
+    "title": "Pot Luck for Robin",
+    "pitch": "You hide inside an empty flowerpot while Robin waters nearby plants. When your ears poke out, he offers the pot a pretend drink from an empty watering can. Sit beside the pot instead, and he crowns you with an imaginary flower."
+  },
+  {
+    "id": "H3",
+    "title": "The Dishcloth Apprentice",
+    "pitch": "You grab a dangling dishcloth and drag it across the kitchen floor. Robin copies your sweeping motion with his foot, pushing a stray cork into a corner. Drop the cloth sooner and the cork stays put, inviting a thoroughly unserious chase."
+  },
+  {
+    "id": "U1",
+    "title": "A Lidful of Stars",
+    "pitch": "You jump onto a giant music box lid drifting above its open case. Land near the hinge and the lid slowly closes, revealing your reflection overhead; land near the rim and it opens wider, leaving you floating beneath a vast, bewildered cat face."
+  },
+  {
+    "id": "U2",
+    "title": "The Horseshoe's Collection",
+    "pitch": "You swat a giant magnetic horseshoe toward a drifting field of bottle caps. One end gathers a shiny beard that swings beneath it; hit the other end and the caps form a ridiculous crown, leaving the underside bare for you to float beneath."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Measuring Cup",
+    "pitch": "You leap into a giant measuring cup floating sideways through a pantry haze. Curl against its handle and it turns to frame you like a portrait; stretch toward its spout and it tips, gently pouring you into a cloud of loose feathers."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Napkin",
+    "pitch": "You jump onto a low dock leveler marked with a visible FLAT label, and it settles level with the floor. Swat the nearby FOLD label over it first, and the plate bends into a shallow V, presenting you like a folded napkin."
+  },
+  {
+    "id": "D2",
+    "title": "The Roller Learns to Loaf",
+    "pitch": "You loaf beneath a barcode roller labeled COPY, and it stamps a cat-shaped barcode on the next box. Swat the label aside first, and the roller prints ordinary stripes instead, leaving its new colleague disappointingly box-shaped."
+  },
+  {
+    "id": "D3",
+    "title": "A Crate of Echoes",
+    "pitch": "You meow into a small speaking tube beside a sorting chute marked REPEAT, and the chute echoes you whenever a box passes. Cover that label with QUIET first, and the chute silently opens its mouth at each parcel instead."
+  }
+]

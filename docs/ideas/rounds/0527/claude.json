@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:04:00.255Z",
+  "digest": "0048db9c9f9e7480842d88b8a2daab57e78d2e0962d43c1c65a6d368ead129a6",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Both outcomes are funny and easy to read: the sock lands on Robin's head or slowly settles over your ears. The risk is the timing and animation cost of Robin's catch."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The label rule is clear, and both choices pay off with a scrap shower or a paper crown. The risk is that the OPEN text and the umbrella state are hard to read from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Cheap, believable mat physics with a pleasing reveal of the hidden mouse. The risk is that the 'leave it' outcome, where Robin steps over the ridge, is too subtle to notice."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Stamping SIT to stop a parcel teaches the Depot rule cleanly and cheaply. The risk is that the alternative is only the default rolling, so the choice feels weak."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The landing spot choice is physical and readable, and the gentle sail between the leaves feels dreamy. The risk is that the metal sandwich fold reads as a trap and not as play."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The springy whisk launch is distinctive and fits The Under's scale. The risk is that two-paw release timing does not map to existing cat actions and needs a new input."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The joke of Robin searching while wearing the glasses is nice. The risk is a muddled premise: the title does not match, and the receipt trail is hard to believe and to read."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "The hourglass and tiny door are evocative images. The risk is arbitrary cause and effect: pushing the shard away opening the door cannot be predicted, so the choice feels random."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A cup covering a MOVE label is a clever twist on the label rule. The risk is confusing logic in both branches, so the player cannot predict or read what the machine will do."
+    }
+  ]
+}

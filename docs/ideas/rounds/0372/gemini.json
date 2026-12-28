@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:00:06.140Z",
+  "digest": "60238d79d85df66b072eef396b58eb0bf760283f1e4a5d640dec1df217022b97",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing on KEEP CLEAR to halt a polite robot or sitting aside to pass an empty cushion nails Depot comedy cheaply at cat height, though the red/green toggle risks feeling one-note."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Fooling a ONE AT A TIME gate into spacing boxes or slipping under to bump their noses is sharp, cheap Depot comedy, though the belt must stay low and crisply paced so the pause reads at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Herding wobbling cups around Robin's feet or tapping a rim into a tight spin is cheap, readable floor mischief, though splitting nose-pushes from rim-taps cleanly with existing verbs may feel finicky."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Spilling tinsel into Robin's mug or wearing it as a beard is hilarious, replayable household mischief, though faking coiling garland and head-draping cleanly inside a cheap 60 fps prototype is risky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Collecting gray fur or colorful slipper mustaches on a lint roller is a cheap, charming gag, though tiny barrel patterns are hard to read at cat height and both branches share the same push action."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant safety pin's spring to spin a floating eraser fits The Under and prototypes cheaply, though landing near the hinge barely rises and feels like a failed jump rather than a delightful second choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant teabag's tag like a slow elevator or swatting it to wrap the bag is dreamy, though dynamic string-wrapping and rising-bag framing are costly, clip-prone risks for a cheap 60 fps prototype."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Rocking a giant thimble to orbit a marble or nesting it on top has cozy Under charm, though leaping into an upside-down thimble clashes spatially, risks wall occlusion, and leaves the top branch passive."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Having a SEAL TOP dispenser tape box flaps two ways fits The Depot, though both outcomes feel too similar, happen awkwardly above cat eye height, and require fiddly procedural tape strips for thin payoff."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:28:44.805Z",
+  "digest": "16276687cef38c7f09dc8f0251dd79c044560a848020e8efdcc1c2cf490e236b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting a GENTLE label to turn a bouncy conveyor into a royal ramp nails Depot's core rule with two tactile payoffs, though loose-label physics risk feeling fiddly without forgiving snap-targeting."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Steer-turning inside a bag to play shopkeeper vs earning a folded crackly mat gives two funny floor-level payoffs cheap to build, though interior camera clipping can easily obscure the gag."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Leaping through a giant snowflake to spin light shapes or riding its edge as a tilting canopy gives two playful toys, though crisp cutout shadows risk straining the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tugging a towel at stool height to bait a deadpan Robin bow vs earning a head rub is sharp comedy, though its scripted timing risks playing as a one-shot gag rather than a toy."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Pushing a giant sundial needle to sculpt a pebble's cat-nose shadow or wearing a shadow party hat is an inventive sight gag, though both floor silhouettes will barely read from low cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A locker door politely waiting for your tail under a HOLD light is a cheap, adorable cat-height joke, though sitting outside to watch it close on nothing makes the second branch a passive non-choice."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Kneading matching dents into Robin's scarf is endearing, though subtle shoulder lumps read poorly at cat height and cost too much procedurally while the alternate warm spot barely registers."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Drifting through giant comb teeth to rock them like crooked fence posts is cheap and tactile, though perching on the spine hides the hanging fringe below cat height and leaves a thin contrast."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Riding a DISPLAY turntable like an unimpressed mannequin is a quick visual chuckle, though staying on the floor to watch an empty disc spin is a pure non-choice with zero label interactivity."
+    }
+  ]
+}

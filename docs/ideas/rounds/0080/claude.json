@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:38:54.532Z",
+  "digest": "9e7757439097b526782da91689b8a6157f11c04bc79f4207afaed5d3f37fe0ca",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin greeting a rustling bag, then every bag, is a warm habit gag you'd replay at once. Risk: Robin needs clear, distinct greeting animations so the learned habit reads as affection."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A scanner that meows at every parcel is a cheap, funny, label-true payoff. Risk: the repeated meow can grate, and the beep branch feels flat in comparison."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The tuck lesson and the fingertip surrender flag are charming, believable mischief. Risk: Robin's repeated tucking may feel like a chore loop instead of a joke."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Loafing under an upward-raining cloud is a strong dream image that is clear at cat height. Risk: the handle branch is weaker, and particle rain must stay within the frame budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The faucet ritual is true cat behavior, and Robin answering a dry paw is a sweet reveal. Risk: water rendering cost, and the high sink may hide Robin's hands from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding the shortcut and watching boxes copy you is a fun cause-and-effect beat. Risk: the route map feels like a menu, and the box-following payoff may happen off screen."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A turntable that learns to spin every parcel fits label logic well. Risk: the stop-when-facing-forward branch is too subtle to read without close inspection."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Folding an afternoon shadow is poetic and odd. Risk: the shadow stripe and the stretched shadow are abstract and hard to read as a consequence of the player's choice."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Choosing a chalk hairstyle is cheap to build. Risk: both branches give an expected result with no surprise, so there is little reason to try it twice."
+    }
+  ]
+}

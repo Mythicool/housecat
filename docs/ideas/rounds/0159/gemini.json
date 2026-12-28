@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:26:24.489Z",
+  "digest": "9cea7396ff658670124bf783f23361d402b6fae9899087f95aa781b84459b861",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Self-barcoding with a flank rub to get sorted as an oversized parcel versus jumping to a fussy paw-divider nails Depot comedy, though splitting into two bays risks extra routing scope unless both paths rejoin quickly."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Turning one pot into an ear-poking plant disguise or a tipped hideout for peeking at searching Robin is peak cat mischief, though keeping the drainage-hole view readable without awkward camera clipping is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sticking a label on your forehead to tilt the belt or sitting so the dispenser tips its own stand is great deadpan comedy, though signaling why THIS SIDE UP triggers a tilt without confusing players is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Bobbing bag handles like antennae from inside or loafing on top to pop a smug centerpiece for Robin is classic cat joy, though faking crisp paper-fold deformation cheaply at 60 fps without clipping is the biggest risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Weaving through giant comb teeth with static fur or swatting it to rake dust into neat stripes fits The Under beautifully, though rendering readable parted dust clouds cheaply within a 60 fps budget is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Magnetizing bottle caps into crooked teeth or riding the giant horseshoe as a goofy halo is fun dream logic, though scale clashes make the halo hard to read at cat height and drifting leaves thin player agency."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Earning a welcome flag from strip curtains or ducking for a polite blank-label tray has cozy charm, though hanging strips easily obscure a low camera and both outcomes stay passive gestures with thin follow-through."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Waving a tail outside the wardrobe to baffle Robin is a fun gag, though high shirts sit above cat height, closet walls occlude the view, and shirts turning toward you feel weirdly uncanny for grounded household play."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tipping a springy toy train nose-up or popping its smokestack off to make it look bald is cute, though cat-height framing hides the whole-engine silhouettes needed for both jokes, leaving two thin one-beat animations."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Glittering Boundary",
+    "pitch": "You paw a loose tinsel garland across the rug, making a shiny line Robin steps over with exaggerated care. Leave it curled instead, and Robin walks straight through while you ambush the harmless, shimmering heap."
+  },
+  {
+    "id": "H2",
+    "title": "The Rolling Expedition",
+    "pitch": "You swat a lint roller down the hallway toward Robin. Push it across the rug and it collects a ridiculous fur stripe; send it along the bare floor and it arrives clean, prompting Robin to inspect the wrong end."
+  },
+  {
+    "id": "H3",
+    "title": "The Coaster Convoy",
+    "pitch": "You nudge a cork coaster under the kitchen table, then jump onto it to reach a chair rung. Leave it beside Robin’s mug instead, and Robin sets the mug down while you watch from the floor."
+  },
+  {
+    "id": "U1",
+    "title": "Pinpoint Passage",
+    "pitch": "You leap onto a giant safety pin and push its open arm inward, turning it into a narrow springy walkway. Leave the arm wide and you float through the gap instead, while the pin gently wobbles like an enormous puzzled eyebrow."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Large Hat",
+    "pitch": "You jump onto a giant thimble floating beside a ledge and rock it with your paws. Tip it sideways to roll through its hollow interior, or keep it upright and ride its dimpled crown as it drifts past the ledge."
+  },
+  {
+    "id": "U3",
+    "title": "The Ring Pull Raft",
+    "pitch": "You grab the ring of a gigantic lost keyring and pull it away from a floating ledge. Ride the ring as it slowly swings toward a dangling key, or release it and watch the key swing toward you instead."
+  },
+  {
+    "id": "D1",
+    "title": "The Sticky Shortcut",
+    "pitch": "You swat the tape dispenser’s handle, drawing a short strip across a gap. Cross the sticky bridge and a label reader identifies you as a sealed parcel; jump around it and the reader stamps the empty strip instead."
+  },
+  {
+    "id": "D2",
+    "title": "One Cat at a Time",
+    "pitch": "You push through a swing gate bearing a parcel label. Enter through the side marked OUT and a conveyor carries you toward the loading bay; use IN and it reverses, delivering you back to the gate with a little mechanical bow."
+  },
+  {
+    "id": "D3",
+    "title": "The Exception Basket",
+    "pitch": "You jump into a wheeled basket labeled RETURNS, and a conveyor gently rolls it toward the return desk. Bat the label off before climbing in and the conveyor sends the basket to inspection, where a lamp swivels down to examine your ears."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:36:34.625Z",
+  "digest": "141d972a0be9366ec2220137b82873ab000437952769702c747a7e3ce4958dd4",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the labels visibly command the machine, and watching machines make a ride feel like an event. Risk: MOVE may become a passive ride unless the cat can hop off or swap the label mid-trip."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: burrow or loaf are both true cat instincts, and the official tucked face is a lovely payoff. Risk: a blanket lump that reads well at 60 fps needs faked cloth, and the slow pat payoff may drag."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: cats love boxes, and the roof or the machine's own tiny hat both raise a smile. Risk: the pause before sealing needs clear anticipation, or players think nothing happened."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a giant cat shadow on the wall is striking and cheap to build with one projected shadow. Risk: staying beside the beam is a weak branch, so only twitching ears may feel like a non-choice."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a believable push-and-roll choice with Robin's kind roll-back as a tiny game of catch. Risk: the fluttering recipe card is a faint reward next to Robin's reaction, so the branches feel uneven."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: KEEP and RETURN read instantly, and the collar landing on a stapler is a good comic beat. Risk: sitting on a label is a static input, so the choice may feel more like a menu than mischief."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: Robin measuring the cat with socks is sweet household play. Risk: pin versus slide outcomes are hard to read at cat height, and the crooked finish line has no clear meaning to the player."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: riding a giant thimble sells the scale of The Under. Risk: tumbling inside and orbiting on the rim both threaten camera comfort, and the orbit has no clear physical cause."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: upward snow in a giant globe is a pretty dream image. Risk: why the crown makes the cat float is unclear, and many glitter particles inside a refractive globe strain the 60 fps budget."
+    }
+  ]
+}

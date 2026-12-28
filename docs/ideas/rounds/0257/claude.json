@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:40:54.856Z",
+  "digest": "a859abc587f5fba5c5ea3b8b60dd61a15ca1961383c973b421e8ded158f55a4c",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A cat face popping through a torn bag is iconic, cheap to build and reads instantly at cat height. Risk: the normal-entry rustle is a much weaker payoff, so players may only ever use the tear."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Visible pegs make a clear, fair choice, and the sock swinging back to tap the nose is a charming self-own. Risk: the payoff is small, so it needs a strong Robin reaction to the slipper sock to bring players back."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The sorting lamp reading your face through the giant hole as an address is a great Depot joke about machines obeying labels. Risk: the push-then-lever sequence and what the lamp does next could be unclear."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Stamping a tag and riding the belt to a lit shelf shows label logic clearly, and the plush heap is a warm reward. Risk: the tidy-box shelf is a dull alternative, and grabbing the tag needs a readable pose."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Damp versus dry mat behavior is believable and readable at floor level. Risk: a 'mountainous' ridge pushes past believable mischief, and bunching cloth physics may strain the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Getting slowly popped out of a whisk like a pea is funny and fits the dream scale. Risk: low-gravity spring physics is costly to tune, and wide versus narrow loops may be hard to tell apart in flight."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Peeking sideways from a tipped giant dice cup is a nice image. Risk: being left hanging in midair is confusing in low gravity, and the two landing zones are hard to aim for and read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A polishing arm framing your reflection is a cute payoff. Risk: the link to parcel labels is unclear, and a dustpan that follows the cat can feel like a chase or a threat."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A broken hourglass suits a dream of lost things. Risk: sand on the back versus sand at the paws is a weak, hard-to-see contrast, and drifting sand particles cost frame time for little delight."
+    }
+  ]
+}

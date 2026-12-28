@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:59:53.555Z",
+  "digest": "0d1fc47362bbfeea394b9b07fc8cab3f9a301194f6a3c73d2d9152ccc2830e9f",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A cat riding a sliding slipper is instantly readable and cheap to build. Risk: Robin needs a believable reason to slide it, and the empty slipper must not look possessed."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A paw-print signature uses label logic in a charming, cheap way. Risk: the catch can feel like a timing test, and UNSIGNED may read as failure unless the return trip is clearly playful."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Peekaboo with Robin and a sleeve audience is warm and believable. Risk: the gap and sleeves must read clearly at cat height, and the sleeve wiggle needs cheap cloth motion."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "WIDE versus NARROW opening the doors shows the label rule cleanly. Risk: both outcomes end as walking through a door, so the payoffs may feel too alike to try twice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A lopsided blanket chase between sun patches is gentle comedy. Risk: procedural blanket folding is costly for 60 fps, and the royal-portrait frame may read as a heap."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding a giant stamp and leaving marks is a distinctive Under moment. Risk: four paw commas on a huge sheet are hard to read at cat height, and the outcome hinges on timing."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A fur halo earning CLEAN is a lovely visual gag. Risk: animated fur lift strains the budget, and the FRAGILE mat needs a visible machine consequence beyond the label."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hanging upside down under a drifting umbrella has dream charm. Risk: button rain links loosely to the choice, and an inverted view harms readability."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "A giant toy train fits The Under's scale. Risk: the tail flag is a weak payoff, and the cushion tipping into a pillow tunnel has an unclear cause and effect."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:21:46.767Z",
+  "digest": "9d3abc715d60da9198189feba338006abe44cd67604f2e6a1e823a8782e38870",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Timing a springy whisk release to sail through loops or catapult into a wobbling chase is kinetic, readable, and cheap to prototype; the main risk is tuning loop clearance so early jumps don't snag."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Landing near the hinge for a cozy loaf enclosure or near the tip to perch on a tipped stapler gives instant lever-physics contrast at low cost, though the closing jaw risks reading as a hazard if not animated gently."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Exploiting a literal STAMP HERE box to get a neat mark or a surprised cardboard face at cat height nails Depot comedy cheaply, though reliably tipping boxes and keeping procedural stamp faces legible is the key risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Pawing frost low for a pigeon or high so Robin spots floating ears is tactile, charming household mischief, though staging both the cat's stretch and Robin's reaction clearly from cat height is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Turning an EXPAND parcel to trigger a stretched conveyor ride or a ceremonious ride-to-nowhere teaches Depot label rules cleanly, though the stationary gag risks feeling like a dud without lively procedural feedback."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Raking giant eraser crumbs along or across to form a drifting trail or crooked ruff is tactile and readable around the cat, though its biggest risk is feeling like a one-shot cosmetic toy with no broader consequence."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Bumping a REWIND parcel inward or outward to gather or scatter boxes fits Depot label logic, though a cord pushing boxes apart feels physically muddled and risks tangly physics and blocked sightlines at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Dragging a bath mat gently or yanking sideways to spin Robin's slipper is grounded cat mischief, though the breakfast-versus-bed slipper punchline is too subtle to read at cat height and mat friction can feel fiddly."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Swatting a dry pea under a colander or into a bowl is believable cat play, though both choices end in almost the same smug-cat reveal and awkwardly mix floor-level swatting with sink-height dishwashing."
+    }
+  ]
+}

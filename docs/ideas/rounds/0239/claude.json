@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:03:07.567Z",
+  "digest": "c6a417a19275fe9d5d5766b96e9564f12d22ec20d44e22e1d47050e7092fe5d4",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Being counted as an extra cat is a warm, readable payoff for stillness, and the swat gag lands too. Risk: the fast tape retraction near Robin's hand must read as a surprise, not as a near-injury."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A cat in a box, labelled by its own behavior, is iconic, cheap and true to the Depot rule. Risk: the machine picks the label, so the player may not see that labels drive what happens."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Lying to a polite machine with a label is a sharp Depot hook with two funny, distinct results. Risk: the EMPTY result, a smaller box, may confuse players instead of reading as a joke."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A wig versus a beard of snow is a clear, playful choice that is cheap to build with particles and fits the dreamlike Under. Risk: the hop-again result needs visible feedback so players understand the cause."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Rolling the pin back and forth with Robin is believable and cheap to build with physics. Risk: rolling objects at feet suggests tripping, and the 'waiting on the other side' result is weak."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Riding in a hidden apron pocket is delightful in concept. Risk: carrying the cat needs costly Robin animation, a believable pocket for the cat's size, and a stronger early-reveal result."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A meow that becomes a visible wobble is a distinctive way to show sound at cat height. Risk: the quiet result, a thimble perched on a spool, has unclear logic and a muddled cause and effect."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A label that sets the fork height fits the Depot and makes a fun ride. Risk: dragging the label and then climbing aboard is slow, and bowing to the tail is too subtle at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pinning a shadow hat with a beam is a pretty image. Risk: a plain on/off choice has little reason to try again, and dynamic shadow lighting strains the 60 fps budget."
+    }
+  ]
+}

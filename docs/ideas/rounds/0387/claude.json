@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:29:45.092Z",
+  "digest": "2d88f1780fc5e6eda71f514522286e0805edf0f9704488274ad7e33f02ffcf14",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Moving a label to change what the machine obeys fits The Depot well and is easy to read. Risk: swatting the label onto the cushion must land reliably without a new carry action."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Gentle versus hard pulls give a tactile choice, and the 'caught' result is funny with Robin. Risk: cloth simulation costs frame time, and tug strength must be readable."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Choosing between a goal and sitting on the sock is charming and cheap to build. Risk: the soccer framing feels generic, and Robin's reach needs clear timing at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A nest versus a banner rider is a strong pair of results, and the UNWRAPPED irony suits the hall. Risk: film wrapping near the cat can read as trapping, and film rendering costs frame time."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The buzz gives a big sound payoff that suits procedural audio and dream logic. Risk: the cloud-hat result feels arbitrary, and the landing zones are small targets."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hiding in a crinkly bag is believable, and the bag-collar exit is sweet. Risk: 'stay still' is a passive choice, so the second path may feel like waiting."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Spinning upside-down arrival is a cute surprise. Risk: both landings reach the same mitten, so the choice has a weak effect and depends on precise landing."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being delivered like a parcel is funny. Risk: the cat bed appears without a cause, and lockers do not use the label rule that defines The Depot."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A sundial shadow is an unusual idea. Risk: shadow direction and a silhouette 'wearing' the dial are abstract and hard to read at cat height."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Saucer Section",
+    "pitch": "You paw a dry dish rack’s empty utensil cup, tipping it against a row of saucers so they wobble one after another. Leave the cup upright instead, and Robin slips in a spoon that gives you one surprised reflection."
+  },
+  {
+    "id": "H2",
+    "title": "The Board Knows You're There",
+    "pitch": "You step on the squeaky floorboard outside Robin’s room, and Robin’s socked feet appear beneath the door, pointing straight at you. Jump over the board instead, and the feet stay still while you conduct a silent inspection."
+  },
+  {
+    "id": "H3",
+    "title": "A Spot of Warmth",
+    "pitch": "You loaf on the sunny end of Robin’s folded blanket, leaving a neat gray dent when you get up. Knead the middle instead, and the blanket slowly bunches around your paws until you appear to be wearing trousers."
+  },
+  {
+    "id": "U1",
+    "title": "The Buried Admiral",
+    "pitch": "You dig beside a giant toy sailboat buried in soft dust, uncovering either its bow or its stern. Free the bow and it rises nose first; free the stern and its little flag emerges behind you like a very late escort."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Distant Nose",
+    "pitch": "You jump onto a giant telescoping spyglass and push its sliding tube inward with your paws. The far end pops out a huge reflected image of your nose; pull the tube outward instead, and your whole tiny face appears."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Measuring Cup",
+    "pitch": "You leap into a giant measuring cup drifting over the floor and settle near its handle or its spout. The cup tilts toward your chosen perch, sending a single floating marble rolling up the other side like a confused waiter."
+  },
+  {
+    "id": "D1",
+    "title": "A Weighty Appointment",
+    "pitch": "You step onto a weighbridge marked with a bright countdown bar and choose whether to stay until it empties. Stay, and the machine prints a long label that drapes over your back; jump off early, and it prints a comically short one."
+  },
+  {
+    "id": "D2",
+    "title": "Point Taken Seriously",
+    "pitch": "You swat a hinged direction arrow on the warehouse floor to point left or right, then sit on the parcel pad. A small conveyor carries you toward the chosen arrow, stopping beneath a matching sign that politely calls you cargo."
+  },
+  {
+    "id": "D3",
+    "title": "The Special Delivery Curtain",
+    "pitch": "You grab one of two dangling labels beside a packing station: OPEN or CLOSED. The machine reads your choice and draws a little privacy curtain around you; choose OPEN and it parts again, revealing you halfway through a wash."
+  }
+]

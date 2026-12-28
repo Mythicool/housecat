@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:36:49.551Z",
+  "digest": "e2cc9a8887e4de53b2fc9802609539ee4b56c7f9cdaf907c1691b0499d566ff4",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Toggling WIND and UNWIND turns a depot spool into an irresistible floor-level string-chase toy, though procedural cord clutter or kinking risks muting the feel without tight length limits."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Batting a receipt into the breeze or pinning it triggers two hilarious, cat-height Robin reactions, though finicky paper aerodynamics and Robin's wastebasket pathing could easily miss the comedic beat."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swapping UP and DOWN labels cheaply turns a van ramp into either a cargo tipper or a whiskers-first cat slide, though parcel collisions can wedge the slide and leave UP feeling less joyful than DOWN."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Holding or releasing a giant tape measure creates tactile surf-and-timing play between a tidy spiral and bow-wrapping a shoe, though elastic ribbon splines can tangle or feel scripted on a lean prototype budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Stamping or dragging across fogged glass offers an intimate, ultra-cheap reveal of Robin's eye or tracking face, though novelty may fade quickly unless re-fogging or fresh facial reactions extend play."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pushing toward either giant lens delivers surreal choice over chasing a huge or tiny mitten, though real-time lens shaders risk the 60 fps budget and players may read the scale shift as merely visual."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Moving PEEK from scanner to parcel playfully showcases label portability with deadpan charm, though a tiny real-time reflection strains 60 fps and cat-height legibility for a low-interaction sight gag."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Pausing inside a fabric tunnel to bluff Robin on your exit is authentic cat play, though camera occlusion inside the tube risks hiding either your turn-around or the twitching ends and Robin's confusion."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Shredding giant-eraser curls into a comet tail or expanding head halo makes a charming surreal gag, though both options are purely cosmetic particle toys with weak contrast and potential camera clutter."
+    }
+  ]
+}

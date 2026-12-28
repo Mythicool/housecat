@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Wall Has a Voice",
+    "pitch": "You swat the spring doorstop sideways and watch its rubber tip wobble against the wall, revealing a dusty circle underneath. Swat it toward the door instead and it rattles the door; Robin peers in, while you look impeccably innocent."
+  },
+  {
+    "id": "H2",
+    "title": "The Potter's Secret",
+    "pitch": "You tip an empty flowerpot by pushing its rim, exposing the toy mouse Robin forgot beneath it. Leave the pot upright and poke your paw through its drainage hole instead; Robin sees one mysterious toe and offers the pot a saucer."
+  },
+  {
+    "id": "H3",
+    "title": "The Teapot's Second Spout",
+    "pitch": "You lift the loose lid of Robin's empty teapot with your paw, uncovering a forgotten tea infuser shaped like a fish. Push the lid sideways instead and it clinks against the spout; Robin pours imaginary tea for the demanding teapot."
+  },
+  {
+    "id": "U1",
+    "title": "A Tune Without a Box",
+    "pitch": "You jump onto the raised lid of a gigantic music box and slowly sink with it, exposing a tiny painted moon inside. Leap off before it closes and the lid floats back up, leaving the moon staring at your retreating tail."
+  },
+  {
+    "id": "U2",
+    "title": "North Is Wherever You Are",
+    "pitch": "You swat a giant magnetic horseshoe toward a drifting metal key, and they click together, turning the key into an absurdly long nose. Push the horseshoe away instead and the key floats through its arch, leaving you wearing an enormous metal moustache."
+  },
+  {
+    "id": "U3",
+    "title": "The Eraser's Pale Twin",
+    "pitch": "You grab the loose corner of a gigantic postage stamp and peel it from a floating envelope, revealing its pale silhouette. Let go halfway and the corner curls around you like a tongue; pull it free and the stamp drifts away wearing your paw print."
+  },
+  {
+    "id": "D1",
+    "title": "A Bridge With Opinions",
+    "pitch": "You jump onto the dock leveler beside a parcel labeled RAISE, making the plate lift until the parcel slides gently back inside. Jump onto the LOWER label instead and the plate settles; the parcel rolls out and parks itself behind you."
+  },
+  {
+    "id": "D2",
+    "title": "Read Between the Stripes",
+    "pitch": "You swat a barcode roller over a label marked TURN, and the parcel beneath rotates to reveal a printed fish on its hidden side. Roll across the neighboring STOP label instead and the conveyor freezes with your tail sticking out of a parcel-sized outline."
+  },
+  {
+    "id": "D3",
+    "title": "The Envelope Under the Belt",
+    "pitch": "You paw a loose label marked OPEN onto a pneumatic tube hatch, and it pops up to reveal a tiny envelope addressed to CAT. Stick the label marked CLOSE there instead and the hatch shuts, trapping a polite puff of air that lifts your whiskers."
+  }
+]

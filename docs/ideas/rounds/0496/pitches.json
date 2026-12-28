@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Late Boing",
+    "pitch": "You swat the spring doorstop once and walk away; a moment later it wobbles again, making Robin glance at the apparently innocent wall. Hold it still with your paw instead, and Robin searches for the missing boing."
+  },
+  {
+    "id": "H2",
+    "title": "Pot Luck Greeting",
+    "pitch": "You poke your head into the empty flowerpot while Robin waters nearby. Stay inside and your muffled meow makes Robin answer the pot; back out first and Robin offers your dusty nose a gentle scratch."
+  },
+  {
+    "id": "H3",
+    "title": "Peg of Approval",
+    "pitch": "You bat a wooden clothes peg off the sofa beside Robin. If you leave it there, Robin clips it to a blanket edge like a tiny decoration; grab it back and the blanket remains stubbornly unfashionable."
+  },
+  {
+    "id": "U1",
+    "title": "The Lid's Slow Applause",
+    "pitch": "You jump onto the giant music box lid and drift upward as it opens. Stay aboard and it closes gently behind you like a giant clap; leap off early and the lid remains open, framing you against the sky."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Large Magnet",
+    "pitch": "You push a floating tin button toward one end of a giant magnetic horseshoe. It snaps on and tilts the horseshoe into a lopsided smile; push the button toward the middle instead and the smile hangs straight."
+  },
+  {
+    "id": "U3",
+    "title": "The Unfolding Map",
+    "pitch": "You land on a giant folded paper map drifting through the dark. Walk toward the crease and it slowly opens beneath you, revealing an absurdly tiny island; jump away and it stays folded into a floating mountain."
+  },
+  {
+    "id": "D1",
+    "title": "Two Ways to Arrive",
+    "pitch": "You stand on the dock leveler beneath two labels: RETURN and EXPRESS. Paw RETURN and it lowers you beside a waiting cushion; paw EXPRESS and it raises you to a conveyor where a paper crown drops onto your head."
+  },
+  {
+    "id": "D2",
+    "title": "The Roller Reads Twice",
+    "pitch": "You grab the barcode roller as it passes beneath a label reading RECHECK. Hold on and it rolls you gently back to the scanner for another officious beep; let go and it stamps your tail's shadow APPROVED."
+  },
+  {
+    "id": "D3",
+    "title": "A Cushion for Delivery",
+    "pitch": "You loaf beneath a chute labeled CUSHION BEFORE SHIPPING. Stay put and the machine slowly tucks a sheet of bubble wrap beside you like a blanket; walk away and it wraps the empty patch with solemn care."
+  }
+]

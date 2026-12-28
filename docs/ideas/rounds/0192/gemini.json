@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:31:07.219Z",
+  "digest": "d1e564de9fc71827dd688dad14ed5457ecdebce9da2191f4e5fed14b672c1ac3",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Squeezing through FLAT for a side part or leaping to puff your cushion ROUND delivers two hilarious label-driven payoffs, though making procedural parted fur read crisply on a small cat at 60 fps is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing under GIFT for a turntable bow or swatting the ribbon to wrap your cushion nails cat impulse comedy, though procedural bow-tying risks feeling canned if it relies on a stiff mesh swap."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Flipping a giant hairbrush into a prickly floor or riding its smooth back like a solemn boat creates two tactile dream toys, though compound grab-and-kick controls and bristle collisions risk feeling fiddly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Taping an eye-level EXPRESS parcel to zip it off or batting the dispenser aside to ride the slow belt is snappy and cheap to build, though the causal link between tape and belt speed risks feeling arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Springing off a giant safety pin toward a spool or riding its straight bar for a slow pivot is crisp and cheap to prototype, though returning to the start risks making the second branch feel anticlimactic."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Snagging Robin's garland for a re-draping tussle or letting them wear it as a scarf has warm comedy, though the passive alt choice, high-up scarf framing and clean procedural rope physics add friction."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Headbutting a giant floating thimble upward into a cozy silver house is an endearing Under fantasy, though ducking inside risks cat-height camera occlusion and swatting it away merely discards the toy."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Cheek-rubbing Robin's lint roller to print a cat-shaped fur portrait is a clever household gag, but stepping aside simply cancels the joke and a tiny fur patch on a moving roller reads poorly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Batting a cork coaster from under Robin's mug is easy to prototype and classic cat mischief, yet leaving it alone yields nothing at all and a flat dusty ring barely reads from a low cat-height angle."
+    }
+  ]
+}

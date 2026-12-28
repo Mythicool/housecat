@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rolling Pin Lookout",
+    "pitch": "You crouch behind a rolling pin while Robin folds towels nearby. Swat it toward her and it rolls out of hiding, revealing you in a perfectly timed pounce. Stay still instead, and Robin discovers a cat apparently guarding baking equipment."
+  },
+  {
+    "id": "H2",
+    "title": "The Reluctant Tail",
+    "pitch": "You grab the loose end of Robin's tape measure as she pulls it across the floor. Let go and the tape zips home, leaving you staring at your empty paws. Hold on and Robin discovers the measurement now includes a cat."
+  },
+  {
+    "id": "H3",
+    "title": "The Teapot's Audience",
+    "pitch": "You hide behind a teapot cozy while Robin sets the table. Poke your head out early and she catches you wearing it like a crooked hat. Wait until she lifts it, and a very surprised cat appears beneath."
+  },
+  {
+    "id": "U1",
+    "title": "Weather in a Bottle",
+    "pitch": "You jump onto a giant snow globe and swat its loose stopper. Pull it free and glittering flakes drift around you in slow gravity. Leave it in place and your landing shakes up a tiny blizzard inside the globe."
+  },
+  {
+    "id": "U2",
+    "title": "The Light That Missed",
+    "pitch": "You loaf on a giant flat flashlight floating beside a wall. Swat its switch while facing the wall and your enormous ears appear in the beam. Push off first, then switch it on, and the light reveals your drifting backside."
+  },
+  {
+    "id": "U3",
+    "title": "The Drifting Doughnut",
+    "pitch": "You grab the rim of a giant inflatable swim ring and kick off a floating suitcase. Climb through its hole and the ring drifts around you like an oversized collar. Stay outside instead, and it tows you belly first."
+  },
+  {
+    "id": "D1",
+    "title": "Forklift for One",
+    "pitch": "You jump onto a pallet jack whose forks carry a label reading HIGH. Crouch on the forks and the jack raises you to shelf level, where a pigeon-shaped dust bunny awaits. Sit on the handle instead, and it parks you beneath the shelf."
+  },
+  {
+    "id": "D2",
+    "title": "The Patient Return",
+    "pitch": "You hide behind the returns counter as a conveyor delivers a box labeled INSPECT. Pounce onto the counter and a scanner gives you an enormous green checkmark. Stay hidden and it inspects the empty counter, then prints a puzzled question mark."
+  },
+  {
+    "id": "D3",
+    "title": "Aisle of Distinction",
+    "pitch": "You swat a label reading WIDE onto a warehouse turnstile. The gates swing open around you, making a grand entrance for one cat. Leave the label on the floor and squeeze through instead; the gates rotate you gently back outside."
+  }
+]

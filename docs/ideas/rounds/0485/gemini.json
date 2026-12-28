@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:43:28.270Z",
+  "digest": "2f0d7c73f25f56f355a7b546da8ef0e3b7931449c59dc8bed70292ea717db070",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Doorway-blocking cat comedy and a tail salute fit The Depot's literal label logic with cheap spring physics, though the closing flaps must animate softly so waiting reads as polite rather than a collision snag."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Grabbing a giant wind-up mouse to drift-paddle or releasing it to march upside down delivers two playful dream toys, but framing the book's underside cleanly at cat height is a camera risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a 'hold' tag onto your back to summon a cozy nap shade nails Depot comedy with cheap light-and-shadow contrast, though walking past untagged is passive and a sleepy face reads small."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Folding shut with your tail poking out or getting powdered whiskers gives punchy, cheap cat-height slapstick, but clamping shut risks feeling like a trap or a one-joke gag without instant playful exit."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Contrasting a full loaf with front-paws weight on a backwards-labeled scale is tactile and cheap to prototype, yet raising the heavy end clashes with giving a 'bow' and risks staying a brief seesaw joke."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding inside a giant moonlit thimble or batting it away offers dreamy Under contrast, but camera occlusion inside the cup makes belly-projected light dots hard to read cleanly at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Stashing a ticking timer under a chair so Robin peers down at cat height is peak household mischief with cheap audio, but leaving it alone is passive and a 'knowing look' is hard to read procedurally."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Revealing a fur silhouette on the sofa is a charming household touch, yet the passive leave-it choice, tiny roller stripe, and multi-step Robin fetch choreography read poorly and cost too much to prototype."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tilting or flattening a mirror gives two active choices and a sweet chin-scratch beat, but mirrors do not project faces onto shirts and believable reflections plus human contact are costly at cat height."
+    }
+  ]
+}

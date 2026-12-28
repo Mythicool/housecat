@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:41:45.699Z",
+  "digest": "919ee6617edef4018947d22874621e66c78abfe3c59f48f3e2171f450308ad18",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A sliding cube and Robin's flamingo foot-lift are funny, readable at cat height and cheap to build. Risk: the cube's spin and slide must feel aimable, not random."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Loafing while Robin stacks bowls around you is charming and worth trying twice. Risk: the stacking animation costs more, and the mud for the paw print needs a believable source."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pull length sets label length, a tactile choice that fits the Depot's label rule. Risk: the label needs a visible use afterward, or the payoff ends at the joke."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a blade upward, then reversing it to bring that blade back, is a playful loop. Risk: players may not see that the swat sets the direction."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The HOLD label and light show the Depot's rule clearly and cheaply. Risk: sitting still and peeling a label is low on delight and feels like a chore."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A tipping giant domino gives clear weight and balance at cat height. Risk: it is a generic tilt platform with little to make it special to The Under."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The innocent sit after a near-latch is a believable cat joke. Risk: Robin's pause is subtle, and timing her approach makes the choice hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Curling in a drifting mitten's thumb is a dreamy, cozy image. Risk: the cat is hidden, and the procedural inside-out turn is costly for the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Burrowing in peanuts gives soft tactile mischief. Risk: a cat sealed in a dispatch carton suggests harm, and many peanut particles strain the 60 fps budget."
+    }
+  ]
+}

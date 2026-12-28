@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:26:38.209Z",
+  "digest": "fc4e48cd0e34d1f82f4d5e5d700bb1ccdb1336bf8f5a8d4d2a5e2b58ac8f9c25",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Cozy cushion versus a slapstick collapse into Robin's arms is a believable contrast that is easy to read. Risk: the cloth collapse and pickup animation are costly, and the collapse could read as failure."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "FOLLOW turns the trolley into a devoted pet that freezes when you look back, so you will want to play with it again. Risk: PARK is a weak alternative, and following needs cheap, reliable steering."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Choosing between becoming a tiny judge and being tucked in by Robin is warm and funny. Risk: the scarf slipping across your back needs believable cloth motion within the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Floating upside down inside a giant marble while the room rolls is a distinctive dream moment. Risk: the rotating camera can cause discomfort, refraction costs GPU time, and the batting outcome is weak."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A paper sandwich fold versus spinning snowflake shadows is pretty and cheap to generate procedurally. Risk: the fold can read as being trapped, and the swat result is mostly decoration."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A hidden meow game with Robin is relatable, and the startled wave is funny. Risk: Robin answering from inside an empty bag strains believability, and the outcomes need a lot of human animation."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "An absurdly long cat silhouette is a charming image. Risk: the shadow outcomes are subtle at cat height, and the loaf branch has almost no visible payoff."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Label-driven locker reactions fit the Depot. Risk: a raised blind and a blinking light give little delight, and the choice gives little reason to try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 3,
+      "reason": "Getting a bow from a machine is a sweet idea. Risk: both labels end almost the same way, so the choice feels like it does not matter."
+    }
+  ]
+}

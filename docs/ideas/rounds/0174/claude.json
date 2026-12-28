@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:54:49.875Z",
+  "digest": "8c22df31771136df189ef07a84a0a19d613b01ddf2d55635e3c6d41d2b423420",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a stripe or patch of wiped glass gives two funny, readable reactions from Robin. Risk: Robin must be in view outside the window, and the fog mask has to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: hinge or tip gives a clear sail or a handkerchief that settles over the cat. Risk: cloth simulation could break the 60 fps budget, so a baked or bone-driven cloth is needed."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a believable choice between a paw-print trail and one grand bottom print, made with cheap decals. Risk: the bottom print is a small payoff unless Robin reacts to it clearly."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the labels act directly on the cat's ride, and the ears skimming the scanner reads well. Risk: tugging a label and then riding the parcel is an awkward two-step sequence to show clearly."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: the parcel is tucked in with the cat's ears sticking out, a warm gag that fits the Depot. Risk: it is unclear whether the cat is in the parcel, and the AWAKE wave is a weak option."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: operatic wobbling cups suit procedural sound well. Risk: 'pull farther' turns two choices into a range, and a whisk loop is a strange thing for a cat to grab."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: the reel crawls along the ceiling with its cord trailing below, a strong label joke. Risk: the cat watches rather than takes part, and ceiling travel goes out of view at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a cat steering breakfast is a fun idea. Risk: catching a rolling orange needs fussy physics timing, and Robin chasing food feels close to a failure state."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Hook: two visible landing results on a giant eraser. Risk: erasers have no clear pointed end, and a dip or a somersault is a vague, weak payoff for the choice."
+    }
+  ]
+}

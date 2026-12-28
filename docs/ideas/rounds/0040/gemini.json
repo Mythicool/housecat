@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:12:10.266Z",
+  "digest": "c05a41ffa507142c670954ab0e3a8d977dcd66dc346182bdc1b586a6b61381df",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Leading an INSPECT spotlight or teasing its sweeping cone with your hiding tail is super replayable and floor-readable, though the risk is making the tail giveaway feel comic instead of buggy."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a sock metronome at Robin's leg or perching atop the swaying curtain makes a cheap, warm hide-and-seek toy, though hanging socks risk occluding the cat-height camera."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Splitting one swat into a pip-framed tumble or a spinning turntable perch is a clever, cheap physics toy, though aligning the slow roll to frame the cat without clipping or camera jank is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Batting an ice cube so Robin slides in socks versus loafing by the puddle is great floor-level comedy, though the passive melt-and-towel branch risks feeling slow and animation-heavy."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pouring out a drifting teapot spout or riding its rim in a lid-hat is delightful Under whimsy, but curling inside an opaque vessel creates awkward camera cutaways and spout-tunneling friction."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Clinging to a LIFT handle to drop into a crate or land atop the parcel is cheap, clear, and on-theme, yet a brief hold-or-release ride risks feeling too thin to revisit after seeing both endings."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Swinging in a giant hourglass neck or drifting out in glittering sand nails dreamy atmosphere, yet the choice is mechanically thin while translucent glass and sand particles strain a 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Meowing at a reflection or tipping the floor mirror onto your toes is a cute gag, yet it plays like a one-shot joke and real-time mirror rendering adds costly friction to a 60 fps prototype."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Riding a FRAGILE parcel via suction cup or peeling off onto a cushion echoes Handle With Paws with clunkier setup-and-undo framing, and the gentle-lift label nuance is hard to read at cat height."
+    }
+  ]
+}

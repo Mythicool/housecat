@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Sock Bridge",
+    "pitch": "You paw a sock hanging from the drying rack. Pull it down to make a soft bridge onto the sofa, and Robin finds the rack wearing one lonely sock. Leave it hanging and squeeze underneath instead; both socks dangle against your ears."
+  },
+  {
+    "id": "H2",
+    "title": "The Skating Cube",
+    "pitch": "You swat an ice cube from the tray across the kitchen floor. Send it toward Robin and they chase it with a towel; send it under the fridge and they crouch beside you, both staring at the tiny puddle creeping back out."
+  },
+  {
+    "id": "H3",
+    "title": "Paper Nest",
+    "pitch": "You jump into Robin's open paper grocery bag. Crouch quietly and the handles stand up like enormous ears until Robin spots you; turn around inside and the bag rolls onto its side, presenting you to Robin like a rather unimpressed loaf."
+  },
+  {
+    "id": "U1",
+    "title": "Two Sands of Time",
+    "pitch": "You swat a shard beneath a broken hourglass, tipping its neck toward one of two floating shelves. Golden sand pours out and piles into a drifting staircase; aim at the other shelf and the staircase rises there instead, carrying a startled lost marble."
+  },
+  {
+    "id": "U2",
+    "title": "A Spot of Trouble",
+    "pitch": "You jump onto one end of a giant floating domino. Land on its spotted face and it slowly rolls, lifting you to a high ledge; land on its blank back and it tips the other way, lowering you beside a hovering lost marble."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleeping Bell",
+    "pitch": "You loaf on either side of a giant lost handbell floating on its rim. The side marked with a high shelf tilts its mouth toward that shelf, making a tunnel; choose the low shelf marking and the bell tips there, its clapper bobbing like a tongue."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Plunger",
+    "pitch": "You grab the string on a suction cup stuck to a parcel labeled PULL TO OPEN. Tug it and a machine folds the box into a little ramp, exposing its bewildered packing peanuts; leave it attached and the machine carries the box, and you, around the ramp."
+  },
+  {
+    "id": "D2",
+    "title": "Dockside Spotlight",
+    "pitch": "You swat a tag marked DELIVER HERE beneath the loading bay light. Put it in the beam and a conveyor brings you a box to climb onto; push it into shadow and the conveyor delivers an empty box, then waits politely beside you."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Disguise",
+    "pitch": "You jump into an empty packing collar beside two parcels, one labeled STACK and the other SLIDE. Hide beside STACK and a machine gently lifts you onto a low shelf; hide beside SLIDE and it nudges you across the floor, collar first."
+  }
+]

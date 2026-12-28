@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:57:26.070Z",
+  "digest": "98d24ba80bf36433210fd517f65f7dc5b27c06700c1668011ece842a0921a018",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Flipping a parcel tag between EXPRESS and HOLD hijacks warehouse automation for a breezy ride or cozy heater nap, though the tag's flippability and icons must read clearly at cat height without text tutorials."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Landing off-center or dead-center on a giant cork raft turns basic jumping into tactile seesaw physics for catching a rolling button, but finicky tilt thresholds could make the two outcomes feel accidental."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting or sitting on Robin's folding newspaper delivers two iconic, hands-only comic sight gags with cheap hinged panels, though paper folds risk clipping the cat's ears or obscuring the framing at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant paper snowflake spins a dreamy shadow carousel while catching its center freezes an overhead canopy, but the still ceiling is harder to frame and savor from a low cat-height camera."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Pulling a FOUND sticker onto your fur to get sorted onto a shelf is a hilarious Depot gag, but having the meow branch also present an empty slot makes the two payoffs feel too similar to try twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pushing a giant eraser to uncover sleepy doodles is a charming surreal hook, yet the bulky eraser risks hiding the reveal at cat height and jumping over it has opaque cause-and-effect."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tucking paws into Robin's slipper or nudging it over is a warm floor-level bedtime beat, but syncing human hands and feet with cat paws demands brittle animation or a bespoke tuck-in action."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Ducking into OPEN or CLOSED parcel lockers offers a cute peekaboo contrast, but same-verb door picking feels thin, closing doors invite cat-height camera occlusion, and the CLOSED curtain muddies label logic."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tugging Robin's wool scarf aims for a cozy shared loop, but neck-winding happens far above cat height, cloth wrapping is clip-prone at 60 fps, and releasing it leaves a passive non-choice."
+    }
+  ]
+}

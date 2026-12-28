@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:06:31.340Z",
+  "digest": "9b2476bfc53f98966525dfcbf9d106608e34824c23708880744db30b1aeff825",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Skid versus soft landing gives a clear, believable cause and a funny Robin high step at cat height; risk is that a bunched mat reads as a trip hazard and suggests harm."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The label changes the sleeve shape, which fits the Depot rule well, and the long cat is a strong hook; risk is making the stamp's effect readable before the sleeve forms."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The lit pictogram fixes readability and makes a pure Depot choice that is cheap to build; risk is that the cushion and the tail comb feel mild and do not invite a second try."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The springy launch into a squashing sponge is physical, dreamlike fun, with a cozy loaf option; risk is tuning the rebound so the arc reads clearly and stays cheap."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The golden sand beard is a delightful image; risks are particle cost against the 60 fps budget and broken glass suggesting danger."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Paddling in the air on a giant button is charming and cheap; risk is that pushing it away empty feels like losing the ride, and the gap may suggest a fall."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The shirt slipping over the cat is a strong gag; risks are costly cloth simulation and a vague link between the swinging sleeves and Robin's response."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The label moustache is cute; risks are a weak link to machines obeying labels and a timing-based release that feels less like a choice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A wobbling spatula 'mouth' is a cute idea; risk is that Robin's reaction is undefined, so neither option has a readable consequence."
+    }
+  ]
+}

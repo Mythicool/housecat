@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumbs for Company",
+    "pitch": "You follow a crumb trail beneath Robin’s chair and swat the last crumb into view. Robin notices and slides you a folded napkin to sit beside them. Leave the crumb hidden instead, and Robin finds it later, inspecting it like a tiny fossil."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord's Quiet Invitation",
+    "pitch": "You bat a slack lamp cord, making its plug-in switch click and the lampshade glow. Robin looks up and pats the sofa beside them. Walk past the cord instead, and Robin switches on the lamp later, revealing you already curled up there."
+  },
+  {
+    "id": "H3",
+    "title": "The Envelope Seat",
+    "pitch": "You loaf on an empty envelope while Robin writes a note. When Robin gently pulls it free, your pawprint dents remain, and they prop it up like a portrait. Sit beside it instead, and Robin folds the envelope into a little tent for you."
+  },
+  {
+    "id": "U1",
+    "title": "One Piece of Somewhere",
+    "pitch": "You jump onto a giant jigsaw piece and swat its raised edge to drift toward a matching gap in a floating puzzle. Nestle it into place and a painted mouse appears beneath your paws; push away instead and perch on the mouse's painted tail."
+  },
+  {
+    "id": "U2",
+    "title": "A Top for Two Directions",
+    "pitch": "You grab a giant wooden top's stem while drifting and kick its broad side to start it turning. Kick clockwise and its painted stripes become a wobbly face; kick the other way and the face appears to shake its head at you."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Bookmark",
+    "pitch": "You land on a giant fabric bookmark floating beside a closed book and tug either end with your teeth. Pull the tassel and the bookmark unfurls into a long perch; pull the ribbon instead and the tassel settles over your head like a ridiculous fringe."
+  },
+  {
+    "id": "D1",
+    "title": "Doorstep Delivery",
+    "pitch": "You swat a loose UP label onto the automatic loading door, which rises and reveals a row of parcels outside wearing matching labels. Leave the label on the floor instead, and the door stays shut while a passing scanner projects an upward arrow over your head."
+  },
+  {
+    "id": "D2",
+    "title": "Inspection Lamp's Discovery",
+    "pitch": "You jump beneath the inspection lamp carrying a loose KEEP DRY label. The lamp reads it and swings a tiny umbrella over you. Drop the label before entering instead, and the lamp pauses, then illuminates your whiskers with a halo of inspection dots."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Chute",
+    "pitch": "You push a SIDEWAYS label onto a small parcel chute, then jump inside. The chute turns sideways and deposits you gently on a padded shelf. Leave the label off instead, and it delivers you straight into an empty crate that closes its flaps like a polite bow."
+  }
+]

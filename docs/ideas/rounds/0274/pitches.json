@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Editorial Paw",
+    "pitch": "You swat one corner of Robin’s folding newspaper and uncover the biscuit she forgot beneath it; she peers over the page at your discovery. Push the opposite corner and the paper folds over her glasses, leaving her blinking through the headlines."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf Weather",
+    "pitch": "You grab one end of Robin’s wool scarf as she folds it, pulling the other end over her shoulder like a grand collar. Let go instead and it slips into your basket, where Robin mistakes the woolly heap for you."
+  },
+  {
+    "id": "H3",
+    "title": "The Missing Slipper",
+    "pitch": "You nose Robin’s abandoned slipper across the floor and reveal her missing pencil tucked underneath. Push it toward her and she retrieves both; curl up inside instead and she searches the room while the pencil remains plainly visible beside your tail."
+  },
+  {
+    "id": "U1",
+    "title": "Cork Captain",
+    "pitch": "You jump onto one end of a cork raft drifting beside a giant bath plug, tipping its other end up to meet the rim. Land in the middle instead and the raft stays level, carrying you slowly beneath the plug’s enormous chain."
+  },
+  {
+    "id": "U2",
+    "title": "One More Cut",
+    "pitch": "You swat a giant paper snowflake by its solid edge, sending it drifting past a floating pencil. Swat through its central hole instead and the pencil slips through, turning the snowflake into a slowly revolving paper moustache on its tip."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Clothespin",
+    "pitch": "You jump onto one arm of a floating clothespin, opening its jaws around a giant feather. Stay there and the feather sails you both along; hop off and the jaws close, leaving the feather standing upright like a very surprised flag."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf Life",
+    "pitch": "You meow beneath the lost parcel shelf, and its search light reveals a tiny parcel hiding behind your own oversized routing card. Swat the card aside instead and the shelf displays you as its missing delivery, complete with a blinking FOUND sign."
+  },
+  {
+    "id": "D2",
+    "title": "Two Doors Down",
+    "pitch": "You swat the OPEN label on a parcel locker, and its door swings out to reveal a mirror and a duplicate-looking cat. Swat HOLD instead and the door stays shut while a little hatch presents you with a waiting ticket."
+  },
+  {
+    "id": "D3",
+    "title": "The Courteous Conveyor",
+    "pitch": "You jump onto a short conveyor belt beneath a label marked UPRIGHT, and it gently stands your empty carton on end around you. Land beneath SIDEWAYS instead and the belt rolls the carton onto its side, framing your face like a portrait."
+  }
+]

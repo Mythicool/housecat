@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:18:12.580Z",
+  "digest": "8e04b9a810ac1b53fbdcb45c53c67a0dcbb1c8b40d935bffac5b40f6b3ab6780",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Both outcomes are funny, readable and true to a cat: a spinning pot makes Robin dance, and waiting gets them watering nothing. Risk: Robin's path and timing must be reliable enough to stake out."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A clean label-obeys-machine gag: ears peek over the counter or only the tail shows, all at cat height and cheap to build. Risk: two height states may feel thin on a second try."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Loafing in a basket while Robin slides you across the room is a warm reward worth trying twice. Risk: a cat pushing the basket it sits in strains belief, and the slipper grab needs clear feet."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A HOLD treadmill march versus an EXPRESS ride gives a cheap, legible choice that fits the Depot. Risk: the startled training dummy is a muddled payoff that needs a clearer comic target."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The squeaky plastic skirt is a charming tactile gag that fits the Depot. Risk: strip-curtain cloth is costly at 60 fps, and the trolley and WIDE/NARROW link reads loosely."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A face-to-face greeting at knee height is a sweet payoff for patience. Risk: trousers brushing Robin's head plays above cat height and is a weak, hard-to-read consequence."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A slow rolling die underpaw is a cheap, dreamy image that suits The Under. Risk: the choice has low stakes because each new face means nothing, so it may not draw a second try."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A magnet seesaw ride is distinctive and suits giant lost things. Risk: why a near or far paperclip tips you up or down is hard to read and could feel like an arbitrary physics puzzle."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Steering a giant toy train past a floating station is a striking image. Risk: painted passengers facing a wall or open space is a vague, low-delight result that needs a rethink."
+    }
+  ]
+}

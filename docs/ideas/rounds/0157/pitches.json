@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Plug Patrol",
+    "pitch": "You swat the bathtub plug toward the drain or leave it by the rim. Robin sees it in the drain and stops to check the empty tub; leave it out, and he walks past without his puzzled inspection."
+  },
+  {
+    "id": "H2",
+    "title": "The Crooked Crumb Route",
+    "pitch": "You nudge crumbs into a line toward your bowl or scatter them beneath the table. Robin follows the line with a dustpan and spots your empty bowl; scatter them, and he crouches down for a long, increasingly ridiculous search."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Timer's Apprentice",
+    "pitch": "You meow beside the ticking kitchen timer or wait quietly on the mat. Robin answers your meow each time and soon calls back whenever it ticks; wait quietly, and he keeps reading while the timer ticks unanswered."
+  },
+  {
+    "id": "U1",
+    "title": "The Long Way Round an Inch",
+    "pitch": "You jump onto a giant coiled measuring tape and swat its loose end inward or outward. The coil slowly tightens into a snug floating nest or opens into a broad spiral, leaving you drifting past enormous numbers."
+  },
+  {
+    "id": "U2",
+    "title": "A Piece with Two Horizons",
+    "pitch": "You push a giant jigsaw piece toward its matching gap or flip it over. Fitted in place, it completes a picture of a staircase you can stroll across; flipped over, its blank back becomes a floating, gloriously pointless island."
+  },
+  {
+    "id": "U3",
+    "title": "The Mitten That Waves Back",
+    "pitch": "You swat a giant floating mitten by its thumb or jump into its open cuff. A thumb swat makes it turn and wave at you; climbing inside puffs out its fingers, sending you drifting along like a tiny captain."
+  },
+  {
+    "id": "D1",
+    "title": "Tray Manners",
+    "pitch": "You jump onto one end of a tilting tray or loaf in its center. Your weight tips a label into the scanner marked THIS WAY UP, making the machine lift you carefully; centered, the hidden label leaves you gently rocking in place."
+  },
+  {
+    "id": "D2",
+    "title": "The Door's New Greeting",
+    "pitch": "You swat a hanging label to show WELCOME or hide it behind the door frame. Reading WELCOME, the automatic loading door bows open whenever you approach, even after you step back; hide it, and the door stays shut."
+  },
+  {
+    "id": "D3",
+    "title": "The Crate That Calls Roll",
+    "pitch": "You meow into an empty return crate or settle quietly inside. Its label reads ANNOUNCE ARRIVAL, so the scanner copies your meow through a tiny speaker whenever the crate passes; stay quiet, and it rolls by in dignified silence."
+  }
+]

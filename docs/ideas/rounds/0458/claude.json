@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:51:53.125Z",
+  "digest": "642830140e0b1543f0dd09fa956ce617f4bfd656ad8f86662d9012f00a4ecf0d",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A machine that bows to a FRAGILE label is distinctive, and both branches pay off on a cheap spline chute. Risk: hopping off turns the cat into a spectator, so that branch may feel thin."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A cat puppeteering a slipper while Robin stalks it is warm and readable mischief. Risk: the paw-hidden versus paw-showing state needs a clear cue, and the Robin animation costs more."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Big-eared sleek cat versus round parcel-cat are two instant visual payoffs, cheap through shader and scale changes. Risk: the result is purely cosmetic unless the Depot machines react to it."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Seesawing giant spectacles until the cat dangles like an earring is a strong dream image with simple rigid physics. Risk: the hinge versus tip choice must read in the dark at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Windblown whiskers versus fluff on Robin's papers is a clean choice with cheap fur-wind effects. Risk: it has low novelty, and the paperwork consequence may be too subtle to notice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A note that flutters with each breath on the nose is charming and cheap. Risk: the notebook branch pays off later and off-screen, so the cause and effect may not read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A giant feather that folds into a tickle somersault is a sweet image. Risk: the quill branch is dull, and the loss of control may feel like a punishment, not a choice."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Becoming a dangling tassel is a lovely idea. Risk: ribbon winding needs cloth or rope simulation that threatens the 60 fps budget, and the early-release branch is weak."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Label logic on a ramp fits the Depot. Risk: one branch returns the cat to the start, which reads as a null result, and RETURN placement is confusing."
+    }
+  ]
+}

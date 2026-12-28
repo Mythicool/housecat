@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:01:22.176Z",
+  "digest": "7bf77e2209500670b0eab5f8cad18f04b183e620943090cc6d839a1851e5086e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Applying Depot label logic to yourself for a wriggle-out mechanical hug is a hilarious, cheap cat-height toy, though clamping risks feeling slow unless wriggle-release is snappy."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Exploiting a chute sensor's sightline with inward versus outward FRAGILE labels creates two sharp comic timings cheaply, but the spiral drop risks hiding the bottom cushion from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Meowing into giant harmonica holes turns procedural sound into a dreamy cat-height dust toy, though the two dust reactions risk feeling too subtle without lasting visual payoff."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Choosing the handle or toe plate on an obedient hand truck delivers punchy, cheap seesaw slapstick at cat scale, but it risks feeling like a quick two-try gag unless the ride links to nearby props."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Camping in Robin's slipper puts warm household mischief right at floor height with two endearing payoffs, though procedural human balance animation and passive stay-or-leave input risk feeling stiff."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tugging or releasing a sock from the laundry basket offers tactile slapstick with two clear gags, but basket occlusion at cat height and procedural stretch-to-hat cloth risk messy clipping at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Floating through a giant camera's radial shutter blades is a striking Under visual, but distinguishing gentle versus hard swats mid-float and framing the cat's face in a lens muddle controls and rendering."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Drifting around a giant spool with an unspooling ribbon fits The Under's dreamy movement, but a self-tying ribbon handshake and hollow-center tickle read poorly at cat height and invite fragile knot physics."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Loafing on Robin's napkin creates a cozy domestic standoff, but moving aside yields a mundane place setting and procedural napkin folding costs too much for a passive choice that overlaps H2."
+    }
+  ]
+}

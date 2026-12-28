@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:01:59.799Z",
+  "digest": "a6c74b65bd072aa05ee2edd082967f49a4a8268b6d100683fa3abb0ec4638ec9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Pulling tissues for endless ghosts or sitting still for Robin's tuck is a cheap, iconic behavioral choice, though the sit branch needs a clear cue so waiting never feels stalled."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting map label corners to make a tiny arch bow to empty space nails Depot's literal comedy cheaply, but framing both map and arch cleanly at cat height is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Pulling backing strip into tidy coils or an absurd overhead receipt around your loaf is a hilarious contrast, but draping procedural ribbon cleanly without clipping at 60 fps is risky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Shoving giant abacus beads to huddle close or flee into an awkward spotlight reads clearly and prototypes cheaply, though left-right shoves risk feeling arbitrary without expressive motion."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Kneading a washcloth's middle into a bed or its corner into a paw blanket is pure tactile cat joy, but unfolding cloth cleanly without clipping is costly and the middle option feels flat."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Swatting a giant chalk fish so its dust cloud retreats startled from its own face is charmingly dreamy, but floor art foreshortens badly at cat height and readable dust clouds risk overdraw."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Contrasting Robin's offered fingertip with a polite pivoting umbrella is cute mischief, but high handles sit awkwardly for a small cat and the slow pivot risks reading as accidental sway."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Turning a giant whisk into a closing or blooming bouquet around you has a striking Under silhouette, but floating adds bespoke controls and both wire payoffs feel too similar."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Hopping onto mirror labels for a grand face-or-tail reveal is a cute one-off gag, but real-time reflections strain 60 fps and standing on a tilting mirror ruins framing and replay value."
+    }
+  ]
+}

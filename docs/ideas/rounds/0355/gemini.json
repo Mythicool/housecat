@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:25:04.878Z",
+  "digest": "26647b4e33401659f567d61423441d0f1204f6100a66664f9e2ce4bb09027bb8",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Hiding under STACK or DISPLAY pallets turns literal warehouse rules into an instant fort-or-shop-window gag, though camera occlusion under the stacked pallet and pre-hide label legibility need care."
+    },
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Tapping the biscuit jar for a tea-time duet or ghosting Robin into answering a silent lid is peak audio-driven comedy, with the main risk being players missing Robin's delayed reply after walking away."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant drifting compass needle to settle politely or stubbornly track your tail makes a super cheap, expressive dream toy, though distinguishing north from sideways swats needs forgiving angles."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Teaching a parcel scanner to greet you once or proudly double-beep every empty crate is a cheap systemic gag, though the payoff leans heavily on audio rhythm unless paired with bold visual flashes."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Making Robin absentmindedly inch your blanket along the floor or leaving it crooked is warm, cat-height comedy, though waiting while loafing can drag and procedural blanket-tug motion is tricky to sell."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant bouncing stamp to print a huge spiral or bail for a tiny handle mark has surreal slapstick charm, but a broad flat spiral is hard to read from cat height and mid-bounce timing feels finicky."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flipping your parcel tag over your eyes or puffing your fur under an air curtain is a cute sight gag, but meowing to trigger a KEEP FLAT label feels arbitrary and procedural fur ridges risk looking subtle."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting snow off Robin's coat onto slippers or into an umbrella stand is tactile household mischief, but snow inside a tall stand is hidden at cat height and both choices feel like minor particle swaps."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Steering a giant folded paper fan to swap straight and wobbly dust trails fits the lost-object mood, but mirroring passive trails lacks a punchline worth retrying and the fan can block the view behind it."
+    }
+  ]
+}

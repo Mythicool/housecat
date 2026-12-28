@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:37:44.549Z",
+  "digest": "e2868c9a52d731b7bd2b77152b944d37cd64235a2287ed284b8ea80592805592",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting FAST or GENTLE onto your cushion turns a cheap spiral chute into a blur or ceremonial inspection ride, though slow pauses risk dragging without snappy foley."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Pushing giant shutter blades to frame your face or reveal an upside-down sky is iconic and cheap in rigid geometry, but risks feeling like a static diorama after both reveals."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Orbiting a giant reel to wear a ribbon sash or gift-wrap the spool gives two memorable persistent payoffs, though procedural ribbon wrapping risks clipping or stiffness at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A hand truck tilting to mirror a tall sit or curled loaf uses iconic cat poses on a cheap single-axis rig, though such a subtle stationary gag risks feeling thin without bouncy juice."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Riding Robin's shuffling slipper is hilarious, ankle-height comedy that prototypes cheaply, but the cheek-rub branch walks away normally and weakens the urge to try both."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Kneading a towel nest or sliding a shirt to perch like a tiny landlord reads clearly at cat height, though faking plush cloth deformation cheaply at 60 fps is hard and sidelines Robin."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Extending a bench tape past your tail or proudly measuring one paw is readable and trivial to build, yet the linear ruler joke feels too slight for strong replay appeal."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Swatting a houseplant to misdirect Robin or make the plant look guilty is funny mischief, but reading Robin's accusing expression from cat height in procedural art is a tough sell."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Pushing a giant floating mitten to point or wave fits The Under's lost-object tone, but sitting inside the cuff obscures the exterior gesture at cat height and complicates procedural cloth."
+    }
+  ]
+}

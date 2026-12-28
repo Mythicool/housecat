@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:53:21.426Z",
+  "digest": "e855982a7f95d903cd46573768232153f8408194bd39c158669bd13e553770ba",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Landing on a closing newspaper to pop pages round your ears or slide into a smug lap is believable and worth a second try; risk is timing the jump and cheaply faking the folding sheet."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hiding in label bays where FOUND gives a proud ride and LOST gives an ironic searchlight on your ears is funny and on-theme; risk is the LOST beat being a static one-off gag."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Front-or-back landing that steers a cork raft into one of two giant teacups is cheap, readable and charming; risk is players not seeing that landing position matters before they bob."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin copying your high or low swat with tiptoe or crouch makes a warm, readable shared moment; risk is costly fly AI and Robin posing for a fairly thin choice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Painting a giant lampshade with a tumbling prism's rainbow is lovely dream imagery; risk is coloured light costing too much at 60 fps and the payoff being only visual."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Placing paper under a FLATTEN label shows the Depot's rule clearly; risk is that the 'leave it' option is a non-event and a slamming press near the cat feels threatening."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Bell sides that open or carry off a cushion fit label logic; risk is abstract ARRIVED/DEPARTED wording and the cushion leaving feeling like a soft failure."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Chasing your own whirling reflection is cute, but a salad spinner game is less believable and real-time reflections strain the frame budget for a slight payoff."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A spiky reflection crown is a good gag, but grabbing and pulling a bristle may not be an existing cat action and mirror reflections are costly at 60 fps."
+    }
+  ]
+}

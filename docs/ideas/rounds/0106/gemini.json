@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:33:33.760Z",
+  "digest": "2d689fb6233d95d8ff0fae502fdc9e37f5f4fa9b46d0c11972a0356206257fb9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Hilarious floor-level stealth choice between hiding still and luring Robin into a walking-pot gag, though keeping Robin readable around the pot at cat height is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Clever label-stamping toy lets you halt the belt or loop past a baffled scanner right at parcel height, though conveying HOLD/ROLL states and scanner confusion cleanly without tiny text is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Infectious rhythmic call-and-response uses cheap procedural spring physics to trick Robin into an extra wobble, though framing the floor doorstop and Robin's peeking head together at cat height is risky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Charming floor-level choice between dropping a sock to chase and holding on as a stubborn tug-of-war puppet, though tuning cheap procedural cloth and grip physics without clipping or jitter is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Inventive magnet physics turns swatting toward two drifting buttons into distinct towed or tumbling rides, though making tip-versus-underside snaps feel intentional without disorienting the camera is risky."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Playful hold-or-release timing contrasts a giant yo-yo orbit with a snapback portrait gag, though seeing the cat's surprised face framed by the loop clashes with standard cat-height camera angles."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Neat edge-versus-hinge leverage fits The Under's quiet mood, yet both visual payoffs (interior reflection and peeking ears) strain cat-height framing and cheap procedural rendering for thin replay value."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Dragging a fan label onto box faces fits Depot's premise, yet the payoff reduces to subtle cosmetic fur and whisker poses that are hard to read dramatically in cheap procedural art at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Cheap weight-triggered dock ramp fits the setting, yet without label manipulation or a readable low-angle truck reaction it plays like a generic elevator with a flat punchline at cat height."
+    }
+  ]
+}

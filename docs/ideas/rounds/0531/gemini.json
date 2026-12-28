@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:13:13.646Z",
+  "digest": "fc0cf0e96b9c7124d739469033d4e6938311f3de8ae83bd18d6a1b5f981c01f3",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Conditioning Robin to tiptoe or ambushing them at a squeaky board nails floor-level cat comedy cheaply, though the ambush timing window could feel fussy without generous telegraphing."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Using your cat's weight to either ferry a floating cork or bail early and catapult it over the ladle handle is an instant tactile toy, risking finicky buoyancy physics that spill the cork."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting a floor arrow to loop a dutiful sorter into break-room parcel chaos or tidy chute cleanup nails the Depot's label rules, risking awkward cat-height framing across both destinations."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Tapping a balanced spoon to spark a dish-drying rhythm with Robin or leave them hanging on one note is a super cheap audio gag, risking weak visual readability of Robin's pause from counter height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Digging out a buried sailboat to either drift up on its low-gravity sail or peel the hull free offers memorable Under spectacle, but cloth billow and sand-peel physics risk blowing the cheap-prototype budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Loafing under a LIGHT sign for a dainty one-finger lift versus tricking a robot into straining at thin air is cheap, readable slapstick, but empty-platform straining breaks the Depot's label logic."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Puffing dust through a giant spyglass to lift or seat a paper crown is a cute reversible sight gag, but the far-end payoff risks occlusion at cat height and pulling the tube open feels unnatural for a cat."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Triggering false porch visits or a confused thumbs-up from a forgotten clicker aims for charming domestic prank comedy, but a doorbell-equipped clicker strains believability and reads poorly in procedural art."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Turning a label peeler into a paper-eyebrow dispenser for yourself or a box is whimsical, yet both branches give the same cosmetic gag while flank-sticking strains cat verbs and tiny eyebrows read poorly."
+    }
+  ]
+}

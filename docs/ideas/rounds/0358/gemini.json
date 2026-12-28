@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:31:10.842Z",
+  "digest": "ef775084f25dce986ae081cd6202153598e75306277eb78246b059b3a3281687",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Shifting weight on a floating colander to rim-ride or crouch into a marble-orbiting halo is pure cat-height magic and cheap to build, though tuning buoyant tilt so it feels steady is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Dragging a mirror into a sunbeam to chase your own light patch or make Robin sneeze is an iconic, cheap hook, though aiming reflections up at Robin's nose from cat height risks fiddly controls."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Digging a buried toy boat's hull to sail or only its sail to hoist up the mast gives a clever horizontal-versus-vertical choice, though signaling separate dig zones cleanly without text is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting a RETURN label onto the sorting brush to get swept home nails the Depot's systemic premise and stays cheap to build, though leaving the label on the crate risks feeling like an accidental prop loss."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Using Robin's slipper as a sofa step or doorway paw-ambush is charming and clear at floor height, though syncing Robin's foot and tucked cat paws with procedural rigs risks clipping or feeling canned."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a weighbridge label between LOAD and EMPTY to ride toward dispatch or empty baskets is super readable and cheap to prototype, though it risks feeling like a basic binary reverse switch."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Winding a giant mouse for a ceiling tow or letting it nose-drift into your belly has dreamy charm, though rotary key-turning, upside-down camera clarity, and a passive second option hurt playability."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting a dish-rack plate to squeeze through or frame your face for Robin is a cute, cheap visual gag, though the closed branch is a one-note dead end that fights a behind-the-cat camera."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing on a shipping scale for HEAVY cushions or stepping off early for LIGHT packing paper is a funny premise, though staying routed after stepping off is spatially confusing and both paths feel passive."
+    }
+  ]
+}

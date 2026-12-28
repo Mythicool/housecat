@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's Percussion Section",
+    "pitch": "You swat a wooden spoon resting across the dish rack. Hit its handle and it drums along the plates; tap its bowl and it tips toward you, inviting a second swat while Robin tries to finish drying up."
+  },
+  {
+    "id": "H2",
+    "title": "The Board Beneath the Blanket",
+    "pitch": "You jump onto the squeaky floorboard while Robin slides a blanket across it. Land hard and Robin freezes, leaving you peeking out like a caught toy; step lightly and the blanket keeps moving, carrying you across the floor."
+  },
+  {
+    "id": "H3",
+    "title": "Oven Mitt Mouse",
+    "pitch": "You grab Robin's dangling oven mitt and tug. Hold on and Robin gently walks it across the rug, towing you like a stubborn toy; let go and the empty mitt keeps creeping away, inviting you to pounce again."
+  },
+  {
+    "id": "U1",
+    "title": "A Boat With a Sand Sail",
+    "pitch": "You dig beside a buried toy sailboat until its enormous sail emerges. Push the sail and the boat drifts free with you aboard; dig beneath the hull instead and it floats up without you, trailing a little cloud of sand."
+  },
+  {
+    "id": "U2",
+    "title": "The Long View Rolls In",
+    "pitch": "You jump inside a giant telescoping spyglass and walk toward either end. Your weight slides the tubes together or apart, making the distant view swell or shrink; keep walking outward and your ears pop into view at the far end."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Marble's Moon",
+    "pitch": "You climb onto an enormous floating marble and walk across its curved surface. Walk slowly and it rolls beneath you, turning the room upside down; leap off and the marble drifts away, leaving you slowly tumbling after it."
+  },
+  {
+    "id": "D1",
+    "title": "Weight for the Next Shift",
+    "pitch": "You loaf on a weighbridge marked with a LIGHT LOAD label, and a machine gently lifts you onto a high shelf. Step off before it finishes weighing and it sends the empty platform upstairs instead, leaving you watching from below."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow With Second Thoughts",
+    "pitch": "You swat a loose direction arrow label on a parcel chute. Point it left and the chute delivers you to a basket; point it right and you slide onto a packing table, where a roller brushes your fur flat."
+  },
+  {
+    "id": "D3",
+    "title": "The Gift Wrap Employee",
+    "pitch": "You jump into a shallow wrapping tray beneath a label reading WRAP LOOSELY. Stay still and the machine rolls you gently in paper like a toy; wriggle out early and it wraps the empty tray, leaving your tail twitching nearby."
+  }
+]

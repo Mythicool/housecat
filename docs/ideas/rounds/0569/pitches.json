@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pastry Patrol",
+    "pitch": "You swat a rolling pin across Robin's flour-dusted counter, leaving two clean tracks that end at a startled dough lump. Stay perfectly still beside it instead, and Robin rolls the dough around your paws, giving it an accidental fringe."
+  },
+  {
+    "id": "H2",
+    "title": "The Missing Inch",
+    "pitch": "You grab the loose end of Robin's tape measure and back away, pulling its bright strip across the rug until it curls around a chair leg. Release it early and it zips home, making Robin inspect the chair as though it moved."
+  },
+  {
+    "id": "H3",
+    "title": "Curtain Call for a Crumb",
+    "pitch": "You crouch perfectly still behind a sheer curtain while Robin searches for a dropped crumb; your ears make two unmistakable peaks in the fabric. Pounce on the crumb instead, and the curtain follows you out like a very small bridal train."
+  },
+  {
+    "id": "U1",
+    "title": "Globe of Uncertain Weather",
+    "pitch": "You jump onto a giant snow globe's tilted base, choosing the clearly visible dish or book below by landing on its marked left or right edge. The globe rolls, sending its tiny house sledding sideways; stay centered and you drift gently back."
+  },
+  {
+    "id": "U2",
+    "title": "Torch With a Tail",
+    "pitch": "You loaf perfectly still on a giant flat flashlight's switch, holding its beam on a floating dust bunny until the fluff casts an enormous rabbit shadow. Step off and the light goes out; the dust bunny drifts past looking disappointingly ordinary."
+  },
+  {
+    "id": "U3",
+    "title": "The Thimble Ferry",
+    "pitch": "You jump inside an enormous floating thimble and shift your weight toward either rim, making it drift toward a giant spool or a suspended cushion. Stay in the middle instead, and the thimble slowly turns upside down around you like a wandering helmet."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Opinions",
+    "pitch": "You jump onto a pallet jack's handle beneath a label reading PARK WHEN OCCUPIED. Stay still and it settles beside the dock, displaying you like a delivery; swat the handle and it rolls to packing, where a cushion slides beneath your paws."
+  },
+  {
+    "id": "D2",
+    "title": "Counterfeit Receipt",
+    "pitch": "You sit perfectly still on the returns counter beneath a label reading PRINT ON ARRIVAL. A receipt feeds out and curls over your head like a paper quiff; hop down early and it prints a short strip that sticks to your tail instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Quiet Chute",
+    "pitch": "You hide inside an open sorting chute marked SEND WHEN STILL. Hold your pose and its flap gently tips you onto a padded shelf beside a row of plush toys; meow first and the flap opens onto the floor, scattering their paper hats."
+  }
+]

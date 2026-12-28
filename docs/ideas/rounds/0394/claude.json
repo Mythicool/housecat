@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:43:55.780Z",
+  "digest": "799c6aad9cc83c84d55a4e0d7b5dfa7cc62b653c417924226d2ffac04da565c0",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the cat wears a label and becomes the parcel, so the machines obey it and the Depot rule pays off. Risk: an UP or DOWN label on gray fur may be hard to read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: the paper tent and ears above the headlines are believable, funny and easy to read in Robin's hands. Risk: the paper fold needs a cheap procedural deform and a clear reaction from Robin."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the reader marks the cat COLLECTED, which is a good joke about machines that obey labels. Risk: the cat is hidden inside the locker, so the player cannot see the moment of payoff."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: the side you land on sets the shore, a clear choice that is cheap to build, and the rubber boot is charming. Risk: it is only a two-way route choice, so the second try may feel flat."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a slide or a party hat from one giant shaving is distinctive and fits the dream. Risk: the uncoil and roll-around need procedural deformation that may be costly at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: the wool trail invites Robin to follow, and the scarf landing in Robin's lap is a warm payoff. Risk: cloth simulation and Robin's follow logic are expensive for a small prototype."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: the label rule is clear, and an empty tray that rides alone is a dry joke. Risk: both results happen away from the cat, and the tray result feels small."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a coaster under the mug is real, small mischief. Risk: the book that tilts like it listens breaks the believable household tone, and the payoff is weak."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: the shopping list on the back is a nice lost-thing reveal. Risk: the shield glide has no clear purpose, and a spinning flake is hard to read from cat height."
+    }
+  ]
+}

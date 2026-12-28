@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Slipper Switch",
+    "pitch": "You grab the toe of Robin's slipper and drag it under the sofa, leaving Robin hopping on one foot while peering after it. Leave it beside the other slipper instead, and Robin steps into both, then finds you loafing across their toes."
+  },
+  {
+    "id": "H2",
+    "title": "The Fan's Narrow Escape",
+    "pitch": "You swat the desk fan's oscillation button, making its breeze sweep across Robin's fringe until it stands straight up. Press it again and the fan faces away; Robin smooths their hair while your whiskers flutter in the steady breeze."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Peg",
+    "pitch": "You knock a loose laundry peg off the drying rack, and Robin clips it to their shirt while searching the floor for it. Leave the peg alone and jump onto the rack's lower bar instead; a sock settles neatly over your head."
+  },
+  {
+    "id": "U1",
+    "title": "Ribbon Around the Room",
+    "pitch": "You grab the loose end of an unspooling ribbon and drift through a giant keyhole, pulling a bright loop through it behind you. Let go before the keyhole instead, and the ribbon curls around your floating belly like an enormous sash."
+  },
+  {
+    "id": "U2",
+    "title": "A Cat in Each Lens",
+    "pitch": "You jump onto one lens of a giant pair of spectacles, tipping it toward a floating pool where your reflection fills the glass. Land on the other lens instead, and the spectacles tilt toward a giant portrait, giving its painted face your ears."
+  },
+  {
+    "id": "U3",
+    "title": "The Wandering Tea Infuser",
+    "pitch": "You swat a giant floating tea infuser toward a suspended puddle, where it dips in and leaves a brown cloud shaped like a comet. Bat it upward instead, and its chain drapes over a floating spoon like a necklace on a very proud guest."
+  },
+  {
+    "id": "D1",
+    "title": "Spiral Delivery",
+    "pitch": "You jump onto a parcel marked UPRIGHT at the top of a spiral chute, and its cautious belt carries you down like a tiny monarch. Choose a parcel marked ROLL instead, and the chute turns it gently, leaving you peeking out sideways at the bottom."
+  },
+  {
+    "id": "D2",
+    "title": "Van Ramp Welcome",
+    "pitch": "You loaf on a parcel marked LOAD at the foot of the van ramp, and the ramp carries you inside to a waiting cushion. Choose one marked UNLOAD, and the ramp brings you back out, where a machine politely places the cushion beside you."
+  },
+  {
+    "id": "D3",
+    "title": "The Wrapping Machine's Guest",
+    "pitch": "You step onto a parcel marked WRAP beside a paper dispenser, and the machine rolls a loose sheet around you with your face poking out. Choose a parcel marked UNWRAP instead, and it pulls the sheet away, revealing your very surprised loaf."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Visitor Behind the Glass",
+    "pitch": "You swat a little hand mirror flat on the rug and your reflection vanishes beneath your paw. Nudge it upright instead, and the other cat pops back into view, apparently just as startled as you are."
+  },
+  {
+    "id": "H2",
+    "title": "The Rack's Last Drip",
+    "pitch": "You hop beside the dish rack and bat a drying cup by its rim. Tip it toward the sink and a bead of water plops away; tip it toward the counter and Robin catches the drip with a surprised finger."
+  },
+  {
+    "id": "H3",
+    "title": "The Warm Laundry Decision",
+    "pitch": "You knead a warm pile of laundry until a sleeve slides onto the floor like a sleepy snake. Loaf on the pile instead, and Robin lifts a shirt with a perfect cat-shaped hollow pressed into it."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse Across the Ceiling",
+    "pitch": "You grab the key of a giant wind-up mouse and turn it once or twice before letting go. One turn sends it scurrying along the floor; two send it scampering overhead, its feet bicycling through the low-gravity air."
+  },
+  {
+    "id": "U2",
+    "title": "Captain of the Crumbs",
+    "pitch": "You dig around a toy sailboat buried in a dune of giant crumbs. Clear its bow and it floats out nose first; clear its stern and it drifts backward, with a tiny toy captain facing the wrong way."
+  },
+  {
+    "id": "U3",
+    "title": "The Napkin's Slow Somersault",
+    "pitch": "You jump onto one corner of a giant paper napkin floating above a lost dinner plate. Land near the edge and it folds over you; land near the center and it slowly flips, leaving you standing on its other side."
+  },
+  {
+    "id": "D1",
+    "title": "A Very Light Shipment",
+    "pitch": "You step onto a shipping scale beneath a label reading LIGHT. Stay still and the machine flicks on a desk lamp above you; jump off before it reads your weight and the lamp switches off, leaving its beam chasing your tail."
+  },
+  {
+    "id": "D2",
+    "title": "The Long Way Across",
+    "pitch": "You walk across a floor-level weighbridge labeled KEEP MOVING. Keep walking and its conveyor carries you neatly to the far side; stop halfway and it slowly reverses, returning you to the start with your whiskers pointing backward."
+  },
+  {
+    "id": "D3",
+    "title": "The Crinkle Classification",
+    "pitch": "You bat a loose label onto a small packing-paper dispenser. Stick it to the OPEN mark and the machine unfurls a paper ribbon; stick it to CLOSE and the machine neatly folds the ribbon back over your ears."
+  }
+]

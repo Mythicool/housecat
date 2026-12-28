@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:36:30.714Z",
+  "digest": "4b253b14e08ebbe40709b604b8b157035329e49947001b8bc970c93608ca7288",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin's double nudge and peek is a believable, warm payoff that reads well at floor height with cheap segment physics; risk: the straight-stopper outcome is so plain that players never choose it twice."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Labels reshaping a rigid hand truck into ears or a sled shows Depot logic clearly and costs little to build; risk: the UP result is a pose with no ride, so FLAT may win every time."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Loafing to steer, then a feather beard, is a delightful dream image with simple weight input; risk: feather particles and the view through wire loops may strain 60 fps and hide the cat."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The cat in a very long hat is a strong, shareable gag built from a normal kneading action; risk: cloth simulation is costly, and Robin's glimpse is easy to miss from inside the basket."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Ear-flattening speed against a slow ramp is a real choice with a clear feel difference; risk: OPEN and CLOSED do not obviously mean wide and tight, and a reshaping chute is costly."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Choosing where to leave a slipper is a believable cat habit with two Robin reactions; risk: a sock catching a slipper in a doorway reads as a trip hazard and breaks the no-harm tone."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Iris blades closing as a moving floor are distinctive to The Under; risk: center versus edge is hard to read at cat height, and the spin result feels like a mistake, not a choice."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A mitten thumb salute is charming; risk: taut versus trailing is a vague input for a grab action, drifting ribbon physics is costly, and the bob in the cuff has little payoff."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Joining a box for a shuffle uses Depot labels well; risk: wrapping a cat in plastic has bad safety optics, and SEPARATE leaves the player only watching."
+    }
+  ]
+}

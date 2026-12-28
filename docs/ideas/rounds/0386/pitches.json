@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle's Quiet Knock",
+    "pitch": "From a chair, you can jump onto the bedroom door handle or leave it alone. Your weight opens the unlatched door; later, Robin finds you loafing on the pillow. Stay on the chair and Robin opens it to find you waiting outside."
+  },
+  {
+    "id": "H2",
+    "title": "An Unpacked Welcome",
+    "pitch": "As Robin unpacks a suitcase, you can climb into the empty half or stay beside it. Inside, you emerge wearing a sock that caught on your head; beside it, you get a gentle scratch while Robin discovers the missing sock under your paw."
+  },
+  {
+    "id": "H3",
+    "title": "The Patient Potholder",
+    "pitch": "You can pull a potholder off a low kitchen hook or leave it hanging. If you drop it by Robin's feet, they later slide it back to you like a tiny rug. Leave it up and Robin waves it at you like a pancake."
+  },
+  {
+    "id": "U1",
+    "title": "A Breeze With Corners",
+    "pitch": "Floating beside a giant paper windmill, you can swat one blade or grab its stick. A swat sends the blades turning slowly around you; grabbing the stick sends you drifting backward, with the windmill following like an enormous, bewildered flower."
+  },
+  {
+    "id": "U2",
+    "title": "The Accordion's Long Breath",
+    "pitch": "You can jump onto the end of a giant floating accordion or hide inside its open bellows. Your landing squeezes out one enormous note; hiding lets the bellows close slowly, then opens them to reveal you sitting on a key."
+  },
+  {
+    "id": "U3",
+    "title": "The Buttonhole Ferry",
+    "pitch": "A giant lost button floats beside its trailing thread. You can grab the thread to pull yourself toward a buttonhole, or jump through it. Pulling makes the button wobble around you; jumping leaves you peeking back through the next hole."
+  },
+  {
+    "id": "D1",
+    "title": "Loose Fill, Firm Opinion",
+    "pitch": "You can burrow into a tub of packing peanuts marked FILL or swat its label away. With the label attached, a dispenser showers your hiding place until only your ears show. Without it, the dispenser fills an empty box beside you instead."
+  },
+  {
+    "id": "D2",
+    "title": "The Paddle's Lunch Break",
+    "pitch": "At a sorting junction, you can rub against a paddle's REST label or peel it off with a paw. The labeled paddle folds down and carries you like a reclining parcel; without the label, it stays upright and politely nudges you onto the next belt."
+  },
+  {
+    "id": "D3",
+    "title": "One Cat, Two Receipts",
+    "pitch": "You can sit on a scale marked WEIGH or push its label onto an empty box. The scale prints a receipt longer than you when you sit; label the box instead and it prints a tiny receipt that flutters onto your nose."
+  }
+]

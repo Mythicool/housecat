@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan's Paper Parade",
+    "pitch": "You swat a loose sticky note into the desk fan's breeze, and it sails onto Robin's forehead like a tiny hat. Leave the note on the desk instead, and the breeze makes its corner wave at you."
+  },
+  {
+    "id": "H2",
+    "title": "A Window Full of Paws",
+    "pitch": "You jump onto the sill and press a paw against the frosted window, leaving a clear little print in the condensation. Press twice instead, and Robin puts two fingers against the other side to meet you."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Passenger",
+    "pitch": "You grab an oven mitt and drag it across the kitchen floor, making its empty thumb bob as though it is waving at Robin. Drop it beside Robin instead, and they slip it on and wave back."
+  },
+  {
+    "id": "U1",
+    "title": "The Frame Ferry",
+    "pitch": "You jump onto one lens of a giant pair of spectacles and push off a floating button, sending the frames drifting toward a huge coat. Sit on the other lens instead, and the ferry turns toward its empty pocket."
+  },
+  {
+    "id": "U2",
+    "title": "The Eraser's Two Trails",
+    "pitch": "You swat a giant rubber eraser toward a pencil line on a fixed wall. Its broad face clears a wide stripe, revealing a grinning portrait; flip it onto its narrow edge first, and it reveals a portrait with a spectacular moustache."
+  },
+  {
+    "id": "U3",
+    "title": "Saucer of the Slow Turn",
+    "pitch": "You leap into a floating giant saucer and swat its rim, making it slowly spin beneath a hanging chandelier. Swat the opposite side instead, and the saucer turns the other way, carrying you past a row of upside-down lampshades."
+  },
+  {
+    "id": "D1",
+    "title": "Ramp to Sender",
+    "pitch": "You jump onto a van ramp beneath a RETURN label, and the ramp gently lifts you back into the van, where a parcel bows open for you. Wait beside the ramp instead, and a conveyor delivers the empty parcel to your paws."
+  },
+  {
+    "id": "D2",
+    "title": "Reel First Class",
+    "pitch": "You swat a cord reel bearing a ROLL label, and it trundles you past the sorting desk with its cord trailing like a tail. Loaf beside it instead, and the reel rolls off alone, dragging an empty parcel sleeve behind it."
+  },
+  {
+    "id": "D3",
+    "title": "The Labelled Umbrella",
+    "pitch": "You jump into an open umbrella beneath a COLLECT label, and a warehouse arm lifts its handle, carrying you over a stack of parcels. Hide under the umbrella instead, and the arm collects the umbrella, revealing you sitting solemnly on the floor."
+  }
+]

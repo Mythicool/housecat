@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:36:58.067Z",
+  "digest": "5476c6540e29f280b3eae6f37edb906aab3dd8622546798ecfe586fb941e0568",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Tactile floor-level comedy lets you ride Robin's slipper or slide it under the sofa so they hop, though aligning the loose slipper with the sofa gap without feeling scripted is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Tagging a chute FRAGILE turns Depot's label rule into a crisp choice between a padded cradle and a brisk paper-puff slide, though cat-height spiral framing and slow-ride pacing are the main risks."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Dreamlike counterweight play pours you onto the saucer or flips the spoon to serve it to you, though keeping the swing readable at cat height without slippery handle controls is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Putting DO NOT STACK on your back so a robot arm stacks a box onto itself is a great gag, though making self-sticking work with a swat and keeping the payoff visible under a table are the main risks."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing for a padded tilt or jumping so a hand truck spins its arrow toward your ears is cheap and charming, though mid-move jump timing and stretching Depot's obey-labels rule are the main risks."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hiding in a laundry-basket shirt tent or ambushing Robin's head is iconic mischief, though cheap procedural cloth at 60 fps and framing Robin's head from cat height are major risks."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a closing camera shutter or floating upside down past its lens is hauntingly distinct, though rendering a readable inverted reflection within a tight 60 fps procedural budget is a steep risk."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Spinning a salad-spinner lid around your paws is a neat toy, though the sit-still payoff feels physically muddled and risks lifting the punchline above cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Drifting on a giant spool's ribbon for a nose-tickle gag fits the dreamy mood, though weak branch contrast, a title-pitch mismatch, and fussy ribbon physics make the payoff too small."
+    }
+  ]
+}

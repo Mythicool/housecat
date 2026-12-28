@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:34:54.382Z",
+  "digest": "351db6f32e2786f639ab1b511ee5dae76b0962621e4442bd714614d5feaf6fc5",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Misdirecting Robin's broom by swatting the end crumb versus eating it to draw Robin straight to you is peak floor-level mischief, though telegraphing the trail logic without text or high camera angles is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Loafing still to disguise yourself as a potholder versus dragging it into a tiny kitchen heist nails expressive cat comedy, but counter-height framing and making stillness feel active are delicate."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Running a giant floating top's rim to blur its stripes versus freezing to drift upside down turns motion into a tactile procedural toy, though slow inversion risks disorienting controls and camera grounding."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Sitting under OPEN for a trolley reveal or jumping on CLOSED for a private cat-sized parcel flap delivers witty floor-level Depot logic, yet players may skip CLOSED as a dead end unless the flap telegraphs intrigue."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Getting your shadow stamped APPROVED or swatting REJECT for a giant red X beside your startled silhouette is an instant floor-level gag, but novelty fades quickly if the stamp never affects anything else."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tipping a giant floating jigsaw piece to reveal a painted sky or an enormous watching eye offers striking dream imagery, though it risks feeling like a one-off diorama unless the tilt and eye react dynamically."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting FACE FORWARD or FACE WALL onto a turntable nails the Depot's label-obeying verb with deadpan cat-height humor, yet both outcomes end in static emptiness that undercuts replay value."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tugging a lamp cord to spotlight Robin's crossword is believable mischief, but leaving the cord alone is a non-choice and both the tilting shade and crossword reaction play out above cat height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Drifting inside a giant whisk to wobble wires or passively watch a bubble pass fits The Under's scale, yet the mild, low-contrast payoffs and busy wire cage around the camera make a second try uncompelling."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:10:33.834Z",
+  "digest": "69d0b9b04aa8c8d360ceb5e2e120dcf55c706bcbd2d452488686b6d7b210ffda",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Tugging the bookmark or loafing on it nails try-twice Robin mischief, but staging Robin fetching another book clearly at cat height with cheap procedural art is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Labeling the brush for a magnificent fur ridge or the tray for spotless sweeping gives two cheap, readable gags, though the dual label-target rule needs clear cues and the tray branch may feel mild."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant eraser to wipe away the floor line and expose a floating teacup is a standout surreal toy, though riding it feels quieter and the erased strip must stay clearly non-hazardous."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Leaping through giant floating spectacles to flip the room or summon a drifting shoe-boat begs trying both lenses, but sideways and inverted camera-control flips risk disorienting players at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Pushing ROLL to curl a van ramp around a wobbling box is a funny literal label gag, though leaving the label alone is a passive non-choice and procedural ramp-curling collision adds prototype risk."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Clearing frost to reveal a startlingly close giant bird is a cheap, cat-height visual surprise, but sitting back is passive, replay value fades after one reveal, and Robin mischief is absent."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Giving either yourself or an empty carton an absurdly tender ride is genuinely funny, but inconsistent reel-versus-carton label logic and hoisting a cat by its collar risk looking unsafe or stiff."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Blocking a desk fan to droop a fluttering sticky note is a cheap, tactile cat physics toy, but the low-stakes payoff lacks Robin involvement and risks poor visibility from floor height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Popping out of a giant funnel wearing a dust ring is cute under-sofa surrealism, but spout clinging strains existing actions, interior views risk occlusion, and swiveling to face your tail lands flat."
+    }
+  ]
+}

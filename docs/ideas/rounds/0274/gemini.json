@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:27:47.430Z",
+  "digest": "ebb6921c23ba603d5681750e76711a3262cc0f0e469646194813d268b4407294",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Floor-level dramatic irony lets you either deliver the slipper and pencil or smugly curl up while Robin searches past your tail, with the main risk being making her oblivious search read clearly from ankle height."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Using cat weight on a giant spring clothespin to either sail on a feather or snap it upright as a surprised flag is a tactile toy, though keeping the sailing branch active rather than passive drift is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Contrasting meow and swat lets you expose a hidden parcel or trick the literal scanner into declaring you the blinking FOUND delivery, though signaling both verbs clearly at cat height without text prompts is the key risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Literal UPRIGHT and SIDEWAYS conveyor labels reshape a cat-sized carton into a cozy fort or face portrait cheaply, but it risks feeling like a brief pose gag unless box alignment is forgiving and stays playful afterward."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Edge-versus-center landings on a drifting cork raft give cheap, readable seesaw physics beside a giant bath plug, but the two paths lack punchy comedic payoffs and the bath-plug water slightly stretches the under-sofa dream."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Opposite-corner newspaper leverage offers a witty biscuit-versus-glasses choice with Robin, yet blinking eyes above cat height and clean procedural paper folding make it hard to read and prototype cheaply."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting OPEN for a mirror-cat twin or HOLD for a waiting ticket fits Depot labels neatly, but it plays like a static two-button joke and real-time mirror rendering threatens a tight 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Letting Robin mistake a dropped scarf heap in your basket for you is genuinely funny, but procedural wool draping over her shoulder is costly to fake at 60 fps and reads poorly from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Turning a giant snowflake into a revolving moustache on a floating pencil is whimsical, yet swatting the solid edge feels like a dull miss and aiming through a giant floating hole is awkward at cat height."
+    }
+  ]
+}

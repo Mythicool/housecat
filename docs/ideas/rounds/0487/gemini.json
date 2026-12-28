@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:47:17.328Z",
+  "digest": "63fdb2710beff9e4873319eda02fa48a13968a64be7a00d6e52167ea33695cb0",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing to get labeled CAT-SHAPED or pulling the feed so the printer labels the empty spot is iconic Depot comedy, though curled text needs bold framing to read cleanly at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Jumping onto the giant tape's rim or center cleanly inverts a cheap procedural spiral into a striped tower or looming eyebrow, though it risks feeling like a brief physics toy without a spatial payoff."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Tilting a KEEP LEVEL tray trains the machine to shove cushions under every arriving parcel for great systemic comedy, though switching ends feels mostly mirrored and cushion piles need physics caps at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Leaping through either hole of a giant coat button flips it to a stitched smile or frown that drifts after you, though facing upward hurts cat-height readability and threading holes needs forgiving collision."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Dragging Robin's slipper under a chair sparks a floor-readable one-socked search and a lasting morning habit, though leaving the slipper untouched is a passive default that gives little reason to try both paths."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant puzzle piece into the sky as a cloud or flipping it into a grinning fish is a charming surreal fork, though distinguishing push from flip feels fiddly and the sky payoff sits above cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Batting the plug or letting Robin fill the tub for a rim-side reflection creates two cozy scenes, though inaction is a weak choice, Robin copying you feels contrived, and chain plus reflection work adds cost."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Meowing beneath a loading door for a tiny paw mat is cute and cheap, though sitting by the label to send the mat outside feels arbitrary under DELIVER AT THRESHOLD and hides the payoff behind a closed door."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting the last floor crumb to teach Robin crooked treat trails is sweet and cheap to prototype, though ignoring the crumbs produces a flat sweeping default and tiny crumbs lack visual punch at cat scale."
+    }
+  ]
+}

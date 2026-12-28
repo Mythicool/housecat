@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Suitcase Switchback",
+    "pitch": "You paw the open suitcase lid down against the sofa, making a short ramp to Robin's blanket. Leave it upright instead, and your jump lands you inside the suitcase, where Robin finds you packed between two socks."
+  },
+  {
+    "id": "H2",
+    "title": "A Festive Tail Error",
+    "pitch": "You grab the tinsel garland and drag one end behind the chair. Robin follows the glittery trail and finds your tail sticking out. Swat it under the sofa instead, and Robin mistakes a loose tuft for you."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Timer's Quiet Seat",
+    "pitch": "You jump onto the counter and swat a kitchen timer toward Robin's recipe book. It rolls against the page and holds it open. Leave it alone, and the page curls over Robin's nose as they read."
+  },
+  {
+    "id": "U1",
+    "title": "Bellows Boulevard",
+    "pitch": "You jump onto the giant accordion's folds and push them apart, opening a springy bridge to a floating hat. Compress them instead, and the hat drifts close enough to land on you like an enormous roof."
+  },
+  {
+    "id": "U2",
+    "title": "Pinwheel Passage",
+    "pitch": "You swat the blunt end of a giant closed safety pin, turning it across a gap between two floating buttons. Cross it as a bridge, or turn it back and watch a drifting button park neatly inside its loop."
+  },
+  {
+    "id": "U3",
+    "title": "The Teabag's Little Moon",
+    "pitch": "You grab the tag of a giant floating teabag and tug it toward a saucer, making its string a path across the gap. Let go instead, and the bag slowly swings back to drape its tag over your head."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile in Both Directions",
+    "pitch": "You swat a sorting paddle toward the FRAGILE label, and the belt gently delivers your box to a cushion. Swat it toward THIS SIDE UP instead, and the machine rotates your box until your ears poke out the top."
+  },
+  {
+    "id": "D2",
+    "title": "The Handle With Paperwork",
+    "pitch": "You paw a tape dispenser across a box marked HANDLE HERE, sticking a loop of tape to its lid. The machine lifts the loop with you inside; leave the lid bare, and it carries the whole box on a tiny trolley."
+  },
+  {
+    "id": "D3",
+    "title": "Return to Napping",
+    "pitch": "You loaf on a box beside a label printer and swat its dangling RETURN label onto the lid. The conveyor carries you back to your starting cushion. Leave the label hanging, and the printer feeds out a paper blanket over your paws."
+  }
+]

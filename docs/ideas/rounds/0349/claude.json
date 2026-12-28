@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:10:40.844Z",
+  "digest": "8a46370a0e9df88b90271a948e710d7d440efb174bc6adadd33c23daa945b6a9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Loafing until only ears poke out of the clothes is instantly readable and worth trying twice. Risk: Robin packing around the cat needs careful animation timing to stay cheap."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Obeying WAIT by loafing earns a crown, which fits the Depot's label logic and feels like a clear reward. Risk: the crown on an empty lift is a weak contrast branch."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Popping up to send socks tumbling is a believable startle with a clear payoff. Risk: the still branch is quiet, and drawer framing at cat height may hide Robin's reaction."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Spilling buttons into a drifting cloud or gathering them as an audience gives a strong dream image. Risk: many floating buttons may strain the 60 fps budget, and the audience is static."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin ducking a swinging garland or holding it up for a slow inspection is charming. Risk: rope physics cost, and the doorway inspection payoff is vague."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A dispenser that salutes after a tape pull is a cute machine personality. Risk: the leave-alone branch is passive waiting, so few players will see the droop."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Riding a parcel box past machines that bow or raise eyebrows fits the Depot. Risk: LEFT and RIGHT give near-identical reactions, so the choice feels arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Squeezing a giant accordion gives a nice procedural sound hook. Risk: the two ends raise two similar buttons, so the outcomes do not read as different."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Drifting with a giant pin until fabric becomes a flag or a skirt has a whimsical idea. Risk: the orientation outcome is hard to read at cat height, and cloth simulation is costly."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:21:23.513Z",
+  "digest": "eb3e94d91f8b6a40f3899147f1c4b8a420eda66c03de934da836f540db30032c",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Becoming the parcel delivers two hilarious, cat-height payoffs—paper-wrapped ears or arriving backwards—cheaply, though both risk feeling like brief hands-off cutscenes unless the cat can wriggle free cleanly."
+    },
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Slapping a RETURN label on the bell creates an iconic, cheap-to-prototype audio gag obeying Depot logic, though the empty-box branch risks feeling like plain setup and label icons must read without text."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Rolling into dough or leaving floury pawprints for Robin to trace nails believable counter-height mischief, though the dough trench feels less interactive than the trail and procedural denting risks visual muddiness."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Balancing on a giant snow globe between rubber-stopper spins and drifting through huge flakes is a standout dreamlike toy, though curved glass shaders and rolling-sphere footing risk jitter or 60 fps strain."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Snagging Robin's tape measure around a chair leg is peak floor-level comedy, though the slow straight pull is less memorable and convincing ribbon-wrapping physics risks tangling or clipping at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant pincushion feather offers charming under-sofa imagery at cat height, though spinning on a pin or gliding under a spool risks feeling gently scripted with little pull to try twice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hiding a spider-plant leaf in Robin's shoe is a cute prank, though its delayed payoff relies on high-up dressing animations and suspicious acting that read poorly from cat height in procedural art."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Pulling a pallet jack under labeled cargo fits cat height well, though crawling for LIGHT and zipping past HEAVY contradicts Depot label rules while turning the crate branch into a fizzled miss."
+    },
+    {
+      "id": "U2",
+      "score": 3,
+      "reason": "Flipping a flashlight to reveal glowing under-sofa dust creates cozy mood cheaply, though both directions deliver nearly identical passive spectacles with almost no mechanical contrast or replay pull."
+    }
+  ]
+}

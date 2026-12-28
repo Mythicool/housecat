@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:05:23.648Z",
+  "digest": "6a4caf86bc952e0232cdea33191e4d70491cd39ad32c1e86e9499abe9b76f2d5",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: the lamp obeys a label literally and opens an umbrella over a dry cat, a clear and funny joke at cat height. Risk: the halo branch needs equal charm, or players never drop the label."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: loafing on paper is true cat behavior, and both outcomes show Robin's warmth. Risk: shallow pawprint dents are hard to read at 60 fps with cheap procedural shading."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a cat in a box chute is irresistible, and the crate's polite bow is a strong payoff. Risk: the chute ride takes control from the player, and the camera must stay readable."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: Robin inspects a crumb like a fossil, which rewards a choice not to act. Risk: a crumb is tiny, so the swat and the delayed discovery need strong cues to read."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the tassel fringe over the cat's head is a cheap, funny visual. Risk: two tug targets on one object can blur, and the choice may feel like a coin flip."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: lamplight reveals a curled cat, a cozy payoff for both branches. Risk: batting a power cord shows unsafe play, and the time skip in the second branch is hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a jigsaw piece completes a painted mouse, a strong dream image. Risk: steering while drifting costs time to build, and the push-away branch feels weaker."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: an UP label makes a door rise and reveals parcels with matching labels. Risk: a door that stays shut reads like failure, and the outside reveal moves focus away from the cat."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a spinning top makes a face that nods or shakes its head. Risk: the outcomes differ only slightly, and choosing a kick direction while drifting is fiddly."
+    }
+  ]
+}

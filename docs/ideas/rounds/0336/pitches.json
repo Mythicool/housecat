@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Umbrella Stand Parade",
+    "pitch": "You hook a folded umbrella by its wrist loop and tug it from the stand. Pull toward the hallway and its tip taps along behind you; pull toward Robin and the handle catches your collar, making you lead a dignified umbrella parade."
+  },
+  {
+    "id": "H2",
+    "title": "Countertop Patrol",
+    "pitch": "You swat Robin’s rolling pin across the kitchen counter. Send it toward the tea towel and it rolls the cloth into a lumpy ridge you can climb; send it the other way and it nudges a spoon into a noisy, spinning salute."
+  },
+  {
+    "id": "H3",
+    "title": "The Pancake Tunnel",
+    "pitch": "You dive into an open collapsible laundry hamper and push against its mesh wall. Push toward Robin and it springs upright around you; push toward the sofa and it folds flat, leaving your head poking out of a fabric pancake."
+  },
+  {
+    "id": "U1",
+    "title": "Beads With Somewhere to Be",
+    "pitch": "You leap onto a giant abacus and swat a bead along its wire. Send it toward the frame and the slow impact lifts the opposite end into a walkable slope; send it away and the wire bows, gently launching you through a neighboring row."
+  },
+  {
+    "id": "U2",
+    "title": "A Flurry on the Ceiling",
+    "pitch": "You grab a snow globe’s enormous base and kick off a drifting mitten. Twist the globe gently and its flakes settle into a sparkling path across the inside; twist hard and they swirl overhead, giving the tiny house a ridiculous upside-down blizzard."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleepy Zipper",
+    "pitch": "You grab the pull of a giant floating pencil case and drift backward. Open it a little and pencils poke out like a ladder; open it wide and the pencils float free, leaving you surrounded by an unruly school of yellow sticks."
+  },
+  {
+    "id": "D1",
+    "title": "Peel Here for Detour",
+    "pitch": "You grab a trailing label backing strip and drag it across a scanner’s beam. Pull it taut and the beam reads the printed arrows, sending your conveyor left; let it curl and the scanner follows the loop, making your belt reverse with a bewildered beep."
+  },
+  {
+    "id": "D2",
+    "title": "Forks at a Fork",
+    "pitch": "You jump onto a pallet jack’s foot pedal beside a low shelf. Tap once and its forks rise into a step you can climb; keep bouncing and the warehouse raises them to parcel height, where a machine politely slides an empty box over you."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Whiskers",
+    "pitch": "You swat a loose packing tag hanging beside a sorting chute. Turn its arrow toward the open bin and the chute tips you into a nest of soft paper; turn it toward the rack and the chute parks upright, presenting you like a very fluffy delivery."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:35:25.012Z",
+  "digest": "174aa545e543abe7d503968e5a7b4924facbbbaf61bc971d1c082895e7467cfe",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Three crisp cat-and-Robin outcomes—pets, a delayed-squeak prank, or sneaking past—make this instantly replayable, though telegraphing the wait window cleanly from floor level is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a floor arrow to hijack label-obeying belts into a duster tickle or traffic-mirror gag nails Depot's premise, though faking a readable mirror reflection cheaply at 60 fps is risky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a giant coiling tape to wear a paper loop or bailing so it wraps a pebble fits Under's dream logic well, though clean procedural spiral physics without clipping will be tricky to build."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting a tub plug for either a chain-yank clatter or a quiet boat-like return is tactile and cheap to prototype, though lacking Robin's involvement risks making it a brief fidget toy."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hiding in a box to leave your tail out like a bookmark is adorable and cheap to build, though the empty-box branch feels thin and the mechanic ignores Depot's label-obeying theme."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Telescoping a giant spyglass between an enormous feather and your own nose is a memorable Under gag, though rendering optical zoom cleanly at cat height risks blowing the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A sorting seesaw fits Depot and is cheap to prototype, but tipping the cat under a printer just to decorate a cushion muddles cause-and-effect and leaves both branches too similar."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Headbutting a hanging coat into an empty-sleeve hug is cozy cat behavior, but procedural cloth rarely reads as a warm hug at 60 fps and gentle-versus-hard nudges lack distinct payoff."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Balancing on a drifting giant stapler is simple to prototype, but slow tilting versus behind-you nodding offers weak contrast and poor readability from cat height."
+    }
+  ]
+}

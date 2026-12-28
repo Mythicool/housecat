@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:00:19.363Z",
+  "digest": "d246b16e4fe74fead5604771a8d04e27b91503f90534d52c47b5eabd0f08b743",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Two reversible push-pull accordion gags deliver unforgettable cloud slapstick at cat height with cheap procedural art, though the two landing zones must read clearly without text and avoid keyhole snags."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Literal machine comedy turns burrowing into a cozy parcel or scattering into tiny single-peanut boxes right at paw level, but peanut count must stay tightly capped so scattering stays readable and cheap at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Relatable suitcase loafing yields two crisp, cat-height packing layouts in a dirt-cheap procedural prototype, though it risks feeling static unless Robin's hesitant packing beats sell the comedy."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Spoofing a photo eye with a CAT label or riding a box peeking out nails Depot's literalism at cat height, though sticking and peeling a label risks fussy verbs and blurs the two choices into one sequence."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting to infect Robin with extra spins versus sitting for a silent salad standoff is cheap and sharply funny, but it relies heavily on counter framing and Robin's hand timing to read cleanly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Punching a healing cat cutout or swatting a wobbling soap belly is dreamy and tactile, but grabbing the ring while drifting through it feels awkward and the deformable film shader is pricey at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting a sorting paddle into eager flourishes or sitting to queue parcels is cheap and clear at cat height, yet the LEFT label barely drives a literal joke and the swat-versus-sit loop feels redundant with H3."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Teaching Robin a goofy elbow-opening habit by hanging on the door handle is endearing, but doing nothing is a flat second choice and upper-body door animations read poorly from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Perching on a giant paper windmill to steer a floating feather fits the dreamy scale cheaply, but rotating away feels like a dull miss rather than a funny payoff and the bright-side feather causality is opaque."
+    }
+  ]
+}

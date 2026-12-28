@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:30:04.827Z",
+  "digest": "a70eda8beef746c0950a6a46bf8574ddb26875fbb82f0be53e255655f8bc0843",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Pure jump-based balance turns one cheap procedural domino into a tilting bridge or drifting dot-raft, though the center-versus-edge threshold risks feeling finicky without crisp visual tipping cues."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Iconic ice-swatting physics stages two funny cat-height payoffs as Robin kneels or chases a puddle, but slippery aim control and expressive procedural Robin animation will be tricky to nail cheaply."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Cat-like digging meets literal Depot comedy with boxed-cat versus lonely-peanut payoffs at eye level, but loose peanuts threaten the 60 fps budget and leaving them low needs a clear chute trigger."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Deliberately snagging a giant rubber band to turn an open gap into a springy bridge is a clever twist, but separating clean jumps from paw-catches and tuning curled-spline physics is fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Cheek-rubbing a tag to get gift-wrapped or trick a machine into wrapping an empty tag is cheap and funny, but the FACE OUT logic feels muddled if flipping inward still triggers a wrap."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Tugging an apron tie for a tidy chair bridge or a cozy pocket with ears is a charming household gag, but convincing procedural cloth folding and an enterable pocket are costly to fake at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Grabbing a giant paper pinwheel fits The Under and prototypes cheaply, but riding up versus dropping early plays like routine platformer timing while the expressive blade wobble happens behind the cat."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Swatting a pull cord to earn blinking truck headlights at your silhouette is an atmospheric cheap win, but obeying OPEN and HOLD literally feels like a plain switch with a flat empty-truck payoff."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Hanging on a door handle is recognizable cat mischief, but dropping early reads like a botched jump flirting with a pinched tail while high handles and distant laundry hurt cat-height readability."
+    }
+  ]
+}

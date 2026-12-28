@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's New Assistant",
+    "pitch": "You swat a spoon in the dish rack, making it clatter. Robin starts handing you spoons to inspect, and soon the rack is conspicuously empty. Leave the spoon alone and Robin finishes drying up, keeping the inspection department closed."
+  },
+  {
+    "id": "H2",
+    "title": "The Board That Calls Robin",
+    "pitch": "You jump on the squeaky floorboard and Robin appears with a toy. Repeat it, and Robin begins checking the empty board whenever it squeaks. Step over it instead and Robin stays on the sofa, leaving the toy beside you."
+  },
+  {
+    "id": "H3",
+    "title": "The Peculiar Teaball",
+    "pitch": "You bat a closed mesh tea infuser across the kitchen floor, making its chain follow like an obedient tail. Catch the chain under your paw and the infuser swings back to bump your nose; let it go and it rolls under Robin's chair."
+  },
+  {
+    "id": "U1",
+    "title": "Excavation by Tailwind",
+    "pitch": "You dig beside a toy sailboat buried in a mound of oversized mittens. Free its stern first and it drifts backward, trailing mittens like a fuzzy wedding train. Free its bow instead and it floats forward, leaving the mittens piled behind."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Long Blink",
+    "pitch": "You jump onto one end of a giant telescoping spyglass, compressing it until its eyepiece pops a lost marble into view. Land on the other end and it extends, hiding the marble while revealing a tiny paper crown inside."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Shoe Tree",
+    "pitch": "You grab the spring of a giant wooden shoe tree and drift upward with it, pulling its two ends apart. Release it near a floating boot and the ends snap together inside, making the boot stand upright; release elsewhere and it claps shut empty."
+  },
+  {
+    "id": "D1",
+    "title": "Standard Cat Weight",
+    "pitch": "You loaf on the weighbridge until its display labels you STANDARD PARCEL. The nearby scale copies your pose, folding its platform into a flat square. Jump off before the reading settles and it labels you WEIGHT PENDING, leaving the platform raised."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow Takes a Hint",
+    "pitch": "You swat a swiveling direction arrow toward the break room. The conveyor follows its label and delivers your empty bed to the snack shelf. Point the arrow toward dispatch instead and the belt sends the bed back to its usual corner."
+  },
+  {
+    "id": "D3",
+    "title": "The Overeager Label Peeler",
+    "pitch": "You rub against a label peeler, which interprets your loose fur as a sticker and gently lifts it onto a passing parcel. Meow beside the machine afterward and it offers you another parcel; walk away and it sticks the next label on normally."
+  }
+]

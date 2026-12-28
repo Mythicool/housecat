@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Crumb Curator",
+    "pitch": "You follow a crumb trail across the kitchen and swat the last crumb beneath Robin's chair. Robin searches the floor while you sit on the evidence. Leave it in view instead, and Robin sweeps the whole trail away."
+  },
+  {
+    "id": "H2",
+    "title": "Corduroy Cat",
+    "pitch": "You hook a paw around a slack lamp cord and tug gently, making the dangling switch bob above your head. Robin catches the switch and sets it safely aside; ignore the cord, and its little shadow keeps dancing within reach."
+  },
+  {
+    "id": "H3",
+    "title": "The Empty Napkin",
+    "pitch": "You circle a cloth napkin on the table, then settle squarely on it. Robin lifts one corner to set a plate down, and you rise with it like a tiny tent. Choose the bare tabletop instead, and Robin folds the napkin around the plate."
+  },
+  {
+    "id": "U1",
+    "title": "The Missing Middle",
+    "pitch": "You leap onto a giant jigsaw piece and swat its projecting tab. The piece slowly flips, revealing a painted eye that appears to stare at you. Land near its center instead, and it drifts face up like a very peculiar island."
+  },
+  {
+    "id": "U2",
+    "title": "A Top Above You",
+    "pitch": "You jump against the side of a giant wooden top floating point first above the floor. Push its rim and it spins slowly around you like a striped ceiling; push its tip and it tumbles away, leaving you gently rotating alone."
+  },
+  {
+    "id": "U3",
+    "title": "The Grand Toothbrush",
+    "pitch": "You grab a bristle on a giant drifting toothbrush and let go as it bends. It springs straight and sends you sailing through a soft arch of bristles; release it sooner, and you drift backward into the enormous handle's thumb dent."
+  },
+  {
+    "id": "D1",
+    "title": "Loading Bay Etiquette",
+    "pitch": "You step onto the automatic loading door's pressure mat beneath a label reading HOLD OPEN. The door rises and patiently frames your loaf for the empty night. Step off the mat instead, and it closes around your reflection in its shiny panel."
+  },
+  {
+    "id": "D2",
+    "title": "A Thorough Inspection",
+    "pitch": "You swat a parcel marked INSPECT beneath the inspection lamp, nudging its label into view. The lamp swivels to examine you, illuminating every whisker; leave the label covered, and the lamp examines the parcel's blank side with equal seriousness."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Paws",
+    "pitch": "You jump onto a low wrapping turntable beside a parcel labeled WRAP. It slowly circles, winding a loose paper band around your middle like a sash. Push the parcel off the turntable first, and the machine wraps its own empty platform."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:00:59.416Z",
+  "digest": "0d1fc47362bbfeea394b9b07fc8cab3f9a301194f6a3c73d2d9152ccc2830e9f",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Tipping a floating pillow into a live tunnel for a giant train is a joyful, cheap spatial toy at cat height, though tuning tilt physics and clearance so the train never clips or traps you is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting or squeezing through floor-level strips turns Depot label logic into a crisp, cheap toy, though the choice risks feeling one-note unless one versus two doors meaningfully changes the room ahead."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Timing your release on a bouncing giant stamp to choose between a tiny star and four accidental paw-commas is hilarious and cheap to build, though giant floor prints risk foreshortening poorly at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing between a proud fluff-halo CLEAN inspection and crouching into a gentle FRAGILE roll fits Depot comedy well, though faking the fur halo cheaply at 60 fps without making the roll feel clunky is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Holding a sunbeam for a royal blanket frame or luring Robin into an increasingly lopsided bundle is peak cat mischief, though procedural human cloth-folding at 60 fps and top-down portrait framing are major risks."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting a swinging tag to paw-sign parcels is cheap and charming, though letting it swing away feels more like a missed swat than a real choice and small box stamps risk poor readability at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Poking a paw through a wardrobe gap for Robin's sleeve wiggle feels warmly domestic, though staying hidden is passive waiting and procedural hanging sleeves risk stiff motion or poor cat-height staging."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Curling on a giant floating umbrella handle or dropping into a rain of loose buttons offers dreamy visuals, though it plays like a one-off vignette and inverting under a canopy risks camera disorientation."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Riding inside Robin's slipper across the rug is cute and cheap at floor height, though staying curled is passive and hopping out to watch an empty slipper curve neatly toward the wall feels slight and unclear."
+    }
+  ]
+}

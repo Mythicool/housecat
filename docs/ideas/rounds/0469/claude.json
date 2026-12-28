@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:12:05.696Z",
+  "digest": "8f32b02ec5b9f99cc5331ebafd21a2797a358cb714f55cbbf6704b084396203a",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A giant paw shadow on the wall is instantly readable and cheap with one light and a projected silhouette. Risk: Robin's reaction must clearly differ between the paw and the ears, or the choice feels cosmetic."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Loafing in a suitcase is iconic cat mischief, and a lid hat versus a stubborn silhouette is a choice worth trying twice. Risk: Robin's pack-around animation could be the costliest part of the prototype."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Ticket length tied to how long you stay is a clear, label-true cause and effect that is cheap to build. Risk: low agency, since waiting versus leaving may feel like a timer rather than a playful choice."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "An accordion that lifts and puffs the cat pairs motion with procedural sound in a memorable dream image. Risk: bellows physics needs tuning, and the two outcomes may read as similar floating."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A machine that sorts the cat like a parcel shows the Depot's label logic with clear, varied results. Risk: the cat is a passenger in both branches, so the swat may feel weaker than the machine's response."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Choosing between taping yourself and taping the box is funny and readable at cat height. Risk: tape on fur feels slightly uncomfortable, and the crooked-seal payoff is small compared with the setup."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A glittery tail parade and Robin's dangle game are charming, with a solid branch between them. Risk: tinsel is a real ingestion hazard for cats, which clashes with no-harm, and strand physics costs frame time."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Rolling a moon-like marble underfoot is a lovely dream image. Risk: upside-down orientation and the cushion drift are hard to read and need camera work, so it needs a clearer cause and effect."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Orbiting a coil as a bead is distinctive, and timed release is a simple input. Risk: an open safety pin implies sharpness near the cat, and inside versus outside the loop is abstract at cat height."
+    }
+  ]
+}

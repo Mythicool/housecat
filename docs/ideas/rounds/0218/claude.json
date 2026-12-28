@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:22:22.252Z",
+  "digest": "8216b47528b6dc097f4fb867352b30c32007d8058e440a09bfb06fc82095f15b",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A tail sticking out as a teacup handle is a delightful image, and a rigid rotation is cheap to build. Risk: when the cup covers the cat, the camera and the cat's silhouette must stay readable."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Label choice gives two distinct results, and a box that follows you is a lasting, playful result. Risk: a press closing over the cat can look like harm, and box pathing costs frame time."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Aiming the fan gives one result for the cat and one for Robin, and both read well. Risk: fur gathering into socks strains household believability, and fur and hair effects can be costly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Covering a label to change what a machine does fits The Depot best. Risk: upright versus on-side is a subtle difference inside a spiral, so the result may not read clearly."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Arranging slippers is believable cat mischief with a funny clap payoff. Risk: a slipper scooting away on its own breaks realism, and the payoff depends on timing Robin's step."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A potato-shaped shadow under giant spectacles is an inventive dream joke. Risk: shadow distortion is hard to see at cat height, and lens refraction is costly to fake well."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Reading the ribbon's twist teaches a neat cue. Risk: a bow and a sash feel almost the same, and ribbon cloth simulation is costly for a 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The clatter of spoons gives a strong sound payoff. Risk: the middle drop makes nothing happen, so the choice has only one real outcome."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The IN and OUT labels fit The Depot, and the reveals are charming. Risk: the choice only sends the cat to a place to look at, with no lasting result to try twice."
+    }
+  ]
+}

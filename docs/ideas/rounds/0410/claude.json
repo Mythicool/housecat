@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:17:32.126Z",
+  "digest": "c1aea2fb7229769cb3e4a860c347af49230188194e242e5fe3abe850cf964174",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Restraint versus mischief is a clean, believable choice, and the flag and warm spot read well at cat height. Risk: Robin rebuilding the flag every time can feel like a chore, not a reaction."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "The cat chooses its own entrance, and the label-obeying machines build it. The arch versus the cramped doorway is a funny, visible payoff. Risk: carton stacking can cost extra physics work and stall at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The snug hiding spot under a shirt is a strong reward for leaving the bag alone. Risk: Robin applauding every time the cat sits stretches believability and can get repetitive fast."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Aiming a giant shadow to dress lost things is dreamlike and distinct, and it invites a second try. Risk: shadow projection must stay cheap and readable from low, close camera angles."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A machine that copies the cat's motion fits the Depot well, and the flapping wrap is a fun payoff. Risk: crouching versus hopping off may not read as a deliberate choice without a clear tell."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Escalating pancake flips are a funny build, and the tiptoe breakfast is a warm alternative. Risk: an imaginary pancake triggered by a doorstop twang breaks household believability."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting a chalk drawing into motion is cheap and charming. Risk: the two outcomes are near-identical drifts with little lasting consequence, so few players will try it twice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Teaching the sorter to pause for a meow fits the label rule nicely. Risk: an echoed sound and a paused belt give weak visual feedback, and the drooping horn is a thin reward."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Carrying a tooth to set a zipper's grin or frown is a neat image. Risk: the choice changes only the mood of one object, and the carrying adds handling with little payoff."
+    }
+  ]
+}

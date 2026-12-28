@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:31:49.871Z",
+  "digest": "b2efd4fb16835ed236e13076a1e40677dfc81f359f308f7911bc5ff431d6f7b2",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "One clean magnetic toy yields two delightful cat-height payoffs (a spoon-scoop orbit or bottle-cap ruff), with the main risk being snagging or jittery pull physics at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Riding a cardboard tray to either divert through packing paper or loaf into a parcel queue nails Depot comedy cheaply, though conveyor timing must let you grab the label without feeling rushed."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a doorstop for Robin's hallway imitation versus loafing for a suspicious bow is peak baseboard comedy, but selling Robin's vocal gag and bow cleanly with procedural art and audio is risky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Flipping a hanging apron pocket for a lost spoon or hiding inside for a nose-poke apology offers sweet cat-height contrast, though procedural cloth folding and hand-to-nose layering can easily clip."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Riding a labeled dock leveler to make a pallet jack bow or stand upright is cheap, readable physical comedy, but moving a RAISE label onto a LOWER side muddies the rule and risks below-platform sightlines."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tipping a giant music box lid for glowing dust shadows or huge ear silhouettes fits The Under's mood, but both choices deliver similar visual tableaus and cheap 60 fps mirror-and-dust rendering is hard to sell."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Rubbing to transfer a sticky HOLD label onto a barcode roller is a clever cat verb, yet both payoffs rely on a curved striped reflection that is costly and visually noisy to read procedurally at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Uncovering a sun-faded paw print is a cute mystery hook, but leaving the pot unmoved breaks how Robin spots the print while sweeping, and staging a readable floor-to-sill foot comparison is awkward at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Bending a giant drifting feather to reveal a hidden paper fish has gentle charm, but swatting it away hides the best surprise for a subtle whisker-tickle payoff that is hard to read in procedural art."
+    }
+  ]
+}

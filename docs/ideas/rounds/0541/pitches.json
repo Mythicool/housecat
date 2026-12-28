@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan Club",
+    "pitch": "You swat the desk fan's oscillation button while Robin sorts papers. Let it turn and a sticky note lands on Robin's forehead; stop it facing the desk and the note flutters onto your nose instead."
+  },
+  {
+    "id": "H2",
+    "title": "A Porthole for Robin",
+    "pitch": "You rub your cheek against the frosted window, clearing a small circle in the condensation. Rub low and Robin crouches to peek through beside you; rub higher from the sill and Robin stands on tiptoe."
+  },
+  {
+    "id": "H3",
+    "title": "The Reluctant Doorstop",
+    "pitch": "You grab a rubber doorstop and pull it from beneath the bedroom door. Tug it toward you and the door swings shut on Robin's slippers; shove it farther under and Robin squeezes sideways through the narrow opening."
+  },
+  {
+    "id": "U1",
+    "title": "Two Lenses, One Launch",
+    "pitch": "You jump onto an enormous pair of floating spectacles and push off either lens. One lens springs you through a giant keyhole; the other sends you drifting into a lampshade, which settles over you like a hat."
+  },
+  {
+    "id": "U2",
+    "title": "The Eraser Taxi",
+    "pitch": "You climb onto a giant rubber eraser and kick against a floating pencil to launch it. Push from the flat end and you glide neatly between two books; push from a corner and the eraser spins, leaving you facing backward."
+  },
+  {
+    "id": "U3",
+    "title": "The Unbuttoned Moon",
+    "pitch": "You grab a loose thread on a giant floating sewing needle and pull yourself aboard. Pull it taut and the needle glides through a spool's hollow center; let go early and you drift past wearing the spool like a barrel."
+  },
+  {
+    "id": "D1",
+    "title": "Ramp Address",
+    "pitch": "You swat one of two destination labels onto a van ramp, and the warehouse treats the ramp as your delivery vehicle. Choose Loading Bay and it tilts you into a waiting van; choose Returns and it slides you back indoors."
+  },
+  {
+    "id": "D2",
+    "title": "The Reel Deal",
+    "pitch": "You jump inside a cord reel and paw either its Express or Hold label. Express makes a machine unwind the reel across the floor with you inside; Hold makes it rewind, bringing you back to the same startled scanner."
+  },
+  {
+    "id": "D3",
+    "title": "The Bin Has Priorities",
+    "pitch": "You drop into an empty sorting bin and swat either label on its rim. Mark it Upright and a machine carries you serenely past; mark it Inverted and the machine tips the bin, depositing you on a cushion of packing paper."
+  }
+]

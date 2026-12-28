@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:19:09.345Z",
+  "digest": "08247ed2253a7eca48e58c538439c4306842d3766659f658363f06bd155eaa59",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Shifting one reel between label zones creates both a cord bridge and a dangling lift, though overhead signage can be hard to read from cat height and cord-walk physics need forgiving tuning."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Scratching off a crate's inspection label flips a prim machine reveal into stealth box mischief on dirt-cheap hinged geometry, but staying shut inside risks camera occlusion or a dead-end gag."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Two cheap rigid shapes deliver both a braced pencil ramp and a hilarious tipping pink horizon, though wedging floating props can feel finicky and the cat needs steady footing as the eraser rotates."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Jumping on a HOLD stamp to authorize a machine-tucked blanket nap is peak Depot comedy, yet swatting the stamp away feels like skipping the gag unless riding past leads to a rival payoff."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Wiping window frost by paw or cheek is tactile, cozy, and cheap via a mask shader, but small-peek versus full-face reveals feel too similar for deep replay and rely heavily on procedural face art."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Pushing through giant whisk wires versus curling up as a stubborn ingredient is a charming dream contrast, but springy curved-wire collisions and foreground bar clutter risk awkward 60 fps feel."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Luring Robin with a rattled pasta shell inside an egg carton makes great use of procedural sound, yet the multi-step drop-and-shut setup risks feeling fussy while the open branch is a weak rival."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Drifting off as a wriggling silhouette inside a giant pillowcase is pure dream charm, but real-time cloth that also pins into a walkable tunnel is costly at 60 fps and prone to blinding the camera."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tugging a bath mat to reach a sock is a grounded cat idea, but Robin stepping onto the cat clashes with the no-harm rule, reads poorly from ankle height, and needs tricky rug deformation."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:59:35.043Z",
+  "digest": "b632d11e4f2f005cf00fdad2a147bbc0c55d4b7e6b0013faf6557ed9f033968f",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Edge-versus-center jumps turn a giant accordion into a tactile, musical push-pull toy with a nose-height feather, though the dark landing zones need clear reads and soft resets so choices feel intentional."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hold-versus-tap handle leaps prank Robin with crisp acoustic misdirection using cheap rigid props, but keeping both the door and curtain readable from cat height without awkward camera whips is risky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Pinning or releasing a KEEP TOGETHER printer strip delivers instant cat-versus-machine slapstick at eye level, though wrapping a procedural paper belt cleanly without clipping or feeling like a trap is risky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Burrowing or flicking peanuts turns a KEEP DRY chute into a funny literal-minded umbrella gag, but closing it over a burrowed cat risks occluding the view while lush fluttering particles pressure 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting early or pouncing late inside Robin's suitcase lands a hilarious two-beat visual gag, yet cheap procedural cloth folding and draping is hard to sell and high suitcase walls can hide Robin's reaction."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Dragging a pastry brush bristles-down for flour stripes or handle-down for a solemn tap march is charming and cheap, but picking which end of a tiny prop to grab feels fiddly and Robin lacks a payoff reaction."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Timing a swat on a GENTLE TURN sorting paddle is dirt cheap and readable at cat height, yet pivoting a plain carton to face you risks reading too dry to invite a second try without extra box personality."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Timing a release off a giant paper windmill for clock-hand or paper-hat shadows is poetic, but cast-shadow punchlines foreshorten badly from cat height and demand awkward camera tilts or pricey crisp shadows."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Varying leap speed through a giant bubble wand has dreamy appeal, yet face warping and rear tail reflections read poorly from behind the cat while procedural refraction shaders strain a cheap 60 fps prototype."
+    }
+  ]
+}

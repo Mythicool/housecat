@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:39:28.440Z",
+  "digest": "7be9175b6659a90d2718c5c3e703f6ac01822611a0cab517d942793d07e3c705",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Halting a literal-minded machine or riding its folding roof delivers a cheap, hilarious Depot choice, though the descending tray risks reading as danger and deterring players from waiting."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Baiting Robin with a twitching curtain or hiding badly with paws poking out nails cat-height household comedy, though faking convincing cloth motion and Robin's searching gaze cheaply at 60 fps is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Steering a giant floating jigsaw piece into the wrong painting yields two charming surreal sight gags cheaply, though framing the full picture joke from cat height without losing scale is a real camera risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pulling a giant zipper to unleash floating socks, or letting one get neatly zipped inside, fits the dream-sofa tone with great tactile play, though letting go risks feeling like an accidental abort."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a slow wobbling top or watching it bow to a giant boot is a cheap, charming low-gravity toy, though wobbling camera motion risks nausea and staying put can feel like a missed jump."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Turning a cat paw into an oversized framed portrait is a cute Depot gag, but left versus right paw yields a near-identical mirrored outcome while floor labels clash with reading a high wall projection."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Hiding the last crumb under Robin's napkin is a recognizable mischief hook, but selling a guilty-face reveal with procedural art is tough and the passive leave-it branch adds little replay appeal."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A tugged mitt landing thumb-up and Robin waving from a chair are cute beats, but the two choices feel disconnected and a high wall hook plus soft-mitt pose strain cat-height framing and procedural animation."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Lighting an UP arrow to tilt a low loading platform is cheap and readable at cat height, but sitting on the opposite end only mirrors the exact same tilt with no contrasting surprise to try twice."
+    }
+  ]
+}

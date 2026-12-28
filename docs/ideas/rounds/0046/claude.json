@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:24:57.219Z",
+  "digest": "6ee6aed347b93848db4140392616f47d2fecc1ae1a11752366dc4bc65df72f57",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Both outcomes are charming: rolling ears or a deadpan face reveal, and Robin's reaction is easy to read. Risk: stable pot-rolling physics and cat steering cost more than they seem."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Best fit for the 'machines obey labels' rule, and the peaked-hat payoff is strong. Risk: a giant stapler near a hidden cat can read as a threat and break the no-harm tone."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Cheap timing toy with a clear wobble-and-sock payoff at cat height. Risk: the 'stillness as invitation' branch is vague and may not read as a consequence."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Distinctive scale-swap gag that fits the giant-lost-things dream. Risk: lens magnification must stay readable from low angles and stay within the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The big-hand slapstick is funny and needs one simple pull input. Risk: the mitt over the head blocks the view, and walking backward needs extra animation and control work."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The puzzled scanner blink at the tail is a readable joke that fits the label theme. Risk: facing direction as the input repeats D1 and feels too subtle as a choice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Calm drifting ride with a cute tail-at-helm moment and cheap movement. Risk: the magnet logic is unclear, and the payoff is mild for a two-button setup."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Simple label-facing ramp that is cheap to build. Risk: low spectacle, and the THIS WAY UP rule is loosely applied, so the result feels arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "The music box gives the dream a strong image. Risk: picking a pad is low agency, and the 'silent curtsy' outcome is unclear and weak next to the ballerina reveal."
+    }
+  ]
+}

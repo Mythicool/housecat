@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:48:31.235Z",
+  "digest": "e6a9fd15343f4b48d2060f4c2ba5b7ec5fe035049fd1cef3e0518f9267998032",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a label to flip a spiral chute between a slow carousel and a curled slide nails Depot logic cheaply, though the rim rule needs clear wordless signposting and gentle spiral camera motion."
+    },
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Reuniting Robin's slippers neatly versus hiding one for a one-footed hop is peak floor-level cat comedy, though waiting for Robin to stand risks sluggish causality and reading confusion below eye level."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Blooming a giant umbrella into a floating tent or tipping it into a handle perch delivers two distinct, cheap spatial toys at cat height, though an enclosing canopy risks blocking the camera."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Turning a giant unspooling ribbon into either a slow return hoist or a floating tunnel is a standout dream toy, though procedural wrapping and navigable curl physics risk tangling or 60 fps spikes."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting a paper butterfly into a fan breeze or pinning it so it springs back feels tactile and cheap to prototype, though Robin's cheek sits above desk-level framing and light wind drift can feel finicky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Loafing on Robin's open book for a chin bookmark versus settling beside it for pets is cozy at cat height, though passive spot-picking limits replay appeal and procedural hand-book contact risks clipping."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a RETURN ramp for a parcel or sneaking into a van with a cat-shaped shelf has quirky Depot charm, though meow-triggered label logic feels arbitrary and the shelf silhouette reads poorly at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tipping giant spectacles to frame a cloud eyebrow or cross-eyed moon is a whimsical visual gag, though standing on the arm prevents seeing the lens punchline cleanly at cat height without zooming out."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Triggering a robotic arm to tuck a paper blanket via a DELIVERED pad is sweet, though distinguishing a firm paw press from stepping across is finicky and the alternate state is only a pause, not a second payoff."
+    }
+  ]
+}

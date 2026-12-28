@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Lamp's Slow Bow",
+    "pitch": "You paw the loose lamp cord toward Robin's chair, and its slack nudges the shade into a gradual bow while Robin reads. Leave the cord alone and the shade stays upright; Robin notices your patient stare and strokes your head."
+  },
+  {
+    "id": "H2",
+    "title": "The Doorstop's Second Opinion",
+    "pitch": "You swat the spring doorstop sideways and watch it wobble long after your paw retreats, making your reflection in a nearby metal bowl dance. Press it gently instead and the bowl keeps a perfectly dignified, loaf-shaped portrait."
+  },
+  {
+    "id": "H3",
+    "title": "A Warmer Welcome",
+    "pitch": "You curl up on Robin's folded cardigan or beside it. If you choose the cardigan, Robin later lifts it to find your impression slowly puffing back into shape; beside it, your warm spot becomes an invitation for Robin's hand."
+  },
+  {
+    "id": "U1",
+    "title": "The Top's Lazy Orbit",
+    "pitch": "You jump onto a giant wooden top and swat its rim, sending it slowly spinning beneath you as you float above the painted rings. Sit on the rim instead and it tilts, offering you a wonderfully crooked view."
+  },
+  {
+    "id": "U2",
+    "title": "The Lid's Long Goodbye",
+    "pitch": "You push the giant music box lid halfway shut, then drift back as it slowly reopens and reveals your reflection wearing a tiny painted crown. Jump onto its edge instead and the lid stays low, hiding your royal portrait."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Large Eraser",
+    "pitch": "You kick off an enormous eraser and float across a pencil line, leaving a clean cat-shaped gap when the eraser drifts after you. Cling to it instead and both of you glide along, rubbing the line into a wobbly road."
+  },
+  {
+    "id": "D1",
+    "title": "Under the Inspector's Gaze",
+    "pitch": "You bat the inspection lamp toward a parcel marked KEEP UPRIGHT, and the conveyor rotates the box until its arrow points up. Aim the beam at yourself instead, and a machine gently straightens your crooked sitting posture."
+  },
+  {
+    "id": "D2",
+    "title": "Dockside Detour",
+    "pitch": "You jump onto a parcel marked HIGH or one marked LOW beside the dock leveler. The machine raises or lowers its platform to match your chosen label, delivering you either to a lofty stack of empty boxes or a floor-level nest."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Label Roller",
+    "pitch": "You loaf beneath the label roller or swat its dangling blank strip. Loafing earns you a SLEEPING label, and the conveyor carries you slowly to a padded shelf; swatting earns ACTIVE, and a brush gives your back one brisk sweep."
+  }
+]

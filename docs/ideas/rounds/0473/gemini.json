@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:20:36.193Z",
+  "digest": "d432b95434f807fd04653eb88064ca6d42ca973e53c07a5c550685724110241e",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Expressive label comedy—a giant whisker-mustache shadow or politely bowing shade—fits Depot cheaply, though keeping the mustache readable at 60 fps needs stylized lighting."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Both timing outcomes on a fluttering coupon—stuck to your nose or pinned neatly underpaw—deliver charming tabletop comedy, though tuning the fall window so neither feels accidental is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Timing a spring doorstop's twang to trigger Robin's double-take is iconic, cheap-to-build mischief, though swatting early risks feeling like a mistimed miss rather than a rewarding second choice."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "One-tap slow spins past your floating shadow versus a two-tap sideways tip give a cheap, dreamy sense of scale, though spinning and tilting the floor can disorient a cat-height camera."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Choosing bowl or handle on a giant floating ladle creates crisp seesaw comedy with dust rings or a looming face, though steering a mid-air leap onto narrow zones and framing the face cleanly is finicky."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Using RAISE and LOWER parcels to shift between window height and peeking ears plays nicely with cat scale, though it risks feeling like a plain elevator switch without rich views at both stops."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Loafing on a giant music-box lid to hide or reveal a dancer is wonderfully poetic, though hinge-versus-edge lever physics feel backward and an upside-down painted figure is hard to read procedurally."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Draping a lamp cord like a velvet rope over Robin's slippers is a cute cat-height gag, though leaving it alone is a passive non-choice, Robin lacks a reaction, and believable cord physics are fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Swatting passing labels on a packing turntable fits Depot's dry humor cheaply, though spinning to face a blank wall and returning to an empty hall feels like an inert reset rather than a joke worth repeating."
+    }
+  ]
+}

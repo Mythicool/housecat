@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:41:46.617Z",
+  "digest": "3d683e9933743aac5cda0cd6e9af0c785179ab11cafccb0335f1830ea6fdc053",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A bag that follows like a cape and a sneaky carry ride give two funny outcomes you would try twice. Risk: Robin lifting a cat-filled bag needs believable carry animation."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Very believable mischief with a clear choice between a tissue avalanche and a chasing empty box. Risk: the spilling tissue chain must look soft without costly cloth physics."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Meowing to trigger a machine that delivers you peeking over the rim fits the label theme well. Risk: the hide branch with an empty box feels flat next to the ride."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Being inside a giant maraca suits procedural sound, and the bead parade is charming. Risk: the camera inside an enclosed object may hide the result from the player."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A chalk outline that lifts off and drifts is cheap to draw and dreamlike. Risk: neither branch leads anywhere, so the novelty may fade after one try."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Bending a conveyor into a loop around the cat makes the label logic easy to read. Risk: three linked steps make the choice slow, and the straight route is dull."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A shadow climbing a wall like stairs is a lovely image. Risk: it is unclear if the cat can use the shadow, and wall shadows strain the frame budget."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Coaster tricks are plausible and hint at items lost under the sofa. Risk: a small flat disc is hard to read at cat height, and both results are minor."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Obeying TURN TWICE fits the Depot rules. Risk: standing still on a spinning platform is passive, and the two outcomes look almost the same."
+    }
+  ]
+}

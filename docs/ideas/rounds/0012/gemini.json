@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:07:40.416Z",
+  "digest": "d8ebd26a7622f91b93dded5c0562d213ba6c82a9d2f77dccab0a6f67471c38a2",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Tap-vs-hold tape play turns your tail into a moving barcode gag that fits the Depot and prototypes cheaply, though long trailing strips risk clipping and repetitive reader chimes need tight cooldowns."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Bending a giant safety-pin spring for a quick bounce or gentle lift delivers an iconic, cheap-to-prototype Under toy, but differentiating release speeds cleanly without sharp-pin anxiety is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting a lint roller for a dust moustache or sock-stick gag plays cleanly at floor height with low prototype cost, though aiming reliably and making the under-chair return feel physical are tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Reassigning a HOLD label to lower yourself or a cushion nails Depot's systemic premise on a tiny budget, yet readable text at cat height is fragile and the lone cushion payoff feels muted."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Pushing a labeled swing gate from either side for a polite bow or parcel hat is cheap and readable at cat height, but walking through a doorway twice feels mechanically thin without deeper follow-up."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Coaxing a cautious snail from a giant thimble captures Under's dreamy mood cheaply, yet both choices resolve into similar peekaboo beats and sitting inside the rim risks camera occlusion."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Pulling tinsel into a glittery tail for Robin or wearing it as a sash is charming household mischief, but draping flexible garland procedurally at 60 fps is clip-prone and doing nothing is a passive choice."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Threading a giant shoelace into a bow or unthreading floating whiskers is a whimsical physical verb, yet live knot simulation is fragile at 60 fps and shrinking a giant lace into a cat bow breaks scale."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Claiming or sharing Robin's heated cushion feels authentically cat-like, but choosing a nap spot and waiting is too passive with a flat claim payoff and awkward procedural tucking animation."
+    }
+  ]
+}

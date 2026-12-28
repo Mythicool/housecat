@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:03:12.565Z",
+  "digest": "35b867dddd75b52a3251e7a5a3062af4cfec96b4e75b37c7a0f2f5401d55244a",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin's socked feet appearing under the door are perfect cat-height feedback for a sneaky choice; risk: the jump-over branch's 'silent inspection' needs a clear visible payoff, or it feels like nothing happened."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tilting a giant floating cup by choosing a perch, while a marble rolls the other way, is dreamy and readable; risk: the marble physics needs careful tuning so the outcome looks deliberate rather than random."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The wobbling saucer chain is satisfying and believable mischief; risk: the gentler spoon-reflection branch is a weak reward next to the dominoes, so most players will only ever tip the cup."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting an arrow and then riding as cargo shows the Depot's label logic directly and is cheap to build; risk: left versus right is a low-stakes choice, and the 'cargo' joke relies on reading a sign."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The kneaded blanket bunching into trousers is a charming image; risk: believable cloth deformation is expensive at 60 fps, and the dent branch is too subtle to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A huge reflected nose is a strong comic image; risk: the optics of pushing versus pulling the tube are unclear, and live reflection rendering threatens the frame budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Waiting out a countdown for a long draped label rewards patience in a funny way; risk: waiting is a passive choice, and the label length difference may not read well from behind the cat."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "The flag rising behind the cat like a late escort is a sweet beat; risk: bow versus stern is a blind choice with near-identical outcomes, and dust digging may look like busywork."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "The mid-wash reveal is a good gag; risk: OPEN closing the curtain before opening it again contradicts the label, which breaks the 'machines obey labels' rule, and the payoff is a canned animation."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pot Luck for Robin",
+    "pitch": "You swat an empty flowerpot across the floor. Aim it upright and Robin drops a toy inside for you to fish out; tip it sideways and the toy rolls through, leaving Robin peering into an apparently bottomless pot."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe Has Two Cats",
+    "pitch": "You slide the wardrobe door with your paw and choose which end to hide behind. At one end, Robin finds your tail sticking out; at the other, the mirrored door reveals him searching beside a second, equally confused Robin."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock That Travels",
+    "pitch": "You grab a sock from Robin's laundry basket and carry it to the sofa. Drop it on a cushion and Robin folds it neatly; drop it over the arm and he pulls it off to find your paw still inside."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Bend",
+    "pitch": "You push a giant magnetic horseshoe toward a drifting spoon. Catch its bowl and the spoon becomes a curved bridge to a high shelf; catch its handle and the bowl swings around you like an absurdly slow, shiny helmet."
+  },
+  {
+    "id": "U2",
+    "title": "The Train Takes a Breather",
+    "pitch": "You jump onto a giant toy train and swat its coupling. Leave the carriages joined to cross a wide gap together, or uncouple the rear one to float upward in it while the engine chugs away, pulling nothing at all."
+  },
+  {
+    "id": "U3",
+    "title": "A Button with Two Shores",
+    "pitch": "You jump onto a giant coat button floating beside a stack of lost letters. Land near its edge to tip it into a ramp; land in a hole instead and you drift through, emerging beneath it wearing a very large button hat."
+  },
+  {
+    "id": "D1",
+    "title": "Read All About Me",
+    "pitch": "You swat a barcode roller toward one of two parcel labels. Roll over FRAGILE and a machine surrounds you with a puffed cushion; roll over THIS WAY UP and it gently turns your box upright, leaving your ears poking out."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for a Parcel",
+    "pitch": "You push through a plastic strip curtain beneath two labels. Enter under DELIVER and the strips part for a little conveyor ride; enter under HOLD and a clamp gathers the strips around your box like a shiny party skirt."
+  },
+  {
+    "id": "D3",
+    "title": "The Scale of the Matter",
+    "pitch": "You jump onto a parcel scale beside a label marked LIGHT. Stay aboard and a machine sends your box down a tiny slide; hop off before it reads you and the empty box gets a grand ride on a forklift."
+  }
+]

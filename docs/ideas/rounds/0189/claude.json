@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:24:14.150Z",
+  "digest": "1e0e49cab409664aded6d6defe1e8d2f86db7c710e45df204abdb7079477cb7a",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A watered pot with ears is an instant, readable gag, and both choices are cheap physical props. Risk: Robin's discovery timing and reaction must land reliably or the payoff falls flat."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Loafing on a remote is very believable cat mischief with two clear, funny audio outcomes. Risk: the payoff happens on a TV above cat height, so Robin's reaction must carry it."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Eggcup boat versus eggcup helmet is a charming choice and a strong image. Risk: blind paddling may feel like lost control rather than comedy, and floating movement needs tuning."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Sending the train forward or backward makes a clear, playful choice with a big visual payoff. Risk: the spatial logic of emerging through a boot may confuse players at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hiding in shirts with a waving sleeve or a poking tail is a sweet hide-and-seek twist. Risk: the outcome inside a dark wardrobe is hard to read, and the choice feels too subtle."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Sending your abandoned label through alone is a witty use of the label rule. Risk: middle strips versus edge strips is a fiddly choice that players may not notice or understand."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A cat sealed in a padded envelope is a cute, cheap image that fits the Depot. Risk: watching the label go in alone is a passive payoff, and the idea overlaps D1 and D2."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a magnet as a one-key chariot is a fun dream image. Risk: choosing which key sticks is cosmetic, and steering by crouching at the tips may read poorly."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Scanning your own label shows the Depot's label rule clearly. Risk: a paper band and a check mark are abstract, low-delight outcomes that give little reason to try twice."
+    }
+  ]
+}

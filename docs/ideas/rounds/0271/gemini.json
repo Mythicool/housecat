@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:22:17.223Z",
+  "digest": "692cf7cd9affd7ba9006b87b9c874ead946a8472166ad9b0eec987aa11154dd6",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Turning cat orientation into a literal-label gag creates a replayable traversal toy you will test both ways, though backing onto a ramp tail-first can feel awkward unless existing controls make reversing effortless."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Tricking a literal width gauge into hugging you or measuring your floor shadow rewards playful re-testing, though jumping players may miss the shadow gag below unless camera framing keeps floor and ticket legible."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hopping between floating spectacle lenses to tilt-magnify or shrink a lost glove delivers a tactile dream toy, but standing atop the glass risks hiding the glove underfoot and needs a cheap fake refraction at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Clearing frost with a nose boop to spot Robin or a cheek rub for a streaked mask is tactile and cheap to prototype, though making your own ears read as a wobbly portrait from cat height is visually ambiguous."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Sharing one desk-fan breeze to swat a ribbon at Robin or chase your own fluttering tail nails household mischief, but playable tail-chasing risks feeling canned and Robin's cheek may sit above cat-height framing."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant music-box hinge open to reveal a dancing mouse is atmospheric and audio-rich, yet shutting it for a lid reflection is a passive payoff that can strain a tight 60 fps procedural budget."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Loafing to earn a whisker-symmetry printout is a cute Depot gag, but spinning the reel lacks an engaging payoff, the fixed camera swiveling muddies the literal-label rule, and the receipt overlaps D3."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Turning a drifting giant eraser to reveal a drawn fish fits the Under mood cheaply, yet nudging it into graphite smudges feels like a thin, lopsided second choice with hard-to-aim tumbling physics."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Wearing a homemade pastry ring is a quirky visual gag, yet soft-body cloth folding and rolling around a loafing cat is janky in procedural art and the contrived prop undermines believable household mischief."
+    }
+  ]
+}

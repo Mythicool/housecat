@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:11:59.000Z",
+  "digest": "970fd9a845852354044512bc54294659725bb6129bbec433b6309fbe58f8557c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hiding in crumpled paper is pure cat, and the machine kindly turning it into a nest is a lovely payoff. Risk: the flattening roller near the cat could read as danger."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A trail versus a ring is instantly readable, believable and cozy, and you would try both. Risk: the footprint trail needs a cheap procedural decal and snow that looks right at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Colored cat shadows sliding across glass are the most striking image here and very distinctive. Risk: faking refraction and split shadows within the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A needle that solemnly points after you is charming and fits the dream. Risk: drifting free-fall controls, and both outcomes need to read clearly from below."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The flattened nose kiss on the glass is a strong comic beat with a clear high/low choice. Risk: the reflection costs a lot, and swatting a fly is a familiar idea."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant lever spoon is cheap and readable, and the empty bowl waiting to be fed is funny. Risk: it feels like a plain seesaw and overlaps with U1."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A cat-sized doorway left by a careful restack is a nice reward. Risk: squeezing under a heavy stack feels unsafe, and how a machine reads a cat's label is unclear."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The arm politely holding open a huge door is a good gag. Risk: swatting a scanner is an abstract choice, and both outcomes are just a turn with little cat feeling."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A peeking lettuce leaf is mildly cute. Risk: one press and a long hold give results that look too alike, and the counter is hard to read from cat height."
+    }
+  ]
+}

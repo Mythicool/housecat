@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:26:56.261Z",
+  "digest": "3e9f3cc5e74c8acd9a8cb391d35fb3580f542b0dc419ddb189317d49727c381d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tactile impulse-control timing lets you wait to swat the last crumb into Robin's dustpan or pounce early into a biscuit halo, though Robin's salute risks sitting above cat eye level unless Robin crouches."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Flipping a floor tag from FRONT to BACK so a literal-minded spotlight earnestly tracks your retreating tail is hilarious and cheap to build, though tiny text needs bold icons to read cleanly at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Pawing NEAR or FAR to ride a pallet jack either an inch or on a deadpan scenic loop to the same box is instantly charming, though reaching the handle strains cat height and the detour risks dragging."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Striking a giant top's tip or side to wind a rug or roll it into a drifting cat tunnel offers standout spatial contrast, but deforming a navigable rug cleanly without clipping threatens a cheap 60 fps prototype."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Landing on a giant jigsaw piece's tab or hollow edge cleverly turns your tail or face into part of the picture, yet those visual puns risk falling flat from a low cat-height camera."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Loafing for a gentle lift or swatting a page into a drifting paper taco playfully pairs two cat actions, but the thesaurus theme goes unused and wrapping a page around the cat risks cheap-mesh clipping."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Peekaboo timing behind a houseplant earns cute deadpan reactions from Robin, but both outcomes repeat the same joke of greeting the plant and broad leaves risk blocking your view."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Flipping ARRIVING to DEPARTING cleanly fits label-driven machinery on a tiny budget, yet merely changing door width and speed feels thin for a second try and an overhead label clashes with cat reach."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tugging a cord to spotlight Robin's slippers creates a cozy visual beat, but making 'leave it alone' the alternate branch feels passive and splits cat-height sightlines between overhead shade and floor."
+    }
+  ]
+}

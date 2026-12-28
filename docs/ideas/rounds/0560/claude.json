@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:20:59.275Z",
+  "digest": "8c6949b4f23420533679d16715d34da66bd4a76649f2779afa8eebb7d6f6de65",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Classic tissue tugging pays off with a hidden mouse and two charming Robin reactions. Risk: the towel-folding animation and the laundry scene may cost more than a cheap prototype allows."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A tiny, cheap loop where leaving the mess makes Robin draw back to you, which invites a second try. Risk: a small paper fish may be hard to read at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Knocking a label face down to fool a machine fits the Depot, and the royal-train blanket is a strong payoff. Risk: the clip-to-blanket step may read as the machine grabbing the cat."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Revealing a hidden label that reverses the conveyor is a pure Depot cause-and-effect. Risk: the map corner and the conveyor result may sit too far apart for the player to link them."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swat versus scratch on a chalk door is a clear choice, and the tiny cupboard is a good joke. Risk: both outcomes are one-shot gags with no lasting effect, so replay value is low."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hiding in a grocery bag is believable, and the empty-bag gift is sweet. Risk: Robin's reason for moving the bag is unclear, and broccoli stalks may hide the cat poorly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Scaling a giant shadow cat down to paw size is a distinctive dream image. Risk: tilt control on a floating dial is abstract and needs new input handling."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Working a giant glove from inside its thumb is a fresh idea. Risk: the link from cat position to finger movement is unclear, and the drifting marble feels like a loss."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A cat-shaped carton fold is cute, but the cat being wrapped by a machine reads as danger and conflicts with the no-harm rule. Rethink the setup so the cat never gets wrapped."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:18:55.438Z",
+  "digest": "0af3388196a23d44830c776ca889261df68f68bed36e6f181b3b57556ef56255",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Moving the SING label hijacks Depot logic for a cheap, hilarious audio contrast between a cat hum and a box fanfare, though the scale's detection of a relocated label needs crystal-clear visual telegraphing."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Winding a giant toy mouse to orbit or tipping it into solemn air-paddling delivers sharp physical comedy cheaply at cat height, though overlapping hitboxes on the key and back could trigger the wrong action."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Giant-thimble play contrasts a cozy rolling hideout with a noisy tumbling button-rattle using cheap physics and sound, though rolling inside a hollow cup risks awkward camera framing or clipping."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Tugging a silly paper collar or loafing on a pedal to spill a paper ribbon gives two active, floor-readable Depot gags, though procedural paper folding and piling can get costly or janky at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Redirecting a sunbeam onto Robin's sock or catching Robin leaning in for a mirror kiss feels warmly domestic, though leaving the mirror propped is passive and procedural reflections plus human animation are pricey."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Unearthing a toy sailboat to drift or tipping its stern like a lever fits The Under's lost-object dream, though revealing a hollow at the opposite end without carrying the cat blunts both readability and payoff."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Poking your tail through dish-rack slots or getting tucked under a warm dish towel is endearing domestic texture, though both branches are passive waiting poses and procedural cloth draping is fiddly."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Nudging Robin's book shut to earn a sliding bookmark ribbon is charming mischief, though hiding beneath a small paperback strains realistic cat scale, obscures visibility, and leaves Robin's reaction out."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Freezing a bobbing HOLD weighbridge underfoot is cheap and clean, but jumping over it just to watch it keep rocking feels like a non-interaction whose waving-goodbye nuance is unreadable mid-leap."
+    }
+  ]
+}

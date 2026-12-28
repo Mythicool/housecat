@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:21:15.305Z",
+  "digest": "cb20571e42e203bb7f87b8c4144f19f5922b8155c655d8b80be56325c0a0f7f2",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Landing near handle or tip turns giant bristles into a joyful ramp-or-spring choice with a cat-shaped hollow, though syncing procedural bristle bend with clean collision at 60 fps is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Loafing into a paper tent or riding a shrinking newspaper island nails cat mischief at eye level, though syncing hinged folds with Robin's hands without clipping is the hardest piece to prototype."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Choosing an empty slot for a LOST tag or wedging between boxes to glide forward fuses cat habits with cheap Depot automation, though both outcomes risk feeling like brief gags without a playful follow-up beat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Off-center weight tipping the basket into a peephole hideout versus centered settling for a ride is tactile and funny, though cat-height framing inside the rim risks hiding the ears-poking carry gag."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting RECIPIENT or SENDER to be politely rotated to a mirror or cozy basket delivers crisp deadpan Depot wit, though it risks playing like a one-joke kiosk and needs a cheap fake mirror for 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Trading an impulsive nose-smudge swat for patient watching that earns Robin's tiny crown is charming and cheap to build, though waiting needs clear telegraphing so players do not walk away thinking nothing happens."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting packing paper onto labeled lanes to make a wearable collar or a following parcel fits Depot well, though delivering a procedurally unfolded collar onto the cat cleanly without clipping or teleporting is messy."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tilting a glass prism to paint your fur or oversized shadow is poetic, but swatting either end feels like an arbitrary cosmetic toggle whose cat-height readability and refractive shaders strain a tight 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Walking to either end of a cork raft for a dip or a slide into a loaf is cheap to build, but making the weighted end rise contradicts physics intuition and risks feeling buggy while the mitten payoff stays vague."
+    }
+  ]
+}

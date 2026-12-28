@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Fly-by Smudge",
+    "pitch": "You swat at a fly on the window. Hit the glass and your paw leaves a print that Robin tries to wipe while the fly watches from her sleeve; wait, then pounce at the sleeve, and Robin salutes you with her duster."
+  },
+  {
+    "id": "H2",
+    "title": "The Folding News",
+    "pitch": "You jump onto Robin’s folding newspaper. Land on the open half and it folds around her face like a giant paper beard; land on the raised crease and both halves drop flat, revealing Robin staring solemnly at you."
+  },
+  {
+    "id": "H3",
+    "title": "Sock Puppet Promotion",
+    "pitch": "You grab a loose sock from Robin’s sewing basket and drop it at her feet. She pulls it over her hand and makes it bow; keep hold of it instead, and her reaching hand becomes the puppet’s clumsy dance partner."
+  },
+  {
+    "id": "U1",
+    "title": "Prism Picnic",
+    "pitch": "You jump onto a giant glass prism, choosing the broad, flat face or the narrow, sloping face, both outlined by bright reflections. The flat landing sends rainbow patches across a floating plate; the slope slides you gently through them, painting your fur briefly striped."
+  },
+  {
+    "id": "U2",
+    "title": "Cork and Saucer",
+    "pitch": "You swat a cork raft toward one of two floating saucers. Bump the upright saucer and it spins like a tiny stage beneath you; bump the upside-down one and it traps a bubble that lifts the raft into a slow, ridiculous bow."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Teaspoon Choir",
+    "pitch": "You leap onto a giant hanging teaspoon, choosing its bowl or its handle. The bowl tips and taps a second spoon, setting three swaying like a silent choir; the handle tips the other way, leaving you bobbing alone like its very small conductor."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile Fluff",
+    "pitch": "You burrow under crumpled packing paper beside two labeled parcels. Push it onto the parcel marked FRAGILE and a machine gently tucks the paper around it; push it onto KEEP FLAT and a press smooths the paper into an impressively wide cat silhouette."
+  },
+  {
+    "id": "D2",
+    "title": "Return to Sender, Eventually",
+    "pitch": "You jump onto the lost parcel shelf and nudge a box toward either label. RETURN sends it around a short conveyor loop back beside you; HOLD makes a padded arm place it on a higher shelf, where its dangling tag tickles your ears."
+  },
+  {
+    "id": "D3",
+    "title": "The Measuring Arch",
+    "pitch": "You walk through a measuring arch beneath a label reading TALL or turn it to read SHORT first. TALL makes a machine raise a comically oversized shipping collar around you; SHORT makes it slide a shallow tray under your paws like a royal breakfast."
+  }
+]

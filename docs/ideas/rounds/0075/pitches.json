@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Basket's Secret Hem",
+    "pitch": "You jump into the laundry basket or swat its dangling sock from outside. Inside, your weight tips the basket and sends Robin's neatly folded shirts sliding over your head. Outside, the sock drops alone, leaving you with a floppy sock hat."
+  },
+  {
+    "id": "H2",
+    "title": "Slippers at the Breakfast Bar",
+    "pitch": "You push one slipper under Robin's chair, or grab its lining and drag it into the kitchen. Under the chair, Robin sits down and finds one foot unexpectedly high; in the kitchen, the slipper collects a runaway tea towel like a cape."
+  },
+  {
+    "id": "H3",
+    "title": "The Colander Coronation",
+    "pitch": "You swat a colander resting on the counter's edge, or curl up beside it. A swat sends it spinning onto a dish towel, where it settles upside down like a helmet; if you loaf, Robin uses it to rinse lettuce instead."
+  },
+  {
+    "id": "U1",
+    "title": "Blink Between Floors",
+    "pitch": "You jump onto an old camera's shutter lever or swat it from a floating matchbox. Your weight holds the giant shutter open, revealing a bright room beyond; a swat makes it blink once, briefly framing a drifting rubber duck."
+  },
+  {
+    "id": "U2",
+    "title": "The Ribbon's Two Endings",
+    "pitch": "You grab an unspooling ribbon and drift toward a giant comb, or let go beside a floating boot. Pulled through the comb, the ribbon separates its teeth like a ridiculous fringe; released by the boot, it wraps the toe in a bow."
+  },
+  {
+    "id": "U3",
+    "title": "A Comb for the Moon",
+    "pitch": "You jump onto a giant powder puff or swat it toward an oversized compact mirror. Riding it leaves a cloud that slowly reveals your paw prints; swatting it against the mirror leaves one enormous powdery circle with your silhouette inside."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Cat",
+    "pitch": "You jump onto a hand truck's toe plate beneath a label reading 'KEEP UPRIGHT,' or swat the label loose. The truck raises you solemnly against its frame; without the label, it lowers flat and leaves you sitting on a very small stage."
+  },
+  {
+    "id": "D2",
+    "title": "The Long Way Round",
+    "pitch": "You swat a 'SLOW' label onto a parcel at the spiral chute, or leave it off. The chute eases the labelled parcel down one turn at a time, letting you ride beside it; without the label, it spins past you wearing a loose paper collar."
+  },
+  {
+    "id": "D3",
+    "title": "Hats Sorted Here",
+    "pitch": "You hide beneath a packing funnel labelled 'FILL TO BRIM,' or pull the label away first. With the label attached, a machine drops soft packing paper around you until only your ears show; without it, the empty funnel lands on your head."
+  }
+]

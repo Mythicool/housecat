@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:50:09.638Z",
+  "digest": "61b303770fc5cbe275fa344002327e2bff56321087da49f6caa9c58a01dc5683",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a cat-shaped clean patch or paw-print tracks are funny, readable marks that make both choices worth trying. Risk: painting flour marks must stay cheap and crisp at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a meow earns a cozy cardboard hood, while silence gives a joke where the wheel keeps squeaking under its hood. Risk: players may not see that the QUIET label controls the hood."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a bobbing question-mark handle versus a raincoat tent gives a sharp choice between being seen and hiding. Risk: the Robin timing and the cloth drape must read at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: peeling a label to give a machine new orders fits The Depot well, and a box delivered to your nose is charming. Risk: pulling only sends a box away, which feels like a loss."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: drifting in a snow globe and ending with a chimney hat is a strong dream image. Risk: currents, glass effects and the ribbon preview add cost, and the inside of the globe may be hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: an empty box served by a shelf that obeys its label is a natural cat reward. Risk: both outcomes are things that lower slowly, so the choice feels flat and the two results look similar."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a towel sliding onto the cat's head is a sure laugh. Risk: if you wait, the towel just vanishes, which feels like nothing happened, so few players will try that choice twice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a floating thread mustache is a playful image. Risk: a tilting spool and loose thread are expensive to simulate, and the curl result is weak next to the mustache."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Hook: giant beads that slide slowly in low gravity suit The Under. Risk: squeezed and spread beads look almost the same, and neither result gives the cat a clear reaction or reward."
+    }
+  ]
+}

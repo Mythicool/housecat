@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:22:33.974Z",
+  "digest": "8ad9a7465f308bb657ccacf259b08b64be04b4cac6d530540aad07e5f24a7260",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Two hiding spots give two funny reveals: a sock-wearing ride or a cat guarding a clothespin. Risk: animating Robin lifting and carrying the basket costs more than the rest."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Orbiting a chair leg to tie a giant lopsided bow is a clear and tactile result. Risk: ribbon physics and the bow-forming step may strain the 60 fps budget and read poorly."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The label flip is clever: a FACE IN label makes the shutters turn to watch the cat. Risk: both outcomes are slow and passive, so the second try may feel less fun."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The accordion puff and feather pop give strong procedural sound and a cute reveal. Risk: a puff that only moves a feather is small, so the choice may feel minor."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A glowing silhouette and a shutter collar are distinctive dream images. Risk: blades closing around the tail can read as harm, which breaks the gentle tone."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Showing the cat to the same surprised clock three times is a good comic beat. Risk: the two outcomes are both spinning, and a dizzy blur may be uncomfortable to watch."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A tidy slipper pair earning a stroke is believable and warm. Risk: the result comes after a morning time skip, so the cause and effect are hard to see at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A machine tilting its head at a sideways reflection is charming. Risk: the cat tips the truck by swatting it, not by changing a label, so it misses the Depot's main rule."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Turning the watering can spout is plausible mischief. Risk: the dribble result is unclear, and the nap choice gives only a quiet scratch, so the two outcomes are flat."
+    }
+  ]
+}

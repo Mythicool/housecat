@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:42:54.147Z",
+  "digest": "48920a91b17f526f862ff903182ae52832932aa87e30df3f5642dc6a8ca6d254",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Choosing middle or edge changes where Robin sits, a social payoff you'd retry; risk is making Robin's sit-down pathing read clearly and stay believable, not scripted."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Cross-eyed nose inspection is a strong comic beat with a clear swat-or-wait choice; risk is a tiny fly staying readable at cat height and on a mug without feeling gross."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Snow landing on Robin's shoe or your own paws is a neat mirrored consequence; risk is small particle drifts being hard to read and the payoff feeling slight."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "FLATTEN versus FLUFF gives two cute loaf silhouettes and is cheap to build; risk is that both results look like set dressing rather than a choice with stakes."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Meeting a puzzled cat-shaped parcel on the shelf is a good reveal; risk is that the cat is passive cargo and the FLOOR branch has almost no payoff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tip-versus-middle leverage is readable physics with a big swing; risk is that the reflection outcome feels like a non-result and the dream logic stays thin."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A tail-caught tag and a rolling key give tactile reactions; risk is that the two outcomes are unrelated, so the choice teaches nothing and the portrait joke is unclear."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Prism optics feel distinct and dreamlike; risk is costly refraction rendering on a 60 fps budget, and that inverted or split marbles may confuse more than delight."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Label-driven rotation fits The Depot's rules; risk is a weak payoff, since turning to face a wall or bay barely changes anything and the shadow gag is hard to read."
+    }
+  ]
+}

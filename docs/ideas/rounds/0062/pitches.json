@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Wardrobe Peekaboo",
+    "pitch": "You hide behind the sliding wardrobe door while Robin puts shirts away. If you poke a paw through the gap, Robin wiggles a sleeve back; if you stay hidden, a row of hanging sleeves gradually fills the gap like a fabric audience."
+  },
+  {
+    "id": "H2",
+    "title": "The Warm Spot Negotiations",
+    "pitch": "You loaf in a sun patch while Robin tries to fold a blanket around you. Stay put and the folded blanket slowly frames you like a royal portrait; move into the next patch and Robin follows with an increasingly lopsided bundle."
+  },
+  {
+    "id": "H3",
+    "title": "The Slipper Passenger",
+    "pitch": "You climb into Robin’s empty slipper as it rests beside the sofa. Stay curled inside and Robin gently slides you across the rug like a furry foot; hop out halfway and the abandoned slipper continues alone, turning neatly toward the wall."
+  },
+  {
+    "id": "U1",
+    "title": "One-Cat Train Set",
+    "pitch": "You jump onto a giant toy train circling a floating cushion. Stay aboard and your tail trails behind like a celebratory flag; leap onto the cushion and your landing tips its edge, sending the train through a tunnel made by the rising pillow."
+  },
+  {
+    "id": "U2",
+    "title": "Stamped in Midair",
+    "pitch": "You grab the handle of a bouncing rubber stamp as it rises past a huge sheet of paper. Let go early and it prints a tiny star; hold on until it lands and your dangling paws add four enormous accidental commas."
+  },
+  {
+    "id": "U3",
+    "title": "The Umbrella's New Handle",
+    "pitch": "You hang from the curved handle of a giant floating umbrella. Curl up and its canopy slowly turns you upside down like a dangling ornament; let go and the umbrella drifts upright, leaving you bobbing beneath it in a miniature rain of loose buttons."
+  },
+  {
+    "id": "D1",
+    "title": "Curtain Call for One",
+    "pitch": "You push through a plastic strip curtain toward a label reader. Swat the strips apart and the reader labels you WIDE, opening both doors; squeeze through quietly and it labels you NARROW, leaving one door open for your tail to follow."
+  },
+  {
+    "id": "D2",
+    "title": "The Fluff Inspection",
+    "pitch": "You step beneath an air curtain that checks parcels for loose packing. Stand still and the gust lifts your fur into a magnificent halo, earning a CLEAN label; crouch low and the air rolls you gently onto a mat marked FRAGILE."
+  },
+  {
+    "id": "D3",
+    "title": "Signature Required",
+    "pitch": "You swat a dangling signature tag beside a parcel scanner. Catch it with your paw and the machine prints your paw-shaped signature on a box; let it swing away and the scanner stamps the box UNSIGNED, sending it back for another polite attempt."
+  }
+]

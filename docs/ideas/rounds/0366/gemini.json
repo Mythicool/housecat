@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:47:29.125Z",
+  "digest": "50428b334b8a739929d99ab87f42d56d0b4a93dfe42a2c5b77585b26cf6f6769",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Riding the RETURN pallet jack or exposing its empty parking spot is a cheap, cat-height spatial choice worth trying twice, though the uncovered spot needs a real payoff so staying rivals the ride."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Tugging a dangling label strip to swap a squeaky rubber floor for a soft mat nails Depot rules and cat tactility on a tiny budget, but both surfaces risk feeling like one-off gags without follow-up play."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting giant abacus beads to cluster together or ride solo gives two active choices with cheap 1D physics and clacks, though both outcomes need distinct spatial payoffs to feel more than cosmetic."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Training Robin at countertop height to nudge imaginary toys by the rolling pin is hilarious mischief, but removing the toy lacks payoff and the phantom nudge could look buggy without crisp audio."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Teaching a warehouse scanner to double-bow via a cheap call buzzer gives machines instant charm you will test twice, but leaving it alone is a dead default and high-mounted scanners can vanish above cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Grabbing a giant ticking metronome to slow its sweep across a gap is an evocative, low-cost Under set piece, but letting it pass only taps the far wall and leaves players with no real second choice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Tipping a giant snow globe into a swirl or settling flakes into a cat-shaped heap gives two charming visual gags, but rendering readable glass and morphing snow from the base at 60 fps is costly and fragile."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Training Robin to greet the umbrella stand with a finger tap is a sweet household quirk, but walking away yields nothing and the high tap gesture reads poorly at cat height while overlapping stronger habit gags."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pulling a dangling shoe horn loop so Robin hangs it lower to wobble fits cat curiosity cleanly, but leaving it tucked away offers zero reaction and the relocation feels like an unfinished setup rather than a choice."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Hanging Exhibit",
+    "pitch": "You swat a sock dangling from the drying rack and discover Robin’s missing measuring spoon clipped behind it. Tug the sock free and the spoon swings like a medal; leave it hanging and Robin finds the spoon while you watch."
+  },
+  {
+    "id": "H2",
+    "title": "A Cube With a Passenger",
+    "pitch": "You paw a loose ice cube out of Robin’s tray and discover a mint leaf frozen inside. Bat it across the counter and the leaf spins past your nose; leave it in the tray and watch it slowly emerge."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion Confession",
+    "pitch": "You burrow beneath a sofa cushion and find Robin’s lost hair tie tucked against the seam. Grab it and back out, wearing the cushion like a lopsided shell; leave it there and Robin lifts the cushion to reveal your hiding place."
+  },
+  {
+    "id": "U1",
+    "title": "The Hourglass Has a Basement",
+    "pitch": "You jump through the broken hourglass and land on a floating clump of sand hiding its tiny engraved maker’s mark. Push the clump apart to uncover a stern little face; curl up on it instead and drift past wearing a sandy beard."
+  },
+  {
+    "id": "U2",
+    "title": "A Spot of Trouble",
+    "pitch": "You swat one end of a giant floating domino, sending it slowly tumbling toward a second. Knock them together and their spots briefly line up as a surprised face; push the other end and the spots become an enormous crooked grin."
+  },
+  {
+    "id": "U3",
+    "title": "The Cloud Under the Saucer",
+    "pitch": "You grab the rim of an enormous floating saucer and tip it to investigate the shadow underneath. Lift it gently and a trapped puff of cloud escapes around your ears; flip it over and the puff follows you like a tiny waiter."
+  },
+  {
+    "id": "D1",
+    "title": "Attachment Issues",
+    "pitch": "You swat a suction cup onto a parcel marked KEEP UPRIGHT, and the warehouse hoist obediently lifts the cup and box together. Pull it off first and the hoist lifts only the cup, leaving the box and its very confused label behind."
+  },
+  {
+    "id": "D2",
+    "title": "The Bay Is Watching",
+    "pitch": "You jump beneath the loading bay light and catch your shadow crossing a parcel marked HOLD STILL. Freeze while the light blinks and the conveyor parks you neatly; move before it stops blinking and the belt carries you into a waiting cushion."
+  },
+  {
+    "id": "D3",
+    "title": "Airmail Whiskers",
+    "pitch": "You grab a loose label marked AIRMAIL and stick it to a packing pillow. Leave it there and a machine puffs the pillow into a magnificent throne; pull the label onto yourself and a gentle blower gives you an extravagant windblown hairstyle."
+  }
+]

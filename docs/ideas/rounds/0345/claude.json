@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:01:53.825Z",
+  "digest": "3582b259b5f35b345cece4f0760044058c1223ba3031c605e0a87decc634a442",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hold-and-slide across the floor until whiskers pop up beside Robin's hand is believable, physical and funny at cat height. Risk: cloth simulation cost and keeping the tug-or-hold difference clear."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A laundry basket disguise revealed when Robin lifts it gives a great payoff beat. Risk: eyebrows and wig shapes from procedural cloth may not read clearly, and the gag strains household believability."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Loaf versus jump on a seesaw teabag uses existing actions, reads instantly as weight and is cheap to build. Risk: a teabag is a weak 'giant lost thing', and the balloon rise needs clear dream physics."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Your pose becomes the label and the machine obeys, which is the Depot premise in its purest, cheapest form. Risk: the outcome only mirrors your input, so a second try brings little surprise."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin pausing with one foot raised while a paw peeks out is a strong comic beat. Risk: the left-or-right choice is arbitrary, and the early-find branch is a weak anticlimax."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A folding gate that closes around you until only your tail pokes out is a charming image. Risk: the meow-then-rub chain is indirect, and the CLOSED branch can feel like being trapped."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Ending under a very long bow is a lovely dream image. Risk: circle direction gives no hint of its result, and ribbon physics around a button is costly for 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant shutter framing your face is visually striking. Risk: 'floating backward through an empty camera' is hard to read from cat height, and the swat-strength difference is subtle."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Labels that reverse a spiral chute fit the Depot rules. Risk: the cat stays a bystander, and both branches look almost the same apart from which way the bow faces."
+    }
+  ]
+}

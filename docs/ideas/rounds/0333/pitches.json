@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cube Collector",
+    "pitch": "You swat an ice cube from Robin’s tray into an empty bowl, and Robin fetches another for you to inspect. Leave it on the counter instead, and Robin slides the bowl underneath, looking absurdly proud of catching a puddle."
+  },
+  {
+    "id": "H2",
+    "title": "Handle Training",
+    "pitch": "You jump for the bedroom door handle, and Robin opens the door with a little bow. Meow beside it instead, and Robin bows to the handle first; after a few repetitions, the handle gets the greeting even when you’re nowhere nearby."
+  },
+  {
+    "id": "H3",
+    "title": "The Slipper Appointment",
+    "pitch": "You tuck one paw into Robin’s slipper, and Robin carefully carries you and the slipper to the sofa. Sprawl across both slippers instead, and Robin shuffles around the room in socks, fetching your blanket before attempting to reclaim them."
+  },
+  {
+    "id": "U1",
+    "title": "A Spot of Weather",
+    "pitch": "You swat one end of a giant floating domino, turning its blank face toward a tiny cloud that promptly clears. Push the spotted end instead, and the cloud copies the dots, raining a neat row of oversized droplets."
+  },
+  {
+    "id": "U2",
+    "title": "Windmill Hairdresser",
+    "pitch": "You grab a blade of a giant paper windmill and drift around its hub, winding a floating ribbon into a tight curl. Swat the blade the other way and the ribbon unfurls into a long, ridiculous fringe over the windmill’s face."
+  },
+  {
+    "id": "U3",
+    "title": "The Button’s Two Faces",
+    "pitch": "You land on a giant floating coat button, tipping its two dark holes toward a nearby cushion so it appears to stare. Jump onto its opposite edge instead, and it rolls away slowly, making the cushion look bashfully cross-eyed."
+  },
+  {
+    "id": "D1",
+    "title": "Night Shift Sunrise",
+    "pitch": "You jump beneath the loading bay light’s SLEEP label, and the lamp dims while a shutter closes like an eyelid. Swat its WAKE label instead, and the lamp snaps bright as the shutter flutters through an exaggerated morning stretch."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut School",
+    "pitch": "You bat a packing peanut beneath a chute labeled COPY, and the machine drops another peanut beside it. Hide the first under your paw instead, and the chute keeps dropping peanuts into the same empty spot, building a tiny, lopsided tower."
+  },
+  {
+    "id": "D3",
+    "title": "The Spool Learns Manners",
+    "pitch": "You tug the loose end of a strapping spool labeled BOW, and it curls a strip into a neat bow around an empty box. Loaf on the label instead, and the spool learns to bow toward you whenever you pass."
+  }
+]

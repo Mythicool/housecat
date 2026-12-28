@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:27:27.483Z",
+  "digest": "ec25e59c333ef086f2d77ef7ae985662d401b944644a13d980348ffb2507dd6d",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a cheap friction-zone toy where the glide-versus-dead-stop payoff is funny and easy to read at cat height. Risk: the choice changes little beyond the joke, so it needs a reason to aim the cube."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: one tug gives either a route or a curtain that half-hides you, with Robin's reaction to your tail. Risk: cloth draping and partial-visibility logic can strain the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: labels give clear cause and effect, and riding a handle through a flap is a strong Depot moment. Risk: a press working next to the cat's face may read as danger, which conflicts with the no-harm rule."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the cat-in-a-box instinct is a near-certain delight, and it is cheap to build from simple carton parts. Risk: both outcomes are passive poses, and folding around the cat can read as trapping."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a dreamlike sand bridge, with an absurd beard as the playful alternative. Risk: hoppable sand particles are expensive, and standing on a stream of sand is hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a cheap rigid-body seesaw with a clear choice between its two ends. Risk: the blank-face joke is weak, and a giant domino feels less special than the other Under ideas."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a domestic push puzzle that ends with a ramp or with a face-to-face moment with Robin. Risk: towel deformation is costly, and the push direction does not clearly predict the outcome."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: floating momentum with a slow spoon drifting past is a lovely image. Risk: chained zero-gravity physics is hard to predict at cat height and makes the choice feel random."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a light switch that changes the mood of the bay. Risk: a silhouette shown to an empty yard pays off little, and dynamic lighting with blind animation is costly for a weak choice."
+    }
+  ]
+}

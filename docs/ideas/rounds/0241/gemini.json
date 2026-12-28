@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:07:47.412Z",
+  "digest": "1518f12d49f6e31c53fd4e9fc7c757b12a73d07390bd44c855708bd983ccd901",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Batting COIL or hiding it under a paw turns one cord into a cozy spiral nest or walkable line, though cord routing risks clipping and paw-hiding needs a clear sensor cue."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sitting beside TWIN or pushing it off delivers instant cat-in-box comedy on a cheap procedural scale, though both box outcomes risk feeling like brief one-shot gags without a follow-up toy action."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Leaping through a giant whistle to wear an air bubble or nudging out a bobbing twin creates two tactile dream toys, though tube entry risks camera clipping and bubbles may not read clearly as a twin."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Nudging the colander for a toy mouse or crouching for Robin's reveal nails floor-level comedy cheaply, though the crouch branch risks feeling like idle waiting without a clear timing cue."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting WAIT to freeze a loader mid-wheelie or letting it haul your box away sells Depot's rule cheaply at cat height, though ignoring the label is a passive branch that needs a fast box reset."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tilting giant glasses to magnify your tail or lifting both lenses to frame your face is a cute dream seesaw, though optical lens shaders strain 60 fps budgets and both gags fight cat-height camera framing."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Rubbing frost for Robin's cat face or loafing below the sill for searching hands is sweet peekaboo, though an expressive procedural human face is hard to sell and staying low breaks window framing."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a sticky note off a desk fan onto Robin's forehead is crisp slapstick, though leaving it waving is merely the idle start state rather than a real choice and Robin's forehead sits awkwardly high."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Kicking off or clinging to a floating eraser gives a dreamy movement split, though a tiny pencil smudge reads weakly as you drift away and a cast shadow hat breaks easily with camera angle."
+    }
+  ]
+}

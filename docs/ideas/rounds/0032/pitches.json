@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Wardrobe Witness",
+    "pitch": "You paw the sliding wardrobe door open and discover Robin’s slippers tucked behind it, each wearing a sock like a hat. Push the door shut instead and Robin searches the room while two woolly hats peek out at floor level."
+  },
+  {
+    "id": "H2",
+    "title": "The Warm Spot Test",
+    "pitch": "You stretch across the sun patch on the kitchen floor, and Robin steps around you with an exaggerated tiptoe. Curl up at its edge instead and Robin sits in the remaining light, only to discover your tail across their toes."
+  },
+  {
+    "id": "H3",
+    "title": "The Uninvited Oven Timer",
+    "pitch": "You swat a loose oven timer across the counter, winding it as it rolls. Robin jumps when it rings from inside an empty fruit bowl. Leave it alone and Robin finds it there later, silently wearing a banana peel."
+  },
+  {
+    "id": "U1",
+    "title": "Last Train to Your Whiskers",
+    "pitch": "You jump onto a giant toy train’s roof and your weight tilts its track, sending the train drifting in a slow loop around your own floating tail. Jump inside the carriage instead and the train rolls straight through a dangling paper ticket."
+  },
+  {
+    "id": "U2",
+    "title": "Bounce for the Record",
+    "pitch": "You swat a giant rubber stamp as it floats past, sending it bouncing off a huge notebook and printing a row of crooked stars. Grab its handle instead and you drift together, leaving one enormous star on your own belly."
+  },
+  {
+    "id": "U3",
+    "title": "A Spoonful of Up",
+    "pitch": "You jump into the bowl of a giant spoon and it slowly tips, spilling you onto a floating sugar cube. Land on the handle instead and the spoon flips over, hiding the cube beneath a shiny metal dome."
+  },
+  {
+    "id": "D1",
+    "title": "Curtain Call for Cargo",
+    "pitch": "You push through plastic strips beneath a label reading WIDE LOAD, and the warehouse parts the curtain with a grand mechanical sweep. Slip through beneath the NARROW label instead and a tiny gap opens, leaving your tail briefly combed upright."
+  },
+  {
+    "id": "D2",
+    "title": "The Breeze Has Instructions",
+    "pitch": "You crouch beneath the air curtain’s FLUFF label and a gentle blast turns your fur into a round gray halo. Step beneath SMOOTH instead and the airflow presses every hair flat, leaving only your whiskers defiantly sticking out."
+  },
+  {
+    "id": "D3",
+    "title": "Parcel with a Parasol",
+    "pitch": "You pull a tag marked COVER on a low warehouse hook, and a machine lowers a paper canopy over you as you loaf. Tug the nearby UNCOVER tag instead and it lifts the canopy, revealing you to a startled security camera."
+  }
+]

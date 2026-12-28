@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:59:46.621Z",
+  "digest": "7bc45d14a66205996e2a4857db02fcdf9c3217beae3a2e5276c07f2861cc67d0",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Turning hold length on a giant wind-up key into horizontal ferrying or upward drift makes a cheap, replayable spatial toy, though telegraphing the lift threshold so floating feels deliberate is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Literalizing Round Up and Round Down into a paper ring or folded hat nails Depot comedy with two replayable payoffs, though readable label text at cat height and clean procedural paper folding are real risks."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hiding in Robin's sock drawer pairs iconic cat mischief with two warm, eye-level payoffs, though telegraphing the timing window so loafing feels like an active stealth choice rather than a cutscene is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Riding a giant button into a fabric hollow or spinning it on the rim gives a dreamy, cheap-to-prototype contrast, though avoiding ugly clipping in procedural cloth and making the spin worth repeating are key risks."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tipping a mirror to shine light on Robin cleverly flips the cat-and-light trope cheaply, though Robin's cross-eyed forehead sits above cat height and leaving the mirror alone is a flat passive choice."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Center-versus-edge footing to level rails or tilt a parcel offers clear, cheap Depot physics at cat height, though making a plain box visibly admire you and making the still portrait worth repeating are key risks."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Digging a toy sailboat's bow or stern offers two active, whimsical button-accessory gags, though simulating a diggable button mound at 60 fps and reading tiny monocle or necklace details procedurally are real risks."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting a spoon so Robin conducts its wobble is a charming countertop audio gag, but sitting still just lets Robin put the spoon away normally, leaving the quiet branch feeling like a missed cue."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Meowing to become the sender for a Return to Sender envelope is clever Depot wordplay, but the silent branch's backward-label gag feels arbitrary and is nearly unreadable on a moving envelope at cat height."
+    }
+  ]
+}

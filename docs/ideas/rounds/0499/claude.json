@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:10:42.700Z",
+  "digest": "aa9222a424af68f94440ac67bc7e922bd5e708b386a6ab019f1bd5e2dad68447",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The cat-shaped crease and the ears poking from the lid are instant, believable comedy at cat height. Risk: the closing lid must read as cozy, not trapped, and the crease deformation must stay cheap."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Rising on the bellows and buttons popping out make strong procedural sound and motion with a distinctive dream feel. Risk: keys-open and bellows-close is arbitrary, and the teeth image may read as creepy."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Floating inside painted flowers versus perching as an ornament is gentle, readable and very cheap to build. Risk: both outcomes are pleasant but low in surprise, so the second try may feel flat."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The tinsel collar versus the slipper red carpet gives a cute, festive pair of outcomes. Risk: tinsel cloth simulation strains the 60 fps budget, and near-end versus far-end is hard to aim at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A basket swept over you with only the tail sticking out is a classic laugh. Risk: LEFT and RIGHT labels waste the Depot's label wit, and a machine sweeping the cat can look rough."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A mirror solemnly inspecting your tail is funny and cheap to build. Risk: facing a direction is weak agency, and real reflections cost render time, so they must be faked."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The paw cradle is charming, but rolling the umbrella into Robin's ankle implies a trip. Risk: that outcome reads as near-harm, and the handle-versus-tip choice is hard to show."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A paper belt is a mild visual gag. Risk: RELEASE needs a loop that already exists, which confuses the choice, and wrapping a cat in tape feels harm-adjacent."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "The racing reflection is a nice shimmer. Risk: an open safety pin is a sharp hazard beside a cat, the spin-versus-swing results are hard to read, and the kick input is fiddly."
+    }
+  ]
+}

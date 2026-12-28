@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Flour Mustache",
+    "pitch": "You swat a rolling pin across Robin's floured counter, choosing the clear end or the floury end. One leaves a neat white stripe on your nose; the other rolls into a dishcloth and wraps itself like a pastry."
+  },
+  {
+    "id": "H2",
+    "title": "Retraction Etiquette",
+    "pitch": "You grab the loose end of Robin's tape measure and tug it toward the table leg or let it slide back. Around the leg, the yellow strip gives the furniture a ridiculous belt; released, it snaps home with a tiny bow."
+  },
+  {
+    "id": "H3",
+    "title": "The Brush Appointment",
+    "pitch": "You rub your cheek against Robin's hairbrush, choosing the bristles or the smooth handle. The bristles leave your cheek fur sticking straight out; the handle rolls away and makes Robin chase it under the dresser on hands and knees."
+  },
+  {
+    "id": "U1",
+    "title": "A Forecast You Can Land On",
+    "pitch": "You jump onto one of two oversized snowflakes drifting inside a giant snow globe. One glows blue and lands you on a snowbank; the orange one carries you to the roof, where a miniature chimney gives your tail a powdered wig."
+  },
+  {
+    "id": "U2",
+    "title": "The Beam Has Edges",
+    "pitch": "You swat the switch of a giant flat flashlight, then jump into its sideways beam or stay in darkness. The beam lifts you past a towering boot, making its laces float like whiskers; in darkness, they droop over its toe."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Eraser Crumb",
+    "pitch": "You push off a giant eraser and grab either a drifting crumb or its paper sleeve. The crumb slowly breaks into a fluffy trail behind you; the sleeve slides over your head, leaving two astonished ears poking out."
+  },
+  {
+    "id": "D1",
+    "title": "Jack of Two Labels",
+    "pitch": "You jump onto a pallet jack beside two floor labels, choosing FRAGILE or OVERSIZED. The jack reads your landing and carries you accordingly: FRAGILE surrounds you with foam corners, while OVERSIZED delivers an enormous empty pallet with you perched on one edge."
+  },
+  {
+    "id": "D2",
+    "title": "Return to Sender's Lap",
+    "pitch": "You hop onto the returns counter and paw either HOME or UNKNOWN on a loose parcel label. The counter slides you toward the waiting night clerk for a lap delivery, or parks you beneath a comically tall stack of question marks."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushioning Department",
+    "pitch": "You crouch beside a packing peanut dispenser and swat its MORE or LESS label. MORE buries your paws in a soft mound until only your ears show; LESS produces one lonely peanut, which the machine carefully tucks against your side."
+  }
+]

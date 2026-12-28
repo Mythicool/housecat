@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:14:31.281Z",
+  "digest": "dfdfee9c81e0eb2ccbc4df76284cec7dfea87bae4ca060e7ebb3a3ea2d63bf93",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Claiming Robin's chair versus hiding under the towel are two warm, readable payoffs. Risk: the towel ramp needs cloth that holds a cat's weight, and Robin sitting near a hidden cat needs careful staging."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The literal FEATHERS label and the drooping flag show the Depot rule in one funny beat. Risk: the label must be legible at cat height, and loafing alone may feel too passive."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Making noise versus sneaking is a believable cat choice and cheap to build. Risk: the quiet branch gives little action, so Robin's search for the cat must carry the joke."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "RETURN TO SENDER taken literally is clever, and the scarf on the lamp is a charming detail. Risk: pulling the strip and then boarding is a two-step action that players may not discover."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The wobbly crown is an instant photo moment, and the ambush branch is a good contrast. Risk: rigging the carrier on the cat is fiddly, and toy-rolling play is not distinctive."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Parcels that swivel a moment too late are a cute visual gag. Risk: both branches are conveyor rides, and parcels that watch the cat drift away from the rule that machines obey labels."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The coat with one lopsided button eye is a memorable dream image. Risk: turning cloth inside out is costly within 60 fps, and the cause and effect is hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Digging out a boat is satisfying, and its rising sail suits the dream. Risk: the bow and stern choices feel alike, and sand particles strain the performance budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Extending a giant spyglass into steps is a neat idea. Risk: pulling the tubes does not map clearly onto existing cat actions, and the cap outcome is a weak reward."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:23:40.445Z",
+  "digest": "03b6ff7ddc0ff3ac55a6c0bce12404c62c880ce079ee0d597a48296afab580e5",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "One springy giant safety pin turns landing position into two tactile, hilarious physics toys at tiny prototype cost, though the slow hinge-side lift risks feeling like an accidental overshoot."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Bat-or-nudge surface physics turn a ticking timer into peak cat mischief with clear audio cues at cheap build cost, though Robin needs visibly distinct ankle-level reactions for both spots."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Shaping a sparkling garland into a path or a smug Robin-detouring loop nails cat-in-a-circle charm, though rope drag physics can snag and the taut path needs a clearer systemic payoff."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Flipping a giant floating postcard between a shelf bridge and an upside-down seaside is visually arresting and cheap to build, though the flip risks being one-off scenery without interactive payoff."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing under a literal-minded WAKE GENTLY scanner creates an adorable, cheap grooming contraption, though stepping off early is a one-joke idle gag rather than a rewarding alternate branch."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Tipping a giant thimble into a tunnel or perching on its dimpled crown nails Under scale, though the crown feels passive next to progressing and tight hollow interiors risk cramped cat-height camera clips."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a cushion via an IN/OUT swing gate is readable and cheap to prototype, though pushing OUT only reverses to the start, making it a mundane conveyor toggle rather than a surprising choice."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Rolling a lint roller into a giant fluff-coat is cute household slapstick, though de-linting a cardigan to gain grip feels physically backwards, its return is unexplained, and climbable strips read poorly."
+    },
+    {
+      "id": "D1",
+      "score": 3,
+      "reason": "Taping over labels fits the Depot premise in spirit, but covering the first letter of LOW leaves OW, clear LOW raising the shelf is backwards, and watching from below is a passive non-choice."
+    }
+  ]
+}

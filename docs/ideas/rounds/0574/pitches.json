@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Crossword Canopy",
+    "pitch": "You jump onto Robin's folding newspaper while they read. Land in the middle and both pages pop up around their face; land on an edge and the opposite page droops over their tea. Robin peers around either way, apparently outnumbered."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf at the Starting Line",
+    "pitch": "You grab the end of Robin's wool scarf as they fold laundry. Tug toward the sofa and the scarf unrolls across their lap; tug toward the floor and it curls around one ankle. Robin tries to continue folding with a suspiciously attached foot."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Basket Impostor",
+    "pitch": "You hide in the empty laundry basket while Robin gathers clothes. Stay tucked down and a shirt lands on your head; poke your ears over the rim and Robin folds the shirt around you like a very uncooperative bundle."
+  },
+  {
+    "id": "U1",
+    "title": "Corkside Landing",
+    "pitch": "You jump onto a cork raft drifting beside a giant lost bath plug. Land at the front to tip its nose into the plug hole, or at the back to lift it over the rim. Either way, you arrive looking like the captain of a very small bath."
+  },
+  {
+    "id": "U2",
+    "title": "Snowflake Steering",
+    "pitch": "You swat a giant paper snowflake drifting past a lost mitten. Hit a long point and it turns slowly enough to carry you onto the mitten; hit a short point and it spins beneath your paws, leaving you facing the way you came."
+  },
+  {
+    "id": "U3",
+    "title": "The Buttonhole Balcony",
+    "pitch": "You leap through a hole in a giant floating button. Pass through the upper hole and your weight tips the button into a slanted perch; choose the lower hole and it rocks upright, framing your face like a particularly bewildered portrait."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf Life",
+    "pitch": "You loaf on the lost parcel shelf beneath a label reading HOLD. Stay still and a machine extends a tiny awning over you; stretch one paw beyond the shelf and it rolls out a second awning for your supposedly separate parcel."
+  },
+  {
+    "id": "D2",
+    "title": "Locker Room Service",
+    "pitch": "You jump into an open parcel locker marked COLLECT. Stay inside and a conveyor brings you an empty tray; step back out before it arrives and the tray collects the locker door instead, presenting it to you with a cheerful mechanical bow."
+  },
+  {
+    "id": "D3",
+    "title": "Priority Paws",
+    "pitch": "You swat a loose PRIORITY label onto either a hand truck or your own flank. The scanner sends the labeled hand truck rolling politely to the front of the conveyor; label yourself and a little barrier opens just wide enough for your whiskers."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:03:30.296Z",
+  "digest": "5681c5d8b416cca160a46ab5ecee14af84e90390413132fdb702bd3add45b3e4",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Iconic light-and-shadow contrast between rim-pushing and lamp-eclipse silhouettes fits The Under cheaply, though stylized optics and floating-thimble timing must be tuned so players never miss the cue."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting BRUSH or GIFT WRAP onto a dispenser nails Depot comedy with two funny, cat-height payoffs, though labels need bold icons for readability and the paper sleeve risks clipping the cat's head."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Grabbing a giant comb's tooth to waltz or surfing its spine through feathers offers crisp, cheap affordances, though pure motion novelty may fade fast without forgiving tooth-grab timing and punchier payoff."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Flipping a swing gate between IN and OUT delivers an ultra-cheap Depot gag when OUT politely escorts your tail back, though IN feels like a plain door and pushing the cat backward risks janky physics."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Kneading or flopping on a cushion turns real cat verbs into a great mitten-wave gag with Robin, though framing both the behind-the-head thumb and Robin's reaction clearly at cat height is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Pulling a sofa tinsel garland for a hidden hat or a festive cape that makes Robin bow is charming, though left-vs-right ends lack readable telegraphing and procedural tinsel draping on a cat is costly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Ringing an ARRIVAL or RETURN parcel bell for a robot porter has cute Depot flavor, though ARRIVAL's empty tray falls flat, RETURN's paw-on-tray staging is awkward, and the porter adds animation cost."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Leaping onto a giant floating safety pin to spin or peek from a pillowcase buttonhole is dreamy imagery, though both curves look alike and threading cloth into a peek risks feeling like a canned cutscene."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting a lint roller under a chair or toward Robin is cheap and floor-level, though the fur stripe hides out of sight and the paper crown skips an actual Robin reaction for an arbitrary gag."
+    }
+  ]
+}

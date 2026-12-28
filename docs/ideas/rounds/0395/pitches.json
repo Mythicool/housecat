@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Evidence on a Roll",
+    "pitch": "You bat the lint roller across the rug toward Robin or under the sofa. Near Robin, it picks up a ridiculous stripe of gray fur; underneath, it rolls back wearing a long-lost red bow. Robin discovers your apparently secret wardrobe."
+  },
+  {
+    "id": "H2",
+    "title": "The Mirror's Other Side",
+    "pitch": "You swat the little hand mirror face up or face down beside Robin's chair. Face up, a flicker of reflected light sends Robin searching the ceiling; face down, its floral back reveals the missing matching flower from her hair clip."
+  },
+  {
+    "id": "H3",
+    "title": "The Biscuit Tin Accomplice",
+    "pitch": "You jump onto the closed biscuit tin or nudge its loose lid from the table. Your landing makes the tin wobble and Robin steady it; the fallen lid spins across the floor, revealing a forgotten toy mouse tucked beneath it."
+  },
+  {
+    "id": "U1",
+    "title": "A Pocketful of Stars",
+    "pitch": "You leap inside the giant thimble and swat its rim, choosing the open end or the rounded tip. The open end catches floating glitter like a tiny planetarium; the tip sends the glitter drifting away in a magnificently unimpressed cloud."
+  },
+  {
+    "id": "U2",
+    "title": "The Mouse That Tows",
+    "pitch": "You grab the giant wind-up mouse by its key or its tail as it paddles through low gravity. The key turns and sends you both in a slow circle; the tail pulls straight, leaving the mouse apparently towing its own enormous cat."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Keyhole",
+    "pitch": "You jump through the loop of a giant safety pin or land on its springy clasp. Through the loop, you emerge wearing a slowly drifting ring of dust; on the clasp, you bounce upward and the pin gives a solemn little nod."
+  },
+  {
+    "id": "D1",
+    "title": "Gate for a Distinguished Package",
+    "pitch": "You carry a label marked WIDE or NARROW to the swing gate and push through. WIDE makes both arms bow outward for your grand entrance; NARROW opens only one, so you squeeze past while the other arm politely salutes your tail."
+  },
+  {
+    "id": "D2",
+    "title": "The Scale's Two Estimates",
+    "pitch": "You loaf on the shipping scale with a label marked SINGLE or PAIR. SINGLE makes its display draw one plump parcel; PAIR makes it draw two tiny parcels side by side, while the weighing platform remains occupied by one decidedly singular cat."
+  },
+  {
+    "id": "D3",
+    "title": "Dispatch by Brushstroke",
+    "pitch": "You carry a label marked DUST or POLISH beneath a parcel-cleaning arch. DUST makes its soft brushes flick a gray cloud off your back; POLISH makes them smooth your fur into a glossy stripe that stays visible as you walk away."
+  }
+]

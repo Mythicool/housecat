@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Scarf's Second Opinion",
+    "pitch": "You knead Robin’s wool scarf on the sofa or curl beside it. If you knead, its loose end slowly slips over your back, dressing you as a tiny judge; if you curl beside it, Robin tucks it around you instead."
+  },
+  {
+    "id": "H2",
+    "title": "The Grocery Bag Solo",
+    "pitch": "You hide in a paper grocery bag and either meow or stay quiet when Robin walks past. Meowing makes Robin answer from inside an empty bag nearby; silence brings a curious hand to the opening, followed by a startled wave."
+  },
+  {
+    "id": "H3",
+    "title": "The Blanket Fort's Doorman",
+    "pitch": "You duck beneath a blanket draped over two chairs or pull its corner down with your teeth. Hiding makes Robin quietly add a cushion to your fort; pulling the corner collapses the roof and leaves Robin holding a very surprised cat."
+  },
+  {
+    "id": "U1",
+    "title": "Snowflake With a Passenger",
+    "pitch": "You jump onto a giant paper snowflake or swat one of its points from a floating mitten. Landing makes it slowly fold around you like an elaborate sandwich; swatting sends it spinning away, casting revolving snowflake shadows across the mitten."
+  },
+  {
+    "id": "U2",
+    "title": "A Pocketful of Afternoon",
+    "pitch": "You nudge the raised pointer of a giant pocket sundial or loaf in its shadow. Nudging turns the shadow into an absurdly long cat silhouette; loafing leaves it still until the drifting sundial slowly slides its shade over your ears."
+  },
+  {
+    "id": "U3",
+    "title": "The Last Marble's Audience",
+    "pitch": "You leap into an enormous glass marble or bat it from the rim of a lost tin. Inside, you float upside down as the room rolls gently around you; batting it away makes your stretched reflection wobble across its surface."
+  },
+  {
+    "id": "D1",
+    "title": "Locker With a View",
+    "pitch": "You step into an open parcel locker and swat either the WINDOW or DOORBELL label. WINDOW makes the locker slowly raise a little blind over its glass, revealing your face; DOORBELL makes it flash a light above your compartment until you emerge."
+  },
+  {
+    "id": "D2",
+    "title": "A Revolution in Packaging",
+    "pitch": "You jump onto the idle stretch wrap turntable and swat either the SPIN or PAUSE label. SPIN gives you one slow, wrap-free revolution before the machine presents a bow on a short arm; PAUSE makes the arm offer the bow immediately."
+  },
+  {
+    "id": "D3",
+    "title": "The Trolley's Tiny Customer",
+    "pitch": "You climb onto a low parcel trolley and swat either the PARK or FOLLOW label. PARK makes it settle beside a loading-bay heater; FOLLOW sends it rolling slowly after you, stopping whenever you turn to inspect your unusually devoted delivery."
+  }
+]

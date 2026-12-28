@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Editorial Paw",
+    "pitch": "You swat the edge of Robin’s folding newspaper as they read. A gentle tap closes it around their face like a paper hat; a harder shove spreads it across their lap, giving you a crinkly bridge to cross."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf With Opinions",
+    "pitch": "You grab one end of Robin’s wool scarf while they fold it. Pull toward yourself and the loose end slides over your head like a hood; let go and it flops onto Robin’s foot, where they find your surprise gift."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Peg Standoff",
+    "pitch": "You bat a wooden laundry peg along the kitchen table toward Robin. Tap its closed end and it spins harmlessly in place; nudge its open end and it catches the edge of a tea towel, dragging a tiny cape behind it."
+  },
+  {
+    "id": "U1",
+    "title": "Cork Island Customs",
+    "pitch": "You jump onto a cork raft floating beside a giant sink plug. Land near its edge and the raft tilts, dipping your reflection in a puddle; land in the middle and it glides level beneath the plug’s dangling chain."
+  },
+  {
+    "id": "U2",
+    "title": "Snowflake on a String",
+    "pitch": "You swat a giant paper snowflake hanging above a pillow of dust. Hit its edge and it slowly spins, scattering star-shaped shadows; press its center and it folds around you, leaving your tail poking through a little paper window."
+  },
+  {
+    "id": "U3",
+    "title": "The Teetering Bookmark",
+    "pitch": "You walk along a giant bookmark balanced over a pencil, your paws visibly pressing its near end down. Walk farther and the far end lifts a stranded marble into view; walk back and the marble rolls gently into your waiting paws."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf of Unclaimed Chins",
+    "pitch": "You jump onto the lost parcel shelf beneath two glowing labels. Loaf under HOLD and the machine gently tucks a blanket around you; sit under FOUND and it raises the shelf like a display stand, presenting your face to the empty warehouse."
+  },
+  {
+    "id": "D2",
+    "title": "Locker for One Cat",
+    "pitch": "You step into a parcel locker with OPEN and CLOSE labels beside its floor pads. Stand on CLOSE and the door swings shut around your sticking-out tail; press OPEN instead and it swings wide, revealing you to a startled delivery robot."
+  },
+  {
+    "id": "D3",
+    "title": "The Fragile Hat",
+    "pitch": "You swat a loose FRAGILE label onto a small packing machine. Stick it on the box and the machine wraps the box in a ridiculous mountain of tissue; stick it on yourself and the machine settles one delicate tissue square on your head."
+  }
+]

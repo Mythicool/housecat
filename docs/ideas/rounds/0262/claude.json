@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:51:10.390Z",
+  "digest": "be5f12c1ac8d9dac77985e4cb14319e5cb55b06f887e38d33fffad3bc667a991",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A believable prank with two clear, funny payoffs at cat height using just a tape and a crouch. Risk: tape tension, retraction and Robin's crouch animation must read cleanly without heavy physics."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Cats plus boxes is instant delight, and an army of cartons is a memorable, cheap instanced payoff. Risk: a folding machine near the cat's head must feel gentle, never threatening."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Label-obeying hand truck gives two readable poses, royal statue versus belly-up lounge, with a cheap rig. Risk: both outcomes are passive rides, so the choice may feel cosmetic after one try."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Riding a sliding towel stack versus being discovered among shirts is warm and believable. Risk: Robin carrying a basket upstairs needs costly animation, pathing and camera work."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A giant cat silhouette thrown across lost buttons is a striking, distinctive dream image. Risk: dynamic light and shadow strain the 60 fps budget, and the dark tumble is far less readable."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin thanking a footstool with whiskers poking out is a great joke. Risk: the cat is hidden under cloth, so readability suffers, and the slipper-search setup needs extra behaviour scripting."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Meowing into a whistle to launch a floating pea companion uses an existing action charmingly. Risk: both branches end with a pea drifting nearby, so the outcomes feel too similar."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Slapping a return label onto your own fur is a clever twist, and the mirror inspection is funny. Risk: the ruler payoff is weak and static, so one branch lacks a visible consequence."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A feather mustache on a shutter is whimsical, but the cat's agency is thin. Risk: a 'close it quickly' timing window reads as a skill check, close to failure, with small, low-contrast results."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:59:11.603Z",
+  "digest": "a24c30275ad5a94dfc5569579d26ff87de51a719cf7fa88bd696fd8ccbecac7b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Iconic cat-and-box comedy where a cheap hoop jump grants a tiny paw-box or full hideaway at cat height, though boxed states need playful movement so it feels like a toy, not a one-shot gag."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Classic cat mischief turning a pulled tissue trail into a readable breadcrumb lure with two charming Robin reactions, though procedural ribbon physics risk snagging or clipping over sofa geometry."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tactile Depot comedy where pulling a backing strip left builds a towering curl and right hijacks a dutiful sorter, though roller-fed ribbon visuals risk snagging unless carefully faked procedurally."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Poetic dream logic where closing a chalk doorstep lifts you while a gap lets drifting paw prints escape, though judging outline closure and aiming chalk swats at cat height risks feeling finicky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Charming literal-machine reversal that either parks you by empty boxes or delivers them to you, though floor map arrows are hard to read at cat height and risk making the choice feel arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Evocative dream kite toy contrasting taut towing with a slack giant teabag drifting past, though overhead framing hurts cat-height readability and string-tension controls risk feeling floaty."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Cheap 1D giant-abacus physics with cozy Under scale, though the directional clump-versus-spread rule feels physically arbitrary and lacks enough playful payoff to tempt a second try."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Cute slapstick sight gag with waving umbrella handles and a poking cat tail, though squeezing behind a tall stand occludes the cat, puts handles above cat height, and plays like a staged one-off."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Playful under-table decoy hide with an oven glove, though leaving it untouched on the hook makes it eerily swivel to point at you, breaking believable household tone with a passive second branch."
+    }
+  ]
+}

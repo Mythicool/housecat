@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:45:47.894Z",
+  "digest": "e90c790b540835bc27766e1fbcbe1d915d433e4283fa38bccaa1dc66c39bbfa2",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Pawing peanuts into the box or onto the belt triggers two hilarious, cat-height CLEAN FILL slapstick routines, though physics-heavy peanuts risk jitter or ambiguous box-versus-belt triggers if not tightly capped."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting the giant pinwheel either way turns a lint spiral into a wearable wig on reversal, though aiming clockwise versus counterclockwise swats cleanly from cat height could feel finicky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Guarding or delivering Robin's sock creates two charming, floor-level foot gags that fit cat nature, though staging an inside-out sock put-on clearly with procedural art risks looking stiff or hard to read."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting an ice cube onto the mat or bare floor delivers cheap, crisp floor-level friction comedy and cartoon skidding, though Robin's absence and the quieter mat sniff risk making it feel like a brief one-off toy."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Jumping through a giant button's upper or lower hole yields whimsical halo-versus-pedestal dream imagery, though overhead tumbling risks camera clipping and finicky vertical jump alignment at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Seesawing a labeled ramp sends a box up or down while its level lid leaves it comically underdressed, though both directions deliver essentially the same sight gag and split attention away from the cat."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting red or green pauses a teetering box or sends it past with waving flaps in a cheap setup, though it plays like a generic stop-go switch where the parcel label feels decorative rather than driving the gag."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Holding or releasing the bedroom door handle offers a clever timing choice with two funny Robin reveals, but door-handle height and procedural human face-and-pillowcase gags fight cat-height framing and budget."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Tipping a giant floating domino to roll its loose spots fits The Under's dreamy tone cheaply, but landing on either end produces identical mirrored outcomes with little surprise on a second try."
+    }
+  ]
+}

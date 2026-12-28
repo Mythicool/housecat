@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:12:34.644Z",
+  "digest": "3541c602eec0af72f88131c7471fe9a792c33503a4bd51453b895c7209008a9b",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tap versus swat gives two clear, funny outcomes at cat height: a snow cap or a boot blizzard. Risk: snow particles and melt timing must stay cheap, and Robin's reaction must stay gentle."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Slow pull versus sharp tug pays off with a strong ghost-face gag. Risk: cloth draping can be costly at 60 fps, so the prototype may need a faked, pre-shaped napkin."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Walking direction changes your fur, and the scanner's pause over your big face is a strong joke. Risk: fur deformation and a camera that shows your own face are costly and hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Belly or neck landing gives a scoot or a lift, a physical dream ride worth a second try. Risk: low-gravity tuning, and players may not see which part of the bottle they will land on."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A needle that points at you or makes a mitten point back is charming dream logic. Risk: the blunt and sharp ends are hard to tell apart at cat height, and the payoff is quiet."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Waiting in the sun versus leaving early is cozy, believable mischief. Risk: the choice is passive and slow, the curl change is subtle, and the title does not match the pitch."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hiding in the stack so the whole stack is delivered with ears showing is a cute image. Risk: it works mostly as a transport switch, so the choice gives little delight on a second try."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A bouncing stamp threading a breakfast ring has spectacle. Risk: the jumps depend on precise timing, the ring-as-belt result is unclear, and the scene has too many moving parts."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "A packing arm that offers the cat a handle is a sweet idea. Risk: an imaginary handle cannot be seen, so the main result fails the readability goal and needs a rethink."
+    }
+  ]
+}

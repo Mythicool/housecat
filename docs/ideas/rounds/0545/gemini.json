@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:40:29.237Z",
+  "digest": "842066f4e925bfb358eecddcdf0830bcb82d29de073fd735275944739981461c",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Flipping the laser-pointer trope to aim a sunbeam at Robin's slipper or your blanket creates an iconic, floor-readable, cheap toy; main risk is finicky mirror-tipping angles without subtle target assist."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Turning one giant thimble into either a dimpled climbing ramp or a floating metal hat delivers hilarious Under-the-sofa dual play; main risk is hiding the cat inside the hat or making dimple hops fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Dragging a live printer label to trigger a stream of empty boxes nails the Depot theme right at cat height; main risk is both chutes giving identical boxes, making the second try feel cosmetic."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Balancing a giant feather to cross to a floating book or springing off to tickle its pages is poetic and cheap to render; main risk is floaty quill footing and a one-note flutter payoff."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Rocking an inverted umbrella across the entryway to arrive at Robin's feet or send a wobbling decoy is charming slapstick; main risk is canopy camera occlusion inside and implausible floor propulsion."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a lint roller to carve a clean stripe through cat hair for a surprise brushing is uniquely feline; main risk is a passive stay-put branch and reading subtle fur camouflage in procedural art."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Loafing as a tiny cat beside a HEAVY label is a sharp Depot gag and cheap to build; main risk is familiar switch-lift play whose empty-lift punchline disappears up at the ceiling out of cat-height view."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Grabbing a giant wind-up mouse's key to orbit it or unleash a lampshade-towing march has playful Under imagery; main risk is muddled key-to-lampshade causality and awkward overhead framing at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Pushing through a swing gate for a basket ride or slipping around to send an empty one is cheap to prototype; main risk is a static label that underuses the Depot theme and an arbitrary alternate payoff."
+    }
+  ]
+}

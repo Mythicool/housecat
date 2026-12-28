@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:44:37.986Z",
+  "digest": "e90c790b540835bc27766e1fbcbe1d915d433e4283fa38bccaa1dc66c39bbfa2",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing between a mat stop and a floor skid is instantly readable, and the leg-scramble chase is worth repeating. Risk: the slide and skid physics need careful tuning to feel right."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A believable sock theft with funny foot-level payoffs that read well at cat height. Risk: Robin's one-foot search and inside-out sock need expressive character animation."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The CLEAN FILL label drives two distinct machine reactions, and the circling sweeper is a delight. Risk: many peanut particles and the sweeper's pathing could strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Handle-hanging is true cat behavior, and the one-eye peek is a good beat. Risk: Robin in a pillowcase feels random rather than earned, which weakens believability."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The halo and statue framings are cute dream images. Risk: aiming a jump through a floating hole and reading the tumble may confuse players, and both outcomes are mirror gags."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A cat-weighted diverter makes the labels respond to play in a fitting way. Risk: the level-lid 'underdressed' joke is subtle and may not read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The slow tip and rolling spots look surreal and are cheap to build. Risk: the two choices are mirror images, so the second try reveals little that is new."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The lint spiral and the wig payoff have charm. Risk: the wig appears only on reversal, so cause and effect blur, and a lint cloud reads poorly as a consequence."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The traffic-light choice is clear and cheap to build. Risk: stop versus go is mundane and ignores label logic, and waving flaps are too weak a reward to replay."
+    }
+  ]
+}

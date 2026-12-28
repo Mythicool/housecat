@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Fly on the Glass",
+    "pitch": "You swat at a fly on the window, choosing the pane beside Robin or the empty one. Beside Robin, your paw meets theirs through the glass as they wave from outside; at the empty pane, the fly lands on your nose."
+  },
+  {
+    "id": "H2",
+    "title": "The Editorial Fold",
+    "pitch": "You loaf on one half of Robin’s folding newspaper or squeeze onto the other. If you choose the crossword, Robin folds your half into a little roof; choose the headlines, and a folded paper hat slowly appears between your ears."
+  },
+  {
+    "id": "H3",
+    "title": "Coaster Guardian",
+    "pitch": "You nudge a cork coaster toward Robin’s mug or leave it under your chin. With the mug, Robin slides a second coaster beside you and rests a hand there; under your chin, it eventually sticks to your cheek when you stand."
+  },
+  {
+    "id": "U1",
+    "title": "A Color to Carry",
+    "pitch": "You leap onto either end of a giant glass prism drifting above a dark floor. One end tips a red patch beneath your paws; the other tips a blue one onto your face, making your reflection look startlingly different."
+  },
+  {
+    "id": "U2",
+    "title": "The Cork Captain",
+    "pitch": "You jump onto the front or back of a cork raft floating through a shallow bowl of air. At the front, it noses into a giant floating feather; at the back, the feather brushes your tail like an unusually polite passenger."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleepy Keyhole",
+    "pitch": "You bat a giant loose key toward either of two hovering keyholes. Through the round hole, it emerges wearing a floating ring of dust; through the square one, it comes back slowly with a giant bow tied around its head."
+  },
+  {
+    "id": "D1",
+    "title": "Paper Wants a Ride",
+    "pitch": "You hide under crumpled packing paper marked FLUFF or push it onto a passing parcel. The machine puffs air into your hiding place until you emerge from a paper mountain; on the parcel, it inflates a travelling paper crown."
+  },
+  {
+    "id": "D2",
+    "title": "A Place to Be Found",
+    "pitch": "You jump onto the lost parcel shelf beneath FOUND or WAITING. Under FOUND, a machine lowers a tiny welcome mat; under WAITING, it leaves you alone until a clockwork hand gently places a cardboard companion beside you."
+  },
+  {
+    "id": "D3",
+    "title": "The Tape Measure Decision",
+    "pitch": "You grab the loose end of a tape measure labelled LONG or sit on its SHORT label. The warehouse stretches the tape across your path for a grand inspection in the first case; in the second, it produces a comically tiny measuring tape."
+  }
+]

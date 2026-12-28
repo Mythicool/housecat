@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:59:15.760Z",
+  "digest": "b45b6efc24003d1752a030263d4a65e512bbee9e5ba93e026543ff4b4a853adf",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A measuring arm that chases your swishing tail, then bows when you curl it in, is a charming label joke with a cheap rig. Risk: the tail must stay clearly visible and readable from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A turntable that keeps searching for the top of a lying cat is very funny and fits the Depot's literal machines. Risk: the rotation can disorient players unless the camera stays steady."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A lint roller that grows a fuzzy coat of your fur is believable mischief with a visible result. Risk: the drag-backward branch is weaker, and building up procedural fur needs a strict budget."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Light dots across your fur and a spotty ghost silhouette give the Under a strong dream image. Risk: projected light and shadows can break 60 fps unless they are faked with decals."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a staring wind-up mouse, or making it circle your matchbox seat, gives two clear and amusing outcomes. Risk: the ride is passive, so the loop needs a small payoff to earn a second try."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hiding in an apron pocket with only your ears showing is adorable household play. Risk: the empty swinging pocket has no clear payoff for Robin, and cloth motion is costly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Spinning inside a giant thimble is a pleasant toy in the Under. Risk: it is generic physics play, and the stubborn-moon wobble on top is hard to tell apart from ordinary balancing."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A polite gate that obeys BOTH SIDES too literally fits the Depot. Risk: the two outcomes look nearly the same at cat height, so the joke can go unnoticed."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A reflected cat ear above Robin's head is a clever image. Risk: real reflections cost too much frame time, and a small mirror's angle is hard to read from the floor."
+    }
+  ]
+}

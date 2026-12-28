@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:48:13.259Z",
+  "digest": "dd1314361dffebd319450a687153fa60eb51becf20991962d1b1166960b95ce8",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Playful moving-bag stealth lets you tease Robin or bail out to leave them peering inside, cheaply built from paper rustles, but staying inside the bag risks occluding the cat-height camera and hiding Robin's reactions."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Turning Robin's spoon-poking game into an active chase or stubborn standoff nails cat comedy right at floor level, though swatting through small holes can feel fiddly and the still option needs crisp comic timing."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Choosing HOME or TOUR to trigger escalating suspicious passport snapshots nails Depot humor with an irresistible second try, but the cart ride is passive once triggered and portrait captures must stay cheap at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing on a labeled turntable for a scanner rosette or bailing for a tail ribbon is cheap, readable Depot comedy, though a slow rotation can drag and both outcomes feel like minor cosmetic variants of one gag."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Turning a giant chalk cat into a cozy coil or a walkable bridge offers a distinctive dreamlike choice, but cat-height foreshortening can hide the drawing's shape and procedural bridge deformation risks feeling stiff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tipping a giant sundial pointer or stretching your tiny shadow delivers cheap, readable Under atmosphere, yet both outcomes risk playing as brief visual novelties with thin reason to revisit after one try."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Signing DELIVER or COLLECT for a cushion ride or a READY FOR PICKUP shelf fits the Depot cleanly, but both branches are passive cutscenes overlapping D2 while demanding tricky grabber-arm animation and floor-to-shelf text reads."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Wearing a tissue box frame or peeling back with a clinging nose-tissue is an endearing sight gag, but it offers thin interactivity and cat-height framing either blocks your view or hides your face behind the camera."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Orbiting a giant lost marble or watching your reflection drift away has strong Under imagery, but spherical grabbing strains existing cat actions, real-time glass reflections threaten 60 fps, and low cameras hide the moon effect."
+    }
+  ]
+}

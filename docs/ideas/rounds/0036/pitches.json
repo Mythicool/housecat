@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Umbrella Orchestra",
+    "pitch": "You swat an umbrella handle in the stand, making its neighbors clack together. Robin copies the rhythm on the table, then keeps drumming after you stop. Leave the handles alone and Robin settles back into a quiet cup of tea."
+  },
+  {
+    "id": "H2",
+    "title": "Flour Footnotes",
+    "pitch": "You jump onto the counter and nudge the rolling pin through a little flour. It rolls away, leaving a clean stripe that Robin follows with a puzzled finger. Jump down without touching it and Robin draws a smile in the flour instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Tutor",
+    "pitch": "You pull a tissue from its box and drop it at Robin's feet. Robin crumples it into a ball and tosses it back, then keeps offering fresh ones. Ignore the box and Robin uses a tissue properly, leaving you without a plaything."
+  },
+  {
+    "id": "U1",
+    "title": "Beads With Opinions",
+    "pitch": "You leap onto a giant abacus rail and swat one bead along it. The bead drifts upward, taking the rail with it like a crooked smile. Swat the bead the other way and the opposite end rises, making a frown instead."
+  },
+  {
+    "id": "U2",
+    "title": "A Clear Forecast",
+    "pitch": "You land beside a giant snow globe and swat its big winding key. Inside, a tiny figure raises an umbrella as glitter swirls around it. Leave the key alone and the glitter settles, revealing the figure wearing an absurdly tall hat."
+  },
+  {
+    "id": "U3",
+    "title": "The Button That Forgot Its Coat",
+    "pitch": "You grab a loose thread on a giant floating button and pull. The button spins slowly, winding the thread into a fluffy collar around itself. Let the thread go and it unwinds again, leaving the button bare and gently wobbling."
+  },
+  {
+    "id": "D1",
+    "title": "Peel and Repeat",
+    "pitch": "You grab a label backing strip and drag it across a scanner. The scanner mistakes its repeating marks for instructions and flashes its light in a silly rhythm. Leave the strip still and the scanner returns to its ordinary, dignified blink."
+  },
+  {
+    "id": "D2",
+    "title": "Jack Learns to Bow",
+    "pitch": "You jump onto a pallet jack's handle, lowering it until the forks rise beneath a parcel. The jack interprets your weight as a bow and repeats the motion whenever you hop. Stay on the floor and it waits level and still."
+  },
+  {
+    "id": "D3",
+    "title": "The Overenthusiastic Tape Dispenser",
+    "pitch": "You swat a loose label onto an automatic tape dispenser. Reading HOLD, it grips a strip of tape between its rollers and refuses to cut, stretching a shiny ribbon across the bench. Peel the label off and it cuts the ribbon with a snap."
+  }
+]

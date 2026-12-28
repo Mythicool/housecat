@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:10:31.978Z",
+  "digest": "dffa6e341055eede5ebb8add718278836faf9bd733953e3e1e9dee7df23a98a0",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: one push either pranks Robin or opens a secret route that could lead toward The Under. Risk: springy tunnel deformation must read clearly from inside at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: riding your own wooden fort up on a lift is a joyful payoff, and the stair is a clear contrast. Risk: large moving geometry can crowd the low camera and confuse the player."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a rainbow on the cat's face is a funny reward that invites a second try. Risk: small swat-based prism turns may feel imprecise, so the player may not link face angle to the result."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: kneading a coat is true cat behavior, and both the avalanche and the paw puddles charm. Risk: snow and puddles are small, so the outcomes may be hard to read and Robin's reaction must carry them."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the frame shrinking to fit your loaf plays on the 'if it fits, I sits' joke, and the belt gives progress. Risk: SMALL is a one-off gag with little reason to choose it again."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: weight placement on a giant needle is clear and dreamy. Risk: slowly swinging past the opening may feel like a soft failure, not a second delight."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: the fly landing on Robin's nose is a strong comic payoff. Risk: a fly is tiny and erratic, and crouch-and-wait is passive, so the choice and its cause are hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: puffing paper into a cloud around the cat is cozy. Risk: crumpled paper simulation strains the 60 fps budget, and neither outcome changes your path."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a giant spring as a bendable passage suits The Under. Risk: the curled-up outcome is a written image more than a visible payoff, and springs feel generic next to the other ideas."
+    }
+  ]
+}

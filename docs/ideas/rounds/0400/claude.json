@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:56:21.508Z",
+  "digest": "45d311051a63e5b35d22b62a153e4cfa8a295e6f05d11094ed34a8ce44235c71",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a cat-height choice between a slipper ambush and a peek-a-boo face, both easy to read. Risk: a convincing towel slide and drape needs cheap cloth simulation within 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: labels turn into comic rewards, and a plush cushion versus a cramped sheet of paper reads at once. Risk: the economy result may feel like a penalty rather than a joke."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a dragged mitt waves like a puppet, and Robin turns it into a game. Risk: the waving fingers must read clearly at floor level, and Robin's reaction needs extra animation work."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: riding a giant zipper to open or close a cloth canyon is a strong dream image of scale. Risk: cat height is lost in open space, and long cloth edges may strain the frame budget."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a golden cloud versus a tiny dune marked with your pawprints gives a soft, personal payoff. Risk: the particle count for the sand has to stay low to hold 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: swatting ice is pure cat play, and the puddle by the cabinet is a funny loss. Risk: a cube skidding between Robin's feet suggests a trip, which clashes with the rule of no harm."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: being carried as a parcel is delightful, and the box delivered with a beep is cute. Risk: pressing a suction cup is not an existing cat action, so the input needs a rethink."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: six dots that swing into view like a surprised face give a small gag. Risk: both outcomes are only a flip, so the choice has little weight and gives little reason to try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hook: the polite bay door waiting for a cat is a gentle joke. Risk: aiming a light and moving a painted line is abstract, and the payoff is hard to read at cat height."
+    }
+  ]
+}

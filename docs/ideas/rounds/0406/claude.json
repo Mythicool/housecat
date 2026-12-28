@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:08:49.221Z",
+  "digest": "e8a59116c45bdfdf8bf3a16481af42e0b79d8d1c143c7527871cffee10e1f17b",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The doorstop boing is a natural cat toy, and rattling the door so Robin peers in rewards a second try. Risk: the dusty circle is a weak payoff beside the Robin branch."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "One mysterious toe through the drainage hole and Robin's saucer is a warm, believable gag. Risk: the paw-through-hole pose may need a new animation and careful camera framing."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A parcel that parks itself behind you like a pet is charming, and the leveler motion reads well at floor height. Risk: the choice depends on reading RAISE and LOWER text."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin humoring a demanding teapot is sweet. Risk: lifting a lid is not believable for a cat, and countertop height hides the consequence from cat view."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A stamp curling like a tongue, then drifting off with your paw print, has dream charm. Risk: grab-and-hold timing may not map to existing actions, and the pale silhouette is subtle."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "An envelope addressed to CAT is a lovely reward that fits a label-driven hall. Risk: the CLOSE branch's whisker puff is too small to read as a real consequence."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Sinking with a giant music box lid is a pleasant moment. Risk: both branches are the same jump with different timing, so the choice feels thin."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Magnet whimsy suits The Under. Risk: a key as a nose and a horseshoe moustache are hard to read, and it is unclear whose face changes."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A hidden printed fish is a cute reveal. Risk: a frozen conveyor with a tail in a parcel outline is confusing, and a cat swatting a barcode roller is hard to read."
+    }
+  ]
+}

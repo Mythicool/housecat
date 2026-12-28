@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:57:24.526Z",
+  "digest": "4dfd97abdf559974dd2caf3c47ffa985604ac25aa033799e85510ed8d49a5b65",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Dragging a tinsel train under chairs creates two hilarious cat-height payoffs with Robin or a festively draped chair, though chair-leg snagging and step-over footwork risk clipping on a tight 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Using cat weight to snap a giant safety pin onto a lost mitten or spring it open waving is huge, tactile, and cheap to build, though resetting the drifting mitten and signaling the pin is harmless are tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Parking under a THIS WAY UP gate to hijack a spinning arrow sign nails Depot's literal-machine comedy with a dirt-cheap hinge prototype, though passing straight through feels flat unless framed low and lively."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Swatting a giant toothbrush's handle versus bristles to roll or unfurl a floating washcloth offers a rare spatial, self-resetting toy, though faking smooth cloth rolling at 60 fps within paw reach is risky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Rerouting a literal ADDRESS turntable to display your silhouette or proudly label an empty corner is funny and cheap to prototype, though waiting still can feel passive and hopping off may read like a cancel."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Contrasting a cheek rub for Robin's peeled fur strip against batting the lint roller across a cushion is pure cat mischief, though tiny procedural fur portraits risk looking like unreadable smudges at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Pulling shiny tape trails or getting chest-stamped with a purring-cat icon is tactile and cheap, though SEAL FLAT weakly explains the stamp and the cat's own body risks hiding the mark at eye level."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Loafing inside a giant floating thimble until it rolls over fits the cozy dream mood, but metal walls hide the cat at eye level, flipping a cup physically dumps you, and jumping out is merely a reset."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Seeing your upside-down face in a spoon before tipping it into water is poetic, but it drops Robin, makes tiny reflections hard to read and costly at 60 fps, and ends in a one-shot splash with no clear reset."
+    }
+  ]
+}

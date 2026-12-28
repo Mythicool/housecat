@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:49:48.824Z",
+  "digest": "0a94623ed475648e5d328180f518dcdb4a3cbbf965e6ce8612c167b9109de639",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Flipping one dreamlike object gives two useful routes, a wrong-sky bridge or a plain slide, which suits The Under well. Risk: players may not read which face will land up before they swat it."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin bending down to find the cat staring back is a warm, believable payoff with a clear choice. Risk: Robin's reaction animations cost the most of any pitch to make readable."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "This shows the core Depot rule, machines obey labels, in one clear action at cat height. Risk: the CLOSED outcome is a dead-end gag, and dragging parcels may feel slow."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Wet paw prints for Robin to find and a rattling chain are cheap, readable mischief with a sound payoff. Risk: dragging the plug toward the drain or the edge is hard to aim with cat controls."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The tiny hat is a lovely reward, and the label becoming a ramp fits The Depot. Risk: the pedal, printer and arm chain has too many steps to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Pressing the tape flat into a bridge feels good, and the curling button ride adds wonder. Risk: tape physics are costly, and the bridge is close to a generic platform."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A weight-driven tray and a cheerful UP arrow are cheap and readable. Risk: the seesaw is a familiar puzzle, and the label adds a joke but no rule."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tipping a giant button by where you land is a neat weight mechanic. Risk: the level outcome is only a sight gag, so the second choice gives no reason to try it."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "The upright peg in a slipper has a quiet charm. Risk: neither outcome changes anything, so the choice is weak and players will not try it twice."
+    }
+  ]
+}

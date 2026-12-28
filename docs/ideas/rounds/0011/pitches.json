@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Window Stakeout",
+    "pitch": "You crouch beside the window and wait for the fly to settle before swatting. It darts away, and Robin presses a nose to the glass to find it. Swat early and Robin investigates your perfectly empty paw instead."
+  },
+  {
+    "id": "H2",
+    "title": "Breaking News",
+    "pitch": "As Robin folds the newspaper, you tuck one paw into the closing crease or sit squarely on the open page. The first choice makes a paper tent over your head; the second leaves Robin reading around your tail."
+  },
+  {
+    "id": "H3",
+    "title": "The Doorstop Watch",
+    "pitch": "You hide behind the bedroom door and wait for Robin to approach, then bat the springy doorstop. It boings and makes Robin jump. Bat it before Robin arrives and you get a private concert, complete with your own startled hop."
+  },
+  {
+    "id": "U1",
+    "title": "A Patch of Elsewhere",
+    "pitch": "You push off a giant glass prism and swat its slowly turning tip. Turn it toward a floating glove and a rainbow washes over the fingers; turn it toward yourself and your gray fur becomes a drifting stripey costume."
+  },
+  {
+    "id": "U2",
+    "title": "Raft With a Passenger",
+    "pitch": "You jump onto a cork raft beside an enormous floating hairbrush, then choose where to land. Touch down near its edge and the raft tips, scooping up one bristle. Land in the middle and the bristle stays behind, waving goodbye."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Key's Pause",
+    "pitch": "You crouch on a giant drifting key and wait as its round handle approaches an oversized keyhole. Jump through the handle before it passes and you emerge wearing it like a halo; stay aboard and the key gently taps your rump."
+  },
+  {
+    "id": "D1",
+    "title": "Paper Decoy",
+    "pitch": "You hide inside crumpled packing paper beneath a label reading COLLECT LOOSE PAPER. Meow now and a grabber lifts the crackling bundle with you peeking out; stay quiet until it passes and the grabber collects a lone scrap instead."
+  },
+  {
+    "id": "D2",
+    "title": "Lost and Very Found",
+    "pitch": "You wait on the lost parcel shelf beneath a label reading ANNOUNCE WHEN FOUND. Step forward and a machine unfurls a banner with your silhouette; stay tucked behind a parcel and it announces the parcel, whose crooked bow becomes the portrait."
+  },
+  {
+    "id": "D3",
+    "title": "Priority Nap",
+    "pitch": "You loaf on a padded scale marked PRIORITY FOR HEAVY PARCELS, or place only one paw on it. Your full weight sends a tiny ceremonial red carpet rolling toward you; your paw gets a single red carpet square."
+  }
+]

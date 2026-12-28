@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:31:01.936Z",
+  "digest": "0706786c6b113ef5ee96be0ff6ed1f1e5feedfbc8efb66b81f7884c5d56bfdeb",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A true cat fantasy: staying in the bag turns you into rustling mystery cargo, and it needs only a cheap slide. Risk: riding is passive, so the cat must have small inputs inside the bag."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Backing off with the scarf turns Robin's play back on you, a warm and readable tug of war. Risk: wool rope physics may break the 60 fps budget, and the drop branch feels flat."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The floppy blue shoe flip is a funny, physical surprise you will swat again. Risk: a silicone wobble is costly to simulate, and corner versus middle hits must read clearly at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Placing a label yourself gives you direct control over the Depot's rule, which is distinctive. Risk: sliding back to the floor can read as a failure, so the ride needs a joyful payoff."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Seeing the same mitten parade past three times is a clear dream gag, and the center versus point choice reads well. Risk: both outcomes are passive rides with little to do."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The counterweight lift, sinking bag against rising tag, is a lovely dream image. Risk: letting go gives a weak result, and slow drifting objects may feel unclear in the dream space."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The locker shows a box with the same enthusiasm as you, a dry joke that is cheap to build. Risk: almost no interaction, so the joke lands once and does not invite a second try."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Being slowly turned for inspection is a funny idea. Risk: it repeats the display joke from D1, and the parcel turning beneath you is spatially confusing."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A sweeping sundial shadow is a striking giant object. Risk: the shadow over you versus you through the shadow difference is too subtle to read at cat height."
+    }
+  ]
+}

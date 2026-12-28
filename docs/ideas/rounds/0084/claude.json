@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:47:44.153Z",
+  "digest": "5be71993d9f4715fc51ebf3ec8f8b34412e10a654ec56a4576ae9f4e231e45ba",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A cat riding a bath mat is instantly believable, and both choices pay off clearly at floor height. Risk: Robin's pull animation must read as playful so the ride does not feel like the cat is being moved by force."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Wiping frost to reveal Robin is a fresh discovery, and the patch size gives a choice worth trying twice. Risk: rendering Robin outside and their face reactions through a small hole must stay legible."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A springy whisk that launches a slow somersault feels physical and fun to repeat. Risk: the spring physics need careful tuning, or the somersault and the upright drift will feel random."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stamping a label to choose your own ride fits the Depot rule perfectly and is cheap to build. Risk: the cushion ride and the bobbing ride feel too alike, so the choice may not seem to matter."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being gift-wrapped with a huge bow is charming, and the proud empty bow is a good joke. Risk: wrapping the ribbon around the cat procedurally is costly, and staying still is a passive choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A lost mitten that points or gives a thumbs-up is a cute reward for exploring. Risk: the cat is hidden inside the mitten, and the gesture leads to nothing that changes the scene."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A pillowcase puppet show is warm and funny. Risk: the cat is hidden in fabric at bed height, and the cloth movement is expensive at 60 fps and hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Low-gravity crumbs that cling to fur or orbit like moons look lovely. Risk: the two outcomes are mostly visual, so the player has little reason to choose again."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The empty blanket dragged home by the cord is a good gag. Risk: being carried back to the starting shelf feels like losing progress, which is close to a failure state."
+    }
+  ]
+}

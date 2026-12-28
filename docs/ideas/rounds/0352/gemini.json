@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:18:52.070Z",
+  "digest": "cb792d49de5925f26ba73bae8f700d34c73fb4ac9db33921f842c96b113b5b74",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Floor-level timing turns a twitching tape measure into sofa mischief or a sweet paw handshake with Robin, though telegraphing the lift cleanly without a harsh snap is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing on a conveyor to pick a pop-up delivery flag or a tiny machine-draped blanket delivers hilarious contrast, though overhead labels at cat height and cheap cloth draping are the main risks."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A giant floating teaspoon makes an instantly readable lever toy with cheap rigid-body physics, though tuning bouncy balance and selling the overdressed-for-tea cube gag procedurally is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Tilting a hand truck into a rolling bed or an upright cushioned parcel gives cheap, readable physical comedy, though it repeats the binary label-swat pattern and risks stiff upright cat posing."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting a giant flashlight to reveal a six-fingered glove or wear every glove in shadow is a memorable dream gag, though framing close taps and distant shadows at cat height cheaply at 60 fps is risky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Leaping into Robin's laundry basket to sink or become a cat-shaped shirt bundle is classic slapstick, though seeing targets inside the basket from floor height and faking cloth flips cheaply is hard."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Playing chicken with a ticking egg timer for a chair roll or a startled slipper landing is cheap to build, but Robin putting a timer on the floor feels contrived and echoes H1 with less agency."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Tucking whiskers-only into a returns cubby fits the literal parcel hall and prototypes cheaply, but swatting RETURN feels like a flat reset rather than a fun second choice worth replaying."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "An opening giant camera shutter with a drifting dust bunny is a neat, cheap procedural prop, but left-versus-right paw aiming feels arbitrary because neither side telegraphs its blade or paper-ring payoff."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Ice Cube Diplomacy",
+    "pitch": "You swat an ice cube from Robin's dropped tray toward the kitchen mat or across the bare floor. On the mat it stops, inviting a suspicious sniff; on the floor it slides away, and you skid after it with your legs still running."
+  },
+  {
+    "id": "H2",
+    "title": "The Handle Inspection",
+    "pitch": "You jump at the bedroom door handle while Robin is tidying inside. Hang on and the door swings open, revealing Robin wearing a pillowcase; let go quickly and it swings shut again, leaving one startled eye peeking through the gap."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Guard",
+    "pitch": "You find Robin's lone sock beside the sofa and either curl around it or carry it to Robin's feet. Guard it and Robin searches with one bare foot raised; deliver it and Robin puts it on inside out, with the heel sticking up."
+  },
+  {
+    "id": "U1",
+    "title": "A Spot of Balance",
+    "pitch": "You jump onto one end of a floating giant domino or the other. Your landing tips it slowly, sending its loose black spots rolling toward the lower edge; choose the opposite end and they gather there, leaving the first end comically bare."
+  },
+  {
+    "id": "U2",
+    "title": "Whichever Way the Windmill",
+    "pitch": "You swat a blade of a giant paper windmill clockwise or counterclockwise. It turns slowly and stirs a cloud of floating lint into a spiral; reverse your swat and the spiral unwinds, leaving you wearing one enormous lint tuft like a wig."
+  },
+  {
+    "id": "U3",
+    "title": "The Enormous Buttonhole",
+    "pitch": "You jump through either hole in a giant floating button. Your passage nudges it into a lazy tumble: enter the upper hole and it rolls over you like a halo; enter the lower one and it drifts underneath, displaying you like a tiny statue."
+  },
+  {
+    "id": "D1",
+    "title": "A Signal for Whiskers",
+    "pitch": "You swat either the red or green panel on the loading bay light beneath a parcel label. Red makes a conveyor stop with a box balanced on its edge; green starts it again, sending the box past with its flaps waving at you."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut Inspection",
+    "pitch": "You paw packing peanuts into an open box or scatter them onto the belt beneath a CLEAN FILL label. The packer neatly pours the boxed peanuts back over your head; scatter them instead and its little sweeper chases each one in circles."
+  },
+  {
+    "id": "D3",
+    "title": "The Destination Flip",
+    "pitch": "You jump onto either end of a seesawing parcel diverter labeled UPSTAIRS on one side and DOWNSTAIRS on the other. The chosen belt carries a box up or down a short ramp; its loose lid stays level, making the box look increasingly underdressed."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:51:08.414Z",
+  "digest": "2676dc3db8614997ad791319700299dab03b7c34aae3480375268ca5907fbc49",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: the twang becomes a shared joke as Robin copies it, with sound as the cheap star. Risk: the shut-door branch is muddled, since Robin has no clear reason to perform without the spring cue."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a strip of paper that turns into Robin's tail is funny, believable and cheap to prototype as a rope. Risk: the runway outcome has no payoff for the cat, so sitting may feel weaker than standing."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a HOLD label stops a machine and earns a cushion, the clearest fit with the label-obeying Depot rule. Risk: the other branch is only a missed cushion, which reads as mild failure, not a second delight."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: Robin's ceremony fixing the lamp, set against losing the cushion, gives the choice real stakes. Risk: a tilting lamp suggests something might break, which works against the gentle, no-harm tone."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a stamped trail of paw prints following the cat is a charming result. Risk: aiming a lamp and reading a shadow is fiddly at cat height, and dynamic shadows strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: drifting up on a music box lid while it plays is a strong dream image with procedural sound. Risk: the mirror reflection needs a costly render target, and the choice is only about timing."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a dignified loaf riding a giant top, where position changes the spin, is a lovely image. Risk: a turning camera can cause motion sickness, and the ride changes nothing afterward."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: giving a giant comb a fringe or a beard is pleasingly absurd. Risk: the cause and effect is abstract, and the result shows on a distant object, not at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hook: choosing between picture pads is very cheap and readable. Risk: it is a two-item menu with obvious outcomes, so there is no surprise to make a second try worthwhile."
+    }
+  ]
+}

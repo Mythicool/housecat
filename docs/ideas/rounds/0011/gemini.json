@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:04:49.862Z",
+  "digest": "a1ae1467186d5a80b08a71efa5f2372e04a6cb4cf1e5b4eaed7effadbc8aa456",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing for a rolling red carpet versus one paw for a single tile is a sharp, floor-level Depot gag, though reliably distinguishing a one-paw tap from a full loaf is the main control risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A springy doorstop is cheap procedural toy gold with funny ambush and self-startle payoffs, though pacing Robin's approach and framing a tall jump at baseboard height are the main risks."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Turning Robin's folding paper into a head tent or tail obstacle nails iconic mischief at table height, though folding procedural paper cleanly around limbs without clipping is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting a giant prism to paint a floating glove or your gray fur in rainbow stripes gives dreamy spectacle, though making directional aiming feel deliberate with a simple swat is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Unfurling a literal-minded banner of your silhouette or a crooked-bow parcel nails dry Depot humor cheaply, though keeping the banner legible at shelf height and hiding intentional is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Waiting for a fly or swatting early so Robin inspects an empty paw is a witty timing joke, though keeping a tiny procedural fly readable and Robin's glass reaction framed at sill height is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Getting hoisted inside crackling packing paper is a fun sight gag, though the quiet branch feels flat and using a meow to trigger a loose-paper claw muddies the Depot's label-obeying logic."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tipping a cork raft by landing on its edge has playful physics potential, though a lone waving brush bristle is hard to read procedurally and too slight a contrast to make players try both landings."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Threading a giant drifting key to wear a halo sounds whimsical, though the key-handle geometry invites clipping and visual confusion while staying aboard for a gentle tap feels underwhelming."
+    }
+  ]
+}

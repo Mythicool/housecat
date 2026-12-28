@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:12:11.167Z",
+  "digest": "ba422b6f6500671a40efe23fee618b5abdc7518b10706fe2c2a140b14e89736e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Playful floor-level ice hockey yields two great gags that pull Robin down to cat height, though tuning slick sliding physics and expressive procedural floor poses without stiffness is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Floor-level camouflage against a rolling draft stopper is cheap to prototype and instantly funny at cat height, but staying still risks feeling passive unless Robin's confused hand reads clearly."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Dragging a WRAP label to target yourself or a crate nails Depot's systemic rule with clear floor-level gags, though wrapping procedural paper loops on a moving cat risks clipping and 60 fps bloat."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Cat-in-a-box instinct meets SHAKE-label slapstick with readable ear-clinging peanuts or a decorated broom, but keeping loose peanut scatter cheap at 60 fps without noisy visual clutter is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Reversible hamster-wheel rolling inside a giant hair roller is a standout Under toy, yet making a procedural shoelace read cleanly as a wig and floating jellyfish at 60 fps without obscuring the cat is tough."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Jumping to hold or drop a door latch for basket-laden Robin offers crisp timing comedy, but selling an elbow dance and polite door-thanking above cat height with procedural art and sound is a tough read."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flipping a hanging arrow to redirect a VIP spotlight is cheap and fits Depot's rules, yet the ceiling cobweb payoff sits far above cat height and a binary light toggle risks feeling thin on replay."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting or steadying a giant pinwheel for a ribbon moustache or sleepy fringe is whimsical, but clean ribbon winding and draping at 60 fps is fragile and the giant silhouette is hard to read from the stick."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Tipping giant floating dominoes for a surprised face or wandering eyebrow is cheap to build, but standing on the tile makes the top-down dot face nearly unreadable at cat height without zooming far out."
+    }
+  ]
+}

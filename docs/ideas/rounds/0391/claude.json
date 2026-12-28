@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:37:46.511Z",
+  "digest": "1ac8cd9fd3bd9c6364c32bb27cb2e318d0207b634312dd10a6d8f81b88b4f936",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: one swat chooses slide or proud shop-window pose, and the cat-as-parcel joke fits the label rule. Risk: the HOLD branch is only a gag, so it may feel like a dead end."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Hook: curling up as a weight is a cat-true action, and the helmet flip is charming. Risk: a slow tip may read as nothing happening, so the handle needs clear creaks and motion."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: where you land on a single object gives two readable results, ramp or owl bob. Risk: the lens and bridge targets are close together, so mislands may feel random."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a nose blot or whisker portrait gives a warm, funny moment with Robin. Risk: the reveal depends on timing with Robin outside, and it does not change the space."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: LONG and SHORT map clearly onto a reel that becomes a path or parks you. Risk: a thin cord walkway is hard to read at cat height and may need wide visual cues."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the fan is a cause the player can see blowing paper. Risk: notes that settle into a ramp strain belief, and the wind-blown paper physics is costly to tune."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a believable, cheap tip-open step with a small mystery for Robin. Risk: it is a plain door-like switch with little delight, so players may not try it twice."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: an eraser cliff versus a pencil seesaw is a nice pair of outcomes. Risk: grab-drift-roll control is fiddly physics, and the seesaw outcome has no clear purpose."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: the label picks between staying and travel. Risk: a gate around the cat is a dull result that reads like a cage, and GO is just a lift with no surprise."
+    }
+  ]
+}

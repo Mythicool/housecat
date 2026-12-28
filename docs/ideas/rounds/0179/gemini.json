@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:05:51.933Z",
+  "digest": "7ff2d8df75bdadf2964b7a11bf9b40748430e29926a04a13d053ea427780c8e8",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Pavlovian meow-training lets you summon Robin from a loaf or stay ignored via a cheap loop, though teaching the habit across timer cycles risks opaque cause-and-effect."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting once for a paw sticker or twice so the dispenser plasters its own nose is super legible up close and cheap to build, though tuning the double-swat timing window cleanly is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing on floor-level forks turns a pallet jack politely cautious while hopping off leaves the label bowing solo, though selling a bowing flat label clearly in procedural art is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pinning Robin's tape measure gives great hold-or-release comedy at cat height, though delivering the three-cats-wide punchline cleanly without text bloat or costly human animation is risky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Flipping a giant flashlight to gather floating crumbs into a hushed audience or scatter them reads vividly at cat height and runs cheap, though a pure on/off toggle risks losing novelty after two flips."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Drifting down a giant snow globe to swirl flakes or reveal a tiny keeper has dreamy spatial choice, though glass particles and viewing miniature interior action from cat height strain both readability and 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Puppeteering a giant floating mitten from inside to wave or salute is charmingly surreal, though cat-height framing inside an opaque mitten hides the exterior gesture and demands tricky procedural cloth deformation."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting and stopping a rolling pin to build a flour road for Robin's toy car has tactile timing, though low-angle flour tracks foreshorten poorly and stranding the car by letting it roll feels causally muddled."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hopping on and off a returns counter to nudge its welcome mat farther out fits Depot literalism cheaply, though leaving after one visit is a non-event and the counter edge hides the mat from cat height."
+    }
+  ]
+}

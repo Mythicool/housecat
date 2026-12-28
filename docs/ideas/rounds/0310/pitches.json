@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sock Observatory",
+    "pitch": "You jump onto the drying rack and choose which dangling sock to swat. A striped sock slips over Robin’s hand as they reach for it, making an instant puppet; swat the plain one and Robin gets a droopy mitten instead."
+  },
+  {
+    "id": "H2",
+    "title": "Cold Feet, Warm Welcome",
+    "pitch": "You paw an ice tray left on the counter, choosing the near edge or the far edge. One tip sends a cube skittering into Robin’s empty slipper; the other slides the whole tray over, giving Robin a very chilly handshake."
+  },
+  {
+    "id": "H3",
+    "title": "The Traveling Coaster",
+    "pitch": "You climb onto a cork coaster on the polished table and push off against a book. Steer toward Robin’s mug to arrive as its whiskered attendant, or push the other way and glide beneath a lampshade like a tiny, unofficial lampshade stand."
+  },
+  {
+    "id": "U1",
+    "title": "Sandfall Sleigh",
+    "pitch": "You jump into one half of a broken hourglass and swat its rim to steer through drifting sand. Aim through the falling stream and emerge wearing a towering sandy crest; circle around it and your glass sleigh collects a glittering tail."
+  },
+  {
+    "id": "U2",
+    "title": "The Polite Domino",
+    "pitch": "You leap onto a giant domino balanced on its edge and walk toward either end. It slowly tips into a bridge, carrying you to one floating shelf; walk the opposite way and it bows toward another, leaving you riding its raised end."
+  },
+  {
+    "id": "U3",
+    "title": "The Hiccuping Hairbrush",
+    "pitch": "You loaf on the back of a giant floating hairbrush, then swat bristles on either side. One side bends and springs you gently beneath a drifting hat, which settles over your ears; the other sends you through a halo of loose, floating bristles."
+  },
+  {
+    "id": "D1",
+    "title": "Stick With the Label",
+    "pitch": "You grab a loose suction cup and press it onto either of two labeled doors. The door marked UPRIGHT rolls you along with your paws on the floor; the one marked THIS SIDE UP turns until your tail points proudly at the ceiling."
+  },
+  {
+    "id": "D2",
+    "title": "Bay Light Supervisor",
+    "pitch": "You jump onto a crate beneath the loading bay light and swat its swinging label. Set it to OPEN and the machine raises the shutter to reveal a parked trolley; set it to CLOSED and the shutter lowers around you like an enormous hat."
+  },
+  {
+    "id": "D3",
+    "title": "The Unfolding Assignment",
+    "pitch": "You hide inside a flat cardboard box and push its label toward either end. The machine reads DESK and folds the box around you into a little counter; turn the label to CHAIR and it makes you a seat facing the empty counter."
+  }
+]

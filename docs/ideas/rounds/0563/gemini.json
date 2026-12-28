@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:28:09.163Z",
+  "digest": "f522de600764f7973851e40d6d2dd634c2ff0f1c7b7bf404272574f5ed233762",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Iconic baseboard spring comedy pairs noisy twang with innocent paw-silencing in a cheap procedural audio toy, though the timing loop must ensure Robin still investigates when you pin the spring."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hilarious literal-label payoff lets you crown your box or trick the stamper into crowning its own handle cheaply, but reading face-up versus face-down text and seeing the high handle at cat height is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Distinctive giant-clothespin lever lets you parasail on a handkerchief or hop off to launch a caped clothespin, though syncing the drifting cloth timing and billowing flight physics at 60 fps is risky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Analog weight play on a giant music box lid offers poetic procedural audio and motion, but backward-feeling hinge torque, cramped sightlines into the box, and stage reflections risk clarity and 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Warm household choice contrasts an oven-mitt puppet standoff with Robin tiptoeing around a napping cat, but expressive procedural puppet animation and linking a dropped mitt to feigned sleep risk feeling clunky."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Super cheap, readable dock seesaw lets you slide to a trolley or level the ramp to summon it, yet both choices end in the same reunion and the label gag feels secondary to basic ramp physics."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a lamp cord into a crooked lure brings Robin down to cat height on hands and knees, but deformable cord physics plus crawling pathing are costly and leaving the cord straight is a passive non-choice."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Cute Depot literalism pops a tiny umbrella from a KEEP DRY spotlight, but swatting versus leaving the lamp aimed has muddled cause-and-effect and sheltering an empty crate is a flat alternate payoff."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Floating wooden top imagery fits The Under's dreamlike scale, yet sitting still to flip the top and balance a key feels physically arbitrary and spinning inverted camera motion risks cat-height disorientation."
+    }
+  ]
+}

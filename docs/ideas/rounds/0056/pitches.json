@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle's Soft Knock",
+    "pitch": "You jump and tug the bedroom door handle, nudging the door against a hanging robe. Robin opens it to find you waiting; tug twice and the robe slides down around you first, leaving only your ears visible."
+  },
+  {
+    "id": "H2",
+    "title": "The Last Thing Packed",
+    "pitch": "You loaf on Robin's open suitcase, choosing the folded sweater or the empty corner. On the sweater, Robin slips a hand beneath your chin; in the corner, a tucked-away travel pillow slowly unfolds and props you upright."
+  },
+  {
+    "id": "H3",
+    "title": "A Brush With Bedtime",
+    "pitch": "You swat Robin's hairbrush off the bedside table or leave it alone. Dropped bristles-up, it catches a shed tuft that Robin later finds standing like a tiny gray quiff; left alone, the tuft stays on your head."
+  },
+  {
+    "id": "U1",
+    "title": "Windmill Weather",
+    "pitch": "You jump onto one blade of a giant paper windmill, or swat a blade from below. Your weight turns it slowly until you hang upside down; a swat sends it spinning, revealing your enormous shadow chasing its own tail."
+  },
+  {
+    "id": "U2",
+    "title": "The Accordion's Long Breath",
+    "pitch": "You land on a giant accordion's bellows or hide inside a fold. Your landing squeezes the folds flat, puffing your cheeks with air; hiding lets them open slowly, lifting you into view like a very reluctant performer."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Marble's Moon",
+    "pitch": "You push a giant glass marble from its shallow hollow or curl up beside it. Pushed, it floats overhead and magnifies your paws into enormous waving feet; left in place, it frames your sleeping face in a tiny round reflection."
+  },
+  {
+    "id": "D1",
+    "title": "Peanut Delivery",
+    "pitch": "You dig into a box of packing peanuts or leap over it. The box's label says EMPTY CONTENTS, so the machine tips it: digging leaves you wearing a peanut beard, while leaping sends a squeaky avalanche after you."
+  },
+  {
+    "id": "D2",
+    "title": "Sorting Paddle's Dilemma",
+    "pitch": "You loaf in front of a sorting paddle or swat its hanging label. The label reads KEEP FLAT, so the paddle presses itself politely against the floor for your loaf; flipped to KEEP MOVING, it sweeps you gently sideways."
+  },
+  {
+    "id": "D3",
+    "title": "The Tape Dispenser's Gift",
+    "pitch": "You grab the loose end of a giant tape dispenser or walk beneath it. Its label says WRAP ONE PARCEL, so grabbing makes it wind a loose paper band around your middle; walking past earns you a tidy paper bow."
+  }
+]

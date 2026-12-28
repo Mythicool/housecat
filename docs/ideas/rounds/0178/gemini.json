@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:03:50.485Z",
+  "digest": "9b6454ed2c32d9f9bed885a74b42a6f0a2f69766c5fcf90291f498279b6d48a6",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Unrolling a bright floor ribbon to lure Robin onto her knees delivers peak household mischief right at cat height, though procedural kneeling animation and tape snagging on furniture are the main risks."
+    },
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Headfirst versus tail-first entry yields two hilarious Depot gags right at cat height, though making reverse backing-in feel natural without sleeve camera clipping is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A cheap parametric bedspring turns a familiar crouch-bounce into a delightful wire-skirt reveal when you step off gently, but telegraphing that gentle exit without coil clipping is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Digging bow versus stern for a summit launch or goofy mitten-sail retreat creates a charming Under toy, though faking a diggable mitten mound cheaply at 60 fps while keeping boat ends readable is risky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting one packing peanut to flip between OVERSIZE and TINY cat hats is dead cheap and instantly funny, but small label text is hard to read at cat height and the gag lacks depth beyond the sticker."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Reversing the laser-pointer trope to make Robin chase a mirror sunbeam is clever household mischief, but keeping floor mirror, high wall patch, and Robin's eyes readable at cat height is a major framing risk."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Carrying an empty carton across a weighbridge offers a cheap two-route branch to shelves or slippers, though it plays like a routine weight-elevator and overhead signage is easy to miss at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tugging rack spoons for a Robin-summoning clatter versus nudging for a spoon salute suits procedural metal audio, but fiddly spoon physics risk jitter and the quiet salute can misread as a glitch."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Swatting a wind-up mouse to tow a giant teacup has strong dreamy Under charm on a cheap orbit setup, but unwinding into bobbing in place feels like a dull cancel state rather than a second payoff."
+    }
+  ]
+}

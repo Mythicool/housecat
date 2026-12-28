@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Fan Mail",
+    "pitch": "You swat a sticky note from the desk fan's grille and watch it flutter onto Robin's head, revealing a doodle underneath. Leave the note alone and the fan makes its loose corner flap like a tiny applause."
+  },
+  {
+    "id": "H2",
+    "title": "The Window's Other Whiskers",
+    "pitch": "You rub your cheek against the frosted window, clearing a patch that reveals a pigeon standing inches away. Meow instead and Robin wipes a wider circle, exposing the pigeon's equally round companion staring back at you."
+  },
+  {
+    "id": "H3",
+    "title": "The Slipper's Hidden Tenant",
+    "pitch": "You hook a paw into Robin's fuzzy slipper and pull out the toy mouse you've been searching for. Curl up on the slipper instead and Robin slides a foot inside, discovering the mouse when its tail pops out."
+  },
+  {
+    "id": "U1",
+    "title": "Through the Wrong Lens",
+    "pitch": "You jump onto one lens of a giant pair of spectacles, tilting it toward a floating pebble that suddenly looks enormous. Land on the other lens and the pebble shrinks, revealing a whole ring of tiny pebbles around it."
+  },
+  {
+    "id": "U2",
+    "title": "A Little Less Moon",
+    "pitch": "You swat a giant rubber eraser across a pencil moon, rubbing away enough graphite to reveal a grinning face. Push the eraser past the moon instead and it drifts back covered in gray, wearing the face itself."
+  },
+  {
+    "id": "U3",
+    "title": "The Teabag's Secret Fleet",
+    "pitch": "You grab the string of a giant floating teabag and tug, drawing its paper tag toward you to reveal tiny boats printed underneath. Let go early and the tag drifts away, towing the teabag like a very reluctant whale."
+  },
+  {
+    "id": "D1",
+    "title": "Delivery on an Incline",
+    "pitch": "You swat a ROLL label onto the van ramp, and its rollers carry your parcel body gently into the van, where a cushion inflates. Leave the label off and the ramp stays still, letting you stroll aboard while the cushion remains flat."
+  },
+  {
+    "id": "D2",
+    "title": "Handle With Slack",
+    "pitch": "You grab a LOOSE label from the cord reel and stick it to the casing, making the reel unwind into a springy nest around you. Leave the label where it is and the reel winds up, lifting its plug into a neat little salute."
+  },
+  {
+    "id": "D3",
+    "title": "The Official Bedmaker",
+    "pitch": "You jump onto a folded packing blanket beneath a machine marked with a TUCK label, and two soft paddles fold its edges around you. Pull the label off first and the paddles spread the blanket flat, leaving you magnificently exposed."
+  }
+]

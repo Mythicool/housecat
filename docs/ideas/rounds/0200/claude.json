@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:45:26.376Z",
+  "digest": "2e7b1a616cef66b9d78ef7ff14a0774d1664624916fba1e9cb5b60addd87e87a",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A bag-monster sneaking up on Robin and a tail poking out from under the table are both funny and clear at cat height. Risk: paper-bag deformation and Robin's reaction may cost a lot to make procedurally."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A swung shadow becoming a bridge is pure dream logic and distinctive to The Under. Risk: the shadow must read clearly as solid ground, and the jump-to-numbers path feels weaker."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The ceremonial spin and the confused arrow circling a still cat make label obedience instantly readable and cheap. Risk: both outcomes are passive, so a second try may not reveal anything new."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "An endless tissue pop-up is a true cat obsession and very cheap to prototype. Risk: with no Robin reaction, the push-back cuff is subtle and the choice may feel low-stakes."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "LIGHT and HEAVY labels that move the cat up or down teach Depot rules cleanly through traversal. Risk: it reads as a lift switch rather than mischief, so the delight may be thin."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cart circling the cat because of a dropped label is a charming case of machines obeying literally. Risk: leaving the label alone is a non-action, and the map-to-floor link may be hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A whistling giant button that goes silent and turns under a loaf gives The Under a nice sound-led moment. Risk: both outcomes are mild drifts with little visible consequence."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Loafing in a sock drawer is believable and cute. Risk: how Robin returning a sock creates an exit doorstep is confusing cause and effect that players may not read."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Chalk lines rising into walls is an evocative giant-object idea. Risk: riding around on a low wall is unclear at cat height, and jumping over the chalk only undoes the effect."
+    }
+  ]
+}

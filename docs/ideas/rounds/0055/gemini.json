@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:46:42.948Z",
+  "digest": "99752f27414fa2c97e4eeaa2af9046e459baefa0aa30bf469262239659910e11",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Deadpan payoff where the clerk solemnly waves at either end demands trying both labels on a cheap turntable, though the BACK turn risks putting the clerk's wave out of frame at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Loafing in a creeping sunbeam to force Robin to read around you or rotate the whole book is peak cat mischief on a cheap setup, though Robin reading around your shadow is hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting FLAT or FLUFFY to flatten sleek or puff into a startled parcel is instant cat-height slapstick, though procedural fur needs bold silhouettes and risks feeling like a lone toggle without a reaction."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Landing center versus edge on a giant bouncing stamp turns a neat star into a goofy moustache with playful spatial nuance, though riding atop the stamp risks hiding the print below until a clear rebound reveal."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Contrasting a pounce that hoods you in a dish towel against a gentle red-carpet tug gives two distinct gags, though clipping-free procedural cloth at 60 fps is tricky and Robin's reaction is missing."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Raising a pallet stage versus sinking until only your ears peek over is cheap and iconic at cat height, though DISPLAY lacks a pitched audience or comedic payoff, risking a plain elevator toggle."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Batting a giant floating compass needle to point at a fish magnet instead of north is a cute surreal toy, though painted north is a tame straight-man payoff and a huge flat dial is awkward to frame at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Pulling a giant sofa-underbelly zipper into a lopsided grin is evocative, though letting go early feels like an aborted move rather than a second joke and the giant grin is hard to read up close at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Timing a snowy coat-hem swat against Robin's reach is grounded at cat height and cheap to build, though crowning one boot versus the other with snow is nearly the same gag twice with weak replay pull."
+    }
+  ]
+}

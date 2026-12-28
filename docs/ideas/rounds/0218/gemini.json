@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:23:14.439Z",
+  "digest": "8216b47528b6dc097f4fb867352b30c32007d8058e440a09bfb06fc82095f15b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing like a parcel to choose between a bubble belt and a trailing box nails Depot comedy cheaply, though the towed box risks geometry snags and overshadowing the belt unless its bubbles pop as you walk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Staging Robin's slippers at floor level for a slapstick clap or scoot is tactile, cheap household mischief, though waiting for Robin's step risks slow pacing if approach timing or toe-to-toe tolerances feel finicky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Tilting giant floating spectacles to warp your shadow into a noodle or potato is a witty, cheap Under toy, though a low cat-height camera could struggle to frame the rug below clearly without smart angle tilting."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Swatting a giant floating teacup's rim to gain a roof or sit inside with your tail as a tiny handle is an iconic Under gag, though swinging a solid cup around the cat risks camera occlusion and fussy tail alignment."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Peeling a FLAT label over a chute mouth to subvert a Depot machine is a tactile rule-bending hook, though riding upright versus sideways down a spiral risks feeling too passive and visually subtle once sliding."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Jumping around a visible twist on a giant unspooling ribbon to end up in a bow or sash has strong Under charm, though wrapping procedural ribbon cleanly around a moving cat risks clipping and costly 60 fps physics."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding an IN/OUT ramp to a lit box mountain or giant lunchbox delivers cute cat-heaven destinations, though it plays like a one-off binary door trigger with pricey set-pieces and overhead labels hard to read low."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tilting Robin's desk fan for paw fur-socks or a spiky fringe is a playful two-state visual gag, though Robin's hair sits awkwardly above cat eye level and procedural fur-socks risk reading as noisy, unreal clutter."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tipping a trivet with a coaster to scatter clattering teaspoons offers crunchy table mischief, though the centered drop is a dull non-event that turns a two-way choice into a one-note gag with jittery spoon physics."
+    }
+  ]
+}

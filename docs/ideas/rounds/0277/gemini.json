@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:33:14.771Z",
+  "digest": "c3486c070419e8838a6b82dba724da6928b97ae0c3d5e51fa2276d94bbad257b",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Swatting a giant measuring tape to roll it like a wheel or unwind it into a ribbon ride gives bold, text-free Under spectacle, though jitter-free unspooling and clean resets are the main prototype risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Playing peek-a-boo with a literal-minded parcel door that counts the cat as package one is cheap and hilariously on-theme, but framing the door label and 1-to-0 counter legibly at cat height is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Choosing between sliding safely onto a chair or wearing a fallen dishcloth as a hood is instant cat slapstick without text, though faking convincing cloth drape and sliding at 60 fps without clipping is the big risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting the plug for a crooked chain parade or the chain to make Robin's duck nod is a cheap, infinitely repeatable tub toy, though separating plug-versus-chain hitboxes cleanly at cat height is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting hanging ribbons to wear a machine-tied bow or watch an empty box get wrapped fits The Depot cheaply, though tiny ribbon labels are hard to read at cat height and repeat swats need a playful reset."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The deadpan gag of a SIDEWAYS tray still tipping you upright is cheap to build and fits The Depot, but both landings feel mechanically similar and the joke leans too hard on floor-level text."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Pawing a napkin to hoard crumbs or erase the evidence has cute household mischief, but tiny crumbs and near-versus-far corners read poorly at cat height and scattering kills repeat play."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant floating powder puff like a balloon has lovely Under charm on a cheap budget, but letting go is a passive exit that strands you while the distant tiny-bow payoff barely reads."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Turning a giant puzzle tab into a duck's hat or huge foot is a cute dreamlike pun, but a flat painted puzzle is nearly unreadable at cat height and rotating it by pushing feels fiddly and costly to fake procedurally."
+    }
+  ]
+}

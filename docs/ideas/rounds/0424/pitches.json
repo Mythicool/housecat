@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Morning Edition",
+    "pitch": "You swat the edge of Robin's folding newspaper, creasing it into a little ramp you can climb onto the sofa. Leave the fold flat instead, and Robin lifts the paper to reveal you sitting squarely on the headlines."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf at the Threshold",
+    "pitch": "You grab Robin's wool scarf and pull it across the hallway, making a soft ridge you can hop over. Pull one end around the doorstop instead, and the scarf bunches into a nest that Robin carefully steps around."
+  },
+  {
+    "id": "H3",
+    "title": "The Slipper Exchange",
+    "pitch": "You nose one of Robin's slippers beneath the chair, leaving its mate conspicuously alone. Push it beside the other instead, and Robin slips both on, then shuffles across the room with you riding on one toe."
+  },
+  {
+    "id": "U1",
+    "title": "Corkside Mooring",
+    "pitch": "You jump onto a floating cork raft and push off an enormous cup, drifting through its handle. Push off the saucer instead, and the raft glides beneath the cup's lip, where your reflection stretches into a very tall captain."
+  },
+  {
+    "id": "U2",
+    "title": "A Flake with Stairs",
+    "pitch": "You land on a giant paper snowflake and fold one soft point down to reach a floating spool below. Leave the point open and leap onto it instead, and the whole snowflake slowly turns, putting you upside down above the spool."
+  },
+  {
+    "id": "U3",
+    "title": "The Teaspoon Ferry",
+    "pitch": "You jump into the bowl of a giant floating teaspoon, tipping its handle toward a lost marble you can walk across to. Land on the handle instead, and the bowl rises around you like an absurdly shiny helmet."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf Life",
+    "pitch": "You swat a loose label on the lost parcel shelf onto your fur, and the shelf slides you into an empty cubby. Leave the label on the shelf instead, and it presents the cubby to you like a tiny stage."
+  },
+  {
+    "id": "D2",
+    "title": "Special Delivery Slot",
+    "pitch": "You poke your paw through a parcel locker's return slot, and its label reader opens a low door for your whole body. Meow beside the slot instead, and a higher door opens to reveal an empty box wearing a bow."
+  },
+  {
+    "id": "D3",
+    "title": "The Sorting Brush",
+    "pitch": "You rub against a stationary sorting brush, peeling a floor label loose so a conveyor carries you gently to a padded bin. Jump over the brush instead, and the conveyor carries the brush away while you watch from the floor."
+  }
+]

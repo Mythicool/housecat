@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:16:45.322Z",
+  "digest": "d2780b31d1e9d79137bd3badd1e01047b8add5a7e0e1cd07e6231768b1b8133c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A tiny box that the cat squeezes into is an instant laugh, and the labels make the result clear. Risk: the pillow choice may feel like a single right answer instead of two equal joys."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A fur wig on the roller is a funny, believable result, and the roller is cheap to prototype. Risk: the swat aim must read clearly at cat height, or players will miss the fur patch."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The lid that presents the cat as a framed portrait is a charming reveal for Robin. Risk: the seesaw physics on soft cushions may feel random unless each end shows its result first."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A reflection that copies the cat's stare is delightful and different from the others. Risk: a live mirror reflection costs a second render, which strains the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Ears above the rim and beads that orbit like moons make a strong dream image. Risk: many beads moving at once hurt performance, and the rim landing is hard to aim."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The cat peering out through the box handle is a cute payoff, and the labels read well. Risk: placing the label sleeve on one side of the box before the scanner passes is a fiddly action."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Paws waving skyward from a spinning thimble is funny. Risk: the open side and the dented side look too similar, and the spin can make the camera hard to follow."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The paper hat on the returned box is a good small gag. Risk: an empty chair passing by is a weak payoff for FORWARD, so the choice feels lopsided."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A wind-up mouse in a dream has charm. Risk: a key that turns a page around the cat is confusing to read, and neither result connects clearly to the cat's swat."
+    }
+  ]
+}

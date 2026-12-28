@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:40:51.728Z",
+  "digest": "d684f160eeac532e4d27f15e9f5730c14b46f28dd577df53a5fb9c40d5b731b2",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Floor-level ice-cube play turns chasing or waiting into kinetic banter with Robin's socked feet on a cheap prototype, though waiting risks feeling passive without a clear sock-nudge telegraph."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting MORE or LESS in a parcel box delivers instant cat-height slapstick from ear-deep burial to a single nose peanut, but faking a convincing peanut cascade without blowing the 60 fps budget is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Giant teacup acrobatics contrasted with popping inside to peek over the rim is pure dreamy cat joy on one cheap mesh, though pulling toward handle versus base on a curved rim risks muddy directional input."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A giant paper pinwheel that either whirls around you or bows like a courtly host is wonderfully distinctive and cheap to animate, though swatting tip versus hub while floating risks finicky aiming and blade occlusion."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Crouching by a dipping door latch creates authentic ambush suspense between standing guard and springing behind Robin, yet framing a human-height handle cleanly from cat level without awkward camera tilt is tough."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Loafing under a ribbon dispenser for a deadpan flat stripe or a bouncy collar loop is charmingly absurd, yet springy procedural ribbon physics risk clipping the cat while FLAT may feel dull beside CURLY."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flipping bay lights between DAY and NIGHT for a conveyor-delivered visor or tiny blanket nails literal machine humor, but it plays like a passive prop toggle and fitting procedural cloth to the cat adds fussy work."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Pushing off a giant floating domino into a flip or solemn upright chaperone is cheap and poetic, but unveiling a plain blank underside feels visually underwhelming and floaty kick angles are easy to misread."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Wearing a tugged oven mitt or letting it swing back to pat Robin's arm has cute slapstick appeal, yet counter-height hooks, fiddly cloth-hat draping, and contrived pendulum timing hurt cat-height readability and cost."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:46:59.969Z",
+  "digest": "f4053d4ccbe0a7836d47bb72a7c2245962614519000ea426d9c64deb2e3bf195",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Labeling your own fur turns the Depot rule into a funny self-joke you will try twice. Risk: a label sticking to the cat must read clearly at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Tap strength gives two readable, believable results, and the paw crown is charming. Risk: draping tinsel needs cheap rope physics to hold 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A box on your back is a strong visual gag, and the push direction clearly picks the label. Risk: the paper-handle wrap is less readable and weaker than the box."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Handle or roll is a clear cat-height choice, and the fur trophy for Robin is sweet and odd. Risk: players may not see the difference between the two push points."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The coaster hat is cute and cheap to build. Risk: both outcomes are small, and a claw flip landing exactly under the cup strains belief."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Grip choice on a giant key fits the lost-things dream, and the bouncing contents feel rewarding. Risk: many bouncing objects strain performance, and the grip points need clear cues."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Tipping a giant thimble has a nice sense of weight. Risk: both choices end the same way, as a fluffy cat, so the choice has little meaning."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "The two-faced gate shows the label rule clearly. Risk: the cat only rides past boxes, so the result is passive and gives the player little to do."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Landing on a floating safety pin has a nice dream image. Risk: the two pincushion outcomes are almost the same, and the landing spot is hard to aim."
+    }
+  ]
+}

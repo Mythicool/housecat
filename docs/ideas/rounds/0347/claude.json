@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:06:29.254Z",
+  "digest": "fd13e8da2fd036376bfb13e9e8efe4ea72d75ea830e2e0811843a5c654697fb8",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Both branches pay off: swinging socks or a puzzled Robin hunting the thump. It is a cheap pendulum at cat height. Risk: the search must read clearly without a timer or fail pressure."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A crooked line in the notebook or a solemn inspection makes a funny, believable fork. Risk: desk-top framing may lose cat height, and a rolling pencil needs dependable physics."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "This is the clearest 'machines obey labels' rule: a label changes the weight, so the hoist lifts the box. Players can predict and reuse it. Risk: it may feel like a dry switch puzzle without a comic beat."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A springy whisk bridge and a bobbing failed reach both feel tactile and dreamlike. Risk: tuning the spring timing so that jumping off early reads as a choice, not a mistake."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Ears flattening on the express rush is a lovely payoff, and the slow puzzled turn is charming. Risk: the conveyor takes control away, so the moment may feel like a cutscene, not play."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin stepping carefully over a bunched mat is delightful. Risk: a 'gap between floor tiles' is not believable, and dragging cloth is costly to simulate and read."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The tiny desert statue is a great image, and the sand reveal suits The Under. Risk: a slow particle stream strains the 60 fps budget, and the payoff takes too long."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A dangling tail on an upright box is funny. Risk: the word is hidden until the cup is pulled, so players cannot predict the outcome, and the label logic feels random."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A drifting funnel boat is a pleasant dream image. Risk: both branches look like small rotations, so the result is hard to read, and it lacks a memorable payoff to try twice."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Produce Department",
+    "pitch": "You hide inside a paper grocery bag or swat its side from outside. From within, your ears push up two little peaks; from outside, the bag skids across the floor. Robin spots the moving groceries and asks who bought ears."
+  },
+  {
+    "id": "H2",
+    "title": "The Box Has Eyebrows",
+    "pitch": "You gently tug one tissue from the box, revealing a pair of printed eyes hidden beneath it. Pull from the other corner instead, and the tissue stands like a spectacular white eyebrow. Robin notices the box suddenly looking surprised."
+  },
+  {
+    "id": "H3",
+    "title": "The Polite Placemat",
+    "pitch": "You slide under the edge of Robin’s woven placemat or press a paw onto its curled corner. Hiding lifts the empty plate like a tiny stage; pressing flattens the mat and sends a loose napkin sailing into Robin’s lap."
+  },
+  {
+    "id": "U1",
+    "title": "Shadow on a Giant Dial",
+    "pitch": "You jump onto the raised pointer of a giant pocket sundial or loaf beside its rim. Your weight tips the pointer, sweeping its enormous shadow across the dial; loafing leaves it upright, with your own shadow wearing a magnificent pointed hat."
+  },
+  {
+    "id": "U2",
+    "title": "A Door in the Doodle",
+    "pitch": "You swat the chalk sun in a giant drawing, or jump onto its drawn doorway. The sun rolls across the floor, trailing a bright line; the doorway folds open to reveal another chalk cat, who copies your jump a moment late."
+  },
+  {
+    "id": "U3",
+    "title": "The Enormous Lost Marble",
+    "pitch": "You push a giant glass marble or curl up against it. A push sends it drifting slowly past, with your reflection stretched into a long, wobbly cat; curling up makes it settle beside you, shrinking your reflection to a round speck."
+  },
+  {
+    "id": "D1",
+    "title": "One Very Mobile Parcel",
+    "pitch": "You step onto a stretch wrap turntable beneath a label marked DISPLAY, or swat the label over to PARK. DISPLAY slowly turns you past the night camera like a prized ornament; PARK stops the table facing a conveyor of bowing cardboard boxes."
+  },
+  {
+    "id": "D2",
+    "title": "Aisle of One",
+    "pitch": "You paw either branch of a low route map labeled SHORT or SCENIC. SHORT sends your parcel tray straight to a waiting cushion; SCENIC carries it around one shelf, where a helpful machine presents the same cushion with a paper crown."
+  },
+  {
+    "id": "D3",
+    "title": "The Compliment Printer",
+    "pitch": "You meow beside a label printer or sit silently in front of it. The machine prints a label reading VOCAL DELIVERY for your waiting tray; silence earns QUIET CONTENTS and a little felt hood, which lowers over the tray like a lampshade."
+  }
+]

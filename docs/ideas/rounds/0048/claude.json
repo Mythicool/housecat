@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:29:37.602Z",
+  "digest": "e24826af98335bad608c76b93a97d49a33d60a86a73950266a408469a50975a2",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A tug-of-war with Robin's lace ends in a lace wig, which is clear, funny and fits existing grab actions. Risk: shoe drag physics and Robin's lift animation must read cleanly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The giant spoon works as a seesaw ride, a simple and cheap way to use scale. Risk: the bowl and handle choices may feel like plain platforming, not mischief."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The FLUFF label makes a cat-sized paper mountain or a tumbleweed, so the machine-obeys-labels idea reads instantly. Risk: puffed paper particles could strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin going cross-eyed at a fly is a strong payoff for patience. Risk: a tiny fly is hard to read, and the waiting choice feels passive."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being raised by a forklift or framed in a pallet doorway shows the Depot logic well. Risk: a forklift lifting a load near the cat can feel unsafe, not playful."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A rainbow sliding onto your own fur is charming and fits the dream. Risk: the glove payoff is weak, and procedural light beams may cost more than they return."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Snow landing on your nose as Robin turns is a nice beat of timing. Risk: the puddle reflection branch is slow, abstract and costly to render."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A compass seesaw that points at lost keys is a neat image. Risk: both outcomes are only a change of pointing direction, so the consequence is subtle and not distinct enough."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Carrying film off a spinning roll fits the ROTATE label. Risk: a cat near stretch wrap suggests entanglement, and both outcomes have a weak payoff."
+    }
+  ]
+}

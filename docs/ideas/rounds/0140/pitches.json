@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag With an Audience",
+    "pitch": "You hide inside a paper grocery bag while Robin puts groceries away. Stay perfectly still and Robin peers in, finding two glowing eyes; swat the bottom and the bag scoots across the floor, making Robin chase the groceries' apparent getaway vehicle."
+  },
+  {
+    "id": "H2",
+    "title": "The Box That Sneezes",
+    "pitch": "You grab a tissue protruding from its box. Pull it and a fresh corner pops up for another round; sit perfectly still beside it and the heating vent lifts the tissue against your nose, giving you an unwelcome paper moustache."
+  },
+  {
+    "id": "H3",
+    "title": "Remote Control Negotiations",
+    "pitch": "You loaf on the television remote while Robin settles onto the sofa. Stay still and Robin stretches around you to reach a button; step off and Robin presses it easily, only for you to sit directly in front of the screen."
+  },
+  {
+    "id": "U1",
+    "title": "Shadow Toward Tomorrow",
+    "pitch": "You swat a giant pocket sundial's pointer toward either of two painted landing pads, making its shadow touch the chosen pad before you jump. Land on one and you bounce through a floating hat; choose the other and its enormous brim catches you."
+  },
+  {
+    "id": "U2",
+    "title": "A Door Drawn Sideways",
+    "pitch": "You paw a loose piece of chalk across a giant slate, completing either a doorway or a window outline. Jump through the doorway and drift out upright; choose the window and you emerge sideways, still wearing the chalk frame like a portrait."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Spare Contact Lens",
+    "pitch": "You jump onto a giant lost contact lens floating over a cluster of buttons. Stand still and it slowly magnifies your paws for everyone below; swat its rim and it tilts, shrinking your reflection until your ears look absurdly enormous."
+  },
+  {
+    "id": "D1",
+    "title": "Rotisserie Recognition",
+    "pitch": "You step onto a stretch wrap turntable beneath a label reading ROTATE FOR INSPECTION. Stay still and the machine slowly presents each side of you to a mirror; swat the label off and it stops, leaving your tail inspecting itself."
+  },
+  {
+    "id": "D2",
+    "title": "A Detour for One",
+    "pitch": "You swat a route map's hanging corner, exposing either its LEFT or RIGHT parcel label to a camera. The conveyor follows that label: left delivers you beside a stack of empty boxes; right brings you past a fan that flattens your whiskers."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Printer's Portrait",
+    "pitch": "You sit beneath a label printer marked PRINT ON ARRIVAL. Stay perfectly still and it feeds a label onto your back, sending a little cart to collect you; walk away first and the label lands on the floor, which the cart politely approaches."
+  }
+]

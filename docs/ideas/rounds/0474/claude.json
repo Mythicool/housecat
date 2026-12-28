@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:21:30.184Z",
+  "digest": "7b9cbd24f4148b5ebf7395da1565dde83498059209ce5d764df3c1c0d9ffdaa3",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin's fingertip meeting your nose through cleared frost is a tender, readable payoff, and the paw-print swat is a real alternative. Risk: Robin's delayed noticing may feel random without a clear cue."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pinning an arrow is a crisp label-to-machine choice, and the paper crown is a funny cat-height payoff beside a useful lift. Risk: the tiny arrow on a parcel may be hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "COIL versus UNCOIL is clear, and one result builds a jumpable path while the other builds a silly nest. Risk: the cord simulation could break the 60 fps budget, so it needs a cheap spline fake."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A delayed reveal of paw craters or a fur coat on Robin is very believable mischief. Risk: the consequence arrives later and away from the act, so players may not link the cause to the effect."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The blanket fold is cozy and the flapping box is cute, so the labels read clearly. Risk: RUSH is something you only watch, which makes the choice uneven and gives little reason to try both."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A thread moustache on a giant button is a charming dream image. Risk: the two holes look identical, so the choice feels arbitrary and the thread physics adds cost."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin wiggling the fringe and stepping around a loafing cat are warm, cheap moments. Risk: the fringe reveal is a weak hook and both results feel mild."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A crumb beard is a funny particle payoff that costs little to build. Risk: the pencil-groove result is hard to see and dull, so the second choice gives little reward."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Squeezing through springy whisk wires is a nice tactile idea. Risk: the cage forms behind the cat, out of view, and the 'dignified shape' result is no change at all."
+    }
+  ]
+}

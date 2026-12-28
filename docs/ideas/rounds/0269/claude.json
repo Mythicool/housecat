@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:07:06.256Z",
+  "digest": "280fa161a0bd4972e61adf9e9be1c7524c3c919010a116cb5762fafa354d5f1c",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Labels obeyed literally give two warm, readable outcomes: buried to the ears or one peanut tucked close. Risk: the peanut mound needs instancing to hold 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A believable counter swat ends in a nose stripe or a dishcloth pastry, and both read at cat height. Risk: the cloth wrap and flour dust could cost more than a cheap prototype."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The sleeve over the head with two ears poking out is a strong image, and the crumb trail is a nice contrast. Risk: drifting grabs in dream space may feel vague to control."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A furniture belt versus a snap-home is real tape-measure play with a clear cause. Risk: a flexible strip wrapping a leg needs fiddly procedural geometry, and the bow strains belief."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Landing on a label to steer a machine fits The Depot, and the giant pallet perch is funny. Risk: foam corners are a weak payoff next to OVERSIZED, so the choice may feel uneven."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A lap delivery from the night clerk is a warm reward that fits the theme. Risk: the UNKNOWN question-mark stack is abstract, and a clerk adds human animation cost."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Static cheek fur is a cute, readable result. Risk: Robin crawling under the dresser needs costly human animation and shifts focus away from the cat."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Jumping into a solid light beam is a fresh dream idea. Risk: the result is floating versus drooping laces on a boot, which is subtle and has little effect on the cat."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Riding a snowflake in a giant globe has charm. Risk: the blue and orange colours have no logic, so the choice is arbitrary, and a tail wig from a chimney is hard to read."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:09:02.642Z",
+  "digest": "2b1ab11212a823c04aaaf5d76fafc15065c7d097fb9207f52946b8a5151840e7",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Spatial end-vs-center landings turn a giant accordion into a cheap, musical bellows toy, though the folding pleats risk occluding the cat or feeling stiff when both ends bow upward."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting a PAUSE label onto or off the pedal nails Depot's rule with a deadpan droop versus a floor-chase ribbon, though procedural tape curling and drooping cleanly at 60 fps is fragile."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Pulling or pushing a giant safety pin gives a cheap spring toy with a cozy loop perch or buoyant drift, but a snapping clasp risks feeling hazardous and pull-vs-push needs clear cat controls."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Staying on a RETURN TO SHELF lift or bailing delivers dirt-cheap, cat-height deadpan comedy, yet the fixed label limits player agency and risks making it a one-joke scripted beat."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tipping a floating saucer or sitting under its hat offers a cheap, dreamy two-target jump choice, but tall teacup walls and an overhanging rim risk hiding the cat and punchline at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Tugging Robin's mitten cuff or thumb creates lively floor-level puppetry right at cat height, but hollow knit deformation and fine sub-target grabs strain existing cat actions and a cheap prototype."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Bumping THIS SIDE UP onto a sorting paddle cheaply uses Depot's label verb, but leaving it alone is a weak non-choice and the upright bay presentation reads fuzzily from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Stowing away in Robin's suitcase or waiting for a shirt tuck feels warmly authentic, yet both branches leave the cat passively waiting on costly procedural human lifting and cloth animation."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Batting tinsel to crown Robin has cat-mischief charm, but doing nothing offers no real second choice, the payoff sits high above cat height, and sliding garland physics is fussy at 60 fps."
+    }
+  ]
+}

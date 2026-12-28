@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's Last Plate",
+    "pitch": "You swat a plate in the dish rack, making it wobble and ring; Robin peers around the corner with a dish towel like a surrender flag. Stay perfectly still instead, and a dripping cup lands one cold drop on your nose."
+  },
+  {
+    "id": "H2",
+    "title": "The Silent Crossing",
+    "pitch": "You step on the squeaky floorboard and Robin turns to find you frozen halfway across, one paw raised. Hold still until Robin looks away and you can sneak past; step again and Robin answers the squeak with an exaggerated bow."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Peg's Big Moment",
+    "pitch": "You tug a wooden laundry peg from the edge of Robin's drying rack, sending a sock fluttering onto your head. Leave the peg alone and loaf beneath the rack instead, and Robin clips the sock up while you watch, unobstructed."
+  },
+  {
+    "id": "U1",
+    "title": "The Buried Admiral",
+    "pitch": "A giant toy sailboat lies buried in a dune of buttons, with its bow and stern clearly exposed. Swat the bow and it rises nose first, launching you backward; swat the stern and its tiny painted captain pops up beside you."
+  },
+  {
+    "id": "U2",
+    "title": "A Longer Look",
+    "pitch": "You jump onto a giant telescoping spyglass and ride its sliding section outward, revealing an enormous painted eye on the lens cap. Loaf on the retracted tube instead, and the cap drifts past your face, giving you a very slow wink."
+  },
+  {
+    "id": "U3",
+    "title": "The Hanger's Slow Swap",
+    "pitch": "You grab one end of a giant floating coat hanger and pull, rotating its hook toward a drifting mitten that settles over you. Grab the other end instead, and the mitten lands on the hook like a hand waving goodbye."
+  },
+  {
+    "id": "D1",
+    "title": "The Weighbridge's Estimate",
+    "pitch": "You loaf perfectly still on the weighbridge until its display settles; a machine applies a label reading FEATHER and a fan lifts your fur. Step off before it settles instead, and the machine labels your abandoned paw print HEAVY."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow at Work",
+    "pitch": "You swat a loose direction arrow on the floor, turning it toward a little conveyor. The machine follows the arrow and delivers a box directly to your paws; leave it pointing at the wall and the box politely queues there instead."
+  },
+  {
+    "id": "D3",
+    "title": "Aisle of One",
+    "pitch": "You meow beneath a hanging aisle sign labeled QUIET DELIVERY, and a machine lowers a padded hood over you. Stay perfectly still and silent instead, and the machine rolls out a tiny red carpet, apparently satisfied that the parcel is cooperating."
+  }
+]

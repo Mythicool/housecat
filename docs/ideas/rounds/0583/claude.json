@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:04:27.529Z",
+  "digest": "20bb159d5c2d733960fbd18f52d529c90ab77d56e5e5e09e0e89e20c1ff6ad93",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Classic cat seat-theft with two clear outcomes Robin reacts to at cat height. Risk: Robin's confused hand-look and kneel animations must read clearly without dialogue."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A timing choice that pays off twice, with a tissue hat or a dented tissue. Risk: the pounce window must be readable, or the choice feels random rather than chosen."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Wearing a label turns the cat into a parcel, with a tour or a mirror reveal. Cheap spline conveyor. Risk: the wall map must show both routes before the swat."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Rising chalk lines are distinctive and dreamlike, and the spiral nest is lovely. Risk: freeform drawing and tightrope balance grow scope fast, so constrain them to a few shapes."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Gentle versus hard shoves are clear, and the bobbing beads are charming. Risk: the cradle return is subtle and the abacus feels less tied to lost things under a sofa."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "PARADE past blinking scanners is a cute payoff that uses the label rule directly. Risk: PARK is dull and the idea overlaps D1, so it is weaker as a second Depot beat."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Floating up in a billowing pocket or wearing a giant apologetic hat is delightful. Risk: real-time cloth simulation strains the 60 fps budget and is hard to keep readable."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "The private umbrella tent is a sweet reward. Risk: a swinging handle that hooks a cardigan is contrived and physics-fragile, which breaks the believable-mischief promise."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A tablecloth-style pull that spins a parcel is a neat physical joke. Risk: the outcomes differ little, the setup is fiddly, and the label rule feels incidental."
+    }
+  ]
+}

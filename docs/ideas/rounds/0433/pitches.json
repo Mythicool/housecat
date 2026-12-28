@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Tissue Peek",
+    "pitch": "You paw a tissue slowly from the box and watch Robin’s glasses emerge beneath the fluttering sheet. Yank it instead, and a chain of tissues follows, draping the unsuspecting Robin like a very untidy magician."
+  },
+  {
+    "id": "H2",
+    "title": "Rainy-Day Percussion",
+    "pitch": "You swat one umbrella handle inside the stand, making its neighbors tap together until Robin comes to investigate the tiny orchestra. Push the handle down instead, and the umbrellas spring open just enough to hide your face."
+  },
+  {
+    "id": "H3",
+    "title": "The Bread Bin Inspector",
+    "pitch": "You jump onto the closed bread bin and your weight rolls its lid back, revealing a loaf that Robin quickly rescues. Crouch on the lid’s edge instead, and it rolls shut beneath you, leaving you perched like a stern bakery inspector."
+  },
+  {
+    "id": "U1",
+    "title": "A Door Drawn Sideways",
+    "pitch": "You swat the loose chalk across a giant slate, completing a drawn door that swings outward into the air. Nudge it the other way to finish a window instead, and a floating curtain billows through the drawing around your head."
+  },
+  {
+    "id": "U2",
+    "title": "Beads on Speaking Terms",
+    "pitch": "You jump onto an enormous abacus bead and shove it toward its neighbor, making both beads exchange a solemn squeak. Push it away instead, and the separated beads stretch a cobweb into a ridiculous hammock beneath you."
+  },
+  {
+    "id": "U3",
+    "title": "The Toothbrush Takeoff",
+    "pitch": "You land on the bristles of a giant toothbrush drifting beside a soap dish. Crouch near the tip and it bends, gently launching you into the dish; settle near the handle instead, and the brush slowly combs your fur."
+  },
+  {
+    "id": "D1",
+    "title": "A Map With Opinions",
+    "pitch": "You swat the corner of a route map taped to a sorting machine, covering one arrow. The machine follows the remaining arrow and delivers your box to a cushion; uncover both arrows, and it politely shuttles you back and forth."
+  },
+  {
+    "id": "D2",
+    "title": "The Strip Behind You",
+    "pitch": "You grab a dangling label backing strip and pull it across a conveyor’s sensor. The machine treats your tail as the end of a parcel and wraps a paper band around your box; let go early, and it bands an empty patch instead."
+  },
+  {
+    "id": "D3",
+    "title": "Return to Sender's Nap",
+    "pitch": "You loaf on a padded return chute beneath a label reading RETURN WHEN READY. Stay still and the machine gently slides you back to your starting cushion; stand up midway, and it reverses, presenting you to the empty loading bay again."
+  }
+]

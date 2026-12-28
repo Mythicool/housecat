@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:43:56.446Z",
+  "digest": "b29514cb87f3eb3eff7cac31ef07d559ed1712e2a57fc24418dfbd5165eb9a7d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Ears showing under a lifted shirt is a believable, funny reveal at cat height. Risk: the cloth-lift-and-reveal animation must read clearly without costly cloth simulation."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A squeeze-built striped staircase versus a musical pancake gives two delightful, audible outcomes. Risk: the procedural bellows and sound must feel weighty and stay cheap."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A sparkling tail that follows you around is a cheap and charming result. Risk: Robin notices it later, so the link between swat and reward may feel loose."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a spinning pin loop like royalty is a strong image with simple rotation. Risk: ride versus watch is a thin choice, and the pin may read as sharp."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "SLOW and FAST scales show the label rule very clearly and cost little. Risk: a speed toggle lacks surprise, so few players would try it twice."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Your astonished reflection arriving by parcel is a lovely joke. Risk: real-time reflections strain 60 fps, and a faked mirror may fall flat."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A warm case outlined in fur is a true cat detail. Risk: the result is tiny and subtle, so it is hard to read at cat height and lands weakly."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Tape that stops the belt gives a calm, patient stand-off. Risk: tape over a HOLD label is confusing logic, so players may not see why the belt stops."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "A giant drawn wobble is a nice image. Risk: the reverse-push physics feels arbitrary, and the clean-sheet option is no payoff at all."
+    }
+  ]
+}

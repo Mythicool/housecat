@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:35:33.058Z",
+  "digest": "21ba9123c098ad0cbfe17988d89ee17a51dede359075f0a93eac64922fe3e436",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Weighing a floor seesaw to fold a box into a welcome mat or cozy roof offers two cat-playable Depot payoffs cheaply, though low-angle icons and panel clearance need care so the box never traps the cat."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Contrasting squeaky-plank taps that summon Robin's hand with a silent jump for a startled double take is cheap, replayable mischief, though framing Robin's seated reaction at cat height is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant floating tape into a drift-through glowing spiral or a comical pencil cuff delivers standout Under spectacle, though procedural spiral collision and directional swat input risk jank."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Flipping a hinged conveyor arrow to receive a tiny cardboard hat or watch a waving chute ship it away is cheap, readable Depot comedy, though the dispatch gag breaks if triggered before a hat exists."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Batting a tub plug toward the drain for Robin's rescue or up the curved wall to slide back feels authentically cat-like, though curved-surface physics are fussy and the 'undoing the rescue' timing is muddled."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Loafing on RUSH or HOLD cushions to ride a parcel lift or raise a waiting sign is a charming, cheap Depot toy, though the mostly static HOLD outcome feels underwhelming enough to limit repeat play."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Leaping between giant comb teeth to roll them tidy or flip a floating hairball into a fringe has great Under humor, though the tidy-teeth payoff feels flat and low-gravity tooth gaps risk physics snagging."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Bouncing on a giant drifting spyglass to stretch your reflected eye or squash it into a dot is a neat dream gag, though framing the far lens from atop the tube at cat height is awkward and thin on replay."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Dropping a stolen clothespin beside or inside Robin's basket for two sock gags fits household mischief, though both outcomes look nearly identical above cat height and demand fiddly cloth animation for weak payoff."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Patient Cube",
+    "pitch": "You hook an ice cube from the tray and bat it across the kitchen floor, where it spins into a slow puddle. Leave it beside Robin instead, and later you see Robin float it in your water bowl like a tiny ship."
+  },
+  {
+    "id": "H2",
+    "title": "An Almost Open Door",
+    "pitch": "You jump and pull the bedroom door handle, nudging the door open to reveal Robin folding laundry inside. Meow from the other side instead, and Robin opens it slowly, offering a hand to sniff before you decide whether to enter."
+  },
+  {
+    "id": "H3",
+    "title": "The Napkin Invitation",
+    "pitch": "You grab a cloth napkin from Robin's low table and drag it beneath a chair. Robin eventually spots its trailing corner and slides a second napkin alongside yours; leave it on the table, and Robin folds it into a lopsided triangle."
+  },
+  {
+    "id": "U1",
+    "title": "Dots in Formation",
+    "pitch": "You jump onto a giant domino floating on its edge, tipping its spotted face toward you so the dots become stepping stones. Land on its blank back instead, and it rolls gently away, leaving you drifting above a very surprised-looking row of dots."
+  },
+  {
+    "id": "U2",
+    "title": "A Turn for the Breeze",
+    "pitch": "You swat one blade of a giant paper windmill and ride its slow turn above a floating windowsill. Cling to the opposite blade instead, and you descend into a curtain of drifting paper scraps that briefly sticks a moustache across your nose."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Umbrella",
+    "pitch": "You leap into a giant open umbrella floating handle-up, making its fabric bowl dip and release a cluster of trapped bubbles. Perch on the handle instead, and the umbrella slowly turns beneath you until the bubbles escape around your paws."
+  },
+  {
+    "id": "D1",
+    "title": "Night Shift Beacon",
+    "pitch": "You swat a dangling label onto the loading bay light: its arrow tells the lamp to shine upward, revealing a forklift's enormous shadow on the ceiling. Drop the label arrow-down instead, and the beam follows you across the floor like an impatient spotlight."
+  },
+  {
+    "id": "D2",
+    "title": "Cushioning Instructions",
+    "pitch": "You grab a SOFT label and stick it to a box of packing peanuts. A machine tips them into a fluffy mound around you; stick the label to an empty box instead, and it lowers the box over you with one peanut tucked on top."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Careful Tape Gun",
+    "pitch": "You push a HOLD label beneath a packing tape gun. The machine obediently pauses with a strip stretched over your head, then gently attaches it to a carton when you step away. Use a RELEASE label instead, and the loose strip curls into a ridiculous ring."
+  }
+]

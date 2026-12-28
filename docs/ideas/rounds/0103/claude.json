@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:26:00.975Z",
+  "digest": "9aa964efadd6e4ec8788e8b438dbd52f6603e1eaaf9bd06d560b1463203983fc",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a growing white trail with Robin trailing behind is instantly readable and worth repeating. Risk: the long tissue needs cheap rope physics, and the swat branch may feel thinner than the pull."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: loafing to trigger a cascade of bubble pops is a tactile, sound-led joke players will repeat. Risk: a press over the cat must read as soft and safe, never as crushing."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: mischief versus loafing gives a warm payoff when Robin sets real dinner. Risk: the timer sits at counter height and its ticking is subtle, so the consequence may not read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a cat inside a giant mitten, with waving fingers and a proud thumb, is a charming silhouette. Risk: cloth deformation may be costly, and the outcome feels like a gag rather than a choice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: lifting a chalk outline into a floating ribbon is distinctive dream logic. Risk: grab-and-drift traversal is complex to prototype, and a door closing on empty air may read as a missed chance."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a tilting giant abacus gives a clear, lasting consequence. Risk: the push-back-to-level loop feels like a dry physics puzzle and has little of the cat's personality."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: timing a strip pull to reveal a HOLD label shows clear label-obeys-machine logic. Risk: stopping the belt can feel like failure, and the underside label is hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: knocking umbrella handles together to make Robin look up is a believable small moment. Risk: wobbling tips and a glance upward are too subtle to read, and the choice has weak stakes."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: uncovering a hidden LOCAL label to change your route fits the Depot's rules. Risk: the long-route branch is a slow repeat lap that feels like punishment, and the consequence plays out away from the choice."
+    }
+  ]
+}

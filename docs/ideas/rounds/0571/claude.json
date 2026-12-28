@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:42:03.112Z",
+  "digest": "6b7fea475734946d8e87870e1f88c742e9f5a2463a4e9b73f2f0a0ae29ba046b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A cat wrapped in a blanket by a TUCK machine is funny and clear, and both choices pay off. Risk: the paddle fold must look soft, or it reads as a trap."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Clearing frost to meet a pigeon face to face is easy to read at cat height, and asking Robin for help adds a second pigeon. Risk: both choices end in a similar pigeon reveal."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A teabag pulled along like a reluctant whale is a strong dream image worth a second try. Risk: letting go early depends on timing, and string physics can cost frame time."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin's foot finding the lost mouse is warm and believable, and the prototype is cheap. Risk: neither choice surprises much, so players may try it only once."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "An eraser that ends up wearing the moon's face is a good dream twist. Risk: swatting and pushing feel like the same action, and a gray face on an eraser is hard to read."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A note landing on Robin's head is funny mischief with a clear cause. Risk: the leave-it choice gives only a flapping corner, so it is a weak reason to try it again."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A springy cord nest suits a cat, and the plug salute is charming. Risk: cord physics are costly at 60 fps, and leaving the label alone needs a clearer reason to wind up."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Giant spectacles that grow or shrink a pebble fit the dream of lost things. Risk: lens distortion is hard to read at cat height and expensive to render."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Riding a ramp into the van as a parcel fits the Depot labels. Risk: walking aboard with a flat cushion is a dull other choice, so few players will try both."
+    }
+  ]
+}

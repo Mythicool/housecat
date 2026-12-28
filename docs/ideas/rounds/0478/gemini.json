@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:29:42.219Z",
+  "digest": "8ae9497657fbad227d307b9b33612a17fbafc9de07ef55914adc47b16fc2cc67",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Active label-batting turns Depot's rule into a tactile crinkle-paper loop over your ears, though paw aiming needs generous snap zones and a clean fold that avoids clipping or camera occlusion."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Escalating a giant wind-up mouse from floor scurry to low-gravity ceiling bicycling is wildly replayable, but separating one vs. two turns via cat actions and keeping overhead motion visible at cat height is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tipping a drying cup toward the sink or into Robin's surprised finger is crisp, cheap, cat-height mischief, though directional rim swatting can feel finicky and Robin's hand must cue naturally without popping in."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A literal LIGHT-labeled scale turning a desk lamp into a floor-level spotlight toy is witty and cheap to build, though having the beam chase your tail after switching off creates a muddy timing contradiction."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Contrasting kneading a slithering sleeve with loafing a cat-shaped hollow for Robin nails warm-laundry charm, but faking soft cloth and keeping the lifted shirt's dent readable at cat height risks procedural bloat."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Popping a startled mirror twin up and down on the rug is an iconic cat-height gag, yet real-time reflections strain a cheap 60 fps procedural prototype and flattening the mirror mostly just turns the joke off."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Landing on a floating giant napkin's edge to get tucked in or its center to flip over is wonderfully surreal, but riding a folding sheet cheaply at 60 fps risks physics jitter and full-screen camera occlusion."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Excavating a toy sailboat from giant crumbs to send it out forward or backward fits The Under's scale, but the tiny backward-facing captain gag is too small to read at cat height, leaving both outcomes too similar."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A literal KEEP MOVING weighbridge fits Depot's rules and prototypes cheaply, yet reversing back to the start feels like a sluggish reset rather than a delight and backward-pointing whiskers are unreadable at cat height."
+    }
+  ]
+}

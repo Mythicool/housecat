@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:49:59.531Z",
+  "digest": "44a226d4e2b1d1b0102e179ccc1401b0af8a80a4c4802da6f71c76b9c467b865",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Holding the tassel for a chin rub or getting a cross-eyed tassel on the nose is warm, readable and cheap. Risk: Robin's rescue and chin-rub animations must stay brief so the moment does not drag."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin solemnly measuring a tail or nose is a funny payoff for a simple swat. Risk: the two outcomes look alike, and the tape's pull and retract need clear physics to read as a choice."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A teacup spin or a funnel that trails you like a hat sells dream gravity with simple geometry. Risk: low-gravity drift can feel floaty and imprecise, so the swat on the rim needs a crisp response."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being filled into a fluffy parcel with only your ears showing is pure cat delight. Risk: the lever branch is much weaker, and many peanut physics bodies could break the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a label onto your own fur shows the Depot rule in its clearest form. Risk: label text on a small cat is hard to read at cat height, and both routes return to the same place."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Riding upstairs as a VIP in the basket is lovely. Risk: the slipper found after jumping out has no clear link to the cat's action, and a carry animation with a floor change is costly."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Being wheeled upright on a hand truck is a charming ride. Risk: the cat's choice never changes the label, so the machine-obeys-labels idea is lost and both endings feel arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A moth lifting the flashlight like a saucer is a strong image. Risk: the light-bounce chain is hard to read, both paths give the same result, and dynamic lighting strains the frame budget."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Riding giant shutter blades is a novel scale idea. Risk: the blade geometry is confusing at cat height, and the dust bunny payoff does not depend on the choice, so it feels unearned."
+    }
+  ]
+}

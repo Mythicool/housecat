@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:20:07.514Z",
+  "digest": "9b91c594562e4ff3ce7c1be8e7093c747f5c78a38688799ccbc5f824d552fd97",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Getting tucked into crinkly tissue—or having the arm wrap your crate—nails Depot's label comedy cheaply, though the step-off window and tissue drape need clean telegraphing."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Bouncing across a giant accordion to puff a feather away or breathe it back to your paws is tactile, musical Under magic, though staging one end to stretch open under weight needs clear visual logic."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Weight-shifting inside a floating colander to cast wall constellations or pool light under your belly is poetic and cheap with decals, but the tall rim risks blocking cat-height sightlines."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Loafing in Robin's suitcase for a luggage-tag nose bop or a furry-lump hideout is peak cat comedy, but shutting the lid risks camera occlusion and pricier procedural Robin packing reactions."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Weaving under a chair to snag tinsel versus trailing an accidental parade reads great at floor height, though chair-leg rope physics can jitter at 60 fps and Robin is absent."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting a mixing-bowl spoon to summon Robin with a clatter or pop up a tiny baton is ultra-cheap to prototype, but the baton payoff feels thin and Robin's doorway peek sits far above cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Spinning a giant low-gravity safety pin to ride the loop or plant it in a pincushion is distinctive, yet batting near a huge sharp point clashes with no-harm tone and risks fiddly spin timing."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Redirecting your own crate into dangling packing strips is a cute Depot gag, but swatting RIGHT to let a LEFT parcel exit muddies the label rules and clutters cat-height cause and effect."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Sending a parcel rolling off with a fluttering tape tail is a playful visual, but releasing tape before contact contradicts how it sticks, sidelines the HOLD label, and invites finicky ribbon physics."
+    }
+  ]
+}

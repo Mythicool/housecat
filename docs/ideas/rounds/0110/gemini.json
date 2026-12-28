@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:42:28.926Z",
+  "digest": "3d683e9933743aac5cda0cd6e9af0c785179ab11cafccb0335f1830ea6fdc053",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Tactile tabletop choice between flipping a cork coaster to roll away or gliding it under Robin's mug is cheap and ultra-readable, though cleanly separating edge-hook from flat-push inputs is its main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Turning a grocery bag into a pounce-cape or a stealth ride to the counter nails cat mischief you will try twice, but rigging a clipping-free trailing bag and readable inside-bag camera is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Using a sundial's shadow as climbing stairs or a loafing puddle is standout dream logic using core cat verbs, yet framing the wall shadow at cat height and making it meaningfully climbable are key risks."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting versus cheek-rubbing a chalk fish into crisp drifting lines or a wobbly smudge begs to be tried twice, though it risks feeling like a brief novelty unless the fish affects space or traversal."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Riding or bailing off a TURN TWICE turntable gives a cheap, clear Depot choice between the main exit and climbable boxes, but slow revolutions and reading an overhead label at cat height risk friction."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Triggering a tissue cascade onto Robin or dragging the empty box is pure household comedy, yet convincing procedural cloth chains at 60 fps and signaling the last-sheet timing are costly prototype risks."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Meowing under a DELIVER UPRIGHT stamp to ride a lift inside a box is cheap, charming Depot humor, but waiting out the sensor to watch an empty box leave is too passive to reward trying twice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Swatting a map tab to loop a live conveyor around you is playful routing, yet tracking map, fork, and parcel at cat height with a morphing belt and a dull do-nothing branch makes it fragile."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Pushing beads from a giant maraca into a tiny parade has cute dream scale, but sitting inside hides the bulging-shell gag at cat height while loose-bead physics and a passive wait drag down the payoff."
+    }
+  ]
+}

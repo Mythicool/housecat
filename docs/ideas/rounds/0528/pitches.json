@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Coat's Second Weather",
+    "pitch": "You jump onto Robin's snow-dusted coat and pat one sleeve, sending a white puff onto the floor. Wait instead, and melting snow releases a single drop onto your nose; Robin sees you blink at the coat as though it planned everything."
+  },
+  {
+    "id": "H2",
+    "title": "Flyby at the Window",
+    "pitch": "You crouch beneath the window and wait for the fly to settle. Swat early and it lifts off while your paw leaves a round print on the glass; wait longer and it lands on your nose, making you go cross-eyed."
+  },
+  {
+    "id": "H3",
+    "title": "The Teaspoon Standoff",
+    "pitch": "You find a teaspoon balanced across the rim of Robin's empty mug. Tap the handle and the spoon flips into the mug with a clink; press the bowl instead and the handle rises, hovering beside your face like a tiny question."
+  },
+  {
+    "id": "U1",
+    "title": "North Takes a Nap",
+    "pitch": "You grab a loose compass needle drifting above its giant compass and ride as it slowly turns. Let go now and you float toward the painted north; hold on longer and the needle swings you back past the same enormous letter."
+  },
+  {
+    "id": "U2",
+    "title": "A Rainbow With Corners",
+    "pitch": "You jump onto a giant glass prism and push off its sloping face. Leap toward the light and your shadow stretches across a rainbow on the wall; leap away and the rainbow stays put while your shadow floats upside down beside it."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Errant Eraser",
+    "pitch": "You land on a giant eraser floating beside a pencilled spiral. Paw at its rounded end and the eraser slowly rolls across the line, leaving a clean gap; loaf on its flat side and it drifts past, carrying you in a dignified little orbit."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile Floor",
+    "pitch": "You climb a stack of empty pallets and swat a loose FRAGILE label onto the top one. A forklift gently lifts that pallet with you aboard; leave the label below and it lifts the bottom pallet instead, tilting your perch like a wooden seesaw."
+  },
+  {
+    "id": "D2",
+    "title": "The Paper That Got Special Treatment",
+    "pitch": "You hide beneath crumpled packing paper beside a KEEP DRY label. Pull the label onto the paper and a machine extends a little canopy above your rustling lump; leave it on the floor and the canopy opens there, sheltering an immaculate patch of concrete."
+  },
+  {
+    "id": "D3",
+    "title": "Express Service for One Whisker",
+    "pitch": "You tug an EXPRESS label from a dispenser and stick it to a dangling brush. The sorter rushes the brush along a short rail, sweeping your whiskers backward; stick the label to its other end and the returning brush combs them forward instead."
+  }
+]

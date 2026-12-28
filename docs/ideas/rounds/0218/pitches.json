@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper Assembly",
+    "pitch": "You grab one of Robin's slippers by its heel and drag it toward the other. Park it toe to toe and Robin's next step makes both slippers clap together; leave a gap and one slipper scoots away from the other."
+  },
+  {
+    "id": "H2",
+    "title": "A Breeze for the Beans",
+    "pitch": "You swat the desk fan's tilt lever while it runs on Robin's desk. Aim the breeze down and your loose fur gathers around your paws like fuzzy socks; aim it up and Robin's fringe rises into a ridiculous peak."
+  },
+  {
+    "id": "H3",
+    "title": "The Musical Trivet",
+    "pitch": "You drop a cork coaster onto the edge of a metal trivet on Robin's table. It tips and sends a row of teaspoons sliding into a clattering heap; drop it in the middle and the spoons stay neatly lined up."
+  },
+  {
+    "id": "U1",
+    "title": "The Ribbon's Fork",
+    "pitch": "You jump onto an unspooling ribbon stretched between two giant spools. Its visible twist points toward either spool: land on the near side and you drift into a loose bow; land beyond the twist and it wraps you in a sash."
+  },
+  {
+    "id": "U2",
+    "title": "A Nose Between Worlds",
+    "pitch": "You jump onto the bridge of enormous lost spectacles floating above a small rug. Land beside either lens and it dips toward the rug, making your shadow look either absurdly long or round enough to resemble a potato."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Teacup",
+    "pitch": "You swat a giant floating teacup by its rim. Push near the handle and it slowly turns into a roof above you; push the opposite rim and it cups you underneath, leaving your tail sticking out like a tiny handle."
+  },
+  {
+    "id": "D1",
+    "title": "The Sorting Spiral",
+    "pitch": "You grab the loose edge of a label marked FLAT on a spiral chute and pull it over the round opening. Slide in with the label covered and you circle upright; leave it visible and the chute gently lays you on your side."
+  },
+  {
+    "id": "D2",
+    "title": "Vanishing Delivery",
+    "pitch": "You jump onto a van ramp beneath two parcel labels. Land by IN and the ramp carries you into the van, where its interior light reveals a mountain of empty boxes; land by OUT and it deposits you beside the driver's oversized lunchbox."
+  },
+  {
+    "id": "D3",
+    "title": "The Bubble Wrap Press",
+    "pitch": "You loaf beneath a wrapping press and swat either of two dangling labels. Select FRAGILE and the machine wraps your middle in one bubbly belt; select BUNDLE and it wraps you together with a nearby empty box, which follows when you walk."
+  }
+]

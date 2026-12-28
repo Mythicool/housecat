@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:55:50.000Z",
+  "digest": "c9ca609474654e3485a41f91b6ec90d5adfa5a284564661201b3a29e4f399811",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Wearing INSPECT makes a solemn lamp your spotlight, and passing it to a box is a clever decoy. Risk: the label transfer and lamp tracking must read clearly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tug-and-tuck with Robin over the cord is true cat mischief, and the proud pose rewards restraint. Risk: Robin's crouch-and-reach loop needs careful timing so it never feels like losing."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A pinned receipt curling into a paper hat is a funny image that is cheap to stage. Risk: the curling paper needs simple procedural deformation that stays stable at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "An OUT label that makes the door obey you is a sharp use of the Depot rule. Risk: the open door implies an exit, so the scene must show that nothing ends there."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Eating the last crumb versus swatting it toward Robin is a neat small choice. Risk: Robin finding the trail behind the slipper is hard to read and weakly tied to the cat's action."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Ears poking out of a tumbling thimble is charming, and the empty helmet is a good payoff. Risk: the tumbling camera and rotation could hurt readability and feel more passive than playful."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "HOLD versus MOVE is very readable and cheap to build. Risk: it plays like a dry sorting puzzle, and the cat's role is mostly label placement with little personality."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a slow giant top has a dreamy feel. Risk: both outcomes are just motion with no clear consequence, so the choice is weak and could cause motion discomfort."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "A shadow completing a painted face is a lovely idea. Risk: shadow-versus-cover logic is abstract, hard to see at cat height and needs costly lighting to read well."
+    }
+  ]
+}

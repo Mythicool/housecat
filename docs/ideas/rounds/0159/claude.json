@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:25:29.579Z",
+  "digest": "9cea7396ff658670124bf783f23361d402b6fae9899087f95aa781b84459b861",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Ears poking out as a fake plant and peering through the drain hole make a funny hide-and-watch choice; risk is making Robin's search feel reactive, not scripted."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Marking yourself to choose a route puts the label-obeying Depot logic at its core; risk is that riding belts takes control away and the paw divider reads oddly."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Antenna handles and a smug loaf centerpiece are pure cat truth and cheap to stage; risk is that the flatten-then-pop bag shape feels physically wrong."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A THIS SIDE UP forehead label tilting the belt is a readable joke built on labels; risk is that the sit branch is a weak echo and the forehead label is hard to see."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Magnet caps forming crooked teeth versus riding with a metal halo gives two clear, toyish results; risk is a halo that reads as confusing rather than earned."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Static fur peaks and a comb striping a dust cloud are lovely dream images; risk is particle cost at 60 fps and stripes that are hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A tail waving outside the wardrobe is a strong gag; risk is cloth simulation cost and turning shirts that break the believable household tone."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A proud seal pose and a bald train are funny silhouettes; risk is a shallow choice with no follow-up reason to try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Labelling yourself through the strip curtain fits the Depot; risk is that ducking only gives an empty tray, so one branch feels like no result."
+    }
+  ]
+}

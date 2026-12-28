@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Coat Weather",
+    "pitch": "You jump onto Robin’s snow-dusted coat and choose where to knead. Knead near the hood and snow slides off in a tiny avalanche; knead near the hem and Robin finds a neat row of paw-shaped puddles."
+  },
+  {
+    "id": "H2",
+    "title": "The Unhelpful Guide",
+    "pitch": "You paw at a fly on the window while Robin watches from the sofa. Swat high and the fly leads your paws up the glass; crouch and wait, and it lands on Robin’s nose instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Collapsible Tunnel",
+    "pitch": "You squeeze into a folded play tunnel and push against its springy side. Push toward Robin and it pops open around their feet; push toward the sofa and it unfolds into a private route beneath it."
+  },
+  {
+    "id": "U1",
+    "title": "North Has Company",
+    "pitch": "You land on a loose compass needle floating beside its enormous case. Walk toward the pointed end and your weight tips it into a bridge; loaf on the blunt end and it slowly swings you past the opening."
+  },
+  {
+    "id": "U2",
+    "title": "A Rainbow to Walk Around",
+    "pitch": "You swat a giant glass prism drifting beside a cracked mirror. Turn its broad face toward the mirror and a bright stripe reveals a floating path; turn its narrow edge forward and the stripe lands squarely on your face."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant’s Lost Spring",
+    "pitch": "You jump inside an enormous loose spring floating between two shelves. Land near one end and it bends into a passage to the higher shelf; land in the middle and both ends curl around you like oversized parentheses."
+  },
+  {
+    "id": "D1",
+    "title": "Stack Handling",
+    "pitch": "You squeeze under a stack of empty pallets and swat its dangling label. Turn it to FLOOR and the warehouse lowers the stack into a walkable stair; turn it to SHELF and a lift raises your entire wooden fort."
+  },
+  {
+    "id": "D2",
+    "title": "Paperwork for One",
+    "pitch": "You burrow into a heap of crumpled packing paper beside a label printer. Tug the QUIET label onto it and a machine gently spreads the paper flat; tug the RUSH label instead and rollers puff it around you like a cloud."
+  },
+  {
+    "id": "D3",
+    "title": "The Official Measuring Moment",
+    "pitch": "You step into an open measuring frame and bat its hanging label. Choose LONG and the machine extends a short belt beneath you to the next bay; choose SMALL and it slides the frame down to fit your loaf."
+  }
+]

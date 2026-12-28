@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:36:52.835Z",
+  "digest": "99d9c954a423ff3d48a7290688a7298bed0743c6b4021d1686b9f63b0e8276d3",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing versus hopping turns the label rule into a funny, readable experiment with a politely straining forklift. Risk: the cause of each weight reading must be obvious, or it feels random."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A call-and-response duet is cheap with procedural sound and makes players come back to play with rhythm. Risk: why Robin sings one note when the cat jumps over the board is unclear and needs a clear cue."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The curtain reveal and the four-paws cloth are warm, believable gags seen at cat height. Risk: Robin's lift and reaction animations are the main cost, and the cloth needs careful cloth or mesh work."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A giant face in the lens versus a waving tail is a strong push/pull gag that is cheap to build. Risk: the camera must show both ends of the spyglass, or players miss the payoff."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A face framed in the address window is charming and fits the Depot well. Risk: stamp versus postmark is a small difference, so the second try may feel like only a cosmetic change."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Steering a machine by swatting an arrow fits the label logic and is easy to read. Risk: both outcomes are fur restyles, so the choice feels samey and is weak on surprise."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A sail lift versus sitting in a giant cockpit suits the dreamy scale of The Under. Risk: two different traversal states add cost, and choosing between digging spots is not obvious at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The ear shadows joining the chase is a lovely beat. Risk: chain, light and moth shadow form a muddled chain of causes, and a cat pawing a pull chain breaks the believability of the household."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Being the yo-yo's dangling ornament is a cute image. Risk: drifting up while the string unwinds below goes against intuition, and the long passive float gives weak, hard-to-read control."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:59:39.348Z",
+  "digest": "81fa629f54a2da598154e5e00ddf5b536385f3d345b2296b0878329d3008081d",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting a label from SHAKE to SMOOTH turns Depot's rule into a tactile, replayable cat-height hiding toy, though procedural paper deformation risks stiffness or roller clipping at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Jumping between HIGH and LOW pallets creates a cheap, super readable Depot lift toy with conveyor peeking and a mouse reveal, though both payoffs risk feeling static once discovered."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Poking under the loose lid offers tactile, repeatable nose-height play between a bowing reflection and crisp clang, though legible moving lid reflections are tricky within a 60 fps procedural budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Sweeping rainbows and triple chasing cat shadows make a distinctive, cheap-to-shader Under toy, though framing both the landing and projections cleanly at cat height is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A polite camera tracking your loafed tail or DISPLAY-framed face is cheap, repeatable Depot comedy, though the framing gag may be hard to read from cat height without bold camera cues."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Batting a floaty puff into a giant compact mirror or curling into a lid-bonnet nails Under's cozy scale, though the bonnet risks feeling like a one-off pose that could read as trapping if poorly damped."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Contrasting an impulsive swat with patient stalking onto Robin's nose is great household comedy, though tiny glass reflections and a cross-eyed human face read poorly from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Swatting or riding a giant compass needle brings whimsical Under imagery, but a flat floor map, tiny hidden hole, and prose-heavy landmark joke read poorly at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Knocking snow onto shoelaces for a moustache is a cute entryway gag at cat height, but pairing it with a passive wait-to-melt branch undermines replayable choice and needs fiddly procedural snow."
+    }
+  ]
+}

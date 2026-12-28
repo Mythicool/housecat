@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:45:54.904Z",
+  "digest": "7c11f71949ecf2b417c8b87c6ab4b46b132e5ea56054221eb96804113da2f2b4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Two clear outcomes from one bat: a fur stripe on Robin or a found red bow makes a 'secret wardrobe' joke worth repeating. Risk: rolling the roller must be easy to aim, or the choice feels like luck."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A mouse that tows its own giant cat flips the usual roles and invites a second try. Risk: attaching the cat to a moving toy in low gravity can make physics and animation costly to build."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The glossy stripe stays on the cat, so the label's effect follows you around the hall. Risk: the dust cloud is brief, so DUST may feel like the weaker choice next to POLISH."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "WIDE versus NARROW shows the hall's rule at once, and the arm that salutes your tail is a charming touch. Risk: you pass the gate either way, so the two results may feel too alike."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin steadying the wobbling tin is a believable bit of shared mischief. Risk: the hidden toy mouse under the lid feels random, and neither result really escalates."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Reflected light that sends Robin searching the ceiling reverses the laser-pointer game in a fun way. Risk: the face-down flower match is too subtle to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A scale that draws parcels instead of the cat is a clever label joke. Risk: the joke lives on a small display, so it is hard to read and hard to enjoy a second time."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A thimble planetarium of glitter suits the dreamlike scale of The Under. Risk: it is unclear how a swat picks the open end or the tip, and the glitter cloud may cost particles."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The pin's solemn nod is a sweet beat. Risk: a drifting dust ring and a small bounce are mild results that give little reason to choose or to try again."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:49:22.113Z",
+  "digest": "35ee0abb7339c0a3c9dfeb76cb13dc745923c756ceb61d932376186f8bde9d0b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Floor-level slipper ambush turns meow-early versus wait-late into a hilarious, cheap-to-prototype timing gag with Robin, though a tight toe-touch window risks feeling finicky or accidentally implying harm."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning the cat into scanned mail—unwrapped around you or slid into a cubby—is peak Depot comedy at cat height, but mapping 'flatten the label' to existing cat actions from inside the envelope is a staging risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "One directional swat on a giant abacus splits into climbable stairs or a rolling follower on a tiny physics budget, though without a tilted wire bunched beads risk reading as a flat block rather than steps."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Dragging a backing strip to censor a parcel label creates sharp literal-crane comedy, but cat-height framing risks hiding the overhead crane and text legibility while making 'leave visible' feel passive."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Batting dangling umbrella straps is authentic, cheap floor-level mischief, yet lookalike straps risk feeling like a blind guess and the sliding folded umbrella needs a punchier Robin payoff."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Flicking a giant hairbrush bristle to bounce a drifting button or spin a wobbly forest is a tactile Under toy, but moving-target aim and keeping cat footing stable on flexible spinning bristles risk jank."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Bumping a giant snow globe to bury a cottage or invert snow is a poetic visual gag, yet imprecise high-or-low jump hits, weak post-jump agency, and procedural glass-and-snow clarity strain the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Getting whisked away on a pallet jack or left neatly on the floor has dry charm, yet meowing to activate text muddles the Depot's label rule and contradicts standing on a jack that then slides underneath you."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Pushing a rolling pin through countertop flour is easy to prototype, but separating a clean stripe from a flour-coated pin defies basic physical intuition and delivers almost no readable reaction from Robin."
+    }
+  ]
+}

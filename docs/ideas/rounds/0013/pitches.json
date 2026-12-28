@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Tissue Flag",
+    "pitch": "You grab a tissue and tug gently, leaving a white flag poking from the box for Robin to discover. Yank hard instead, and a whole tissue follows you across the floor like an embarrassingly long wedding train."
+  },
+  {
+    "id": "H2",
+    "title": "Umbrella Stand Shuffle",
+    "pitch": "You swat a folded umbrella handle toward the open space beside the stand or toward the chair leg; its curved tip makes the target clear. One nudge frees it to roll; the other leaves it hooked there, wearing the stand like a hat."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Timer Loaf",
+    "pitch": "You loaf beside Robin’s wind-up kitchen timer and tap its dial with one paw. Turn it a little and its pointer barely creeps; give it a bigger swipe and the spinning dial makes Robin hurry over to inspect a completely empty counter."
+  },
+  {
+    "id": "U1",
+    "title": "Chalk Moon Crossing",
+    "pitch": "You jump onto a giant chalk drawing of a crescent and push off one tip or the other. In the low gravity, one launch carries you through the empty middle; the other sends you drifting around its outside like a very furry punctuation mark."
+  },
+  {
+    "id": "U2",
+    "title": "Bead Barge",
+    "pitch": "You jump onto a giant abacus bead and swat its neighbor. Push the neighbor toward you and your bead glides along its rod; push it away and you stay put while the departing bead carries a tiny dust bunny into the distance."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Eraser Ferry",
+    "pitch": "You climb onto a giant lost eraser floating beside a pencil case, then swat its paper sleeve forward or backward. The sleeve slides like a sail, turning your little ferry toward the open case or sending you stern-first into a drifting pencil shaving."
+  },
+  {
+    "id": "D1",
+    "title": "You Are Hair",
+    "pitch": "You swat one of two route labels onto the warehouse map. The sorting arm follows your choice, moving your parcel bed beneath either a sleepy desk lamp or a revolving inspection light; under the latter, your shadow patrols the wall like a suspiciously round guard."
+  },
+  {
+    "id": "D2",
+    "title": "Backing Away Slowly",
+    "pitch": "You grab a label backing strip and pull it beneath a scanner, exposing either a KEEP FLAT or STAND UPRIGHT label on your parcel bed. The nearby machine obeys: you glide past lying comfortably, or rise with your bed like a portrait nobody commissioned."
+  },
+  {
+    "id": "D3",
+    "title": "The Dock Plate Audition",
+    "pitch": "You jump onto a hinged loading dock plate beside two labeled bays, then swat the flap marked IN or OUT. The machine tilts your parcel bed toward the chosen bay; arriving inside earns you a curtain of packing paper, while going out leaves you moonlit on the doorstep."
+  }
+]

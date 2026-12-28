@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:46:36.565Z",
+  "digest": "c93a4cf799a48a7bd8407d82918d7ba5a7dd8fcd49aaa34ce83695765f11f547",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Perfect Depot comedy where a cart collects either your labeled self or a bare floor cheaply at cat height, though the walk-away branch needs a clear print windup so players discover the decoy intentionally."
+    },
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Iconic cat mischief contrasting a glowing-eyes ambush with a runaway bag chase Robin reacts to, though camera framing inside an opaque paper bag risks hiding the payoff without a clean cutaway."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Memorable dreamlike payoff—emerging sideways wearing a chalk frame like a portrait—built on cheap high-contrast lines, though pawing loose chalk to finish two outlines risks feeling fiddly without generous snapping."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tactile scanner-spoofing choice that cleanly routes a cat-height conveyor to empty boxes or a whisker-flattening fan, though both destinations risk feeling like brief dead ends without a quick return loop."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Spot-on feline stubbornness with Robin over the TV remote, but the step-off screen-blocking gag risks stealing player control as a canned cutscene while Robin's awkward sofa reach is pricey to sell procedurally."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Tactile tissue-pulling fidget paired with a funny vent-blown paper moustache at cat scale, but omitting Robin weakens Household fit while the pull loop lacks payoff and fluttering cloth easily clips."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Evocative giant sundial and floating hat imagery for The Under, yet foreshortened shadows across distant pads are hard to read at cat height and the hat bounce versus brim catch feel too similar to replay."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Clever Depot premise of disabling a turntable by swatting its label, but stopping the spin leaves the swat branch flat while an overhead label and real-time mirror strain cat-height framing and 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Surreal giant-lens prop over buttons, yet both choices are passive distortion gags that are unreadable at cat height with no real audience below and demand costly refractive shaders on a tight 60 fps budget."
+    }
+  ]
+}

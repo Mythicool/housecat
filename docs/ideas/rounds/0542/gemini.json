@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:34:43.835Z",
+  "digest": "c55892bf2a714ea157d9e0915fb15f9bc00c426b3d108bcd11273f7305ec2c53",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Loafing on Robin's folding newspaper nails push-your-luck cat comedy and a crisp startled-flap exit at cat height, though procedural folds risk clipping or feeling thin without escalating stages."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting an earnest CUSHION dispenser for endless pillows or curling up to be gently tucked in nails The Depot's deadpan charm at bench height, though spawned pillows need a 60 fps cap and crisp tuck animation."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Training Robin into a wardrobe doorman by staring, then abandoning him to hold it open for nobody, is peak feline mischief, though gaze triggers can misfire casually and depend heavily on Robin's reaction timing."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Batting a quilted potholder in a kitchen-floor rally or hiding behind a chair to make Robin whiff is a cheap, replayable physical toy, though aiming swats and signaling Robin's sightline at floor height can feel fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Unzipping a giant drifting zipper or letting go halfway so its fabric teeth curl into a grin is a striking, tactile Under moment, though smooth non-clipping spline curls at 60 fps and repeat replay value are risky."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting a slow-bouncing giant stamp to print huge stars or flip it rubber-side up fits the dream toybox well, though directional swat aiming is finicky and the stamped-sheet flip rule breaks once both sheets have stars."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Tricking a strip-curtain scanner into lifting plastic strips for an empty doorway is mildly amusing, though it retreads H1 with a blander machine, muddies literal label-obedience, and reads poorly when ducking underneath."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Meowing under a DRY air curtain to puff your cheeks into fluffy wings is endearing, though stepping forward or back is merely on/off rather than a real choice and overhead nozzles plus face fur read poorly at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Riding a giant toy train so your ears pop at windows or your whiskers become its moustache is a cute visual gag, though both spots are passive poses with little replay loop and poor cat-height readability without camera cuts."
+    }
+  ]
+}

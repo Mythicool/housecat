@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:52:42.911Z",
+  "digest": "bbccdc4dcfa3c5c0bdcd1540c0badda434951c76d5be3d0f74374fddcf005547",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Crawling inside or perching on a padded mailer turns literal Depot labels into two funny, cheap-to-build cat gags, though the folding flap risks hiding the cat and upright lifting needs clean ride attachment."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Leaping through or perching on a giant monocle projects hilarious giant whiskers or feet onto a wall at cat eye level, though faking optical magnification cheaply at 60 fps without muddying causality is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a bouncing giant stamp or swatting it sideways pairs two active cat verbs with bold purple ink marks on a cheap physics-and-decal rig, though the giant envelope print may be hard to read from low cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a double-sided tag to toggle a puffed fur halo against sleek flattened fur delivers instant silhouette comedy on-theme, though leaving the tag alone is passive and procedural fluff can easily look blobby."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Loafing in a sunbeam so devoted Robin carries your whole chair across the room is peak cat-owner comedy, though leaving the seat empty feels passive and animating a human hauling a chair smoothly is pricey."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Climbing atop pallets for a lift or hiding underneath for a cozy bay ride offers two natural cat positions on cheap rail motion, though the cat's placement can obscure the scanner reading the label."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Grabbing or nudging a giant compass needle makes a tactile spinning floor toy with two active verbs, though flat painted ship art foreshortens badly at cat height and makes facing upward hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting snow onto Robin's slippers is crisp floor-level mischief, though curling up to wait for melting snow is slow, passive, and unlikely to entice a second try."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Kneading a guest towel into a lumpy tube that Robin displays anyway is wry cat mischief, though sleeping beside it for an empty shelf is flat, cloth rolling is finicky, and Robin's payoff happens out of cat sightlines."
+    }
+  ]
+}

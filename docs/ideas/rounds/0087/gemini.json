@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:54:33.196Z",
+  "digest": "5949be39ae8cb7ae6ced153bdebd3d6206e0c2d0a9952e917e9476214a889249",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Instant cat-box comedy where literal SMALL and LARGE lockers deliver hilariously scaled cushions at eye level for cheap, though the two-option gag risks feeling brief without tactile cushion feedback."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Slapping a dangling label face-up or upside-down to reverse a rolling crate nails Depot's literal machine logic cheaply, but letting players intentionally control label orientation with a simple swat is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Batting a giant sundial pointer to trade a shadow-doodle fish for absurdly long ear silhouettes is a readable, tactile Under toy, though rendering crisp bespoke shadows cleanly at 60 fps without feeling faked is risky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Peeking wide-eyed from a crinkly grocery bag or stepping out to play innocent nails cheap, eye-level household mischief, though the step-out payoff risks feeling flat unless Robin's comedic double-take lands clearly."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Landing center versus tip on a giant drifting paper snowflake creates a cheap, tactile balance choice, but framing the cat's face through a cutout hole is hard to read from a standard cat-height camera."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Freeing a hidden toy mouse or letting Robin wear it on their shoulder is a charming household gag, but a human shoulder sits far above cat height and draped-scarf animation raises prototype cost."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pushing a giant marble through bowing hairbrush bristles is a lovely tactile hook, but rendering a readable upside-down cat reflection on a moving curved glass sphere strains the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Choosing between a STACK parcel and a turntable is cheap to stage, but a box arriving in a paper crown breaks Depot's literal label-obedience premise and makes the choice feel arbitrary."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Uncovering a hidden doodle under a swatted coaster aims for cozy table mischief, but a tiny tabletop drawing is unreadable at cat height and having a mug wear it feels physically muddled."
+    }
+  ]
+}

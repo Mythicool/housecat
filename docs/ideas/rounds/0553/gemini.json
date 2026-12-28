@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:57:24.633Z",
+  "digest": "cdc5a2f78e6f20680d6ff283c593c46e206deb18592c2929087a22fa5dc55857",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Landing left or right on a giant abacus bead yields two charming, readable kinetic payoffs on a cheap rail, though cleanly telegraphing the side-split jump window is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Turning one giant coat button into a jump-through somersault or lazy turntable is iconic cat play, but separating both push modes and avoiding hole-jump physics jank is the top risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Steering Robin's mug with a cork coaster or sitting on it to hijack her search is peak cheap-to-build mischief, risking occluded tabletop sightlines for Robin's reaction at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Masking a conveyor arrow's tip with scrap backing to cut your ride short instead of entering a box nails Depot rule-hacking, but flat belt arrows risk poor cat-height readability."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on a LIGHT-labeled scale to ride up versus keeping one paw off to earn polite bows has great feline comedy, risking finicky edge-paw detection and backward weight-label logic."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting a floor-level umbrella handle to detour Robin or clear her path is cheap and crisp at cat height, though it risks feeling like a one-joke binary switch after two tries."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Smudging a giant chalk fish's tail to curve its glide or bonk a pebble is an evocative steering toy, but floor-plane foreshortening at cat height hides both the curve and its expression."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Folding a route map's corner to trick a literal sorting arm fits Depot humor, but tiny printed map arrows read poorly at cat height and paper-folding is costly for a left-right switch."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Pulling a tissue halfway to bait Robin versus popping the next one free is familiar cat business, but narrow pull thresholds and fiddly soft-paper animation serve a thin, slightly contrived gag."
+    }
+  ]
+}

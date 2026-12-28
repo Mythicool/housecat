@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Snow on the Shoulder",
+    "pitch": "You paw fresh snow from Robin’s coat onto the hallway floor, then choose whether to chase the sliding clump or let it settle. Chase it and your paws leave a tiny wet parade; wait and Robin steps around it like a puddle."
+  },
+  {
+    "id": "H2",
+    "title": "Window Seat for One",
+    "pitch": "You crouch by the window and choose whether to swat at the fly or stay still. Swat and the fly escapes while your nose leaves a print; wait and it lands briefly on your ear, making it twitch."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion Receipt",
+    "pitch": "You hook a claw under a long grocery receipt and pull it across the floor. Tug gently and it unfolds into a paper runway for your next pounce; yank hard and it springs back, leaving you wearing the receipt like a sash."
+  },
+  {
+    "id": "U1",
+    "title": "Needle’s North",
+    "pitch": "You bat a loose compass needle floating beside its enormous case. Push one end and it swings around to point at you; push the other and it points away, leaving your drifting tail chasing its own unlikely direction."
+  },
+  {
+    "id": "U2",
+    "title": "A Cat in Seven Pieces",
+    "pitch": "You jump through a giant glass prism’s floating beam and choose which face to land against. One face scatters colored shadows of your paws across a nearby wall; another stretches your shadow into a long, rainbow loaf."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Pincushion",
+    "pitch": "You grab a giant pincushion drifting through the air and choose where to plant your paws. Press its soft middle and you rebound slowly, belly first; perch on its edge and it rolls beneath you like an enormous fuzzy wheel."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Practice",
+    "pitch": "You jump onto a stack of empty pallets bearing a TRAINING label. Loaf on top and a small machine rolls you back and forth as its practice load; hop off and it rehearses with an empty pallet, bowing at each end."
+  },
+  {
+    "id": "D2",
+    "title": "Paperwork in Motion",
+    "pitch": "You dive into crumpled packing paper beneath a FLUFF label. Stay hidden and a machine gently puffs the paper around you until only your ears show; jump out early and it fluffs the empty paper into a lopsided cat shape."
+  },
+  {
+    "id": "D3",
+    "title": "The Demonstration Turntable",
+    "pitch": "You step onto a low turntable marked DISPLAY and choose whether to sit or chase your tail. Sit and the machine slowly presents your profile to a row of empty shelves; spin and it stops, apparently waiting for you to finish."
+  }
+]

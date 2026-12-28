@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:14:34.618Z",
+  "digest": "9c8654806bedeee455673f21572e2194c2720ec5a774b886a6c72470b482712c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Active box-in vs. rim-perch choices nail literal Depot comedy at cat height, though faking the rising peanut fill at 60 fps and cleanly separating rim from inside is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Popping out floating giant glasses or slipping inside for a magnified cat face creates a standout Under toy, though interior camera framing and a cheap 60 fps lens shader are the main risks."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning THIS WAY UP into padded arms enforcing formal posture—versus loafing flat between them—is cheap, readable Depot comedy, though avoiding arm clipping and selling the pose contrast is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a slow paper blade or swatting it for surprised low-gravity recoil makes a cheap, playful Under toy, though clean blade-grabbing and keeping the hub tail-poke visible to the camera are the main risks."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Chasing a swatted ice cube across the counter toward a biscuit is tactile, cheap household mischief, though leaving it alone feels passive and loose slide physics can easily miss the payoff without guiding."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Using a couch loaf to make Robin lift you and expose a squashed stuffed rabbit is charming cat logic at eye level, but procedural human-pickup and cushion-plumping animation is costly and risks looking stiff."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Leaping at the handle for a pajama peek versus sitting politely for matching slippers is cozy Robin charm, but it is a thin one-shot gag and reading a narrow door gap from floor height is awkward."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a giant low-gravity domino fits The Under cheaply, but swatting its base to re-hide the mouse reads like a reset rather than a rival payoff, and a tiny mouse is hard to spot from above."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Swatting a FRAGILE tag to pull a warm spotlight down is a very cheap Depot vignette, but leaving the tag alone is just the default idle room rather than an active choice and the lamp's label logic feels thin."
+    }
+  ]
+}

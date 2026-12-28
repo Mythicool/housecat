@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:00:46.016Z",
+  "digest": "7d10b0e4881c74e1e270a66b0fa78b42d0fae38c7980c716108ada77cfc33320",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A slipper that walks on its own while Robin follows it, calling your name, is funny and worth a second try. Risk: Robin's follow pathing must stay readable at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Aiming a light patch at Robin's nose is a clear, playful choice with an instant human reaction. Risk: the reflection angles must be easy to predict, or the aiming feels random."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a giant wind-up mouse and dangling in front of its eyes is a strong dream image. Risk: the swing physics may cost frame time and feel loose."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labels that dress the cat as a parcel are cheap to build and fit the Depot's rules well. Risk: both outcomes are only cosmetic, so the choice may feel shallow."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A mirror that shows a second parcel arriving is a nice label-logic joke. Risk: real-time reflection may break the 60 fps budget, and the padded shelf branch is weak."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a giant zipper pull is a memorable sense of scale. Risk: it repeats U1's grab-and-ride verb, and the two endings look too similar."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A tea towel draped over a standing cat is believable and gentle. Risk: the crouch branch shows almost nothing, so one half of the choice reads as no result."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Freeing a buried boat from sand is a pleasant discovery. Risk: sand deformation is costly to build, and the bow and stern outcomes are hard to tell apart."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A barrier that lowers like a tail is a small visual gag. Risk: STOP and GO change nothing about the crossing, so the choice has no real consequence."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:18:19.688Z",
+  "digest": "98e42de9b4f679f7771d3b714e1d339189239eee4ae44e6e12edef17da0f447a",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: loafing turns Robin into a curious crouching peer at cat height, and the boing sounds cheap and lively. Risk: Robin copying the wobble with a spoon may feel staged, not believable."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a squirming wall shadow gives a clear, readable effect, and Robin's fingertip chase feels warm. Risk: Robin stepping over the cat is a quiet payoff that may not tempt a second try."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: riding a giant tipping top, or making it spin above you, is distinct and dreamlike. Risk: rolling stripes and tilt physics may confuse players and cost animation time."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: big LOWER and RAISE labels underfoot make cause and effect clear, and the prototype is a simple platform. Risk: the outcome is only a lift, so delight depends on the trolley's character."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: swatting the lamp or sitting in its beam is a neat split for one prop. Risk: boxes piling around the cat can feel like a trap, and a WAIT label under the paws is hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a mailer that unrolls into a tiny red carpet for a cat strut is charming and cheap. Risk: the SEAL result, one wrapped peanut, is too small a payoff to compare with the carpet."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a cat framed by an upside-down sky inside a music box lid is a strong image. Risk: real-time reflections strain 60 fps, and tipping the lid shut from its edge reads poorly."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a vigil that makes Robin place the timer beside you is gently funny. Risk: a silent timer wastes sound, and the shelf outcome happens out of view from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Hook: a sheet that becomes a hammock or a ghost with wooden feet is whimsical. Risk: cloth simulation strains 60 fps, grabbing is not a cat action, and the cause is unclear."
+    }
+  ]
+}

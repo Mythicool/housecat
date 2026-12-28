@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Handle With Paws",
+    "pitch": "You jump at the bedroom door handle while Robin folds clothes. If you hang on, the door swings open and reveals Robin wearing a shirt on their head; if you let go, it swings shut before they notice."
+  },
+  {
+    "id": "H2",
+    "title": "The Unpacked Guest",
+    "pitch": "You climb into Robin’s open suitcase as they pack. Stay perfectly still and Robin tucks a sock around you like a blanket; leap out when they reach for it and the sock lands on their nose instead."
+  },
+  {
+    "id": "H3",
+    "title": "Peg Leg",
+    "pitch": "You swat a clothes peg dangling from Robin’s drying rack. Knock it loose and a tea towel drapes over your back like a cape; leave it dangling and Robin clips the towel up, exposing your excellent hiding place."
+  },
+  {
+    "id": "U1",
+    "title": "Four Slow Blades",
+    "pitch": "You jump onto a giant paper windmill turning in the low gravity of The Under. Walk toward its tip and the blade dips, scooping up a drifting mitten; stay near the hub and the mitten sails neatly between the blades."
+  },
+  {
+    "id": "U2",
+    "title": "Bellows Balcony",
+    "pitch": "You land on a giant accordion floating in The Under. Loaf perfectly still and its bellows slowly open beneath you, lifting you to a button; hop off early and they snap together, puffing a lost feather into your face."
+  },
+  {
+    "id": "U3",
+    "title": "Marble Moon",
+    "pitch": "You swat a giant marble hovering beside a lost hairbrush in The Under. Hit its painted swirl and it rolls gently around the bristles; hit the clear side and it drifts straight through them, making the whole brush wobble."
+  },
+  {
+    "id": "D1",
+    "title": "The Peanuts Have Landed",
+    "pitch": "You leap into a tray of packing peanuts beneath a machine labeled FILL. Stay still and it pours peanuts around you until only your ears show; jump out and it fills your cat-shaped hollow with a single peanut."
+  },
+  {
+    "id": "D2",
+    "title": "Paddle Your Own Way",
+    "pitch": "You stand on a sorting paddle under a label reading TURN. Loaf still and the paddle rotates you toward a waiting tray; swat its edge and it flips instead, depositing you gently beside a startled stack of empty cartons."
+  },
+  {
+    "id": "D3",
+    "title": "Brush With Dispatch",
+    "pitch": "You crouch beside a conveyor brush marked CLEAN. Let it sweep past and your loose fur gathers into a ridiculous fluffy moustache on its bristles; swat the brush and it reverses, presenting the moustache to a passing carton."
+  }
+]

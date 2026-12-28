@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Foggy Supervisor",
+    "pitch": "You paw a clear patch in the frosted bathroom window while Robin brushes their teeth. Make it low and Robin crouches to peer through; make it high and they stand on tiptoe, both of you inspecting absolutely nothing."
+  },
+  {
+    "id": "H2",
+    "title": "Mathematician at Bath Time",
+    "pitch": "You grab one corner of the bath mat and drag it toward the tub. Robin copies your crooked fold each morning; leave it flat instead and Robin carefully steps over its perfectly ordinary edge as though it were a puddle."
+  },
+  {
+    "id": "H3",
+    "title": "The Bread Clip Collection",
+    "pitch": "You swat a loose bread clip across the kitchen floor. Send it under the fridge and Robin kneels to retrieve it; leave it by the bread bin and Robin starts lining up spare clips beside it like a tiny audience."
+  },
+  {
+    "id": "U1",
+    "title": "Rubber Crumb Constellation",
+    "pitch": "You rake your paws across a giant rubber eraser, releasing crumbs that drift slowly around you. Scratch a long line and they form a floating caterpillar; scratch a circle and they gather into a wobbly crown around your head."
+  },
+  {
+    "id": "U2",
+    "title": "Whisker Weather",
+    "pitch": "You jump onto a giant springy whisk suspended in low gravity. Land near its handle and its loops open around you like a metal flower; land near the tips and they close gently, carrying you sideways like an embarrassed bouquet."
+  },
+  {
+    "id": "U3",
+    "title": "The Shoehorn Slide",
+    "pitch": "You climb a giant lost shoehorn floating above a slow cloud of lint. Slide down its curved face and the lint parts around your whiskers; push off its back instead and the cloud follows you, giving you enormous fluffy trousers."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Tail",
+    "pitch": "You paw the label on a cord reel from COIL to EXTEND. The warehouse machine obediently pays out cord behind you like a ridiculous tail; leave COIL facing up and it winds the cord into a neat moustache on the floor."
+  },
+  {
+    "id": "D2",
+    "title": "Stamp of Bad Approval",
+    "pitch": "You swat a rubber stamp onto either the YES or NO label beside a sorting machine. Stamp YES and it starts approving every empty tray with a jaunty bounce; stamp NO and it solemnly sends each one back for another look."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Porthole",
+    "pitch": "You jump onto a small inspection hatch marked OPEN or CLOSED, tipping your chosen label toward its reader. OPEN makes the machine present every passing box with a little window; CLOSED makes it cover each window with a square flap."
+  }
+]

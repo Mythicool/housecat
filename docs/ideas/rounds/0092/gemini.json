@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:05:10.118Z",
+  "digest": "8f7e321333a1a9e88e1116ec5338b9798345c6d31fc251de62703019c1882dee",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Tricking a literal height sensor with cat posture for a towering box or shallow tray is pure Depot comedy and cheap to build, though it risks plateauing unless the boxes stay playable."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Contrasting a quick swat with a spring-loaded bend-and-release makes a tactile, replayable stamping toy, though keeping the grab input distinct and both handle and prints framed at cat height takes care."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Choosing between a full towel-dragging heist and a petty crooked tug that summons Robin nails everyday cat mischief right at floor height, though cheap procedural cloth draping can easily look stiff or clip."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Loafing into a folded paper tent or baiting Robin into chasing a drifting sunbeam with a cushion is deeply charming cat comedy, though waiting for warmth or light drift risks sluggish pacing and paper-fold clipping."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Rewarding commitment with a shiny strip cape and hesitation with a scanner-opened static-whisker reveal fits the Depot cleverly at cat height, though clinging strip physics can jitter or clip on a tight 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Flipping an obedient EXPRESS arrow and puffing your fur by turning in an air curtain is cheap and immediately testable, though it risks feeling like a thin cosmetic toggle with signage perched above cat eye level."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Turning a protruding tail into a furry wardrobe handle versus hiding among shoes is a cute hide-and-seek hook, but closed-door occlusion breaks cat-height readability and a shutting door risks looking painful."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Morphing a giant comb into a fence or tidy fringe captures surreal dream logic, but tight tooth gaps invite collision snagging and camera clutter at cat height while the directional push choice lacks clear affordance."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Hopping onto a drifting toy train's engine or caboose is cheap to prototype and fits the Under theme, yet two brief cosmetic payoffs—a smoke puff or tiny flag—feel too shallow and static to invite a second try."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:48:37.799Z",
+  "digest": "5ffaa451667155651fae624a7d3576765ff5bf0dfcd70802d9ae5e48e91dd319",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Lying about your weight to earn a huge cushion is a funny, readable label joke at cat height; risk is the two outcomes feel like reskinned rewards without follow-up play."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A cat-built furry roller that Robin keeps cleaning makes a believable, repeatable mischief loop; risk is fur accumulation shading and Robin pathing cost under 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Carrying a coaster to make Robin guess your intent is charming and cheap; risk is the payoff reads as mundane unless Robin's reactions are expressive."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Choosing to mail yourself back to a sleepy clerk for a tuck-in is cozy and clear; risk is the empty-dispenser branch feels like the lesser choice."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Floating up inside a thimble with ears poking out is a strong dream image; risk is the sideways roll branch is hard to read and control."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Seeing your own twitching ears in a tilted mirror is cute; risk is reflection rendering cost and a weak sense of consequence on the flat branch."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Gate timing under IN or OUT fits the label-obeying depot; risk is the choice feels like a routing switch with little cat personality."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Wobbling wires and a pirouetting whisk are pretty; risk is it is a ride with a vague choice and little readable result."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A giant wind-up mouse swimming toward you has a nice eerie grin; risk is the two directions differ only in motion, not in meaning."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:30:45.951Z",
+  "digest": "b2efd4fb16835ed236e13076a1e40677dfc81f359f308f7911bc5ff431d6f7b2",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin's silly twang imitation and suspicious bow make two warm, funny outcomes from tiny actions; the risk is that the joke goes stale unless the imitations vary on repeat visits."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Riding a tray through a paper curtain shows the label-obeys-machine rule in one clear beat; the risk is that the loaf branch feels passive unless the parked row gives a clear reward."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A found spoon and Robin's whispered apology to a poking nose are believable and sweet; the risk is that the cloth flip and the nose-through-pocket moment need costly animation to read well."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A slow spoon orbit and a bottle-cap ruff give The Under a playful, tactile magnet toy; the risk is that magnet physics turn chaotic or take control from the player for too long."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "RAISE and LOWER labels give a clear cause and effect at cat height and are cheap to build; the risk is that the pallet jack's bow or upright handle feels too dry to try twice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The mystery paw print and Robin comparing it to your foot is a gentle detective beat; the risk is that a faded circle is hard to read at cat height and the second branch has a slow payoff."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A glowing cat-shaped cloud and giant ear silhouettes are lovely dream images; the risk is that mirrored light and shadow effects strain the 60 fps budget and the cause is hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A hidden paper fish under a giant feather is a nice small secret; the risk is that the swat branch hides the payoff, so the second choice feels like a loss instead of a new delight."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A framed or wobbling reflection in a barcode roller is a novel image; the risk is that the HOLD logic is unclear, the payoff is subtle and live reflections are costly to render."
+    }
+  ]
+}

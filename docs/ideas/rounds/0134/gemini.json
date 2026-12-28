@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:34:16.350Z",
+  "digest": "a397f03d4439e0d8019d1e89e5f7cbde4fd99b9cc5b0bad25ed295a54058bbd3",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Floor-level slapstick puts Robin's searching, gloved hand right at cat height with two hilarious payoffs, though dragging and sitting on a limp mitt risks fussy procedural physics if not cleanly snapped."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a low arrow to ride through crinkly slips or get framed by a scanner hits the Depot premise cheaply at cat height, though it risks feeling like a one-shot ride unless the outline carries onward."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant tape into either a rideable ribbon slide or a smug portrait loop is iconic dream logic on a cheap spline, though cleanly distinguishing gentle pushes from hard bats may feel finicky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Escalating squeaks into ridiculous laundry stretches turns simple paw steps into hilarious human puppetry, though reading Robin's upper-body comedy from cat height with procedural poses is tough."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Having a literal scanner treat a poked paw as a shipping address is a charming, ultra-cheap gag at cat height, though unclear window signage or inert summoned props could make it feel arbitrary."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Tilting a labeled tray to choose a crinkly paper nest or a polite bow is cozy, readable, and cheap to build, though it plays more like a passive gravity slide than a machine actively obeying labels."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Leaning inside a floating teacup to glide or spin before a funhouse spoon nails the dreamy mood, though tall cup walls obstruct cat-height sightlines and curved reflections are costly at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Balancing a giant spyglass to dip toward or magnify a drifting hat is a clever surreal toy, though reading a far-end optical gag from cat height and selling a startled hat procedurally are muddy."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Fishing a bath plug by its chain feels authentic to household mischief, though chain physics are fiddly, tub walls hide Robin at cat height, and both outcomes rely on subtle, overly similar reactions."
+    }
+  ]
+}

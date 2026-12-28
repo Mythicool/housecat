@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:23:48.460Z",
+  "digest": "b68710b984bfa5fe8cbd36296561bee3902176a31397882b31cd5e32af614ec7",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Monster ear shadows on Robin's book are instantly funny and worth repeating. Risk: the lamp shade sits above cat height, and dynamic shadows strain the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin joining in with a slipper blanket rewards the cat, and the result is at floor level. Risk: a convincing cloth drag can need costly simulation."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The meow is a fresh input, and the lopsided sash reads clearly. Risk: the machine obeys a sound here, not a label, which weakens the Depot's own rule."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Painted shoes poking out of a closed music box are a cheap, clear payoff. Risk: hop on, hop off timing feels similar to many other jump mechanics."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin learning to make the doorstop dance gives a warm bond. Risk: a finger tap on a spring is small and hard to see, and the walk-past result is just nothing happening."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A lamp that lights the label word is a smart joke about literal machines. Risk: the two swat directions look almost the same, so players may not see a real choice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a top upside down is a strong dream image. Risk: low-gravity physics and an inverted camera cost effort and can confuse players about which landing did what."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A bristle mustache on a shelf is a good gag. Risk: tugging a giant brush strains believable cat actions, and the let-go result has no visible payoff."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A parcel used as a ramp fits the label theme. Risk: both outcomes are still poses with little charm, and the raised-end versus flat-end rule is hard to read."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "A Coatful of Weather",
+    "pitch": "You swat fresh snow from Robin's coat onto the doormat, making a tiny white mountain. Leave the coat alone and Robin hangs it up instead; a slow snowfall follows Robin across the hall."
+  },
+  {
+    "id": "H2",
+    "title": "The Fly's Unscheduled Curtain",
+    "pitch": "You leap at the fly on the window and tug the curtain shut, leaving the fly silhouetted like a giant monster. Crouch and watch instead, and it lands on Robin's nose while Robin searches the glass."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock With a Secret",
+    "pitch": "You grab a sock from Robin's open drawer and drag it across the floor, pulling its hidden partner along by a loose thread. Leave it in the drawer and Robin puts both on, discovering the connection mid-step."
+  },
+  {
+    "id": "U1",
+    "title": "North Takes a Passenger",
+    "pitch": "You jump onto a loose compass needle floating above its enormous dial. Loaf at its center and it spins beneath you; sit on one end and it tips gently, carrying you past the giant letters like a bemused captain."
+  },
+  {
+    "id": "U2",
+    "title": "A Color for Each Paw",
+    "pitch": "You swat either broad face of a floating glass prism, with both faces visible from your perch. One turn paints your shadow blue across a giant page; the other makes it red, complete with ridiculously long ears."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Eraser Voyage",
+    "pitch": "You leap onto a giant floating eraser beside an enormous pencil line. Push off toward the page and your ride rubs a gap through it; push away instead and the intact line becomes your shadow's very serious mustache."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet for One",
+    "pitch": "You jump onto a low stack of empty pallets beneath two dangling labels. Tug FLOOR and a forklift lowers you beside a loading bay; tug SHELF and it raises you to eye level with a startled warehouse clock."
+  },
+  {
+    "id": "D2",
+    "title": "The Rustling Shipment",
+    "pitch": "You burrow into crumpled packing paper beside a label reader. Meow inside and the reader marks the rustling bundle FRAGILE, sending it creeping along; stay quiet and it stamps STANDARD, rolling you gently past at an undignified pace."
+  },
+  {
+    "id": "D3",
+    "title": "A Parcel's New Posture",
+    "pitch": "You swat a loose THIS SIDE UP label on a waiting platform, sticking it either flat or sideways. The warehouse's turntable obeys: you get a stately spin on your feet or a slow roll onto your side."
+  }
+]

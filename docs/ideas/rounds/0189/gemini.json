@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:25:21.115Z",
+  "digest": "1e0e49cab409664aded6d6defe1e8d2f86db7c710e45df204abdb7079477cb7a",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Weight-shifting on a giant magnet to ride different keys is a tactile, readable physics toy cheap to prototype, though magnetic snap torque risks feeling twitchy without easy release."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Choosing strip-curtain center or edge to loop yourself or send your shed label alone is crisp, cheap Depot comedy, though accidental edge-peels and tiny solo-label readability are key risks."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Loafing on volume or mute delivers relatable cat-and-Robin mischief with punchy procedural audio contrast, though tiny remote hitboxes and Robin's silent mouthing risk weak cat-height readability."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a toy-train lever to pass through a giant boot or haul it away with trailing laces delivers bold Under spectacle, though dual tunnel-and-cargo boot physics and cheap laces risk clipping."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing to wear a sealed envelope or pawing it open for a polite label tuck uses clear cat actions, though avoiding waist clipping and keeping the passive insert branch as rewarding are key risks."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin watering a pot with ears is an adorable, cheap single-prop gag, though closed-bottom flowerpots do not let you crawl through and pawing a pot upright strains household believability."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Rolling a scanner across long or short codes fits Depot rules cheaply with crisp audio, though swatting across your own label is spatially awkward and stamping beside you feels passive."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant eggcup boat or wearing it as a paddling helmet has dreamy charm, though custom float-grab states and an opaque cup blocking cat-height visibility risk clunky, unreadable play."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Hiding in Robin's wardrobe to twitch a sleeve or poke out a tail is cozy, though the door-width trigger feels opaque, both payoffs are too similar, and hanging sleeves read poorly at cat height."
+    }
+  ]
+}

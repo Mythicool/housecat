@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:20:40.115Z",
+  "digest": "48fac65ffec28e4aa3121a2992bac50594bdfe5a226029210bd69671d49c1413",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Swat vs dig turns a buried toy boat into a snapped sail or a low-gravity marble drift right past your nose, though the drift needs clear dig affordance so both branches feel equally tempting."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Baiting a literal weighbridge into celebrating an empty platform is deadpan, cheap, and readable at floor height, but players may miss the early-jump gag unless the weighing wind-up telegraphs generously."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Rubbing for a CAT back-tag or swatting mid-print into a double-label paper moustache is peak Depot mischief, yet the mid-air swat window and front-face readability need careful tuning from a behind-cat camera."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Nudging for a fur tuft or batting the brush under the sofa for Robin's dust-bunny moustache brings Robin to cat height with mirrored comedy, though animating the under-sofa retrieval stretches a cheap prototype."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Contrasting a metallic dish-rack concert with a cozy tea-towel drape gives strong emotional range and cheap audio charm, but the loafing trigger can feel opaque and procedural cloth draping risks clipping."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Stealthing around a creaky board only for your tail to betray you is cheap and relatable, but collapsing both choices into getting caught undercuts stealth agency while Robin reacts above cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Seesawing a giant key for floating dust motes or spinning it into a face frame fits The Under cheaply, yet the portrait gag fights free camera control and sparse motes can read weakly in motion."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Swatting an arrow to trick a label-reading gate fits The Depot cheaply, but boxes facing a wall read poorly on simple procedural cubes at cat height and two static dioramas lack kinetic replay pull."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Pushing and pulling a giant spyglass offers a silly scale gag, but grabbing rims stretches cat verbs, seeing the far end fights cat-height sightlines, and live magnification passes threaten 60 fps."
+    }
+  ]
+}

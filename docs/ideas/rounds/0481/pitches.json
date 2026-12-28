@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan Club",
+    "pitch": "You sit perfectly still beside Robin’s desk fan, letting its breeze ruffle your cheek fur until Robin turns it toward you like a personal stylist. Swat the fan’s pull chain instead, and it switches off, leaving your whiskers magnificently lopsided."
+  },
+  {
+    "id": "H2",
+    "title": "The Window's Secret Message",
+    "pitch": "You wipe a clear streak through the condensation on the frosted window with your paw. Robin spots your mark and draws a fish beside it; stay still on the sill instead, and Robin draws a little crown above your ears."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt's Occupied Chair",
+    "pitch": "You loaf on an oven mitt left on a kitchen chair, so Robin gently slides a second mitt beside you as a matching guest. Push the first mitt onto the floor instead, and Robin slips it on and waves it hello."
+  },
+  {
+    "id": "U1",
+    "title": "Two Views from Nowhere",
+    "pitch": "You jump onto one lens of a gigantic pair of spectacles drifting above a patchwork floor. Your weight tips the frame, making the other lens magnify a distant button; stay between the lenses instead, and both views shrink into tiny, identical moons."
+  },
+  {
+    "id": "U2",
+    "title": "A Little Less Hill",
+    "pitch": "You swat a giant rubber eraser across a rough floating notebook, shaving off a curling strip that slowly loops around you. Climb aboard and stay still instead, and the eraser drifts cleanly over the page with you perched on its blunt pink nose."
+  },
+  {
+    "id": "U3",
+    "title": "The Umbrella's Private Sky",
+    "pitch": "You leap into an enormous open umbrella floating upside down and watch its canopy fold softly around you like a flower. Land on its curved handle instead, and the umbrella rolls away beneath you, presenting its spokes like a revolving crown."
+  },
+  {
+    "id": "D1",
+    "title": "The Level Delivery",
+    "pitch": "You stand perfectly still on a van ramp labeled KEEP LEVEL, and the ramp slowly straightens until you arrive at the van door like a royal parcel. Scamper uphill instead, and it stays tilted, depositing you gently into an empty rolling crate."
+  },
+  {
+    "id": "D2",
+    "title": "The Reel's Gentle Argument",
+    "pitch": "You grab the loose end of a cord reel labeled EXTEND ON REQUEST and pull; the reel obligingly rolls toward you until its label presses against your nose. Release the cord instead, and it winds back, neatly delivering your paw a paper flag."
+  },
+  {
+    "id": "D3",
+    "title": "The Priority Perch",
+    "pitch": "You jump onto a low platform labeled DELIVER TO DESK, and a conveyor carries you to a tiny clerk’s desk, where a stamp taps the air above your head. Sit beside the platform instead, and it delivers the empty desk to you."
+  }
+]

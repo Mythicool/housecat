@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:32:30.695Z",
+  "digest": "8ba6d91317a179b12c737dde7eb5134410e5c48549dea99480b0ffb06c7e8190",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Kick-point torque on a giant eraser turns flat glides versus backward spins into a cheap, tactile physics toy, though angular drag needs tight tuning so corner kicks stay comedic rather than chaotic."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Rolling inside a cord reel to unwind on Express or rewind to a startled scanner on Hold creates a repeatable Depot toy, though the spinning rim risks camera discomfort and occlusion at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Tugging or wedging a doorstop creates pure floor-level mischief with Robin's slippers and sideways squeeze on a tiny budget, though the door shutting on slippers must read as clearly harmless slapstick."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting iconic Up or Down arrows on a sorting bin for a serene ride versus a gentle dump onto crinkly packing paper fits cat and Depot humor cheaply, though both branches risk feeling like passive one-shot gags."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Timing a desk fan's oscillation to land a sticky note on Robin's forehead or your own nose delivers snappy slapstick cheaply, though keeping Robin's forehead reaction readable from a cat-height desk camera is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Cheek-rubbing frosted glass is a charming, cheap shader trick that pulls Robin down to cat height when rubbed low, though tiptoeing pushes Robin out of frame and the mild posture swap lacks mischief replayability."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Relabeling a van ramp to tilt into a van or slide indoors captures absurd Depot logic cheaply, though abstract destination labels are hard to read at cat height and play like a thin binary conveyor switch."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Launching off giant spectacles through a keyhole or under a lampshade hat has whimsical dream appeal, though identical lenses make the choice feel arbitrary without optical cues and the hat risks blocking the camera."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Pulling a giant needle's thread through a spool has tactile feline charm, though letting go early to wear the spool feels causally muddled and soft-thread plus barrel-wearing physics bloat prototype cost."
+    }
+  ]
+}

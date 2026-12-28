@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:47:35.634Z",
+  "digest": "e6a9fd15343f4b48d2060f4c2ba5b7ec5fe035049fd1cef3e0518f9267998032",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: both choices end in a clear, funny pay-off at cat height, and the hop is worth a second try. Risk: Robin's walk and hop animation must sell the gag on its own."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: a paw print as a signature fits machines that obey labels, and the tuck is adorable. Risk: the arm wrapping the cat could read as trapping, and blanket cloth sim costs frames."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: loafing on the book is very cat-like and Robin's two cozy responses feel earned. Risk: the outcomes are both gentle, so the choice may lack the contrast to invite a replay."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: hiding versus perching gives a tent or a slow ride, and both read clearly. Risk: a lost umbrella is a familiar dream image, so it needs a stronger surreal twist."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: moving a label turns the chute into a carousel or a slide, a clean label-obeys-machine rule. Risk: both outcomes are passive rides with little difference in feel."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a cross-eyed moon and a cloud eyebrow are distinctive, funny dream images. Risk: the sky effects sit far above cat height, so cause and effect may be hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: the ribbon gives a lift home or a floating tunnel, a dreamy traversal choice. Risk: rope physics are costly for 60 fps, and the spool wrap is hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: the cat-shaped empty shelf is a strong joke. Risk: a meow obeying a label is a weak rule, and the return outcome is a flat ride back."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: a paper butterfly that springs up under a paw is a small, tactile toy. Risk: the fan-to-cheek link is hard to see at cat height, and the prop feels staged, not household."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:28:53.555Z",
+  "digest": "8120d9cc47f66b44284d62b80d066d22ebca20f8fe42da4eecf754d5342b4224",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Hiding under or pushing FLUFF paper turns one cheap Depot prop into a cozy mountain burst or travelling crown, though procedural crinkling risks clipping and obscuring the label."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Grabbing vs sitting on a literalist tape measure creates a cheap, cat-height scale gag (grand stretch vs tiny tape), though floor-level LONG/SHORT legibility and one-shot gag flatness are risks."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Nudging a coaster to Robin's mug or resting your chin on it balances warm companionship against lingering cheek-stuck slapstick cheaply, though passive waiting under the chin risks unclear timing."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a window fly pairs a sweet paw-meets-Robin beat with classic nose-landing slapstick cheaply, though repeating one swat verb and reading a tiny nose-fly from cat height are risks."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tilting a giant floating prism makes a tactile dream seesaw painting paws or face with light, though showing a clear facial reflection at cat height risks straining a tight 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Choosing FOUND or WAITING yields a sweet welcome mat or cardboard-friend Depot payoff, but both branches reduce to jumping onto a shelf and waiting while overhead signs fight cat-height readability."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Loafing on Robin's paper earns a charming roof or folded hat, but procedural real-time origami is hard to keep clean and flat crossword vs headline print is tough to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Batting a giant loose key is a fun cat verb, but the round-to-dust and square-to-bow payoffs feel arbitrary rather than readable cause-and-effect and aiming into hovering holes risks feeling fiddly."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Riding a cork raft into a giant feather fits the under-sofa dream, but front and back choices feel too similar while selling a bowl of air and soft procedural bristles cheaply at 60 fps is tough."
+    }
+  ]
+}

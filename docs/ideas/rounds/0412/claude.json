@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:22:06.485Z",
+  "digest": "d25e319d3b3c41c1730c84d25080f42a0db34ccf05c50e8fc0610b3579fa824d",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Kneading a sleeve into a floppy basket arm, or getting carried off in the basket, gives two warm and readable payoffs. Risk: cloth deformation through the holes may cost too much frame time."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The FLUFF label turns into a paper crown or a tiny throne, so both choices reward you and show clear label logic. Risk: procedural crumpled paper may look like noise at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Pinning the tape or letting it snap back makes a funny two-person moment that reads like real life. Risk: the 'short cat' joke depends on Robin's animation and timing selling the measurement."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Your giant shadow riding a drifting lampshade is a striking dream image. Risk: staying on a switch is a passive choice, and a dynamic shadow projection may strain the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A polite bureaucratic loop where the counter returns you, or hands the label back, fits the Depot well and costs little. Risk: both outcomes can feel like the game refusing you."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "KEEP UPRIGHT tilting the cat into a seated statue is a clear label joke. Risk: peeling the label only gives an ordinary nap, so one branch is dull."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Shutter blades blinking around your face are a striking close-up. Risk: the tiny upside-down tail reflection is too small to read, so the second branch is weak."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A trail of wet pawprints is believable and readable. Risk: the ripple halo shows only from Robin's view, and neither branch changes much."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Turning a giant comb into a skyline has scale, but the payoff is unclear and the cause is hard to read. Risk: it feels like scenery with no delight in either choice."
+    }
+  ]
+}

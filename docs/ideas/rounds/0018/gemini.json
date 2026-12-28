@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:20:48.640Z",
+  "digest": "18badbd4ffcf8074f4e83e3df3ec433b3536ef792819f0316634d519b77427df",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Tactile gentle-vs-yank pull turns one cheap procedural receipt into a pounce runway or wearable sash, though tuning the pull threshold and avoiding sash clipping on the cat will need care."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Spatial center-vs-edge landings turn one cheap floating prop into a slow trampoline or fuzzy hamster wheel, though rolling physics and camera motion on a drifting edge could feel fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Deadpan sit-vs-spin timing fits Depot labels and prototypes cheaply at cat height, though the joke may wear thin quickly unless stopping and starting the turntable pays off with nearby props."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stay-or-bolt timing pays off with either ears-only coziness or a hilarious lopsided paper-cat decoy, though procedural paper can look blobby and easily occlude a low cat-height camera."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Delightful household mischief pairing wet pawprint trails with Robin's polite detour, though reaching a coat shoulder from cat height needs careful staging and Robin's step-around may read subtly."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Dreamy prism-face choice creates memorable colored paw and rainbow-loaf shadows, but framing both the floating prism and distant wall shadows at cat height while faking cheap 60 fps optics is tough."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Cheap, on-theme TRAINING pallet gag contrasts loafing rides with a polite bowing loader, but both outcomes are mostly passive watching and the bow risks feeling too subtle to retry."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Relatable swat-or-wait fly vignette fits a house cat, but tiny outcomes like a glass nose smudge and brief ear twitch barely read at normal cat scale and offer little replayable toy value."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Floating giant compass fits The Under visually, but batting opposite needle ends has weak visual affordance and muddled cause-and-effect that makes tail-chasing feel arbitrary rather than earned."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:39:10.582Z",
+  "digest": "2ed1a456c61e48c6d4f42b0bc4cc2074a0549786bc0d6ffcaeced7a72df01b6f",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Wearing the label to steer yourself expresses the Depot rule in one move, and slow versus rush feel clearly different. Risk: spiral camera motion may blur the view at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pounce now or wait for the bell is a real timing choice, and the bowl landing is a big reward. Risk: the startled hop must land in the bowl every time without fussy physics."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A huge bow versus a solemn band is a funny outfit payoff players will want to repeat. Risk: wrapping a ribbon around a moving cat needs cheap deformation that still looks right."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Ambushing Robin's slippers is believable, and slippers that seem to talk to each other are charming. Risk: the payoff depends on when Robin walks past, so waiting can drag."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Seeing a sock grow or shrink through each lens is the most distinctive dream idea. Risk: the scale change must stay readable mid-leap and keep two fake lens views inside the frame budget."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Labels that change the warehouse weather fit the Depot well. Risk: shade versus swept whiskers is a small reward for a big set change and gives little reason to try again."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Cheap and believable desk mischief beside Robin's fan. Risk: a fluttering note and a trembling note look too alike to make the choice feel meaningful."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The ghost-costume billow is delightful. Risk: a pillowcase swallowing its own corner is hard to read, and both outcomes need costly cloth motion."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Holding on versus letting go is a clear choice. Risk: a wide loop and a curled end are abstract shapes with weak payoff, and a giant spool is hard to read from cat height."
+    }
+  ]
+}

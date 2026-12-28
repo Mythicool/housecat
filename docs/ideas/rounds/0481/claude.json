@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:34:34.170Z",
+  "digest": "54b4f284791abed19999209fbdd19e7a0fab652591ab29f5609e59d0da2ed0d1",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin answering a paw streak with a drawing is warm and readable at sill height; the risk is condensation and live drawing costing too much of the frame budget."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A ramp that takes KEEP LEVEL literally shows Depot logic in one cheap prop; the risk is stillness as input feeling passive and repeating other beats."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The desk being delivered to the cat is a funny, label-literal reversal; the risk is that riding a conveyor to an air-stamp feels passive and the payoff is thin."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Posing for the fan versus swatting the chain is a believable choice with a vain payoff; the risk is lopsided whiskers reading too subtly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Loafing earns a matching guest and pushing earns a mitt wave, both classic cat moves; the risk is low-energy outcomes that players do not replay."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "An umbrella folding like a flower is a lovely dream image; the risk is the canopy hiding the cat and handle-rolling physics being hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding a giant eraser across a page is charming; the risk is that the swat branch, a looping shaving strip, has no clear meaning or cause."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A reel that obeys EXTEND ON REQUEST fits the Depot; the risk is the paper-flag reward feeling arbitrary and the pull and release choice feeling flat."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping giant spectacles has a striking premise; the risk is that magnified buttons and twin moons are abstract and unreadable from cat height."
+    }
+  ]
+}

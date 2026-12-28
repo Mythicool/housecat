@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:24:08.067Z",
+  "digest": "34485564d13514637c8fdb48e80c244c606f12c9a7e8d8891a919ae376808d74",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Teaching Robin a play habit by swatting or loafing is warm and worth trying twice; risk is that Robin's learned behavior must read clearly and fast, or it looks like random animation."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A wobbly pillow stack on the cat's back is instantly funny and cheap; risk is that ringing gets repetitive and stack physics may strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The bald fluff stripe and spiky fur are tactile, believable payoffs; risk is that the procedural fur deformation costs more than it seems."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swapping labels to reprogram tape gives a clear rule and a silly tape-eyebrow payoff; risk is that the parcel-costume premise and label text are hard to read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Ride-or-launch on a spring pin is a crisp choice; risk is that being flung feels like lost control, and a giant safety pin reads as sharp rather than dreamy."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "An overpolite gate that follows the cat is cheap and readable; risk is that it plays as a blocker with no real reward, so the payoff feels thin."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A tipping teaspoon seesaw is simple to build; risk is that it is a generic balance beam with one obvious outcome and little dream strangeness."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A head in the salad spinner is a cute image; risk is that the dry-ears alternative has no clear payoff, so the choice does not matter."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A thimble shadow crawling over a pillow is odd; risk is that the shadow payoff sits above cat height and the rash image reads as unpleasant, not delightful."
+    }
+  ]
+}

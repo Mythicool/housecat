@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:21:29.406Z",
+  "digest": "32c68f969dbad17132b4572edf899e42add227c6274e2d24cc19519cfc2bf576",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Loafing to trick a KEEP LEVEL tray into building a cushion fort or tipping you onto a shelf nails Depot comedy cheaply, though keeping the label legible and the tilt threshold clear at cat height is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Tugging a giant tape measure into a round doorway or a wobbling numbered crown is iconic, cat-height Under play, though tuning gentle-versus-hard tugs without springy ribbons clipping the cat is the biggest risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a parcel arrow before the scan for a packing-strip ride or empty-box shower is pure Depot mischief, though keeping box physics light at 60 fps and the scan window readable without clutter is the biggest risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Using a giant wooden spoon as a seesaw to slide onto a pillow or scoop it over your head is cheap, readable Under slapstick, though staging the pillow scoop without clipping or blinding the camera is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Stalking Robin past a squeaky board for a statue-freeze or feather-on-head ambush fits household play well, though framing Robin's head at cat height without early squeaks feeling like failure is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hijacking a parcel stamp to bow-wrap a box or stamp a giant bow onto your back delivers a charming Depot trophy, though letting a small cat swat the handle while standing underneath creates a reach contradiction."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting a tub plug to raise a rubber duck to eye level or drop it is a cheap, repeatable toy, though staging a cat believably in a running bath and making a rigid duck read as deflated are key risks."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Jumping on a giant spyglass's ends to loom or shrink a painted eye is a cheap, surreal Under gag, though framing the eye cleanly from atop the barrel and sustaining charm beyond two jumps is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Pouncing past a propped envelope to wear it or fling it onto Robin's lap is cheap to prototype, though why timing the toy changes the envelope's flight feels arbitrary rather than readable cat physics."
+    }
+  ]
+}

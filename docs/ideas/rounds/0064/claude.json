@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:04:12.765Z",
+  "digest": "4c83ec88d387a45b1ad36a571cf7e990878d68f59d46cf45be4877ede286dd03",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the SELF label gift-wraps the loafed cat with a bow between its ears, a payoff worth trying twice. Risk: wrapping ribbon around a deforming cat body needs a cheap, convincing spline trick."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a cat-shaped lump under a tented newspaper is classic, readable mischief that Robin reacts to. Risk: paper folding and sliding need believable cloth motion within the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: both labels give cozy, framed outcomes that show machines obeying labels clearly. Risk: the two results are both passive views, so the choice may feel cosmetic after one try."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a tug-of-war with Robin that ends in a short scarf is funny and very cat. Risk: rope physics coiling around a chair leg is costly and may read poorly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: sail or ribbon gives a real traversal choice in low gravity. Risk: riding needs new movement handling beyond existing cat actions, which raises prototype cost."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a flipped potholder that leaves padded ears is cheap to build and cute. Risk: the stakes are tiny and Robin only watches, so the moment may feel thin."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: tugging a giant snowflake into a floating crown is a strong dream image. Risk: the push option folds around empty air, which gives a weak, confusing second result."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: a wobbling cork raft and a giant reflected ear suit the dream mood. Risk: rolling-bubble outcomes are hard to read, and real-time reflections strain the budget."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Hook: label choice sends the cat on a belt ride or meets a clerk. Risk: the shredder pun and a stamp reaching whiskers suggest harm, and the HOLD result is unclear."
+    }
+  ]
+}

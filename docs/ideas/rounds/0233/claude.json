@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:51:42.079Z",
+  "digest": "72818a1114b3f41c4cc510cce6b202c534e363403022e9a819c29fcfb56cbe6d",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A cheap spring with a tap-or-swat choice, and Robin puzzling over a twanging stop is a gag worth repeating. Risk: Robin's look-down reaction must read clearly from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Moving a label to change who the shield guards fits the Depot rule cleanly and is funny. Risk: the narrowing beam and descending shield must stay legible in a busy, cluttered hall."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Winding the cord to choose who wears the shadow hat is a clever, readable direction choice. Risk: cord wrapping and shadow lighting are costly to prototype and could cut into the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A tiny blanket for you or a little waiter for Robin is a warm, cheap, believable choice. Risk: the payoff is gentle, so it may feel slight on a second try."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Steering a floating glove from inside, so it points or waves, is distinctive dream logic. Risk: the camera inside the glove hides the consequence, which weakens readability at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Seeing your reflection or the startled painted dancers is a charming split outcome. Risk: a real-time reflection costs too much frame time, and the gentle-versus-hard push may feel fiddly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Rolling a giant top by walking along it shows the giant scale well. Risk: the perched-on-the-nose payoff is thin, and rolling physics in low gravity is hard to tune."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Flipping a tag to send your own cart somewhere fits the Depot and is cheap to build. Risk: both destinations, boxes and paper, are flat rewards that will not make players try again."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Making the sensor tilt by loafing on it fits the machine theme. Risk: brushing or lifting a curtain is a weak, hard-to-see payoff, so the choice does not matter."
+    }
+  ]
+}

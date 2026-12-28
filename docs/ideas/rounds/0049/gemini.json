@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:33:06.563Z",
+  "digest": "6c83e6083be916ac7882a54b76dd66eb2cf6bc79e4853f30c2fe0d1a41a75581",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Two active landings turn a giant accordion into a tactile wind-and-sound toy right at cat height, though tuning receipt airflow so the fluttering queue reads cleanly at 60 fps is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Nudging a SEAL label to retarget a tape dispenser or wearing a taped paper fish nails literal Depot comedy, though cleanly separating paw-press from label-nudge actions without misfires is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant safety pin to spin or riding its curve to tip upright delivers kinetic Under play from one cheap prop, though keeping the cat stable on a narrow tilting wire without slip-offs is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Flicking water at Robin's bare foot or drinking neatly to make Robin kneel keeps warm physical comedy right at cat height, though it risks feeling like a brief one-off gag once both reactions play."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Loafing to tilt Robin's suitcase into a shirt slide or hopping out for a cat-shaped gap is cozy mischief, though telegraphing the jump-out timing and reading the gap from floor height is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Chasing a shy floating keyhole or waiting for it to glide over a giant key gives The Under playful personality, though holding still feels passive and the portrait payoff reads poorly at tight cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Jumping on a scale for a cushion or meowing to pad an empty box uses two active cat verbs for a cozy payoff, though a meow triggering a weight scale to cushion another box breaks Depot's literal machine logic."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Dragging glittering tinsel under the coffee table creates a charming cat-height fort, but the alternate branch rewards doing nothing with a distant mantel payoff far above eye level while adding fiddly rope physics."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Swatting a sorting paddle to redirect a cushion machine fits Depot's premise, but leaving it sideways is passive and the visual contrast between standing upright on a cushion versus laying it flat is muddled."
+    }
+  ]
+}

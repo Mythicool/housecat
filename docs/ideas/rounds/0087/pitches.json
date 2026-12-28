@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Scarf's Other End",
+    "pitch": "You paw a wool scarf draped over Robin's chair, revealing a forgotten toy mouse tucked beneath it. Pull the scarf farther and the mouse pops into view; leave it alone and Robin puts on the scarf with the mouse riding on a shoulder."
+  },
+  {
+    "id": "H2",
+    "title": "Bag With a Guest",
+    "pitch": "You slip into an open paper grocery bag while Robin unpacks nearby. Stay inside and Robin briefly peers in, meeting two enormous-looking eyes; step straight back out and Robin finds you sitting beside the bag as if inspecting the groceries."
+  },
+  {
+    "id": "H3",
+    "title": "The Humming Coaster",
+    "pitch": "You swat a cork coaster across the table and uncover a tiny smiley face Robin drew underneath. Push it back over the face and Robin lifts their mug to find the smile waiting; leave it uncovered and the mug wears it instead."
+  },
+  {
+    "id": "U1",
+    "title": "Six Arms, One Passenger",
+    "pitch": "You jump onto a giant paper snowflake drifting above an oversized mitten. Land near its center and it glides flat, displaying its cutout holes; land on a point and it slowly tilts, framing your face in one hole like a portrait."
+  },
+  {
+    "id": "U2",
+    "title": "A Shadow for Later",
+    "pitch": "You swat the pointer on a giant pocket sundial floating beside a cushion. Turn it toward the little sun and its shadow reveals a doodled fish; turn it away and the shadow gives your ears an absurdly long silhouette."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Marble's Audience",
+    "pitch": "You grab a giant glass marble drifting beside an oversized hairbrush and push off. Guide it through the bristles and each one bends in a slow, silent bow; send it around the brush and your reflection rolls upside down across its surface."
+  },
+  {
+    "id": "D1",
+    "title": "Neighboring Accommodations",
+    "pitch": "You jump into a parcel locker with an open door labeled SMALL. Stay inside and the machine slides out a cushion just big enough for your paws; hop into the neighboring locker labeled LARGE and an enormous cushion gently fills the doorway."
+  },
+  {
+    "id": "D2",
+    "title": "A Seat With Instructions",
+    "pitch": "You spot STACK printed on a parcel beside a stretch wrap turntable and choose where to loaf. Sit on the parcel and the idle platform slowly lifts a second empty box beside you; sit on the platform and the box arrives wearing a paper crown."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Printer's Sleeves",
+    "pitch": "You swat a dangling label from a night shift printer onto a nearby empty crate. Stick it face up and the machine rolls the crate forward like a guest on a red carpet; stick it upside down and the crate politely reverses."
+  }
+]

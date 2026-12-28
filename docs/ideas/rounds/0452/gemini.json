@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:41:42.869Z",
+  "digest": "368123e28c90abcd9c2342e252baec3edbaf78d1b9fa640306f35c488940cfff",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Swat-angle physics make a cheap, tactile decal toy contrasting one bold smile with tumbling sideways ones, though keeping floating paper readable at cat height and edge-clips reliable needs tuning."
+    },
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Quiet call-and-response tapping with Robin versus chaotic bag-rolling is peak cat mischief with cheap audio, though framing the camera inside an opaque bag without UI cues is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Slapping PAUSE on a waving box-folder or letting it deadpan-fold empty air nails Depot's label rule cheaply, though finicky cat-height bumping and making the empty fold read as comedy are risks."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a giant train into a pillow versus bailing early for a roof-balanced glide delivers crisp slapstick with cheap physics, though giant scale can obscure cat-height framing and hinder quick retries."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Combing a cloud into stripes versus bunching it into a giant eyebrow is a charming surreal gag, though sculpting procedural clouds cleanly at 60 fps and grabbing a drifting comb tooth are risky."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Styling a lingering fur crest versus a puffy tail under an air curtain reads clearly on the cat's silhouette and prototypes cheaply, though it ignores Depot's label machines and wears thin quickly."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Wardrobe hide-and-seek with Robin finding your tail fits household mischief well, though the closed-door mirror sweep feels thin while hanging-cloth occlusion and reflections inflate prototype cost."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Sharing a creeping sunbeam beside Robin's feet or lap is cozy and cheap to build, though its slow, passive payoffs lack mischief and feel more like a vignette than a replayable mechanic."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Pushing or ducking under a packing-line strip curtain adds tactile props, though it skips Depot's label-machine hook and the sudden parcel riding on your tail feels contrived and hard to read."
+    }
+  ]
+}

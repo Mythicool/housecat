@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Dish Rack Conductor",
+    "pitch": "You swat a wooden spoon balanced in the dish rack, making it tap two cups. Robin copies the rhythm while drying dishes. Swat the other end instead and the spoon taps once; Robin keeps waiting for a second note."
+  },
+  {
+    "id": "H2",
+    "title": "The Floorboard Instructor",
+    "pitch": "You jump on the squeaky floorboard while Robin crosses the room. Robin starts tiptoeing past it, even when carrying nothing. Hide beside it instead and meow as Robin steps over; Robin jumps, then checks the board for you."
+  },
+  {
+    "id": "H3",
+    "title": "The Doorbell Apprentice",
+    "pitch": "You press the doorbell button on Robin's forgotten training clicker with a paw. Robin opens the front door to an empty porch. Drop the clicker instead and it chirps twice; Robin looks down and offers you a very confused thumbs-up."
+  },
+  {
+    "id": "U1",
+    "title": "A Sail Above the Sand",
+    "pitch": "You dig around the mast of a buried toy sailboat, freeing its sail to billow in the low gravity. Jump onto the sail and drift upward with it, or swat its loose corner and watch the boat slowly peel itself free."
+  },
+  {
+    "id": "U2",
+    "title": "The Spyglass Has Legs",
+    "pitch": "You push a giant telescoping spyglass closed, sending a slow puff of dust through its far end and lifting a lost paper crown. Pull it open instead, and the crown settles over the spyglass, giving it a surprisingly regal profile."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Soup Ladle",
+    "pitch": "You jump into the bowl of a giant lost soup ladle and make it dip toward a floating cork. Stay curled inside to ferry the cork across a gap, or leap out early and watch the ladle scoop the cork over its own handle."
+  },
+  {
+    "id": "D1",
+    "title": "A Weighty Misdirection",
+    "pitch": "You loaf on the weighbridge beneath a LIGHT label. The scale flashes LIGHT and a robot practices lifting you with one dainty finger. Jump off before it reads you instead, and the robot strains theatrically at an empty platform."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow School",
+    "pitch": "You swat a loose direction arrow until it points at the break-room door. A sorter follows it and deposits a parcel beside the kettle, then repeats the trip with the next one. Point it toward the chute instead, and both parcels slide neatly away."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Peeler's Protégé",
+    "pitch": "You grab the loose edge of a REUSE label on a peeler's stand and stick it to your flank. The machine peels and reapplies it, giving you a new paper eyebrow each time. Drop it on a box instead, and the box collects the eyebrows."
+  }
+]

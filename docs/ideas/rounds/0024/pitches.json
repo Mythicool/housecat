@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Weather Report",
+    "pitch": "You paw a clear patch in the frosted window and reveal Robin pulling an enormous silly face outside. If you wait instead, Robin draws a little crown in the condensation, placing it perfectly over your reflection."
+  },
+  {
+    "id": "H2",
+    "title": "The Mat Has Ears",
+    "pitch": "You grab one corner of the bath mat and pull, making its rubber underside flip up like a giant ear. Let go quickly and it flops flat; hold on and Robin discovers a cat apparently wearing a bath mat bonnet."
+  },
+  {
+    "id": "H3",
+    "title": "Crinkle at the Table",
+    "pitch": "You jump into an empty paper grocery bag beside Robin's chair. Settle quietly and Robin carries the rustling bag a few steps before your head pops out; meow immediately and Robin peeks in, finding the groceries have acquired whiskers."
+  },
+  {
+    "id": "U1",
+    "title": "A Smudge of Traffic",
+    "pitch": "You ride a giant rubber eraser across a floating pencil line. Swat the desk beneath you and it skids sideways, rubbing a gap in the line; stay still and it drifts straight ahead, leaving the line and your tiny rubber trail intact."
+  },
+  {
+    "id": "U2",
+    "title": "Whisk Away",
+    "pitch": "You climb inside a giant springy whisk drifting over a saucer. Jump against its wires and they squeeze you out onto the saucer like a cork; curl up instead and the whisk gently rolls ashore with you still inside."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Thimble Cab",
+    "pitch": "You hop into a giant thimble floating beside an oversized spool. Swat its rim and it spins across the gap, depositing you dizzy on the spool; sit still and it drifts underneath, giving you a fine view of the spool's bottom."
+  },
+  {
+    "id": "D1",
+    "title": "Express Cord",
+    "pitch": "You grab the loose end of a cord reel while a scanner reads your parcel label. Let go at the EXPRESS sign and the reel zips you to the next platform; hang on until STANDARD and it slowly winds you into a very tidy spiral."
+  },
+  {
+    "id": "D2",
+    "title": "The Stamp's Day Off",
+    "pitch": "You swat a rubber stamp onto either the HOLD or RELEASE label beside a scanner. HOLD makes a nearby parcel clamp its own lid shut; RELEASE makes it fling the lid open and display a single lonely packing sock."
+  },
+  {
+    "id": "D3",
+    "title": "Clocking In by Crate",
+    "pitch": "You jump into a little rolling crate beneath a label reader. Nudge the DAY SHIFT label into view and a lamp clicks on over you; show NIGHT SHIFT instead and the lamp goes dark while a tiny blanket drops over the crate."
+  }
+]

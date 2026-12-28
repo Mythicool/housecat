@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Baseboard Guitar",
+    "pitch": "You swat the spring doorstop and watch its rubber tip wobble against the baseboard, drawing Robin's puzzled stare. Stay perfectly still beside it instead, and Robin gently nudges it with a toe, then looks around for the mysterious musician."
+  },
+  {
+    "id": "H2",
+    "title": "A Pot with Ears",
+    "pitch": "You tuck your head into an empty flowerpot lying on its side, leaving your ears framed by the rim. Robin turns it upright and finds you looking offended. If you leave it alone, Robin uses it to collect loose pencils instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven's Tiny Flag",
+    "pitch": "You jump onto a chair and swat the tea towel hanging from the oven handle. It slips down like a surrendered flag, and Robin retrieves it. If you sit still, Robin hangs a second towel beside it, giving you two tempting targets."
+  },
+  {
+    "id": "U1",
+    "title": "The Lid's Long Goodbye",
+    "pitch": "You leap onto the raised lid of a giant music box, and your weight slowly lowers it until the painted ballerina disappears. Jump away before it closes and the lid floats back up, revealing her again, still turning with exaggerated patience."
+  },
+  {
+    "id": "U2",
+    "title": "A Field of Flying Keys",
+    "pitch": "You grab one end of a giant magnetic horseshoe and drift toward a cloud of lost keys. Approach with the open ends first and keys cluster around your face like a bristly beard; turn it sideways and they gather along one flank instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Button That Thinks You're a Stitch",
+    "pitch": "You jump through a hole in a giant loose button and drift out the other side, sending it spinning around you like a coin. Stay perched on its rim instead, and it slowly rotates until you are riding upside down."
+  },
+  {
+    "id": "D1",
+    "title": "Loading Bay Catwalk",
+    "pitch": "You loaf on a dock leveler beneath a label reading LEVEL LOAD. The plate settles flat, leaving you posed like a very small shipment. Jump off before it stops and the plate tips back up, sliding an empty carton gently away."
+  },
+  {
+    "id": "D2",
+    "title": "The Stripe Interpreter",
+    "pitch": "You swat a barcode roller beneath a label reading FACE UP. It rolls your empty carton over until its printed smile faces the ceiling. Leave the roller alone and the carton travels onward sideways, its smile aimed squarely at you."
+  },
+  {
+    "id": "D3",
+    "title": "Priority Loaf",
+    "pitch": "You sit perfectly still on a turntable marked PRIORITY, and it slowly rotates you toward an open parcel bay as though presenting a prize. Step off early and it presents the empty cushion instead, leaving you watching from the floor."
+  }
+]

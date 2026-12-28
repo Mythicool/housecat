@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:36:37.490Z",
+  "digest": "80693f9d96ad9910dd154aa97c6ff34ad5508ab2184f805f7670bfc07c15bf53",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Hilarious Depot label gag with two distinct, cheap-to-prototype payoffs—tissue mountain versus dainty head square—though making self-sticking feel intuitive without clumsy targeting is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Tactile giant-scale seesaw that reads effortlessly at cat height and costs almost nothing to prototype, but it plays more like a linear two-step sequence than a true replayable choice."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Classic Robin mischief pairing a comic paper-hat gag with a playable crinkly lap bridge, yet distinguishing gentle taps from hard shoves—and framing Robin's face at cat height—risks feeling finicky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Charming deadpan Depot joke that turns loafing and sitting into cozy blanket tucking or a proud shelf display, though both outcomes stay passive and the empty-warehouse punchline fights a low camera."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Cheap, readable physical comedy contrasting a trapped sticking-out tail with jump-scaring a delivery robot, though literal OPEN/CLOSE labels feel less clever and a shut door risks cramping the camera."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Delightful tabletop cat-height toy that turns a clothespin into a tiny caped hero, yet spinning in place is a weak second outcome and aiming for the peg's open versus closed end risks feeling fussy."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Dreamy Under buoyancy toy where landing position tilts or glides a cork raft under a giant plug, but a subtle dipping puddle reflection is a weak and shader-costly payoff for procedural art at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Magical hanging snowflake imagery with star shadows and a tail window, yet procedural paper folding around a cat plus cutout shadows is costly at 60 fps and edge-versus-center hits feel spatially vague."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Cute wool-hood fantasy with Robin, but letting go to drop their own scarf on their foot is a flat, muddy payoff and convincing procedural cloth draping over a cat is notoriously finicky at 60 fps."
+    }
+  ]
+}

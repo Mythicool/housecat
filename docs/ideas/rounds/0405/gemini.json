@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:07:47.984Z",
+  "digest": "b364bb9ae47c7ed16e61cdb15b963b149778ef60b565a8af6ce8f82535429d42",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Helping Robin or hijacking her slipper for a snug sit is peak cat-height mischief with a cheap rigid-body prototype, though clean hitboxes are needed so toe-pivots and heel-shoves don't feel clumsy."
+    },
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Landing center or rim on a giant camera iris trades a cozy metal-flower cocoon for a surreal upside-down kitchen using cheap procedural blades, though closing leaves risk camera clipping or darkness."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Flipping a hand truck's UP/FLAT tag cleanly contrasts a regal mirror ride with a flat scanner slide at cat height, though the reset loop must stay snappy so players don't feel trapped on rails."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing ROLL or SLIDE down a spiral chute contrasts dignified gliding with a floppy tumble past a startled camera, though spiral camera tracking and roll physics risk nausea or hiding the gag."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting WRAP or LEAVE OPEN turns a packing machine into a deadpan portrait booth with a belted or framed photo payoff, though it risks feeling passive and procedural paper folds can easily clip."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Bouncing on either end of a folded sheet to pop a sock flag or unfurl underwear is a cute domestic seesaw, though tall basket walls obscure cat-height sightlines and cloth unfurling is fussy for a thin gag."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Threading a giant floating button's holes to spin the dreamscape is cheap to build, though opposite tumbles feel like one mirrored trick rather than a distinct choice and risk camera disorientation."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pulling a giant ribbon high for a canopy or low to spin a paw bow has playful vertical intent, though procedural self-wrapping ribbon physics is brittle at 60 fps and high loops leave cat-height view."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Swatting a floor whisk to frame a wire moustache or summon Robin via a cupboard rattle has slapstick charm, though the two hits' cause-and-effect is muddled and thin procedural wires read and collide poorly."
+    }
+  ]
+}

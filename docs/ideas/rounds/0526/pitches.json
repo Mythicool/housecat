@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Boing, Then Breakfast",
+    "pitch": "You swat the spring doorstop once, making its tip wobble against a loose paper bag until the bag opens. Robin's curious glance catches you halfway inside. Swat twice instead and the bag slides shut, leaving you inspecting its blank exterior."
+  },
+  {
+    "id": "H2",
+    "title": "Pot With a Tail",
+    "pitch": "You hide inside an empty flowerpot lying on its side, leaving your tail sticking out. Robin gently turns the pot toward the window, exposing your face. Curl your tail in instead and Robin waters the nearby plant without noticing you."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Impostor",
+    "pitch": "You grab an oven mitt from a low kitchen chair and drag it beside Robin's shoe. When Robin steps back, the mitt tips upright like a tiny person. Leave it on the chair instead and Robin puts it on, startling you with its waving thumb."
+  },
+  {
+    "id": "U1",
+    "title": "A Lidful of Moon",
+    "pitch": "You jump onto the raised lid of a giant music box, slowly tipping its mirrored underside toward a floating moon-shaped button. The button lights up your enormous reflection. Jump off early instead and the lid settles, leaving only your ears visible."
+  },
+  {
+    "id": "U2",
+    "title": "Two Poles, One Moustache",
+    "pitch": "You swat a floating steel washer toward one end of a giant magnetic horseshoe, where it joins a dangling chain of washers. The chain swings into a comically long moustache. Aim for the other end instead and the washers clump into a shiny beard."
+  },
+  {
+    "id": "U3",
+    "title": "The Enormous Buttonhook",
+    "pitch": "You grab the curved end of a giant buttonhook and drift around its handle, winding a floating thread into a loose spiral. Let go near the handle and the spiral opens like a halo; release near the hook and it settles over your head like a wig."
+  },
+  {
+    "id": "D1",
+    "title": "Mind the Cat Gap",
+    "pitch": "You loaf on the dock leveler's UP label, and the machine raises its platform until an empty carton slides toward you like a footstool. Move onto DOWN instead and the platform sinks, revealing a painted warehouse mascot peeking over its edge."
+  },
+  {
+    "id": "D2",
+    "title": "A Particularly Long Delivery",
+    "pitch": "You walk along a barcode roller marked STRETCH, and its turning label instructs a nearby conveyor to pull a flat carton into an absurdly long sleeve. Jump off onto the STOP label instead and the carton folds into a squat little hat."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Pallet Wrapper",
+    "pitch": "You meow beside a pallet wrapper's HOLD label, and its arm pauses with a loose loop of film framing your face. Swat the CONTINUE label instead and the arm circles once more, leaving the empty pallet wearing a transparent party skirt."
+  }
+]

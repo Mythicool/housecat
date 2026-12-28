@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Coatfall",
+    "pitch": "You jump onto Robin’s snow-dusted coat and shake a little avalanche onto the hallway floor. Robin follows the tiny paw prints to find you. If you burrow beneath the coat instead, the snow slides off in one neat cat-shaped outline."
+  },
+  {
+    "id": "H2",
+    "title": "The Window Referee",
+    "pitch": "You swat at a fly on the window, sending it zigzagging across the glass while Robin tracks it with a dishcloth. If you crouch and wait instead, the fly lands on Robin’s nose, and the dishcloth freezes halfway up."
+  },
+  {
+    "id": "H3",
+    "title": "The Measuring Tape Escape",
+    "pitch": "You grab the loose end of Robin’s retractable measuring tape and back across the rug. Let go near the sofa and it zips home, flipping a cushion upright; carry it around a chair first and the cushion tips toward Robin instead."
+  },
+  {
+    "id": "U1",
+    "title": "North Has a Nap",
+    "pitch": "You swat a loose compass needle floating above an enormous compass face. It spins and gathers drifting dust into a bright spiral. Loaf on one end instead, and the needle slowly settles with a glowing dust trail pointing directly at your belly."
+  },
+  {
+    "id": "U2",
+    "title": "Rainbow in Reverse",
+    "pitch": "You jump onto a giant glass prism and tip it toward a floating white feather, splitting the light into stripes across its fluff. Land on the other end instead, and the colors converge into one bright spot that makes the feather look bald."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillow That Sneezes",
+    "pitch": "You land on the corner of a gigantic floating pillow and squeeze a puff of feathers through its seam. Jump in the middle instead, and both ends puff at once, leaving you hovering between two clouds like an unusually smug filling."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Penthouse",
+    "pitch": "You jump onto a stack of empty pallets beside a label reading KEEP UPRIGHT. A lift raises the whole stack, presenting you at the night-shift window. Swat the label to read LAY FLAT first, and the lift gently spreads your penthouse into a porch."
+  },
+  {
+    "id": "D2",
+    "title": "Express Nest",
+    "pitch": "You burrow into crumpled packing paper beneath a label reading EXPRESS. A conveyor carries the rustling bundle past a scanner, which gives it a brisk bow. Swat the label to STANDARD first, and the belt stops while a roller carefully tucks you in."
+  },
+  {
+    "id": "D3",
+    "title": "The Bubble Wrap Weather Report",
+    "pitch": "You jump onto a sheet of bubble wrap beside a label reading QUIET DELIVERY. Each pop makes a nearby machine flash an apologetic little light. Turn the label to ANNOUNCE first, and every pop prompts the machine to wave a tiny flag."
+  }
+]

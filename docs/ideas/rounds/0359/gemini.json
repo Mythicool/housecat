@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:32:59.005Z",
+  "digest": "c68cc2e4eda1d884d77f129666c5c8af3660579e3c20996ed0dac8dce46450ee",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turning loaf and stretch poses into snug or comically long machine-boxed cat sizes nails The Depot's label gag cheaply, though novelty may fade without follow-up box scooting."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Both cushion gags—a squished-face sandwich and a four-pawed upright disguise for Robin—deliver peak cat slapstick, though tight cushion framing risks camera occlusion and paw clipping."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dragging Robin's tape measure lets you choreograph a human at floor height with cheap ribbon tech, though the doorway and runway payoffs risk feeling subtle without bold Robin reactions."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Casting a giant floating-wall shadow or tilting a spotlight beam onto drifting paws sells The Under's dreamy scale, though dynamic lighting risks the 60 fps budget and rim-tilt implies the switch is already on."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Log-rolling past Robin on a kitchen rolling pin is an instant, cheap floor-height sight gag, though staying still for a gentle nudge is a weak passive second choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Poking paws through a spinning giant thimble or sliding around its tilted rim gives dreamy cat-scale comedy, though hiding inside fights cat-height camera visibility and curved rim physics."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Triggering KEEP or RETURN labels on a cushion is cheap and legible at cat height, though an audio-triggered label reader muddies The Depot's premise and sending the cushion away feels anticlimactic."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Controlling swirling snow around a floating cat silhouette is visually dreamy, though mixing an exterior winding key with interior flakes breaks spatial clarity and heavy glass-snow rendering risks 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Riding a label-guided pallet jack to a padded shelf is cheap to prototype, though the static fork label wastes The Depot's premise and sending the empty jack away leaves the cat with no payoff."
+    }
+  ]
+}

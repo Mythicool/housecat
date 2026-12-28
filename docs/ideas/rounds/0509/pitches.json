@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Pastry Supervisor",
+    "pitch": "You swat a rolling pin across Robin's flour-dusted counter, leaving two clean tracks that Robin follows with a puzzled finger. Swat it toward the dough instead, and it rolls to a stop bearing a neat little paw-print apron."
+  },
+  {
+    "id": "H2",
+    "title": "The Tape Measure Apprentice",
+    "pitch": "You pounce on the loose end of Robin's tape measure as it slides across the floor. Hold it down and Robin learns to measure around you; let go and the tape zips home, leaving Robin measuring an imaginary cat."
+  },
+  {
+    "id": "H3",
+    "title": "The Brush with Authority",
+    "pitch": "You nudge a clean nail brush across the bathroom counter while Robin watches. Push it bristles-first and it sweeps your loose fur into a ridiculous mustache; turn it over first and it skids away, leaving Robin wearing the mustache instead."
+  },
+  {
+    "id": "U1",
+    "title": "A Forecast You Can Sit On",
+    "pitch": "You jump onto a giant snow globe's loose base and tilt it beneath the glass. Tip it toward the tiny village and snow drifts around its rooftops; tip it away and the village emerges with one enormous clear footprint overhead."
+  },
+  {
+    "id": "U2",
+    "title": "The Light That Misses",
+    "pitch": "You swat the switch on a giant flat flashlight drifting beside you. Turn it on while it faces a wall and your shadow grows absurdly long; turn it around first and the beam reveals a tiny moth-shaped speck floating inside."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Thimble",
+    "pitch": "You climb into an enormous thimble floating open-side up and shift your weight. Lean toward its rim and it slowly tips, pouring you out like a reluctant pea; stay centered and the thimble drifts along wearing you like a furry lid."
+  },
+  {
+    "id": "D1",
+    "title": "Forks for a Feline",
+    "pitch": "You jump onto a pallet jack marked FLOOR LEVEL or swat the label to reveal SHELF HEIGHT. The jack obeys whichever side faces up: you glide past the night-shift machines at paw level or rise to receive their solemn conveyor-belt salute."
+  },
+  {
+    "id": "D2",
+    "title": "Repeat Customer",
+    "pitch": "You meow at the returns counter beneath a label reading SEND BACK, and the clerk machine slides you gently onto the nearby mat. Hide the label with your paw first and it keeps presenting the mat, apparently convinced you collect them."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushioning Machine's Favorite",
+    "pitch": "You loaf beneath a cushioning machine whose label reads ONE SHEET, and it drapes a single sheet of packing paper over you. Swat the label to MANY and it produces a fluffy paper mound with your ears sticking out."
+  }
+]

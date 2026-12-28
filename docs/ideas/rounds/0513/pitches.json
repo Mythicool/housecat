@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Kitchen Glacier",
+    "pitch": "You swat an ice cube from Robin’s tray across the kitchen floor. Send it under the table and Robin crawls after it; nudge it toward your water bowl instead and it plops in, making you inspect your suddenly chilly reflection."
+  },
+  {
+    "id": "H2",
+    "title": "Handle Inspector",
+    "pitch": "You jump onto a low door handle while Robin stands on the other side. Hold on and the door swings open, carrying you into view; hop off quickly and it stays shut, leaving Robin peering through the crack at your tail."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Basket Ride",
+    "pitch": "You climb into Robin’s laundry basket as they fold clothes. Stay curled up and Robin gently carries you across the room like a very furry garment; jump out before they lift it and your departing tail pulls a sock onto their head."
+  },
+  {
+    "id": "U1",
+    "title": "One Dot or Two",
+    "pitch": "You jump onto one end of a giant floating domino. Land near the edge and it tips, lifting you into view above a neighboring domino; land in the middle and it stays level while its oversized dots drift past beneath your paws."
+  },
+  {
+    "id": "U2",
+    "title": "The Windmill's New Blade",
+    "pitch": "You grab a blade of a giant paper windmill drifting in low gravity. Hold on as it turns and you slowly circle its hub like an extra blade; let go early and you float past, watching the windmill wobble after you."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Yo-Yo",
+    "pitch": "You land on a giant yo-yo floating beside its loose string. Crouch near the rim and it rolls beneath you, winding the string around its middle; move to the center and it drifts sideways, trailing the string in a long loop."
+  },
+  {
+    "id": "D1",
+    "title": "Attention at Bay Three",
+    "pitch": "You swat the switch beneath a loading bay light. Leave the beam on the floor and a conveyor delivers an empty box to your paws; turn it toward yourself and the conveyor brings a box around you, leaving your ears sticking out."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut Forecast",
+    "pitch": "You jump into a shallow bin of packing peanuts beneath a chute labeled FILL. Stay buried and the machine sprinkles peanuts over your ears; pop up before it starts and the chute fills the empty dent you left, making a cat-shaped mound."
+  },
+  {
+    "id": "D3",
+    "title": "The Overnight Address",
+    "pitch": "You drag a loose destination label onto a small warehouse trolley. Stick it to the trolley and the sorter rolls you to a nearby shelf; drop it on your back instead and the sorter gently slides the shelf toward you."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:49:29.261Z",
+  "digest": "cadc746afbbf8d69d5294a785842da7a73b059f901a5f39a116ad8f9369a2ea1",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Cats love bags, and a bag that walks with its tail out is instant comedy at cat height. Risk: steering a bag from inside may feel muddy unless the bag's motion is tightly scripted."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A label tells you how to stand, and facing one way or the other gives a clear, funny result that you would want to see twice. Risk: if the choice is only about facing, it may feel like one gag."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Two labels give a clean choice with a soft, tactile payoff and a squeak. It is cheap to prototype. Risk: picking a label is a menu-like action that may feel less catlike than other actions."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Where you land decides how the snowflake drifts, and the skating shadow makes the result easy to read. Risk: tilt physics on a thin floating object can feel random and needs careful tuning for 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A sweeping mustache shadow is a charming dream joke, and the swat is simple. Risk: the result happens on the cat rather than in the world, so the choice is weak and the joke may not hold up on a second try."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A rolling, tipping cork that leaves your tail waving is cute and readable. Risk: it repeats the tail-sticking-out gag from H2, and entering a bottle can feel like being trapped."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A framed face in the locker window is a sweet image. Risk: a door closing on the cat can read as being trapped, and backing out to see a reflection is a weak second outcome."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A peg that flips upright and looks officially pinned is a believable small trick that is cheap to build. Risk: the stakes are tiny and the peg is hard to read at cat height, so the result may go unnoticed."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "A scarf that wraps Robin's wrist is a cute idea. Risk: it is not believable, and cloth simulation that reacts to pull speed is expensive and fragile for a quick prototype."
+    }
+  ]
+}

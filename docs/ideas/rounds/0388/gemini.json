@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:32:25.827Z",
+  "digest": "588207d119a765cb32abbc6bfde690a4ef86c36fc1ec73966a6266bd5b8ff5e2",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Procedural clinks turn dish-rack taps into a hilarious escalating duet or sheepish walk-away punchline for pennies, though mistiming Robin's beat or exit window could feel laggy."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting or sparing a giant wind-up mouse creates two readable, cheap dream toys—an orbiting boot or proud midair stroll—though finicky swat aim risks making hits feel accidental rather than chosen."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Bold cat-height slapstick—a paper parasol or grand barrier trapping empty air—nails Depot humor cheaply, though coupling motion with labels risks confusing off-combos like pausing with LIGHT."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Turning a giant timer underfoot pairs tactile fling-versus-rewind contrast with crisp procedural ticking, though steering clockwise versus counterclockwise cleanly with cat movement could feel fiddly."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Flashing Robin's knee versus earning a bow to your propped reflection is a charming contrast, though faking a clear mirror and staging the bow at cat height strains a cheap 60 fps build."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Digging out a boat's bow for a gentle airborne nudge or its sail for a slapstick flip offers a clear spatial choice, though two-zone digging and smooth cat-lifting physics add prototype cost."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Offering a RETURN label or blank parcel for polite tray service fits Depot's deadpan humor cheaply, though both choices share one tray motion so the empty-tray joke may read too subtly at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Swapping labels for padded-mitts or forklift doodles is a cute Depot sight gag, but it stays a passive one-off joke whose tiny screen art is costly procedurally and hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pulling tissues that Robin dutifully re-tucks is authentic household mischief, yet repeating the pull lacks escalation and Robin's subtle sideways look on walk-away will not read at cat height."
+    }
+  ]
+}

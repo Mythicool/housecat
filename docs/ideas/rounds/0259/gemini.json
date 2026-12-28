@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:46:01.100Z",
+  "digest": "d9f6f896a5a8e32846b027e3c0b08dc992a7f62fb08b5a910623b6c86d1eefd4",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Dragging shiny tape to steer a literal scanner—or snapping it back onto the dispenser—is a cheap, hilarious reverse-laser toy, though low-angle label readability and tape snagging on moving belts need care."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Landing on bellows to bridge a gap versus bouncing off wheezing keys turns one giant prop into a cheap, replayable musical toy, but imprecise landing edges could trigger frustrating accidental bounces."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tugging springy tinsel to lay a glittery trail or snap a cuff onto Robin's slipper keeps both hilarious payoffs at cat height, though tangle-free ribbon physics and clean slipper wrapping at 60 fps are tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Riding a break-room conveyor from the mat or loafing beside it for a polite leaflet is a cheap, cat-authentic Depot gag, though players may miss the off-mat loaf branch and struggle to read flat floor text."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a giant safety pin's clasp into a driftable loop or its hinge to bow onto a spool nails The Under cheaply, but making the hinge-bow motion intuitive and loop-drifting feel rewarding are real risks."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Being scooped into a slow, absurd handshake by a giant glove is a standout surreal punchline, yet if letting go curls the finger around you, the control conflict makes crossing the tugged path unclear."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting an EXPRESS paddle toward the belt for a brisk padded-bin ride fits The Depot cheaply, but showing label orientation clearly at cat height is hard and passively riding past lacks replayable payoff."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Getting tucked under Robin's shirt in a suitcase is cozy cat fantasy, but procedural cloth draping and folding are costly at 60 fps while the timed stay-or-leave beat feels like a passive vignette."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hiding under a hanging towel for a peek-a-boo lift is cute at cat height, but pulling it down so Robin merely steps around a flat 'bridge' feels anti-climactic and procedural cloth lifting risks stiffness."
+    }
+  ]
+}

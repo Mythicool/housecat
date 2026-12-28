@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Laundry Locomotive",
+    "pitch": "You crawl beneath the drying rack and tug either end of a dangling towel. One end drapes it over your back like a cape; the other slides it onto Robin's head. He stops folding and wears it until you emerge."
+  },
+  {
+    "id": "H2",
+    "title": "The Cube's Chaperone",
+    "pitch": "You swat an empty ice tray across the kitchen floor, aiming for either the rug or Robin's feet. On the rug, it flips and traps your paw under a tiny plastic dome. At his feet, Robin slides it back like a puck."
+  },
+  {
+    "id": "H3",
+    "title": "The Dustpan Passenger",
+    "pitch": "You step into Robin's dustpan while he sweeps and either stay loafed or jump out. If you stay, he gently carries you across the room like a particularly smug pile of dust. If you jump, he sweeps up your abandoned fur instead."
+  },
+  {
+    "id": "U1",
+    "title": "Sand in Two Minds",
+    "pitch": "You jump into a broken hourglass and push off toward either open half. One sends you drifting through a golden cloud, leaving a cat shaped gap behind you; the other catches the sand in your wake, giving you an enormous glittering tail."
+  },
+  {
+    "id": "U2",
+    "title": "Dots for a Drifter",
+    "pitch": "You land on a giant domino floating beside a wall and swat either end. One end nudges you beneath a black dot, which frames your face like a portrait. The other sends the domino drifting away while you remain floating indignantly."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Birthday Badge",
+    "pitch": "You grab a loose ribbon on an enormous birthday badge and drift toward either its pin or its rosette. The pin gently hooks your collar, making you dangle like a prize. The rosette folds around you, leaving only your ears on display."
+  },
+  {
+    "id": "D1",
+    "title": "Vacuum Packed Cat",
+    "pitch": "You jump onto a suction cup marked HOLD or swat its release tab. If you jump, a parcel arm lifts the cup with you dangling beneath it, then sets you safely down. If you swat, the arm solemnly lifts the empty cup instead."
+  },
+  {
+    "id": "D2",
+    "title": "Attention, Fragile Ears",
+    "pitch": "You sit beneath a loading bay light marked FRAGILE or step outside its beam. Inside, a label reader spots your ears and a machine lowers a padded arch over you. Outside, it wraps the unattended light post in padding instead."
+  },
+  {
+    "id": "D3",
+    "title": "Return to Sender's Lap",
+    "pitch": "You hide in an open mail sack labeled RETURN or bat its label face down. With the label showing, a machine gently tips you onto the night clerk's lap. Face down, it delivers the sack empty while you watch from the floor."
+  }
+]

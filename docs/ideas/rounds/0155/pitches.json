@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Roller Reception",
+    "pitch": "You swat a lint roller across the rug toward Robin or pin it under your paw. If it rolls, it collects a trail of loose fur before returning on the sloped floor; if pinned, Robin peels off a furry ribbon."
+  },
+  {
+    "id": "H2",
+    "title": "A Visitor Behind the Cushion",
+    "pitch": "You paw a little hand mirror toward Robin or behind a cushion. Robin catches your reflected face and gives you a slow blink; behind the cushion, you find the visitor blinking back when Robin eventually lifts it."
+  },
+  {
+    "id": "H3",
+    "title": "The Patient Teapot Cozy",
+    "pitch": "You tuck yourself under an empty knitted teapot cozy or tug it onto Robin's foot. Underneath, you emerge wearing its pompom like a hat; on Robin's foot, it waddles across the room until you pull it free."
+  },
+  {
+    "id": "U1",
+    "title": "Thimble Moon",
+    "pitch": "You jump onto a giant thimble's domed end or hide inside its open mouth as it drifts beside a floating ruler. Your landing sends it slowly spinning; from inside, your nose pops through a dimple-shaped hole as it turns."
+  },
+  {
+    "id": "U2",
+    "title": "The Mouse That Forgot Down",
+    "pitch": "You grab the key of a giant wind-up mouse or swat its tail. The key sends it paddling lazily upward, carrying you past a floating mitten; the tail makes it somersault in place, its tiny feet still running."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Zipper",
+    "pitch": "You grab the slider of a giant loose zipper or jump onto its separated teeth. Pulling the slider closes a short strip into a floating catwalk; landing on the teeth sends both sides drifting apart like startled caterpillars."
+  },
+  {
+    "id": "D1",
+    "title": "This Way, Whiskers",
+    "pitch": "You nudge a swing gate beneath a label reading FORWARD or squeeze around its hinge. A forward push sends the gate on a slow return, gently ushering you back; at the hinge, it swings past and salutes an empty floor."
+  },
+  {
+    "id": "D2",
+    "title": "The Scale's Second Thought",
+    "pitch": "You loaf on a shipping scale or place just one paw on its plate. After a pause, its label printer produces either CAT-SIZED or PAW-SIZED; a nearby packing machine dispenses a matching blanket or a tiny mitten."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Peeler's Guest",
+    "pitch": "You swat a loose label onto a parcel chute or let it stick to your flank. The chute marked KEEP DRY closes a little umbrella over the label; on your flank, it follows you around the loading bay."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:14:23.793Z",
+  "digest": "245a8ffd4a9b03057d5676ec63328e9d781860cec92ba97b1a868e43db144429",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Turns paper rustling into a replayable stop-start belt toy with crisp procedural audio and literal Depot humor, though keeping the noise trigger legible and pauses snappy is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A dreamy, tactile physics toy where you ride inside a giant rolling keyring or bail early to drift after it, though keeping paw attachment and camera roll smooth without clipping is the biggest risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Ultra-cheap Depot comedy where tail twitches stall the belt until stepping off ships the empty scale, though it risks feeling like a one-shot gag unless scales cycle and the readout sits low."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Polite forklift obedience gives a fun choice between a rising pallet perch and a reserved floor seat, though staging fork insertion clearly beneath your paws without physics jank is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Delightful active-vs-patient cat mischief contrasting pane-to-pane swatting against a nose-landing stare-down, though reading a tiny fly and Robin's face at cat height with procedural art is risky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Cozy, effortlessly cat-height contrast between snow pawprints and tiptoeing around a puddle, though waiting for snow to melt feels passive and thin for repeat play."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Poetic giant-compass orbiting offers a playful reluctant-dance feel, but the subtle reveal that the distant boot was turning is very hard to read clearly from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Relatable sink-cup mischief with a cute tap-drip reward, but the floor-meow branch puts Robin's theatrical brushing high above cat height and strains a procedural-art animation budget."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Surreal glass-prism distortion has strong Under imagery, but real-time refraction and stretched reflections risk the 60 fps budget and break easily outside one narrow camera angle for a mostly passive gag."
+    }
+  ]
+}

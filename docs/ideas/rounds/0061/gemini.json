@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:58:47.867Z",
+  "digest": "b034f3b1201147bd2980267e5973cfc3c07fe40069570b5518a09795ad73f12c",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting FRAGILE to EXPRESS flips a cheap procedural ramp between a pompous roller ride and a brisk cushion slide at cat height, though it risks feeling like a one-gag prop unless both exits link to wider Depot routes."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Orienting a giant sideways teacup splits neatly between a loop-jump traversal stunt and a cozy rolling captain vignette, but procedural curved-cup collisions risk snagging the cat or making handle alignment finicky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Flipping a padded envelope between FLAT and UPRIGHT delivers two irresistible Depot gags—a gentle CAT stamp or a tiny paper crown—though hiding inside risks obscuring the cat at low camera angles."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Choosing between unfolding the footstool yourself or leaping straight to Robin's chair nails authentic cat smugness at floor-to-chair height, though selling Robin's procedural double-take cleanly is the main prototype risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Holding or releasing a cord reel to pick RETURN versus HOME adds tactile timing with two fun transport payoffs, but reading small turning labels while pulling backward at cat height could easily misfire."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Clearing high or low frosted window patches for Robin's magnified eye or squashed nose is a distinctive cat-height peekaboo hook, yet procedural close-up human features risk sliding into the uncanny valley."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Jumping through giant spectacles onto a size-shifted floating apple is evocative Under imagery, but real-time lens optics strain a cheap 60 fps build and vanish mid-jump while both choices end in the same landing."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Rolling a giant rubber eraser into a pencil trench gives a solid Under bridge toy, yet the alternate upright wobble reads poorly on screen and lacks a compelling payoff you would want to try twice."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Blowing a desk note to make Robin lose a slipper has slapstick charm, but the passive second branch's inexplicable sofa salute breaks household believability and stages Robin's reactions poorly for cat height."
+    }
+  ]
+}

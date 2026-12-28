@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Plug's Little Performance",
+    "pitch": "You bat the bathtub plug into a shallow puddle and watch its chain draw a wobbly silver circle. Leave it alone and the plug slowly floats against the drain, making Robin peer into the empty tub for an imaginary leak."
+  },
+  {
+    "id": "H2",
+    "title": "Breakfast Border Patrol",
+    "pitch": "You sit perfectly still beside a crumb trail as Robin wipes toward you; the cloth stops at your paws, leaving a tiny crumb peninsula. Swat a crumb first and Robin follows its new route, wiping around the chair instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue That Followed You",
+    "pitch": "You snag the loose end of a tissue with one claw and back away, pulling a white procession across the floor. Let go quickly and one tissue flutters onto your head; keep walking and Robin follows, gathering the procession behind you."
+  },
+  {
+    "id": "U1",
+    "title": "The Inch Worm's Escape",
+    "pitch": "You grab the end of a giant coiled measuring tape and drift backward, unspooling a golden walkway. Release it and the walkway curls into a floating spiral around you; hold still instead and its numbered end slowly drifts past your nose."
+  },
+  {
+    "id": "U2",
+    "title": "A Piece of Somewhere",
+    "pitch": "You jump onto a giant jigsaw piece and tip it toward either neighboring gap. One gap reveals painted blue sky beneath your paws; the other reveals an enormous painted eye, which looks startlingly as though it is watching you land."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Teabag",
+    "pitch": "You catch the tag of a giant teabag and pull it through a hovering drop of water. A brown cloud blooms around you like a very slow disguise; let the tag drift instead and the drop stays clear, magnifying your face."
+  },
+  {
+    "id": "D1",
+    "title": "The Tray Makes Up Its Mind",
+    "pitch": "You step onto a tilting tray labeled FRAGILE and choose whether to stay still or shift your weight. Stay still and the machine gently slides a cushion beneath you; shift and it tips you onto a waiting cushion cart instead."
+  },
+  {
+    "id": "D2",
+    "title": "A Door Waiting for Delivery",
+    "pitch": "You crouch beneath an automatic loading door marked ARRIVALS. Stay perfectly still and it remains open while a belt delivers an empty box beside you; walk through and it closes behind you, then sends the box after you on another belt."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Stamp's Impression",
+    "pitch": "You swat a loose destination label onto one of two stamp pads. The machine reads NAP and stamps little pillows along a paper strip; choose KITCHEN and it stamps fish silhouettes instead, rolling the strip out for you to chase."
+  }
+]

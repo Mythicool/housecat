@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:21:02.788Z",
+  "digest": "95e4d1ecd714679fdbcc883ae81877922d384021cd7689a27181c1e013776442",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Steering Robin's search with a squeaky floorboard while sitting in plain sight is peak cat comedy and cheap to prototype, though Robin must react convincingly without looking artificially blind."
+    },
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Pulling a fragile label onto your back for a cushion ride or leaving it for a box delivery nails Depot's theme, though making the passive leave branch feel like an active choice needs a clear trigger."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Extending a giant spyglass from a moonlike button to your own magnified eye is a magical cat-height twist, though players may blow past the halfway reveal without a clear detent and faked 60 fps optics."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Using a full loaf versus a two-paw straddle to trick a weighbridge into a fur-lifting fan or waist curtain is brilliantly cat-like, though finicky edge detection and readable labels are tricky at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a conveyor arrow to ride past a mirror or a tail-flashing camera is readable and easy to test, though a depot mirror feels slightly arbitrary and real-time reflections could strain the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pulling a silicone ice tray gently for rhythmic cup pops or hard for sixteen tiny hats offers a juicy analog choice, though deformable silicone physics are pricey to fake cleanly and Robin is absent."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tipping a dish-rack spoon to helmet either Robin's mug or your own head is cute slapstick, though contrived seesaw physics risk feeling canned and high counter placement hurts cat-height readability."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Unearthing a giant toy sailboat from sand fits Under's dreamy scale, but bow-versus-stern outcomes feel too similar to replay eagerly and sand clearing with cloth sails risks blowing the cheap 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Swatting a floating giant staple onto a notebook spine for silly metal ears is cheap to prototype, but the dull near-leg tumble makes the choice lopsided and the notebook cover risks blocking cat-height sightlines."
+    }
+  ]
+}

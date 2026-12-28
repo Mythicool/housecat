@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:50:04.888Z",
+  "digest": "6ac799d3c8be797a2080c8bea24300ca09fe73c9070dedbfc095c099432083be",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Labeling yourself as a parcel nails Depot's rule with a hilarious conveyor-exit versus whisker-scan choice at cat height, though reliable sticker swapping without a locked inspection beat is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Using a giant flashlight to reveal a dust path or cast a huge shadow cat creates iconic Under wonder at cat height, though aiming it intuitively with simple actions at 60 fps is the biggest risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Chasing a retracting tape measure or sitting to be measured long is peak floor-level mischief on a cheap spline, though selling Robin's reaction and taut tape physics without clipping is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Rolling a clattering colander or hiding beneath its holes pairs slapstick audio with cheap cat-height stealth, though separating push from flip inputs and keeping the ankle bump clearly harmless is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Sticking DOCK or PARK labels on a floor sweeper nails the classic cat-on-vacuum fantasy with cheap cat-height transport or a cushion nudge, though the ride risks feeling passive once you have seen both destinations."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Sailing inside a floating thimble to catch threads or dangling beneath it like a bell is a wonderfully weird Under toy, though buoyant tipping, dangling poses, and thread physics add heavy cost for unclear payoff."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Stowing away in Robin's laundry basket or peeking out for a shirt hood is a charming household gag, though a passive wait branch, cramped basket sightlines, and procedural cloth draping make prototyping costly."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Working a giant camera iris to frame your silhouette or spill floating lint is a neat procedural Under prop, though both branches are passive visual vignettes that overlap U1 and risk murky, costly dust particles."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Riding a motorized hand truck past shelves or clinging to its handle brings Depot warehouse flavor, though it wastes the label hook, delivers a muddled cat-height payoff, and adds awkward tipping and hanging poses."
+    }
+  ]
+}

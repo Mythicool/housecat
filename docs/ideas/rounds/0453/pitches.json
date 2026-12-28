@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cube Commute",
+    "pitch": "You swat an ice cube from Robin's tray onto the kitchen floor, then chase it toward either the rug or the table. On the rug it stops dead; under the table it slides into Robin's sock, making one foot perform a startled little dance."
+  },
+  {
+    "id": "H2",
+    "title": "Handle With Suspicion",
+    "pitch": "You jump for the bedroom door handle while Robin folds laundry. Hang on long enough and the door swings open, displaying Robin in a shirt worn backward; drop early and it swings shut, leaving a single sleeve waving through the gap."
+  },
+  {
+    "id": "H3",
+    "title": "The Spin Cycle",
+    "pitch": "You jump onto Robin's empty swivel stool and swat the desk to set it turning. Push gently to arrive facing Robin like a patient interviewer, or push hard enough to complete a full circle and meet your own startled reflection in the mirror."
+  },
+  {
+    "id": "U1",
+    "title": "The Domino Dinghy",
+    "pitch": "You leap onto a giant domino floating beside a lost mitten and shift your weight to steer. Tip toward the cuff and you drift inside like a captain entering port; tip toward the fingers and the domino parks upright, marooning you atop its spots."
+  },
+  {
+    "id": "U2",
+    "title": "Windmill Hitchhiker",
+    "pitch": "You grab a blade of a giant paper windmill as it turns through the low gravity. Let go above a floating button to land neatly on it, or hold on for another turn and emerge wearing the windmill's loose paper hub like an absurd collar."
+  },
+  {
+    "id": "U3",
+    "title": "The Buttonhole Gondola",
+    "pitch": "You hop into a giant floating measuring cup and swat its handle to tilt your little vessel. Aim its spout toward a lost button and the button rolls aboard; tilt the other way and you pour yourself gently onto a hovering oven glove."
+  },
+  {
+    "id": "D1",
+    "title": "Night Shift Spotlight",
+    "pitch": "You jump beneath the loading bay light while a label reader watches. Hold still and its beam follows you to a waiting parcel shelf; dart away and the beam lands on an empty box, which a conveyor proudly delivers to the cat-sized shelf instead."
+  },
+  {
+    "id": "D2",
+    "title": "Airmail Avalanche",
+    "pitch": "You paw at a sack of packing peanuts beside two labeled chutes. Tear its low corner and peanuts pour into the chute marked FILL, inflating an empty box; pull the high corner and they tumble into CAT BED, burying a waiting cushion in fluffy curls."
+  },
+  {
+    "id": "D3",
+    "title": "The Receipt Raft",
+    "pitch": "You grab the loose end of a receipt printer's paper and ride it along a short conveyor. Step off at the label marked FOLD and the machine pleats your paper raft; stay aboard to ROLL and it winds the paper around you like a tiny scroll."
+  }
+]

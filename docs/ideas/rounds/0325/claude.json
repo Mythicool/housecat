@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:16:10.521Z",
+  "digest": "f88ccf86cf394d2afa647bd510d1a2cad32b5f6e930876763fba711008a5129b",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Being fluffed into a round parcel is a funny, distinctive payoff that shows the label rule clearly. Risk: both paths end on a belt, so the choice may feel cosmetic unless the belts lead to different places."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Chasing light that a reader moves is believable and charming, and the silhouette is a lovely result for staying put. Risk: the moving sunbeam and shadow need a cheap fake to hold 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Holding or letting go of a floating bell is a simple, readable choice, and the button popping out like a tongue is a strong dream image. Risk: a silent ring is hard to read without sound, so it may need a visual cue."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a tag to reveal a hidden label shows that machines obey labels and makes a clever second-try choice. Risk: a small tag may be hard to read at cat height, and both results are just ways to move the cat."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a bouncing stamp is playful, and the crooked print on a sock is a good aftermath. Risk: landing on a moving object needs reliable timing, or the cat will miss it often and it will feel like failure."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin finding the cat in a rubber hat is a good comedy beat. Risk: telling upside-down from right-side-up at cat height is hard to read, and the jar hop is a weak reward."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The uncertain halo is a delightful idle result. Risk: threading the needle through the laces needs precise aim that a swat does not give, so the bridge path may frustrate players."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Snow indoors gives a gentle trail to follow and fits the household well. Risk: the payoffs are small and vague, and melting snow needs extra effects for little visible result at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A truck that presents its own handle is a cute idea. Risk: the logic is muddled, because pulling the label off still makes the truck act, so the label rule stops being readable."
+    }
+  ]
+}

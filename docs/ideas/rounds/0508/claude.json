@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:28:36.069Z",
+  "digest": "d8231380f6f6b8ef9fb370bf8a18a6f83d32dd18382b513d86e374c3b73031fa",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loaf versus stretch makes a funny label whose length shows the choice at once. It is cheap with existing poses. Risk: here the machine makes labels rather than obeying them, so it fits the Depot rule less well."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A HEAVY label that tips a weighbridge shows the Depot rule as clear cause and effect. Risk: the 'roll back to start' branch feels like no result, so it reads as a puzzle reset, not a joke."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The clink that calls Robin versus a wobbling saucer chorus is believable and sound-led, and it is cheap to build. Risk: wobbling dishes may suggest breakage and stress, which works against the no-harm tone."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin's head slowly following a sunlight patch is charming and gentle. Risk: the effect happens on a face far above cat height, so the camera and the light patch must stay readable from the floor."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Gliding through button drifts versus spilling them on a tiny captain gives a strong dreamlike payoff. Risk: hundreds of physics buttons threaten the 60 fps budget unless they are faked."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A KEEP DRY label that raises a canopy over the cat is cute and on-rule. Risk: the alternate reveal of empty rain hats is an unclear consequence, so the second try gives little reward."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Tugging a sock off a shoe is a true cat-height action that is cheap and tactile. Risk: the difference between full and half pull is small, so the choice may not invite a second try."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a giant wind-up mouse shows the scale of the Under well. Risk: drifting backward under folding ears is a vague outcome, and a moving ride adds camera and control cost."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A ruler that folds or swings feels like a tangible dream toy. Risk: being folded into a 'sandwich' reads as a trap, which is harm-adjacent, and the outcomes depend on fiddly landing precision."
+    }
+  ]
+}

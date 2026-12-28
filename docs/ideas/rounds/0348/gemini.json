@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:09:29.890Z",
+  "digest": "1e951620340d77b9eb03d7ca694e737e982a870cbafe02ecd132a69d9f5598bd",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting off the RETURN label turns Depot's machine rules into a tactile cat verb with a punchy supervisor reveal, though the unlabeled waiting-tote outcome risks feeling too flat without its own comedic beat."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Burrowing to bait Robin's pat versus loafing innocently on her glasses is peak household cat mischief at sofa height, but the glasses must be visible beforehand and Robin's search animation takes care to sell cheaply."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Riding a hoisted pallet stack versus having your hiding spot lifted away is dirt-cheap, hilarious spatial slapstick, though both outcomes risk feeling empty without an observer or sightline payoff to sell the reveal."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Dumping sleeve snow into Robin's slipper or onto your own head is an ultra-cheap, instantly readable floor-height gag, though telegraphing which sleeve lands where is tricky and it may feel like a quick one-off."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Letting a literal scanner expose your silhouette on the wall or tricking it with empty paper is a cheap, charming procedural gag, but timing the swat-out window cleanly before the scan triggers could feel fussy."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Contrasting an impulsive glass-sliding leap with patient ear-landing stillness captures authentic cat behavior cheaply, though a tiny procedural fly is hard to read and waiting motionless risks feeling unresponsive."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Floating a giant marble like a reflective moon or rolling it over a huge spoon nails The Under's dreamy tone, but real-time curved reflections strain a tight 60 fps budget and overhead motion fights cat-height framing."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a floating glass prism to cast rainbows across fur or floor is atmospheric, but aiming edge versus flat-face landings feels finicky, the floor payoff hides beneath the prism, and convincing caustics are pricey."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Turning a giant compass needle toward your own tail or nose is a cute surreal conceit, but carrying a pivoting giant needle looks physically awkward at cat height and the two outcomes feel too similar to try twice."
+    }
+  ]
+}

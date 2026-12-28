@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:40:14.798Z",
+  "digest": "7313c86985886354c48e2318e1ff9a9d79b47c38a33a0cb3e1520f4833352f36",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Classic inside-vs-on-top cardboard dilemma turns roller avoidance and sleeve-flattening into readable cat-height comedy, though crawling inside risks occluding the cat and stretching the DO NOT BEND logic."
+    },
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Distinct meow-vs-loaf verbs nail Depot's label comedy with cheap shelf and spotlight payoffs at cat height, though the gag depends on keeping printed label text instantly readable."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Giant camera iris turns one shutter switch into a thrilling zero-harm dash or a goofy feather-moustache sight gag with cheap rotating-blade geometry, though the dash timing window could feel finicky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Snappy tape-measure swatting versus getting deadpan-measured as a furry rug is prime floor-level cat comedy on cheap procedural parts, though Robin's reaction may be hard to read from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pushing off a giant eraser to wipe a doodled face down to one eyebrow versus clinging silently creates a dreamy Under contrast, though framing the full wall face cleanly from cat height is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Noisy lid-spin distraction versus quiet loafing for an empty tin offers cheap, tactile household contrast, though Robin checking under the sofa feels weakly connected to a tin rattling beside them."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Obeying THIS WAY UP on a hand truck fits Depot cleanly with minimal rigid-body cost, though hiding behind a toe plate is a non-obvious affordance and the picture-frame gag flattens at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Burrowing through socks or becoming a pointy towel lump nails domestic cat humor, but hiding inside laundry occludes the cat at eye level and demands messy procedural cloth deformation at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Giant book-wall shadow play evokes The Under's dreamy scale, but moving versus still shadows is too thin a replayable choice and sitting on a flashlight switch contradicts standing in its beam."
+    }
+  ]
+}

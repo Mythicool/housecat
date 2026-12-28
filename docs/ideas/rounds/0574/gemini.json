@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:48:08.934Z",
+  "digest": "180de9f83bbf40ec8081cf2e532f048780704779b3ddfd39be9a69e7a282f02e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Labeling either a hand truck or yourself turns Depot's machine rules into a brilliant, cheap systemic choice, though swatting a sticker onto your own flank needs clear affordance so it feels intentional."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Center-vs-edge landing on Robin's newspaper delivers instant slapstick cat mischief on a dirt-cheap hinged-quad rig, though camera framing must keep Robin's peek and the drooping tea page legible at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Staying inside or bailing out to make a collector tray bow with the locker door is sharp literalist comedy, though the step-out timing window needs clear audio-visual telegraphing so players bait it intentionally."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tipping a drifting cork nose-down into a giant bath plug or lifting over the rim creates readable seesaw traversal at Under scale, though narrow balance zones or flat destinations could blunt the replay urge."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Testing a HOLD sensor by loafing then poking one paw out for a second parcel awning is an adorable, ultra-cheap gag, though staying stationary risks feeling disposable unless awnings feed a wider puzzle."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Directional scarf tugging creates lively cat-height comedy as Robin folds laundry with an ankle-wrapped foot, though procedural cloth wrapping around moving limbs risks clipping or jank at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting long versus short snowflake points uses neat rotational leverage to steer toward a giant mitten, though point lengths are hard to read at cat height and spinning backward risks feeling like a mistake."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Leaping through upper or lower holes in a giant floating button offers whimsical Under imagery, though threading small moving holes invites collision snags and the portrait gag requires breaking cat-height framing."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hiding in Robin's laundry basket to get a shirt dropped or wrapped around you is a sweet cat premise, though basket walls obscure cat-height sightlines and procedural shirt-folding around a cat is costly to sell cleanly."
+    }
+  ]
+}

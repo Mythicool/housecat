@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:53:18.466Z",
+  "digest": "5d05396f6442d132b378d7f0136ab3438b21009609f1bba4cce91ff355b9168c",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Swatting a floating stamp into star bounces or grabbing it to stamp your own belly is a hilarious, cheap physics toy, though framing the belly decal clearly without awkward grab-camera clipping is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Sprawling in the sunbeam for Robin's tiptoe or curling at its edge to drape your tail on their toes is prime cat-height comedy, though keeping Robin's reactions responsive rather than canned is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Landing in a giant spoon's bowl to spill onto a sugar cube or on its handle to dome-trap it is a crisp, cheap lever toy, though tuning slow dreamy physics so both flips trigger reliably is the biggest risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Toggling between FLUFF and SMOOTH blowers to trade a round fur halo for flat hair and defiant whiskers is an instant comedy hit, though selling both silhouettes with cheap 60 fps procedural fur is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pulling low COVER and UNCOVER tags to hide under a canopy or startle a security camera is a charming peek-a-boo hook, though a high camera may not read at cat height and UNCOVER depends on COVER firing first."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Crossing under WIDE LOAD for a grand curtain sweep or NARROW for a tight tail-combing squeeze nails Depot scale humor, though overhead labels can sit above cat sightlines and plastic strips risk cheap-physics jitter."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting a rolling oven timer to wind it and startle Robin from a fruit bowl is a playful kinetic-audio hook, but the passive leave-it-alone banana-peel branch breaks causality and needs a real second cat action."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Choosing a giant toy train's roof or carriage fits The Under, but tilting a track to loop around your own tail while riding is spatially muddled and pricey to prototype compared with the brief ticket payoff."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Pawing a wardrobe door open or shut gives a clear floor-level reveal, but sock-hat slippers feel arbitrarily surreal for believable household mischief and play as a one-off gag rather than a replayable mechanic."
+    }
+  ]
+}

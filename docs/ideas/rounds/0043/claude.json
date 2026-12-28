@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:18:05.482Z",
+  "digest": "764efdf36dd8edbfe665fd6d0713b6a18ef64ab9f270964f64832e9e152b074f",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A head-nudge turns the umbrella stand into a doorman or a scarf trap, and both results read clearly at cat height. Risk: Robin's scarf snag needs believable cloth and reaction animation."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A literal label flip either raises the cat or lowers the clock, which is a clean, cheap Depot joke. Risk: the clock outcome may feel like a punchline rather than a choice worth replaying."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A rolling whisk is a cheap physics toy with two clear targets, and the mouse cage is charming. Risk: a caught recipe card is small and may not read from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A drifting giant mitten with a free star or a glowing thumb fits the dreamy scale of The Under. Risk: the two outcomes feel too similar to reward a second try."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A strip that prints the cat's own portrait is a delightful reveal. Risk: gentle versus hard pulls blur with existing actions, and procedural portrait art may cost too much."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A tissue box that watches Robin is a warm, believable gag. Risk: the payoff for doing nothing is delayed and hidden, and a tiny drawn face is hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A cross-eyed chalk door is a cheap, funny visual, and the cheek rub fits a cat. Risk: it is a gag only, with no lasting consequence or reason to return."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Mailing yourself by relabelling a map has a strong Depot hook. Risk: the map is abstract at cat height, and conveyor routing is costly for a self-pointing joke."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Sliding beads that paint faces is easy to build. Risk: the abacus and faces feel arbitrary, so the choice gives weak delight and little sense of a lost-thing dream."
+    }
+  ]
+}

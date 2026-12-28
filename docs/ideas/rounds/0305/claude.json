@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:33:01.094Z",
+  "digest": "9872d2fb3a96f24c0c27659c40e797d887337676cbc8b8fe0e83f708e109be0e",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Stillness rewarded with a tucked blanket is pure cat comfort, and the label logic suits the Depot. Risk: passive input may feel thin unless the tail-twitch retries stay playful."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A sun patch climbing Robin's leg reads instantly and reverses the cat-chases-light trope. Risk: aiming the mirror precisely at cat height could feel fiddly."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A growing fluffy cuff is a funny, believable trophy that rewards following. Risk: procedural fur buildup and Robin's arm animation may cost more than they appear to."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Zipper teeth closing under your weight is tactile and very readable. Risk: reopening when you turn needs a clear cause, or it feels arbitrary rather than dreamlike."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A marble that always arrives as you leave is a cheap physics gag with a chase loop. Risk: the near-miss timing can read as bugged rather than charming."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Curling into a tray that wraps around you is cute and fits the labels. Risk: it overlaps D2's stillness reward, and the flat-runway outcome lacks payoff."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A polite bowing gate has mild charm. Risk: the main consequence is a stuck trolley, which reads as a nuisance more than a delight and is hard to see at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Riding a giant wind-up key has spectacle. Risk: orbiting a belly is disorienting for the camera, and letting go gives only a weak empty payoff."
+    },
+    {
+      "id": "H3",
+      "score": 3,
+      "reason": "Claw-hooking a teabag is believable. Risk: both outcomes end with Robin holding the teabag, so the choice barely matters and the effect is tiny on screen."
+    }
+  ]
+}

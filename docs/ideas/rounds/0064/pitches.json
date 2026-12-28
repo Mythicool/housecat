@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Folding Editorial",
+    "pitch": "You jump onto Robin’s folding newspaper as she lifts one side. Land near the crease and the pages tent over you, leaving a cat-shaped lump; land on an edge and the paper slides away, giving Robin a sudden full-page view of your paws."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf Ends at Odds",
+    "pitch": "You grab one end of Robin’s wool scarf as she pulls the other from a chair. Hold fast and it stretches across the seat like a fuzzy barrier; let go and it coils around the chair leg, leaving Robin wearing an unexpectedly short scarf."
+  },
+  {
+    "id": "H3",
+    "title": "The Potholder Test",
+    "pitch": "You swat a potholder hanging from a low oven handle. Hit its corner and it spins to show the flowered side; hit its middle and it flips over the handle, leaving two padded ears sticking up while Robin watches from the kitchen table."
+  },
+  {
+    "id": "U1",
+    "title": "Captain of the Dry Side",
+    "pitch": "You jump onto a cork raft floating above a giant puddle. Land at the front and its nose dips, sending a bubble rolling toward your face; land at the back and the bubble rolls away, towing a wavering reflection of your enormous ears."
+  },
+  {
+    "id": "U2",
+    "title": "A Flake with a Fold",
+    "pitch": "You grab a point of a giant paper snowflake drifting beside you. Tug it toward you and the folded arms spring open into a floating crown; push it away instead and the arms fold shut around a patch of empty air."
+  },
+  {
+    "id": "U3",
+    "title": "The Napkin Horizon",
+    "pitch": "You swat a giant folded napkin floating in the low gravity. Tap its peak and it opens into a broad white sail that carries you past a drifting cup; tug a loose corner and it unfolds into a long ribbon you can ride instead."
+  },
+  {
+    "id": "D1",
+    "title": "Return to Shedder",
+    "pitch": "You jump onto the lost parcel shelf and swat a label onto a nearby box. Choose RETURN and a belt carries the box away, then brings you back on an empty tray; choose HOLD and the shelf slowly lowers until your whiskers meet the waiting clerk’s stamp."
+  },
+  {
+    "id": "D2",
+    "title": "Locker with a View",
+    "pitch": "You hide inside an open parcel locker and paw one of two labels onto its door. WINDOW makes the door close with a clear panel framing your face; PORCH makes the locker roll outside its alcove, where its little awning unfolds over you."
+  },
+  {
+    "id": "D3",
+    "title": "The Fragile Bow",
+    "pitch": "You grab a dangling label from a packing bench and drop it onto a ribbon dispenser. GIFT makes the machine tie a bow around an empty box; SELF makes it gently loop the ribbon around your loafed body, with the bow perched between your ears."
+  }
+]

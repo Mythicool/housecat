@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:36:58.857Z",
+  "digest": "615dacac1d0bedec6aabb2913c56fd47d3022cdbb8fee7dadb0d6366f6df2cd8",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "The tissue chain draping over your head is an instantly readable, true-to-life gag worth repeating. The risk is that a slow pull and a sideways pull feel too similar with existing cat actions."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loaf for one giant peanut or meow for a flutter of small ones is a charming, label-true choice. The risk is that many settling peanuts strain the 60 fps budget and hide the cat."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The tinsel moustache on a chair is a funny, visible payoff, and the ripple toward Robin adds a social beat. The risk is that rope physics on a draped garland is fiddly to make stable and cheap."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "An accordion as a boat, moved by a squeeze or a booming note, is distinctive and sound-led. The risk is that drifting between cushions feels like vague, floaty steering rather than a clear choice."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Kneading a shirt that slowly lifts your ears is a cosy, believable moment. The risk is that both outcomes are subtle cloth motion that reads weakly at cat height and costs cloth simulation."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "UP and DOWN labels make the Depot rule clear, and the polite packing pillow is a nice touch. The risk is that it plays like a plain elevator, with little surprise to try twice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Release timing on a spinning safety pin gives a real choice and a carousel feel. The risk is that spinning around the cat disorients the camera, and a cat gripping a pin may feel awkward."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A crumb procession behind a giant eraser has some whimsy. The risk is that the pencil stripe and the crumbs are weak, loosely linked results, so the choice needs a rethink."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A dispenser that rolls after the cat is a fun chase image. The risk is that tape stuck across a cat's back reads as discomfort, which clashes with the no-harm tone."
+    }
+  ]
+}

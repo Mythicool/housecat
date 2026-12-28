@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Today's Ambush",
+    "pitch": "You crouch beneath a folding newspaper while Robin reads. Swat as a page turns and your paw bursts through the fold, making Robin lift both feet. Wait instead, and the closing paper tents over you, leaving only your blinking face visible."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf Stakeout",
+    "pitch": "You hide behind a chair and watch Robin pull on a wool scarf. Grab the trailing end and it unravels into a fluffy heap around Robin's ankles. Stay hidden and the last loop slips free, landing across your head like enormous eyebrows."
+  },
+  {
+    "id": "H3",
+    "title": "The Custard Cover",
+    "pitch": "You find a silicone baking mat draped over the counter edge. Swat the dangling corner and the mat flops over your head; tug it instead and it slides down flat, carrying your loafing body across the floor until Robin notices."
+  },
+  {
+    "id": "U1",
+    "title": "Corkside Departure",
+    "pitch": "You jump onto a cork raft beside a giant floating key. Land near the bow and the raft tips, slipping you through the key's loop. Land at the stern instead and its nose pops up, giving the key a slow, ridiculous salute."
+  },
+  {
+    "id": "U2",
+    "title": "Snowflake Acrobat",
+    "pitch": "You cling to an enormous paper snowflake drifting above a lost mitten. Swat one point and the flake slowly folds around you like a many-pointed hat. Jump onto its center instead and it stays flat, delivering you to the mitten like a ceremonial napkin."
+  },
+  {
+    "id": "U3",
+    "title": "The Button's Orbit",
+    "pitch": "You approach a giant coat button floating beside its loose thread. Grab the thread and kick away to make the button circle you, its four holes flashing past. Jump onto the button instead and the thread winds around it, leaving you perched atop a tidy spool."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf of Unclaimed Meows",
+    "pitch": "You hide on the lost parcel shelf beneath two labels: HOLD and FORWARD. Meow under HOLD and a padded arm gently tucks you behind a curtain. Meow under FORWARD instead and the arm slides your cushion out, presenting you to the empty loading bay."
+  },
+  {
+    "id": "D2",
+    "title": "One Locker, Two Deliveries",
+    "pitch": "You step into an open parcel locker marked THIS SIDE UP and watch its door begin to close. Loaf facing outward and the locker lifts your cushion to the collection slot. Turn around before it shuts and the slot opens on your tail."
+  },
+  {
+    "id": "D3",
+    "title": "The Receipt That Follows",
+    "pitch": "You spot a receipt printer beneath labels marked ATTACH and ENCLOSE. Swat ATTACH and it feeds a long paper strip that trails behind your collar. Swat ENCLOSE instead and it prints a loop around your cushion, framing you like a very patient purchase."
+  }
+]

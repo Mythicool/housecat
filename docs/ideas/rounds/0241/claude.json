@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:06:46.263Z",
+  "digest": "1518f12d49f6e31c53fd4e9fc7c757b12a73d07390bd44c855708bd983ccd901",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Cat-in-box payoff with clear label logic, and both outcomes feel like rewards. Risk: the TWIN box may read as a dull duplicate unless its arrival is staged with comic timing."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A note landing on Robin's forehead is believable, readable and cheap. Risk: the breeze path must land reliably, or the joke turns into a missed throw."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A warm, distinct reveal through frost, and waiting has its own payoff. Risk: the outdoor Robin scene and frost-clearing shader may cost more art and frame time than the other cards."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "WAIT makes cause and effect instant, and the solemn beep for the empty box is funny. Risk: a frozen loader is a small visual payoff at cat height without a strong reaction pose."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The patient detective payoff from waiting is charming and cheap to build. Risk: the hidden mouse feels arbitrary, so both outcomes may read as one reveal of a hidden thing."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A transparent bubble twin is a lovely dream image. Risk: going in the mouth and out the top hole is hard to read, and a silent whistle wastes its most obvious sound hook."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant tail seen through a lens is a strong visual gag that fits The Under. Risk: real magnification needs render textures that threaten 60 fps, and the tilt physics may confuse players."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cord coiling around a loafing cat is cozy, and hiding the label is a clever act. Risk: rope simulation is costly, and a straight-path reward is weak beside the spiral."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Slow drift has a dreamy mood. Risk: a pink smudge and a shadow hat are faint at cat height, so the choice gives little visible change worth a second try."
+    }
+  ]
+}

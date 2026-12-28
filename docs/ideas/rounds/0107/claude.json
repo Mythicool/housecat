@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:34:33.787Z",
+  "digest": "d17c64d2aca1e1d97b025ce54553b6f09786aad4ae6083712a2a9f798aed4dfe",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Label-as-verb is the Depot's rule made visible, and the puff/flat body gags read clearly at cat height. Risk: sitting still makes the stamp say FLAT, which feels arbitrary unless the cause is shown."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Skid versus creep is a real cat choice, and both of Robin's reactions are believable and cheap to make with cloth deformation. Risk: a rumpled mat may look too subtle from the camera."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Waving the sleeves at Robin versus getting a secret tent is a lovely pair of payoffs. Risk: cloth simulation for the hem and the drape could break the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The tissue that pops up like a tenant is charming, very cheap and easy to read. Risk: the payoff is small, and the loaf choice gives the player little to do."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A giant bow around the cat is a good gift gag that fits the label rule. Risk: a bow on an empty stool is a weak reward for waiting, and tying the cat could look like restraint."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The cat-shaped outline in the sand is a funny reward for stillness. Risk: floating sand particles are expensive, and burying a clock face is a vague consequence."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The springy whisk ride with puffed fur shows dream physics well. Risk: both outcomes leave the cat near the same ledge, so the choice feels thin."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The giant keychain dangle is a nice image. Risk: it overlaps with U1's hanging gag, and the spin-to-frame-the-face result is hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The crane parking a cat with its parcel has potential. Risk: a cat grabbing and placing a suction cup is not an existing cat action, and HOLD does not explain the two outcomes."
+    }
+  ]
+}

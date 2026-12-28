@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:15:28.057Z",
+  "digest": "dfdfee9c81e0eb2ccbc4df76284cec7dfea87bae4ca060e7ebb3a3ea2d63bf93",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Tactile loud-vs-quiet floorboard split nails cat-height comedy with Robin and prototypes cheaply, though visually telegraphing the squeaky end without UI and tuning a responsive hand-chase are the main risks."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting a chunky arrow flips between an attentive parcel crowd and hilarious late double-takes using cheap procedural motion, though keeping both rides interactive once you board is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "One drink carrier cleanly splits into a goofy wearable crown or a sideways toy-ambush tunnel at cat scale, with camera obstruction and mesh clipping while wearing it as the biggest risks."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pulling a return strip neatly ties Depot label logic to a cozy trolley ride or a solo scarf-draped lamp gag, though keeping the remote payoff readable at cat height without fussy ribbon physics is risky."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Dragging nested spyglass tubes into climbable stairs is a cheap, tactile Under toy, but pushing an already-collapsed tube shut contradicts the setup and ends as a passive sight gag."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Stealing Robin's chair or hiding with a peeking tail delivers great try-twice comedy, but pulling a soft towel into a walkable ramp strains household believability and procedural cloth physics."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Digging bow versus stern creates an intriguing horizontal-or-vertical dream ride, yet deformable pouring sand threatens a cheap 60 fps prototype and the stern-lift physics reads obscurely."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding an inverted pocket balloon or snapping a button eye onto the coat has dreamy charm, but procedural cloth inversion is costly to fake well and the shut-pocket gag is hard to read up close."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Comparing cat weight against an empty box fits Depot's label theme, but muddled override rules, overhead text at cat height, and a confusing off-bridge flag payoff undermine both branches."
+    }
+  ]
+}

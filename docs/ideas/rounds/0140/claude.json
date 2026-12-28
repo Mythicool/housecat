@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:45:39.822Z",
+  "digest": "c93a4cf799a48a7bd8407d82918d7ba5a7dd8fcd49aaa34ce83695765f11f547",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Glowing eyes and a runaway bag are instantly readable and worth trying twice; the risk is Robin's chase animation and bag sliding physics costing more than a quick prototype allows."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Being labelled as a parcel is a pure fit for The Depot, and the polite cart is charming and cheap; the risk is that the walk-away branch feels like a lesser result than the stay-still branch."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Choosing a doorway or a window shape is distinctive dream logic, and the portrait frame payoff is lovely; the risk is that drawing the chalk outline with paw swats feels fiddly or hard to read."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Loafing on the remote is believable and the screen-block punchline is funny; the risk is that Robin's reach-around needs careful animation, and the still branch's payoff is quiet."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Pulling tissues is classic cat play with a cheap repeat loop; the risk is that the paper moustache from the vent feels random and contrived rather than caused by the cat's choice."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The left or right label to conveyor rule is clear and cheap to build; the risk is that both destinations, empty boxes and a whisker fan, are flat rewards that give little reason to replay."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Seeing your paws and ears distorted through a lens is a fun visual; the risk is that a refraction effect strains the 60 fps budget, and the audience below makes no sense in solo play."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A cat on an inspection turntable is a funny image; the risk is that a live mirror costs frame time, and the swat-the-label result, the tail inspecting itself, is unclear."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Aiming a sundial shadow is an original idea; the risk is a convoluted cause chain with two similar hat outcomes, which is hard to read at cat height before the jump."
+    }
+  ]
+}

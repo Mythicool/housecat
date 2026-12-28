@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rack's Last Plate",
+    "pitch": "You swat a wooden spoon on the dish rack: its handle taps a plate, which turns slowly to face Robin like an astonished dinner guest. Swat the other end and the spoon drops into a bowl with a clatter."
+  },
+  {
+    "id": "H2",
+    "title": "The Sneak and the Squeak",
+    "pitch": "You jump onto the squeaky floorboard while Robin waters a plant, making Robin freeze with the watering can tipped like a statue. Step around it instead and Robin carries on, leaving a dangling leaf within reach."
+  },
+  {
+    "id": "H3",
+    "title": "The Timer's Long Wait",
+    "pitch": "You paw the kitchen timer across the counter until it nudges Robin's recipe card upright, hiding the next step. Robin peers around it at you; push the timer the other way and the card flops flat instead."
+  },
+  {
+    "id": "U1",
+    "title": "A Boat Under the Blanket",
+    "pitch": "You dig at a buried toy sailboat beneath a giant fallen blanket, exposing its mast. Grab the mast and drift upward with the boat, or tug the blanket edge and watch the boat sail out across the folds alone."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Long Look",
+    "pitch": "You grab the rim of an oversized telescoping spyglass and push its sections together, making a distant floating button suddenly fill the lens. Pull them apart instead and the button shrinks while your own whiskers appear in view."
+  },
+  {
+    "id": "U3",
+    "title": "The Drifting Comb",
+    "pitch": "You jump onto a giant lost comb floating among slow dust motes. Land between its teeth and the comb pitches upright like a ridiculous crown; land on its spine instead and it glides flat, sweeping the dust into stripes."
+  },
+  {
+    "id": "D1",
+    "title": "The Weighbridge Wobble",
+    "pitch": "You loaf on the weighbridge beside a parcel labeled BALANCE, and the machine raises one end of its platform until the parcel teeters toward you. Hop off early and it settles; stay aboard and the parcel gently bumps your nose."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow Takes a Bow",
+    "pitch": "You swat a hinged direction arrow on a parcel labeled FOLLOW, and its little carrier turns to face the wall. Swat the arrow upward instead and the carrier points its nose at the ceiling, waiting patiently for a road."
+  },
+  {
+    "id": "D3",
+    "title": "The Quiet End of the Shift",
+    "pitch": "You grab the pull cord on a packing-station bell beside a parcel labeled RING ONCE. The machine taps the bell and folds the cord neatly away; let go before the tap and it offers the cord back for another try."
+  }
+]

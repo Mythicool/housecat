@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:35:26.881Z",
+  "digest": "e6886970c83c6c76e25a82de9e43fda4cdbc377b5cb3155b182931ef5acacbcd",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Training Robin to chase you with a sun cushion—then stealing their chair instead—is peak low-cost cat comedy, though telegraphing Robin's two-visit habit shift clearly at floor height is the main pacing risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Giant floating spectacles cleverly split into a lens-roll framing trick and a disapproving-face tilt from one cheap prop, though keeping the scowl legible at cat height without costly glass shaders is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Swatting snow onto a boot versus rubbing it inside for Robin's surprised step nails crisp, boot-height slapstick, though coat reach and keeping the player nearby for the delayed payoff are key staging risks."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Using a movable DELIVER HERE pouch to summon tiny empty boxes fits both cats and Depot logic cheaply, though delivering under your nose versus at your feet risks feeling too similar unless relocation opens wider play."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a giant compass needle over painted letters delivers an iconic, cheap-to-build Under toy, though letting go while still being carried back feels physically unclear and needs crisp directional payoff."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A literal THIS SIDE UP lift hoisting a pallet stack into a tall cat perch creates huge cat-height drama cheaply, though sitting beside the label reads like a passive cancel rather than an active alternate gag."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Timing a leap off a giant bouncing stamp to pick where your paw print lands is a tactile Under premise, but reading a print on a giant stamp's face while riding it poses a serious cat-height visibility risk."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Slapping an AIR CURTAIN label onto a box to lounge in a wind booth fits the Depot, yet leaving the label off is an inert non-choice and both flat-fur readability and scanner memory feel vague in cheap art."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tugging an oven towel to condition Robin repeats H1's stronger habit loop while failing the two-choice test, since leaving the towel untouched creates no payoff and dangling cloth physics add needless cost."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumbs Under Cover",
+    "pitch": "You nose along Robin's crumb trail to a newspaper on the floor. Push underneath and the paper travels with you, hiding the last crumb; circle around instead and Robin sees your whole approach, then slides the crumb away."
+  },
+  {
+    "id": "H2",
+    "title": "The Lamp's Long Shadow",
+    "pitch": "You paw a slack lamp cord beneath a side table, turning the lightweight shade just enough to sweep your shadow across Robin's book. Leave the cord alone and your shadow stays on the wall, where Robin waves at it instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Cardboard Threshold",
+    "pitch": "You jump onto an empty cereal box lying beside the sofa, flattening it into a ramp to the cushion. Step around it instead and the box stays tall; when you peek through its open end, Robin peeks back."
+  },
+  {
+    "id": "U1",
+    "title": "Piece of a Doorway",
+    "pitch": "You push a giant jigsaw piece across a floating rug until its tab bridges a gap to a drifting slipper. Turn the piece first and its blank underside faces up, making a smooth little slide back to the rug."
+  },
+  {
+    "id": "U2",
+    "title": "Top That Won't Pick a Side",
+    "pitch": "You swat a giant wooden top lying sideways on a floating doormat. Hit its pointed end and it rolls toward a hovering hat; tap its broad end instead and it spins in place, painting the mat with its stripes."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Thimble Shortcut",
+    "pitch": "You jump inside a giant thimble drifting beside a floating shelf. Your weight tips its open end toward a nearby spool, letting you hop across; perch on its rim instead and it slowly turns, displaying your paws through its dimples."
+  },
+  {
+    "id": "D1",
+    "title": "Doorstep Delivery",
+    "pitch": "You drag a parcel labeled FLOOR LEVEL beneath the automatic loading door, and the warehouse holds the door a paw's height open for you. Leave the parcel beside the sensor instead and the door opens fully, revealing a bewildered mop waiting outside."
+  },
+  {
+    "id": "D2",
+    "title": "Please Illuminate This End",
+    "pitch": "You swat a loose label marked FRONT onto either end of a box beneath the inspection lamp. The lamp swivels to that end; choose the end you're hiding behind and your ears cast two enormous shadows on the wall."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Handles",
+    "pitch": "You grab a luggage tag marked LIFT BY HANDLE and drop it beside either handle of an empty crate. The warehouse hoist raises that handle, tilting the crate into a ramp; choose the other and your waiting toy slides down to you."
+  }
+]

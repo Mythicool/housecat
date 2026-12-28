@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:38:33.681Z",
+  "digest": "90f2d4999b3f6eaf45b96f531de393c565f07a40c50966c55aadab014c313d75",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Loafing on a scale for a wearable 'ONE CAT' sash or hopping off for a curling strip is peak floor-level cat comedy, though draping paper cleanly without a passive wait is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Batting a lint roller to build fur stripes and pick between Robin's ribbon peel or an under-chair dust bunny is tactile and readable, though loose rolling physics could make aiming frustrating."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Leaping inside a giant thimble for a rolling starry sky or tilting it from outside to polka-dot a floating button is magical and cheap, though interior camera occlusion is a key readability risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Shifting weight on a giant candle to tip upright like a rocket or glide sideways drawing a wax trail makes an expressive low-cost toy, though twitchy balance physics could accidentally dump the cat."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Tugging a dangling packing slip toward a box or sleeping mat to make machines fold a receipt or tiny blanket is funny and cheap, though the two folds risk looking too similar at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Grabbing a giant wind-up mouse's tail to hitch a low-gravity ride or let it fetch a nose feather is charming, though the binary hold-or-release loop has thin replay value and finicky tow cameras."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tilting a flat hand mirror to frame Robin or wear a ceiling-lampshade hat is a clever gag, but live reflections strain 60 fps procedural budgets and tiny floor-mirror angles read poorly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Cheek-rubbing a cork coaster toward Robin's mug or under the table for an imaginary drink is sweet, but slow micro-nudging feels fiddly and a silent human mime is hard to read in procedural art."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Slipping past a FRAGILE swing gate to make its warning flag bow or stay raised is cheap to build, but the payoff is thin, the label feels cosmetic, and the flag sits awkwardly above and behind the cat."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Pot's New Hairdo",
+    "pitch": "You swat a loose houseplant leaf across an empty flowerpot's rim, then climb inside. The leaf sticks up like your ridiculous green hair. Leave it outside instead, and Robin mistakes the pot for a tidy place to park a watering can."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe Peep",
+    "pitch": "You nudge the sliding wardrobe door open and hide behind it. Robin sees one paw emerge beneath the clothes, then another as you stretch. Push the door nearly shut instead, and only your tail waves from the narrow gap."
+  },
+  {
+    "id": "H3",
+    "title": "Coaster Commotion",
+    "pitch": "You bat a cork coaster to the edge of the coffee table or leave it beside Robin's mug. Knock it down and Robin sets the mug on a folded sock; leave it alone and your next swat makes the empty coaster spin."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Halo",
+    "pitch": "You jump onto one end of a giant magnetic horseshoe, tipping it toward a floating cloud of paper clips. The clips gather into a bristly crown. Jump onto the other end and they trail behind it like an extremely untidy tail."
+  },
+  {
+    "id": "U2",
+    "title": "The Caboose Takes a Bow",
+    "pitch": "You grab the rear of a giant toy train drifting through the air and pull it around its loose coupling. Tug left and the caboose swings alongside the engine; tug right and it loops overhead, making the train look wonderfully tangled."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Funnel",
+    "pitch": "You leap into a giant funnel floating sideways and push off its inner wall. Aim through the narrow spout and you pop out like a cork; turn back through the wide mouth and the funnel drifts after you, trying to swallow you again."
+  },
+  {
+    "id": "D1",
+    "title": "The Scanner's Silly Walk",
+    "pitch": "You swat a parcel's barcode roller toward its upright label or leave the label folded underneath. The machine reads WALK SLOW and creeps across the bay; miss the label and it rolls normally, with the scanner bobbing after it on a cable."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for a Parcel",
+    "pitch": "You push through the plastic strip curtain with a parcel marked KEEP TOGETHER, or drop it before entering. The label makes the strips bunch around you in a squeaky embrace; without it, they part normally and slap gently together behind your tail."
+  },
+  {
+    "id": "D3",
+    "title": "A Pause for Whiskers",
+    "pitch": "You jump onto a floor scale bearing a label that says HOLD STILL, or swat the label away first. The scale obediently freezes its wobbling pointer while your whiskers twitch; without the label, the pointer follows your shifting paws like a frantic metronome."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:03:16.192Z",
+  "digest": "44c713f55f590e02b8093a92cdf33eea4041dee69fd1cfa1ca367cc22c571810",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Stealth pounce with a clear stake: avoid the squeaky board or get caught dangling from the belt. Risk: Robin's look-down timing and belt-hang physics must read instantly at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Holding the tape builds a bridge, so the choice is useful as well as funny, and the dangling spiral is a great surprise. Risk: tape retraction and winding physics may cost more than a cheap prototype allows."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A clear timing choice with a charming reward that suits the depot, and the bow on the parcel is a fun outcome too. Risk: staying hidden is passive, so the second option may feel like doing nothing."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "One swat points the arrow, and the machines obeying it is easy to read and cheap to build. Risk: both lanes end with baskets, so the fork may feel like a coin flip instead of a meaningful choice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Wearing the plug as a medal is a strong visual. Risk: a chain pulling a plug back across a dry tub breaks the believable-household premise and may confuse players."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Walking away with a hairbrush mane is cute and cheap to build. Risk: rubbing versus pushing harder is a weak choice with little tension, so few players would try it twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Waiting in a giant spyglass to ambush a drifting mitten is a playful dream image. Risk: the camera sits inside a tube, so the closing-around-face payoff may be hard to see."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A floating comb that catches feathers is a gentle dream image. Risk: drifting feathers give weak, low-contrast consequences, and one feather on the head is a small payoff."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A tilting tray and a soft mail sack suit the parcel hall. Risk: the slope logic is backwards and the label reader does nothing, so players cannot predict the outcome."
+    }
+  ]
+}

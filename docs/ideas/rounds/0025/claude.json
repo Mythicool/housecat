@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:34:55.827Z",
+  "digest": "e6886970c83c6c76e25a82de9e43fda4cdbc377b5cb3155b182931ef5acacbcd",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: Robin learns to chase your sun spot, and skipping the cushion wins you their chair, a warm choice worth replaying. Risk: the payoff needs Robin to learn over visits, so early play feels slow."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: Robin's surprised step into a snowy boot is a clear, funny payoff seen right at cat height. Risk: both choices put snow in the boot, so the decision feels thin."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the giant spectacles that frame you or tilt into a disapproving face are a strong visual joke and cheap to build. Risk: the payoff is mostly visual, and framing the cat in a lens needs careful camera work."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the label clearly decides whether the lift raises you to a perch or leaves a climbing route, which fits The Depot well. Risk: both results are just traversal, so the choice can feel practical rather than delightful."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: you become the delivery address, and the reward is an empty box, which every cat wants. Risk: both choices end with a carton near the cat, so the outcomes barely differ."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a bouncing stamp that prints either itself or the sheet with your paw is a charming toy for a dream world. Risk: the timing window is tight, and the stamp's face is hard to read from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: riding a giant compass needle over painted letters on the floor makes a readable, dreamy carousel. Risk: grabbing and turning the needle may feel fiddly, and landing on a letter gives a weak reward."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: Robin tucks in the towel before you arrive, which is believable house behavior. Risk: the choice to leave it alone produces nothing, so this needs a rethink to give that choice a reward."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Hook: fur blown about inside an air curtain could look funny. Risk: teaching the scanner a favorite spot is unclear, and the flat-fur choice has no visible payoff, so cause and effect are hard to read."
+    }
+  ]
+}

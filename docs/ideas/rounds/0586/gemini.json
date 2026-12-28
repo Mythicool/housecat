@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:10:29.618Z",
+  "digest": "1102f5ed223a1a3b69a5a4ffc926aa21ee5b08c1b0fb8918c14b73a07050731c",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Meowing into a label-swappable chute yields two hilarious, cheap procedural payoffs—echoed box meows or silent mouth-flapping—though QUIET needs exaggerated jaw motion so it never reads as a sound bug."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing between a twangy doorstop sock-puppet duet and resisting to claim fresh folded laundry is iconic cat comedy, though waiting feels passive unless Robin folds visibly at floor height."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting either pole of a giant magnet into bottle caps creates bold, clinking beard-or-crown comedy with a real spatial payoff, risking random-feeling polarity and magnetic jitter at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Using curl-versus-stretch weight shifts inside a giant cup delivers two distinct payoffs—portrait framing or a feather spill—but balance tuning and translucent feather clouds risk fussiness at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Floor-level cloth dragging pairs naturally with Robin's mimicking foot and an emergent cork chase, though players may miss the causal link and find cornering the cork milder than chasing it."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loafing under a COPY roller to mint cat-shaped barcode boxes is an instant Depot laugh, but swatting the label away produces plain stripes that risk feeling disabled rather than a second joke."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swapping FLAT for FOLD turns a dock leveler into a cheap, readable cat-napkin sight gag, yet the dull default state makes it a one-off novelty with little reason to try both outcomes."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hinge-versus-rim landings on a giant music box lid promise dreamy audio leverage, but overhead reflections fight cat-height framing and 60 fps budgets while both outcomes blur into passive mirror gags."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Hiding in or sitting beside a flowerpot offers sweet play with Robin, but pretend watering and an imaginary flower rely on human mime that is hard to read procedurally at cat height."
+    }
+  ]
+}

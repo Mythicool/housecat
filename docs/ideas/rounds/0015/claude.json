@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:13:15.184Z",
+  "digest": "403808ba9f41bd5fcd1812f96a5d1fcf72cdb0ccf5ffe75bf95a4216e8ea20f6",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin wearing one slipper and one fluffy sock is a clear, funny payoff you'd replay; the risk is Robin's walk and reaction animation costing more than the prop logic."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Surrender sleeves and a laundry avalanche are both readable cat-height gags; the risk is cloth simulation blowing the 60 fps budget unless the shirts are faked with simple bones."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being buried until only your ears show is pure delight; the risk is a weak vacuum branch and a high peanut particle count at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Label pose mapping to the cat's own pose is clear Depot logic and a cheap prototype; the risk is that both rides feel alike once the joke lands."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Banana party hat versus a passenger-less boat is charming and cheap; the risk is that tiny counter props read poorly at cat height and aiming swats feels fussy."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A bow versus an overdecorated barber pole gives two silly results; the risk is that drifting control and rope physics are costly and feel loose."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Dizzy short drop versus a lazy spiral past a baffled forklift fits the Depot well; the risk is low agency, since it is mostly a ride with deforming geometry."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant silhouette framed by blinking shutter blades is a striking image; the risk is that a camera shutter is abstract to players and the secret room has no clear purpose."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A green pea constellation looks pretty in The Under; the risk is unclear cause and effect, because jumping beneath to make a dome does not read as a choice."
+    }
+  ]
+}

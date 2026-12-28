@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:16:58.969Z",
+  "digest": "c524343d92f3511ff887ff3cf639d69a96786b705e17d52127fda51f87c0aaea",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Spoofing a HEAVY/LIGHT scale with a dangling tail to summon an oversized or tiny trolley is peak feline Depot comedy, but tail overhang is hard to aim if tails animate procedurally."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Using floating-soap recoil to launch into giant socks or snap the suitcase shut is a cheap, punchy two-way physics gag, though opposite-kick aim needs clear visual telegraphing."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Pushing through a FRAGILE gate to get bubble-wrapped versus ducking under so machines wrap the empty gate nails Depot comedy, though loose procedural wrap risks clipping the cat rig."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting and riding a giant wind-up mouse into a lampshade or bailing so it boomerangs beneath you is joyful dream spectacle, but mount camera swaps and return-arc steering risk prototype jank."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a lint roller for a fluff trail or paw-stopping it into a furry cuff is tactile rug-level mischief, though subtle procedural fluff and Robin lifting it risk poor readability at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pulling tissues into a slipper garland or letting go so the peak folds over your head keeps both gags right at cat height, but convincing procedural folding paper risks stiff ribbons or clipping at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Turning the laser-pointer trope around by pawing a mirror to send daylight onto the ceiling or Robin's nose is clever and cheap, yet both payoffs sit far above cat height and strain low-camera framing."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Riding a ROLL-labeled mailing tube down a conveyor to peek out or hopping out early fits the Depot, but the opaque tube hides the ride and shed fur on a rolling cylinder is too faint to read procedurally."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Drifting inside a giant thimble to settle on buttons or jumping out to snag one like a shiny tooth has poetic charm, yet the opaque rim blocks cat-height sightlines and the passive stay branch feels flat."
+    }
+  ]
+}

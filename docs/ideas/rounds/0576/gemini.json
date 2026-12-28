@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:52:11.603Z",
+  "digest": "c099ef921803060c707b514022754fb4e31f047a8265d73039b4da07bb2fa8a2",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Spinning a floating colander to project light dots or climbing in to wear them on your fur is an iconic two-way toy, though cheap 60 fps hole-projection and camera clipping inside the bowl are the main risks."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Nudging a rolling pin across flour or into dough for Robin to solemnly fill with raisins gives great counter-height comedy, though cheap procedural dough grooves and a believable roll-back are the biggest risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant snow globe into a storm or settling on the rim to reveal a staring snowman rewards both action and calm, though readable glass shaders at 60 fps and assumed floating movement are the biggest risks."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loafing on a rising pallet jack to park like cargo or bailing early to make empty forks greet the shelf is cheap physical comedy, though relying on a weight sensor instead of a label weakens its fit with The Depot."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tapping a hanging cork trivet to drum wooden spoons or wearing it as a necklace is a lively procedural-audio toy, though Robin is completely absent and rigging a solid trivet onto the cat's neck cleanly is a real risk."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting a VACANT label onto a loading flap to open a cat-sized door nails The Depot's label rule cheaply, though leaving it OCCUPIED is passive inaction and small text labels risk unreadability at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Dragging a stray label backing strip under a scanner to loop a parcel cleverly exploits Depot rules, though letting it hang is passive inaction and aligning floppy ribbon physics under a beam is fiddly for a mild payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Shoving giant abacus beads along a wire delivers cheap, dreamy procedural clacks and drift, though pushing left versus right is a thin choice and the macro beaded grin barely reads from inside the frame at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Tipping a wet umbrella to drip on Robin's newspaper sets up cozy domestic mischief, though leaving it alone is a passive, muddled non-choice whose newspaper and ceiling-leak payoff happens far above cat height."
+    }
+  ]
+}

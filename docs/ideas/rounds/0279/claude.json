@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:35:41.383Z",
+  "digest": "b4c3b58290dc8dbb105ceec09c9ffc3a1c9565183dffaf2877bfbd7f051127ee",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Seesaw landing gives two clear, funny silhouettes (bow vs rocket) using hinged rigid bodies. Risk: floating carriages must read as dream logic, not a physics bug."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Both outcomes are believable and funny: crown Robin or tangle yourself. Risk: streamer draping needs cheap rope or spline tricks, or it eats the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A literal label flip gives a clear hat-or-beak payoff that suits the Depot. Risk: players need a readable way to control label orientation when they drop it."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Label orientation sets platform height, a useful traversal choice that fits the Depot. Risk: lengthwise=UP feels arbitrary unless the arrows read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Believable door push with a cute cat-vanity payoff. Risk: the outcomes differ only slightly, and a live mirror reflection is costly for the frame budget."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin hopping in a pot-boot is a strong comic image. Risk: a spinning pot that stops around a sock needs fiddly aim and faked physics, and it strains belief."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Flipping the brush into a floating runway gives a useful traversal reward. Risk: the bristle side is a weak payoff, and pulling a single bristle is fiddly input."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A magnet that grabs a lid is cheap and readable. Risk: the two outcomes are nearly mirror images (left ear vs right grin), so there is little reason to try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A strip curtain that obeys labels could be fun. Risk: HANG vs FLAT cause effects that are hard to predict, and the parcel bed link confuses the consequence."
+    }
+  ]
+}

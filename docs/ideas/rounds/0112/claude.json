@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:45:49.184Z",
+  "digest": "89aa5ae1f5a967ef54fc99e07897cc7a3ed6211cf06ec5520e4892fb568ad7ac",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Riding the basket versus bailing out gives a funny sock-hat or a runaway slipper grab; the risk is tuning basket glide physics so both outcomes read clearly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Cat-as-parcel label logic fits the Depot well, and labeled pawprints are a great payoff; the risk is that label text stays small and hard to read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Pinning the tape to shape Robin's plan is believable mischief with two clear results; the risk is that a crooked plan drawing is hard to see from the floor."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A shutter that closes into a snug nest or blooms open into the lens is distinctive and cheap to draw; the risk is that the lens drift-through feels like a dead end."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tap-and-reply drumming with Robin is warm and cheap to build; the risk is that the lid-flip reflection is a weaker, less readable payoff than the soft-tap duet."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Loaf to coast or perch to tumble gives a cute pink trail; the risk is that it feels too close to other ride-an-object ideas and has little Under-specific wonder."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Belly-up tipping is a charming cat beat; the risk is that the UPRIGHT ride has a weak consequence, so the choice feels lopsided."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Wheeling button shadows are pretty; the risk is that curling up gives almost no result, and dynamic shadow casting strains the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A messy bow versus one perched ribbon is cute; the risk is that ribbon cloth simulation costs too much, and the two results look too alike at cat height."
+    }
+  ]
+}

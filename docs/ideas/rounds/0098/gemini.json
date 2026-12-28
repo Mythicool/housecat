@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:17:10.809Z",
+  "digest": "157d0a0190749663fb2dc733e71b0b9d2b56e63a0ba63b90ebf4332cce461926",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Deadpan private-versus-display contrast nails Depot's literal machines with cheap procedural lockers and eye-level comedy, though the duck reveal risks fading after one laugh unless opened lockers stay interactive."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Swatting the fan knob creates a cheap, tactile wind toy readable right at desk height, though the loop risks feeling too ambient unless Robin's reaction to the saluting note clearly sells the mischief."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Contrasting an interior kazoo meow with swatting the membrane outside pairs dreamlike Under charm with cheap procedural audio, though crawling inside risks hiding the bulging membrane from a cat-height camera."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swapping chute labels delivers a crisp Depot rule and an endearing backward-loaf punchline cheaply, though both choices end in passive landing poses unless orientation unlocks different follow-up play."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Floor-level slipper sabotage blends an immediate toy-mouse reward with Robin's puzzled stare at cat height, though identical slippers risk making the two outcomes feel arbitrary before trial and error."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hooking a pop-up birthday card or shoving the envelope off the table fits cat instincts well, though procedural paper folding and Robin's face-level nose catch risk costly animation and awkward upward framing."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Directing a van ramp with passenger or cargo labels suits Depot's literal humor, though splitting payoffs across a high cab window and van interior strains camera framing, staging budget, and empty-box clarity."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Giant drifting spectacles framing a coin or magnified cat face make a striking Under vignette, though both gags rely on pulled-back framing and costly lens optics rather than readable cat-height play."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Timing a hold-or-release drift along an unspooling ribbon fits The Under's surreal scale, though convincing procedural bow-curling physics are brittle at 60 fps and the loose-end button tickle reads too subtly."
+    }
+  ]
+}

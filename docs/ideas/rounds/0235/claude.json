@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:55:15.771Z",
+  "digest": "46e54a861c13e011f517d0e85b955943bfc986eb77efa320651d56a4c80e62a5",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a tissue trail that becomes an accidental scarf is funny, believable and easy to read at cat height. Risk: the cloth or rope physics must stay cheap and must not tangle or clip in tight rooms."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the label choice changes the cat's own fur into a crest or a helmet, a strong reason to try twice. Risk: the player must see the fur change clearly, so the camera and fur deformation need care."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: meowing into a giant kazoo uses an existing action, and a billowing or puckered membrane is a cheap, comic change. Risk: players may not see which end does what until after they try it."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a light tap versus a hard swat is a clear, tactile choice with a tell-tale clean patch on the coat. Risk: snow particles and melt timing must stay cheap, and the snow must make sense indoors."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a minute hand that follows you like an eager dog is charming and distinct for a dream. Risk: the aim of the needle is hard to read at cat height, and the payoff of the choice is vague."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: a quiet, believable cat-shaped rug crease and a warm outline. Risk: the action is slow and passive, and the change in the rug nap is subtle and hard to see at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a label turns a tube into a steep slide, which players will want to repeat. Risk: the waiting gripper can read as a trap or a failure, which conflicts with the no-harm rule."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: riding a bouncing giant stamp is a lively image. Risk: the timing of the ride and the flip adds physics complexity, and an ink dot versus a dimple is a weak contrast."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a pallet stack that shows a face or a moustache is a small visual joke. Risk: the cat has little stake in the result, and the face is hard to read from below at cat height."
+    }
+  ]
+}

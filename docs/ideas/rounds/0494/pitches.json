@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Floorboard Informant",
+    "pitch": "You jump onto a squeaky floorboard, and Robin looks up from a book just as a toy mouse pokes out beneath the rug. Jump beside the board instead, and Robin reads on while the mouse stays hidden."
+  },
+  {
+    "id": "H2",
+    "title": "Drain Inspector",
+    "pitch": "You swat the bathtub plug across the dry tub, uncovering a bright rubber duck printed beneath it; Robin peers in to see what you found. Leave the plug in place and loaf beside it, and Robin mistakes the plug for your prize."
+  },
+  {
+    "id": "H3",
+    "title": "The Button Under Breakfast",
+    "pitch": "You nudge your empty food mat aside and reveal a little button sewn underneath, complete with a stitched smile. Robin kneels to admire it; leave the mat alone and meow instead, and Robin brings breakfast to your mysterious button."
+  },
+  {
+    "id": "U1",
+    "title": "A Closer Look at Your Toes",
+    "pitch": "You float onto a giant telescoping spyglass and push its eyepiece inward, bringing your enormous reflected paws into view. Pull the eyepiece outward instead, and a distant floating mitten fills the lens, apparently waving back at you."
+  },
+  {
+    "id": "U2",
+    "title": "The Coil's Unhurried Reply",
+    "pitch": "You grab the loose end of a giant coiled measuring tape and drift away, pulling out a broad yellow path. Release it and the coil slowly reels you backward; let go before grabbing and you float past its numbers instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Lost Pompom",
+    "pitch": "You land on a giant lost pompom and swat its loose yarn end, slowly unravelling a fluffy loop you can float through. Curl up on it instead, and the pompom rotates gently until you are wearing its fluff like a halo."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow of Self-Importance",
+    "pitch": "You swat a direction arrow on the warehouse floor until it points toward a short conveyor. The belt dutifully carries you past a mirror; point the arrow toward the packing table instead, and a machine presents you with an empty box."
+  },
+  {
+    "id": "D2",
+    "title": "This Side Up, More or Less",
+    "pitch": "You jump onto one end of a tilting tray labelled THIS SIDE UP, making the other end rise. A warehouse arm solemnly props up the lower end; jump onto the opposite end instead, and the arm hurriedly switches sides."
+  },
+  {
+    "id": "D3",
+    "title": "The Fragile Sticker's Little Secret",
+    "pitch": "You peel a corner of a giant FRAGILE sticker with your paw, revealing a picture of a kitten underneath. A packing machine wraps the picture in a tiny paper sleeve; leave the corner stuck down and it wraps your paw instead."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Board That Gives You Away",
+    "pitch": "You step on the squeaky floorboard beside Robin's chair. Robin looks down and catches you halfway into a stretch, so you freeze like a furry statue. Jump over the board instead and you reach the chair unnoticed, where your tail promptly betrays you."
+  },
+  {
+    "id": "H2",
+    "title": "The Plug's Little Detour",
+    "pitch": "You hook the bathtub plug's chain and pull it across the dry tub, dragging a washcloth into a low bridge to the soap ledge. Pull the chain the other way and the cloth bunches into a nest, leaving you comfortably stranded below."
+  },
+  {
+    "id": "H3",
+    "title": "The Dictionary's Good Side",
+    "pitch": "You swat an open dictionary from the edge of the coffee table. Push its thick side and it lands open against the sofa as a ramp; push its thin side and it shuts with a thump, leaving Robin staring at your scholarly expression."
+  },
+  {
+    "id": "U1",
+    "title": "The Spyglass Stretch",
+    "pitch": "You leap onto an enormous telescoping spyglass and push its outer tube inward, shortening the floating bridge to a distant suitcase. Pull it outward instead and the bridge reaches the suitcase, but your reflection balloons in the lens behind you."
+  },
+  {
+    "id": "U2",
+    "title": "The Measure of a Nap",
+    "pitch": "You grab the loose end of a gigantic coiled measuring tape and drift backward, unrolling a springy path to an oversized boot. Let go early and it curls beneath you into a snug hammock, leaving the boot tantalizingly out of reach."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Whisk",
+    "pitch": "You squeeze through the wires of a giant floating whisk and push its handle. Point it toward an enormous bowl and the wires carry you across like a cage; point it away and you drift past the bowl wearing a spectacular wire skirt."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow of Cat",
+    "pitch": "You swat a direction arrow label on a sorting gate until it points left or right. The machine sends your cat-sized parcel cradle to the chosen bay; left brings a shower of paper hats, while right delivers one enormous cardboard collar."
+  },
+  {
+    "id": "D2",
+    "title": "The Tray Has Standards",
+    "pitch": "You jump onto either end of a tilting tray beneath a label marked LEVEL. Tip it toward the low shelf and the machine stacks tiny boxes around you; tip it toward the high shelf and it stacks you atop one grand box."
+  },
+  {
+    "id": "D3",
+    "title": "The Doorbell Delivery",
+    "pitch": "You press one of two buttons on a parcel doorbell. The machine reads the BELL label and rolls your cat-sized carrier to a waiting bay, where a bell rings once; press the other button and it rings until your ears disappear."
+  }
+]

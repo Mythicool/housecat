@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:25:02.672Z",
+  "digest": "34485564d13514637c8fdb48e80c244c606f12c9a7e8d8891a919ae376808d74",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "One crisp timing choice turns a giant safety pin into either a cozy cat catapult or a mitten launcher, though tuning release timing so jump-offs feel deliberate rather than accidental is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Conditioning Robin's ongoing habit through pure cat actions—swatting for play or loafing for decor—is a charming hook, though telegraphing Robin's learned state clearly from low cat height is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swapping machine labels to trade a taped parcel costume for a ridiculous tape eyebrow nails The Depot's premise, though label legibility at cat height and simplifying the peel action to basic swats are key risks."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "An overpolite swing gate that waits when you sit and herds you when you dart behind makes a cheap, charming spatial toy, but avoiding clunky arm-shoving collisions and unreadable high labels is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Ringing a floor bell to build a wobbly pillow tower on your back is an instantly readable slapstick toy, though keeping stacked pillows stable at 60 fps and making the step-away drop worthwhile are the main risks."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Getting your fur rolled comically spiky by Robin is a delightful cat-height gag, but grappling a moving handheld lint roller risks awkward physics clipping and makes the bald-stripe branch feel weak."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tipping a giant floating teaspoon into a sugar bowl with a soft puff is cheap and fits The Under's dreamy tone, but it plays as a single linear seesaw sequence rather than a real two-way choice worth retrying."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Casting dimpled thimble shadows across a pillow is an evocative giant-prop idea, but real-time perforated shadows hurt 60 fps, the rolling-inside camera obscures the payoff, and the fixed-shadow logic breaks."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Spinning a lettuce leaf from inside or outside a salad spinner is a cute real-cat gag, but it omits Robin, relies on cramped inside-bowl camera framing and custom poses, and offers little payoff to retry."
+    }
+  ]
+}

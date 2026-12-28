@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:27:35.656Z",
+  "digest": "70f7c59d2ab6560604d4229b6fcc4febf299c34f5b623ad5ad3bba7c42739a8a",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A giant cat silhouette drifting beside you is a cheap, magical payoff worth trying twice; the risk is that edge-to-outcome mapping feels arbitrary and dynamic shadows strain the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Kicking a snow globe until its village hangs overhead is a wondrous, distinctive dream beat; the risk is camera and orientation confusion when the curved surface rotates at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pinning a tape measure is believable mischief, and the crooked loaf outline is a charming readable result; the risk is that the short-rug joke lives in Robin's reaction, not at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Wearing a label that the curtain obeys fits the Depot well and gives a cute plastic-fringe costume; the risk is that swapping a fur label needs a new action, and strip cloth physics costs frames."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "An absurd empty box is irresistible cat bait and the labels read clearly; the risk is that the belt back to the cushion feels like a reset or failure, not a reward."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Folds that open into a bridge and spring shut are cheap and tactile; the risk is that the tiny-total punchline depends on text too small to read from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The glove duel is believable, timing-based wand play with a sweet surrender; the risk is low distinctiveness, because it is close to a standard cat-toy minigame."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The label-obeying pallet jack shows the Depot rule clearly; the risk is bland payoffs, because a shelf of empty boxes and a row of parcels give little delight to repeat."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Waiting for a rolling pin to stop at your paws has a small tension hook; the risk is incoherence, because Robin rolling a pin across the floor and the counter result are not believable."
+    }
+  ]
+}

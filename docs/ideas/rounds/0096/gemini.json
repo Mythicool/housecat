@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:13:22.947Z",
+  "digest": "ffc59aa3d7fb5896cf040e8726d8271da5a9d2552fb689cf400966524a0e4188",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "A sharp Depot rule-bending hook pairs a useful tape bridge with a slapstick tape moustache on a cheap ribbon rig, though keeping the overhead label legible and the core inviting at cat height is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hiding in the umbrella stand nails authentic cat stealth with two distinct Robin payoffs (a hat disguise or startled sniff), but stand occlusion risks hiding Robin's reaction from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Peeling a floor arrow to loop a sorting robot is a crisp, readable Depot toy that prototypes cheaply, but leaving the strip alone is mere inaction rather than a rewarding second choice."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Batting a giant snow globe's key for a blizzard or stopping for a chimney snow-hat offers a tactile timing choice, though reading the tiny house from the base and keeping dense flakes at 60 fps is risky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Burrowing under a chair cushion to expose a toy mouse or loafing to baffle Robin is charming domestic mischief, yet steering while hidden risks awkward camera occlusion and clipping."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Counter-height pastry mischief gives clear visual gags with a wobbly dough trail or flour-dusted nose, but swatting a rolling pin cleanly can feel finicky and both beats risk feeling slight."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Drifting in a giant dust-cloud spoon toward a wearable sugar-cube crown has surreal charm and cheap geometry, but a towering cube clashes with crown scale while drifting past feels thin."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a labeled pallet jack for VIP cushion service fits The Depot's dry humor, but hopping off early yields an empty-fork anticlimax and hides the cushion tuck beneath the forks at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Batting giant abacus beads to nudge a floating pencil is cheap to build from primitives, yet choosing between an upright or resting pencil feels too subtle and dry to invite a second try."
+    }
+  ]
+}

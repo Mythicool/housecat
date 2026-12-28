@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:38:17.619Z",
+  "digest": "bd2ffe46d6b90de8c8bc08c4d7161807790b4aaba3085507ec3ddde2e20acf40",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Classic cat-height mischief with two hilarious, replayable payoffs (sock flag vs. mid-stalk reveal), though keeping visibility clear through the basket holes without awkward camera occlusion is the main design risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Rhythmic iris timing over a giant camera delivers iconic Under charm and cheap procedural blades, but the closed-shutter crown landing risks looking pinched or clippy instead of playful."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Stamping SLOW or EXPRESS turns a chute into an instant comedy set-piece with vivid speed contrast, though smoothly morphing a spiral into a straight ramp risks procedural mesh pops or dizzying camera spin."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Slapping UP or DOWN onto a hand truck creates crisp, cheap Depot deadpan with polite spinning wheels, yet the two-step swat-then-climb flow risks feeling like a passive cutscene button."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Sabotaging slippers versus springing at moving toes is grounded, floor-level comedy with Robin, though procedural foot-to-slipper alignment and approach pacing risk feeling stiff or sluggish."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The giant key has a bold silhouette and a cheap tipping gag onto the cushion, but passing through the ring offers an understated payoff and tight jump aiming can frustrate at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Floating into a ribbon halo or hollow spool fits The Under's dreamy tone, yet clean procedural ribbon curling is costly at 60 fps and both drifting choices feel too soft and passive."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Sticking a Depot label on your own fur is a clever, cheap twist, but stopping the belt while walking in place is physically backwards and blurs the contrast between outcomes."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Dropping a bouncy brush for Robin has mild slapstick charm, yet controlling bristles-down versus sideways drops is clumsy with basic cat actions and the payoff lacks a strong human reaction."
+    }
+  ]
+}

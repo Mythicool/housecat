@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:58:13.898Z",
+  "digest": "87b60b68802dc6a169b17d31091fd9cc8ec9b5b76ea87337020de960f732f90a",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Making Robin peek at an empty hall is a readable, believable trick worth repeating. Risk: the hide-and-watch timing needs tuning so the payoff feels earned, not random."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Getting crowned with your own bow is a charming payoff that shows the label logic clearly. Risk: the wrapping-machine flourish could cost too much animation and frame budget."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting the arrow to steer the belt makes label logic readable and cheap to build. Risk: the lone-platform outcome feels flat unless the flashing light leads somewhere."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Seeing stars or your own giant reflection is a lovely dream reveal. Risk: a lens view is hard to read from cat height and could need a costly camera shift."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Stretching a shining tape bridge is distinctive and fits the dream. Risk: the boot-looping outcome depends on fiddly physics timing that players may not read or reproduce."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hiding the juicer in Robin's slipper is funny household mischief. Risk: pushing an object across a floor is slow, and the slipper reaction is hard to read from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The tilting tray maps labels to places clearly. Risk: shelf versus floor gives little delight and repeats the routing choice in D1 without a stronger payoff."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a tumbling mitten feels dreamlike and tactile. Risk: the cat inside an object hides the consequence, and tumbling physics strain the camera and the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "The plug clink is a satisfying sound. Risk: Robin checking an empty tub is a weak, unclear reaction, and the dangle-again branch offers no real choice."
+    }
+  ]
+}

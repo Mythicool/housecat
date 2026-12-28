@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:26:10.598Z",
+  "digest": "ea8af10da7e05d2507e5770d59ef9f9dd7192e8cb0337f058e05ca454c65641a",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the cat becomes the parcel, and the machine fits a handle on the cat, so the Depot's label rule pays off. Risk: a label on the cat's back must be readable before the machine acts."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: both outcomes happen on the floor at cat height, and the ear-stretching puddle reflection is a strong reward. Risk: the melt time must be short, and the reflection must stay cheap at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: Robin waving back at an empty sleeve is warm and believable mischief. Risk: a damp cloth twist needs a cheap fake instead of cloth simulation, and the still-wait must feel intentional."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: a rude air puff against a gentle chin pillow gives two clear outcomes with simple props. Risk: both results are small, so the puff sound and Robin's reaction must carry the joke."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a tall sand wig is a funny reward for holding still in the dream world. Risk: floating sand needs many particles, and they can break the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: tipping a teacup into a floating moon is a strong dream image for The Under. Risk: wobbling silver liquid and a curved reflection are costly to render and hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: the cat or the tape dispenser gets a tiny cardboard canopy. Risk: 'before the label falls' gives unclear cause and timing, so players may not see why each outcome happened."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: moving a label redirects a light beam and a cart. Risk: it plays like a sorting puzzle, and a cart parking on a cushion is a weak, hard-to-read payoff at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a domino that looks like a face with too many eyes is a fun dream image. Risk: the blank side drifting past as a 'shy wall' is a weak reward, so pull has little reason to be chosen."
+    }
+  ]
+}

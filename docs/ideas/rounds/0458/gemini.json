@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:52:55.594Z",
+  "digest": "642830140e0b1543f0dd09fa956ce617f4bfd656ad8f86662d9012f00a4ecf0d",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Shifting weight on giant floating spectacles to seesaw or dangle like an earring is iconic, readable, and cheap to prototype, though camera framing and dangling dismounts risk feeling awkward."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Placing one RETURN label at either ramp end brilliantly contrasts cargo-bay access with deadpan literalism using cheap logic, though the floor-end return needs snappy comedy so it never feels like a bug."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Pawing SMOOTH or FLUFF onto a grooming arch delivers instant, readable cat-silhouette comedy via cheap procedural morphs, though it risks feeling purely cosmetic unless fur states affect other machines."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Puppeteering Robin's slipper while risking a spotted paw creates lively floor-level mischief with her shoelace, though cleanly distinguishing hidden versus exposed paws with existing actions may feel finicky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Holding or releasing an unspooling giant ribbon creates a dreamy timing toy with distinct tassel and spiral silhouettes, though procedurally wrapping ribbon around the cat at 60 fps risks clipping and passivity."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding or abandoning a FRAGILE parcel down an overly polite spiral chute is charming and cheap to stage, though fixed labels limit agency and hopping off pushes the bowing payoff below cat-height sightlines."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Swatting a giant feather's rigid quill versus soft tip offers a clear dreamlike contrast, though procedural cloth-like folding strains 60 fps and the forced somersault trades player agency for a one-off gag."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Pulling a desk fan cord to ruffle whiskers or blow tail fluff onto paperwork is cheap and cute, though tiny whiskers, desk-height papers, and static poses without Robin's reaction limit replay value."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Sticking a note onto your nose or Robin's notebook is a sweet gag, though aiming onto your own nose strains existing actions and the delayed sleeve payoff happens too late and too high to read at cat height."
+    }
+  ]
+}

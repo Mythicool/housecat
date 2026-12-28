@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:00:34.699Z",
+  "digest": "1e55bb89a5a147ced107a5ccb17b7d58e200f2dc95299d29594738f8bcfe1261",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Peekaboo with Robin pays off whether you stay still or meow, and both are worth seeing. Risk: inside the bag the camera loses Robin's face, so the reveal can go unread at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin joining you on sofa or floor makes a warm social payoff with clear outcomes. Risk: scarf cloth that you knead, drag and share with Robin could blow the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A late shadow that gives the cat a moustache or eyebrows is funny and very much its own idea. Risk: the delay can feel like lag, and the cat cannot easily see a shadow on its own head."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Small, believable mischief with a cheap physics prototype and a nice startled-look payoff. Risk: swatting the coaster to an exact target needs fine aim, and one outcome may feel like a miss."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The labels have readable machine effects, and the HOLD flap chair is a sweet touch. Risk: GO just moves the cat onto a mat, so being carried passively gives little reason to try it twice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Folding paper is cheap to draw in code, and peering through a cutout is a nice image. Risk: success depends on a precise landing spot, and the result feels like a door puzzle more than a dream."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The hopeful empty tray is charming, and the label-obeying hall suits it. Risk: silence is not a clear action, so players may not notice it was a choice. The two results also look alike."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A giant button that follows like a pet is a strong dream image. Risk: drifting through the air needs new movement feel, and the short and long threads are hard to tell apart."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The LOOSE and SNUG labels read clearly. Risk: the result wraps the carton, not the cat, so the payoff is weak. Wrapping film simulation also costs a lot for a small reward."
+    }
+  ]
+}

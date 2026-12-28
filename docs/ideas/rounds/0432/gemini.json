@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:03:13.207Z",
+  "digest": "8b318cf7d5b0a7626b41e732268178acde90eaa5e250f0ab57b3d22ca7eb6804",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing versus tapping a pedal to stamp boxes SIT or STAND nails cat-height comedy on a tiny budget, though the hold-versus-tap threshold must telegraph clearly before the stamp fires."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Scooping feathers or marbles with a giant thimble creates a hilarious burst-versus-procession payoff at eye level, though tuning reliable marble trickles without jamming or 60 fps spikes is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Meowing or staying silent inside Robin's apron pocket pairs cozy stealth with a lasting human habit, though framing a clean cat-height camera and jump-in inside swinging cloth risks awkward clipping."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a tape dispenser's JOIN or SEPARATE label delivers punchy box slapstick with cheap rigid bodies, though reading word labels and wide diverging chutes at cat height risks muddied framing."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Teaching Robin to mimic floor-level garland tugs is sweet household mischief, though making 'let go' feel playful alongside procedural tinsel-wrapping physics around a chair leg risks stiffness."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Combing giant under-sofa fluff into a neat ridge or absurd wig is charmingly surreal, though mapping a twist-on-release verb and simulating readable procedural fluff at 60 fps is costly to prototype."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Revealing a clean cat-shaped fur patch is a cute visual gag, though a lint roller making Robin's sleeve fluffier muddles household logic and reads poorly from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Flipping a swing gate to loop boxes IN or politely back OUT is cheap to build, though waiting two crossings delays feedback and leaves thin visual contrast between the two outcomes."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Pivoting a giant safety pin toward staring buttons nails The Under's dreamy mood cheaply, though both choices cause the same lazy spin and give little reason to try the mechanic twice."
+    }
+  ]
+}

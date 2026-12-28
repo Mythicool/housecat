@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:52:54.512Z",
+  "digest": "2154cb820e07f9d520872025080025e838495b5ea192ab2f7235681ac259fbdc",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Physical center-vs-edge balance turns Robin's newspaper into an instant peekaboo gag right at cat height, though syncing the hinge fold cleanly without clipping or fussy timing is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Loafing to muffle Robin's phone or nudging it so it buzz-creeps back is a hilarious, cheap audio-physics loop, but a slow crawl risks feeling passive unless vibration motion and sound pop clearly."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Burrowing by a FLUFF chute creates a punchy timing choice between an ear-topped paper mound and a wearable tail cape, though telegraphing the puff window and keeping procedural paper crisp are key risks."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Landing back or front on a floating cork seesaw reveals a snail below or hoists a tiny captain behind you, yet the small snail risks getting lost at cat height and feeling static after landing."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pushing a giant prism upright or tipping it to stripe your gray fur makes a charming visual toy, but faking glass optics cheaply at 60 fps and reading the distant wall rainbow at cat height are risky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting versus holding still for a fly on your reflected nose is a clever restraint gag with Robin, but staging planar reflections, a tiny fly, and her quiet pointing at cat height strains the budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Swatting FOUND for a cushion or LOST to slide behind boxes with your tail out fits Depot cheaply, yet it plays like a flat two-button label menu with mild payoffs and awkward cat-height text reading."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A literal turntable that shows your backside to a service window while facing a painted smile is cheeky, but it repeats D2's thin label switch, wastes FACE FORWARD on an empty window, and risks bad framing."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Spinning a hanging tea strainer to cast polka-dot shadows on the floor or yourself is pretty, yet grabbing the handle stretches cat actions and the passive light payoff feels like a weaker copy of U1."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:20:28.642Z",
+  "digest": "32c68f969dbad17132b4572edf899e42add227c6274e2d24cc19519cfc2bf576",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A loaf becomes a label test, and the fussy cushion stacking gives the machine charm. Risk: the middle and edge zones must read clearly at cat height, or the tip will feel random."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A swat rewrites a label and the machines obey it, which shows the core rule of the Depot. Risk: both results are rides, so each one needs a strong visual payoff to make a second try worth it."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Timing a squeak against Robin's steps is believable mischief with a clear payoff. Risk: being spotted can feel like a soft failure, and a Robin frozen like a statue may break the realism."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A spoon seesaw is cheap physics that reads at a glance, and a pillow over the head is a funny result. Risk: it is not strongly linked to lost things, so it could feel generic for the Under."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A bow stamped on your own back is a funny self-own. Risk: timing a swat on moving parcels is fiddly, and a heavy stamp over the cat can look painful."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "An envelope that sails onto Robin's lap is a nice reveal. Risk: it repeats the wait-or-pounce timing of H1, and an envelope propped up as a hiding place is not believable."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A wobbling numbered crown is a delightful dream image. Risk: a gentle tug versus a hard tug needs a strength input that the existing cat actions may not have."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A spyglass that zooms a painted eye is a distinctive dream image. Risk: the land-and-slide rule is not intuitive, and the giant eye can feel creepy instead of curious."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Batting a bath plug is plausible cat behavior. Risk: why a plug makes a duck rise is unclear, a cat at bath water reads as a hazard, and the deflated result is hard to see."
+    }
+  ]
+}

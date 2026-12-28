@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:47:24.465Z",
+  "digest": "6a6a5c6004424bbdd0c409634ea62e57d51927e2f0f13c9d466ef8a394b45bda",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Turning cat posture, stretching or loafing, into comically scaled trays is a cheap, hilarious cat-height gag, though strip curtains risk obscuring the cat or hiding the loaf trigger."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Dragging a giant comb teeth-first or back-first turns dream feathers into a goofy tail or swirling halo right around the cat, though orienting the comb cleanly with basic cat grabs could feel fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting labels to rotate into a dignified mugshot or a tail-first inspection photo is punchy cat comedy on a cheap rig, though it relies on text labels and needs a clear cat-height way to display the photo."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a pot to either drum a wooden spoon or trap it silently for Robin is readable floor-level audio comedy, though pot-on-spoon physics can be finicky and the silent trap may feel flatter than drumming."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tilting a giant magnetic horseshoe with your jump weight to snap a shiny mane of spoons or catch one lone teaspoon is tactile and cheap, though the lone-spoon side risks feeling like a miss rather than a payoff."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tugging either end of a receipt to jingle Robin's keys or wear a rustling paw cuff is charming tabletop mischief, though procedural paper-curling around a paw is tricky to animate cleanly without clipping."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Rolling a barcode cylinder to trigger a viewing hatch or a VIP aisle platform fits the literal-machine premise cheaply, though it leans on text labels and the viewing hatch payoff feels weaker than the platform."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Shutting a wardrobe door for a poking-paw stare or opening it for a dressing-gown hug is funny cat mischief, though the tall hug plays poorly at cat height and procedural cloth hugging a human is costly."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Uncoupling a drifting giant toy train caboose to nudge a cushion station's clock sideways fits the dream aesthetic, though leaving it alone is a passive non-choice and the tilted clock is easy to miss at cat height."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:11:23.709Z",
+  "digest": "0416593e6c078c7ac05ae2ca5f31b071cdc130a36f8d041803ea83be53f1defc",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Choosing to twitch or freeze gives two clear, funny Robin beats, and the shirt hood is a perfect payoff; the risk is cheap but convincing cloth settling and the timing of Robin's peek."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Ears poking out of peanuts and a hollow thump are instantly readable payoffs fitting the label rule; the risk is a peanut fill that must be faked with a heightfield to stay at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A rucked bath mat that steers Robin is believable, cat-scale mischief; the risk is that the flat-mat slide reads as odd physics and Robin's detour pathing needs careful tuning."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pinning a spoon against Robin's reach is a cheap two-object tug with a good empty-paws gag; the risk is a small, low-stakes payoff that may not invite a second try."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A sand moustache or a cat-shaped outline in settled grains is a lovely dream image; the risk is the particle budget and making the outline read clearly from a low camera."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Steering a pencil to draw or erase is a distinctive, replayable choice; the risk is fiddly balance controls and the cost of a reflection, which must be faked."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Stamped labels that route the cat over or under fit the Depot rule cleanly; the risk is that it plays as a plain route switch with little surprise in either outcome."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Being squeezed out of a giant whisk is a striking dream moment; the risk is unreadable wire spring physics around a small cat and an unclear link between input and result."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A suction cup on a LIFT label is on theme, but the peel-off float breaks the believable machine logic and gives a weak, confusing payoff compared with the lift."
+    }
+  ]
+}

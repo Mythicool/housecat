@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:53:04.311Z",
+  "digest": "6a1e6a4af9d0838bb9720c0567940ab4f5b715d3c3db18d6060bc58293664c47",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Erasing chalk to make a real door, or freeing a staircase caterpillar, is strange and worth trying twice. Risk: the erase mask must clearly show which part the next kick will remove."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A curled mat ramp that drops a mouse into Robin's slipper is believable, readable mischief, and the physics are cheap to prototype. Risk: the under-sink outcome feels like a miss, not a choice."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Stamping HOLD or RELEASE is the clearest label logic, and the paw print on the parcel is a charming signature. Risk: a simple binary switch gives little surprise on a second try."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Springing into a mug like a misplaced garnish is a funny moment. Risk: both branches reach the mug, and camera and collision inside the whisk loops are hard at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Being reeled in or sending the toy alone shows that machines obey labels literally, and it is cheap to build. Risk: both outcomes reach the same shelf, so the timing of the let-go may read poorly."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Cheek-rubbing frost to place pigeon parts on Robin's reflection is a sweet visual joke. Risk: it is mostly a sight gag with no lasting consequence, and procedural reflections cost frame time."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A folding ruler as a walkway or a marble chute is cheap and readable. Risk: it lacks the strangeness that should set The Under apart, so it may feel like a generic platform puzzle."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Squeezing into a tube fits cat behavior, and inside versus outside gives a clear split. Risk: the TUNNEL label logic is weak, and the camera inside a tube at cat height will be hard."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Robin finding the cat halfway across a sieve has a small comic beat. Risk: a sieve as a bridge strains belief, and Robin's reaction needs costly scripted behavior."
+    }
+  ]
+}

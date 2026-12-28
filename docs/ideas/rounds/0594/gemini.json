@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:25:56.483Z",
+  "digest": "80c3fa3be43c4ab9093e0cfb4718790657f0b4ba34ecec5c4625737ca07f42ca",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Pulling a dispenser's EXTEND label to telescope a ramp or letting it snap back like a tongue nails Depot's literal-label fantasy cheaply, though conveyor motion could make held-strip tension feel fiddly."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Pulling a giant whisk's springy wire for a bobbing ride versus holding until it settles onto the handle gives tactile, cheap procedural play, risking wire occlusion and a muddy settle cue."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Waiting for a giant blurry face or swiping frost to reveal Robin's startled eye creates an irresistible peekaboo gag, but framing your own face and legible procedural expressions at cat height is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Steering a giant lost mitten's thumb or curling up as its fingers close into an astonished fist is peak Under charm, yet interior camera occlusion and soft procedural finger curling raise prototype cost."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Ambushing Robin from beneath a bath mat offers cheap, classic timing slapstick between a self-flip and a dropped towel, though the high towel rail weakens cause-and-effect readability at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Stealing a parcel's washable paw stamp on your forehead is a cheap, funny Depot gag, but waiting feels passive and a tiny forehead mark can be hard to spot from behind a small cat."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Landing center versus edge on a giant floating eraser is readable and cheap to prototype, but it feels like a standard bounce pad whose dust-fling payoff and desk setting weaken Under distinctiveness."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Stretching a hanging silicone trivet into a face or yanking it into a paw bracelet is a cute physical toy, but omitting Robin misses H's core mischief loop and risks a one-off gag."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Unspooling a cord circle to mark your spot packed is a cute cat joke, but winding a tail's shadow feels like Under dream magic and holding a COIL reel to unspool contradicts its own label."
+    }
+  ]
+}

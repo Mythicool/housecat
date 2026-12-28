@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:45:49.106Z",
+  "digest": "aafd4c28ad0e26f91d75453112d676fbe29a56dd3b48fd6fa0c8ae4dfd6e4145",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A bright yellow line across the rug is a readable tug-of-war at cat height, and both outcomes charm. Risk: Robin's walk along the line must look natural and not scripted."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A photo strip of identical sleepy loaves against one startled shot is a gift you want to collect twice, and it is cheap to build. Risk: lying still can feel passive, with little agency."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A giant cat silhouette sweeping a wall is a striking dream image. Risk: the dark-drift branch with the moth may feel like a lesser reward, and dynamic shadow lighting strains 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The scanner reads OPEN FOR INSPECTION literally, which fits a Depot that obeys labels, and the receipt under the chin is a fine payoff. Risk: a held-meow input is tiring and a mouth scan may feel invasive."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A snow beard from a stirred-up blizzard is funny and easy to show off. Risk: entering a curved glass globe is spatially unclear, and dense particles can break the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The waving-puppet hand is a sweet reaction from Robin. Risk: firm and soft landings are hard to control and to read, so the choice may feel random."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Sliding on a rolling pin into slippers is slapstick, but riding it strains household believability. Risk: costly, finicky rolling physics for a short gag."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Coming out with a key ring as a halo is a lovely image. Risk: letting go, so the key floats on alone, is an anticlimax, and the dream logic gives no reason to choose either path."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Riding the pallet jack up to HIGH SHELF fits the label logic. Risk: peering into an empty box is a flat payoff, and the hop-off branch only shows a machine doing its normal job."
+    }
+  ]
+}

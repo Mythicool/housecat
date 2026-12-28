@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:13:37.941Z",
+  "digest": "631adcf7334050913a55832c68f3b5fc468ed711c956cb5b74db7c2d3dad1dcd",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting a barcode roller nails Depot's label rules with two payoffs worth repeating (cushion or forehead brush), though the stripe-to-machine causal link must read clearly without text."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a spring doorstop delivers iconic cat-height comedy, cheap procedural twang, and a charming Robin peek, but separating sideways versus straight swats risks finicky aim and shaky door-push physics."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Moving a REMAIN HERE sticker gives Depot a reusable systemic verb that turns machine obedience into traversal, yet sticking it onto a moving crate risks fiddly timing and a too-subtle blanket payoff."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Catching a descending teacup on a giant saucer reads clearly at cat height and yields a funny tail-in-handle gag cheaply, but slow descent pacing and escaping the trapped cup risk sluggish repetition."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Aiming a giant magnetic horseshoe to pull a rideable key or tin spoon is a distinct spatial toy for The Under, though framing a legible curved reflection at cat height on a 60 fps procedural budget is risky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hiding in an upright flowerpot while Robin carefully waters beside it is peak household charm, yet crawling through a closed-bottom pot breaks physical logic and leaves the choice feeling like a one-off gag."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant music box lid brings dreamy Under scale and cheap procedural chimes, but crouching on a hinge counterintuitively lifting the lid, a passive ballerina perch, and seesaw overlap weaken the toy."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing on a dock leveler like a departing parcel is a cute, cheap sight gag, yet it behaves like a plain seesaw whose LOAD/UNLOAD labels trigger no machine response in an empty bay."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pulling a tablecloth into a ramp or dropping a napkin on your head is classic slapstick, but reliable climbable cloth is costly at 60 fps and picking between twin corners reads like a blind coin flip."
+    }
+  ]
+}

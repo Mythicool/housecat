@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Flowerpot Stakeout",
+    "pitch": "You hide behind an empty flowerpot and wait for Robin to pass, then swat its rim. The pot spins into the hallway, making Robin sidestep like a dancer. Stay still instead, and Robin waters the empty pot while you watch."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe Welcoming Committee",
+    "pitch": "You crouch beside the sliding wardrobe and watch Robin approach. Swat the door open to reveal a row of dangling trousers that brush Robin's head; leave it shut and Robin slides it open, meeting your face at knee height."
+  },
+  {
+    "id": "H3",
+    "title": "The Laundry Basket Express",
+    "pitch": "You jump into an empty laundry basket on the polished floor. Push against its side and the basket glides into Robin's slippers, carrying them away; loaf inside instead, and Robin slides the basket gently across the room with you aboard."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Crossing",
+    "pitch": "You jump onto one end of a giant magnetic horseshoe and swat a floating paperclip. It snaps to the near tip, tipping you upward; swat it toward the far tip instead, and that end dips, giving you a slow, backward ride."
+  },
+  {
+    "id": "U2",
+    "title": "The Train's Unexpected Conductor",
+    "pitch": "You perch on a giant toy train and swat its chimney as it drifts past a floating station. The engine turns toward the platform, where tiny painted passengers face a brick wall; leave it alone and they sail past, facing open space."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Slow Roll Call",
+    "pitch": "You land on a giant floating die and walk toward one edge. It rolls slowly, presenting a new face beneath you as the old one drifts out of sight; crouch in the center instead, and it carries its six-dot face steadily onward."
+  },
+  {
+    "id": "D1",
+    "title": "The Barcode's Long Goodbye",
+    "pitch": "You step onto a barcode roller beneath two dangling labels. Swat the one marked HOLD and the roller stops with your paws marching in place; swat the one marked EXPRESS and it carries you swiftly past a startled parcel-shaped training dummy."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for One Parcel",
+    "pitch": "You hide behind a plastic strip curtain and wait for a trolley to approach. Push through beneath the label marked WIDE LOAD and the curtain parts dramatically; choose NARROW LOAD instead, and the strips cling around you like a squeaky plastic skirt."
+  },
+  {
+    "id": "D3",
+    "title": "The Scales Have a Seat",
+    "pitch": "You jump onto a parcel scale beside two labels. Swat LIGHT and its platform rises until your ears peek over the counter; swat HEAVY and it sinks, leaving only your tail visible while a little mechanical arrow strains toward the floor."
+  }
+]

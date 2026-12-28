@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:25:57.748Z",
+  "digest": "a45b76fbce3e6224c82dbe2f75eff26a05715bd4852172701511e10a13bdf901",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Literal 'WAVE THROUGH' wordplay turns 1-tap parcel sorting vs. 2-tap cat waving into a cheap, hilarious belt gag; the biggest risk is making the tap timing legible without UI text."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing under 'SEAL PARCEL HERE' for a wearable tape sash—or scooting so it seals an empty box—is peak cat comedy; the main risk is keeping the procedural tape strip clean on moving fur."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Stretching a giant accordion past rising elevator buttons for a gentle drop or breathless wheeze shines in procedural audio; the main risk is grab-and-float straining core cat controls."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Using cat weight on a giant paper windmill to crown either a blade or yourself with a floating bubble is delightfully toyetic; the biggest risk is keeping the far blade's dip framed at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Rattling a door handle only to stroll away—or sitting still to mirror Robin's stare—nails believable cat mischief; the main risk is reading Robin's patient stare cleanly from floor level."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Loafing in Robin's suitcase as a packing obstacle or turning the lid into a ramp fits cat height nicely; the biggest risk is the loaf branch feeling passive if procedural packing clips or drags."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Teaching a dispenser to avalanche packing peanuts or retrieve them one by one is fun slapstick; the biggest risk is rigid-body peanut piles blowing the 60 fps budget while loosening the label theme."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Turning a floating key ring into a teacup's earring or rolling pedestal has charming surreal payoffs; the biggest risk is frustratingly finicky 3D swat aiming around a handle versus under a rim."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Escalating a swatted oven mitt into a playful handshake with Robin is cute; the biggest risk is that leaving it alone yields a passive non-choice and Robin hanging it lower feels contrived."
+    }
+  ]
+}

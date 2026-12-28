@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:21:48.590Z",
+  "digest": "a8c8e66b6cc580e9d5b64bdfa127e079f7747fdf92b338a819f0059f6e188c20",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Landing on the switch versus the far end turns a simple jump into dramatic dust-beam and giant-shadow spectacle, though tumbling camera motion and faked volumetric lighting must stay clean at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Shifting from cozy centerpiece to basket-tipping sock avalanche delivers iconic, cat-height household comedy, though tipping physics and tumbling socks risk jitter or trapping the cat if not tightly damped."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tugging a literal arrow tag up to clerk-robot eye level or down to a cozy footrest turns cat height itself into a cheap, replayable gag, though vertical tug controls can feel fiddly without clear affordances."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Both snug paper tuck and fan-blown sunflower collar deliver instant close-up cat comedy worth trying twice, though a two-label paw press feels thin mechanically and procedural paper easily clips or looks stiff."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Opening a giant camera iris to drift through or closing metal petals around your whiskers is striking and procedurally cheap, though zero-G blade grabbing can feel clumsy and closing blades risk reading as unsafe."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Pulling a bright tape trail across the rug brings Robin right to cat height with genuine mischief, though the under-sofa joke leans on dialogue and Robin's kneeling pathing raises prototype animation costs."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Looping a returned parcel back with an absurd apology bow is a cheap, funny Depot punchline, though swatting two labels feels like a flat button gag where the neat KEEP stack lacks equal payoff."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Steering inside a floating giant thimble versus scrambling to tumble and ride its hull is a charming vessel toy, though concave interior camera occlusion and tumbling exterior traversal are notoriously janky."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Batting a rubber duck around a dry tub is cheap to prototype and playfully tactile, though walled-tub sightlines hide Robin's reaction and both wobble and roll-back payoffs feel too minor to excite twice."
+    }
+  ]
+}

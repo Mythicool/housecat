@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:29:59.042Z",
+  "digest": "02fa1ebcfb1a79ec7792777c27a980b97be822396d405d99b82905ca174ac7a8",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Stubborn loafing versus a gracious exit, both with warm, readable payoffs like the cushion outline. Risk: Robin's slow sideways slide needs careful animation to read as gentle, not awkward."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "The UPRIGHT label maps neatly onto sitting tall or crouching, and the draped packing slip is a lovely payoff. Risk: the air curtain's spin and roll need clear visual flow."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A hidden honk and a tipping cushion give a funny, readable choice based on where you land. Risk: the two landing zones may feel arbitrary unless the footstool shows them."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A bubble that carries you uphill is distinctive dream logic, and the green jellybean parking is charming. Risk: players may not read the uphill motion as the cause of anything."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "FRAGILE gives a clear slow-or-charge choice, and the chime versus tail-out cart is funny. Risk: a cart catching the cat could feel like a mild fail state instead of a reward."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Wardrobe sleeves and a mirror reveal are believable mischief. Risk: real-time mirror reflection is costly at 60 fps, and the halfway stop is hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "KEEP LEVEL fits the depot's label logic, and the smug spoonful image is cute. Risk: weight shifting may not be an existing cat action, and the tilt payoff is subtle."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a giant toy train suits The Under. Risk: the swat outcome, a cushion bumped into your path, is a weak and unclear payoff that needs a rethink."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a bouncing stamp has some charm. Risk: the timing window is fiddly, and a dent in the ceiling is hard to see at cat height."
+    }
+  ]
+}

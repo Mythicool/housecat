@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Last Warm Square",
+    "pitch": "You loaf in the sun patch on Robin’s chair or leave it empty. If you settle there, Robin carries the whole chair across the room to keep you in the light; otherwise, Robin claims the warm seat and you get the cushion."
+  },
+  {
+    "id": "H2",
+    "title": "Coat Weather",
+    "pitch": "You swat the fresh snow off Robin’s hanging coat or curl up beneath it. A swat sends a powdery puff onto Robin’s slippers; waiting leaves the snow to melt into a tiny puddle that Robin carefully steps around."
+  },
+  {
+    "id": "H3",
+    "title": "The Uninvited Guest Towel",
+    "pitch": "You knead a neatly folded guest towel or sleep beside it. Kneading rolls its edge into a lumpy tube, which Robin sets out anyway; leaving it alone means Robin spreads the towel neatly and you inherit the empty shelf."
+  },
+  {
+    "id": "U1",
+    "title": "The Stamp That Won't Sit Still",
+    "pitch": "You jump onto a giant rubber stamp as it bounces, or swat its handle from the floor. Riding it presses a huge purple paw shape onto a floating envelope; swatting tips it sideways, leaving a row of purple stripes instead."
+  },
+  {
+    "id": "U2",
+    "title": "Needle With Two Norths",
+    "pitch": "You grab one end of a loose compass needle or nudge its middle. Holding an end swings a giant compass card beneath you until a painted ship faces upward; nudging the center sends the needle spinning while the ship circles you."
+  },
+  {
+    "id": "U3",
+    "title": "The Wandering Eyeglass",
+    "pitch": "You leap through the lens of a giant lost monocle or land on its rim. Passing through makes your enormous whiskers appear on the wall beyond; perching on the rim tilts the glass so the wall displays your feet instead."
+  },
+  {
+    "id": "D1",
+    "title": "Special Handling Breeze",
+    "pitch": "You swat a hanging parcel label into the air curtain or leave it dangling. The machine reads FLUFF and blows your fur into a round halo; left alone, its KEEP FLAT side faces the scanner, and the breeze smooths your fur down."
+  },
+  {
+    "id": "D2",
+    "title": "Pallet for One",
+    "pitch": "You climb onto a stack of empty pallets or hide in its bottom gap. A scanner reads the top label and gently raises you to a packing table; inside, it reads STORAGE and slides the stack into a snug bay."
+  },
+  {
+    "id": "D3",
+    "title": "The Sleeper Sleeve",
+    "pitch": "You crawl into an empty padded mailing sleeve or sit on top of it. The sorter reads TUCK IN and folds its flap over you like a blanket; from the top, it reads DISPLAY and lifts the sleeve upright with you aboard."
+  }
+]

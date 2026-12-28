@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:02:06.063Z",
+  "digest": "7d10b0e4881c74e1e270a66b0fa78b42d0fae38c7980c716108ada77cfc33320",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Hijacking Robin's slipper at floor height—either leading her on a shuffle or popping out so she puts it on—is cheap, hilarious mischief, though a slipper-hood view risks cramped sightlines."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Riding a colossal unzipping pull delivers iconic Under audio-visuals and a crisp hold-or-release choice on a cheap rail, though the midway fabric fold needs a playful payoff so players want to drop in."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sorting yourself onto a cozy shelf or toward a mirror where another 'parcel' arrives is sharp cat-height Depot comedy, though live reflections risk 60 fps cost unless faked with a mirrored cat proxy."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loafing on a scale to trigger a paper collar or carrying handle nails literal Depot humor cheaply at cat height, though stationary payoffs risk feeling like a one-beat gag without movement carryover."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Aiming Robin's mirror to bounce light onto the ceiling or her nose is witty reverse-laser mischief on a cheap raycast, though framing floor, face, and ceiling together strains cat-height readability."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Standing in a wobbling dish rack for a towel-dry or crouching to vanish is cute household stealth, though the overlooked branch feels flat and procedural cloth over thin wires risks ugly clipping."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Floating behind a giant wind-up mouse's key to land on its head is a playful Under hook, though swinging past painted eyes lacks a clear payoff and the tabletop setting drifts from beneath-the-sofa."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Digging out a buried toy sailboat to ride its rising bow or tip it upright has cozy Under charm, though convincing procedural sand digging and buoyancy are costly at 60 fps and gently buried paws feels passive."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Swatting STOP or GO on a weighbridge for a tail-like barrier or tracking arrow is cheap to build, though both outcomes feel cosmetic and a barrier dropping behind you reads poorly at cat height."
+    }
+  ]
+}

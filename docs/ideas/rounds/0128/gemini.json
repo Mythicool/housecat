@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:22:46.809Z",
+  "digest": "4c63bb6debfbd1456626b69a11c31c8f31e42947095336a39725d4b6b4b74435",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting FRAGILE onto a spiral chute creates an irresistible slow-vs-zippy ride built from one cheap spline, though the machine's grand bow needs crisp silhouette staging and a fast return loop so players try both."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Delivering one slipper or hiding inside it delivers sharp floor-level comedy with Robin on a tiny prop budget, though signaling both verbs clearly and keeping the wiggle playful without looking like a kick is delicate."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Nudging an UPRIGHT label sideways turns a cheap cardboard packing rig into great physical slapstick, though the rising sleeve can block the cat-height camera and needs lively audio-motion cues to read as applause."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tipping giant spectacles over a button or loafing on the bridge nails Under's dreamlike scale with simple seesaw physics, though a trailing cat-height camera can hide the front-facing goggles gag and shallow lens refraction."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Holding or releasing an unspooling ribbon pairs a breezy procedural spline with tactile somersault and spool-moustache gags, though sideways camera roll can disorient or miss framing the moustache at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Dragging WELCOME onto the ramp lets cheap floor rollers honor or politely loop the cat in pure Depot fashion, though the dock circle risks feeling like a flat non-event unless wheel choreography sells the joke."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Choosing fan-blown bangs or swatting oscillation to plaster a note onto Robin's arm is witty desk mischief, though cat-height framing can miss the arm payoff while procedural wind-swept fur is subtle to read."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Loafing to be lifted by Robin like a smug dinner is hilarious, yet the plain napkin-pull branch feels lopsided and procedural cloth folding plus two-hand hammocking is pricey to animate cleanly at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Ballooning or draping a giant pillowcase offers cute tactile slapstick, yet both outcomes wrap the cat too similarly, risk blinding the cat-height camera with costly cloth simulation, and drop the constellation hook."
+    }
+  ]
+}

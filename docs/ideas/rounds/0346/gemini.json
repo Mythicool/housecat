@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:05:22.532Z",
+  "digest": "25a73edec60f33610d63458136f1ac077285517b9f0e957f6bc30c4838cab6fa",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Analog paw-damping turns a cheap spring oscillator and synth twang into endlessly replayable mischief with Robin, though framing both the floor spring and her sofa reaction at cat height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Flipping RAMP to STAGE delivers a deadpan spotlight gag that nails Depot logic with cheap platform-and-headlight tech, though the flat label needs bold icons to read cleanly at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Shifting weight along a giant low-G music box lid creates a tactile leverage toy with a funny ballerina payoff, though cat-height framing risks losing the ballerina or feeling disorienting as the lid tilts."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Getting yourself labeled UPRIGHT by loafing cleverly turns the cat into a Depot parcel using existing verbs, though signaling that the machine is reading the sticker on your back is hard without extra visual cues."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Using curl and stretch postures inside a flowerpot delivers an adorable self-tipping gag for Robin cheaply, though pot walls can occlude a cat-height camera and tipping feels one-shot unless Robin resets it."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting a giant magnet into hairpins to sculpt tufts or a fringe is a surreal visual gag, but steering orientation with swats feels finicky and a cat-height camera struggles to show the full hairdo."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Smudging your own barcode to trick a sorting arm into granting an oversized bay is witty Depot comedy, yet reading blurred stripes and comparing distant bay sizes fights a low cat-height viewpoint."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Directing Robin's brush with cheek rubs is cozy and cheap to build, but sliding it under the sofa ends the toy instead of rewarding a second try and risks accidental wrong-way pushes."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Timing a giant pillowcase between flat raft and inflated jellyfish is a dreamy hook, but procedural billowing cloth is expensive at 60 fps and enveloping the cat easily blinds a cat-height camera."
+    }
+  ]
+}

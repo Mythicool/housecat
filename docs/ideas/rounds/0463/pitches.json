@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Tissue Ghost",
+    "pitch": "You grab a tissue and pull it from the box, then choose whether to carry it away or sit beside the opening. Carry it away and another tissue pops up like a tiny ghost; sit still and Robin gently tucks it back."
+  },
+  {
+    "id": "H2",
+    "title": "A Place Beside the Door",
+    "pitch": "You rub against the umbrella stand, making its handles sway. Rub the nearest handle and Robin offers a fingertip to sniff; rub the far one and a closed umbrella slowly pivots toward you, as if requesting the same greeting."
+  },
+  {
+    "id": "H3",
+    "title": "The Waiting Washcloth",
+    "pitch": "You knead a folded washcloth on the sofa, choosing its middle or one dangling corner. Knead the middle and it stays a neat little bed; knead the corner and the cloth gradually unfolds over your paws like an unexpectedly generous blanket."
+  },
+  {
+    "id": "U1",
+    "title": "Sketches Adrift",
+    "pitch": "You swat a giant chalk drawing of a fish, choosing its tail or its nose. Touch the tail and chalk dust drifts forward in a fish-shaped cloud; touch the nose and the cloud floats backward, apparently startled by its own face."
+  },
+  {
+    "id": "U2",
+    "title": "Beads with Cold Feet",
+    "pitch": "You jump onto one rod of a giant abacus and shove a bead left or right. Push left and neighboring beads slowly bunch around you; push right and they drift apart, leaving you alone on a very conspicuous counting stage."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Whisk",
+    "pitch": "You grab a giant whisk wire and float inside its cage, choosing to pull inward or push outward. Pull and the wires gather around you like a clumsy bouquet; push and they slowly spring apart, displaying you as the bouquet's bewildered centerpiece."
+  },
+  {
+    "id": "D1",
+    "title": "Map Reading for Parcels",
+    "pitch": "You swat one of two loose label corners on a route map. The machine follows the exposed arrow: one sends your parcel platform through a tiny arch, while the other takes you around it, where the arch politely bows to empty space."
+  },
+  {
+    "id": "D2",
+    "title": "The Strip That Checks Twice",
+    "pitch": "You grab a trailing label backing strip and pull it toward either roller. One roller slowly gathers the strip into a tidy coil; the other feeds it back overhead, where it settles around your loaf like an absurdly long receipt."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Mirror",
+    "pitch": "You jump onto either side of a small inspection mirror marked with two parcel labels. Choose the left side and a machine tilts the mirror for a grand view of your face; choose the right and it presents your tail instead."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:17:07.345Z",
+  "digest": "453f86a04a74efe41fdb2752780ff6966a2253afa31f8c0113f5f86cd920d80d",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Tactile pull-to-tip versus push-to-slide mug physics creates an iconic, cheap cat-height gag, though tuning friction so both outcomes feel crisp without jitter is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Redirecting a literal tape dispenser onto the floor or yourself nails Depot slapstick at paw level, but aiming a label onto your own back and keeping the taped tail gentle are risky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Swatting a sticky roller into a fuzzy trophy or unspooling Robin's cuff thread is cheap, readable mischief, though procedural fur buildup can look muddy and thread-pulling must stay harmless."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing for a polite hovering hook versus triggering the light-load pad to hoist an empty pan is cheap, charming Depot comedy, but the stopped hook risks reading like a stalled animation."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Landing on a giant safety pin's clasp or bend for surreal mitten rides is distinctive and cheap to rotate, though framing huge scale and explaining why the bend spins the mitten at cat height is hard."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Approaching a literal face-forward gate from either side to make it greet an empty box is cheap and readable, but the deadpan punchline risks feeling mild without standout animation and sound."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Batting tinsel into a shiny cat mane or onto Robin's ankle is hilarious household mischief, yet procedural draping and wrapping onto moving bodies at 60 fps is clip-prone and costly to fake well."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Rolling a giant thimble to reveal or wear a spool's ribbon has sweet Under charm, but steering from inside an opaque cup creates severe cat-height occlusion and finicky wall-versus-bottom controls."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Tugging a giant comb tooth to startle an astonished glove is atmospheric, yet pulling away to passively drift among teeth feels underwhelming and the pull-to-splay causality reads murky at cat height."
+    }
+  ]
+}

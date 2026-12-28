@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Mirror Under the Sofa",
+    "pitch": "You crouch beside a little hand mirror and wait for Robin to pass. Swat its handle and a patch of sunlight jumps onto his slipper; leave it alone and the light stays still while he searches for the cat."
+  },
+  {
+    "id": "H2",
+    "title": "The Rack's Last Cup",
+    "pitch": "You wait beside the dish rack until Robin reaches for the last dry cup. Jump onto the counter and he spots you, offering it a second inspection; stay hidden and he carries it away with a dishcloth still inside."
+  },
+  {
+    "id": "H3",
+    "title": "The Hiccuping Footstool",
+    "pitch": "You hide behind a soft footstool and wait for Robin's sock to appear. Pounce and the stool rolls onto its side, revealing his missing slipper; stay put and Robin sits down, unknowingly wearing one slipper and one sock."
+  },
+  {
+    "id": "U1",
+    "title": "A Mouse Around the Moon",
+    "pitch": "You grab a giant wind-up mouse's key and drift with it around the mouse. Let go early and its enormous tail curls into a loop you can float through; hold on longer and the tail winds into a comically tight spiral."
+  },
+  {
+    "id": "U2",
+    "title": "The Sail Beneath the Sand",
+    "pitch": "You paw sand away from a buried toy sailboat's bow or stern. Free the bow and it drifts upward nose first, trailing a sandy beard; free the stern and it rises backward, its tiny flag drooping over the captain's empty seat."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Mitten's Thumb",
+    "pitch": "You jump into the thumb of a giant lost mitten and push against its tip. Push outward and the mitten slowly gives the empty sky a thumbs-up; curl up instead and its fingers fold around you like a sleepy hand."
+  },
+  {
+    "id": "D1",
+    "title": "A Parcel With Ears",
+    "pitch": "You loaf on a shipping scale beneath a parcel label reading FRAGILE, or step off before it settles. If you stay, a machine lowers a padded dome over you, leaving your ears poking out; otherwise, it gently cushions the empty platform."
+  },
+  {
+    "id": "D2",
+    "title": "The Bridge Counts Whiskers",
+    "pitch": "You cross the weighbridge under a label marked ONE AT A TIME, walking steadily or pausing halfway. Walk through and a barrier lifts for you; pause and it lifts behind you instead, politely holding the way open for your tail."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Dispenser's Double Take",
+    "pitch": "You swat the loose end of a label in a dispenser marked FACE UP, or grab it and roll onto your back. A swat sends a label onto your forehead; rolling makes the dispenser place one neatly on your belly."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:14:53.818Z",
+  "digest": "0ecf8cf7e936640fe488080553ef6ace3dd2e08f0cde7410c9aeb312ab284df8",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turns crouch and stretch poses into a cheap, cat-height Depot printer gag you will test twice, though it risks feeling like a one-off joke unless the printed silhouettes matter later."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tricking a literal Depot sorter with a mirror to greet two cats versus bowing to one is peak comedy, though staging a clear reflection at cat height cheaply at 60 fps is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Squeezing a giant accordion into stairs or pushing a mitten away pairs tactile Under platforming with procedural music, though framing both ends and the drifting mitten at cat height is risky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swirling packing peanuts around yourself or sending an empty cloud through an inspection hoop is charming Depot slapstick, but cheap 60 fps particle clouds risk obscuring the cat and gag."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pulling a giant lost monocle to magnify a speck into a waistcoated flea is an evocative Under toy, but letting it drift past feels like a passive reset rather than a rewarding second choice."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hanging from Robin's door handle is iconic household mischief with a neat timing choice, yet staging a readable keyhole peek from cat height without awkward camera cuts is a major risk."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Claw-hooking Robin's tea cozy to reveal or bury a painted tin cat is cheap and readable at cat height, though sliding a cover left or right over a static prop risks feeling too slight after one try."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Swatting a giant paper windmill for opposite spins has quirky Under flair, but the cause-and-effect behind the face turning away is muddled and a tiny hub face reads poorly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Loafing on either side of Robin's suitcase is a cute cat setup, but magically saluting shirts break believable household tone and tipping the lid down risks blocking the cat's view of the gag."
+    }
+  ]
+}

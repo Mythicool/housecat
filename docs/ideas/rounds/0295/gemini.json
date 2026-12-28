@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:13:15.996Z",
+  "digest": "3541c602eec0af72f88131c7471fe9a792c33503a4bd51453b895c7209008a9b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Miniature tablecloth slapstick pairs a sly spoon reveal with a hilarious napkin-ghost drape; the biggest risk is faking clean cloth draping at 60 fps while keeping the sliding spoon readable from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Squishing a giant floating hot-water bottle's belly for cork-pop propulsion versus its neck for a cushion bulge is tactile and readable, though recoil drift could knock the cat out of frame without a crisp reset."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tapping a snowy coat for a neat snow cap versus swatting it to blizzard Robin's boots is instant household comedy, with the main risk being reliable light-versus-hard swat distinction on existing cat controls."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Perching atop pallets for a shelf lift versus hiding inside a gap to get shipped ears-peeking fits Depot logic cleanly, though pallet slats risk hiding the cat unless camera framing and loop-back exits stay clear."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Walking forward to slick fur versus backing through an air curtain to puff giant cheeks that stump a scanner is a great gag, but backing up deliberately may fight existing cat movement that auto-faces travel."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Sunbeam loafing to flatten Robin's paper or hopping off early for a page boop is cozy and cheap to build, yet passive waiting can drag and the nose-flip timing is fragile once the cat leaps away."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Center versus edge landings on a bouncing giant stamp that either thread a ring or wear it as a belt has visual charm, but moving-trampoline aim and ring-threading physics risk feeling janky and unreadable at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Swatting a drifting compass needle to aim at your nose or turn a giant mitten's thumb back is whimsical, yet reading blunt versus sharp ends and why one tip spins a separate mitten feels physically arbitrary."
+    },
+    {
+      "id": "D3",
+      "score": 3,
+      "reason": "Pulling a parcel handle for a matching offer versus dropping it to leave your handle 'imaginary' relies on prose wordplay, risking an unreadable second outcome that simply looks like nothing happened."
+    }
+  ]
+}

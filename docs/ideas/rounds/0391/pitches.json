@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan's Paper Parade",
+    "pitch": "You swat the desk fan's switch, and its breeze slides Robin's loose notes across the desk until they form a paper ramp to the windowsill. Leave the fan off and the notes stay put, giving Robin an uninterrupted workspace."
+  },
+  {
+    "id": "H2",
+    "title": "A Face in the Frost",
+    "pitch": "You press your nose against the frosted window, clearing a tiny circle just as Robin looks through from outside; your enormous nose appears to fill the pane. Rub your cheek along it instead, and you leave Robin a sideways whisker portrait."
+  },
+  {
+    "id": "H3",
+    "title": "The Folding Chair's Second Job",
+    "pitch": "You jump onto a folded chair leaning against the wall, tipping its seat open into a low step up to Robin's workbench. Stay on the floor and the chair remains folded, leaving Robin to wonder who opened it later."
+  },
+  {
+    "id": "U1",
+    "title": "Two Lenses, One Sky",
+    "pitch": "You leap onto a giant pair of spectacles drifting above a cloud of lost keys. Land on one lens and the frames tilt into a ramp toward the keys; land on the bridge and both lenses bob like a startled owl."
+  },
+  {
+    "id": "U2",
+    "title": "The Pink Cliff",
+    "pitch": "You grab a corner of a giant rubber eraser and drift backward, rolling it onto its narrow edge to make a steep ramp to a floating pencil. Release it flat instead, and the pencil settles across it like a tiny seesaw."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Ladle's Moon",
+    "pitch": "You jump into the bowl of a giant ladle floating beside a mound of buttons. Curl up and your weight slowly tips its handle toward the mound, making a bridge; leap out and the bowl turns over like a bashful helmet."
+  },
+  {
+    "id": "D1",
+    "title": "Ramp With an Opinion",
+    "pitch": "You swat a ROLL label onto the van ramp, and the warehouse lowers it into a slide for your parcel-shaped self. Press a HOLD label onto it instead and the ramp stays raised, displaying you proudly like a shop-window mannequin."
+  },
+  {
+    "id": "D2",
+    "title": "The Reel's Long Reach",
+    "pitch": "You grab the loose label on a cord reel and pull it toward a scanner. A LONG label makes the reel unwind across a gap as a narrow walkway; a SHORT label makes it wind back, gently parking you beside the scanner."
+  },
+  {
+    "id": "D3",
+    "title": "The Waiting Cradle",
+    "pitch": "You swat either a WAIT or GO label onto a packing cradle before climbing in. WAIT makes the machine raise a striped gate around you; GO sends the cradle to the next bay. The gate stays raised until you return."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:46:24.113Z",
+  "digest": "29b01775513db876d095dbefbb5fdc7497f8864fa844dbbc08e1316a81078962",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Wearing a slipper as a giant nose is instantly funny, readable at cat height and cheap to attach. Risk: steering while 'blind' could feel clumsy unless the camera stays clear."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Tail-tucked loaf versus dangling tail is a natural cat pose with a collar-or-streamer payoff that reads at once. Risk: the rule linking posture to printing must be obvious, not arbitrary."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Scarf cape versus a tangled short step gives a tactile tug choice with a visible after-effect. Risk: cloth draping at 60 fps is costly, and short steps may feel like a penalty."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A paper tent versus a spread that leaves Robin peering over it is warm, believable comedy. Risk: folding-paper simulation and Robin's reaction animation make it the priciest prototype."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A button belt versus a rolling button is a playful dream image built on a clear jump choice. Risk: hitting the hole versus the rim needs generous targets, or it becomes a precision test."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Gliding through a thimble versus orbiting it as a furry moon is a lovely dream image. Risk: floating physics and the orbit path are hard to read and to tune cheaply."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A shelf that presents you versus one that hides you with your tail sticking out has good comic payoff. Risk: label orientation is an abstract input that players may not predict."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Face-framing snowflake holes are charming for a moment. Risk: both outcomes are subtle and passive, so the choice has little pull to try it a second time."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The label riding a tiny conveyor back to you is a neat Depot loop. Risk: an empty cubby is a flat payoff, and flatten versus peel is a weak, unclear contrast."
+    }
+  ]
+}

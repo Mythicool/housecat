@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:20:28.629Z",
+  "digest": "da96af8b623f8e4f4eb93961bdadae1cb36998f709773938e8ed1b425c11cec1",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Patience versus pouncing is a real cat temptation, and Robin finding you is a delightful payoff. Risk: Robin's sweep path and the forked trail must read clearly at floor height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Riding the box in for a grand arrival is very cat and easy to read. Risk: darting through is the weak option, and a door sensor does not use the Depot's label rule."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A giant tape that unwinds or tightens is distinctive, and the numbered bands frame the cat well. Risk: coil physics costs frame time, and tightening may read as trapping."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Ears poking through a gap in the sky is a charming reward for doing it wrong. Risk: precise piece placement may feel fiddly with existing cat actions."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Stamped labels driving the machine show the Depot rule cleanly and cheaply. Risk: standing versus reclining is a weak contrast, so players may not try twice."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin peering over the rim is a good payoff. Risk: the plug popping up by the toothbrush is not physically believable, and the tub rim sits above cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Stripes painted on waiting paws is a cute image that uses the label theme. Risk: the red beam invites laser chasing, and holding still is a hard action to signal."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The slow feather fall is cheap and calm to build. Risk: both swats give similar results, and players cannot predict which side does what."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A travelling lump under a blanket is a believable prank. Risk: the two push directions barely differ, and blanket deformation is costly for a small payoff."
+    }
+  ]
+}

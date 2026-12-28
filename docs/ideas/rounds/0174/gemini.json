@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:55:42.597Z",
+  "digest": "8c22df31771136df189ef07a84a0a19d613b01ddf2d55635e3c6d41d2b423420",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Tugging a springy whisk for solo or duet operatic cup wobbles is a cheap, replayable procedural-audio toy, though pull thresholds need tuning so solos aren't overshadowed by accidental duets."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Leaving wet paw trails or one glorious furry bottom stamp nails cat comedy with cheap floor decals, though tiles can quickly clutter without fast drying and a strong Robin reaction to sitting."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Tugging INFLATE or DEFLATE labels turns an air pillow into a tactile, cheap elevation toy right at cat height, though both heights risk feeling cosmetic unless the belt and scanner react distinctly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a cord onto FLOOR or CEILING labels pairs Depot rules with a hilarious dangling-cord gag and cheap rope math, though the plain floor route needs an equal sight gag to earn a second try."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Wiping frosted glass into a peephole or broad patch delivers an intimate, cheap-to-render Robin beat at eye level, though reliably separating stripe from patch during freeform paw swipes risks feeling finicky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pushing a cereal box to catch a rolling orange or spark a Robin chase is strong household slapstick, though orienting a hollow box to scoop moving fruit via push physics risks feeling fiddly and scripted."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Landing on a giant eraser's tip or flat end is cheap to build with clear cat-height sightlines, though the seesaw verb feels familiar and the slow somersault risks landing as a passive animation."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Making a giant clothespin grip a handkerchief sail or drop it over you is evocative imagery, though hinge-grip versus tip-release inverts clothespin intuition and billowing cloth risks hiding the cat."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Stamping AWAKE or ASLEEP for a sorting-arm wave or paper tuck is cozy Depot charm, though it plays like a two-button emote viewer with an underwhelming wave and fuzzy wiring from one stamp to two labels."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Spring by the Skirting Board",
+    "pitch": "You swat the spring doorstop toward the wall and it flicks a forgotten paper receipt into view. Swat it toward the room instead and the receipt stays put while Robin's loose shoelace bounces invitingly against the floor."
+  },
+  {
+    "id": "H2",
+    "title": "Pot on Patrol",
+    "pitch": "You push an empty flowerpot onto its side to roll through a narrow gap under a chair, arriving with your head poking from the far end. Leave it upright instead and jump inside; Robin finds a pair of ears growing there."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion Expedition",
+    "pitch": "You pull a floor cushion by its corner until it bridges the gap between the sofa and a low footstool. Cross it and Robin watches the cushion slowly squash beneath you; leave it flat and you can hide behind it instead."
+  },
+  {
+    "id": "U1",
+    "title": "The Lid That Keeps a Secret",
+    "pitch": "You jump onto the raised lid of a giant music box, tipping it down into a bridge to its velvet lining. Stay near the hinge instead and the lid remains upright, reflecting your tiny silhouette beside an enormous painted dancer."
+  },
+  {
+    "id": "U2",
+    "title": "A Horseshoe with Two Faces",
+    "pitch": "You swat a giant magnetic horseshoe toward its striped end and it pulls a floating spoon into a bridge. Swat the clearly marked dotted end instead and it catches a colander, whose holes frame your face as you drift past."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Map's Pocket",
+    "pitch": "You grab the curled corner of an enormous floating map and drift inside its paper pocket, where a drawn mountain looms over your ears. Push the corner outward instead and it unfolds into a broad landing beside a drawn lake."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Etiquette",
+    "pitch": "You jump onto the dock leveler beneath a RAMP label, and it tilts into a walkway to a waiting parcel stack. Pull down the FLAT label first and it stays level, presenting you to the loading bay like a very small delivery."
+  },
+  {
+    "id": "D2",
+    "title": "A Barcode's Day Off",
+    "pitch": "You swat a barcode roller across a box marked HOLD, and the nearby belt stops with your reflection centered in its shiny guard. Roll it across a MOVE label instead and the belt carries the box away, leaving you supervising empty floor."
+  },
+  {
+    "id": "D3",
+    "title": "The Remarkably Formal Flap",
+    "pitch": "You paw a RETURN label onto a cardboard box flap, and a packing arm folds it down into a short ramp. Put an OPEN label there instead and the arm lifts it high, giving your waiting ears a surprisingly grand entrance."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:05:13.148Z",
+  "digest": "c538044bdeb681c895cdd63fa9f8d9c31a073505d9204b6feecc917f2884a836",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing to redact a parcel label turns classic cat behavior into hilarious pat-versus-marshmallow comedy cheaply, though making SOFT occlusion readable at cat height is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A giant measuring tape converts simple end-presses into a bold procedural bridge or comical spiral lift, though camera framing and collision inside the tightening coil risk clipping or disorientation."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Tugging Robin's yarn offers authentic floor-level mischief with two charming payoffs in a lap ball or woolly bow tie, though faking crochet scrunch and yarn tension cheaply at 60 fps is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant zipper pairs tactile procedural audio with a fun walkway-versus-lint-beard split, though dragging a midair pull upward with grounded cat actions and keeping lint cheap at 60 fps are key risks."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Flipping a giant jigsaw piece to turn a painted fish into a fish-shaped hole is clever, cheap visual magic, though low cat-height foreshortening risks hiding the flat floor image beneath your paws."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Batting a tub plug for a shiny paw necklace or a paused tap is charming bathroom mischief, though clean chain-draping physics on a moving paw is pricey to prototype and Robin's tap sits above cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting a crumb into a dustpan or onto Robin's slipper is a cheap, cozy floor-level gag, though a tiny crumb reads poorly in motion at cat height and a single quick swat limits repeat play."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Making a parcel scanner tilt its head sideways gives The Depot cheap robotic charm, though leveling a tray by landing on its low end fights seesaw intuition and keeps label and scanner above cat view."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Meowing at a loading door to get nudged into a box fits cat instincts cheaply, though opening onto an empty bay leaves the OUT choice flat and overhead IN/OUT signs read poorly from cat height."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Packing Assistance",
+    "pitch": "You jump into Robin’s open suitcase just as she pauses to fold a shirt. Stay put and she drapes it over you like a tiny hotel blanket; hop out and she packs the shirt, leaving your tail print in the clothes."
+  },
+  {
+    "id": "H2",
+    "title": "Festive Tailor",
+    "pitch": "You grab one end of a tinsel garland while Robin pauses beside the sofa. Drag it under the cushions and she discovers a glittery path to your hiding place; release it and it springs back around her slipper like an extravagant cuff."
+  },
+  {
+    "id": "H3",
+    "title": "The Dish Towel Bridge",
+    "pitch": "You tug a dish towel hanging from a kitchen chair. Pull it onto the floor and Robin steps around your new cloth bridge; leave it hanging and hide beneath it, and she lifts the corner to find you peering out."
+  },
+  {
+    "id": "U1",
+    "title": "Between the Bellows",
+    "pitch": "You jump onto a giant accordion floating between two ledges. Land near its open bellows to squash them into a short bridge; land on the keys instead and they sink one by one, bouncing you gently back with a ridiculous wheeze."
+  },
+  {
+    "id": "U2",
+    "title": "The Pin's Polite Bow",
+    "pitch": "You swat the blunt clasp of an enormous open safety pin floating beside a spool. Push it shut to make a smooth loop you can drift through; push the rounded hinge instead and the pin bows away, depositing you atop the spool."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Glove's Handshake",
+    "pitch": "You grab a finger of a lost giant glove floating palm up. Tug it straight to form a narrow path to a nearby ledge; release it and the finger curls around you, lifting you into a slow, absurd handshake."
+  },
+  {
+    "id": "D1",
+    "title": "Express Whiskers",
+    "pitch": "You swat a sorting paddle bearing an EXPRESS label while the night shift conveyor crawls past. Turn the label toward the belt and it briskly delivers you to a padded bin; leave it facing away and the belt politely escorts you past it."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Long Address",
+    "pitch": "You grab the loose end of tape beneath a dispenser labeled ADDRESS EXTENSION. Pull it across the belt and a scanner follows the shiny strip all the way to your paws; let it snap back and the scanner searches the dispenser instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Welcome Mat Protocol",
+    "pitch": "You jump onto a warehouse doormat labeled DELIVER INSIDE. A nearby door opens and a conveyor carries you through to a tiny break room; loaf beside the mat instead and the door stays shut while a machine slides you a welcome leaflet."
+  }
+]

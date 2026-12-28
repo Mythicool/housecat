@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:48:38.266Z",
+  "digest": "5be71993d9f4715fc51ebf3ec8f8b34412e10a654ec56a4576ae9f4e231e45ba",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting FRAGILE or BOUNCY nails Depot's core rule with two distinct, cheap-to-prototype rides, though it risks feeling like a short one-off unless labels read clearly as icons."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pawing frost to trigger either Robin's giant peephole eye or a goofy face is an instant cat-height delight, but procedural human faces risk looking uncanny and frost must reset to try both sizes."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swatting eraser crumbs into fur constellations or orbiting moons is a dreamy, cheap particle toy, though tiny procedural crumbs risk looking messy on gray fur and passive waiting needs brisk pacing."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Using a giant whisk loop as a tension slingshot for a slow somersault versus a dignified upright drift is tactile and funny, but thin overlapping wires risk frustrating snagging and camera clutter."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Riding Robin's sliding bath mat as a furry captain or bailing mid-pull fits household mischief cheaply, though Robin's puzzled flourish risks playing above cat height during a brief pull window."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Steering a giant floating mitten into a grand point or thumbs-up has great surreal charm, but crawling inside hides the cat, breaks cat-height framing, and clashes with a mitten's lack of fingers."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Getting gift-wrapped in a giant bow or slipping out to leave an empty blanket fits Depot's literal humor, but procedural ribbon wrapping risks awkward clipping and repeats the stay-or-bail loop."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Reeling backward under a RETURN label or letting your empty blanket rewind alone fits Depot cheaply, but it feels more like a utility reset than a replayable toy and overlaps stronger pull gags."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Poking paws from a pillowcase for Robin's puppet play is cute household mischief, but crawling inside causes camera occlusion, tricky cloth deformation, and an unreadable warm-fabric opt-out branch."
+    }
+  ]
+}

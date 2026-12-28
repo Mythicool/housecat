@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:47:41.326Z",
+  "digest": "35ee0abb7339c0a3c9dfeb76cb13dc745923c756ceb61d932376186f8bde9d0b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Waiting in the slipper makes a clear timing choice, and Robin's hop is a funny reward. Risk: an early meow can feel like failure unless being spotted gets its own charming reaction."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Being filed into a cubby like a letter is a delightful use of label logic, and it fits the Depot well. Risk: a 'flattened' label is hard to read at cat height, and the camera can get stuck inside the cubby."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Two straps give two clear gags with a believable household setup. Risk: a procedural umbrella that opens and slides costs animation time, and Robin's jump must read clearly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Riding off on the jack versus being left on the floor is a fun and visible split. Risk: meowing next to a label as the trigger feels arbitrary unless the label reacts to sound."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Beads that bunch into a staircase give a traversal reward, and a bead that follows you is charming. Risk: the scale and the wire direction of a giant abacus may not read from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A tumbling snow globe is a lovely dream image. Risk: the link between a high or low landing and the snow result is unclear, and many snow particles strain the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Covering a word to change what a machine does is a perfect Depot verb. Risk: small text is hard to read at cat height, and the crooked-hat outcome is a muddled reward."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A rolling pin that coats itself in flour is a cute image. Risk: a stripe 'under Robin's nose' does not make spatial sense from the counter, so the cause and effect is confusing."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A brush that becomes a wobbly forest has a dreamy appeal. Risk: the two outcomes feel alike and weak, and pulling a bristle is not a clear cat action."
+    }
+  ]
+}

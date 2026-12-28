@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:05:54.411Z",
+  "digest": "b9ac32056c0bb3ce62a8be30af14d2dd45b109788c7588ccb2f2e5d1dd6bdf14",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a tiny lever with two clear results, a clink or a spoon hovering at the cat's face. Risk: the spoon is small, so the balance physics and camera framing must make it read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: the label logic is clear and funny, with a canopy over your lump or over bare concrete. Risk: the hidden cat under paper can hide the payoff, so the lump must stay readable."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a cross-eyed fly on the nose is a delightful reward for patience, and the paw print marks impatience. Risk: a familiar cat trope, and a small fly is hard to read and to time well."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: one label decides between a ride on the lift and a seesaw tilt, which fits the Depot's label rule. Risk: why FRAGILE causes a lift is unclear, and stack physics with a moving cat cost tuning time."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: Robin reads intent into a cat that only blinked at a dripping coat, which makes believable comedy. Risk: the wait branch is passive, and one drop is easy to miss at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a loafing cat orbits with dignity on an eraser, and a paw tap cuts a clean gap in the spiral. Risk: the gap has no clear purpose, so the choice can feel like decoration instead of a decision."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: riding a turning compass needle is a strong dream image. Risk: the choice is only release timing, and the result is navigation, not surprise, so a second try adds little."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a sorter that combs your whiskers is a charming small gag. Risk: whisker direction is too small to read, and why the label end flips the brush direction is unclear."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: an upside-down shadow beside a rainbow is a pretty dream image. Risk: dynamic light and shadow cost much of a 60 fps budget, and the cause and effect is confusing."
+    }
+  ]
+}

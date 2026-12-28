@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:38:09.866Z",
+  "digest": "b9d3b31401d1112fdae1fb38cba8bae4e1983bbc107b67599a9f0b46c523b525",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: one swat sends Robin crawling or makes a cold bowl surprise, and both are funny. Risk: the slide physics must be predictable, or the bowl shot feels like luck."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the label makes the cat a parcel, which fits the Depot rule well. Risk: both results bring cat and shelf together, so the choice can feel the same."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: riding a swinging door into Robin's view is believable and easy to read from cat height. Risk: the hop-off result is weak, so few players will try it twice."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a box that closes around the cat with the ears out is a strong image. Risk: a light beam is not a label, and aiming it may need a new cat action."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: being carried like laundry is a warm, low-effort result. Risk: the sock landing on Robin's head is a forced gag, and the carry animation costs time."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a cat-shaped mound of peanuts is a clear, charming trace. Risk: the player must leave before the machine starts, and many peanuts can strain 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: turning slowly as an extra windmill blade is a gentle dream image. Risk: letting go only gives a small wobble, so the choice has little effect."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: giant dominoes that tip under the cat suit the Under. Risk: landing in the middle gives almost no result, and the two outcomes are hard to read apart."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Hook: a giant yo-yo that rolls under the cat is a novel toy. Risk: winding string is costly to build and hard to read, so rim and center feel random."
+    }
+  ]
+}

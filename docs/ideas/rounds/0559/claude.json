@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:18:37.174Z",
+  "digest": "9b91c594562e4ff3ce7c1be8e7093c747f5c78a38688799ccbc5f824d552fd97",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Loafing in a suitcase is pure cat, and the furry lump Robin packs around is a great payoff. Risk: the closing lid can read as trapping, and Robin's packing animation is costly."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The machine treats the cat as a parcel, which shows the label rule perfectly and makes a cozy payoff. Risk: the arm draping the cat must feel gentle, and the timing must read clearly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Scattered light dots versus an audience under your belly is dreamy and fits the Under. Risk: the light shaft costs frame budget, and the gathered dots are hard to see from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "This is a cheap, readable swat with a clear sound and Robin peeking in. Risk: the baton outcome is a small payoff, so players may not try the second choice."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The breathing bellows give a strong procedural sound hook. Risk: both ends move the same feather, so the two outcomes feel too alike to try twice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Dragging tinsel into an accidental parade is charming. Risk: rope physics strains 60 fps, and showing a cat with tinsel models unsafe behavior."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a spinning giant pin feels novel in low gravity. Risk: a sharp point near the cat clashes with the no-harm tone, and the spin is hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The parcel with a fluttering tape tail is cute. Risk: it is unclear why tape makes HOLD work, and tape physics adds cost."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Redirecting your own crate is a fun twist. Risk: the cat-in-crate setup and the left/right cause and effect are confusing, and the labels add little."
+    }
+  ]
+}

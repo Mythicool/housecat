@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:25:45.898Z",
+  "digest": "7f945c3facebea3c65a11f62d7418ffcb68815950b778b7a36e55f2a8ce8219d",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Loafing versus jumping turns a giant accordion into a hilarious, musical airflow toy with two great hat payoffs, though tuning the push-pull physics so the hat lands cleanly without feeling scripted is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sitting on a literal printer sensor scales playfully from a tiny paper scarf to an endless floor receipt, though capping ribbon physics at 60 fps and keeping the overhead sign readable at cat height are the main risks."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting a sink stopper flat for a Robin suction prank or flipping it into a skittering basin toy is cheap and tactile, though differentiating flip-versus-swat inputs and stopper orientation in procedural art is risky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Getting packed around like a souvenir or trailing a stolen shirt out of Robin's suitcase is peak domestic comedy, though procedural cloth dragging and adaptive packing animations risk looking stiff at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Using a giant spoon as a gentle saucer slide or launching it into a wearable silver helmet is a cheap, charming physics gag, though the flip arc may feel finicky and the bowl risks occluding the cat-height camera."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant paper windmill or swatting it to unleash a receipt blizzard offers lovely dreamlike spectacle, though a dense paper blizzard strains 60 fps and the departing windmill risks splitting camera focus."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Timing a doorway ambush to make Robin greet an empty room fits cat mischief well, though door handles sit far above cat height, the solid door hides Robin's reaction, and the nose-bump feels like a timing fail."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Exploiting a literal box-filling chute for an early escape or an ear-deep peanut ride is cute, though crouching inside a walled box hides the exterior label at cat height and a peanut avalanche threatens 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Swatting a box label to hijack a sorting paddle fits The Depot cleanly, though waiting beside the paddle contradicts riding the box and empty boxes or 'confused cushions' are weak, hard-to-read procedural payoffs."
+    }
+  ]
+}

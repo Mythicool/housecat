@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pastry Patrol",
+    "pitch": "You swat a rolling pin across the kitchen counter, nudging a loose tea towel over Robin's mixing bowl like a tiny roof. Swat from the other side and the towel slides onto Robin's head instead; both routes leave the pin ready to chase."
+  },
+  {
+    "id": "H2",
+    "title": "The Tailor's Apprentice",
+    "pitch": "You grab the loose end of Robin's tape measure and drag it across a rug until it clicks. Let go and it zips back, flipping a fabric scrap onto Robin's knee; carry it around the chair first and the scrap lands on the cat."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock's Public Debut",
+    "pitch": "You hook a sock from a folding laundry pile and drop it beside Robin's foot. Robin picks it up and discovers its mate tucked inside; drop it into the empty laundry basket instead, and Robin fishes out the whole basket with you watching."
+  },
+  {
+    "id": "U1",
+    "title": "A Village Below the Glass",
+    "pitch": "You jump onto the rim of an enormous snow globe lying on its side, rolling it slowly through the air. The little houses inside turn upside down; jump off early and they settle sideways, with a miniature tree poking from the snow."
+  },
+  {
+    "id": "U2",
+    "title": "The Pocket of Daylight",
+    "pitch": "You swat the switch on a giant flat flashlight while drifting beside its lens. Its beam reveals enormous floating lint shaped like a parade; switch it off again and the lint disappears, leaving only your silhouette reflected in the glass."
+  },
+  {
+    "id": "U3",
+    "title": "A Spoonful of Somewhere",
+    "pitch": "You land in the bowl of an enormous spoon drifting past a floating sugar cube. Stay curled inside and the spoon tips, giving the cube a gentle bump; jump onto the handle and the bowl rises, neatly scooping the cube instead."
+  },
+  {
+    "id": "D1",
+    "title": "Forklift Etiquette",
+    "pitch": "You jump onto a pallet jack labeled FLOOR DELIVERY, and it lowers its forks until your paws touch the ground. Climb onto its handle instead and the jack raises the empty forks, presenting them to you like a very proud waiter."
+  },
+  {
+    "id": "D2",
+    "title": "A Refund in Fur",
+    "pitch": "You loaf on the returns counter beneath a label reading ORIGINAL PACKAGING, and a machine slides an empty box over you. Sit beside the label instead and it offers the box open end first, waiting politely while you decide whether to enter."
+  },
+  {
+    "id": "D3",
+    "title": "The Conveyor's Applause",
+    "pitch": "You swat a LIFT HERE label onto a padded conveyor flap, and the machine raises the flap beneath you like a curtain. Put the label on the neighboring flap instead and that one rises, revealing an empty belt that keeps carrying your shadow."
+  }
+]

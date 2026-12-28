@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Inch-Wide Parade",
+    "pitch": "You pin the end of Robin's tape measure and let him pull, making the yellow strip march across the floor beneath your paw. Release it early and it zips home; hold until he kneels and he crawls toward you instead."
+  },
+  {
+    "id": "H2",
+    "title": "Basket of Unfinished Business",
+    "pitch": "You jump into Robin's laundry basket while he folds beside it. Settle on the clean shirts and he stacks socks around you; jump out onto the socks instead and he puts the shirts in, leaving you wearing one."
+  },
+  {
+    "id": "H3",
+    "title": "The Cold Coaster",
+    "pitch": "You swat a cork coaster across the coffee table while Robin reaches for his mug. Leave it near his hand and he carefully follows it with the mug; knock it onto the rug and he uses a folded receipt instead."
+  },
+  {
+    "id": "U1",
+    "title": "Beam with a Bend",
+    "pitch": "You land on a giant flashlight lying flat among floating dust. Push its switch toward the wall and the beam reveals your enormous, wobbly silhouette; push it toward a drifting spoon and your reflection shines back, absurdly tiny."
+  },
+  {
+    "id": "U2",
+    "title": "A Blink to Borrow",
+    "pitch": "You swat the lever of an enormous old camera shutter while a feather drifts past its opening. Close it before the feather arrives and the blades frame your face; close it afterward and they pinch the feather into a ridiculous moustache."
+  },
+  {
+    "id": "U3",
+    "title": "The Thimble's Choice",
+    "pitch": "You jump onto the rim of a giant drifting thimble beside a loose button. Land on the button's side and the thimble scoops it up like a hat; land opposite and the button floats inside, rattling around your paws."
+  },
+  {
+    "id": "D1",
+    "title": "Counter Offer",
+    "pitch": "You hop onto the returns counter and press one of two oversized stamps with your paw. APPROVED makes a nearby belt carry you proudly past the clerk's empty chair; REJECTED sends you backward, where a cushion pops out to receive you."
+  },
+  {
+    "id": "D2",
+    "title": "This Way Up, Apparently",
+    "pitch": "You climb onto a parked hand truck beneath two hanging parcel labels. Swat UPRIGHT and the truck tips you gently upright beside a waiting box; swat FLAT and it lowers you beside the same box, presenting your belly for inspection."
+  },
+  {
+    "id": "D3",
+    "title": "The Official Cat Flap",
+    "pitch": "You squeeze through a cardboard sizing frame beside a label printer. Go through headfirst and it prints FACE UP, making the nearby platform tilt you toward a camera; back through instead and it prints REAR VIEW, giving your tail the portrait."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:36:28.677Z",
+  "digest": "e2868c9a52d731b7bd2b77152b944d37cd64235a2287ed284b8ea80592805592",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Riding Robin's slipper is a warm, believable payoff that is clear at cat height; the risk is animating Robin's shuffle and the cat's scale in the slipper cheaply."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The GENTLE chute's mock inspection pauses are funny enough to try both labels; the risk is a long ride with no input, and meowing plus swatting may be one step too many."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Nest versus tiny landlord is cozy and cheap to build from stacked cloth shapes; the risk is that slow towel growth reads as weak next to the shirt slide."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A truck that obeys KEEP UPRIGHT by copying the cat's pose fits the Depot rule and is very cheap; the risk is that two poses feel like a single gag."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Visible ribbon routes that end as a sash or a lopsided present give clear choices; the risk is ribbon simulation cost and messy reading at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin's accusing look at the plant is a good gag; the risk is that the result lives in Robin's gaze, which is subtle and hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The ordinary sky behind a giant shutter is a striking dream image; the risk is that the shutter blades and the upside-down float read as abstract, not as a choice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A tape that proudly measures one paw is charming and cheap; the risk is a small, static result with little reason to come back."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A mitten waving at nobody has a lonely charm; the risk is that slow rotation in empty space makes both results hard to tell apart and gives weak feedback."
+    }
+  ]
+}

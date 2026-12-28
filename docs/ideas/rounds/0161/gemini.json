@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:30:29.308Z",
+  "digest": "ce861b65a7d7635393e79bbe630012637999010cd5456f0e86ecca962c9c788e",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Floor-level tape-grabbing yields two hilarious, cheap-to-build payoffs—measuring your loaf or empty carpet—though the empty-carpet gag risks missing unless Robin's low-angle cues read clearly."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Fooling a literal scanner with your own dangling tail makes a distinctive, ultra-cheap Depot gag, though tucking the tail must map cleanly to an existing sit or loaf action to feel discoverable."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting paper into a sensor for a timed RETURN TO SENDER loop or HOLD flip nails Depot's label logic cheaply, though stamp text risks being unreadable at cat height without bold icons and sound."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Meowing under a floating teacup to wobble its saucer or end up wearing it as a hat is clever, cheap slapstick, though hiding inside the cup risks blocking your cat-height view of the saucer."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pinning Robin's newspaper to become a peeking cat sandwich or earn a neat bow is classic household comedy, though procedural paper folding risks clipping and camera occlusion around the cat."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Triggering a PLAY tassel to rock yourself or an empty parcel is a cozy binary toy, though a toy-dispensing cradle feels contrived in a parcel hall and risks an awkward grab-to-cradle transition."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Turning a window fly swat into a mirrored dance with Robin—or making Robin the target—is a funny reversal, though framing a window fly alongside an across-the-room human breaks cat-height readability."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pushing off a giant floating cork raft to tip it or watch it drift away is cheap rigid-body physics, though the empty-drift branch risks reading as a dull miss rather than a funny payoff."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Riding a rolling prism for rainbow fur effects fits The Under's dreamy mood, though both choices are thin visual tweaks and a rainbow whisker on your face is hard to read from a rear cat-height view."
+    }
+  ]
+}

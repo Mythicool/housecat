@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:56:36.454Z",
+  "digest": "c9ca609474654e3485a41f91b6ec90d5adfa5a284564661201b3a29e4f399811",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Rubbing a label onto your fur for giant whisker shadow-play or shaking it onto a decoy box is systemic, hilarious, and cheap, though aiming the shake-off and framing the wall shadow at cat height need tight tuning."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Baiting Robin down to cat height to yank the unplugged cord back—or sitting proudly by it—nails feline comedy cheaply, but Robin's crouch-and-reach timing window must be generous so the prank never feels finicky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pinning a tugged receipt into a curling paper hat or releasing it to stream behind Robin is tactile cat-height slapstick, though procedural paper physics can easily clip or fail to curl cleanly into a readable hat."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Labeling yourself OUT to fool an automatic door is a crisp, cheap Depot gag, but keeping the peeled-off closed-door branch readable at cat height risks feeling flat unless a low window clearly shows the passing trolleys."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a giant spinning dream-top or detaching mid-turn to drift with its painted stripes gives kinetic, cheap toy play, though hanging on risks feeling passive and rotating motion can disorient a low camera."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Leading Robin's slipper to a crumb trail or eating the evidence to groom innocently is cheeky mischief, yet tiny crumbs and Robin searching overhead are hard to read at cat height after a thin lead-up."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tumbling inside a giant lost thimble with peeking ears or bailing out to watch an empty helmet drift is cute dream imagery, but staying inside an opaque rolling cylinder causes severe camera occlusion at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Completing a face with your shadow or covering it to leave huge surprised eyes is a charming surreal gag, yet standing atop a giant piece hides the tiny face below from cat height and makes shadow alignment brittle."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Dropping HOLD or MOVE labels onto a roller cleanly teaches Depot logic at negligible cost, but the stop-or-stack binary plays like a dry tutorial switch with little feline mischief worth trying twice."
+    }
+  ]
+}

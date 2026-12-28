@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Roller Leaves a Trail",
+    "pitch": "You swat a lint roller across the kitchen floor, choosing whether to send it through a patch of loose fur or around it. Through the fur, it arrives wearing a gray wig; around it, Robin picks up an innocent-looking roller."
+  },
+  {
+    "id": "H2",
+    "title": "A Very Small Visitor",
+    "pitch": "You paw Robin’s little hand mirror flat or leave it propped against a cushion. Flat, your reflection appears beneath your paws and follows every baffled step; propped up, the visitor sits opposite you and copies your most dignified stare."
+  },
+  {
+    "id": "H3",
+    "title": "The Lid That Greets You",
+    "pitch": "You jump onto either end of a plastic storage box lid resting across two cushions. One end tips a pile of soft socks onto the floor; the other flips the empty lid upright, presenting you to Robin like a framed portrait."
+  },
+  {
+    "id": "U1",
+    "title": "Thimble Weather",
+    "pitch": "You leap into a giant thimble and push off from its rim, choosing an open side or a dented one. It drifts across the room spinning; from the open side you peek out, while the dented side leaves your paws waving skyward."
+  },
+  {
+    "id": "U2",
+    "title": "Mouse With a Different Plan",
+    "pitch": "You swat a giant wind-up mouse toward either of two floating books. It bumps the first book and slowly paddles backward with its feet in the air; against the second, its key catches a page and turns it around you."
+  },
+  {
+    "id": "U3",
+    "title": "The Colander Constellation",
+    "pitch": "You jump onto a giant floating colander, landing inside or on its rim. Inside, your weight turns it into a slow-spinning bowl with your ears poking above the edge; on the rim, it tilts and scatters trapped beads like tiny orbiting moons."
+  },
+  {
+    "id": "D1",
+    "title": "Gate Crasher",
+    "pitch": "You push through a swing gate beneath either a FORWARD or RETURN label. The warehouse follows the label: FORWARD sends your box trundling past a worker’s empty chair, while RETURN brings it back with the chair’s abandoned paper hat perched on top."
+  },
+  {
+    "id": "D2",
+    "title": "A Parcel of Great Importance",
+    "pitch": "You jump onto a shipping scale alone or carrying a light packing pillow. Alone, the scale prints a SMALL label and a machine offers you a tiny box; with the pillow, it prints LARGE and delivers a box with room for both."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Window",
+    "pitch": "You paw a clear label sleeve onto either side of your box before the scanner passes. One side reads UPRIGHT and the conveyor keeps you seated; the other reads SIDEWAYS and a gentle tilting platform leaves you peering out through the handle."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:44:31.771Z",
+  "digest": "310f43319727b3b2311eced583348c522db3437b73eb49cb9a15270d364f0037",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin learns to leave a dangling end, so one tug changes a lasting routine and invites a second try; risk: cheap but convincing cloth for the scarf loop at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Sitting on the open paper while Robin reads over you is instantly funny and readable; risk: both choices end in similar slapstick, and the floppy pages need careful procedural animation."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Riding a cart that obeys labels, then later stops when your tail flicks, gives a strong learned-machine payoff; risk: the circle path and the tail-flick trigger may feel random or need a new input."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A meow that turns the shelf arm into an eager helper is cheap and charming; risk: 'offers every box' can clutter the floor and blur which choice caused what."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tilting a cork raft by where you stand is clear physical cause and effect with a nice captain image; risk: balance states are hard to read at cat height over a featureless mist."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A nodding duck under the tap is a small, cheap, believable joke; risk: the drain outcome pays off only when Robin finds it later, so the choice has weak immediate feedback."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Rolling a giant teacup from inside its handle is a dreamlike, distinctive image; risk: the spinning camera at cat height can disorient players and hide the flower-audience payoff."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A polite locker with a welcome mat is a cute touch and trivial to build; risk: OPEN versus CLOSE is a plain toggle with no surprise, so few players will try it twice."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A slowly turning giant snowflake looks lovely; risk: which arm lands on the mitten is abstract, hard to read, and gives the cat no meaningful reason to care."
+    }
+  ]
+}

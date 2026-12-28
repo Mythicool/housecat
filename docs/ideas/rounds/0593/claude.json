@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:22:47.255Z",
+  "digest": "fe24b5742e3089b007af4a07ae68bebdde688887727cf80d42fc6c1b4cbfbd1b",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing to reveal or hide the tie, then watching Robin search past you, is real cat mischief worth replaying; risk: the hidden option needs a clear, readable search scene or it feels like nothing happened."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A timing-based second swat that leaves the cat wearing the list is a great sight gag; risk: the swat window and paper flutter may read as random unless the doorstop wobble is clearly telegraphed."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Label-driven machines giving a fan or a pointless indoor umbrella show the Depot's literal logic with a good joke; risk: both outcomes are static poses, so the machines' motion must carry the payoff."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Cloud puffs versus a cauliflower cloud is a fresh dream image that particles can do cheaply; risk: 'float' may not be an existing cat action, and dense puffs could strain the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A hidden pencil smile or a squeaking chair is a charming secret; risk: the payoff comes late when Robin sits, and a 'laughing' chair stretches believable household mischief."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A stool tucked under you or a second stool for a tiny guest is sweet and readable; risk: the STACK outcome's joke is subtle and may not land at cat height without a stronger reaction."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Tilting a giant music box lid to peek into rooms fits The Under well, and the chef chase adds humor; risk: painted reveals are mostly static pictures, so the choice feels like flipping a postcard."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cart that greets or politely retreats gives the Depot machines personality; risk: the two outcomes are close mirror images, so the second try adds little surprise."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Rolling a giant top to show a sun or moon is pretty and cheap; risk: it is a pure visual swap with no character reaction, so players have little reason to try it twice."
+    }
+  ]
+}

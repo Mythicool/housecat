@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Dish Rack Drawbridge",
+    "pitch": "You jump onto the empty dish rack and press its hinged draining board down, making a bridge to the counter. Take the bridge and Robin finds your muddy pawprints beside the clean mugs; jump away instead and the board snaps upright, hiding you behind it."
+  },
+  {
+    "id": "H2",
+    "title": "The Board That Betrays You",
+    "pitch": "You creep across the squeaky floorboard toward Robin’s dangling shoelace. Step on its center and it chirps, making Robin lift the lace just out of reach; skirt the edge and you grab it silently, leaving Robin hopping after one mysteriously untied shoe."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion Napkin",
+    "pitch": "You swat the folded cloth napkin on Robin’s low coffee table. Push one end and its accordion folds open into a tiny tunnel for your paw; tug the other and it unfolds across the table, leaving Robin’s biscuit perched on a suddenly enormous bib."
+  },
+  {
+    "id": "U1",
+    "title": "Sailboat in the Duvet Dunes",
+    "pitch": "You dig at a toy sailboat buried in a giant duvet, then grab its sail and float backward. Pull it free to ride its hollow hull across a gap; leave the bow buried and its raised stern becomes a ramp, with the sail drooping over you like a ridiculous hat."
+  },
+  {
+    "id": "U2",
+    "title": "The Spyglass Stretch",
+    "pitch": "You grab the rim of a giant telescoping spyglass and drift backward, extending it across a gap. Crawl through to emerge wearing its loose lens cap as a collar; shove the tube closed instead and it rolls you gently toward a nearby shelf."
+  },
+  {
+    "id": "U3",
+    "title": "The Two-Faced Passport",
+    "pitch": "You stand on a giant open passport whose left page shows a sun and right page a moon. Jump onto either marked corner to flip it over a gap; the sun lands you beside a glowing lamp, while the moon deposits you inside a sleeping slipper."
+  },
+  {
+    "id": "D1",
+    "title": "Heavy on the Whiskers",
+    "pitch": "You loaf on the weighbridge marked for heavy parcels, and its label printer spits out a gigantic HEAVY sticker that folds over your back. Jump off before it prints and the bridge sends you along the light-parcel rollers, where a tiny sticker lands on your nose."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow With a Mind to Wander",
+    "pitch": "You swat a loose direction arrow on a parcel, turning it toward either of two conveyor lanes. Point it left and the belt delivers you to a row of empty hats; point it right and you arrive beneath a shower of harmless packing peanuts."
+  },
+  {
+    "id": "D3",
+    "title": "The Night Shift's New Handle",
+    "pitch": "You grab a dangling adhesive label marked CARRY BY HANDLE and stick it to either end of an empty carton. Jump inside and the overhead gripper lifts that end, sliding you toward the opposite opening; switch ends to slide the other way and surprise a dozing scanner."
+  }
+]

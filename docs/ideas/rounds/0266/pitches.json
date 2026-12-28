@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle's False Promise",
+    "pitch": "You jump and hang from the bedroom door handle, making the unlatched door swing open and reveal Robin folding laundry. Jump off before it turns and the door stays shut, leaving Robin's sock dangling through the gap beneath it."
+  },
+  {
+    "id": "H2",
+    "title": "A Case for Staying",
+    "pitch": "You climb into Robin's open suitcase and loaf on one side, tipping it until a row of folded shirts slides toward you. Curl up in the middle instead and the case stays level, with your ears poking above its rim."
+  },
+  {
+    "id": "H3",
+    "title": "The Salad Spinner Audience",
+    "pitch": "You swat the handle of a salad spinner left on the kitchen floor, sending its clear basket turning with a lettuce leaf plastered against the wall. Tap the basket instead and the leaf stays put while the whole spinner skids away."
+  },
+  {
+    "id": "U1",
+    "title": "Windmill Taxi",
+    "pitch": "You leap onto a giant paper windmill blade and ride its slow turn above a cluster of floating pebbles. Jump onto the opposite blade instead and it carries you downward, where your whiskers brush the pebbles into a crooked parade."
+  },
+  {
+    "id": "U2",
+    "title": "Bellows for a Wanderer",
+    "pitch": "You land on one end of a giant accordion drifting in the air, squeezing its bellows until a lost paper hat puffs out. Land on the other end and the bellows open instead, drawing the hat inside until only its tip shows."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Zester",
+    "pitch": "You grab the handle of a giant lost citrus zester and drift beneath it like a tiny pendulum. Let go at the top of your swing and you float onto its broad face; let go at the bottom and you bob through its handle."
+  },
+  {
+    "id": "D1",
+    "title": "Peanut Patrol",
+    "pitch": "You swat a packing peanut onto a belt marked FILL GAPS, and a machine puffs more peanuts into an empty carton until they spill over its edges. Jump into the carton first and the machine neatly fills only the space around your loaf."
+  },
+  {
+    "id": "D2",
+    "title": "A Paddle for Each End",
+    "pitch": "You bat a sorting paddle beside a belt marked SORT BY LENGTH. Hit its short end and the machine sends your parcel to a snug cubby, leaving your tail outside; hit its long end and it lands in a comically oversized bay."
+  },
+  {
+    "id": "D3",
+    "title": "The Receipt Roll Procession",
+    "pitch": "You grab the end of a receipt roll beneath a machine labeled ENCLOSE SLIP and walk away, unspooling a paper trail. The machine folds it into your waiting carton; release it early and the machine tucks in one tiny, crisp square."
+  }
+]

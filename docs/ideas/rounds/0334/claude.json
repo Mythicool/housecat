@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:35:57.370Z",
+  "digest": "80693f9d96ad9910dd154aa97c6ff34ad5508ab2184f805f7670bfc07c15bf53",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A FRAGILE label gives a tissue mountain on the box or one tissue square on the cat, a joke worth retrying. Risk: aiming a swatted label at two close targets may feel fiddly."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Choosing a label to get a blanket tuck or a proud display shows the Depot rule clearly and warmly. Risk: glowing text labels need icons so players can read them at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A newspaper paper hat or a crinkly lap bridge is believable mischief with a clear soft or hard swat contrast. Risk: Robin's lap sits above cat height and paper folding is costly to animate."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A seesaw bookmark shows weight through paws and ends with a marble rolling into them, which is cheap and readable. Risk: it is one sequence, not a real choice, and the seesaw idea is familiar."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Being folded into a paper snowflake with a tail window is a strong dream image, and the spin is a calm second result. Risk: folding paper and star shadows could strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A scarf hood is cute and a dropped scarf on Robin's foot is believable. Risk: the surprise gift is unclear, and pulling cloth needs a cloth simulation that costs too much."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A tail sticking out of a shut locker and a startled robot are good gags that fit the label rule. Risk: shutting a cat in a locker can read as trapping, and the robot adds cost."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A tilting cork raft shows weight clearly. Risk: gliding under a chain gives no reward, and water reflections are costly for a weak result."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A peg pulling a tiny tea-towel cape is charming. Risk: the peg is too small to read at cat height, and spinning in place gives the player little to want."
+    }
+  ]
+}

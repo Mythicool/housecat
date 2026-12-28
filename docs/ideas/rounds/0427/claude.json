@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:52:03.956Z",
+  "digest": "494933ef6d9d6eec26d1914ac3755f3dae662294745498b275d1e929f2f20eb4",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a warm two-way choice (help Robin find the glasses and steal the seat, or hide them in a cozy bed). Risk: the tipping cushion must read clearly as caused by kneading."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a comic tall-cat sleeve that clearly shows label logic, with an easy A/B outcome. Risk: wrapping the cat may read as trapping, and stretching the sleeve could cost frame time."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: loud versus quiet play with a clear Robin reaction, cheap to build. Risk: the chain swing needs a stable, low-cost physics model, or the tap timing will feel random."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: Robin finds your face under the chair, a lovely reveal at cat height. Risk: eating the crumb has a thin payoff, and Robin's bending animation could cost more than expected."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a traversal ride over huge curling numbers, with a coiled spiral as the other outcome. Risk: jumping off early may feel like failure unless the spiral is clearly a new place to climb."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: you ride the piece into place with your ears above the picture, a charming image. Risk: which corner rotates which way is hard to read at cat height, so the choice may feel arbitrary."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: carrying a WAIT label gives a new kind of label agency. Risk: the outcomes (parcels parked behind you or passing the window) are subtle and hard to read, so the payoff feels modest."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a LEVEL label on a tray lets a machine respond to the cat's weight. Risk: the loaf-in-the-middle outcome is a non-event, and the stacking cause and effect is muddy."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: you roll inside a paper curl, with a portrait-style framing moment. Risk: the eraser framing is a vague payoff, and controlling the rolling direction will feel unclear."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:27:10.650Z",
+  "digest": "9aa964efadd6e4ec8788e8b438dbd52f6603e1eaaf9bd06d560b1463203983fc",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Delightful Depot literalism pits a safe bubble-pop symphony against riding the unmarked side past a raised press, though the lowering press risks reading as a hazard unless its gentle tone stays unmistakable."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pulling an endless floor-level tissue trail for Robin to gather or popping it free for an empty-box punchline is classic cat mischief, though procedural ribbon physics and natural human gathering risk jank at 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Tugging a backing strip under a cat-height scanner to expose a hidden HOLD label gives snappy timing control over the conveyor, though stopping mid-belt feels empty without a nearby payoff or clear underside telegraphing."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Sliding a giant abacus bead to tilt or level the whole frame delivers dreamy Under scale and cheap rigid-body tactility, though the crooked state risks feeling purely cosmetic or causing camera jitter on the tilting floor."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Lifting a flat chalk doorway into a floating ribbon you can drift through is strikingly dreamy and spline-friendly, though letting go feels like a passive miss and the open door creates expectations of a room beyond."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Winding a ticking timer so Robin defers to you as chef is a charming deadpan joke with cheap audio, though its subtle human expression is hard to read at cat height in procedural art and loafing feels passive."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Flipping a map corner to spoof a sorter with a hidden LOCAL label fits the Depot cheaply, but leaving it flat for a slow repetitive lap makes the second branch feel like dull waiting rather than a playful choice."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Puppeteering a giant mitten's waving fingers or rotating thumb is a whimsical Under sight gag, but hiding inside occludes the payoff at cat height while floppy five-finger cloth strains a cheap 60 fps prototype."
+    },
+    {
+      "id": "H2",
+      "score": 3,
+      "reason": "Clacking umbrella handles to mimic a doorbell is cheap to build, but wobbling a tip over shoes yields no real payoff and Robin looking up happens above cat height where the comedy is easily missed."
+    }
+  ]
+}

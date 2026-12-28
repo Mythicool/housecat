@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper Procession",
+    "pitch": "You grab the loose cuff of Robin’s slipper and drag it beside its partner, making both toes face the kitchen. Robin steps into them backward and shuffles in surprise. Leave the slippers apart, and Robin hops between them instead."
+  },
+  {
+    "id": "H2",
+    "title": "The Fan's Paper Parade",
+    "pitch": "You swat the desk fan’s swivel switch, turning its breeze toward a row of sticky notes. They lift like tiny waving hands, and Robin waves back. Leave the fan facing the desk, and one note sticks to Robin’s forehead instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron Landing",
+    "pitch": "You jump onto a kitchen chair and pull Robin’s hanging apron down across the seat, making a soft ramp to the windowsill. Robin finds you perched above the pockets. Leave the apron hanging, and you disappear inside one instead."
+  },
+  {
+    "id": "U1",
+    "title": "A Ribbon Between Giants",
+    "pitch": "You grab an unspooling ribbon and drift toward either of two giant drawer handles, laying a loose path behind you. Tie it around the left handle and a drawer slides open; choose the right, and a giant sock slowly salutes."
+  },
+  {
+    "id": "U2",
+    "title": "The Two Great Lenses",
+    "pitch": "You leap onto one arm of enormous spectacles, tipping them until one lens touches a floating book. Jump through that lens and the letters look enormous; tip the other way, and a distant boot shrinks to toy size."
+  },
+  {
+    "id": "U3",
+    "title": "The Brush With Elsewhere",
+    "pitch": "You swat a giant hairbrush so its bristles point toward a floating cushion, then bounce across their springy tips. Turn the brush the other way and you reach a giant comb, whose teeth gently part your fur into ridiculous stripes."
+  },
+  {
+    "id": "D1",
+    "title": "The Scenic Sort",
+    "pitch": "You slap either of two labels onto a spiral chute’s entrance and jump in. Mark yourself LOCAL and the chute carries you one gentle turn; choose TOUR and it takes three, while a machine below photographs your increasingly dizzy face."
+  },
+  {
+    "id": "D2",
+    "title": "Ramp for a Royal Arrival",
+    "pitch": "You tug a label onto the parked van’s ramp, then walk up it. Mark yourself ROYAL and the ramp lifts you with a fanfare from a squeaky wheel; choose ORDINARY and it stays flat, leaving the wheel to squeak apologetically."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Specific Weigh-In",
+    "pitch": "You jump onto a warehouse scale and press either label beneath your paw. Mark yourself FEATHER and the display flips to a picture of a puff; choose BRICK and it shows a tiny house with your ears sticking out."
+  }
+]

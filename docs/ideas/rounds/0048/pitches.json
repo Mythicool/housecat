@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Coat Check Forecast",
+    "pitch": "You swat Robin’s snowy coat hem, and a little drift lands on your nose just as Robin turns around. Leave the hem alone and the snow melts into a puddle, where Robin finds your reflection supervising the cleanup."
+  },
+  {
+    "id": "H2",
+    "title": "The Fly’s Landing Gear",
+    "pitch": "You jump at the fly on the window, and it lands on your ear while you stare outside for it. Stay on the sill instead and it lands on Robin’s nose, making Robin go cross-eyed trying to see it."
+  },
+  {
+    "id": "H3",
+    "title": "The Loose Shoelace",
+    "pitch": "You grab Robin’s trailing shoelace and back away, tugging the loose shoe across the floor until it bumps your tail. Release it early and Robin lifts the shoe, revealing the lace still draped over your head like a tiny wig."
+  },
+  {
+    "id": "U1",
+    "title": "North Takes a Nap",
+    "pitch": "You land on one end of a loose compass needle, tipping the other end toward a floating island of lost keys. Jump onto the opposite end and it points back at your starting ledge, as if your expedition is already over."
+  },
+  {
+    "id": "U2",
+    "title": "Rainbow on the Run",
+    "pitch": "You swat a giant glass prism gently across a floating tabletop, sending its rainbow crawling over a colossal lost glove. Nudge it the other way and the rainbow slides onto your fur, leaving the glove looking strangely underdressed."
+  },
+  {
+    "id": "U3",
+    "title": "The Drifting Teaspoon",
+    "pitch": "You jump into the bowl of a gigantic floating teaspoon, tipping its handle toward a nearby ledge. Land on the handle instead and the bowl rises beneath you, carrying you upward like an extremely proud serving of cat."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet With a Purpose",
+    "pitch": "You jump onto a stack of empty pallets beneath a label reading STACK HIGHER, and a forklift adds one underneath you. Stay beside the stack instead and the forklift lifts the whole pile over your head, leaving you in a wooden doorway."
+  },
+  {
+    "id": "D2",
+    "title": "Packing Paper Promotion",
+    "pitch": "You hide in crumpled packing paper beneath a label reading FLUFF, and a machine puffs air until your ears poke from a paper mountain. Swat the paper clear first and the same puff sends it rolling away like a tumbleweed."
+  },
+  {
+    "id": "D3",
+    "title": "The Stretch Wrap Salute",
+    "pitch": "You grab the loose end of a stretch wrap roll beside a label reading ROTATE, and the machine turns the roll as you carry the film across the floor. Leave the end alone and the spinning roll winds it neatly back."
+  }
+]

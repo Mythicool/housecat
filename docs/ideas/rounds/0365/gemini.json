@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:45:35.743Z",
+  "digest": "7f275b306d40e9f69745f1dbec43dd22aac3f02d94270e2ffbc9acd627d813cd",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Tactile Depot highlight contrasting an unspooling bumpy carpet with one loud clamped pop, though ROLL needs lively follow-through and crisp paw-height labels to rival HOLD's punchline."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Iconic Under toy whose overwind-to-backward-drift reversal begs playful testing, though the multi-step wind-and-climb flow needs crisp ratchet cues so spinning backward reads as earned slapstick."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Kinetic household slapstick where rug fluff versus smooth hallway speed transforms the chased roller right at eye level, though herding it cleanly and giving the furry belt lasting play value is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Charming Depot comedy turning a full loaf into a curling receipt and a single paw into a toe-stuck sticker, though triggering a deliberate one-paw stance with basic cat controls risks feeling finicky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Playful zero-g thimble physics contrasting clumsy button-scattering wobbles with sleek upright glides, though telegraphing rim-versus-base push-offs and framing the camera inside a thimble is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Classic loud-tin versus quiet-rug mischief with cheap procedural audio and Robin peeking in, though the silent rug feels like a flat non-event and Robin's doorway peek risks sitting above cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Atmospheric Under balance toy letting your weight comb dust with key teeth or scoop a halo with the ring, though slow tilting and subtle procedural dust trails risk reading muddily at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Wry Depot slapstick where a polite gate ushers you backward if you swat the wrong stop, but funneling both choices through one gate mutes agency and reading your own parcel-tag arrow at cat height is awkward."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Cute windowsill gag putting your face in leaves or on Robin's shirt, but the mirror-to-shirt optics break down, cat-height readability is poor, and real-time reflections strain procedural art at 60 fps."
+    }
+  ]
+}

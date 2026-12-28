@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:54:52.012Z",
+  "digest": "a593bf1b8dc6cdb01c51d0be7cd9ab103acafeb03a57d402dc62fc10edfe8b19",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A note clinging to fur and carried to a new owner is believable, readable and cheap to attach. Risk: a small note may be hard to see, and the kettle outcome is a weaker payoff than Robin's sleeve."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin's ankle-tickle and the gentle paw-loop give two warm human reactions. Risk: dragging tinsel needs rope physics that can cost frames and look jittery at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The cat becomes a labeled parcel, which shows the Depot's rule at once. Risk: being wrapped can read as confinement, and the tape-scanner-glide chain needs clear framing."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A lens that grows or shrinks a doodle gives two visible, opposite outcomes from one seesaw action. Risk: a flat page is hard to read from cat height without a camera change."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A fluff stripe that grows along the rug is a cheap decal trail and easy to read. Risk: the choice is only a direction, and neither ending gets a reaction from Robin."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A conveyor that obeys OUTBOUND and INBOUND labels is cheap and on theme. Risk: the outcomes feel arbitrary, and the broom closet reads as a mild letdown, not a joke."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A shadow that wakes a dust bunny is a gentle, dreamlike cause and effect. Risk: dynamic shadows strain the frame budget, and the other branch is a non-event."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant safety pin as a seesaw fits The Under's scale. Risk: the flower spin is abstract, and the drifting branch gives the player little to see or try again."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "A tag that summons a padded platform fits the label theme. Risk: both outcomes are vague and low in payoff, and the player cannot predict what pulling the tag means."
+    }
+  ]
+}

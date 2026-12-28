@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper Exchange",
+    "pitch": "You grab one of Robin's slippers and drag it beside the sofa. Robin finds the pair mismatched and puts on one slipper sideways. Leave both where they are, and Robin slips them on normally while you supervise from the rug."
+  },
+  {
+    "id": "H2",
+    "title": "Fan Club",
+    "pitch": "You jump onto the desk and loaf in front of the fan, sending its breeze into Robin's fringe until it stands upright. Curl up beside the fan instead, and the breeze ruffles your whiskers while Robin's hair stays put."
+  },
+  {
+    "id": "H3",
+    "title": "The Potholder Ceremony",
+    "pitch": "You pick up a quilted potholder from a low kitchen shelf and drop it at Robin's feet. Robin solemnly wears it as a tiny mitten to pet you. Drop it on the counter instead, and Robin uses it to set down a warm mug."
+  },
+  {
+    "id": "U1",
+    "title": "A Ribbon With Somewhere to Be",
+    "pitch": "You grab the end of an unspooling ribbon and drift around a giant spool, winding yourself into a loose floating bow. Let the end go instead, and it curls away in slow motion, leaving the spool wearing the bow."
+  },
+  {
+    "id": "U2",
+    "title": "Through the Wrong Lens",
+    "pitch": "You jump through one lens of a pair of giant spectacles and see your floating shadow swell across a nearby wall. Jump through the other lens, and your shadow shrinks to a speck with absurdly prominent ears."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Bath Plug",
+    "pitch": "You swat a giant bath plug drifting over a shallow basin, sending it gently into the drain. The remaining floating bubbles gather into a wobbling tower. Swat the plug aside instead, and the bubbles escape through the drain one by one."
+  },
+  {
+    "id": "D1",
+    "title": "Chute Yourself",
+    "pitch": "You swat a floor-level flap over the label SPIRAL, covering it. The chute straightens and delivers a box with a shy little bump. Uncover the label, and the chute curls back into shape, sending the box around in a dizzy procession."
+  },
+  {
+    "id": "D2",
+    "title": "Ramp Etiquette",
+    "pitch": "You step onto a van ramp marked ENTER, and it lifts you gently inside a waiting delivery van. Cover the label with your paws first, and the ramp stays flat while the van politely reverses a whisker-length toward you."
+  },
+  {
+    "id": "D3",
+    "title": "The Bow Department",
+    "pitch": "You swat a low label from PLAIN to GIFT, and a wrapping arm ties a floppy bow around your empty parcel tray. Swat it back before the tray leaves, and the arm removes the bow and gives the tray a brisk pat."
+  }
+]

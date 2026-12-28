@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Stand-Off",
+    "pitch": "You hide behind the umbrella stand and wait for a hanging wrist loop to swing within reach. Swat it and an umbrella slowly pivots toward your hiding place; leave it alone and the loop swings past, exposing your perfectly motionless ears."
+  },
+  {
+    "id": "H2",
+    "title": "Pastry Security",
+    "pitch": "You place a paw on the rolling pin as Robin rolls pastry, stopping it so the dough bunches into a plump ridge. Lift your paw and the pin rolls onward, leaving a long, flat strip with one suspiciously cat-shaped dent."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt Takes a Bow",
+    "pitch": "You crouch beside an oven mitt hanging from a low hook, waiting for its thumb to settle. Grab the thumb and the mitt swivels into a ridiculous wave; bat its cuff instead and it slips off, landing like a defeated hand."
+  },
+  {
+    "id": "U1",
+    "title": "Beads Before Breakfast",
+    "pitch": "You leap onto an enormous abacus rod and swat a bead toward its neighbors. They drift together and squeeze you upward like a cork; swat the end bead away instead and you float through the gap with the whole row wobbling behind you."
+  },
+  {
+    "id": "U2",
+    "title": "A Forecast for One",
+    "pitch": "You float beside a giant snow globe and wait for a flake to drift near its glass. Tap that spot and the flakes gather around your face; tap the opposite side instead and they swirl away, revealing a tiny house wearing an enormous snowy hat."
+  },
+  {
+    "id": "U3",
+    "title": "The Missing Toothbrush",
+    "pitch": "You land on the handle of a giant lost toothbrush and walk toward its bristles. Jump off the tip and the bristles spring into a fuzzy crown; jump from the handle instead and the whole brush slowly somersaults past you."
+  },
+  {
+    "id": "D1",
+    "title": "Peel Here for Cat",
+    "pitch": "You grab a trailing label backing strip and pull it across the floor. The dispenser reads the exposed label and wraps you in a loose paper sash; let the strip go early and it curls back around the dispenser like a party streamer."
+  },
+  {
+    "id": "D2",
+    "title": "Forks for One",
+    "pitch": "You loaf on a parked pallet jack beneath a label marked LOW. It lowers you until your whiskers nearly brush the floor; jump onto its HIGH label instead and the jack raises you just enough to peer over a nearby box."
+  },
+  {
+    "id": "D3",
+    "title": "Fragile Impersonation",
+    "pitch": "You hide inside an open packing tube while a scanner approaches. Meow through the end and it prints FRAGILE, prompting a machine to cradle the tube in cushions; stay quiet and the scanner marks it EMPTY, leaving you rolling gently onto a padded mat."
+  }
+]

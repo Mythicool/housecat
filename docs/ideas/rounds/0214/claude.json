@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:13:55.203Z",
+  "digest": "157387b21fb00cb5e67be316d68c594212c1a0007a0c66a6437af4419840c813",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: Robin's foot shuffling after a slipper is believable, floor-level and funny. Risk: the foot-follow and toe-massage animation must read as gentle and natural, not robotic."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a tent or a giant collar from one newspaper is a clear, charming fork. Risk: the paper is above cat height on Robin's lap, and the folds need cheap hinged panels rather than cloth simulation."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a label forcing a formal sit, or a loaf creating a tiny balcony, uses real cat postures. Risk: the halfway-stop logic may seem arbitrary unless the threshold sensor is clearly shown."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: one big cushion versus one tiny paw cushion is a cheap, readable label joke. Risk: players must read small hanging labels at cat height, and a two-swat choice may feel shallow."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a comet tail sticking out and an absurdly tall cat give strong silhouettes. Risk: billowing cloth is costly at 60 fps, and kicking while inside the case is hard to show clearly."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a radial paper snowflake folds into a crown or lifts you, which is dreamy and cheap to fold. Risk: grabbing and releasing mid-drift may need a new action, and the up and down logic is inconsistent."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: tiny wool cuffs are a lovely reward. Risk: scarf cloth and Robin's careful folding are expensive, and a lopsided fold is too subtle to read from the floor."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a shelf motor obeying FACE OUT is a neat label gag. Risk: the hiding branch only moves a smile onto a box, so the payoff is weak and players have little reason to try it twice."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: a tipping cork raft and a circling button. Risk: why the button floats upward has no clear logic, the two outcomes feel unrelated, and the button is too small to read as a reward."
+    }
+  ]
+}

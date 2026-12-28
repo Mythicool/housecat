@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:13:12.395Z",
+  "digest": "bc06f936baab6975b42251ce067e57b8aae3f63178fa70916bf167fb9c883c0c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Gliding in a slipper toward Robin's sock is easy to read and fun to repeat. The risk is slide physics that feel floaty or that stop before the payoff."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The label choice is clear, and passing the same astonished scanner three times is a strong gag. The risk is that the rolling camera causes nausea or reads as a crash."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Being towed past a giant key, or leaving a ribbon moustache on it, is distinctive dream play. The risk is that ribbon simulation costs too much frame time."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The giant alarmed self-reflection is a charming reward at cat height. The risk is that real reflections break the 60 fps budget, so the reflection must be faked."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A stubborn tuft of hair is believable household mischief. The risk is that Robin's hair at desk height is too small and too high to read from the floor."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A doughnut-shaped yawn is a lovely dream image. The risk is that both outcomes look like soft shape changes, so the choice does not feel like it matters."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The ceremonial HEAVY descent is funny. The risk is that LIGHT only sends you back into the van, which feels like undoing your progress."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Dough punctuation is witty, but the joke needs a top-down view to read. At cat height the comma and question mark shapes become hard to tell apart."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "The apology hatch has gentle charm. The risk is that a clock facing forward or backward is too abstract to read as a consequence."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:42:58.748Z",
+  "digest": "abd3965d623403275f0d20301600f1e95905f23afe55d772b3db47c7f9b8aa4a",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Tip-riding a giant compass needle or loafing to confuse it pairs a hilarious cat verb with cheap rigid physics, though tuning distinct landing zones without feeling finicky is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling to pop an umbrella open versus pushing to spin it creates sharp floor-level slapstick cheaply, though keeping push-versus-pull intuitive and avoiding low-camera canopy occlusion is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Turning a giant prism to stripe a boot or give yourself rainbow paw socks is pure cat-height magic, though faking crisp projection on curved paws within a tight 60 fps procedural budget is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Burrowing in crackling packing paper to ride an EXPRESS belt or rustle solo plays to procedural sound and Depot flair, though flattening a label to prevent scanning feels logically backward."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Triggering a giant glove to curl around you or tip into a solemn thumbs-up is a standout surreal gag, though procedural five-finger rigging and reading the thumbs-up silhouette from cat height are high risks."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting snow onto Robin's shoe or sliding off the coat for a towel fetch is cozy mischief, though hanging-coat physics and staging Robin's ceiling glance above cat height risk clunky readability."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Spoofing a SHIP label to hijack a forklift pallet cleanly fits Depot rules on a cheap box-art budget, though leaving the label hidden is a passive wait and identical stacks risk dull visual payoff."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Splitting Robin's attention between a twitching curtain and an empty pane is believable cat behavior, though a tiny procedural fly and subtle gaze-based reactions risk poor readability and low contrast."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Dragging HOLD or flipping GO on a luggage tag teaches Depot label scanning cheaply, though it plays like a utilitarian open-close door switch with little comedic incentive to try HOLD twice."
+    }
+  ]
+}

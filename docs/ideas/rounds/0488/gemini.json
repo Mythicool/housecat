@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:49:30.643Z",
+  "digest": "d194788b5e80867f58f6af6fcd7ff8aec663369a62833efa2bcad781c922bc9f",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Holding on so a literal-minded depot glove shakes your paw is an instant, cheap cat-height delight, though the brief beat risks feeling canned without crisp hold telegraphing."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Turning a cat loaf into a counterweight that tips a giant key upright or flips you as its figurehead is pure dream physics, but keeping the cat seated and camera smooth during the flip is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Stranding Robin in one bare foot versus a cozy matching shuffle plays right at floor level and prototypes cheaply, but the matching-pair branch risks feeling passive unless pairing takes real effort."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Modulating grab force to turn a ribbon into a tightrope or a ballooning loop makes one input feel magical, but faking taut-vs-looping cloth cleanly at 60 fps is the hardest prototype risk here."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Using fan wind to pin mail on Robin's notebook or force a crouch under the desk is sharp household comedy, but aiming an envelope face-on versus edge-on with a cat swat can easily feel finicky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A SPIN parcel that exits either pirouetting or orbiting you sideways fits the depot's literal machines nicely, but balancing a box on its edge before swatting it into a chute risks awkward controls."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Trading kibble for a masked-detective reveal inside a measuring cup is an adorable two-way gag, but getting under the flipped cup and framing the handle reveal cleanly from cat height is awkward."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Getting delivered nose-first on a van belt is a funny payoff, but the hop-off branch's loose-fur detail is too tiny and distant from cat height to make the choice worth trying twice."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Tilting giant spectacles to magnify or shrink a mitten is a charming dream image, but the passive payoff and awkward cat-on-arm camera framing fight both lens readability and a tight 60 fps budget."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:19:08.328Z",
+  "digest": "b8f84e5dec5a43211443686ff6b506c8ef5e2d608c7f2c7da537e04304be9eae",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Clinging near the clapper's tip or hinge turns cheap pendulum physics and procedural chimes into a tactile two-try toy, though swing-camera motion and grip snap need care to keep both states crisp."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing on either side of a floor label to trick a scanner into a brush massage or dramatic air-puff fur parting is cheap, cat-height comedy, but risks feeling like a passive binary gag without playful timing."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant snow globe's stopper in or out contrasts a contained flurry with low-gravity flakes orbiting you, though pull-via-swat controls and translucent procedural particles risk 60 fps clarity."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Riding pallet-jack forks by swatting the handle toward labels delivers two great Depot gags—a paper collar or tiny cardboard doorstep—but building two automated stations inflates scope and risks slow scripted rides."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Poking your head or tail from the umbrella stand for Robin's cautious handshake makes a snappy, turn-around gag, though stand walls threaten cat-height occlusion and both ends trigger nearly the same reaction."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Pushing giant abacus beads on rods is a dirt-cheap, cat-height tactile toy, but why red nudges back while blue clusters feels arbitrary without visual telegraphing and yields a mild comedic payoff."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Pulling a label backing strip to give parcels a jaunty bow or curling moustache fits The Depot well, yet flexible strip physics are fiddly to fake procedurally and the gag lands on tall boxes instead of the cat."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Stowing away under or atop Robin's laundry offers charming household mischief, but hiding beneath a shirt blinds cat-height readability while cloth lumps and a full carried walk strain cheap procedural art."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Swatting a rolling pin across a tea towel aims for kitchen slapstick, yet procedural cloth bunching is costly, flat recipe cues read poorly at cat height, and the lopsided, Robin-free reveal feels muddled."
+    }
+  ]
+}

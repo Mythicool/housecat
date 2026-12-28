@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:26:37.726Z",
+  "digest": "6ee6aed347b93848db4140392616f47d2fecc1ae1a11752366dc4bc65df72f57",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Iconic baseboard spring-and-sock mischief pairing procedural twang physics with a great active-versus-still choice, though Robin misreading your stare must read clearly at floor height without text."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hiding in a box to bait a polite stapler or peel the label for a folded-lid hat nails Depot rule-bending cheaply, but DO NOT BEND needs clear iconography and camera framing that stays readable and harmless."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Waving an oven mitt versus pulling it onto your head to walk backward is hilarious physical comedy, but distinguishing gentle versus hard pulls on existing cat controls without awkward head clipping is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Rolling past Robin inside a sideways flowerpot or staging a deadpan peek-a-boo ambush is a charming two-way gag, but camera framing around an opaque pot risks hiding your face or muddling roll controls."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting giant tin buttons to drift or spin a floating magnetic horseshoe is a cheap, readable Under toy, though swat reach on a moving ferry can feel finicky and turning tail-first needs a punchier payoff."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a barcode onto rollers for a puzzled scanner blink or a reversed tail inspection is cheap, cheeky Depot mischief, but landing the loose label can feel fiddly and the facing-based reversal feels arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Flipping who looks giant between your cat and a passing moth on floating spectacles is a witty dream gag, but viewing through a lens you sit on is geometrically awkward and tricky to fake cheaply at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Sliding across a giant music box lid to reveal a turning ballerina fits The Under atmospherically, but explicit left-right landing pads make it a flat binary switch where closing silently feels like a dud."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Tilting a dock leveler by facing toward or away from a label is dirt cheap to prototype, but it plays like a plain up-down switch with a weak link to THIS WAY UP and too little comic payoff to try twice."
+    }
+  ]
+}

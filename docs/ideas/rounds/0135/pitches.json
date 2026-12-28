@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Inspector",
+    "pitch": "You jump into the laundry basket while Robin folds clothes. Stay nestled in the middle and Robin stacks towels around you like castle walls; pop up through the shirts instead, and Robin starts handing you socks as though you’re helping."
+  },
+  {
+    "id": "H2",
+    "title": "Slipper School",
+    "pitch": "You swat one of Robin’s slippers beneath the sofa. If you wait beside the gap, Robin kneels and retrieves it; if you sit on the other slipper, Robin learns to offer a foot for inspection before putting either one on."
+  },
+  {
+    "id": "H3",
+    "title": "The Whisk Envelope",
+    "pitch": "You knock a silicone whisk off the kitchen counter. Drop it beside Robin and they hang it back on its hook; carry it into your bed instead, and Robin tucks its handle under your chin like an absurd antenna."
+  },
+  {
+    "id": "U1",
+    "title": "Aperture Acrobat",
+    "pitch": "You jump onto the broad blades of an old camera shutter floating in the dark. Land near the center and the blades close around you like a metal flower; land at the rim and they open, revealing a colossal upside-down lampshade below."
+  },
+  {
+    "id": "U2",
+    "title": "Ribbon Roundabout",
+    "pitch": "You grab the end of a ribbon unspooling from a giant reel. Pull sideways and the loose ribbon curls into a floating hoop you can hop through; release it while drifting above the reel and it coils around the reel like a ridiculous hat."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant’s Eraser Crumb",
+    "pitch": "You swat a crumb off a gigantic floating eraser. Bat it toward the eraser and it sticks back on as a tiny pink bump; jump on it instead and your weight sends the crumb drifting away with you perched like a grand explorer."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Whiskers",
+    "pitch": "You jump onto a parked hand truck beneath a label reading KEEP UPRIGHT. Stay on its platform and the truck carefully tilts you back for a dignified ride; climb its handle instead, and it rolls slowly with you dangling like a crooked flag."
+  },
+  {
+    "id": "D2",
+    "title": "Chute for Naps",
+    "pitch": "You loaf at the lip of a spiral chute labeled REST HERE. Stay still and the machine delivers empty cushions beneath you one by one; swat the label loose and the cushions slide down the chute in a wobbly parade instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Scanner’s New Greeting",
+    "pitch": "You meow beside a barcode scanner that treats you as a parcel. Meow again when its light flashes and it learns to greet each box with a squeak; hide behind a box instead, and it scans your tail and wraps it in a paper bow."
+  }
+]

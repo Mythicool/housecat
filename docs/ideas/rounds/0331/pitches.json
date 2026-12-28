@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fan's Small Favor",
+    "pitch": "You swat the desk fan's tilt lever down and its breeze lifts Robin's loose hair into a ridiculous crest. Leave the lever alone and a corner of Robin's drawing flutters against your paw until they pin it down beside you."
+  },
+  {
+    "id": "H2",
+    "title": "A Clear Place for Robin",
+    "pitch": "You rub your cheek across the frosted window's condensation, clearing a low oval. Robin eventually crouches to look through it and leaves a nose print beside yours. Rub a higher patch instead, and Robin draws two ears around it."
+  },
+  {
+    "id": "H3",
+    "title": "The Waiting Watering Can",
+    "pitch": "You nudge an empty watering can across the floor toward Robin, who finds it later and parks it beside you with a flower tucked in its spout. Leave it by the plant, and Robin waters the plant while you supervise."
+  },
+  {
+    "id": "U1",
+    "title": "The Lens That Lost Its Place",
+    "pitch": "You leap onto one lens of a giant pair of spectacles, tipping it toward a floating button. Through the glass, the button suddenly looks enormous. Land on the other lens instead, and the button shrinks to a tiny drifting dot."
+  },
+  {
+    "id": "U2",
+    "title": "A Soft Landing for a Smudge",
+    "pitch": "You kick a giant rubber eraser off a tilted pencil case. It drifts into a charcoal smudge and reveals a neat white patch with one stubborn black toe. Keep it on the case, and the smudge remains a gloriously messy paw."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Tape Measure",
+    "pitch": "You grab the end of a giant tape measure and drift backward, pulling out a yellow runway. Let go quickly and it curls into a floating spiral around you. Hold on until it catches a floating marble, and the marble rolls along your runway."
+  },
+  {
+    "id": "D1",
+    "title": "Ramp for a Very Long Parcel",
+    "pitch": "You jump onto a van ramp's LONG label, and the loading machine extends the ramp until its far end gently taps a wall. Sit on the SHORT label instead, and the ramp folds neatly beneath you like a tiny metal throne."
+  },
+  {
+    "id": "D2",
+    "title": "Reel Estate",
+    "pitch": "You swat the UNWIND label onto a cord reel, and the machine pays out a loop that settles around you like a boundary. Paw the REWIND label instead, and the loop retreats until the machine is left wearing it."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Divider",
+    "pitch": "You hide behind a movable parcel divider marked KEEP APART, and the machine slowly parks two empty boxes on opposite sides of you. Pull its TOGETHER label into view instead, and the boxes slide together, leaving you perched on their touching lids."
+  }
+]

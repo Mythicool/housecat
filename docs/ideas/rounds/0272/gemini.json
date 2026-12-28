@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:24:13.035Z",
+  "digest": "bc986c8b9c4f53c9198ec05abf3177643eb07d075d5f30491645edfb7cea9fc3",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Oversized cat-height labels turn parcel sorting into an instant, cheap two-way toy crowned by a robot arm tucking in your tail, though the plain basket outcome risks feeling flat beside that gag."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a giant toy train through a spool or flipping a switch to dress it in a cobweb wig nails Under charm, but jumping off a moving train and framing the higher loop at cat height are tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Crouching for a windblown fur crest or leaping to blast an EXPRESS label onto a slow trolley fits Depot cheaply, yet overhead signage hurts cat-height readability and the trolley must visibly speed up."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Unspooling a giant tape measure into a bridge or snapping it back for a belt-clip spin promises great procedural audio, though grab-and-pull controls and anchoring the bridge risk feeling clunky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Landing edge versus center turns a cheap jumping mechanic into a charming spoon-tip or saucer beat with Robin, though judging mat edges from floor level before leaping up can feel finicky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Sliding a slipper along a floor-level wardrobe track is cheap and readable at cat height, but leaving the door alone is a passive second choice and a single rolling slipper is a mild payoff."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Bouncing a giant stamp to ink the sheet or hilariously stamp its own handle is a fun gag, yet hitting the top handle at cat height and animating a plausible self-stamp without looking buggy need a rethink."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Stealing a freshly folded towel spot beside a sofa sunbeam feels authentically cat-like, but procedural cloth folding and human hands are costly at 60 fps for two overly subtle outcomes."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Strip-curtain fur parting and tail photos offer mild slapstick, but passive strips fail Depot's label-driven premise while overhead text, procedural fur parting, and strip overdraw strain readability and 60 fps."
+    }
+  ]
+}

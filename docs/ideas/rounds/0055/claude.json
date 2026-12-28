@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:45:48.801Z",
+  "digest": "99752f27414fa2c97e4eeaa2af9046e459baefa0aa30bf469262239659910e11",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the label changes the cat itself, so the result is easy to read and the round startled parcel is a joke worth seeing twice. Risk: a cheap but convincing fur puff at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: towel over the head versus a tiny red carpet is true cat mischief with two clearly different results. Risk: cloth motion may need faking to stay cheap and to look right at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: Robin reading around your silhouette is warm and funny, and the sideways book is a good twist. Risk: the slow sun creep can drag, and Robin's reading animation adds cost."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a bouncing stamp turning a star into a moustache feels dreamlike and physical. Risk: landing on center versus edge needs precise jumps, so the choice can feel like luck."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a fish magnet stealing north suits a cat dream. Risk: a needle pointing a new way is a small change that may not read well from cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the clerk solemnly waving at your back end is a good gag. Risk: the choice changes only which way you face, so replay value is thin."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: raise a stage or sink until only your ears show. Risk: no one watches the stage, so neither outcome pays off strongly."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: timing a swat to drop snow on a boot is believable. Risk: both outcomes are the same clump on a different boot, so the choice barely matters."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a giant zipper closing into a lopsided grin is a striking image. Risk: the slow pull and abstract drifting result give weak feedback and little reason to try again."
+    }
+  ]
+}

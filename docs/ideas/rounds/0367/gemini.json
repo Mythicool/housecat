@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:49:29.538Z",
+  "digest": "9dc548a024cef86d61a15839993ae4ebeaa135e681a522e836e2091f3b067fb7",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Deadpan tail-sensing comedy delivers a hilarious, cat-height Depot contrast on a tiny budget, though tail-out versus tucked posture must map clearly to existing cat actions."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a label to rig a scale turns Depot rules into playable paw-stub or trailing paper-train toys, though the two-step setup needs clear visual telegraphing and tidy ribbon physics."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Turning a giant tape measure into a cozy numbered nest or drifting numeral ride nails The Under's dreamy tone cheaply, though smooth dynamic coil physics and riding camera framing are tricky at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting one jigsaw piece to build a stilt-legged or giant-chinned duck that admires your work is an instant try-twice gag, though framing a giant floating picture legibly at cat height is hard."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Batting a tub plug to trap a wobbling puddle or dangling it as a medal for Robin is grounded household mischief, though snag-prone chain physics on a tub lip and split sightlines could frustrate play."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Slow-pulling a tissue banner or sharp-tugging the box over is iconic cat-height comedy, though cloth draping can obscure the camera, pull-speed input may feel finicky, and Robin is absent."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Leaping onto a giant whistle seesaw for drifting bubbles or a moon-like pea is poetic and dirt cheap to build, though both outcomes risk feeling passive without follow-up play."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Nudging a crumb to trigger Robin's chasing brush or tiny dustpan stage reads cleanly at floor level, though a left-versus-right fork feels arbitrary unless the two tools are telegraphed beforehand."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A self-leveling THIS SIDE UP tray obeying your loafing posture fits The Depot cleverly, though sliding cartons onto different cones feels too symmetrical and risks fragile stack physics above cat height."
+    }
+  ]
+}

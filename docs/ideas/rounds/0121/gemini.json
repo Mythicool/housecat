@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:08:10.385Z",
+  "digest": "1ee6dfa2ab2df7dbfe3d8a7cbd06c2391c74b8aea8f2fc50fb04b1069748fce5",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Literal label-obeying slapstick (tray-as-hat vs. box-fort slide) nails Depot's theme at counter height with cheap props, though icons must read clearly before the scanner locks in and avoid head-clipping."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Using cat weight to either wedge open or tip shut a giant pencil case is a brilliant, cheap Under physics toy, but rendering a clear reflection at 60 fps and preventing trapped-inside frustration are key risks."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Crowning Robin with a fluttering note or watching them search while it orbits delivers great household comedy on a tiny budget, but the hide-behind-fan causality feels fuzzy and head-level payoffs risk leaving cat framing."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hopping across giant spectacle lenses to turn a button into a moon or speck is unforgettable dream magic at cat height, though dual live optical views threaten the 60 fps budget and lack a reactive payoff."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tugging a giant teabag into a jellyfish or letting it settle as a floppy hat is whimsical, yet the passive drift option, procedural cloth draping at 60 fps, and overhead camera occlusion weaken it."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting ramp labels to visit an empty van or surprised scanners is cheap to prototype and fits Depot, but it plays like a plain two-button lift with an anticlimactic van payoff and high labels."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Ambush-pouncing an oven mitt across the kitchen floor is cheap and readable at cat height, but batting it before Robin arrives contradicts the setup and both slides lack strong comedic contrast."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Clearing a frost peephole with your nose for a bird is poetic and cheap procedurally, yet waiting beneath the sill instead breaks nose-print continuity and hides the outside branch from cat height."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Unspooling a crooked floor cat or loafing on REWIND uses adorable cat verbs and cheap splines, but flat floor drawings foreshorten poorly at cat height and UNWIND versus REWIND feels like an undo toggle."
+    }
+  ]
+}

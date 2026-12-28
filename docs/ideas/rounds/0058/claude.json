@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:51:21.314Z",
+  "digest": "103a7327753fc629572a5e7dc989ac179654a158d47460fb9ed44fdc9eaad5ab",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: the printer copies your swat and the box with a paper mustache is a visual payoff at cat height. Risk: copying a cat bends the 'obey labels' rule, and leaving it alone gives a dull branch."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: becoming the scale's zero is a clean label-logic joke, and both branches are funny. Risk: the joke depends on reading stamped text and on players knowing what tare means."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a believable call-and-response rhythm with Robin that players will want to repeat. Risk: the rack wobble needs tight timing with Robin's animation, and the stay-loafed branch has little to offer."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: the tow ride and the ceiling march are strong dream logic and cheap to build with a set path. Risk: being towed is passive, so the loop may feel like watching, not playing."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a gate that learns your pause, then over-applies it to a ribbon, shows a lasting effect. Risk: dashing across is bland, and a parcel queue held up is hard to read in solo play."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: striped cloud versus cowlick gives two charming outcomes from one choice. Risk: the effect happens high above the cat, so readability at cat height suffers, and riding the brush is passive."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: the cat-shaped trench is a lovely mark of your weight. Risk: deforming the sand is expensive at 60 fps, and the boat floating away without you can read as a loss."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: Robin greeting your reflection is sweet household mischief. Risk: aiming the mirror is fiddly, and the link from the robe's reflection to Robin searching the sleeve is unclear."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: accidental trivet armor is a cheap, cute moment. Risk: it is thin, with one gag and a rolling branch, and little reason to try it twice."
+    }
+  ]
+}

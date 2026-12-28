@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Stand's Secret Resident",
+    "pitch": "You slip into the umbrella stand and stay still, leaving only your ears visible. Robin hangs a hat on you, mistaking you for an umbrella handle. Meow instead, and Robin jumps, then offers you the hat to sniff."
+  },
+  {
+    "id": "H2",
+    "title": "Pastry Inspector",
+    "pitch": "You swat the rolling pin while Robin makes pastry, nudging it across a scrap of dough until it leaves a wobbly trail. Stay still beside it instead, and Robin dusts your nose with flour while reaching for the pin."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion's Hidden Cargo",
+    "pitch": "You crawl beneath a loose chair cushion and push it across the seat until a forgotten toy mouse peeks out. Stop and loaf, and Robin sits beside the moving cushion, puzzled. Hop out anytime to claim the mouse."
+  },
+  {
+    "id": "U1",
+    "title": "Arithmetic for Drifters",
+    "pitch": "You jump onto a giant abacus bead and swat its neighbor along the rod. The moving bead gently bumps a floating pencil into an upright pose. Stay still instead, and the pencil drifts down to rest across your bead."
+  },
+  {
+    "id": "U2",
+    "title": "A Localized Blizzard",
+    "pitch": "You leap onto a giant snow globe's base and bat its winding key, making flakes swirl visibly around a tiny house. Keep winding for a blizzard, or stop and watch the flakes settle into a ridiculous snowy hat on its chimney."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Spoon",
+    "pitch": "You hop into the bowl of a giant spoon floating above a soft cloud of dust. Curl up and stay still to drift past a towering sugar cube, or swat the rim to tip the spoon and wear the cube like a crown."
+  },
+  {
+    "id": "D1",
+    "title": "A Tail of Instructions",
+    "pitch": "You grab a dangling label backing strip and pull until an arrow label peels free and sticks to the floor. A sorting robot follows it in a tiny circle. Leave the strip alone, and the robot politely waits for directions."
+  },
+  {
+    "id": "D2",
+    "title": "Special Handling Handle",
+    "pitch": "You jump onto a stationary pallet jack marked HANDLE WITH CARE. Stay still and its motor raises you just high enough for a machine to tuck a cushion underneath. Hop off early, and the cushion lands on the empty forks instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Packing Tape",
+    "pitch": "You sit inside a tape dispenser's empty cardboard core beneath a label reading SEAL WHEN STILL. Hold your pose and the machine lays a short tape bridge to the next shelf. Swat the core instead, and it dispenses a curly tape moustache."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:41:04.513Z",
+  "digest": "8f1e3ff4ad91153dc4b416e3ab3bc327a287d3631f0c941009ecfe46304afb09",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Tactile ice-sliding delivers peak floor-level cat comedy with cheap procedural physics, though slippery aim can feel finicky and the puddle branch risks feeling quieter than stealing Robin's warm spot."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Pulling a folded address short or long turns machine literalism into a hilarious snug-cubby versus giant-pallet gag, though clean grab-stretching and framing an oversized pallet at cat height will take care."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Stamping APPROVED on your own fur versus baffling the lamp into a floor question mark is a sharp, ultra-cheap light gag, though moving the label aside may feel less obvious as a choice and text on fur can distort."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Varying swat strength on a drifting giant top to crown it or wear the flying hat yourself is a playful Under toy, though separating gentle taps from strong swats cleanly with existing cat actions is risky."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Leading Robin to a shoe ambush or watching a deadpan ant parade gives two charming floor-level payoffs, though swatting loose crumbs into a readable trail is fiddlier to stage than a single object."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tugging a giant button thread to summon orbiting button-moons or a drifting smile fits The Under's dream logic well, though a giant button smile risks becoming unreadable from cat height without pulling the camera out."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Flipping a door's arrow label is cheap to prototype and reads cleanly at cat height, though getting ushered back inside or facing an empty platform lacks the punchy comedic contrast that makes players try both."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Turning a giant jigsaw piece into a teapot's eyebrow or mustache is a witty surreal joke on paper, though standing on the piece hides the full face at cat height and procedural art struggles to render an expressive teapot."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tugging a floor cord's tag to peek past a curtain is a simple, grounded micro-interaction, though revealing a tag versus Robin tucking it away collapses into a flat on-off toggle with weak comedic payoff."
+    }
+  ]
+}

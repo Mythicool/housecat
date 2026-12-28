@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:37:41.577Z",
+  "digest": "c53505ee918f07c919121fd920feab92c9b25d8e4fcab8f8873f9849133c4a88",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: a riding shelf versus a cozy dust-covered nook makes a clear, charming label choice. Risk: rolling toward the exit may read as ending the level, so the ride needs a clear return."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: cats on newspapers is true to life, and hidden slippers give Robin a funny reaction. Risk: folding paper needs cheap fake cloth, and crease versus edge targets must read clearly."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: outsmarting Robin's sightline gives a funny payoff when Robin lifts the empty cushion. Risk: mirror reflections cost frame time, and the sightline logic may confuse players."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: tilting a cork raft into a floating crumb parade is cheap, readable and dreamy. Risk: the centre landing is a dull default, so both outcomes need an equal payoff."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the PUFFY flower pose is an instantly shareable, cheap scaling effect. Risk: a lowering lid on a cat can read as squashing, so the FLAT outcome must feel soft and safe."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: the locker takes its label literally and slides a parcel into your lap, a good gag. Risk: the cardboard insert outcome is weak, so the choice feels lopsided."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: kneading is a true cat action, and wool pooling at the paws is cozy. Risk: cloth simulation is costly, and a loop over Robin's hand is hard to read from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a paper collar spinning around a giant boot is a pretty dream image. Risk: hitting one small snowflake point is fiddly, and both outcomes are only decorative."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a giant whisk springing the cat into a bowl is playful. Risk: loops closing like a cage read as a trap, and pull/push may not map to existing cat actions."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:42:35.003Z",
+  "digest": "f4d79a6b3b721ead98edcbcb0326c8bb3ecfcd56a68e9108eba5e3a0f22515a9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Loafing inside a blooming carton or sliding the NEST label onto another box nails Depot's rule with cheap hinged-box tech, though the empty-box payoff needs a funny beat and an icon readable at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Pulling aboard a drifting giant button to steer or pirouette is cheap to build and joyful at cat height, but differentiating steer versus spin holes without sluggish drift or confusion is the main design risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Bunching a bath mat into a toilet-lid throne or burrowing under it delivers classic Robin mischief on both branches, though telegraphing which end folds versus lifts without costly cloth simulation is risky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Marching colander sun-dots across Robin's slippers is a charming cat-height toy, but backing out to frame whiskers feels thinner and wearing the bowl risks blocking the cat while faking crisp light dots at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Gliding inside a giant whisk like a smug egg or bouncing into a slow somersault has vivid Under charm, but mapping wire spreading versus squeezing onto existing cat actions risks muddy controls and finicky springs."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Holding a chute suction cup to brake past a scanner or letting go for a tail scan is cheap and snappy, but the SLOW label acts as passive signage rather than an interactive Depot rule machines obey."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Stamping FLUFFY for a paper ruffle versus letting the machine stamp your shadow is funny, but the passive branch sidesteps label logic and shadow detection, small text, and ruffle meshes strain readability and budget."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting a hanging sock to waggle Robin's shirt sleeves or tugging it onto one ear is cute slapstick, but overhead rack framing hurts cat-height readability and procedural cloth plus ear-sock attachment gets pricey."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Tipping a giant broken hourglass into a glittering sand bridge has dreamy appeal, but opposite-rim sandy boots feel arbitrary in cause and payoff while readable flowing sand plus a bridge strains a 60 fps budget."
+    }
+  ]
+}

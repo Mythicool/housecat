@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cord Curator",
+    "pitch": "You paw the loose lamp cord into a loop beside Robin's chair or leave it stretched straight along the wall. Robin copies your loop when tidying, creating a neat row of cord circles; the straight cord earns a perfectly straight line."
+  },
+  {
+    "id": "H2",
+    "title": "A Spring in Robin's Step",
+    "pitch": "You swat the spring doorstop as Robin approaches, or wait until Robin has passed. An early twang makes Robin hop over it and keep hopping on later trips; a late twang makes Robin turn around and inspect the innocent door."
+  },
+  {
+    "id": "H3",
+    "title": "The Blanket Architect",
+    "pitch": "You crawl under the edge of a throw blanket while Robin folds it, or sit on top instead. Hidden underneath, you make a moving hill that Robin carefully folds around; sitting above produces a tidy square with one smug cat-shaped lump."
+  },
+  {
+    "id": "U1",
+    "title": "Topside Picnic",
+    "pitch": "You jump onto a giant wooden top and grab its stem, or cling to its painted rim. Your weight tips the slowly floating top, spilling oversized crumbs into a circling picnic; from the rim, you send the crumbs drifting away in a single file."
+  },
+  {
+    "id": "U2",
+    "title": "The Lid's Slow Bow",
+    "pitch": "You leap onto the giant music box lid near its hinge, or land on its far edge. The lid dips gently beneath you, revealing a tiny ballerina taking an unexpectedly deep bow; the far edge closes it, leaving only her surprised face peeking out."
+  },
+  {
+    "id": "U3",
+    "title": "A Comb With Somewhere to Be",
+    "pitch": "You grab a tooth of a giant floating comb and push off a nearby shelf, or squeeze between two teeth. Hanging on the outside sends the comb drifting sideways like a moustache; squeezing through makes it rotate until you emerge wearing its teeth like a crown."
+  },
+  {
+    "id": "D1",
+    "title": "Inspection by Moonlight",
+    "pitch": "You swat an inspection lamp toward the label reading OPEN or the one reading CLOSED on your parcel bed. The chosen word glows at cat height, and the inspector copies it: OPEN makes its jaws yawn repeatedly; CLOSED leaves it solemnly inspecting through shut jaws."
+  },
+  {
+    "id": "D2",
+    "title": "The Dock's Little Dip",
+    "pitch": "You jump onto the dock leveler's label marked RAISE or the one marked LOWER. The platform obediently tilts your parcel bed upward for a grand entrance or down into the waiting cart, where the cart's flap snaps up like an astonished mouth."
+  },
+  {
+    "id": "D3",
+    "title": "Practice Makes Crooked",
+    "pitch": "You paw a label marked CENTER onto a parcel or stick it near one corner. The label applicator copies your placement on the next empty box: centered produces a smart little badge, while the corner placement gives the box a jaunty paper ear."
+  }
+]

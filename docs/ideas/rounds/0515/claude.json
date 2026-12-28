@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:41:44.563Z",
+  "digest": "cd98d3643807ff15be114ec94c34b4cf4357788ece3bdf5ac3d48bd5484d4ee1",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A growing furry sleeve shows the push length at a glance, and lint-roller mischief is very believable. Risk: the stop-early versus push-far timing could feel fiddly with a swat."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A clean Depot rule: the label side sets the gate direction, and a gentle usher into a parcel outline is funny. Risk: being sent back may read as failure, not a second gag."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The ribbon wrap and the royal-train trail are two clear, charming outcomes from one swat. Risk: ribbon physics may cost frame time, and threading the loop needs forgiving aim."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Sequin flips make a cheap, tactile canvas, and the halo around the rump is a good reveal. Risk: the sequin color change may be too subtle to read from the floor."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin's view of one enormous cat eye is a strong comic image. Risk: real reflections strain the 60 fps budget, and the payoff happens from Robin's view, not at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The empty box throne is irresistible cat appeal. Risk: the RETURN branch just resets the cat, so one choice clearly beats the other and nobody tries it twice."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Peeking through a thimble dimple is a cute image of dream scale. Risk: both outcomes are a drifting thimble, so the consequence is faint and the choice feels hollow."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A needless spotlight on a loafing cat is a nice joke. Risk: both labels light a lamp, so the outcomes look too alike to reward trying the other one."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A comb with a ridiculous grin is a fresh dream image. Risk: the link between gap width and teeth behavior is arbitrary, and the springy teeth need costly deformation."
+    }
+  ]
+}

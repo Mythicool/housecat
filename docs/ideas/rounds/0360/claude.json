@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:34:09.711Z",
+  "digest": "351db6f32e2786f639ab1b511ee5dae76b0962621e4442bd714614d5feaf6fc5",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a still cat passing as a potholder, or a mitt thief Robin chases, gives two funny outcomes. Risk: the stove setting can read as unsafe, and the chase needs reliable pathing for Robin."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the CLOSED label opens a cat-sized flap, which rewards trying both labels. Risk: players may read the inverted label logic as a bug unless the parcel flap is easy to see at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a crumb trail that Robin reads like a clue is cheap and believable. Risk: 'sweeps toward the empty end' is hard to see, so the cause must be clear from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: tipping a floating jigsaw piece to frame sky or a huge watching eye is a strong dream image. Risk: the choice only changes a view, and the eye could feel scary instead of strange."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: tugging a cord to spotlight Robin's crossword is real cat mischief with a visible result. Risk: leaving the cord alone does nothing, and cord play can suggest an electrical hazard."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: the lamp stamps APPROVED on your shadow, which is a charming cat-height image. Risk: the giant red X can feel like a failure screen, and the game breaks its own no-failure tone."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a spinning top that blurs or slowly inverts the cat feels dreamlike. Risk: an upside-down camera in low gravity can cause motion sickness and costly camera work."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: a turntable that obeys labels and parks the cat facing the wall is a dry joke. Risk: both outcomes are only a camera turn, and the wall result gives no reason to try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: drifting inside a giant whisk cage is a nice image. Risk: a slight wire wobble or a passing bubble is a weak consequence, so the choice does not feel like it matters."
+    }
+  ]
+}

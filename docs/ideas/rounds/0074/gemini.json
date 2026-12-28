@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:27:42.339Z",
+  "digest": "af7d9073747c8b1a30ebec60d824335b29b4edc9513bda33fa540c3d3ecc3506",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Hiding silent versus meowing inside an EMPTY pouch delivers sharp, cheap label comedy on core cat verbs, though envelope walls risk occluding the ears and machine double-take at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Sticking an arrow label onto yourself so Depot sorters route you upright versus sideways is an inventive, replayable hook, but swatting a loose sticker onto your own flank risks finicky physics."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting a doorstop to snag Robin's belt versus loafing as a floor-level obstacle nails believable, cat-height comedy cheaply, though syncing the slow door swing with her walk risks awkward clipping."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Trading a cozy HOLD back-brush for tipping onto a cushion while the brush dusts empty air is charming and dirt-cheap to prototype, though two static floor zones risk feeling like a shallow switch."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Pulling a giant tape measure as a bridge or letting its snap tuck you into a boot tongue offers playful, zero-fail dream physics, though grab-and-float controls and curl-home arcs risk feeling janky."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Choosing a squeaky floorboard tease over quiet rug stealth gives a relatable Robin moment with a funny sock gag, though procedural peering and an elbow-height detail risk reading stiffly at cat level."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Turning a giant winding key to raise a rideable paper ballerina pairs cheap procedural chimes with dreamy scale, but staying on the floor to watch her sink is a passive alternate with awkward sightlines."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Collapsing a giant spyglass to pull a floating mitten closer is clever dream logic, yet pushing a tube inward while standing on it fights basic cat verbs and leaves the still branch passive and unclear."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Turning a rinse cup into a tiny cat hat versus a dry-tub plug chase has cute audio potential, but high tub walls hide Robin and detaching a chained plug for a cup catch feels contrived and fussy."
+    }
+  ]
+}

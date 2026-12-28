@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:28:51.639Z",
+  "digest": "cce53710387b79591394e53300aa31fd48b0e0d7f7b4242d5932edc52e488cc6",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Moving the WEIGH label nails the Depot's rule-bending hook with hilarious cat-height receipt comedy, though procedural paper physics and why a relabeled box prints cleanly need careful tuning."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Pouncing for a huge accordion chord versus hiding inside breathing bellows offers irresistible dual payoffs for procedural audio, but closing-pleat camera framing risks clipping or obscuring the reveal."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Rubbing or peeling a REST label turns a sorting paddle into a cozy ride or polite nudge at cat height, yet telegraphing what REST does and making rubbing feel causal instead of passive is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Burrowing under a FILL dispenser or swatting its label onto an empty box is punchy slapstick, but rendering convincing packing peanuts and ear-peek occlusion at 60 fps without hiding the side box is risky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting a giant paper windmill or towing it backward like a bewildered flower is cheap surreal fun, though the slow blade-spin option risks feeling thin compared with the drifting payoff."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Jumping from a chair to depress a bedroom door handle is iconic, readable cat mischief, but leaving it alone is a passive wait whose delayed pillow-versus-hallway payoff leans heavily on staging Robin."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Emerging in a stray sock versus revealing it under your paw is a sweet suitcase gag worth trying twice, yet the passive wait branch and procedural human-hand and cloth animations make it costly to sell."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tugging a giant button's thread or hopping through its holes fits the dreamlike under-sofa scale, but the wobble and peek payoffs feel too similar while thread physics and hole collisions risk jank."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Dragging a potholder to Robin as a mini rug has mild charm, but leaving it hung feels disconnected from the pancake-waving payoff and reads poorly from cat height without stronger interactive agency."
+    }
+  ]
+}

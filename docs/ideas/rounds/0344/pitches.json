@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Board That Summons Socks",
+    "pitch": "You step on the squeaky floorboard while Robin folds laundry, and she slides a sock over it to muffle the noise. Keep squeaking and she covers it with a ridiculous sock pile; tiptoe past and the pile stays neatly folded."
+  },
+  {
+    "id": "H2",
+    "title": "Drain Inspector",
+    "pitch": "You bat the bathtub plug across the empty tub, and Robin tries to stop it with her hand. Send it skidding again and she chases it on her knees; leave it beside the drain and she gives it a solemn pat."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Mitt's New Job",
+    "pitch": "You grab the dangling oven mitt and tug until Robin puts it on to play. Keep pawing and she makes the padded hand follow you around the kitchen; walk away and she hangs it back up, fingers drooping."
+  },
+  {
+    "id": "U1",
+    "title": "Spyglass Snail",
+    "pitch": "You jump onto a giant telescoping spyglass and push its barrel inward, sending a slow ripple through a floating row of lost buttons. Pull the barrel outward instead and the buttons drift apart, leaving one enormous button bobbing alone like a surprised moon."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Long Spring",
+    "pitch": "You swat the loose end of a giant coiled measuring tape and ride its gentle unspooling through the air. Jump off early and it curls around an oversized pencil; stay aboard and it loops loosely around you like an absurd striped scarf."
+  },
+  {
+    "id": "U3",
+    "title": "The Wandering Keycap",
+    "pitch": "You land on a giant floating keycap and tip it toward a nearby oversized keyboard. Nudge it into the empty slot and the whole keyboard slowly bows; push it away and the keycap drifts beside you like a tiny, square boat."
+  },
+  {
+    "id": "D1",
+    "title": "Wrong Way Practice",
+    "pitch": "You swat a loose direction arrow on a conveyor label until it points backward. The belt obligingly carries you past the same startled scanner twice; flip the arrow forward and you glide straight through while the scanner gives a relieved blink."
+  },
+  {
+    "id": "D2",
+    "title": "Tray With Stage Fright",
+    "pitch": "You loaf on one side of a tilting tray, and a sorting arm copies your lean instead of moving its parcels. Switch sides and the arm leans the other way; hop off and it stands upright, balancing a parcel on its head."
+  },
+  {
+    "id": "D3",
+    "title": "The Bellhop's Bell",
+    "pitch": "You press a service bell beside a label printer, and it spits out a WAIT label for the nearest sorting robot. Press again and the robot stacks another WAIT label on its forehead; leave the bell alone and it rolls away, labels fluttering."
+  }
+]

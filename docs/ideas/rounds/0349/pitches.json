@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Packing Supervisor",
+    "pitch": "Jump into Robin’s open suitcase and loaf perfectly still; Robin packs around you until only your ears poke above the clothes. Hop out instead, and Robin folds your abandoned blanket neatly on top, leaving the suitcase conspicuously cat-free."
+  },
+  {
+    "id": "H2",
+    "title": "Garland at the Threshold",
+    "pitch": "Swat the tinsel garland where it hangs across a doorway, and Robin ducks under its wildly swinging end. Sit perfectly still beneath it instead, and Robin holds it up for you, waiting while you conduct a very leisurely doorway inspection."
+  },
+  {
+    "id": "H3",
+    "title": "The Sock Drawer Witness",
+    "pitch": "Hide inside Robin’s open sock drawer, then pop up when Robin reaches in; a pair of rolled socks tumbles onto the floor like startled feet. Stay perfectly still instead, and Robin gently closes the drawer partway, leaving your whiskers on display."
+  },
+  {
+    "id": "U1",
+    "title": "Bellows Below",
+    "pitch": "Jump onto one end of a giant floating accordion to squeeze it; a single oversized button pops up beneath you like a tiny stage. Jump onto the other end instead, and a different button rises, carrying a lost mitten into view."
+  },
+  {
+    "id": "U2",
+    "title": "Pinwheel of One",
+    "pitch": "Grab the blunt coil of a giant closed safety pin and drift with it until its clasp points upward; a floating scrap of fabric settles over it like a flag. Let go early instead, and the turning pin wears the scrap as a skirt."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Strainer",
+    "pitch": "Swat a giant floating tea strainer by its handle to roll it over; a cloud of lost buttons spills out and drifts above you. Loaf inside it instead, and the buttons settle around your paws like an audience waiting for a speech."
+  },
+  {
+    "id": "D1",
+    "title": "Aisle for a Whisker",
+    "pitch": "Swat the sorting paddle toward its LEFT label, and the conveyor carries your cat-sized parcel box past a machine that bows as you pass. Swat it toward RIGHT instead, and another machine raises its rollers like a pair of surprised eyebrows."
+  },
+  {
+    "id": "D2",
+    "title": "The Tape Dispenser Salute",
+    "pitch": "Grab the loose end of tape beneath a READY label and pull; the dispenser wraps a short strip around your parcel box and snaps its handle upright in salute. Leave it alone instead, and the dispenser slowly droops until its handle touches the belt."
+  },
+  {
+    "id": "D3",
+    "title": "A Pause at the Parcel Lift",
+    "pitch": "Loaf perfectly still on a parcel lift beneath a WAIT label, and it raises you just high enough for a machine to slide a tiny cardboard crown onto your head. Jump off early instead, and the crown lands on the empty lift."
+  }
+]

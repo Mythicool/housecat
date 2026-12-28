@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:18:30.487Z",
+  "digest": "41a6f0c7c0b354d4370f8a8cdfec1e5ebdb92890d0f974d65be1c8a623d0aec8",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Turning a giant zipper into either a bridge or two waving ladders is an iconic, replayable Under choice, though keeping procedural tooth-climbing physics smooth at 60 fps is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Ambushing Robin with a sliding grocery bag or bailing so it pops up solo is hilarious cat-height slapstick, though tight bag framing and Robin's timing window could make the payoff hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swapping labels to get a gentle head-boop or a cozy paw cushion is a charming, cheap two-way Depot gag, though label legibility at cat height and thin systemic follow-through are key risks."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pulling a floor-level doorstop so the door trails towel-laden Robin is cheap, readable mischief, though pushing it farther under creates a static non-event unless Robin reacts strongly."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Freeing a chalk hoop or loafing to be gently lassoed uses cat actions with surreal Under charm, though neither outcome alters traversal or world state beyond a brief visual vignette."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Turning a turntable label to present your face or tail to a night camera is peak cat attitude and cheap to build, though the camera punchline is hard to read from cat height without a low cue."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant sundial lid or snapping its wall shadow away has striking Under imagery, though tracking a distant shadow splits cat-height framing and shutting the lid cuts the toy short."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Dragging pop-up tissues has classic cat appeal, but batting a tissue back into a mysteriously quiet box feels physically awkward and lacks a readable comedic reaction from Robin."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Rerouting a conveyor to cruise past identical empty shelves is a wry bureaucratic joke, but both labels end at the same shelf via passive waiting with little reason to try it twice."
+    }
+  ]
+}

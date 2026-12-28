@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Foggy Accomplice",
+    "pitch": "You paw a clear patch in the frosted window and crouch beneath it as Robin approaches. Robin spots one enormous eye and jumps; leave the patch untouched, and Robin waves at your fuzzy silhouette instead."
+  },
+  {
+    "id": "H2",
+    "title": "The Mat's Bad Alibi",
+    "pitch": "You hide under the bath mat and wait for Robin's bare feet. Pounce when they stop, and the mat rises like a startled turtle; stay still, and Robin carefully steps around the suspiciously breathing rectangle."
+  },
+  {
+    "id": "H3",
+    "title": "A Spoonful of Suspicion",
+    "pitch": "You hook a wooden spoon off the kitchen counter while Robin washes up. Drop it into an empty mixing bowl for a sudden clatter and Robin's theatrical bow, or carry it away quietly and watch Robin search the counter."
+  },
+  {
+    "id": "U1",
+    "title": "The Pink Horizon",
+    "pitch": "You swat a giant rubber eraser floating above a pencil line. Strike its clean end to erase a doorway into the white beyond; strike its dirty end and it leaves a huge gray mustache across the doorway instead."
+  },
+  {
+    "id": "U2",
+    "title": "Whisker Waiting Room",
+    "pitch": "You crouch inside a giant springy whisk as it drifts toward a floating cushion. Jump early and the wires fling you past it into a slow somersault; wait until they compress against the cushion and bounce neatly onto it."
+  },
+  {
+    "id": "U3",
+    "title": "A Cloud in Each Half",
+    "pitch": "You grab the clasp of an enormous floating coin purse and pull it open. Jump inside to discover a tiny cloud that carries you upward; release the clasp instead and watch the cloud squeeze out in one indignant puff."
+  },
+  {
+    "id": "D1",
+    "title": "The Reel Takes a Break",
+    "pitch": "You swat a cord reel labeled WIND beside your conveyor. The machine winds up a dangling cord and pulls your parcel bed close; leave the label facing away, and the cord slowly unspools, carrying your bed across the floor."
+  },
+  {
+    "id": "D2",
+    "title": "Approved for Napping",
+    "pitch": "You jump onto a rubber stamp labeled HOLD and press it onto your parcel bed. The conveyor stops while a machine tucks a blanket around you; jump beside the stamp instead, and the belt carries your bare bed onward."
+  },
+  {
+    "id": "D3",
+    "title": "The Umbrella Clerk",
+    "pitch": "You nudge a parcel label reading OPEN onto a collapsed packing umbrella beside your bed. A machine pops it up over you, startling a passing scanner; leave the label on the floor and the scanner politely glides past."
+  }
+]

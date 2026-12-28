@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:28:40.966Z",
+  "digest": "fe17a5976fac5d82f46e7abbb1c45ebf6f1b9f5b02624661033e3551a297f42f",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pouncing on thumb versus cuff gives a believable, funny cat-and-human choice with a clear payoff. Risk: Robin's hand and mitt animation must read clearly from behind the chair leg."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Ambushing your own reflection is real cat behaviour and rewards a second try toward Robin. Risk: live mirror reflections are costly at 60 fps, and Robin's face under the chair may confuse players."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A label that changes what the scale shows is pure Depot logic, and the plump picture is a cheap joke. Risk: the choice is passive, so the second outcome may feel like an anticlimax."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A wind-up mouse combing dust stripes, then dusting the ceiling upside down, is whimsical and easy to see. Risk: a dense dust volume with stripe trails could exceed the particle budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Meowing inside versus outside a thimble is a cheap, sound-led choice with a funny spotty face. Risk: a dust ring and settled dust may read as too similar, which weakens the contrast."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A fuzzy lint-roller stripe is a cute, readable trail across the rug. Risk: the tile outcome uses a reflection gimmick that feels arbitrary, and the furry look may not read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Springing off a giant jaw harp gives a nice bouncy moment in the dream space. Risk: few players know what a jaw harp is, and wearing the dust is a weak difference between the two sides."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Moving a PUSH label to steer a gate fits the Depot's rule that machines obey labels. Risk: swatting a label onto your own side is hard to read, and the gate's swing direction is a small payoff."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hiding under a WAIT label, with only your tail delivered, is a gentle joke. Risk: the default outcome is that nothing happens, so the choice feels static and gives little reason to try again."
+    }
+  ]
+}

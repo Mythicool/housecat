@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:01:33.850Z",
+  "digest": "12bba84ac0f4abaf0e3fb651c6f0d6c17ec25f673c4cdc363411cb4c7c1bbdba",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A walking bag and a head-poke reveal give two warm Robin reactions that players will want to compare. Risk: Robin's double take and apple slide need clear, well-timed animation to land."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "The label-obeying turntable spins either the cat or the parcel, which is cheap to build and easy to read. Risk: the tail-flag payoff needs a good camera angle so it reads at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing where to land on a drifting snowflake is a dreamy, skill-based choice with two clear paths. Risk: center versus tip zones must be easy to see, or the result will feel random."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A locker that 'delivers' the cat through its own hatch is a delightful use of label logic. Risk: the stay-outside empty tray result is weak next to the inside result, so players may only try it once."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Gentle tug versus yank is a natural cat choice, and a scarf-fringe hat is funny. Risk: cloth simulation for the scarf may cost too much in the 60 fps budget, so it needs faked or baked motion."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The machine treats the cat as 'contents' and boxes its head, which is a good joke. Risk: picking a slot is abstract, and a box over the head may block the player's view."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A spoon bridging an upside-down colander is a readable, silly image. Risk: it is unclear why the spoon falls, and stable balance physics may make the result unreliable."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Pull versus circle gives a reveal or a lopsided sash on a giant spool. Risk: thread winding costs a lot to simulate, and 'swim around' does not fit existing cat actions well."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A shadow that gives a key a tall hat is a whimsical idea. Risk: dynamic shadows are hard to read and expensive at 60 fps, and both results are passive visuals with little payoff."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:28:20.394Z",
+  "digest": "c4868d44f5cc333686e04b5719f1d65b9c66a31933e5e9906c6626935424474b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Directly weaponizes Depot's label rule with a hilarious, cat-height self-versus-machine hood gag, though triggering self-sticking clearly with basic cat inputs needs careful affordance."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Turns a literal floor-delivery label into relatable cat spatial comedy—riding high versus peeking through slats—though narrow pallet gaps risk camera clipping and fussy alignment."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Delivers a punchy low-gravity impulse toy with a bold crooked-star payoff, but making a rigid stamp plausibly mark its own handle without drifting off-screen is a tricky physics and framing risk."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Rewards playful dwell timing with a readable fur crest and absurd wearable FRAGILE sash, though linking an air curtain to label printing feels contrived and a trailing sash risks clipping."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Captures believable household swatting mischief with tidy floor-level footwear payoffs, but reaching a coat shoulder splits vertical cat-height framing and needs a Robin reaction to land."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Pairs cozy sunbeam loafing with an endearing Robin slipper gag, yet flat rug silhouettes foreshorten poorly at cat height and the curled oval lacks an equally funny payoff."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Uses one giant Under prop cleanly in both directions for wearable-ring versus lint-parade visuals, but tight tunnel cameras and translucent lint overdraw threaten 60 fps and shallow spectacle."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Offers whimsical Under imagery beside a giant mitten, yet swatting opposite ends of a slender floating needle is finicky and both quiet balancing outcomes read weakly at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Creates a charmingly cozy kettle vignette, but a passive pose swap lacks household mischief or Robin interaction and cheap 60 fps procedural steam rarely reads cleanly as a crisp hairstyle."
+    }
+  ]
+}

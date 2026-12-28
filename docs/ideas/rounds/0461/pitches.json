@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Fly on the Inside",
+    "pitch": "You swat at a fly on the window. If you tap the glass, it hops onto your nose, and Robin quietly points it out. If you wait instead, it lands on Robin’s glasses, and you get to watch the search."
+  },
+  {
+    "id": "H2",
+    "title": "The News Folds Back",
+    "pitch": "You jump onto Robin’s open newspaper as they fold it. Stay put and your head pokes through a gap like an unexpected headline; hop off and the fold uncovers a toy mouse Robin had been sitting on."
+  },
+  {
+    "id": "H3",
+    "title": "The Radiator's Audience",
+    "pitch": "You paw a loose radiator cover, opening a gap where a forgotten hair tie peeks out. Pull it free and Robin finds you wearing it as a bracelet; let it spring shut and the hair tie shoots across the floor."
+  },
+  {
+    "id": "U1",
+    "title": "A Color You Can Chase",
+    "pitch": "You swat a floating glass prism toward a giant wall, painting it with a wide rainbow. Chase the red end and your shadow turns enormous; push the prism the other way and the rainbow slides across your fur instead."
+  },
+  {
+    "id": "U2",
+    "title": "Raft With a Secret",
+    "pitch": "You jump onto a cork raft drifting above a giant tabletop. Land near the edge and it tips, revealing a tiny drawing underneath; land in the middle and the raft floats level, carrying you past the hidden picture."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Keycap",
+    "pitch": "You loaf on an enormous floating keyboard keycap, slowly pressing it into a cushion of air. Stay there and a giant letter appears in the mist; jump off early and the keycap rebounds, popping the letter like a bubble."
+  },
+  {
+    "id": "D1",
+    "title": "Paperwork With Ears",
+    "pitch": "You hide beneath crumpled packing paper beside a label reader. Stay hidden as it passes and the machine folds the paper into a tidy parcel with your ears sticking out; leap free and it neatly wraps your abandoned hiding place."
+  },
+  {
+    "id": "D2",
+    "title": "The Shelf Remembers",
+    "pitch": "You jump onto a lost parcel shelf and nose one label toward the scanner. Its slot lights up, revealing a parcel tucked behind it; leave the label facing inward and the shelf delivers you a polite cardboard divider instead."
+  },
+  {
+    "id": "D3",
+    "title": "Return to Kneader",
+    "pitch": "You knead a parcel label that says RETURN, creasing it until the machine reads TURN. The sorting platform rotates you to face the wall; leave the label flat and the belt carries you back to your starting mat."
+  }
+]

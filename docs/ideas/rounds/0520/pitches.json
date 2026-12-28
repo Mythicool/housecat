@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sock Signal",
+    "pitch": "You swat a sock hanging from the drying rack. If you tug it down, Robin picks it up and starts offering you socks; if you leave it dangling, Robin walks past while it keeps waving over your head."
+  },
+  {
+    "id": "H2",
+    "title": "The Cubes Have Escaped",
+    "pitch": "You paw an ice tray on the kitchen floor. Tip it toward Robin and cubes skitter to their feet, prompting an awkward little dance; tip it toward yourself and you get a chilly crowd of cubes instead."
+  },
+  {
+    "id": "H3",
+    "title": "A Lesson in Doorstops",
+    "pitch": "You grab a foam doorstop and drag it beside Robin's bedroom door. Leave it there and Robin starts using your chosen spot, keeping the door open; hide it under the bed and Robin keeps nudging the door shut."
+  },
+  {
+    "id": "U1",
+    "title": "A Minute Goes Missing",
+    "pitch": "You jump onto one half of a broken giant hourglass and nudge its floating sand. Send a clump through the narrow neck and it blooms into a golden cloud; keep it outside and it gathers into a wobbling lump."
+  },
+  {
+    "id": "U2",
+    "title": "Dots in Slow Motion",
+    "pitch": "You leap onto a drifting giant domino and swat either end. Hit the spotted face and it slowly rolls you toward a soft cushion of dust; hit the blank back and you float beside it as the spots turn away."
+  },
+  {
+    "id": "U3",
+    "title": "The Gigantic Zipper",
+    "pitch": "You grab the pull of a giant lost zipper and drift along its teeth. Close it and the two loose fabric edges meet beneath you; open it and they float apart, revealing a single enormous polka dot underneath."
+  },
+  {
+    "id": "D1",
+    "title": "Stick Here, Please",
+    "pitch": "You press a suction cup onto a parcel marked HOLD. The sorting arm copies you, sticking cups across the box until it resembles a rubbery hedgehog; peel your cup away first and the arm stacks its cups neatly instead."
+  },
+  {
+    "id": "D2",
+    "title": "The Lighthouse Learns",
+    "pitch": "You swat the loading bay light while standing on a parcel marked SIGNAL. The light copies your swat, flashing at every passing box; loaf beneath it instead and the light settles into one long, sleepy glow."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Long Address",
+    "pitch": "You grab the end of a label maker's paper strip and walk across a parcel marked MEASURE. The machine copies your route with a ridiculously long label; bite the strip short and it prints a neat little square."
+  }
+]

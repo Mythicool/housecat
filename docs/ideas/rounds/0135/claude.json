@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:35:22.520Z",
+  "digest": "056d44bea48360d9b05cae4e6efbb345557715ed06ad445aab8b32b53759e2ef",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Two warm, readable outcomes from one cozy act, towel walls or sock handoffs, and both feel like real cats. Risk: cloth stacking can blow the frame budget unless the towels are simple rigid props."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin learning to offer a foot for inspection is a lovely, lasting payoff from a tiny choice. Risk: the learned habit must persist and show clearly, or the second choice reads as just sitting."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Cushions stacking under a loafing cat is funny and fits the label rule well, and swatting the label shows the logic. Risk: the stay-still branch is passive and may feel like waiting, not choosing."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Teaching a scanner a squeak by timed meows is distinctive and cheap to build. Risk: the flash timing needs a clear tell, and wrapping the tail must read as gentle, not restraining."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Knocking things off counters is classic cat mischief, and the antenna image is silly. Risk: the chin-tuck needs close hand-to-cat animation, and the hang-it-back branch is flat."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A literal-minded hand truck gives a dignified ride or a crooked-flag dangle, a strong Depot gag. Risk: dangling seems to break KEEP UPRIGHT, so the label logic may confuse players."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a drifting crumb like a grand explorer is a charming, cheap image. Risk: batting the crumb back onto the eraser is a weak payoff, so the choice feels one-sided."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The shutter flower and the lampshade reveal are striking dream spectacle. Risk: center versus rim landing is hard to read at cat height, and closing blades may feel like a trap."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A ribbon hoop and a reel hat are playful shapes. Risk: ribbon physics is costly at 60 fps, and pull direction versus release timing is fiddly and hard to read."
+    }
+  ]
+}

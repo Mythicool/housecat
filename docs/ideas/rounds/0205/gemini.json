@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:56:02.375Z",
+  "digest": "9e8e0a165f40c8c6868fd54b39b68f761caaa1703001fe2795b49a0f28793d6e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swapping HOLD and GO on a clock to pause a conveyor or summon an empty box nails The Depot's core rule cheaply, though framing clock and belt together at cat height is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a giant bouncing stamp to paint huge ink dots—or bailing early to claim the last blank spot—is a cheap, tactile joy, though steering a pogo-like stamp without feeling floaty is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Loafing in a sunspot to defy Robin's rug-folding or bolting to leave a baffled search is peak household cat comedy, though faking smooth rug-curling around a cat silhouette at 60 fps is risky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Meowing inside a giant whistle for slow jet-propulsion versus swatting the rattling pea is hilarious and great for procedural audio, though enclosed interior camera occlusion at cat height is a big risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Posing atop pallets for the night shift or hiding so the lift presents just a poking tail is a sharp, cheap visual gag, though the shop-window punchline clashes with cat-height camera framing."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Popping a suctioned sink strainer versus waiting for Robin's shoelace-through-holes game feels genuinely catlike, though the multi-step fetch-and-place setup bloats prototype scope and slows retries."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Contrasting an AIR DRY fur poof against a GENTLE center part gives an instant silhouette gag, though fixed labels and a purely cosmetic payoff risk losing replay value after one try."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Trading coat-snow swats with Robin's mitten or ducking under for a white eyebrow is cute, though hanging coats sit above cat height and an eyebrow gag is hard to read from behind the cat."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Balancing a giant compass needle between two magnets has dreamy Under imagery, though invisible forces and being turned by the whiskers after releasing the needle make cause-and-effect muddy."
+    }
+  ]
+}

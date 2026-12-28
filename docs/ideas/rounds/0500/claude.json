@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:12:29.761Z",
+  "digest": "7b847b205a8cf3620bca8c22f25e0e2069e374fc7c0f39161c284acc1ecf14e8",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Crunching versus hiding still is a real choice, and Robin's peek with popping ears pays off at cat height; risk is that the escalating nods need subtle, well-timed Robin animation."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A tissue trail Robin gathers and a tissue-ghost reveal are iconic cat mischief worth repeating; risk is the trail and draped-cloth simulation straining the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Riding a drifting chime bubble or swatting it back to ring again is dreamy, readable and cheap to build; risk is making a sound-bubble ride feel solid enough to trust."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Moving one label changes which machine obeys, which shows the Depot rule cleanly, and the frozen fan is a dry joke; risk is that a stopped fan is a quiet, easy-to-miss payoff."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A scanner earnestly inspecting an empty platform is a cheap, funny consequence; risk is that riding a turntable feels passive, with too little cat agency."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A chalk doorway that folds into a welcome mat suits procedural line art; risk is that pawprints appearing overhead is an abstract result that players may not read as caused by them."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Loafing while Robin brushes around you is warm and believable; risk is the cost of mirror reflections and cramped counter camera angles."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The SCENIC lap past a cardboard beach is a charming label gag; risk is a long, passive conveyor ride with low agency and a slow payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A shadow wearing the pointer like a hat is a lovely image; risk is that dynamic shadows are costly and the sundial cause-and-effect is hard to read from cat height."
+    }
+  ]
+}

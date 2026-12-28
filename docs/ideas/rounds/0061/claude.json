@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:57:46.644Z",
+  "digest": "b034f3b1201147bd2980267e5973cfc3c07fe40069570b5518a09795ad73f12c",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Rubbing frost to find Robin's eye, then nose, in the wrong spot is a funny peekaboo worth repeating; the risk is a cheap frost-clearing mask and a believable reason for Robin to be outside."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A cup that becomes a stair or a little boat gives two equally charming results from one swat; the risk is that rolling the cup with the cat inside upsets camera and controls."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A machine that stamps CAT or crowns an upright envelope is a clear, funny label joke; the risk is that a descending stamp feels threatening, and that orientation is not really a label."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "FRAGILE versus EXPRESS gives a slow ceremony or a brisk slide, which teaches the label rule cleanly; the risk is that both choices end in a similar place, so the choice feels thin."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Making Robin bend and lose a slipper is believable mischief; the risk is that the salute alternative has no clear cause and two Robin reaction animations cost a lot for a small payoff."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin opening the footstool only to find the cat already seated is a warm, believable gag; the risk is muted results at cat height and a fiddly paw-in-loop tug."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A cord reel that reroutes by label has a nice delivery-cart payoff; the risk is that release timing against a turning label is hard to read and feels like a failure test."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Spectacles that rescale an apple are a distinctive dream image; the risk is costly lens-distortion rendering, and both outcomes end in the same bobbing, so the choice barely matters."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "An eraser bridge is a fair lost-things puzzle; the risk is that it reads as generic block-pushing, and the wobble with an invisible hat gives no clear consequence."
+    }
+  ]
+}

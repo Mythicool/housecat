@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Packing Assistant",
+    "pitch": "You jump into Robin’s open suitcase and settle on either the folded shirt or the empty half. Choose the shirt and Robin lifts you out with a perfectly cat-shaped crease; choose the empty half and your ears poke through the partly closed lid."
+  },
+  {
+    "id": "H2",
+    "title": "The Garland Tailor",
+    "pitch": "You swat one end of a tinsel garland draped over a chair. Tug the near end and it slides into a glittery collar around the chair leg; tug the far end and it lands across Robin’s slippers like a tiny red carpet."
+  },
+  {
+    "id": "H3",
+    "title": "The Umbrella Stand-In",
+    "pitch": "You push a closed umbrella lying beside the sofa, choosing its curved handle or its pointed tip. The handle turns it into a rocking cradle for your front paws; the tip rolls it away until the handle politely catches Robin’s ankle."
+  },
+  {
+    "id": "U1",
+    "title": "The Accordion Landing",
+    "pitch": "You leap onto either end of a giant drifting accordion. Land on the keys and its bellows open, lifting you above the reeds; land on the bellows and they close, gently squeezing a row of buttons out like startled teeth."
+  },
+  {
+    "id": "U2",
+    "title": "Pinwheel Passenger",
+    "pitch": "You grab the coiled end of a giant open safety pin and kick toward either arm. One kick spins you slowly around its blunt clasp; the other swings you beneath the long arm, where your reflection races along the shiny metal."
+  },
+  {
+    "id": "U3",
+    "title": "The Teacup Moon",
+    "pitch": "You jump onto a giant floating teacup, choosing its rim or its handle. The rim tips the cup until you float inside its painted flowers; the handle turns it upright, leaving you perched like the world’s smallest cup ornament."
+  },
+  {
+    "id": "D1",
+    "title": "Paddle Service",
+    "pitch": "You swat a sorting paddle beneath two clearly marked parcel labels: LEFT and RIGHT. Swat LEFT and the machine sweeps you into a waiting basket; swat RIGHT and it sweeps the basket over you, leaving your tail sticking out."
+  },
+  {
+    "id": "D2",
+    "title": "Tape for Two Occasions",
+    "pitch": "You step onto a tape dispenser’s pedal beneath two labels, WRAP and RELEASE. Choose WRAP and a loose paper loop circles your middle like a belt; choose RELEASE and the dispenser flicks an existing loop off, where it lands around its own handle."
+  },
+  {
+    "id": "D3",
+    "title": "The Inspection Mirror",
+    "pitch": "You meow beside an inspection mirror marked FRONT on one side and BACK on the other. Face FRONT and the machine raises the mirror to inspect your nose; face BACK and it lowers the mirror, giving your tail an unexpectedly attentive audience."
+  }
+]

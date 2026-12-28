@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:27:09.535Z",
+  "digest": "7fd7d041628ef57f33177dddd25ed0986f27ed9dac99ebba9aa356135eb12803",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turning yourself into a labeled parcel to steal a bow nails Depot's rule with a cheap, joyful toy, though players may expect the stolen label or bow to trigger further machines."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing on a weighbridge to foil a LIGHT parcel or hopping off in time pairs an iconic cat verb with crisp, cheap timing, though an overhead lamp risks sitting above cat-height framing."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Pulling a hanging towel to expose a recipe or become a little ghost Robin reads to is pure cozy mischief, but procedural cloth draping over the cat and telegraphing the two corners cleanly will be tricky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Pulling a giant spyglass to reveal a painted eye or slamming it shut for a floaty air-puff recoil is a cheap, tactile Under toy, though grab-vs-push controls on one rim can feel fiddly and wear thin fast."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Choosing a loud floorboard jump to summon Robin or a silent edge creep that springs a hidden duck reads cleanly at floor height, though edge-creeping can feel finicky and the duck gag only surprises once."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Flipping a parcel arrow to reroute a conveyor or reveal a mirror-image arrow machine fits Depot cleanly and cheaply, though telling swat-left from flatten-right apart on one loose sticker risks muddy input."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Digging out a buried sailboat versus jumping on its stern to tip the passenger skyward offers a charming seesaw contrast, but procedural sand excavation and a tiny waving figure risk poor readability at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Tipping a wet spoon onto Robin's sleeve or taking the drip yourself captures believable cat comedy, but a single water drop and subtle reaction are hard to read procedurally and leaving it alone feels passive."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Spinning a giant floating oven dial to pop out bread or a chef-hat fish is trivial to prototype, but both choices act like a flat A/B picture switch with weak physical payoff and thin under-sofa logic."
+    }
+  ]
+}

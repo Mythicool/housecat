@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Coat's Last Snow",
+    "pitch": "You pat the snow clinging to Robin’s coat hem, sending a tiny drift onto the doormat. Robin comes back to find your pawprints already crossing it. Leave the hem alone, and the melting snow makes a puddle you can delicately step around."
+  },
+  {
+    "id": "H2",
+    "title": "Window Patrol",
+    "pitch": "You swat at a fly on the window, making it hop to the next pane while Robin follows it with a cloth. Sit and watch instead, and the fly lands on Robin’s nose, giving you a much closer inspection."
+  },
+  {
+    "id": "H3",
+    "title": "The Toothbrush Audience",
+    "pitch": "You jump onto the bathroom counter and dip a paw into Robin’s empty rinsing cup. Robin pauses mid-brush to offer you a drip from the tap. Stay on the floor and meow instead, and Robin performs the rest of the routine for an audience."
+  },
+  {
+    "id": "U1",
+    "title": "North Takes a Nap",
+    "pitch": "You grab a loose compass needle and drift around its floating brass pivot. Release it pointing toward a giant boot, and it slowly swings back, revealing the boot was turning. Hold on longer, and you circle together like a reluctant dance pair."
+  },
+  {
+    "id": "U2",
+    "title": "The Upside-Down Visitor",
+    "pitch": "You jump onto a giant glass prism and peer through its sloping face at an enormous floating teapot. Nudge the prism, and the teapot appears upside down. Stay still instead, and your own stretched reflection seems to be inspecting the pot."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Keyring",
+    "pitch": "You hook a paw through a giant loose keyring and push off an oversized book. The ring rolls gently through the air with you dangling inside like its newest key. Let go early, and it rolls on alone while you drift after it."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Penthouse",
+    "pitch": "You jump onto a stack of empty pallets beneath a label reading STACK HERE. A forklift carefully adds one empty pallet below you, raising your perch. Loaf on the floor beside the stack instead, and it parks a pallet beside you like a reserved seat."
+  },
+  {
+    "id": "D2",
+    "title": "Handle With Rustle",
+    "pitch": "You pounce into crumpled packing paper under a label reading QUIET DELIVERY. A conveyor stops at each rustle, then inches forward when you settle. Walk beside the paper instead, and the belt carries the silent bundle smoothly to its waiting shelf."
+  },
+  {
+    "id": "D3",
+    "title": "The Waiting Scale",
+    "pitch": "You sit on a parcel scale beside a label reading WEIGH BEFORE MOVING. The belt waits while the display flickers with every tail twitch. Step off, and the display settles at zero; the belt sends the empty scale away for delivery."
+  }
+]

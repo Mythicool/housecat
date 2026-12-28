@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:45:02.625Z",
+  "digest": "309ccb118f364773b39644ebdbb611a74385a6baa79d92cf2f00f74c2bfa7061",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Classic cat-with-tape comedy meets literal Depot rules in a cheap seal-box-or-tape-yourself choice, though keeping the back-tape aftermath funny without bespoke animations is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Peak household mischief pits getting packed around against flopping the lid shut with a dangling sock, though staging Robin's packing cleanly without the lid blocking a cat-height camera is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Floor-level parcel comedy lets you reject boxes or sort yourself into a blinking return lane cheaply, though directional swatting can feel finicky and the blinking lane risks stalling without a clear beat."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pull tension offers a hilarious choice between a glittery heap and towing a giant cushion at cat height, though distinguishing gentle vs. hard tugs cleanly without janky rope-snag physics is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Musical accordion puffs pair strong procedural audio with two contrasting dreamy landings, though mid-air steering can feel floaty at cat height and two distinct landmark payoffs stretch prototype scope."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Loafing under a literal bow maker is ultra-cheap with great oversized silhouette comedy, though stamping the same bow beside you instead of on you makes the two outcomes feel too parallel to try twice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Giant drifting sewing notions offer dreamy thread-loop and slow-orbit imagery, though swatting a pin away yet riding it by your front paws muddles physical causality and complicates cheap animation."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Wiping a clean streak across giant scribbles has neat tactile appeal, but jumping away just to watch graphite crumbs drift feels like abandoning the toy and the streak is hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Swatting a hanging mitt into a point or wave is cheap to build, yet differentiating thumb vs. cuff hits is fiddly for a small cat and both subtle rotations fall flat without a clear Robin reaction."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:20:37.397Z",
+  "digest": "b15c30b19f58111beeeb56837850edcc512870b2fcf5efd67bd6bf33bb7b4e44",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Pure Depot logic turning one tag into a climbable ramp or a gravity toy dispenser at low cost, though the hoist tilt risks obscuring the waiting toy at cat height or wedging the cat without gentle push-out."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Delightful, dirt-cheap cat dilemma between crushing a cereal box into a sofa ramp or keeping it tall for eye-level peek-a-boo with Robin, though players may flatten it by accident before spotting the peek option."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Instantly funny household stealth where wearing a sliding newspaper contrasts with Robin spotting you, though going under paper risks obscuring the crumb at cat height and making Robin's slide feel like a fail state."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tactile dream-scale top that turns tip-vs-rim swats into either travel toward a hovering hat or a cheap stripe-painting toy, though telegraphing and cleanly separating the two swat zones on a sideways cone is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Clever FRONT re-labeling with an unforgettable giant ear-shadow payoff that fits The Depot cleanly, though the non-hiding box end lacks its own reward and swatting loose labels onto exact faces can feel fiddly."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Charming literal-label gag with crisp cat-height framing as the door halts at paw level or reveals a mop, though the under-door versus sensor trigger feels finicky and a bewildered mop is hard to sell procedurally."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Sweet, cozy shadow play between interrupting Robin's book and getting a wave on the wall, though framing an under-table cord alongside the book and wall at cat height is tough and leaving the cord alone feels passive."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Cute weight-tipping thimble shortcut and rim perch that fit The Under's scale, though thimble dimples aren't holes so the paw-through-dimples payoff reads confusingly and jumping inside risks tight camera clipping."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Evocative giant-jigsaw bridge imagery for The Under, though flipping the piece just to slide back onto the rug you started on lacks real motivation and turning a giant flat slab strains simple cat actions."
+    }
+  ]
+}

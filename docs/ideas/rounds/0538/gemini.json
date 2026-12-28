@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:26:44.695Z",
+  "digest": "c3939b2ff38044e7c295e30a8d4e7dc8dab7e8fd7e837e63b01fe8fe55192dda",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Loafing versus stretching turns literal Depot rules into instant physical comedy via a comically long printed tag, though the scale display risks sitting above cat eye level unless angled low."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a floor mirror creates a replayable choice between an under-dresser reflection gag and a sunbeam prank up Robin's sock, though believable floor reflections risk straining the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Analog winding lets you coax a giant mouse into waddling or accusingly spinning in place with great procedural audio, though grabbing and drifting backward to wind risks feeling fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Putting a FOLD HERE label on your own back instead of the flap delivers a hilarious cardboard-wrapped cat gag, though back-sticking inputs and wrap-around clipping are tricky to prototype cleanly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Tricking a literal weighbridge into flashing WAIT at your tail is dirt-cheap to build and pure Depot humor, though the payoff is slight and depends on a narrow hop-timing window."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Meowing into a giant drifting handset makes a dreamy procedural echo toy, though reorienting the receiver with basic cat actions is awkward and the cheek-fur puff may read too subtly."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Pulling versus pushing a drying mug pairs a secret fish reveal with classic innocent-cat mischief for Robin, though painted art inside a cup is hard to read at cat height and handle-hooking feels fussy."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Turning a fridge magnet into a silly hat for a hidden kitten drawing is cute, but peeling versus pressing demands human finger dexterity, sits awkwardly high on a fridge, and leaves Robin unused."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Digging out a giant buried sailboat fits The Under's mood, but two static partial reveals offer little reason to retry, hidden bow-versus-stern geometry reads blindly, and sand deformation is pricey."
+    }
+  ]
+}

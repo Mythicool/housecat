@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Slipper's Tongue",
+    "pitch": "You hook a paw into Robin's slipper and pull its tongue out, revealing a forgotten cat toy tucked inside. Leave the tongue alone and climb into the slipper instead, and Robin finds you wearing it like an enormous shoe."
+  },
+  {
+    "id": "H2",
+    "title": "A Draft Beneath the Desk",
+    "pitch": "You swat the desk fan's tilting cage upward, sending a loose note fluttering against Robin's face and exposing a hidden doodle beneath it. Push the cage downward instead, and the note stays put while Robin's trouser cuffs dance."
+  },
+  {
+    "id": "H3",
+    "title": "The Secret Under Supper",
+    "pitch": "You nudge your empty food bowl across the kitchen floor, uncovering a smiley face Robin drew on the mat beneath it. Push the bowl back over the face, and Robin kneels to draw a matching smile on your bowl."
+  },
+  {
+    "id": "U1",
+    "title": "Ribbon Landing",
+    "pitch": "You grab the end of an unspooling ribbon and drift with it toward a giant floating suitcase. Release it early and the ribbon curls around the handle like a bow; hold on longer and you arrive wrapped in the bow yourself."
+  },
+  {
+    "id": "U2",
+    "title": "Through the Wrong Lens",
+    "pitch": "You leap onto one lens of a pair of giant floating spectacles, tipping it toward a tiny distant door that suddenly looks enormous. Land on the other lens instead, and the door shrinks while your own paws become magnificently large."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleeping Music Box",
+    "pitch": "You drift down onto a giant music box's raised winding key and push it with both paws. Turn it forward and a ballerina rises wearing a sock as a hat; turn it backward and the sock rises without her."
+  },
+  {
+    "id": "D1",
+    "title": "Rush Hour Spiral",
+    "pitch": "You swat an EXPRESS label onto the spiral chute, and the machine sends your box whipping down past the same startled worker three times. Use a SLOW label instead, and the box inches down while the worker walks beside it."
+  },
+  {
+    "id": "D2",
+    "title": "Tailgate Instructions",
+    "pitch": "You jump onto a van ramp and paw its UP label, making the ramp lift you level with a stack of waiting parcels. Paw DOWN instead, and it lowers you beside a delivery driver who politely scans your tail."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Careful Sealer",
+    "pitch": "You rub against the label on a carton sealer, turning its HANDLE WITH CARE instruction toward the machine. It gently tucks the box flaps around you like a blanket; turn the label away and it briskly tapes your empty box shut."
+  }
+]

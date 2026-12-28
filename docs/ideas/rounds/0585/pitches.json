@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Basket Balcony",
+    "pitch": "You jump into Robin’s laundry basket and shift your weight. Lean toward the handle and a sleeve spills over the rim like a flag; lean away and Robin lifts the basket to discover two ears poking out."
+  },
+  {
+    "id": "H2",
+    "title": "Morning Footwear Negotiations",
+    "pitch": "You grab one of Robin’s slippers by its fuzzy cuff and drag it under the table, leaving Robin to hop after you in the other. Drop it beside the bed instead, and Robin steps into a slipper full of cat."
+  },
+  {
+    "id": "H3",
+    "title": "The Lemon Squeezer’s Secret",
+    "pitch": "You swat the handle of an empty lemon squeezer on the kitchen mat. Tap gently and its jaws clap once; give it a harder shove and it rolls open, leaving you staring at a little yellow grin."
+  },
+  {
+    "id": "U1",
+    "title": "Shutter Island",
+    "pitch": "You jump onto the blades of an enormous old camera shutter suspended in low gravity. Land near the rim and the blades close beneath you like a metal flower; land in the center and you drift through its open eye."
+  },
+  {
+    "id": "U2",
+    "title": "The Unspooling Road",
+    "pitch": "You grab the loose end of a giant ribbon as its spool drifts past. Hold on and the unspooling ribbon carries you in a lazy arc around it; let go early and the ribbon curls around the spool like an oversized mustache."
+  },
+  {
+    "id": "U3",
+    "title": "Whisk Balloon",
+    "pitch": "You squeeze inside the wires of a gigantic floating whisk and push off a nearby wall. Jump out at the top and the whisk drifts away empty; stay curled inside and it slowly rotates, turning you into its bewildered centerpiece."
+  },
+  {
+    "id": "D1",
+    "title": "Express Handle",
+    "pitch": "You jump onto a hand truck whose label reads EXPRESS, and the warehouse rolls you toward a loading door. Loaf on the platform to ride upright; hang from the handle and it tips back, presenting your face to the door scanner."
+  },
+  {
+    "id": "D2",
+    "title": "The Long Way Down",
+    "pitch": "You crouch at the mouth of a spiral chute beneath two labels. Swat SLOW and the chute rotates you down in stately circles; swat HOLD and it stops halfway, leaving you displayed in its open side like a parcel in a shop window."
+  },
+  {
+    "id": "D3",
+    "title": "Return Address Pillow",
+    "pitch": "You meow beside a warehouse label printer until it spits out a RETURN label. Sit on the label and a machine carries you back to your starting mat; push it onto a cushion instead and the cushion gets your ride."
+  }
+]

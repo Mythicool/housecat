@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:58:34.983Z",
+  "digest": "13abd1e03406170608146df835e4747f99f38c51f1e66275005f39331edebe43",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: one jump gives two readable outcomes, a framed pose or a bag scooting across the floor. Risk: tail steering may feel loose and turn a cheap gag into a fiddly control problem."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: meowing or hiding shows that the locker obeys its label, giving a bridge or a funny scanner reveal. Risk: hiding inside cuts the cat out of view, so the door-hop must stay readable from outside."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: which scarf end you pull decides between a bridge and a hammock under Robin's face. Risk: cloth physics is costly at 60 fps and may sag in ways players can't predict."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: where you stick the label tells the arm what to do, which fits The Depot's rule best. Risk: the low-label payoff of one tube is weak, so players may never try it twice."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a point hit gives a revolving bridge and a center hit gives a doily landing, which reads clearly and is charming. Risk: swatting accurately while drifting may frustrate players at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: pulling the key reshapes the ring into a perch or a ramp, and the trailing keys add charm. Risk: inward and outward pulls are hard to read while drifting, so the outcome may feel arbitrary."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a shadow as a stepping path is the most distinctive dream idea. Risk: real-time shadow geometry is expensive, and the slipper branch has no clear payoff."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: Robin's sock reunion is a lovely, believable bit of character comedy. Risk: gentle and hard tugs are a weak input split, and the result changes almost nothing in the room."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: standing or loafing changes the wrap shape, and the ears poking out like flags is a cute image. Risk: wrapping a cat can read as trapping it, and neither result opens a new path."
+    }
+  ]
+}

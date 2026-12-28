@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:53:44.114Z",
+  "digest": "143a61e6c9eb0bdc2dde6aa6cee96462a4b1aab8679c8921d2596ca12708f99c",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Instant rim-or-hole jump choice turns one cheap procedural prop into either a ramp or slapstick button hat, though tight landing margins on a floating button risk accidental falls."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Clever jump-off timing tricks a literal Depot scale into a slide or grand forklift gag with cheap physics, though watching an empty box ride away risks leaving the cat sidelined."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a toy train coupling offers a crisp across-or-up traversal choice with a deadpan runaway-engine gag, though buoyant upward drift needs clear visual cues so it never reads like a bug."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Pushing a magnet onto a spoon's bowl or handle yields a charming bridge-or-helmet choice using cheap rigid bodies, though aiming at a drifting target risks finicky wrong-end snaps."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Swatting a barcode roller over floor labels is a cheap, cat-readable Depot toy, but both outcomes feel like brief stationary gags with a muddy handoff into being boxed."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Pushing through a strip curtain contrasts a neat conveyor ride with a shiny skirt gag, but overhead labels hurt cat-height readability and clamped flexible strips risk clipping at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Stealing a sock to the sofa fits cozy cat-height mischief well, but Robin neatly folding it is a flat second branch and dropping a sock awkwardly contradicts ending with your paw inside."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Wardrobe-door hide-and-seek has a cute tail-poke beat, but a human baffled by his own mirror strains believability while door occlusion and real-time reflections strain cat-height clarity and 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 3,
+      "reason": "Swatting a flowerpot to bait Robin's toy toss has playful intent, but a toy rolling through a closed pot breaks physical believability and upright-versus-tipped swatting is finicky to control."
+    }
+  ]
+}

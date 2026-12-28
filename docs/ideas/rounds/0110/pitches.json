@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Checkout Surprise",
+    "pitch": "You hide in a paper grocery bag and wait for Robin to pass, then pounce through its open end. Robin hops back and the empty bag follows you like a cape. Stay tucked inside instead, and Robin carries the softly rustling groceries to the counter."
+  },
+  {
+    "id": "H2",
+    "title": "The Premature Snowbank",
+    "pitch": "You crouch beside the tissue box and swat a protruding tissue as Robin reaches for it. A chain of tissues spills across Robin's lap. Wait and grab the last sheet instead, and the empty box skitters after your paw while Robin holds one tissue."
+  },
+  {
+    "id": "H3",
+    "title": "Coaster Patrol",
+    "pitch": "You watch Robin set a mug on a cork coaster, then hook the coaster's edge after the mug moves away. It flips upright and rolls under the sofa. Push it flat instead, and it glides across the table to meet Robin's returning mug."
+  },
+  {
+    "id": "U1",
+    "title": "A Shadow Takes the Stairs",
+    "pitch": "You leap onto a giant pocket sundial and bat its raised pointer. The dial slowly tilts, sending its long shadow climbing a nearby wall like a staircase. Loaf on the opposite rim instead, and the shadow slides down until it pools beneath you."
+  },
+  {
+    "id": "U2",
+    "title": "The Chalk Fish Escapes",
+    "pitch": "You swat a giant chalk fish drawn on a floating slate, and its outline lifts off to drift around you, trailing white dust. Rub it with your cheek instead, and it smears into a round fish that wobbles away tail first."
+  },
+  {
+    "id": "U3",
+    "title": "The Missing Maraca",
+    "pitch": "You jump inside a giant lost maraca through its open end and push against the wall. Its loose beads drift out around you like a tiny parade. Stay still instead, and the beads gather inside, making the maraca look comically pregnant."
+  },
+  {
+    "id": "D1",
+    "title": "One More Revolution",
+    "pitch": "You step onto a stretch wrap turntable beneath a label reading TURN TWICE. Stay aboard and the machine makes two stately revolutions, leaving you facing the exit. Jump off after one, and it stops short with its exit ramp pointing at a stack of empty boxes."
+  },
+  {
+    "id": "D2",
+    "title": "Detour by Whisker",
+    "pitch": "You crouch beside a route map and watch a toy parcel approach a fork. Swat the map's swinging route tab, and the conveyor curves into a loop around you; jump onto the belt to stop it and step off. Leave the tab alone, and the parcel takes the straight route."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Patient Stamp",
+    "pitch": "You stand beneath a giant rubber stamp marked DELIVER UPRIGHT and meow at the waiting sensor. The stamp presses the label onto your box, and a lift carries it up with you peeking over the rim. Hide until the sensor gives up, and the lift delivers an empty box."
+  }
+]

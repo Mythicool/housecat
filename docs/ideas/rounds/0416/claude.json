@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:30:16.384Z",
+  "digest": "dc9c1d3e930706c18e60fb38e4faf47262c3b109af561f626a02596919b34c40",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin packing around the cat is believable, warm and readable at cat height, and the moving lump is a lovely second try. Risk: cloth draping and tucking need cheap, convincing procedural animation."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Putting the label on yourself is the clearest Depot twist, and it turns the rule into a joke. Risk: the warm patch is a weak payoff next to the cat lift, and a startled conveyor needs readable personality."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hanging versus swatting gives two clear outcomes with a charming Robin reveal. Risk: a dance and a blanket cape need costly custom Robin animation, and hanging long enough to open a door strains believability."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Being showered in peanuts is tactile and funny, and moving the label teaches the Depot rule cheaply. Risk: many peanut particles can break the 60 fps budget, and watching from the rim is a flat alternative."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Loafing as a slow input with a halfway exit is distinctive, and the feather beard is a great reveal. Risk: it is unclear whose beard forms, and feather clouds may not read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The CAT tag and the polite tail fluff are charming, and both branches feel kind. Risk: riding the belt takes control away from the player, and the basket ending is less delightful than leaving the paddle alone."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant windmill blade is a nice sense of scale, and the feather has a clear goal. Risk: drifting feather physics are hard to read, and the two outcomes feel too similar to try twice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Timer mischief fits a household, but Robin peeking into an empty oven is a weak, odd payoff. Risk: the dishcloth branch is vague, and kitchen and oven play can suggest danger."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Spilling buttons from a floating dome has some scale, but it is generic sorting. Risk: a pincushion suggests sharp pins, which works against the no-harm tone, and the cause and effect is hard to read."
+    }
+  ]
+}

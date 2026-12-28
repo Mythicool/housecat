@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Suitcase Witness",
+    "pitch": "You paw a half-packed suitcase shut or crawl inside and settle among Robin’s shirts. Closing it pops a forgotten sock from the side pocket; staying inside leaves your ears sticking out while Robin searches the room for you."
+  },
+  {
+    "id": "H2",
+    "title": "A Garland for the Chair",
+    "pitch": "You swat a loose tinsel garland toward Robin’s chair or leave it draped across the floor. The chair catches it when Robin sits, giving the chair a glittery tail; left alone, it makes Robin step over one very shiny line."
+  },
+  {
+    "id": "H3",
+    "title": "The Clock’s Small Secret",
+    "pitch": "You jump onto a low shelf and nudge a mantel clock’s swinging pendulum, or sit and watch it. A nudge reveals a painted mouse behind the pendulum; watching lets the mouse appear and disappear, apparently playing peekaboo with you."
+  },
+  {
+    "id": "U1",
+    "title": "The Accordion Breathes",
+    "pitch": "You jump onto a giant accordion’s bellows or drift past without touching them. Your weight squeezes out a slow puff that lifts a floating handkerchief over your head; passing by leaves the handkerchief hovering like a very patient cloud."
+  },
+  {
+    "id": "U2",
+    "title": "A Pin for the Moon",
+    "pitch": "You grab the blunt end of a closed giant safety pin and turn it, or push it away. Turning it catches a drifting paper moon inside its loop; pushing it sends the moon floating through untouched, with the pin following behind."
+  },
+  {
+    "id": "U3",
+    "title": "The Suspicious Snow Globe",
+    "pitch": "You land on a giant snow globe and rock it, or loaf on top until it steadies. Rocking sends glitter past a tiny house and reveals its upside-down chimney; loafing lets the glitter settle into an impressively neat little lawn."
+  },
+  {
+    "id": "D1",
+    "title": "This Way Up, Apparently",
+    "pitch": "You swat a loose label onto either face of a sorting paddle. Mark it UP and the paddle lifts your parcel-shaped self onto a low platform; mark it DOWN and it gently lowers you into a waiting bin with only your ears showing."
+  },
+  {
+    "id": "D2",
+    "title": "The Tape Dispenser’s Bow",
+    "pitch": "You paw a BOW label onto a tape dispenser or push it beneath the machine. The labeled dispenser curls a strip into a gift bow on your back; hidden underneath, the label makes the dispenser bow politely toward you instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Waiting Room for Parcels",
+    "pitch": "You drag a WAIT label onto a warehouse turntable or leave it on the floor. Labeled, the turntable stops with you facing a portrait of a stern forklift; unlabeled, it turns slowly until the forklift appears to inspect your other side."
+  }
+]

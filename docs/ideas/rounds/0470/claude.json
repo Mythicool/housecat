@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:13:58.357Z",
+  "digest": "1816c32358986522b0601433d522efe4c6a6fce2dc5ad8bcc01ccf58985f09f7",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A walking bag with bobbing ear handles is classic cat comedy, and stillness versus motion reads instantly. Risk: Robin packing groceries around a visible cat can strain believability."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A quiet standoff over a footstool, with both choices ending warmly and very believably. Risk: low surprise, and the foot placement around the cat needs careful animation."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "One swat reroutes a conveyor and delivers a crate, which every cat wants. Risk: players may confuse covering the map with covering a label, so the rule must read clearly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The tissue beard is a strong, cheap visual, and the fluffy trail payoff is charming. Risk: the 'leave it' branch is flat, and tissue cloth physics may cost frame budget."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tactile tension on a giant pin, with a clear choice between early release and holding on. Risk: the upside-down flip could feel like failure unless it is framed as play."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A meow that the printer reads as a new arrival is funny and very cheap to build. Risk: a second label is a small payoff, so players may not try it twice."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding a wrap turntable past a puzzled camera is a delightful view. Risk: the reason that crouching under the label stops the machine is unclear at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Patience moves a shadow, which is a lovely dream idea. Risk: it is slow and abstract, and a stone 'facing you' or 'showing its underside' is a weak, hard-to-read payoff."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A chalk drawing that lifts off its slab has dreamlike charm. Risk: both outcomes look alike, the cause and effect is murky, and neither branch gives the cat a clear reward."
+    }
+  ]
+}

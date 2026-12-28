@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Window's Other Cat",
+    "pitch": "You press your nose against the frosted window, making a clear circle. Robin draws a mouse on the other side, and you become its enormous fuzzy pursuer. Rub the circle wider to chase it; leave it small and Robin draws you tiny ears instead."
+  },
+  {
+    "id": "H2",
+    "title": "Matinee Bath",
+    "pitch": "You jump onto the dry bath mat as Robin shakes it out at floor level. Stay loafed and Robin slides you along like a tiny passenger; hop off and the mat snaps flat, leaving Robin offering an empty ride to the soap."
+  },
+  {
+    "id": "H3",
+    "title": "The Onion's Bodyguard",
+    "pitch": "You swat a loose onion across the kitchen floor while Robin unpacks groceries. Send it toward Robin and they corral it with a slipper; send it under a chair and Robin crouches beside you, negotiating with an onion that refuses to cooperate."
+  },
+  {
+    "id": "U1",
+    "title": "An Eraser Full of Crumbs",
+    "pitch": "You claw at the edge of a giant rubber eraser, peeling up a curled shaving. Ride the shaving as it drifts upward and the eraser slowly turns beneath you; let go and the curl floats away wearing your paw print like a flag."
+  },
+  {
+    "id": "U2",
+    "title": "The Whisk's Favorite Bead",
+    "pitch": "You jump between the wires of a giant springy whisk and push them apart. Stay inside and the wires gently jiggle you like a bead in a rattle; jump out and they spring together, shaking a cloud of floating crumbs loose."
+  },
+  {
+    "id": "U3",
+    "title": "The Magnifying Glass Misunderstands",
+    "pitch": "You float onto the handle of a giant magnifying glass and walk toward its lens. Cross the glass and your enormous paw appears on a nearby lost marble; stay on the handle and the marble instead shows a tiny, extremely distant cat."
+  },
+  {
+    "id": "D1",
+    "title": "Return to Sender's Elbow",
+    "pitch": "You grab the end of a cord hanging from a reel marked RETURN. Pull it toward a low cart and the reel winds you gently aboard as its returning parcel; release it and the cord retracts alone, leaving the cart to deliver an empty loop."
+  },
+  {
+    "id": "D2",
+    "title": "One Very Official Paw",
+    "pitch": "You press a rubber stamp marked COPY against a blank parcel label. The nearby machine makes a paper duplicate that follows your paws along the belt; stamp your own paw instead and it prints a long procession of tiny paw labels."
+  },
+  {
+    "id": "D3",
+    "title": "The Scales Take Turns",
+    "pitch": "You hop onto a parcel scale beside a label marked BALANCE. Stay put and a padded platform rises until it holds you level with a rubber duck; hop onto the duck's platform instead and the machine gently swaps your heights, leaving the duck presiding."
+  }
+]

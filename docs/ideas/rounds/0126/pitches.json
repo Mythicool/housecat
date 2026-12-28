@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Umbrella Stand's Tail",
+    "pitch": "You hook a dangling umbrella strap from the stand and pull until the closed umbrella leans out like a long nose. Release it gently and it settles back; tug harder and Robin catches it before it tips."
+  },
+  {
+    "id": "H2",
+    "title": "Floury Paws",
+    "pitch": "You pat a rolling pin across Robin's lightly floured worktop, leaving a neat row of pawprints behind it. Jump down now and Robin finds your signature; walk back through the flour and your second set crosses it out."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Test",
+    "pitch": "You pull one tissue from a box, and the next pops up as if volunteering to be pulled too. Leave it standing and Robin gets a tissue; pull again and a little white heap collects at your feet."
+  },
+  {
+    "id": "U1",
+    "title": "Counting the Way Home",
+    "pitch": "You jump onto a giant abacus bead and shove it along its rod, drifting after it in low gravity. Stop at the middle and it frames a distant doorway; push it to the end and you disappear behind it."
+  },
+  {
+    "id": "U2",
+    "title": "A Village Upside Down",
+    "pitch": "You grab a giant snow globe's base and push off, slowly turning its tiny village upside down as flakes drift past. Let go halfway and the villagers hang sideways; keep pushing and they stand beneath a snowy floor."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Loose Toothbrush",
+    "pitch": "You land on the bristles of a floating giant toothbrush, bending them beneath your paws. Creep toward the handle and they spring upright behind you; jump off the tip and they flick you backward through a cloud of bubbles."
+  },
+  {
+    "id": "D1",
+    "title": "The Backing Strip Parade",
+    "pitch": "You swat a loose label backing strip onto a packing machine, which mistakes it for a queue of tiny parcels and folds it into a paper accordion. Pull it free early for a short parade, or wait for a longer one."
+  },
+  {
+    "id": "D2",
+    "title": "Express Pallet",
+    "pitch": "You jump onto the marked platform of a parked pallet jack, and its scanner mistakes you for a parcel. Meow and it raises you just above the floor; hop off first and it lifts an empty platform for inspection."
+  },
+  {
+    "id": "D3",
+    "title": "Return to Sender",
+    "pitch": "You swat a RETURN label onto a small parcel turntable, and it politely rotates you back toward the spot where you climbed aboard. Peel the label off and jump back on, and it turns you toward the waiting exit instead."
+  }
+]

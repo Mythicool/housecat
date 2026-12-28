@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:18:53.454Z",
+  "digest": "5b7e994e46b787ac5640949f8bbcbf68b046392febc4a57ffc29d11625732072",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Getting labeled DO NOT STACK cleverly turns Depot rules into a cheap, replayable fort-versus-stairs choice, though keeping the label readable without text and avoiding box-wall camera occlusion are key risks."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Rotating a giant flashlight between distant buttons and a shadow doorway underfoot is a distinct Under hook, though cheap 60 fps shadow masking and wordlessly telegraphing shadow causality are key risks."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing between a stately upright ride and a flat toe-plate scoot makes a funny, cat-readable physics toy, though why the machine leaves the carton behind muddies label logic and rides risk feeling passive."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Tugging a springy tape measure for a paper crown delivers tactile, cheap Robin mischief at floor level, though pull-then-release risks feeling like one sequence instead of a choice while hiding Robin's reaction."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Landing on a giant shutter's edge or center creates an evocative iris-and-reflection contrast, though framing a downward cat reflection cheaply at 60 fps is awkward and replay depth beyond the gag looks thin."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Flipping a parcel label before the conveyor moves cleanly fits Depot rules and builds cheaply, yet it plays like a text-reliant binary toggle whose waving toy mouse feels off-tone and wears thin after two tries."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tugging an upside-down umbrella to release floating raindrops has dreamy Under mood and cheap motion, but tug-and-release feels like a single reset loop rather than a choice and high drops occlude at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Staying in a basket to be carried or hopping out for a sock gag is cute mischief, but high walls block cat sightlines, carrying Robin adds animation cost, and the basket-as-hat physics feel muddled."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Springing a hidden birthday card for Robin has cozy intent, yet leaving the jar opener untouched is a passive non-choice with contrived cushion physics and a payoff hidden above cat height behind Robin."
+    }
+  ]
+}

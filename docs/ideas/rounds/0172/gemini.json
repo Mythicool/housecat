@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:51:49.229Z",
+  "digest": "f4582c7119a75e94a20340e07c78d9d12d772f4f353938def4bcdc59b6e1b19e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tactile hold-versus-release tension delivers hilarious floor-level slapstick for pennies, though tuning gentle slide physics and selling Robin's cat-shaped-gap reaction without heavy animation is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Deadpan label irony turns a hand truck into a cheap, readable seesaw toy you want to bounce between, though keeping the slow tilt smooth and the upright stencil legible at cat height is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A sculptural radial iris gives crisp rim-versus-center feedback right around your paws with trivial procedural geometry, though the center opening must buoy the cat gracefully so it never feels like a pitfall."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Giant shadow puppetry versus a tiny inverted lens reflection offers vivid Under scale contrast, though staging the switch so the cat actually enters the beam and faking a cheap 60 fps reflection are key risks."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Unwinding an orbital thread swing and snapping back to the hollow core feels wonderfully dreamy, though low-gravity spiral motion risks camera disorientation and overlaps H1's pull-and-release rhythm."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Weight-shifting a basket to face Robin or forcing Robin to orbit your loaf is classic cat comedy, though basket walls can block cat-height sightlines and blur the lean-versus-center threshold."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Popping between Robin's hands or wearing a square cushion hat is a charming two-way gag, though cushion clipping, cramped camera visibility, and stiff animation costs make it feel more scripted than toyetic."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Label-obeying counter etiquette fits The Depot cheaply, though a binary pad toggle wears thin quickly when the overhead sign and tiny tail-behind flag sit outside natural cat-height sightlines."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Turning yourself into a storefront showcase has dry Depot charm, though riding a slow turntable feels passive and the cardboard viewing-window tail gag reads poorly from cat height instead of an outside viewer."
+    }
+  ]
+}

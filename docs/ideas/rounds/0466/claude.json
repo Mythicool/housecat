@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:06:40.887Z",
+  "digest": "1671c8fa4d1ff606495fabe56a4098aa0cff8257f48b3e8ef514f2579610cbf9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Ears poking out of a still pot is an iconic cat moment, and soil rings read clearly at floor height. Risk: rolling-pot physics may feel floaty or get stuck on furniture."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The waving apron arm and the accidental cape are both funny and believable. Risk: cloth and tie simulation may break the 60 fps budget unless faked with a few bones."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Circling a stack fits the label-obeying machine well, and a wobbly banded tower reads well. Risk: the alternate of carrying the end around yourself is unclear, and wrap film rendering costs time."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A dreamlike choice between an island and an upside-down snowfall is distinctive. Risk: the tilt direction may not clearly predict the outcome, and many crumb particles could cost frame time."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A springy doorstop is a believable cat toy, and pinning the list is readable. Risk: the list curling into a paper tail strains believability and feels like an authored trick."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Loafing as the input is charming, and bowing parcels give a royal reception. Risk: low agency, as the player mostly sits while the result is subtle personification."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A magnet is cheap to prototype, and hairpin faces fit The Under's whimsy. Risk: a fringe versus eyebrows split is hard to read from cat height and hard to predict."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant music box lid is a good dream object. Risk: the cause and effect chain from pressing, jumping off and lid return to a floating hat is too opaque to plan."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "LEFT and RIGHT labels give a clear rule. Risk: stripe placement on a carton is a small visual difference with weak payoff, so few players would try both."
+    }
+  ]
+}

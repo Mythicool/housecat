@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:16:30.114Z",
+  "digest": "5653d8c8c328a898ba1ee428d17277bdb2e30ac26b3e1346bfc6dcb356a0ce2c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Rolling an empty tape core to earn a paper crown for yourself or the dispenser is cheap, peak Depot comedy, though wheel momentum risks making the stop zone feel finicky."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Paddling giant accordion keys turns procedural reed audio into a dreamy two-route vehicle under the lampshade, though linking key choice to flight height may read dimly without clear visual cues."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Loafing inside Robin's suitcase gives a cheap, instantly relatable choice between a cozy lid-fort and a shirt-pile reveal, though low camera framing under the tipped lid risks obscuring the cat."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swinging off a giant safety pin to land atop or beneath a swirly marble offers two magical views, though tight release timing and procedural glass distortion risk straining cozy feel and 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting or holding tinsel to wear a sparkling tail or scarf-wrap Robin is great cat slapstick, but flexible strand physics are fragile and Robin's scarf happens well above cat-eye height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant zipper pull to unleash a slow cloud of rubber bands is a tactile Under hook, but zipping shut leaves a dull dead-end choice and deforming the yawning pouch adds prototype cost."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Exploiting a FRAGILE pillow for gentle padded transport fits The Depot's label rules cheaply, but leaving it empty just repeats the mild lift without you instead of offering a second gag."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Steering onto a mirror to confront another confused parcel is a charming gag, but it drops Depot's label premise, pairs it with a flat empty-dock branch, and reflections can pinch 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Cheek-rubbing a fridge magnet to flip between a stern dog and grinning baby is a cute verb, but a static face toggle lacks replay depth and procedural faces risk looking muddy at cat height."
+    }
+  ]
+}

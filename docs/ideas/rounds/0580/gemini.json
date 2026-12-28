@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:59:54.602Z",
+  "digest": "bc3f9e173a3ae92c62302b8a2dafd8e2c794f1454dd60e2e11a025f85308079d",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Landing on a turning giant domino for either a quiet perch or six bouncy cushions delivers two active, cheap-to-build play modes, though rotation speed and camera angle risk making face targeting feel finicky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Flipping an ice tray for a grid of treats or leaving it upright for a hidden paw-fishing cup nails believable Robin play cheaply, though making restraint feel intentional and readable at cat height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a suction cup onto WALL or FLOOR labels hilariously hijacks the hoist into a sideways wall-stick or squeaky drop, though the tame FLOOR payoff and small text labels risk weakening replay appeal."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Dropping a foam corner onto TOP or BOTTOM fits Depot's literal robots with cheap geometry, though covering a word to trigger that same spot feels logically backwards and yields fairly light cosmetic payoffs."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Freezing under a loading-bay light for a blanket tuck or waving for a squeaky toy reads clearly via lighting, though waiting out a motion sensor can drag and stretches Depot's label-obedience hook."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pulling a giant zipper to spill drifting feathers or loafing inside its interlocking grin is wonderfully dreamy, though reading the toothy grin from cat eye-level and deforming teeth procedurally are risky."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a sock to make hanging trousers dance or wearing it as a clipped cape has charm, but high drying-rack framing, costly procedural cloth motion, and a passive cape trigger weaken both fit and feel."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Sitting on Robin's open envelope for a folded-flap hat or stepping off to sniff a stamp is cute and grounded, but the passive sit-or-leave binary yields two tiny scripted beats with little reason to replay."
+    },
+    {
+      "id": "U1",
+      "score": 3,
+      "reason": "Batting hourglass sand into a floating moustache or curling up for a sandy ruff is whimsical, but sculpting legible procedural particles inside glass at 60 fps is expensive for two purely cosmetic gags."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:22:52.252Z",
+  "digest": "bf31aa90a76203154f4fedc7aecbbcb0dd70210c47309c38881b53e1a45bc0bc",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "A giant camera iris doubles as a cheap radial lift or a deadpan portrait collar depending on timing, though rotating overlapping blade colliders risk snagging the cat if not heavily simplified."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Retracting a tape measure creates a tactile floor-level choice between gathering your mouse or flicking it under Robin's slipper, though both branches depend on forgiving prop alignment and pounce timing."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Toggling a giant flashlight contrasts a readable light-reveal mitten path with a surreal giant-lens ride, though convincing face magnification risks breaking the cheap procedural 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "A literal Return to Sender scale turns loafing versus bailing early into sharp self-shipping or toy-returning comedy, though the bail branch breaks if the toy mouse is not already seated beside you."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Going over or under a giant dust bunny splits into two playful ledges with charming fluff souvenirs, though procedural fluff trails and clothespin grabbing risk visual clutter and awkward inputs."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "An Upright Only hand truck neatly pairs Depot rule-literalism with a clean tall-stack versus low-shelf tilt split, though leaning over the edge without accidentally walking off demands finicky controls."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hiding or peeking inside Robin's dragged laundry basket delivers a sweet household gag, though high basket walls hurt cat-height readability and draping a procedural sleeve bonnet cleanly is costly."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Sitting on paper to make a polite shredder output one untouched corner is a sharp Depot joke, though placing a cat on a running shredder risks instinctive player unease alongside clumsy sheet-feeding inputs."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Flipping a muffin cup for a toy dessert or squashing it for a whisker pop is cute, though the tiny under-chin gag reads poorly in procedural art and separating flip from squash inputs feels fussy."
+    }
+  ]
+}

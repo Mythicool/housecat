@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:43:19.660Z",
+  "digest": "8f1fde7e77b8da2c1fdae439d472d9a386e98ab5cf1de6d38092197d234029a5",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Analog swat distance turns a cheap table-level coaster slide into repeatable deadpan banter with Robin, though swat force and friction must be tuned so halfway nudges never blur into full pushes."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Dragging a mailer between FLATTEN and FLUFF physically reshapes the surface beneath your paws into a mat or pillow, though corner-drag alignment can snag and both states need distinct underfoot feel."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Shifting your weight across a tilting cork raft between a giant boot and soap dish is an intuitive, readable balance toy, though slow tilt cycles risk feeling passive if the procedural wave lacks punch."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Loafing to let a paper tent rise around your face is iconic cat-height mischief, though folding panels risk clipping the camera and hiding the cat-shaped crease once Robin lifts the page."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Using your meow as acoustic wind through a giant funnel to sail a feather is fresh and sound-rich, though aiming a floating cone and making the self-directed return breeze feel logical is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting RING or QUIET inside a locker delivers sharp Depot comedy via PA audio or a silent sliding tray, though it reduces to a two-button gag and shutting the door risks blinding the cat-height camera."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing by KEEP WARM or DISPLAY lands a quick, readable shelf joke with cheap triggers, though two passive hotspots offer little replayable play and rely heavily on procedural fur and pose clarity."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Casting a rotating paper-snowflake shadow to frame yourself or a baffled giant duck is a dreamy gag, though grabbing while drifting muddles controls and the floor shadow reads poorly at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Tugging Robin's wool scarf for a loose loop or delayed nose-tap is cheeky mischief, but the neck-and-nose action sits well above cat height and demands jank-prone procedural cloth physics."
+    }
+  ]
+}

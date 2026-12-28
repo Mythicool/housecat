@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:50:49.056Z",
+  "digest": "44a226d4e2b1d1b0102e179ccc1401b0af8a80a4c4802da6f71c76b9c467b865",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Self-applying RESTOCK or INSPECT stickers nails The Depot's literal machinery with a frictionless return loop, though keeping labels legible at cat height and return rides snappy is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Choosing between a spinning teacup ride and floating out under a trailing funnel-hat makes an expressive low-gravity toy, though interior camera occlusion and snagging hat collisions pose the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Tactile tape-measure pull versus snap-back turns everyday mischief into deadpan tail-or-nose measurements, though telegraphing the hold-release window and Robin's nod at cat height is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Escalating from spilling peanuts to hiding inside a suspiciously ear-topped fluffy parcel is a strong gag, though the empty-box branch feels thin and faking the peanut fill cleanly at 60 fps is risky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding giant closing camera shutter blades is a cheap, striking procedural centerpiece for The Under, though both choices converging on the same spotlighted dust bunny weakens the incentive to try twice."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loafing upright or perching on the handle turns THIS WAY UP into two playful hand-truck rides, though the tilt-back comedy risks reading ambiguously unless the machine's label logic is clearly staged."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Tugging Robin's bookmark tassel for a chin rub or nose-tassel rescue is cozy and cheap to build, though it overlaps H1's hold-release verb with softer payoffs and a cross-eyed gag tough to frame."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Waking a sleeping moth to UFO-lift a giant flashlight is a charming Under image, though aiming reflective light bounces with swats at floor height is fiddly and both choices share the same payoff."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Hitching a laundry-basket ride upstairs fits cat mischief, though stair-carry staging is costly, basket visibility is cramped, and the VIP slipper payoff happens away from the cat without clear cause."
+    }
+  ]
+}

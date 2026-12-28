@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:40:20.886Z",
+  "digest": "c4f676cd82b38cf2b8412df79bd89e1670064bdf9a7a71eebd26b7b1caf4b4c9",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Stamping SIT or ROLL onto one box delivers a hilarious, replayable Depot choice that prototypes cheaply, though selling a box sitting on its haunches in procedural art requires careful silhouette exaggeration."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Position-based jumps off giant springy bristles turn a basic leap into a tactile, musical toy that runs cheaply at 60 fps, though without a traversal or puzzle payoff the two wave patterns risk feeling purely ornamental."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tugging a drying-rack sleeve to wave at Robin or releasing it as a cat hood nails hold-vs-release household comedy, though cloth-hood clipping and tight Robin walk-cycle timing are fragile to tune procedurally."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Sticking a portable WINDOW suction cup onto crates or walls playfully bends Depot architecture at cat height, though placing it on your own side feels ambiguous to control and empty hatches need distinct reveals."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Batting a crinkly air pillow onto WAIT or GO zones makes a readable, low-cost Depot ride, though boarding while batting onto GO is awkward and drifting past empty loading bays risks feeling too passive."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Prying giant whisk wires apart for a springy zero-G drift fits The Under with cheap spline physics, though rendering striped fur poking through wires cleanly at 60 fps is tricky and the hold branch lacks payoff."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Folding a bath mat corner into a tiny cape for Robin is charming cat mischief, though hiding beneath a flat mat feels physically muddled and procedural rug folding adds mesh friction for a brief sight gag."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hiding Robin's shoelace inside a shoe is believable domestic mischief, though thin laces lose silhouette clarity at cat height in procedural art and pulling one out as a static tail feels flat."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Sculpting weightless hourglass sand captures The Under's dreamy mood, though both high and low swats yield purely cosmetic dress-up and sand clouds risk muddying the cat's silhouette at 60 fps."
+    }
+  ]
+}

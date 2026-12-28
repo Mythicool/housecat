@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:51:37.832Z",
+  "digest": "bbccdc4dcfa3c5c0bdcd1540c0badda434951c76d5be3d0f74374fddcf005547",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin hauling the whole chair to keep the cat in the sun is a warm, readable payoff worth replaying. Risk: a full-room chair-carry animation and pathing may strain prototype scope."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Label-driven fur halo versus smoothed coat puts the consequence on the cat itself, so it is funny and distinct. Risk: fur puff deformation must stay cheap at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Getting tucked in versus lifted on display is cozy and shows the label logic clearly. Risk: inside the sleeve the cat is hidden, so the tuck-in moment needs strong framing to read."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin setting out the lumpy towel anyway is believable, gentle comedy. Risk: cloth rolling is costly, and the empty-shelf reward feels weaker than the kneading result."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a bouncing stamp to print a giant paw is a cheap decal effect with an instant payoff. Risk: the stripes outcome is less charming, so players may only ever choose the ride."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Whiskers or feet magnified on the wall is a distinctive dream image. Risk: the projection effect and its cause may read poorly from cat height without a clear light-path cue."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A snow puff on slippers is a small, believable bit of mischief. Risk: the melt outcome is slow and subtle, and Robin stepping around a tiny puddle is easy to miss."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Being lifted to the table versus slid into a bay shows label logic simply. Risk: both outcomes feel like generic elevator rides with little cat-specific delight."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A swinging compass card under the cat has dreamy scale. Risk: ship orientation is abstract and hard to read at floor level, so the choice lacks a clear, funny consequence."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:31:56.081Z",
+  "digest": "d9ff1f9badf465ab8203db9ee350e05ffddcf589d5e7ec99f46c0652e3bf20d8",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: one cheap tug escalates into an absurd nest or a tender tuck, so both choices are worth trying. Risk: piles of procedural tissue may read as clutter and strain the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: loafing, a core cat act, earns a tiny fan, and the scale's new habit is easy to read. Risk: the jump-on-and-off branch can feel like grinding, and it ties only loosely to labels."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: Robin learns your hiding spot or apologizes to an umbrella, a funny and believable payoff. Risk: the joke depends on Robin's animation timing and remembered habits, which cost more than they seem."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: beads that huddle around you or tag along give a sweet, readable choice with simple physics. Risk: the push may feel too subtle at cat height without strong sound and motion cues."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a sponge fetch game that grows into waiter service, with a funny bow to an empty floor. Risk: it repeats H1's pattern of Robin escalating, so it adds little that is new."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the feathery mustache payoff is a strong, memorable gag. Risk: grabbing a whisk may not be an existing cat action, and the upside-down turn can disorient at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a machine that copies your tug and grows a paper tail fits a hall full of literal machines. Risk: the coil branch is flat, and the link to obeying labels is weak."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: drawing a door that rotates the world is a distinctive dream image. Risk: chalk drawing is fiddly, and a rotating floor hurts readability and comfort for a small cat."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Hook: bending a route map to steer the belt is a clever label-logic idea. Risk: the mirror joke is abstract, and the cause and effect is hard to read from cat height."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumb Detective",
+    "pitch": "You follow a crumb trail across the kitchen and swat the last crumb under Robin's chair, making Robin search the floor on hands and knees. Stay still beside it instead, and Robin spots the culprit sitting neatly at the end."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord Under the Curtain",
+    "pitch": "You grab the loose lamp cord and tug it from beneath the curtain, making the fabric part to reveal Robin's forgotten party hat. Leave the cord alone and hide behind the curtain instead; Robin finds you wearing the hat."
+  },
+  {
+    "id": "H3",
+    "title": "Watering Can Audience",
+    "pitch": "You peer into a watering can while Robin tends a plant. Meow into its spout and Robin hears a muffled announcement, then peers inside too. Sit perfectly still instead, and Robin fills the can, giving your reflection a very tall hat."
+  },
+  {
+    "id": "U1",
+    "title": "Almost the Missing Corner",
+    "pitch": "You jump onto a giant jigsaw piece drifting beside an unfinished puzzle. Land near its edge to tip it into the gap, revealing an enormous painted elbow. Stay centered and it floats past, leaving the elbow waving from the hole."
+  },
+  {
+    "id": "U2",
+    "title": "Top of the World, Briefly",
+    "pitch": "You swat the peg of a giant wooden top floating beside a shelf. It spins slowly enough to carry you around, displaying your startled face at every turn. Loaf on its broad rim instead, and it tilts until you gently slide back onto the shelf."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Whistle",
+    "pitch": "You leap onto a giant lost whistle floating in the dimness. Swat the pea through its opening and watch it drift out like a tiny moon. Stay still inside instead, and the pea floats up to rest on your head."
+  },
+  {
+    "id": "D1",
+    "title": "Doorstep Delivery",
+    "pitch": "You crouch beneath an automatic loading door marked HOLD OPEN and swat its dangling label. The door obediently rises, exposing you to a row of waiting parcels. Stay perfectly still and the door remains halfway down, framing only your curious face."
+  },
+  {
+    "id": "D2",
+    "title": "Inspection in Profile",
+    "pitch": "You stand under an inspection lamp whose label reads SHOW OTHER SIDE. Turn around and the machine obediently swings its light behind you, illuminating your tail like a grand exhibit. Stay perfectly still and it waits, spotlighting your unimpressed face."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Packing Brush",
+    "pitch": "You approach a packing brush beside a machine labeled BRUSH BEFORE DISPATCH. Rub against its bristles and the machine slides the brush along your back, leaving your fur ridiculously tidy. Hide behind it instead, and the machine brushes the empty floor."
+  }
+]

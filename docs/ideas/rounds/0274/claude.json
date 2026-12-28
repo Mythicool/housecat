@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:27:04.287Z",
+  "digest": "ebb6921c23ba603d5681750e76711a3262cc0f0e469646194813d268b4407294",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin searching while the pencil sits beside your tail is a gag worth repeating, and a rigid slipper is cheap. Risk: Robin's search must read as playful, not as a cat hiding from a worried owner."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Two corners give two clear, funny outcomes, a biscuit reveal or blinking glasses. Risk: the paper is held above cat height, and procedural paper folds can look stiff or cost frame time."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Staying or hopping off is a crisp choice with a surprising payoff, a ride or a surprised flag. Risk: the feather's drift must stay readable and stable without costly physics."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The conveyor obeys labels, so it fits The Depot well, and the portrait framing is cute and cheap. Risk: both outcomes feel alike, so the choice may not invite a second try."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin mistaking the woolly heap for you is a warm, believable joke. Risk: scarf cloth is costly at 60 fps, and grabbing a moving end may not match the existing cat actions."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Landing spot sets the tilt, so weight-based play reads clearly at cat height. Risk: the payoffs, a raised end or a slow ride, are mild and lack a strong comic beat."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The pencil wearing a paper moustache is a funny dream image. Risk: hitting the central hole demands precise aim, which can frustrate and blur the two choices."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being displayed as the missing delivery is a charming identity gag. Risk: a routing card that is oversized and yours is a confusing premise, and meowing to start a search is weakly causal."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A mirror cat behind a locker door is a nice surprise. Risk: the HOLD outcome is a flat ticket, and live mirror rendering strains the 60 fps budget."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:34:37.320Z",
+  "digest": "466efc3970252a0fa5dcd5d00c6520200db4867798bad6e07244de299a8165e2",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Pairs loafing and standing with Depot labels to build a cardboard fort or hat cheaply at cat height, though sloppy procedural folding risks clipping the cat."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Continuous spatial mischief lets you steer Robin onto hands and knees right into cat eye level, though procedurally animating her crawl under table legs without jank is a steep prototype risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Pure Depot slapstick turns a featherweight cat into a straining load or polite floor ramp using cheap box physics and audio, though two adjacent pads risk feeling isolated without upper-level payoffs."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tactile paw-pinning tension and springy snap comedy read cleanly at floor level with cheap spline art, though it risks becoming a two-beat sight gag unless release timing varies Robin's reaction."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pull-and-release canopy control creates a playful oversized leaf salad or shower around your ears, though folding ribs and floating leaves risk visual clipping or 60 fps clutter if overscaled."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Contrasts bolster-lever mischief against a cozy cushion nest using active cat choices, though tipping a cushion onto Robin's head plays above cat height and the cushion wall can occlude the camera."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Cheap volumetric light and a nose-brush payoff deliver strong Under mood at cat height, though leaving the switch alone is passive and makes it feel more like a one-time reveal than a replayable toy."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Rolling versus stillness offers a poetic snow-globe reveal, but reading tiny interior details through curved glass and swirling particles from atop the sphere strains cat-height clarity and 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Witty dry-humor wordplay fits Depot bureaucracy, but tiny collar labels and near-identical packing-peanut payoffs fail cat-height readability and offer little physical reason to try both choices twice."
+    }
+  ]
+}

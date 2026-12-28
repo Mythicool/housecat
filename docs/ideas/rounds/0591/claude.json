@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:19:00.759Z",
+  "digest": "fa9956d89f61e92a091e65a22f92ac2346c349a29289e69d9b92a1417a0c2555",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Being labeled FEATHER or seeing your paw print called HEAVY is a funny, on-theme payoff for both choices; the risk is that the display must read clearly from the floor and the wait must stay short."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Freezing mid-step on a squeaky board is real cat behavior, and Robin's bow rewards a second try; the risk is that freeze-and-sneak feels like familiar stealth unless Robin's reactions stay varied."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The ringing plate and Robin's towel-as-surrender-flag make a readable, warm scene; the risk is that a wobbling plate implies breakage, so the no-harm promise needs a clear visual cue."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The bow and stern are clear, distinct handles with different results, which suits the giant-lost-things scale; the risk is that the launch physics feels random and the tiny captain is too small to notice."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting an arrow to steer a machine shows the label rule clearly, and a box at your paws is a perfect cat reward; the risk is that it plays like a routing puzzle instead of mischief."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A sock landing on your head is a delightful slapstick moment; the risk is that the loaf-and-watch branch is passive, so few players will try it twice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding a sliding spyglass toward a giant painted eye is a strong dream image; the risk is that the eye is hard to frame at cat height and the slow wink is too subtle to read."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The ironic QUIET DELIVERY sign fits the Depot's label rule; the risk is that a hood lowered over the cat feels like being trapped, and waiting in silence gives the player little to do."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A mitten that waves goodbye from a hook is charming; the risk is that grabbing and rotating a floating hanger needs precise control, and both outcomes are hard to predict."
+    }
+  ]
+}

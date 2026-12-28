@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:11:53.722Z",
+  "digest": "fc0cf0e96b9c7124d739469033d4e6938311f3de8ae83bd18d6a1b5f981c01f3",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the cat tricks the scale and a robot lifts it with one dainty finger, which shows the label rule well; risk: the lift needs a custom attach animation and a fair timing window."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: Robin learns to tiptoe past a squeaky board and both choices read clearly at floor level; risk: Robin's tiptoe habit must stay visible long enough for the player to notice it."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: Robin copies the cat's spoon rhythm, and the single tap that leaves Robin waiting is funny; risk: the counter is above cat height and the rhythm copy needs tight sound sync."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: one swat reroutes a sorter, so the result is clear and the prototype is cheap; risk: the chute choice is plain, so only the kettle trip gives a reason to try twice."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: the cat rides a sail upward in low gravity, which is a strong dream image; risk: cloth physics on the sail can break the 60 fps budget, so it needs a cheap faked billow."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the cat rides a ladle to ferry a cork across a gap; risk: the cork that flips over the handle is hard to predict and reads as random physics, not a choice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a machine keeps giving the cat a new paper eyebrow; risk: a small label on the flank is hard to read at cat height, and the eyebrow joke needs explanation."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: Robin gives the cat a confused thumbs-up; risk: a training clicker with a doorbell button is not believable, so the cause of the empty porch is unclear."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a lost crown lands on a spyglass for a regal look; risk: both results are small visual jokes with weak consequences, and the title promises legs that never appear."
+    }
+  ]
+}

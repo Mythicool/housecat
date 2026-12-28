@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:42:17.480Z",
+  "digest": "bbc1e3ba8e4c34ef4793d18915159920b16c9e4340510af9454600e374e9a795",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Iconic baseboard doorstop gives cheap procedural twang and hilarious tap-vs-swat Robin misdirection, though cleanly distinguishing gentle taps from firm swats with existing cat inputs is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a lamp between SPOT and FLOOD creates instant, cheap cat-height comedy from nose-beam to giant twitching ears, risking a cramped SPOT mode or tricky low-angle framing of the wall silhouette."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Nudging a divider so a literal sorter boxes either you or you and your shadow is a witty, cheap cat-in-a-box gag, though keeping the shadow aligned and visible over carton walls at cat height is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Leaping onto a giant floating top's point or rim delivers two distinct, dreamy rides with strong Under flavor, but riding a curved spinning prop and rendering a readable reflection cheaply at 60 fps is risky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hopping between lit UP and DOWN dock arrows is dirt-cheap and delivers an unmistakable cat-scale shift against the cart, but its literal elevator loop risks feeling flat after one try without a cart reaction."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Pushing a giant music box lid onto a cushion or catch pairs poetic dust-star and silhouette moods cheaply, but a ceiling projection fights cat-height sightlines and shutting the lid complicates re-trying."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tugging or pushing a lamp cord to tent or flatten Robin's newspaper nails cozy household mischief, yet deformable paper-and-cord physics are costly at 60 fps and Robin peering around both blurs the contrast."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Batting a hair roller into towel fringe or underneath for a traveling lump offers cute floor-level slapstick, but it drops Robin, needs finicky cloth deformation, and makes resetting to try the other side clunky."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Pulling or pushing a giant whisk beside floating flour plays with leverage, but an arc versus a crooked line behind the cat feels too similar and puts the second payoff out of view for fussy trail work."
+    }
+  ]
+}

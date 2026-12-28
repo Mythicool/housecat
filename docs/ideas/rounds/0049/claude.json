@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:32:02.356Z",
+  "digest": "6c83e6083be916ac7882a54b76dd66eb2cf6bc79e4853f30c2fe0d1a41a75581",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Tilting suitcase and the cat-shaped gap make a warm, readable payoff you'd try both ways. Risk: Robin's careful packing animation and cloth sliding could cost more than a cheap prototype allows."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Dragging tinsel into a glittering den curtain is vivid, festive mischief with a cozy alternative. Risk: rope or garland physics at 60 fps, and tinsel near a cat can feel unsafe."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A literal label that tapes a fish to the cat is funny and shows the Depot rule clearly. Risk: taping a cat may read as uncomfortable, and the box branch is a weaker payoff."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A shy keyhole fleeing the key, then the awkward portrait, is a distinct dream joke. Risk: holding still is a hard input to signal, so players may never find the second outcome."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The paw flick and the damp footprint are cheap, believable and readable from cat height. Risk: the stakes are tiny, and the neat-drinking branch gives little reason to replay."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The scale and cushion fit the Depot cheaply, and a padded box is nice to inspect. Risk: both outcomes give a cushion, so the choice feels flat and the meow trigger is arbitrary."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being sorted as a parcel is on theme, and the UPRIGHT label reads clearly. Risk: the two outcomes look almost the same, and the paddle orientation is hard to read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Receipts puffing or queuing from a floating accordion is pretty and distinct to The Under. Risk: the cause is abstract, and players may not care which receipt pattern they get."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Perching on a tipped giant pin gives a nice vantage moment. Risk: an open safety pin suggests a sharp point near the cat, and the spin-or-ride choice is unclear and fiddly."
+    }
+  ]
+}

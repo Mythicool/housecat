@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sun Takes Sides",
+    "pitch": "You loaf in the sun patch on Robin's open book, waiting as the bright strip creeps toward the page. Stay put and Robin reads around your silhouette; move onto the other page and Robin turns the whole book sideways."
+  },
+  {
+    "id": "H2",
+    "title": "Snow at the Threshold",
+    "pitch": "You hide beside Robin's snowy coat as it hangs over a boot tray. Swat the hem now and a white clump lands on one boot; wait until Robin reaches for it and the clump crowns the other."
+  },
+  {
+    "id": "H3",
+    "title": "The Dish Towel Decoy",
+    "pitch": "You crouch behind a dish towel dangling from the oven handle, watching Robin pass. Pounce on its corner and the towel flips over your head; tug gently instead and it unrolls onto the floor like a tiny red carpet."
+  },
+  {
+    "id": "U1",
+    "title": "The Boing Between Letters",
+    "pitch": "You jump onto a giant rubber stamp as it bounces through the air. Land near its center and it squashes a floating sheet with a neat star; land on its edge and the star appears stretched into a ridiculous moustache."
+  },
+  {
+    "id": "U2",
+    "title": "Needle With a New North",
+    "pitch": "You bat a loose compass needle floating above its enormous dial. Send it toward the painted north and it settles neatly; nudge it toward a giant magnet shaped like a fish and it spins to point at the fish's tail."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Slow Pluck",
+    "pitch": "You grab one tooth of an enormous floating zipper whose two sides drift apart. Pull it toward the slider and the teeth close into a lopsided grin; let go early and the two sides slowly bow away from each other."
+  },
+  {
+    "id": "D1",
+    "title": "Express Fluff",
+    "pitch": "You crouch beneath an air curtain at a parcel scanner and swat between two dangling labels. Choose FLAT and the breeze presses your fur smooth; choose FLUFFY and the curtain puffs you into a round, startled parcel."
+  },
+  {
+    "id": "D2",
+    "title": "The Pallet Audience",
+    "pitch": "You jump onto a label on a stack of empty pallets. Choose DISPLAY and a lift raises the top pallet like a little stage; choose STORAGE and it lowers the pallet, leaving your ears peeking over the stack."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Parcel Turn",
+    "pitch": "You step onto a rotating parcel turner and paw either the FRONT or BACK label. The machine turns you to face the night clerk or away from them; either way, the clerk solemnly waves at the end presented."
+  }
+]

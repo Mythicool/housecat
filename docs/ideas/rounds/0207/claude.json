@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:59:29.868Z",
+  "digest": "6435b944b0832a1532bc05a63d2fcddfcc0f60890cb665ea3bb4edc37acaed71",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Gentle tug versus yank gives a readable, believable choice with a funny Robin reaction at floor level. Risk: cloth physics and telling a soft pull from a hard one with existing actions."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Taking a label literally pays off with a clear cause and effect, and the empty stool offered a seat is a strong joke. Risk: aiming a swat onto a moving stool, and the cost of clerk pathing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The cat-in-bag joke is instantly readable and the timing choice is cheap to build. Risk: the bag springing upright and Robin applauding stretch the household believability."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Where the cat stands on the drifting flake is a clear, dreamy balance choice with visible results. Risk: the tilting platform physics, and the drift-apart outcome may feel like a minor failure."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The literal OCCUPANT label and the pillow on a tray are charming and fit the Depot. Risk: both choices end with the same pillow, so the decision feels shallow on a second try."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A cloud turning into two puffs that look like spectacles is a lovely visual pun. Risk: pushing a lid halfway is hard to control with existing actions, and volumetric cloud art costs frame time."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The machine calmly presenting the abandoned toy mouse is funny and on theme. Risk: riding a slow turntable is passive, and FACE FORWARD links only loosely to the outcome."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A waving thumb and a palm-up invitation give the mitten a personality. Risk: small hit zones are fiddly at cat height, and a self-righting mitten breaks believable household physics."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Moving a shadow across a key with a sundial is a poetic idea. Risk: the difference between rim and lid is unclear, shadows read poorly, and the payoff for the key is weak."
+    }
+  ]
+}

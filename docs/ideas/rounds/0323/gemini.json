@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:13:02.885Z",
+  "digest": "1f6abe3f2fc9d0ef473bd8ef877e3b6153b336e57cfec7256c1cbf65ff729ffa",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting LEFT or RIGHT tags to route a box and getting gently sorted after it is a hilarious, cheap Depot hook worth trying twice, though both chutes need distinct payoffs so the arm's push feels playful."
+    },
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Tapping or whacking a cat-height doorstop creates iconic spring-boing mischief and a cheap decoy loop with Robin, though tuning gentle versus hard swats reliably with existing cat actions is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Landing on a drifting top's tip to orbit or its rim to spin is a playful, cheap low-G toy readable at cat height, though keeping paws anchored without dizzying camera spin is a real risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Batting the lamp cord to click off Robin's light gives instant room-wide feedback and cheap mischief, though wait-versus-toggle is a thin choice and Robin peering above the sofa may miss cat-height framing."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Curling a drifting mitt into a cozy fist or opening it into a waving-hand raft is a charming surreal contrast, though enclosing the cat risks camera occlusion and soft-mitt deformation strains a cheap prototype."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Nudging a squeegee to clear a nose peephole or push a cheeky puddle toward Robin is a cute two-way choice, though framing windowsill glass and Robin's feet together at cat height with wet-wipe visuals is awkward."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Jumping on RAISE or LOWER labels to tilt a dock ramp beside astonished box faces is cheap and readable at cat height, though side-by-side floor plates feel like a generic seesaw with low replay pull."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Opening a giant music box lid to watch a lagging reflection balance or tumble is a lovely surreal gag, though delayed planar reflections on a hinged lid strain the 60 fps budget and break cat-height sightlines."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Swatting an INSPECT tag for a giant shadow or fur-projected text is a neat visual gag, though tiny letters on small procedural fur are unreadable at cat height and sharp projection is costly for a cosmetic payoff."
+    }
+  ]
+}

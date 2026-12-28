@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:26:11.767Z",
+  "digest": "a06ff35d727decb40f3633aba62163396d761a939c6177bbf67863845276eeb1",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Tugging tape onto Robin's slippers or your own paw makes two hilarious floor-level toys from one natural pull, though ribbon physics risk snagging without a snappy shake-off."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Slapping an arrow label onto a cord reel turns depot hardware into a cheap, nose-height toy mouse winch you'll flip repeatedly, though aiming swat orientation reliably is the key control risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant eraser to carve either a cat doorway or ear-height window turns procedural graphite into tactile spatial play, though hitting broad versus narrow faces reliably can feel fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Leaping onto a giant comb to tidy feathers or wear them as a collar offers a charming cat-height contrast, though landing precisely between narrow teeth risks frustrating jump accuracy."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Rubbing frosted glass low for a bird or high for Robin's carrot moustache is a cheap, tactile vertical reveal, though showing Robin in the same pane strains spatial logic and replayability."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hopping between giant floating lenses to scale a teacup into a paw-pinch illusion is poetic and distinctive, though forced-perspective alignment breaks easily with free movement and strains 60 fps shaders."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Controlling a van ramp to enter the cargo bay or ride up to the driver's seat is a cheap platform beat, though label-height logic feels arbitrary and a slow ramp climb dulls repeat play."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Fan-blowing a sticky note onto Robin's sleeve or forehead is funny slapstick, but choosing note orientation feels awkward and her cross-eyed reaction sits far above cat height for procedural art."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Printing HOME or OFFICE to get delivered to a cardboard house or tiny desk is an adorable depot gag, yet pressing two fixed buttons plays like a passive menu that demands costly extra set-pieces."
+    }
+  ]
+}

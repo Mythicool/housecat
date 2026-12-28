@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Wardrobe Watch",
+    "pitch": "You hide behind the sliding wardrobe door, then swat a hanging sleeve as Robin walks past. The sleeve waves at Robin, who waves back; stay hidden instead and Robin opens the door to find you sitting there like a furry coat."
+  },
+  {
+    "id": "H2",
+    "title": "A Spot in the Sun",
+    "pitch": "You loaf in the sun patch on Robin’s worktop, or stretch across the recipe Robin is reading. Loaf quietly and Robin brings you a folded towel; sprawl over the recipe and Robin reads it aloud to your unimpressed ears."
+  },
+  {
+    "id": "H3",
+    "title": "The Unscheduled Applause",
+    "pitch": "You wait beneath Robin’s folding drying rack and swat a dangling clothespin as Robin reaches for a shirt. It snaps shut with a sharp clap; bat it off instead and Robin retrieves it while you inspect the vacated laundry basket."
+  },
+  {
+    "id": "U1",
+    "title": "The Last Carriage",
+    "pitch": "You leap onto a giant toy train’s loose carriage and ride its slow drift toward a mountain of lost buttons. Jump off early and the carriage floats onward alone; stay aboard and your landing sends buttons sailing like a tiny parade."
+  },
+  {
+    "id": "U2",
+    "title": "Rubber Rebound",
+    "pitch": "You crouch beside a giant bouncing rubber stamp and swat it as it descends. Hit its handle and it somersaults, stamping the ceiling; hit its rubber face and it rebounds upright, leaving an enormous backwards star on the floor."
+  },
+  {
+    "id": "U3",
+    "title": "The Wandering Brushstroke",
+    "pitch": "You grab a bristle of a giant lost paintbrush floating beside an empty frame. Pull toward the frame and its dusty tip draws a crooked moustache inside; let go and the brush drifts away, dusting your ears white as it passes."
+  },
+  {
+    "id": "D1",
+    "title": "Through the Flaps",
+    "pitch": "You hide behind a plastic strip curtain and poke a paw through as a sorting robot approaches. Swat a FORWARD label onto it and the robot rolls through the curtain; leave the label alone and it waits while the strips tickle its sensors."
+  },
+  {
+    "id": "D2",
+    "title": "Express Hairdo",
+    "pitch": "You jump beneath an air curtain as a label flutters past. Catch EXPRESS and the machine gives you a brisk blast that lifts your fur into a crest; let it sail away and the gentle default breeze leaves your whiskers streaming sideways."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Official Pause",
+    "pitch": "You swat a HOLD label onto a parcel waiting beside a warehouse robot’s giant inspection loupe. The robot freezes with the loupe over its own eye; leave the label on the floor and it examines your enormous magnified nose instead."
+  }
+]

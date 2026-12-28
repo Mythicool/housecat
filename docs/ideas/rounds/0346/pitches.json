@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Boing Behind the Door",
+    "pitch": "You swat the spring doorstop once, and Robin looks up from the sofa at its sudden boing. Keep your paw on it and the spring stays silent; lift your paw slowly, and it gives Robin one last tiny farewell."
+  },
+  {
+    "id": "H2",
+    "title": "Pot Inspection",
+    "pitch": "You climb into the empty flowerpot and peer over its rim. Curl up instead, and only your ears show; stretch tall, and the pot tips gently onto its side, delivering you to Robin as a particularly furry plant."
+  },
+  {
+    "id": "H3",
+    "title": "The Brush Appointment",
+    "pitch": "You rub your cheek against Robin’s hairbrush on the floor. Push it toward Robin and she picks it up to brush you; rub the other way and it slides beneath the sofa, leaving you staring at your vanished admirer."
+  },
+  {
+    "id": "U1",
+    "title": "A Lidful of Sky",
+    "pitch": "You jump onto a giant music box lid drifting open in low gravity. Stay near the hinge and it opens slowly, revealing a floating ballerina; pad to the outer edge and it closes gently, leaving her feet sticking out."
+  },
+  {
+    "id": "U2",
+    "title": "The Horseshoe’s Hairdo",
+    "pitch": "You swat a giant magnetic horseshoe toward a cloud of lost hairpins. Aim at its tips and the pins gather into two spiky tufts; turn it sideways first and they line its curve, giving the horseshoe a ridiculous fringe."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillowcase Jellyfish",
+    "pitch": "You grab the corner of a giant pillowcase floating through the air. Pull it open and trapped air puffs it into a jellyfish around you; let go before it fills and it drifts away flat, with you perched on top."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Dress Rehearsal",
+    "pitch": "You step onto a dock leveler labeled RAMP, and it tilts toward a waiting cart. Swat the label to reveal STAGE underneath and the leveler rises flat; the cart rolls forward, stops, and shines its headlights on you."
+  },
+  {
+    "id": "D2",
+    "title": "Stripes on the Move",
+    "pitch": "You push a barcode roller across a blank parcel, printing stripes that make a sorting arm tuck it into a tiny parking bay. Roll across the stripes again and they blur; the arm pauses, then offers the parcel an oversized bay."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel That Sits",
+    "pitch": "You loaf beneath a label dispenser marked UPRIGHT, and it sticks the label to your back. A nearby packing machine sets a cushion standing on edge; paw the label off and the machine lays the cushion flat for you instead."
+  }
+]

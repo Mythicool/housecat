@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:37:51.595Z",
+  "digest": "615dacac1d0bedec6aabb2913c56fd47d3022cdbb8fee7dadb0d6366f6df2cd8",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Loafing for a gentle puff versus hopping keys for booming musical recoil makes a cheap, replayable steering toy, though sluggish drift tuning or cramped hit zones could make aiming feel fussy."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Pull force cleanly splits into a hilarious wearable tape strip or a rolling dispenser painting glossy floor trails at cat height, but separating gentle from hard pulls reliably without ribbon tangles is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting UP or DOWN labels delivers pure Depot fantasy with a cheap elevator-and-pillow prototype, though overhead labels risk awkward cat-height framing and a brief two-stop loop."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Swatting sparkles toward Robin or tugging tinsel into a chair moustache is cheap spline mischief that fits H best, though the full chair gag sits above cat height and may read poorly."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Timing a bailout from a spinning safety pin onto a mitten or into its thumb gives cozy, cheap radial traversal, but spinning cameras at cat height can obscure release timing and the open pin risks a sharp feel."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pulling slow tissue flags versus a sideways chain over your head is iconic cat-height mischief, but procedural cloth draping risks ugly head clipping at 60 fps and Robin is missing from the scene."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Contrasting a deadpan loaf-dropped giant peanut with a meow-triggered peanut bath is funny at cat height, but it plays like a one-joke vending switch and settling many peanuts risks 60 fps physics bloat."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Drawing a wobbly stripe and kicking up pink eraser crumbs has dreamy charm, but rubbing a mark depends on swatting first rather than offering a clean two-way choice and stays purely cosmetic."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Uncoiling a rolled shirt or billowing suitcase lining has mild cat charm, but both are passive one-off cloth gags that are costly to fake procedurally at 60 fps and cramped inside the rim."
+    }
+  ]
+}

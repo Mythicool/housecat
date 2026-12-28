@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:05:09.930Z",
+  "digest": "b70a8913dbf9baa8a64f8495cd9818b1cc791fc07104a6f4638d6dd84ad99b2e",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "The slipper-and-oven-mitt reveal is a funny, readable payoff that is cheap to build. Risk: the payoff comes late, and the 'leave both' choice feels plain next to it."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Each label outcome is clear at cat height: a slow lift to a shelf, or a cozy pillow fort. Scaling one mesh is cheap. Risk: the stacking machine needs careful timing so it reads as gentle."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin finding ears in the laundry is warm, believable mischief. Risk: both choices end with a towel on the cat, so the choice feels thin, and towel cloth can cost frame time."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The skateboard outcome is a delight you would try twice, and swatting a label off is easy to read. Risk: the 'UPRIGHT' logic is a stretch, and the lift outcome is dull by comparison."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "An apron tent and a discovery at Robin's feet are both charming. Risk: Robin putting on the apron with a cat beneath it needs costly custom animation and cloth."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Holding on until the ribbon becomes a bridge is a good payoff. Risk: an early release reads as a soft failure, and rope physics is expensive for the frame budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Being carried sideways like a furry flag is a strong image. Risk: a clamp around the middle can read as harm, and the feather-nibble outcome is weak."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Fluffed fur after two spins is cute. Risk: turning a label to face the wall is subtle at cat height, and both outcomes are only travel down a chute."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A giant camera shutter suits the dream world. Risk: marble rolling and bouncing is abstract and physics-heavy, so the result of each choice is hard to read and predict."
+    }
+  ]
+}

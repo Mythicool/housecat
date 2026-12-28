@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Board That Summons Socks",
+    "pitch": "You jump onto the squeaky floorboard while Robin sorts laundry. One squeak makes Robin toss a sock toward the basket; another sends it onto their head. Step around the board instead, and Robin finishes folding with suspicious calm."
+  },
+  {
+    "id": "H2",
+    "title": "The Bathwater Bargain",
+    "pitch": "You swat the bathtub plug across a shallow puddle left after Robin's bath. Send it toward the drain and water swirls away beneath your paws; nudge it against the tub wall instead, and your reflection keeps wobbling at you."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron Incident",
+    "pitch": "You grab the dangling tie of Robin's apron and pull while they hang it on a hook. Tug gently and the empty apron turns to face you; pull harder and it slips down, leaving Robin dressed in one apron sleeve."
+  },
+  {
+    "id": "U1",
+    "title": "A Longer Way Up",
+    "pitch": "You jump onto a giant telescoping spyglass, pushing its nested sections apart. Extend it toward a floating ledge and bound across the lengthening tube; land near its other end instead, and it retracts, delivering you back to your starting perch."
+  },
+  {
+    "id": "U2",
+    "title": "The Unspooling Stair",
+    "pitch": "You swat the loose end of a giant coiled measuring tape, sending it slowly unfurling through the air. Catch the rising end to climb toward a high perch; let it curl downward instead, and follow its wide, visible arc to a lower shelf."
+  },
+  {
+    "id": "U3",
+    "title": "A Comb's Quiet Commute",
+    "pitch": "You jump between the teeth of a giant floating zipper slider and shift your weight. Land on its broad side to make it drift through a gap; land on its narrow edge and it slowly pirouettes, carrying you past the gap backwards."
+  },
+  {
+    "id": "D1",
+    "title": "Point Taken",
+    "pitch": "You swat a large direction arrow on a parcel label before its box reaches a junction. Point it left and the conveyor sends the box under a dangling mop; point it right and the box emerges wearing an empty bucket."
+  },
+  {
+    "id": "D2",
+    "title": "Level Best",
+    "pitch": "You jump onto one end of a tilting tray labeled KEEP LEVEL. The tray tips, and a nearby machine hurriedly raises that side until you slide toward its other end. Crouch in the middle instead, and the machine freezes mid-bow."
+  },
+  {
+    "id": "D3",
+    "title": "The Hasty Measuring Arch",
+    "pitch": "You loaf beneath a measuring arch labeled PACK TO FIT. Stay compact and the machine folds a tiny carton around your paws; stretch out and it unfolds a comically long carton that nudges the next empty box off its stand."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:04:51.511Z",
+  "digest": "c11d9e3b548010e8306eb02e0aaa82296d8c8f4a705e445c650937e0f7d28d7b",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Hook: core jump-and-swat verbs drive two hilarious turntable gags at floor height with a cheap prototype; risk: mistiming GENTLE's slow crawl could make players hop off before the machine impatiently spins itself."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hook: swatting chalk yields an interactive leap-copying chalk cat or a cheeky closed-door wave cheaply in 2D; risk: distinguishing 'through' from 'across' the threshold with swat physics could feel finicky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Hook: forward and reverse winding pair surreal paper-dancer motion with cheap procedural music-box synth; risk: mapping key-turning to existing cat actions while keeping the dancer visible at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: quintessential cat bag mischief pairs a cozy carried-to-sofa ear reveal with a floor-skating toy; risk: the empty swat feels thin beside the pricier Robin-carry animation and camera handoff."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: pawing route labels gives a cheap vertical ride capped by polite, expressive camera personality; risk: both choices feel like minor variations whose subtle camera gags are easy to miss at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: landing beside the pointer or rim turns cheap procedural shadows into an eerie dreamlike toy; risk: a flat sundial foreshortens poorly at cat height and 'caught' or 'drifting' payoffs stay vague."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: dragging a tissue pays off right on the cat's paws or tail with playful household charm; risk: delayed offscreen triggers weaken player agency and procedural tissue draping risks looking stiff."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: loafing beneath depot labels cheaply delivers cozy lamp-dimming or trolley-parking atmosphere; risk: both outcomes are too static and low-energy to feel like a mischief choice worth repeating."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hook: tugging a hanging towel for a fluttering shopping list fits the kitchen at cat height; risk: 'leave it dangling' is a passive non-choice and handwritten text reads poorly with procedural art."
+    }
+  ]
+}

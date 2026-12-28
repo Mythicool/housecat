@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:21:29.237Z",
+  "digest": "a567f5a74e650066e2c2c3ce37e35e1c801a3b1c5b3d3f42f83190c41034a37b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Tail-poking-out hiding spot versus a cushion bridge is classic cat mischief, readable and cheap. Risk: the tilted-cushion hiding state needs clear framing so Robin's 'discovery' reads at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Cardboard sled versus a slow belly-first slide with swept fur is a funny, repeatable choice on one chute. Risk: both rides end in the same place, so the payoff relies on fur and camera polish."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin's foot searching empty floor while a woolly toe peeks out under the table is warm, believable mischief. Risk: Robin's foot reach and timing need careful animation to read as funny."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A patient scanner trying to read a cat's forehead is a standout gag that fits label logic. Risk: swatting a label feels like pressing a button, and the LOAD branch is weaker than UNLOAD."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Seesaw spectacles that frame a shelf through a lens or end up on a mitten are whimsical and readable. Risk: tipping weight and lens framing must be obvious before the jump, not after."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant cup wearing a floppy bow is a lovely payoff. Risk: rope or ribbon physics around a curved rim is costly at 60 fps and hard to make readable in a cheap prototype."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "FLAT and ROUND lanes and a shipping sticker fit the label rule neatly. Risk: the two lanes feel like routing rather than a choice the player would try twice for delight."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Kneading a giant pillow uses a lovely native cat action. Risk: which end to knead and why it rotates are unclear, and the solemn button face lacks a strong reason to try twice."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Sitting proudly in a paper cave is charming. Risk: paper unfolding into a climbable ramp in fan breeze strains household believability and needs costly cloth-like paper simulation."
+    }
+  ]
+}

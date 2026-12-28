@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:38:40.923Z",
+  "digest": "940356fe0531750f6b2ded7b98e47127339dd5df0797570c434e87a175568fd3",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Pounce to reveal Robin's face or wait to get drawn whiskers; both outcomes are warm and worth a replay. Risk: frost-clearing and Robin's drawing need a cheap shader and readable timing."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Timing the fan's sweep turns the receipt into a sash for Robin or a hat for you, which is readable and believable. Risk: paper flutter physics must land reliably, not randomly."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The cat-in-a-box urge pays off by being sorted and shown off like a parcel, and it is very cheap to build. Risk: the empty-cubby outcome is bland, so the choice feels one-sided."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Erasing a doorway into a pencil line is strong dream logic with a simple push. Risk: the doorway promises somewhere to go, and players will feel cheated if it leads nowhere."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Folding the paper over Robin's face or tenting it over yourself is classic cat behavior. Risk: multi-panel paper folding is costly to animate, and it overlaps with Fan Club's paper gag."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Crouching to catch the marble and bob upward together is a cozy shared ride. Risk: marble roll timing is fiddly, and the leap-out outcome is too quiet to tempt a second try."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A cord reel trailing you like a pet is charming and fits machines that obey labels. Risk: rope rendering costs frame time, and dropping it early is a non-choice."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a giant lens to magnify a lost button is a striking image. Risk: the magnification effect is costly, and the 'puzzled eyes' alternative is abstract and hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A ramp that lifts you on command shows the label rule clearly. Risk: walking up gives the same result with no change, so there is no real choice or surprise."
+    }
+  ]
+}

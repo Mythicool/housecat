@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Morning Edition Moves",
+    "pitch": "You jump onto Robin’s folding newspaper and pin one page flat; when she lifts the other, your ears appear above the headlines. Land on the center fold instead, and both pages rise around you like a paper tent."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf Tail",
+    "pitch": "You grab one end of a wool scarf dangling from a chair and pull until it trails behind you. Robin follows the moving wool to find you; pull the other end instead, and the scarf slides into her lap."
+  },
+  {
+    "id": "H3",
+    "title": "The Absent-Minded Coaster",
+    "pitch": "You swat an empty cork coaster across the coffee table. Nudge it under Robin’s mug and she lifts the mug to discover your handiwork; send it under her book instead, and the book tilts like it’s listening."
+  },
+  {
+    "id": "U1",
+    "title": "Raft With Two Shores",
+    "pitch": "You jump onto one edge of a cork raft floating between giant lost keys. It tips and drifts toward the key with a round bow; land on the opposite edge and you sail to the one wearing a tiny rubber boot."
+  },
+  {
+    "id": "U2",
+    "title": "A Flake Turns Over",
+    "pitch": "You swat a giant paper snowflake hanging in the low gravity. Hit a point and it spins, revealing a forgotten shopping list on its back; push the middle instead, and it glides away face-first like an unusually delicate shield."
+  },
+  {
+    "id": "U3",
+    "title": "The Vast Pencil Shaving",
+    "pitch": "You jump inside a giant curled pencil shaving drifting beside an eraser. Land near its narrow end and it slowly uncoils into a long slide; land near the wide end and it rolls around you like a wooden party hat."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf of Second Chances",
+    "pitch": "You swat a RETURN label onto a box on the lost parcel shelf, and a belt carries it past you to the loading door. Stick the label on the shelf’s empty tray instead, and the belt delivers the tray alone."
+  },
+  {
+    "id": "D2",
+    "title": "Locker for One",
+    "pitch": "You jump into an open parcel locker and press its door shut with your paws. The label reader flashes COLLECTED and a collection hatch opens beside you; leave the door ajar instead, and a little flag pops up reading OCCUPIED."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Brush",
+    "pitch": "You rub against a revolving address brush until its bristles transfer an UP label onto your fur. A nearby lift raises you to a packing table; rub against its DOWN side instead, and the lift politely lowers you into an empty bin."
+  }
+]

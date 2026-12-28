@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Weather",
+    "pitch": "You jump into Robin's laundry basket or settle beside it. Inside, your weight tips a towel over the rim; later Robin lifts it and finds your ears poking out. Beside it, Robin drapes the towel over you instead."
+  },
+  {
+    "id": "H2",
+    "title": "The Slipper Reunion",
+    "pitch": "You grab one of Robin's slippers and drag it beneath the chair, or leave both by the sofa. Later Robin steps into the waiting pair; if you hid one, Robin emerges wearing one slipper and one oven mitt."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron's Extra Pocket",
+    "pitch": "You swat the tie of Robin's hanging apron or curl up beneath it. A swat pulls the apron down like a little tent; curling up leaves it hanging until Robin puts it on and discovers you tucked against their feet."
+  },
+  {
+    "id": "U1",
+    "title": "Shutter Island",
+    "pitch": "You jump onto an enormous old camera shutter, closing its blades beneath your paws, or float past it. Closed, the blades catch a drifting marble that slowly rolls you away; open, the marble drops through and bounces you upward instead."
+  },
+  {
+    "id": "U2",
+    "title": "Ribbon Rebound",
+    "pitch": "You grab the end of an unspooling ribbon and float toward a giant spool, stretching it between two buttons. Release it early and it snaps gently back; hold until the spool empties and the slack ribbon settles into a walkable bridge."
+  },
+  {
+    "id": "U3",
+    "title": "The Colossal Clothespin",
+    "pitch": "You jump onto one arm of a giant floating clothespin or squeeze between its open jaws. The first makes its empty jaws nibble a passing feather; the second closes them around your middle, carrying you slowly sideways like a furry flag."
+  },
+  {
+    "id": "D1",
+    "title": "Handle with Whiskers",
+    "pitch": "You climb onto a hand truck marked UPRIGHT or swat its label loose. With the label attached, the truck raises you solemnly onto its platform; without it, the truck lies flat and rolls beneath you like a very obedient skateboard."
+  },
+  {
+    "id": "D2",
+    "title": "The Scenic Sorting",
+    "pitch": "You jump into a spiral chute labeled SPIN or tug the label around to face the wall first. The visible label sends you around twice, fluffing your fur; the hidden label makes the chute straighten briefly and deliver you neatly at the bottom."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Packing Pillow",
+    "pitch": "You loaf on an inflatable packing pillow marked EXPAND or pull its label off with your teeth. With the label on, it slowly puffs up and raises you to a shelf; without it, the pillow stays flat and a machine carefully stacks empty pillows around you."
+  }
+]

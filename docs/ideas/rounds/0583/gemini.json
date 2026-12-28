@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:05:12.308Z",
+  "digest": "20bb159d5c2d733960fbd18f52d529c90ab77d56e5e5e09e0e89e20c1ff6ad93",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Iconic cat comedy lets you loaf over the remote to baffle Robin or knock it down to steal the warm seat, though landing Robin's pantomime beats clearly with cheap procedural animation is the key risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Batting giant chalk lets your stroke shape a floating tightrope or glowing nest with crisp contrast on a dark floor, though tuning swat physics so straight and curved lines feel intentional is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A snappy timing gag lets you wear a popped tissue or swat a cat-shaped dent into Robin's sheet, with procedural dent readability and forgiving timing windows at 60 fps as the main risks."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Box-sitting meets literal depot automation in a funny choice between hiding under a desk or parading past blinking scanners, but both outcomes risk feeling like passive rides unless you can fidget or peek."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Giant abacus beads offer a cheap, readable gentle-cradle versus startled-ripple physics toy, though distinguishing soft and hard shoves cleanly with existing cat moves is the biggest control risk."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Sticking a route label onto your own fur to hijack a conveyor is a charming gag, but reading a wall map at cat height and faking a cheap 60 fps inspection mirror are tricky readability and budget risks."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Choosing between snagging Robin's cardigan or tipping open a cozy umbrella tent fits cat mischief well, yet framing the high hook at cat height and prototyping procedural umbrella folds cleanly are tough risks."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Floating on a giant low-gravity handkerchief that collapses into an apologetic hat is dreamy, but hold-and-release feels like one sequence rather than a replayable choice and cheap cloth can block the camera."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Tugging a backing strip under a TURN parcel promises playful geometry, yet both choices just spin a box with muddled label cause-and-effect and fiddly post-wrap physics at cat height."
+    }
+  ]
+}

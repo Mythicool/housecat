@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:51:04.583Z",
+  "digest": "61b303770fc5cbe275fa344002327e2bff56321087da49f6caa9c58a01dc5683",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Meowing for a cardboard fort or staying silent so a hood muffles a squeaky wheel nails Depot comedy cheaply, though it risks camera occlusion unless the hood cuts away."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Nudging the rolling pin for an incriminating paw print or loafing for a cat-shaped clean patch creates two hilarious, cheap flour-mask payoffs, though low cat-height angles may foreshorten flat counter marks."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Peeling a backing strip to reverse a roller or loafing to receive a box turns Depot's label rule into a cheap, cat-height tactile toy, though visual telegraphing must clearly link the hidden label to the roller."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Bobbing a crooked umbrella handle at Robin contrasts charmingly with earning a cozy raincoat tent, though the handle gag sits high above cat sightlines and procedural tent draping needs careful stylization."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swatting giant low-gravity abacus beads is ultra-cheap at 60 fps and fits The Under with tactile wood clacks, though left-versus-right bunching and portrait framing can feel symmetric and hard to read up close."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tipping a drifting giant spool to uncoil a floating thread mustache is a whimsical Under balance toy, though the curling branch is softer and choreographing a readable thin-thread shape at cat height is fragile."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Pulling a hanging dish towel onto your head is classic household slapstick, but waiting merely removes the curtain with weak replay payoff and procedural cloth draping risks clipping or blinding the camera."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Reading flake currents via a ribbon inside a giant snow globe is dreamy, but floating upward to wear a chimney hat has muddled spatial logic and glass-and-snow layers hurt readability and 60 fps budgets."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Choosing between a pallet jack and a lowering shelf is cheap to prototype at cat height, but it treats labels as passive floor buttons, repeats D1's box reward, and makes lowering forks around paws feel flat."
+    }
+  ]
+}

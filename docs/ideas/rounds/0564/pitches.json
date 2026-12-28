@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Window Barber",
+    "pitch": "You swipe a clear streak through condensation on the frosted window. Robin draws a face around it, turning your streak into a magnificent moustache; swipe vertically instead, and the same face gets a spectacularly worried eyebrow."
+  },
+  {
+    "id": "H2",
+    "title": "Soggy Footprint School",
+    "pitch": "You knead the damp bath mat before Robin steps out. If you leave one raised corner, Robin starts lifting a foot over it even after it flattens; leave the mat smooth, and Robin shuffles across like a cautious penguin."
+  },
+  {
+    "id": "H3",
+    "title": "The Crooked Recipe",
+    "pitch": "You paw one corner of a recipe card hanging from a kitchen clip. Robin tilts their head to read it and keeps cooking at that angle; straighten the card instead, and Robin straightens up with an exaggerated little shake."
+  },
+  {
+    "id": "U1",
+    "title": "The Vanishing Umbrella",
+    "pitch": "You swat a giant rubber eraser across a pencil drawing of a rainy cloud. Its strokes peel away and drift overhead as a real, tiny shower; erase the umbrella beneath it instead, and a miniature figure opens a leaf."
+  },
+  {
+    "id": "U2",
+    "title": "Whisker Tram",
+    "pitch": "You jump onto a giant springy whisk suspended over a slow whirl of lost buttons. Land near its handle and the wires bow into a button-catching cradle; land at the tip and they spring open, releasing a floating button procession."
+  },
+  {
+    "id": "U3",
+    "title": "The Sole of the Sky",
+    "pitch": "You grab a loose thread on a giant floating shoe insole and drift backward. Pull it tight and the insole curls into a hammock for a passing paper boat; let go, and it flattens, leaving the boat sailing through the air."
+  },
+  {
+    "id": "D1",
+    "title": "One More Lap",
+    "pitch": "You bat the label on a cord reel from WIND to UNWIND. The reel obliges, and a nearby packing arm copies its spinning until its own sleeve twists; bat the label back, and both machines carefully untwirl in opposite directions."
+  },
+  {
+    "id": "D2",
+    "title": "The Stamp Takes a Bow",
+    "pitch": "You jump onto a rubber stamp labeled KEEP LEVEL while it presses a carton. Your weight tips its mark, and the machine bows apologetically after every stamp; jump off before it presses, and it carries on with crisp, upright nods."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Dispenser",
+    "pitch": "You loaf on a packing-paper dispenser's label, covering the word PULL in PULL GENTLY. The machine gently nudges a sheet toward you one inch at a time; uncover the word and it sends the whole sheet billowing over your head."
+  }
+]

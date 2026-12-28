@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:05:41.324Z",
+  "digest": "8d8fee097ccb38ad75454cb9bf0ecc09070c30ab6c7b1919c3191f32fe3a03fb",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tipping the basket into a shirt ramp is instantly cat-like and readable, and the sock tail rewards a second try. Risk: soft cloth must stay cheap fake geometry, not costly simulation."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on URGENT and getting whisked away is a charming use of a core cat action. Risk: both branches end with the cat watching, so agency feels thin and overlaps D1."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Label words that turn a hand truck into a bridge show the Depot's rule at a glance. Risk: the THIS WAY UP reflection is a weak payoff and real reflections strain the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A swatted tape measure that becomes a narrow bridge is believable and cheap to build. Risk: the zip-retract branch may read as the cat being thwarted instead of as a second fun path."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Holding the colander rim or letting go early gives a funny marble nose and a clear physical choice. Risk: timing-based outcomes can feel like a failed grab, not a deliberate pick."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Mailing yourself home with a label on your fur is a delightful idea. Risk: the cat becomes a passenger after one swat, and the INSPECT lamp is a short vignette with no play value."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pawing an orange out of a rocking bowl is classic mischief with good sound. Risk: the orange under the chair leads nowhere, and Robin's suspicious look is a flat second outcome."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Shutter blades that form a spiral ramp are distinctive dream imagery. Risk: the overlapping blades are hard to read at cat height, and the spiral geometry is costly to prototype."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Aiming a giant flashlight at two drawers sets a mood. Risk: both reveals are passive vignettes with no traversal change, and dynamic lighting is a budget concern."
+    }
+  ]
+}

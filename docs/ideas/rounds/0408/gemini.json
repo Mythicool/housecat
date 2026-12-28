@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:14:24.992Z",
+  "digest": "1cbc74f9320e39c98b92961d9f2d18764b95de4d190a5c955bfcecab08167c93",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Swatting either pole turns a floating compass needle into a cheap, nose-level magnetic toy that points at you or trails like a tail, though clear pole contrast and collision-free tail tracking are essential."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Kneading versus loafing turns Robin's sofa cushion into a cozy, cat-height seesaw that nudges an elbow or serves the remote, risking muddy cause-and-effect if cheap procedural deformation fails to telegraph the lever."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Tilting a giant prism to paint rainbow paws or give a lost teddy bear a striped mustache is an instant dreamlike gag cheaply faked with projected light, but staging the huge bear's face cleanly at cat height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Relocating a HOLD label to make a forklift either park beside you or shrink your pallet throne nails Depot's rule-bending toy loop cheaply, but using HOLD to trigger a lift risks muddying the machine label grammar."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a snow avalanche off Robin's coat or curling up for a cold nose drip and warm sleeve offers charming floor-level contrast, though the passive wait-and-drip branch risks feeling like a scripted cutscene."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hopping into a hanging mailbag to peek out or tagging it empty to wave aloft is cute and cat-authentic, yet both branches repeat the same upward hoist and blur why HANG waits until you climb in or swat it."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Taunting a window fly or meowing until Robin accidentally frees it is witty household mischief, but upward flight and Robin craning overhead fight cat-height framing while the second choice deletes the toy."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Turning a FLATTEN roller from paper-pressing into polite fur-smoothing delivers a gentle Depot punchline, but dragging a label onto your own back feels awkward for cat controls and tricky to animate procedurally."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Twirling a giant floating corkscrew into a spiral frame or unscrewing an enormous cork has surreal dream appeal, but pulling handles clashes with cat verbs and moving helical geometry strains a cheap 60 fps prototype."
+    }
+  ]
+}

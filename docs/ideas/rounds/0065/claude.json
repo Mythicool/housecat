@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:06:18.267Z",
+  "digest": "505f1d18aa90d84bdbfc873aa0f894ebfee8a411feee7251c12c55f04312986a",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Riding a paddling wind-up mouse is a pure joy moment, and the mitten hat is a great second outcome. Risk: ride steering and camera at cat height could feel chaotic or cost frame time."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A believable swat that finds Robin's earring, or a furry sock stripe, makes both choices worth trying. Risk: the fluff reveal and roller path must stay readable on a busy rug."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A cheap prop with two clear results: a found toy, or a spinning silver saucer. Risk: a jump that tips the lid of a closed tin looks physically odd, so the motion needs tuning."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Sticking a label on your own box is the clearest Depot verb, and the robot's salute is charming. Risk: the quiet branch is subtle and could read as nothing happening."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Labels that round your weight up into a balloon or down to a feather are a good Depot joke. Risk: both outcomes are only display gags, and the display is hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Drifting upside down in a thimble is dreamy and distinct. Risk: the float control and the flipped camera may disorient the player, and the button reveal is a weak payoff."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A hidden note behind the mirror adds story warmth. Risk: a live reflection costs frame budget, the reflection is hard to read at cat height, and the voiced note costs a lot to make."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Obeying THIS WAY UP literally fits the Depot. Risk: the result is unclear because the cat ends up the right way up, and the empty-platform branch is dull, so few players would retry it."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Scooping a floating sock with a watch cover is a lovely image. Risk: the tilt needs precision, and the alternate branch feels like a soft failure with a disappointed ghost."
+    }
+  ]
+}

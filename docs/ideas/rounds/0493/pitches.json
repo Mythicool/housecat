@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Tissue Box Accomplice",
+    "pitch": "You hook one tissue from the box and drag it across the floor. Robin follows the fluttering trail and finds you waiting at its end; pull it onto the sofa instead, and Robin pats the cushions looking for you."
+  },
+  {
+    "id": "H2",
+    "title": "A Stand for One Tail",
+    "pitch": "You squeeze behind the umbrella stand and swat an umbrella handle. It turns toward Robin like a tiny waving arm; push the other handle instead, and both umbrellas lean together, leaving your tail sticking out between them."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Glove Escape",
+    "pitch": "You grab an oven glove from a low hook and drag it beneath the table. Robin reaches for its empty fingers while you hide behind the cuff; leave it on the hook instead, and it slowly swivels to point at you."
+  },
+  {
+    "id": "U1",
+    "title": "The Chalk Doorstep",
+    "pitch": "You swat a giant chalk stub along an unfinished drawing of a doorstep. Close the outline and the drawn step rises, carrying you upward; leave a gap and it stays flat while your drifting paw prints escape through the opening."
+  },
+  {
+    "id": "U2",
+    "title": "Beads on a Break",
+    "pitch": "You jump onto a giant abacus and shove a bead along its wire. It nudges its neighbors into a slow, floating clump around you; push from the other side and they spread apart, leaving you alone on a very long wire."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Teabag's Ascent",
+    "pitch": "You grab the tag of a giant lost teabag and drift upward. Pull it taut and the bag follows like an enormous kite; let the string go slack and the bag floats past, leaving its tag dangling above your head."
+  },
+  {
+    "id": "D1",
+    "title": "A Route With Ears",
+    "pitch": "You swat a parcel label onto one corner of the route map. The sorting arm follows that corner's arrows and parks you beside a stack of empty boxes; choose the other corner and it delivers the boxes to you instead."
+  },
+  {
+    "id": "D2",
+    "title": "The Backing Strip Parade",
+    "pitch": "You grab a loose label backing strip and pull it past two rollers. Feed it left and the rollers wind it into a towering paper curl; feed it right and they unroll it across the floor, where the sorter dutifully follows."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Sizing Hoop",
+    "pitch": "You jump through a sizing hoop beneath a label reader. Land on the small side and a machine slips a tiny box around your paws; land on the large side and it opens a box big enough for you to disappear inside."
+  }
+]

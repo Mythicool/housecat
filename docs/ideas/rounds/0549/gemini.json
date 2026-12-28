@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:48:36.417Z",
+  "digest": "36d2df464a1a0af9a59eca89ebf0e7e6bc1d37472b805f48710bbf2071de8878",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Tricking a literal-minded machine by covering a label with your paw delivers iconic cat-in-a-box comedy cheaply, though telegraphing paw occlusion and framing the camera inside the helmet box need care."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Magnetically hitching onto giant bottle caps yields two distinct, replayable movement feels on cheap rigid shapes, but the crooked-hat drift risks feeling finicky if cap physics aren't clearly telegraphed."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Tipping a pot to choose between active pom-pom batting and Robin planting it nails cozy cat-height comedy cheaply, though tuning the wait timer for the passive branch without stalling pacing is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a barcode roller to flip box orientation creates readable Depot silhouettes with cheap rigid bodies, but staging how the cat both hits the roller and ends up inside the box is awkward."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Head-butting a wardrobe door open to find a stashed feather toy feels authentically feline and cheap to build, though sliding the door shut again is an unintuitive action with a brief static gag."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting a giant toy train's chimney or caboose delivers dreamy Under imagery at cat height, but pairing a rideable cork against a purely passive floating marble makes the choice feel lopsided."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tugging a giant shirt pocket into a button shower or an inverted perch is charmingly surreal, but symmetrical corners hide the choice's logic and cloth inversion is costly for a cheap 60 fps prototype."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Launching a sofa remote like toast is a cute domestic gag, but the tiny sticker-under-button reveal is barely readable at cat height in procedural art and the other branch relies on doing nothing."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Tagging a strip curtain with a FRAGILE label fits the Depot prop set, but left and right trigger nearly identical strip-lifting outcomes with no clear rule and fiddly flexible-curtain physics."
+    }
+  ]
+}

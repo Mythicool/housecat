@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:35:36.399Z",
+  "digest": "1573155abdca0902319f8c3280bead5bb05d4093ee7f0bcf3c03e4a7f8407f0e",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Hold-and-release key winding creates a playful kinetic choice between a float-through tail loop and a tight spiral, though orbiting camera control and spline loop navigation could feel finicky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting or rolling to make a FACE UP dispenser sticker your forehead or belly is a hilarious two-way gag, but tiny labels risk being hard to read on a gray cat from a low camera."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Loafing under a FRAGILE scale for an ear-poking dome or bailing to cushion thin air nails Depot comedy cheaply, yet the descending dome risks obstructing the cat-height camera or feeling confining."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Pawing a buried sailboat's bow or stern offers a tactile, replayable lift-off contrast, though sand effects can strain a cheap prototype and the tiny drooping flag may vanish above cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pouncing a footstool to expose a slipper or waiting for Robin's mismatched feet reads cleanly at floor height, but the passive wait branch risks feeling accidental without clear timing cues."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pushing a giant mitten's thumb into a thumbs-up or curling up for a sleepy hug is deeply charming, yet staging it from inside the thumb clashes with cat-height readability and cheap cloth rigging."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting a floor mirror to bounce sunlight onto Robin's slipper cleverly flips the cat-dot trope cheaply, but leaving it alone is passive and Robin's search reads poorly from under the sofa."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Pausing on a ONE AT A TIME bridge so a barrier politely waits for your tail is a cute literal-machine gag, but walking steadily looks mundane and players may never discover or read the tail joke."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Jumping onto the counter to trigger a cup re-inspection or hiding for a hidden-cloth slip has weak mischief payoff, and a cloth inside a carried cup is nearly unreadable from cat height."
+    }
+  ]
+}

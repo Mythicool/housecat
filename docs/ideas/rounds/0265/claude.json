@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:57:58.906Z",
+  "digest": "34d3f9c1d89b6d86a514f33363784905bdd19cca9b2409f11edbee2d185958b2",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: the FLUFF label puffs the cat into a round parcel, a big silly gag at cat height that shows the label rule. Risk: fur inflation must stay cheap, and the duck branch is much weaker."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a quiet, generous choice, where leaving room earns Robin's toe touch. Risk: the sprawl ending is slow and may feel like a mild penalty instead of a funny alternative."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a meow becomes a visible puff that moves a feather, so a basic action gets a new, clear result. Risk: the tail-as-handle branch is weak and may feel like an afterthought."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the LOWER label makes a simple height gag, where the cat meets a cardboard cat face to face. Risk: the floor view of the rising sign may look too close to the perch outcome."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: the snow puff on the slippers is real mischief, and patience earns a perfect snowflake. Risk: fresh snow on an indoor coat strains belief, and the late snowflake timing may look random."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: Robin puts the stopper on the cat's head, a warm and silly gift moment. Risk: the cupboard stick is hard to read, and carrying by the tab may need a new mouth action."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: riding a giant bouncing stamp to print a crooked star gives a lively, dreamlike result. Risk: rebound timing and physics cost a lot, and the stamp printing its own handle is confusing."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a giant compass needle and a map flapping like a wing fit the dream of lost things. Risk: the needle logic is unclear, and the pointing result is hard to see at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Hook: a label cuff on the tail is cute, and the dispenser follows its own label. Risk: it repeats D1's label-on-tail result, and both branches end in nearly the same picture."
+    }
+  ]
+}

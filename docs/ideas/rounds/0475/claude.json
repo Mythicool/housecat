@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:23:19.813Z",
+  "digest": "fbabedce586784d36ddd107989c06386321589302610d0c3374e893abb986a0e",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Arriving backward to Robin's greeting is a clear, cheap punchline at cat height; the risk is making gentle and hard pushes feel distinct with existing paw actions."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A literal FLUFF label and a visible fur payoff are instantly readable and cheap to prototype; the risk is that both outcomes are only cosmetic, so a second try may feel thin."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A giant stamp that leaves a smile, or an upside-down frown, is a bold, readable dream gag; the risk is that the cling-versus-jump physics may feel random rather than chosen."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The chute that bows itself and presents itself proudly is a charming twist on label logic; the risk is the cost and clarity of procedural ribbon tying within the frame budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Snow sliding into footwear is believable mischief with good floor-level staging; the risk is that both outcomes land as the same snow-in-shoe joke and Robin's discomfort sours the tone."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Steering a compass needle by walking along it is a neat balance idea with a funny bathtub ending; the risk is that the outcomes are just destinations and lack a real consequence."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Robin turning the paper around a loafing cat is cozy; the risk is that the sunlit square on Robin's nose is hard to read or believe, and the light effects cost frame time."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A billowing sheet cape is a lovely image; the risk is that a wooden jaw closing on the cat looks like harm, and the choice between outcomes is unclear."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A slow escort across the bay fits the KEEP TOGETHER label; the risk is low delight, because both outcomes are long waits with little visible payoff."
+    }
+  ]
+}

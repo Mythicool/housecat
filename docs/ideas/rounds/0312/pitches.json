@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Garland Accent",
+    "pitch": "You swat the loose end of a tinsel garland across the coffee table. A gentle tap drapes it around Robin's mug like a shiny ruff; a harder swat sends it slithering onto the floor, where it crowns your own paws."
+  },
+  {
+    "id": "H2",
+    "title": "The Fuzzy Handle",
+    "pitch": "You paw a lint roller lying on the rug. Push its handle and the sticky roll gathers a neat stripe of fluff; push the roll instead and the handle swings around, presenting your collected fur to Robin like a tiny trophy."
+  },
+  {
+    "id": "H3",
+    "title": "Coaster Caper",
+    "pitch": "You hook a claw under a cork coaster at the edge of the kitchen table. Flip it toward Robin and it lands neatly beneath an empty cup; flip it toward yourself and it settles on your head like a particularly modest hat."
+  },
+  {
+    "id": "U1",
+    "title": "Pinpoint Landing",
+    "pitch": "You jump onto the rounded end of a giant closed safety pin floating above two cushions. Land near the tip and it tips you onto a soft pincushion; land near the coil and it springs you onto an oversized pincushion shaped like a tomato."
+  },
+  {
+    "id": "U2",
+    "title": "Thimble Tilt",
+    "pitch": "You walk along a giant thimble balanced on its rim, with a feather nest visible on one side and a woolly nest on the other. Step left to tip into the feathers, or right to tumble into wool; either way, you emerge absurdly fluffy."
+  },
+  {
+    "id": "U3",
+    "title": "The Drifting Key",
+    "pitch": "You leap onto a giant old key floating beside two open drawers. Grab its teeth to turn it toward a drawer full of floating buttons, or grab its bow to face a drawer of bobbing sponges; your landing sends the contents gently bouncing."
+  },
+  {
+    "id": "D1",
+    "title": "Tape Parade",
+    "pitch": "You bump a tape dispenser beneath two parcel labels. Push the dispenser toward the HANDLE label and a machine wraps your middle in a loose paper handle; push it toward the STACK label and a machine sets an empty box on your back."
+  },
+  {
+    "id": "D2",
+    "title": "Two-Way Traffic",
+    "pitch": "You push a swing gate marked UPRIGHT on one side and SIDEWAYS on the other. The warehouse reads whichever face you present: a conveyor carries you past standing boxes, or a neighboring belt carries you past boxes all lying down like sleepy commuters."
+  },
+  {
+    "id": "D3",
+    "title": "The Pillow Directive",
+    "pitch": "You nudge a parcel's dangling SOFT label onto either a floor cushion or your own fur. The warehouse's padded arm fluffs the labeled cushion into a lopsided mountain, or gently fluffs you until your coat sticks out in every direction."
+  }
+]

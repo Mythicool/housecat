@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Pastry Guard",
+    "pitch": "You swat the rolling pin across Robin's kitchen towel, winding the towel around it until it becomes a plump barrier beside your food bowl. Swat the other way and the towel unfurls, leaving Robin's wooden spoon neatly tucked underneath."
+  },
+  {
+    "id": "H2",
+    "title": "A Very Short Expedition",
+    "pitch": "You hook a paw over Robin's tape measure and pull its blade across the floor toward a chair. Let go early and it zips home, rattling Robin's pencil cup; hold on longer and the blade curls around the chair leg."
+  },
+  {
+    "id": "H3",
+    "title": "The Pillowcase Cave",
+    "pitch": "You crawl into an empty pillowcase on the bed and push forward until its far end bulges like a tiny ghost. Back out instead and the pillowcase collapses flat, leaving Robin to pat the suspiciously cat-shaped hollow."
+  },
+  {
+    "id": "U1",
+    "title": "Weather Under Glass",
+    "pitch": "You leap onto a giant snow globe lying on its side and push off its glass. Jump gently and a few flakes drift past the doorway ahead; jump hard and a slow blizzard reveals your own enormous reflection."
+  },
+  {
+    "id": "U2",
+    "title": "The Light Takes a Step",
+    "pitch": "You land on the switch of a giant flat flashlight, sending a broad beam across a dark gap. Stay loafed on the switch and the lit dust becomes a floating path; hop off and the dust drifts apart in darkness."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Fan Fold",
+    "pitch": "You grab a fold of a giant paper fan and drift backward, spreading its pleats into a broad path between two shelves. Let go halfway and it remains a narrow perch, with your ears poking above its peaks."
+  },
+  {
+    "id": "D1",
+    "title": "Forklift for One Whisker",
+    "pitch": "You jump onto a pallet jack marked FLOOR LEVEL or bat its label to SHELF LEVEL first. The jack follows its label: one ride slides you beneath a rack, while the other lifts you beside a startled row of parcels."
+  },
+  {
+    "id": "D2",
+    "title": "The Counter's Second Opinion",
+    "pitch": "You hop onto the returns counter beneath a KEEP label or swat it over to SEND BACK. The counter obeys: KEEP presents a little tray for your loaf, while SEND BACK gently slides you toward the entrance on a belt."
+  },
+  {
+    "id": "D3",
+    "title": "A Parcel in a Hurry",
+    "pitch": "You hide inside an open shipping tube marked PRIORITY, or swat the label over to STANDARD before climbing in. The sorting arm obeys: PRIORITY rolls you straight to a cushion, while STANDARD parks you upright beside a queue of sleepy tubes."
+  }
+]

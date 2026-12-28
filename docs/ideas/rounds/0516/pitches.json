@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Stand of Secrets",
+    "pitch": "You hook a paw around an umbrella handle and tug it sideways, revealing Robin's missing glove tucked inside the stand. Tug again and the umbrella opens just enough to hide it; Robin peers in and sees only your satisfied face."
+  },
+  {
+    "id": "H2",
+    "title": "The Flour Detective",
+    "pitch": "You swat a rolling pin across a dusting of flour, exposing a tiny heart Robin drew underneath. Stop it there and Robin spots the secret; send it rolling back and the flour covers the heart, leaving only your paw prints."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion's Confession",
+    "pitch": "You knead a sofa cushion beside Robin until a hidden squeaker chirps. Keep kneading and Robin searches the cushion while you sit innocently; stop and loaf on it instead, and the next squeak comes from beneath your own belly."
+  },
+  {
+    "id": "U1",
+    "title": "Beads on the Loose",
+    "pitch": "You leap onto a giant abacus and bat one bead along its wire, sending yourself drifting backward in low gravity. Send it toward its neighbors and they bump together; send it away and one lonely bead wobbles beside you."
+  },
+  {
+    "id": "U2",
+    "title": "Weather from Within",
+    "pitch": "You jump onto the base of a giant snow globe and swat its winding key. Turn it once and a tiny figure waves through the glass; turn it again and swirling snow hides the figure, leaving its waving shadow visible."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleeping Compass",
+    "pitch": "You land on a giant lost compass and paw its floating needle toward a painted star. It points back at you instead; jump to the opposite edge and the needle slowly follows, making you its very confused north."
+  },
+  {
+    "id": "D1",
+    "title": "A Trail Worth Following",
+    "pitch": "You grab a loose label backing strip and pull it across a scanner. The machine reads the attached label and sends an empty tray to your feet; drop the strip early and the tray parks beneath your tail instead."
+  },
+  {
+    "id": "D2",
+    "title": "Priority Passenger",
+    "pitch": "You jump onto a pallet jack beside two labeled pallets. Swat the Near label and the jack carries you one short aisle; swat Far and it takes the longer loop, returning you to the same spot facing backward."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Mirror",
+    "pitch": "You paw a label marked INSPECT onto a small inspection mirror, and a warehouse camera swivels to examine your reflection. Leave it there and the camera follows your reflected face; peel it off and the camera politely inspects your tail."
+  }
+]

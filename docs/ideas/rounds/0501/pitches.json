@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Dish Rack Drawbridge",
+    "pitch": "You swat a dish towel hanging from the rack, pulling it into a ramp to Robin's empty chair. Robin finds you seated there and eats standing up. Leave the towel hanging and hide beneath it instead; Robin sits down, then discovers a tail protruding."
+  },
+  {
+    "id": "H2",
+    "title": "Board Meeting",
+    "pitch": "You jump onto one end of the squeaky floorboard to announce yourself; Robin slides a hand across the floor for you to chase. Land on the quiet end instead and sneak past; Robin keeps calling your name while you sit plainly behind their ankle."
+  },
+  {
+    "id": "H3",
+    "title": "The Cardboard Crown",
+    "pitch": "You squeeze through a cardboard drink carrier and lift its handle with your back. Robin watches you walk around wearing a wobbly cardboard crown. Swat the carrier onto its side instead, and Robin rolls a toy through its openings for you to ambush."
+  },
+  {
+    "id": "U1",
+    "title": "Sailboat in the Dunes",
+    "pitch": "You dig around a toy sailboat buried in a floating mound of sand. Free its bow and climb aboard to skim toward a giant mitten. Uncover its stern instead and the boat tips upright, carrying you slowly upward as sand pours from its sail."
+  },
+  {
+    "id": "U2",
+    "title": "Spyglass Staircase",
+    "pitch": "You grab the rim of a giant collapsed spyglass and drift backward, extending its tubes into steps. Jump up their ridged sides to reach a floating hat. Push the tubes together instead and the hat settles over the spyglass like an enormous cap."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Pocket",
+    "pitch": "You jump into a giant coat pocket drifting open in midair, making its lining turn inside out like a soft balloon. Ride it toward a floating button. Swat the pocket shut instead and the button sticks to the coat, giving it one enormous, lopsided eye."
+  },
+  {
+    "id": "D1",
+    "title": "Weighbridge Breakfast",
+    "pitch": "You loaf on the weighbridge beneath a label reading FEATHERS, and its display raises a tiny feather flag above you. Jump off and drag a labeled empty box onto the bridge instead; the machine hoists the box away while the flag droops over your ears."
+  },
+  {
+    "id": "D2",
+    "title": "Arrow Maintenance",
+    "pitch": "You swat a loose direction arrow until it points toward a short conveyor. The belt delivers you to a row of waiting parcels, which turn to face you. Leave the arrow pointing at the long conveyor and ride past them; each parcel swivels a moment too late."
+  },
+  {
+    "id": "D3",
+    "title": "The Return Address",
+    "pitch": "You grab the dangling strip from a RETURN TO SENDER label on an idle trolley. The trolley rolls you back to the night-shift desk, where a lamp clicks on. Release the strip before boarding instead, and it returns alone, draped over the lamp like a scarf."
+  }
+]

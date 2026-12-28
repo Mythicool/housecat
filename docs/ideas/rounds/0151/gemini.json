@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:10:33.960Z",
+  "digest": "9221b8303bc646ad10b94156c047061944d62405c1de9bb7e27f13d59a74fdc1",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Hilarious floor-level Depot physics where sitting on the RETRACT cord makes the reel stubbornly winch itself to you, though cord snagging and crawl-speed tuning could sap its snappy comedic rhythm."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Peak cat-loaf comedy as a literal FLAT sensor swaps parcel flags when you loaf or stand, though keeping pop-up flags framed at cat height and relevant past two toggles is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Warm, cat-height household play turning a dangling oven mitt into Robin's bowing or reluctant dance partner, though procedural hand puppetry and cling physics risk looking stiff without custom animation."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Cheap, charming Depot gag where bailing off an UP ramp leaves a polite cart rolling out stood up, though staging clear sightlines from outside the van at cat height to sell its disappointment is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Dreamy low-gravity seesaw where curling up or walking the giant teaspoon handle tips your reflection into tea, though readable curved reflections risk straining the 60 fps procedural budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Memorable frosty window vignette trading Robin's peeking eye for a cheek-streaked eyebrow, though procedural close-up human faces risk looking uncanny and cheek-rubbing stretches existing cat actions."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Cozy desk mischief letting you wear a fan-blown receipt like a bib or swat it onto Robin's sleeve, though a chest-pinned receipt is hidden from a rear cat camera and prone to cloth clipping."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Gentle giant-stationery bounce stamping a stripe or neat patch onto paper, though standing atop the eraser hides the erased mark beneath you at cat height and leaves a dry payoff."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Poetic giant-spectacles optical gag magnifying or shrinking a distant button, though real lens refraction is costly at 60 fps and awkward to frame while sitting on the glass for a passive payoff."
+    }
+  ]
+}

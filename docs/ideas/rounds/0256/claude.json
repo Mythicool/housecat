@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:38:53.590Z",
+  "digest": "054ad86b385422ad8926099396428134a74cf6d06ceff94a01bf1fc0e6d951e9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: Robin serves an imaginary tenant, so hiding versus peeking gives two funny, readable outcomes. Risk: Robin's guesses may feel scripted unless small variations appear on repeat visits."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: the cat trains the human, and Robin's growing bow shows the habit at cat height. Risk: the ignore branch is flat, and tracking the habit over time adds AI state."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a gentle or hard tug gives a useful landing pad or a silly fringe costume. Risk: two tug strengths may not map to existing actions, and the inside-out mesh may cost frame time."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: where the cat lands on the lid decides between a calm ride and the ballerina's bow. Risk: lid physics needs careful tuning, and the giant ballerina may leave the frame at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the cat's own flank becomes the label, so parcels leave with cat-shaped stamps. Risk: small printed labels are hard to read from cat height, and the clean-swat branch is dull."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the AUDIENCE label makes a machine clap for meows, which fits the Depot rule. Risk: it repeats H1's teach-a-habit loop, and the quiet branch gives the player little reward."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: Robin conducts the cat's clattering solo. Risk: matching jumps to humming adds a timing test, and a silent concert reads as nothing happening rather than as a joke."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: standing on a label tilts the dock, which shows labels controlling machines very clearly. Risk: it is a plain A-or-B pick with little reason to try it a second time."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: magnetized keys form a halo or a bouquet. Risk: the player cannot easily tell which end of the magnet points where, so the result feels random rather than chosen."
+    }
+  ]
+}

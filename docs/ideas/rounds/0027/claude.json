@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:41:05.990Z",
+  "digest": "d1467878ae09abf3d3b4f6df39b49a34ea52dc672d258f7bae2b428c478defea",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A true cat instinct with two clear, funny outcomes you will want to see twice. The risk is bag tipping and tail-handle physics that must look reliable, not random."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Dip versus spring is a strong physical choice, and the salute adds charm. The risk is that a thin point at cat height is hard to aim at, and jumps that miss may feel like failure."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The cat picks a label and the machine obeys, which fits the Depot well, and the umbrella is a lovely payoff. The risk is that ears turning forward reads too weakly next to the umbrella."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Paws pointing at the ceiling is a strong image, and labels set the result clearly. The risk is that the camera inside a locker hides the result, and the tip motion could look like a fall."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Kneading into a dent is a cozy, believable moment, and the woolly question mark is witty. The risk is that procedural cloth and unravelling yarn are costly within a tight 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A sock landing on the cat's head is a good gag. The risk is the swat result, two floppy ends, which is a weak payoff, and cloth on a rung needs careful simulation."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Giant shadow shapes are a distinctive dream image. The risk is that swatting either side is a shallow choice, and long dynamic shadows may be hard to read and costly to render."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The wobbling reflection is pretty. The risk is that the two outcomes, a circle and a drift away, feel mild, and a refraction effect is expensive for the budget."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Being wrapped like a present has some charm. The risk is that spiral and straight ribbons look too similar at cat height, and the ribbon geometry adds cost for little contrast."
+    }
+  ]
+}

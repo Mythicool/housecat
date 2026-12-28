@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:06:44.172Z",
+  "digest": "b6c63a1d45981bb8f1267df793d64f68901a4006b8901a796ceacb0c7d16dd1b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Crowning the robot vacuum or the plant is a believable, funny choice with clear results at cat height. Risk: the vacuum's royal route needs hand-tuned paths to stay readable."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The cat's posture changes the scale reading, which fits a hall where machines obey labels. Risk: players may not see why two paws on the edge give a lighter reading."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Aiming the arrow is a cheap, clear choice, and the room of cardboard cats is a strong reveal. Risk: each result is only a view behind a door, so there is little to try a second time."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The squeaky board turns hide-and-seek into a real choice: step on it or jump it. Risk: a board that lifts a rug corner stretches belief and may be hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing between patient digging and an early jump gives a clear trade-off, and the low-gravity glide is a good payoff. Risk: slow digging can drag the pacing."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Rising in a colander on a cloud of feathers is a dreamy image. Risk: many feather particles strain the 60 fps budget, and spinning in place is a weak second result."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Plates that tip like applause are a witty idea. Risk: tipping plates suggest breakage, which conflicts with the no-harm rule and with believable household behaviour."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The portrait framing with the cat's ears is charming. Risk: both results are a framed picture of an object, so the choice has almost no consequence."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Being inspected as a parcel fits The Depot. Risk: the press count is hard to read, and the mirror views of face and tail feel too alike to make a real choice."
+    }
+  ]
+}

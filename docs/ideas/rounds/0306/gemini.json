@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:36:40.972Z",
+  "digest": "b757aadc6daca43e92ff2fbaa83e73528daabcb9ec799e992aed8dacb67c2395",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Tip-versus-spring leverage turns a giant clothespin into a hilarious, cheap-to-prototype dream vehicle, though timing the drifting handkerchief catch needs forgiving margins so misses still feel funny."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Being sorted as FLAT or BULKY via a mailer flap is an instant, cheap Depot gag at cat height, but it must clearly put the cat inside the sorting choice and let players re-puff the flap."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Rim-spin clatter summoning Robin versus center-flip treat self-sabotage is crisp, floor-level cat slapstick, though distinguishing rim and center taps on a small lid risks fussy targeting."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Flipping a stray RETURN sticker under a scanner to reverse the belt nails The Depot's label rule, but grabbing, pulling, and twisting a dangling strip risks awkward controls for basic cat actions."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Triggering a miniature blizzard or orbiting a giant snow globe like a cat moon is vivid dream comedy, though procedural glass shading and swirling snow particles risk clutter and 60 fps strain."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Contrasting a loud key jingle with Robin investigating suspicious silence is clever household comedy, yet selling silence as a payoff and framing overhead keys at cat height is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Making a pallet jack bow or lift a tiny stage is charming and cheap to build, but grip-versus-hinge lift logic feels arbitrary and leaves the LOW CLEARANCE label mostly decorative."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Unrolling a towel red carpet or bunching a rolling-pin turban is a cute tabletop gag, but procedural cloth physics strains a cheap 60 fps prototype and mixes force with push direction."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Shoving giant abacus beads into a smile or solemn face frame is a whimsical sight gag, but both payoffs break abacus physics and fail to read at cat height without hijacking the camera."
+    }
+  ]
+}

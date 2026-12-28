@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:16:32.802Z",
+  "digest": "4e3e9d96d71c1292505a814391e51fdbfb12eda3513d5db0385a7ba260509c3c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Bursting through a turning newspaper to startle Robin's feet versus hiding in a blinking-eye tent is peak low-angle mischief on cheap hinged quads, though page-turn timing and tent framing need careful tuning."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Bow-versus-stern landing turns a cork raft into a wordless buoyancy toy that threads a giant key or salutes it, though tuning tip physics so bow launches reliably clear the loop is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Loafing forward for a dignified locker lift versus turning mid-close so the slot presents your tail nails Depot comedy on cheap rigid parts, though cutting the camera from inside to outside risks dulling the reveal."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Slinging a giant four-hole button into strobing orbit versus hopping aboard to wind a neat spool is a standout dream toy, though keeping loose-thread physics tangle-free and close-range orbit readable is risky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Wearing a trailing receipt streamer versus getting framed like a patient purchase gives playful Depot toy value, though reading two overhead labels at cat height and avoiding ribbon clipping add friction."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Meowing under HOLD for a cozy curtain tuck versus FORWARD for an awkward bay reveal is cheap deadpan comedy, though overhead text labels hurt cat-height readability and make play feel like a flat two-button menu."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Folding a giant paper snowflake into a pointed hat versus riding it flat like a napkin fits The Under's dreamy scale, though multi-crease folding around the cat risks clipping and slow drift dampens replayability."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Unraveling Robin's scarf around their ankles versus wearing a stray loop as giant wool eyebrows is a cute gag, but instant unraveling strains household realism and procedural yarn draping is costly at 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Sliding across the floor as a loaf on a silicone mat is a funny punchline, but teleporting from tugging a counter edge to riding the mat breaks physical causality and soft silicone flopping is fussy to prototype."
+    }
+  ]
+}

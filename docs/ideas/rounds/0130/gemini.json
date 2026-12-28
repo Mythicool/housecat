@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:26:48.173Z",
+  "digest": "6e641b5bc645216460b736bb151c8445bce3e974e41e8207a1a94eb0bb6f2f2b",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Swatting a light to lure a FOLLOW LIGHT box outside or nose-first into a mirror is a hilarious, cheap cat-height toy, though keeping the mirror reflection readable at 60 fps is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Sitting on a turntable to trap two FACE FRONT parcels in a polite swivel dance is pure deadpan cat comedy with a tiny prototype cost, but passive watching can wear thin unless small shifts keep the dance lively."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Batting a slick ice cube into the sink or Robin's mug delivers tactile, cat-height mischief on a cheap prototype, though it risks feeling thin unless the slide physics and her reaction have snappy punch."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Kicking a giant comb's spine to glide or tip to spin sofa fluff into a floating mustache is intuitive, funny physics, but grab-and-kick may stretch existing cat actions and procedural fluff can read as a messy blob."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting either end of giant floating dominoes to stack a wall or pop up a smug door reads cleanly and builds cheaply, though opposite outcomes will feel arbitrary without clear visual asymmetry."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Sticking a suction cup on top or side of an UPRIGHT parcel to ride proudly or plastered sideways is a fun Depot gag, yet placing a suction cup stretches cat actions and riding sideways risks camera occlusion."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Nudging a coaster under Robin's empty glass to trigger a quick catch or a paw-flip drink offer is charming close-up mischief, but opposite push physics are hard to telegraph and Robin's catch risks looking stiff."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting dangling socks to slide a pair together or drape a tea towel tent for Robin is a cute sight gag, but procedural cloth draping is costly and glitch-prone at 60 fps for a thin two-state joke."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Steering zero-g sand from a giant broken hourglass into a crack or ghostly outline sounds dreamy, yet an enormous silhouette is hard to read from inside at cat height and dense procedural grains threaten 60 fps."
+    }
+  ]
+}

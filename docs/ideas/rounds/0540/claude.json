@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:29:16.224Z",
+  "digest": "6b51c4910580569e9b091fbec4f593aeddad50f5378643c63fe6542a05fe68b9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Both labels give the cat something to use, a perch or a lounging mat, and boxes are cheap to build. Risk: STACK only pays off if the second carton clearly becomes a climbable perch."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A giant painted fish that ends either complete or showing its silly backside is a strong reason to try twice. Risk: it is not obvious that the tab sends the piece one way and the hollow the other."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A crumb trail that leads to either Robin's hand or a lost toy is believable and warm. Risk: nosing many crumbs is fiddly, and the pause before the toy rolls out can read as nothing happened."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A gentle pull finds a feather and a hard pull gives a paper cape, a delightful contrast. Risk: telling pull strength apart with cat inputs, and the cape looks physically odd in a believable house."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Upper versus lower cork is easy to read, and the round fur halo is a lovely cat reaction. Risk: the camera inside the colander may block the view, and bubble particles add frame cost."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Loafing under a door that a label holds at cat height is charming and fits the label-obeying hall. Risk: the empty-cart reward is weak, and a door hanging over the cat can feel tense."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A fluff escaping onto the brush is a good small gag, and the label logic reads clearly. Risk: polishing a box is a low-stakes payoff, and the scene is small to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Riding a slowly spinning giant top is a pleasant dream image. Risk: tap versus swat strength is hard to control, and a painted face staring back is a thin second payoff."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin's chin scratch is a sweet reward. Risk: it invites a cat to play with an electrical cord, and leaving it alone is a passive non-choice, so it needs a rethink."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Floury Alibi",
+    "pitch": "You swat the rolling pin toward Robin's floury apron or away from it. Toward her, it rolls out a neat white stripe across the floor; away, it uncovers a forgotten toy mouse, already wearing its own dusting of flour."
+  },
+  {
+    "id": "H2",
+    "title": "The Length of a Secret",
+    "pitch": "You hook a paw under the tape measure's extended end and tug it toward Robin or let it retract. Tugging reveals a lost hair tie beneath the couch; releasing it makes the tape zip home while Robin searches the wrong end."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron's Other Pocket",
+    "pitch": "You hide inside Robin's hanging apron pocket or swat the empty pocket beside it. Inside, your ears poke out through a tiny hole; swatting the other pocket makes a forgotten recipe card flutter down and land on your head."
+  },
+  {
+    "id": "U1",
+    "title": "Weather on the Outside",
+    "pitch": "You jump onto the giant snow globe's base or its glass dome. On the base, your landing sends its tiny snowstorm swirling; on the dome, you drift upward and discover a single snowflake stuck outside, enormous enough to hide behind."
+  },
+  {
+    "id": "U2",
+    "title": "A Beam With a Blind Spot",
+    "pitch": "You swat the giant flat flashlight's switch once or twice while floating beside it. One press reveals a trail of drifting dust; two switch it off, exposing a glow-in-the-dark sticker underneath that looks suspiciously like a smug little sun."
+  },
+  {
+    "id": "U3",
+    "title": "The Teetering Thimble",
+    "pitch": "You jump into a giant thimble or land on its rim. Inside, you float slowly upward through a column of escaped bubbles; on the rim, it tips and reveals a tiny painted daisy underneath, hidden like the world's least useful signature."
+  },
+  {
+    "id": "D1",
+    "title": "Forks for One",
+    "pitch": "You hop onto the pallet jack's forks beside either the FLAT or UPRIGHT label. The jack reads your chosen label and carries you accordingly: stretched low beneath a shelf or perched on a rising platform, whiskers level with the ceiling."
+  },
+  {
+    "id": "D2",
+    "title": "Counter Offer",
+    "pitch": "You push the returns counter's KEEP or RETURN label onto your fur. KEEP makes the counter tuck you into a snug display cubby; RETURN sends its little belt backward, presenting you to the empty entrance as if you had just arrived."
+  },
+  {
+    "id": "D3",
+    "title": "Aisle of One",
+    "pitch": "You swat either the FRAGILE or BULKY label onto a waiting carousel basket, then jump in. The carousel reads it: FRAGILE glides you past a row of feather dusters; BULKY opens an absurdly wide gate for your very small basket."
+  }
+]

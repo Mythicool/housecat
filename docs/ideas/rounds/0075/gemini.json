@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:29:40.457Z",
+  "digest": "b84909bd8483e47a5ec856904fb255d52ad84aa9c306fff8c4576775025ce9e1",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Turns weight-hold versus quick-swat into a vivid giant-shutter toy with crisp procedural blades and audio, though the revealed bright room risks feeling bare without cheap visual depth and clear duck timing."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hilarious, floor-level Depot rule-comedy with a dirt-cheap hinged tilt between solemn lift and tiny stage, though the brief animation risks feeling one-note without a funny pause or follow-up affordance."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Delightful Depot label-flip with two unmistakable cat-centered payoffs (buried to the ears or funnel-hatted), though procedural packing paper piling smoothly around the cat risks clipping or 60 fps strain."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Instantly recognizable domestic mischief contrasting a messy basket spill with a dangling-sock hat right at floor height, though procedural folded shirts and floppy cloth risk looking stiff and Robin stays unseen."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Charming dreamy trace-making toy that stamps paw prints or a giant mirror silhouette at cat height, though slow-fading powder clouds and a reflective mirror risk messy procedural art or 60 fps overdraw."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Fun Depot hook letting a 'SLOW' label turn a chute parcel into a ride, though curved spiral-riding physics and camera framing at cat height are costly to prototype and the unlabelled paper collar feels arbitrary."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Whimsical giant-object imagery with ribbon, comb, and boot, but drifting-versus-release is a muddy choice and procedural ribbon threading plus bow-tying is fragile and expensive to prototype cleanly at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Cute floor-level prank sliding a slipper under Robin's chair, but the runaway tea-towel cape feels tacked on, Robin's reaction sits above cat height, and multi-room dragging plus cloth adds high prototype cost."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Familiar kitchen setup with Robin on hand, but swatting a counter prop is cliché while loafing yields a passive lettuce-rinsing chore mostly above cat height that still demands costly Robin and water animation."
+    }
+  ]
+}

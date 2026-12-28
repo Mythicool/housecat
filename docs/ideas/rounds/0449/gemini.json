@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:35:55.480Z",
+  "digest": "fdb6f65578909e5c926aad1e8e4888114c12896f1da05975de01838745149418",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Routing a spring-loaded tape measure around a chair to flip fabric onto Robin or yourself is a tactile, floor-level toy, though wrapping the ribbon smoothly around furniture without snagging is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Loafing under a label to get boxed up versus sitting beside it for polite box service is peak cat comedy, though sliding cardboard over the cat risks blocking the low camera unless given a clear cutaway."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Using your cat's weight on a drifting giant spoon to either bump or scoop a floating sugar cube is crisp and immediately replayable, though tuning low-gravity balance so scooping feels reliable is tricky."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a rolling pin from either side to roof Robin's bowl or drape Robin's head creates punchy slapstick with a chaseable pin, though making procedural cloth land reliably at 60 fps is fragile."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting a movable command label onto neighboring flaps nails Depot's core machine logic cheaply, though the empty-belt shadow payoff reads weakly and aiming the swatted label may feel finicky."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding a pallet jack down or pumping its handle to make it proudly present empty forks is a charming, cheap visual gag, though static labels and no follow-up use limit why you would repeat it."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Rolling a giant snow globe from its rim to set the tiny village upside down or sideways has lovely dream atmosphere, though reading small interiors through curved glass threatens both clarity and 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Dropping a sock by Robin's foot or into a basket fits cozy domestic life, though both routes play like passive NPC animations whose tucked-sock detail is hard to read procedurally at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Revealing a lint parade with a giant flashlight beam creates an atmospheric under-sofa image, though toggling a light on and off lacks a real second choice and stretches scale readability at cat height."
+    }
+  ]
+}

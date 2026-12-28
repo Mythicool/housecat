@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:55:40.597Z",
+  "digest": "d62e87109b06b196af84075db0622eff16c41808bba254bdcf612f2120f599e6",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a cat hiding in a bag Robin pushes is instantly believable, and both choices pay off warmly. Risk: hiding the cat ruins readability unless the bag's shape and rattle clearly show what is happening."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: an enormous pawprint signature is a cheap, readable machine gag that fits a label-driven depot. Risk: the walk-away branch is passive and may not tempt anyone into a second try."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: skidding on the rug like a toy mouse is physical comedy, and Robin searching afterward adds warmth. Risk: tug physics and the skid can jitter or feel out of the player's control."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: choosing where to land on a drifting snowflake gives a clear spatial choice with two funny outcomes. Risk: landing precision on a moving target can frustrate, and the tip needs a slow, gentle pace."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: wearing one enormous glove is a great payoff for flopping instead of fighting. Risk: putting a mitt on the cat's paws can feel imposed, and the mitt's hops need careful animation."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a push that wedges a lost door open gives a clear cause and effect, and the crooked ornament pose is charming. Risk: the doorstop and door feel less magical than other things in The Under."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a baffled hook lifting an empty harness is a good joke on machines that obey labels. Risk: a cat already in a harness is an odd start, and dangling may read as restraint rather than play."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: an empty turntable still revolving for its imaginary audience is funny and costs little to build. Risk: staying aboard is passive, and real-time reflections may strain the 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a slow shadow sweeping over the cat like a wave is poetic. Risk: the shadow's motion is hard to read at cat height, and there is little action left for the player to take."
+    }
+  ]
+}

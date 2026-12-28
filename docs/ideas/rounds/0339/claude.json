@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:46:35.130Z",
+  "digest": "6a6a5c6004424bbdd0c409634ea62e57d51927e2f0f13c9d466ef8a394b45bda",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Both outcomes land: the lone paw and the dressing gown hug are believable and funny at cat height. Risk: the gown swing and Robin's reaction animation may cost more than a cheap prototype allows."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Stretch versus loaf uses the cat's own body as the label, which only the Depot could do. Risk: players may not see that their pose sets the LONG reading, so the scanner needs a clear silhouette readout."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The tail and the halo are both charming rewards, and the comb is easy to read as a tool. Risk: the comb's direction must read at a glance, and many feather particles could strain 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The shiny spoon mane against one lonely teaspoon is a strong, cheap visual contrast. Risk: choosing which tip to land on is fiddly, so the magnet poles need clear labels at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The tail-to-camera inspection photo is a good joke and very cheap to build. Risk: the payoff lives in a photo, so the game must show that image clearly or the choice feels empty."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The spoon drummer is a playful sound toy that suits procedural audio. Risk: the spoon tipping from a pot hit is not believable physics, and the trapped-spoon result is a weak payoff."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pulling the receipt to jingle the keys is real cat mischief and cheap to make. Risk: the long-cuff result is hard to read and less funny than the key jingle, so the choice feels lopsided."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Being presented to an empty aisle as a guest has quiet charm. Risk: the WINDOW and FLOOR labels give weak payoffs, and a cat cannot easily read which label the roller will cross."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A drifting giant train fits the dream mood well. Risk: a coupling is hard to read at cat height, and a sideways clock face is too small a result to make anyone try the choice twice."
+    }
+  ]
+}

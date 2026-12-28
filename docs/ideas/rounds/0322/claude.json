@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:08:41.054Z",
+  "digest": "e752fe39c1d7b0d663fc221f7a71c820f9561fcf7e38b74b81333a2a2c856cf6",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Training Robin into a tug-toy loop is a funny, repeatable choice with a clear payoff, but Robin's re-extend loop needs varied timing so it does not feel like one canned animation."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Loafing into a cat-shaped fold or riding away as a wriggling shirt are two great outcomes at cat height, but procedural cloth folding and carrying could strain the art and 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Meow length mapped to absurdly long printed greetings is distinctive and cheap to build as paper strips, but the meow-then-swat input order may feel fussy and unclear."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Glowing mitten windows versus a waving farewell gives a gentle, dreamy choice, but the farewell branch is passive and may feel like losing rather than a second delight."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Stealing the drawing's moustache onto your own face is a strong gag, but leaving it alone is a non-choice, so the second branch needs its own reaction."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being shelved as a parcel fits the label logic well, but RETURN TO DESK just puts you back where you began, so that branch reads as nothing happening."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The moving-shoelace payoff is believable cat mischief, but the two branches feel unrelated and Robin peering under a magnet is hard to read from floor height."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A dignified ride past the clerk is cheap and readable, but a slightly crooked tilt is too mild a consequence to make the choice worth trying twice."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The feather eyebrow is a cute image, but an upside-down viewfinder image is hard to read at cat height and the camera optics may confuse players."
+    }
+  ]
+}

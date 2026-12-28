@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:16:59.642Z",
+  "digest": "781fcf12921299ffdc71ee7c3d91fd1decaec925ae97121f29c59b17dc10ce23",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Teeth-versus-spine landings create two ultra-readable, cheap dream toys—crown pitch and dust-stripe gliding—though jump zones need generous forgiveness so aiming never feels finicky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Choosing a floorboard creak to freeze Robin like a statue or sneaking past for a dangling leaf is a vivid cat-height choice, though Robin's tipped can risks falling out of low framing or feeling repetitive."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Swatting a FOLLOW arrow to turn a carrier into a wall or up toward a phantom ceiling road nails Depot comedy cheaply, though upward-versus-sideways swat input could feel fussy."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Digging up a mast to either float skyward or tug blanket waves for a solo sail is pure dream-scale delight, but convincing cloth folds and buried digging risk straining the cheap prototype and 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Pushing or pulling a giant spyglass to loom a floating button or show your own whiskers is a distinct optical hook, but a crisp 60 fps lens shader may remain an isolated sight gag."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Teasing a polite RING ONCE machine that re-offers the pull cord until tapped is cheap, cat-coded comedy, yet letting go is mostly a retry loop and completing the ring locks the toy away."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pushing a timer to pop up a recipe card so Robin peers around it at you makes a charming cat-height peekaboo, but pushing it back to flop the card flat feels like a bland undo toggle rather than a second gag."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing beside a BALANCE parcel to play nose-boop chicken on a tilting weighbridge is cheap and cute, but hopping off early just cancels the beat and the label's tipping logic reads backward."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Swatting either end of a dish-rack spoon for a turning plate or bowl clatter is easy to build, yet a procedural plate 'facing Robin like an astonished guest' barely reads at cat height and lacks replay pull."
+    }
+  ]
+}

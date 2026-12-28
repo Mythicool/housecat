@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:59:20.781Z",
+  "digest": "87b60b68802dc6a169b17d31091fd9cc8ec9b5b76ea87337020de960f732f90a",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Crisp step-versus-jump mischief with two lively floor-level payoffs—pranking Robin or swatting her shoelace—and a cheap prototype, though Robin's peek framing and timing risk blunting the comedy."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hilarious literal-machine gag—drag the bow to wrap a box or keep it to crown your head—with standout silhouette charm, though explaining the cat's own label and avoiding fussy bow-dragging is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Clean, cheap Depot hook where swatting a parcel arrow routes you into a box row or a flashing solo platform, though both ends risk feeling static after one ride without a small payoff beat."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Delightful reversible dream toy contrasting starry skies with a giant cat reflection on cheap telescoping tubes, though seeing into the lens from atop the barrel is a tough cat-height camera risk."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Charming floor-level slapstick pushing a lemon juicer into Robin's slipper or under the table to spark a search, though finicky slipper alignment and slow NPC reaction pacing could dampen repeat play."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Cheap, readable seesaw-to-lift routing that shows vertical Depot scale, though arriving beside a box or lift wheels feels dry and static labels underuse the core machine-obedience hook."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tactile drain-plug clink that lures Robin to the tub, but dangling the chain is a weak second outcome, high tub walls hurt cat-height sightlines, and rim-draping chain physics are prone to snagging."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Evocative dream-scale measuring-tape bridge with pull-distance control, but curling ribbon physics around a drifting boot are fragile at 60 fps and both boot outcomes read too similarly."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Whimsical giant-mitten voyage with tumbling and splaying poses, but deformable soft-body cloth and an interior cat camera are costly at 60 fps—and mittens do not even have separate fingers to spread."
+    }
+  ]
+}

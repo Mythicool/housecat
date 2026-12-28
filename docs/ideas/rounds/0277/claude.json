@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:32:09.879Z",
+  "digest": "c3486c070419e8838a6b82dba724da6928b97ae0c3d5e51fa2276d94bbad257b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Very cat-like risk with two clear payoffs: a gentle slide onto a chair or a hood over the head. Biggest risk: the cloth simulation must stay cheap and readable at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A machine that obeys labels and puts a gift bow on the cat is charming and cheap to build. Biggest risk: the PLAIN outcome is dull, so players may never choose it twice."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Rolling a giant tape coil like a hamster wheel, then riding its yellow ribbon, shows the dream scale well. Biggest risk: the camera and the unwinding geometry inside the coil."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The joke where SIDEWAYS still leaves the cat sitting upright fits the label logic well, and the prototype is cheap. Biggest risk: the joke depends on reading text, and both outcomes feel the same."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A duck that gets a hat or a giant foot is a funny cause and effect. Biggest risk: the whole puzzle picture is hard to read from cat height, and rotating the piece adds a new control."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A plug towing its chain and a nodding duck make a sweet bathtub scene. Biggest risk: chain and water physics cost a lot, and the view into the tub is poor at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a puff like a balloon is a delight. Biggest risk: letting go just loses the toy, so the second choice feels like a dead end rather than a discovery."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Gathering or scattering crumbs is believable mischief. Biggest risk: tiny particles are hard to read, and a spotless table hides the result instead of showing it."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "An automatic door that responds to the cat fits The Depot. Biggest risk: the counter that drops from one to zero is unclear cause and effect, and hiding gives little visible reward."
+    }
+  ]
+}

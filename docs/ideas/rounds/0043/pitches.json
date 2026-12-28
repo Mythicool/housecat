@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Box Has Whiskers",
+    "pitch": "You pull one tissue from the box and discover Robin has drawn a tiny cat face on the next. Pull again and the face vanishes into a growing tissue heap; leave it alone and Robin discovers her box watching her."
+  },
+  {
+    "id": "H2",
+    "title": "Lobby of One",
+    "pitch": "You hide behind the umbrella stand and nudge one curved handle with your head. It swings out like a doorman welcoming Robin; push the other way and it hooks her scarf, leaving her politely trying to enter her own hallway."
+  },
+  {
+    "id": "H3",
+    "title": "Whisk Witness",
+    "pitch": "You swat a balloon whisk lying on the kitchen counter. Send it rolling toward Robin and its wires catch her recipe card like a clumsy hand; send it the other way and it traps your toy mouse in a shiny cage."
+  },
+  {
+    "id": "U1",
+    "title": "The Chalk Door",
+    "pitch": "You float down to a giant chalk drawing of a door and rub your cheek against its handle. A huge drawn eye opens in the door; rub the keyhole instead and a second eye appears, leaving the door cross-eyed."
+  },
+  {
+    "id": "U2",
+    "title": "Beads Above and Below",
+    "pitch": "You jump onto a giant abacus and shove a bead along its rod. Send it left and a painted sleepy face turns upright; send it right and a painted astonished face appears. Both stay visible when you float away."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Mitten",
+    "pitch": "You grab the cuff of a giant mitten drifting beside you and kick off. Tug it open and a paper star slips out and floats overhead; push the cuff shut instead and the star glows through the mitten's thumb."
+  },
+  {
+    "id": "D1",
+    "title": "You Are Approximately Here",
+    "pitch": "You jump onto the warehouse route map and swat a loose destination label. Stick it over the loading bay and a conveyor delivers you beneath a giant waving arrow; stick it over returns and the arrow points apologetically back at itself."
+  },
+  {
+    "id": "D2",
+    "title": "The Strip Takes Attendance",
+    "pitch": "You grab a label backing strip trailing from a printer and pull. Tug gently and the printer stamps a row of tiny parcel icons along it; yank hard and it prints one enormous icon, then obediently presents you with your own portrait."
+  },
+  {
+    "id": "D3",
+    "title": "Pallet for One",
+    "pitch": "You climb onto a small empty pallet beside a label reading 'STACK HIGH' and swat the label. Leave it facing up and a lift raises you to eye level with a startled clock; flip it down and the lift politely lowers the clock instead."
+  }
+]

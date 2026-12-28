@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:34:05.602Z",
+  "digest": "cfd8474f0eb4eca872afa10a60ae08ff67ce25cd63876ba91646b2a1e629a411",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Catching Robin's secret dance is a funny, readable payoff for a clear stealth choice; the risk is the cost of a dance routine and the wrong-way spin animation."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Your swat becomes a drawn squiggle that is approved with ceremony, which invites replay; the risk is capturing the paw path and keeping the giant pen readable from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A bobbing apron ride is pure delight and believable mischief; the risk is a weak alternative, since staying on the floor gives no payoff, plus camera and attach logic."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Being curled up by a giant tape is tactile and dreamy; the risk is that procedural tape curl physics may be costly, and the choice of where to carry the end may feel vague."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Label logic makes the swat-to-route result very clear and fits the Depot well; the risk is that the cushion is a weak goal, so both outcomes may feel the same."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Being inspected like a parcel is charming and fits the Depot; the risk is passive play, because the cat only rides and watches, and the empty-crate branch is flat."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A chain clatter that pulls Robin to you is a cute hide-and-seek beat; the risk is a thin consequence, because a search behind the curtain is easy to miss."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A cat face framed by a spyglass is a strong visual gag; the risk is that framing reads poorly at cat height and float-through travel can confuse the camera."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding watch hands is a lovely dream image; the risk is slow, low-agency play, where the hour-hand choice gives you almost nothing to do or see."
+    }
+  ]
+}

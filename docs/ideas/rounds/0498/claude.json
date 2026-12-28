@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:08:33.618Z",
+  "digest": "0aa0391e4b5e26b797d3264b8f041b7b1a420f99e70182d1fb9e97b772c78c5b",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin copying your chatter or rescuing the fly gives two warm outcomes worth replaying; the risk is a tiny fly on glass staying readable from cat height and a costly glass-and-card animation."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Chasing fails, but resting brings the rainbow onto your fur, a lovely cat-logic reward; the risk is chasing that frustrates and a rainbow-on-fur effect that strains the 60 fps budget."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A waving mitt thumb and Robin waving back is cheap, readable and charming; the risk is that the swat branch feels like a generic fetch beat next to the tenant payoff."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Paper springing around your ears is a tactile payoff and teaches that labels move machines; the risk is that the shake reads as a hazard rather than play."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Paw prints in a melt puddle are a sweet quiet reward; the risk is that coat snow sits above cat height and Robin shaking coats is a subtle, seasonal consequence."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a compass needle as a steering tool fits The Under; the risk is that pointed-versus-blunt choice feels like navigation logic instead of delight."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding a pallet stack skyward is a clear label-obeying thrill; the risk is that peeling the label first leaves the cat with nothing to enjoy."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A dispenser labeling itself is a funny machine-gone-literal gag; the risk is that REPEAT is abstract and the alternative branch gives little to see at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Emerging upside down with fur on end is a fun image; the risk is that the flip disorients camera and controls, and pushing off early has no payoff."
+    }
+  ]
+}

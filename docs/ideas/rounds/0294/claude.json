@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:10:25.112Z",
+  "digest": "4698073f9588a4e8b1d0bd18350bb22d188f9a223cc99e0b0141724241f8fd8c",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "The cat writes a label and a machine obeys it, which is the core Depot idea and gives a clear chain of cause and effect. Risk: three steps (stamp, lift, flaps) can slip out of order or read poorly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A believable push-and-pull with the mat, and Robin's careful step over it is easy to read. Risk: the hill shape must stay cheap at 60 fps and still look like cloth."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The silhouette gag is charming, and Robin's wave rewards patience. Risk: the cat cannot easily see the alignment that Robin sees, so the setup may feel random."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The soft paw dimple is tactile and cheap to deform, and the throne option is a nice second outcome. Risk: a springy pop is common in games, so it may feel less distinct."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The cat framed as a museum exhibit is a funny image. Risk: the flip and the wire cage can block the camera, and the payoff is mostly passive."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The face that appears on each turn is cute and fits the label rule. Risk: hiding inside the tube removes the cat's control and the rotation can disorient the player."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The tail-as-handle joke is clever. Risk: it reads only from one camera angle, and a key turning around the cat is hard to follow at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Robin's question mark is believable household humor. Risk: small handwriting on the fridge is hard to read from cat height, so the consequence is mostly invisible."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A cord belt on a carton is a neat idea. Risk: cord physics cost a lot at 60 fps, and a lopsided bow is a weak, unclear reward."
+    }
+  ]
+}

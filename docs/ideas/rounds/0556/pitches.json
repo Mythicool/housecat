@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Boing Behind the Door",
+    "pitch": "You swat the spring doorstop sideways to nudge the door wider, making a gap to slip through. Swat it straight instead and it boings in place; Robin peers around the door while you sit beside the still-shut gap."
+  },
+  {
+    "id": "H2",
+    "title": "The Garden Guest",
+    "pitch": "You push the empty flowerpot onto its side and crawl through to reach Robin's abandoned shoelace. Leave it upright and jump inside instead: your ears poke over the rim while Robin waters the neighboring plant with exaggerated care."
+  },
+  {
+    "id": "H3",
+    "title": "Tablecloth Expedition",
+    "pitch": "You grab a hanging tablecloth corner and pull it down to make a fabric ramp onto the low coffee table. Tug the other corner instead and a napkin slides off, landing neatly over your head while the ramp stays too steep."
+  },
+  {
+    "id": "U1",
+    "title": "The Lid's Long Afternoon",
+    "pitch": "You jump onto the giant music box lid to tip it down toward a floating hairpin, then drift across. Crouch on its hinge end instead and the lid rises, leaving you perched above a slowly spinning ballerina."
+  },
+  {
+    "id": "U2",
+    "title": "A Horseshoe with Company",
+    "pitch": "You swat the giant magnetic horseshoe toward a floating key, pulling the key close enough to ride across a gap. Swat it toward a tin spoon instead and the spoon sticks upright, giving your drifting reflection an absurdly long face."
+  },
+  {
+    "id": "U3",
+    "title": "The Teacup's Missing Piece",
+    "pitch": "You push a giant saucer beneath a floating teacup to catch its slow descent, making a bridge to the cup's handle. Bat the saucer away instead and the cup settles over you, leaving your tail waving through its handle."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Delivery",
+    "pitch": "You jump onto the low end of a dock leveler marked LOAD, tipping its hinged lip down to bridge a small gap. Loaf on the UNLOAD end instead and it tips up, presenting you to the empty loading bay like a departing parcel."
+  },
+  {
+    "id": "D2",
+    "title": "Stripes for the Night Shift",
+    "pitch": "You swat a barcode roller across a blank label beside two painted destinations. Roll it toward the bed icon and a machine carries your cushion to you; roll toward the brush icon and a soft brush comes to groom your startled forehead."
+  },
+  {
+    "id": "D3",
+    "title": "The Label That Sleeps In",
+    "pitch": "You grab the corner of a REMAIN HERE label and stick it to a moving crate, stopping it beneath a shelf you can jump onto. Stick it to your blanket instead and a machine parks the blanket precisely where you left it."
+  }
+]

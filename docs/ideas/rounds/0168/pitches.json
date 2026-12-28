@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Coat Weather",
+    "pitch": "You pat fresh snow from Robin's coat onto the doormat, leaving a neat constellation of wet paw prints. Or hide beneath the hanging coat and shake it: Robin gets a snowy hat and starts checking every coat before passing."
+  },
+  {
+    "id": "H2",
+    "title": "The Window's Tiny Coach",
+    "pitch": "You swat at a fly on the window, and Robin taps the glass beside you until the fly wanders away. Or sit and watch it instead: Robin keeps tapping alone, apparently convinced this is how cats operate windows."
+  },
+  {
+    "id": "H3",
+    "title": "A Chair for Two Ears",
+    "pitch": "You hook a claw under a knitted chair cover and pull, turning its corners into floppy ears. Robin straightens one ear for you; pull the other and the chair wears both. Leave it alone, and Robin sits on the perfectly ordinary chair."
+  },
+  {
+    "id": "U1",
+    "title": "Needle at Large",
+    "pitch": "You swat a loose compass needle as it floats beside a giant compass. It spins until its red tip points at you, then follows your jumps. Or catch it with both paws and drift away, leaving the compass pointing stubbornly at its empty middle."
+  },
+  {
+    "id": "U2",
+    "title": "A Rainbow Takes Sides",
+    "pitch": "You leap onto a giant glass prism and roll it through the air, sweeping a rainbow across a floating white sheet. Or cling to one end: the prism turns slowly beneath you, and the rainbow wraps around your paws like striped socks."
+  },
+  {
+    "id": "U3",
+    "title": "The Thimble's Lost Shadow",
+    "pitch": "You jump into a giant floating thimble and rock it until its little round shadow rolls across a nearby wall. Or perch on its rim: the thimble hangs sideways, and its shadow becomes a huge dark grin beneath you."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Tower Etiquette",
+    "pitch": "You jump onto a stack of empty pallets marked STACKABLE, and the forklift carefully adds one more beneath you. Or peel the label off with a paw: it sets the top pallet on the floor and waits for you to dismount like a visiting dignitary."
+  },
+  {
+    "id": "D2",
+    "title": "Paper Trail Training",
+    "pitch": "You burrow into crumpled packing paper labeled FILL, and the packing arm tucks another sheet around you. Keep rustling and it copies you, crumpling every sheet before adding it. Or sit still, and it carefully smooths your paper blanket flat."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp of Approval",
+    "pitch": "You swat a rubber stamp labeled RETURN, and its machine stamps your cardboard perch with arrows pointing back toward the loading bay. Or loaf on the stamp handle: it marks the box HOLD, and the conveyor stops with you posed like a parcel portrait."
+  }
+]

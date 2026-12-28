@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Mat Migration",
+    "pitch": "You pounce on either end of the bath mat while Robin brushes her teeth. The dry end slides toward the door; the damp end stays put and bunches into a ridge, leaving Robin negotiating a surprisingly mountainous bathroom."
+  },
+  {
+    "id": "H2",
+    "title": "The Sock Election",
+    "pitch": "You swat either of two socks hanging from the drying rack. The loose sock drops over Robin's slipper; the pegged sock swings back and taps your nose. Both pegs are visible, so you can pick your opponent."
+  },
+  {
+    "id": "H3",
+    "title": "The Paper Bag Annex",
+    "pitch": "You crawl into a paper grocery bag from its open end or push your head through its torn side. Enter normally and the bag rustles around you; use the tear and Robin sees a cat face appear in the wall."
+  },
+  {
+    "id": "U1",
+    "title": "Whisker Orbit",
+    "pitch": "You jump onto the wide or narrow side of a giant springy whisk floating in the low gravity. The wide loops cradle you in plain sight; the narrow loops squeeze together and slowly pop you out like an overdressed pea."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Uneven Minute",
+    "pitch": "You swat the rim of a broken hourglass toward its open or sealed end. Loose sand drifts out through the break and dusts your back; turn the sealed end downward and the sand pools around your paws instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Wandering Dice Cup",
+    "pitch": "You leap into a giant floating dice cup through its open mouth, or land on its rounded base. Inside, your weight tips the cup until you peek out sideways; outside, it rolls gently away and leaves you hanging in midair."
+  },
+  {
+    "id": "D1",
+    "title": "Officially Unclaimed",
+    "pitch": "You press a rubber stamp onto either of two blank tags, then grab the one you want. The belt carries you to the lit shelf on the tag: one holds tidy boxes, the other a heap of abandoned plush toys."
+  },
+  {
+    "id": "D2",
+    "title": "Glass Class",
+    "pitch": "You swat a suction cup onto either the clear window or the painted wall beneath two parcel labels. The window holds it and summons a polishing arm around your reflection; the wall lets it fall, summoning a dustpan that follows you."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Punch",
+    "pitch": "You push a hanging tag under either jaw of a two-hole punch, then jump on its lever. One jaw punches a neat pair of holes; the other punches a single giant circle, and the sorting lamp mistakes your peering face for the address."
+  }
+]

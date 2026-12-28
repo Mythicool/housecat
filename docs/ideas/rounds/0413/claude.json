@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:24:13.778Z",
+  "digest": "4a3b75d4a30d9984271ba09b2a1b30ee2d1d58a9bc04580746cbdb366438a4b9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Noise versus stillness is a clear, funny choice, and the 'innocent suspect' beat lands at cat height. Risk: Robin's search needs readable, varied behavior to stay worth a second try."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The lid as a moon dial and the ballerina bowing to the wrong moon are charming and distinctive. Risk: a half-press alignment may feel fiddly and hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The lamp aimed at a label shows the Depot rule plainly, and the box on its corner is a good visual gag. Risk: it can feel like a plain switch unless the choice has more texture."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Both outcomes are fun: a dizzy ride or walking the spiral, and the image is strong. Risk: the spin physics and camera motion could cost frame budget and cause discomfort."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Treating the cat as a parcel fits the Depot well and is cheap to build. Risk: being flipped back by RETURN may read as rejection or failure, not delight."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A gray head peeking from the apron pocket is a cute reveal. Risk: the exit branch has little payoff, and cloth simulation is costly for a small prototype."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Robin's high-knee step over the cord is funny. Risk: a cord placed under someone's feet suggests a trip hazard and conflicts with the no-harm tone."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A cat riding the leveler past a puzzled scanner fits the theme. Risk: both outcomes are mild and generic, so players have little reason to try it twice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Floating out of a funnel wearing a tag as a bib is whimsical. Risk: drifting needs new movement controls, and the two exits differ too little to make a real choice."
+    }
+  ]
+}

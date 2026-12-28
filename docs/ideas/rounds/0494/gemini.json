@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:01:19.885Z",
+  "digest": "4d917fbee3e6a7293d2c8e516d54377d83e5f8aa70445303573c85d1eba7d801",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a floor arrow to route yourself to a mirror parade or an empty box nails Depot's humor with two replayable cat payoffs, though faking a cheap 60 fps mirror reflection is the main risk."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Seesawing a THIS SIDE UP tray so an earnest arm hurriedly swaps sides is cheap, readable slapstick at cat height, though the symmetric joke risks plateauing unless arm timing escalates."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Swatting giant yarn into a float-through loop or curling up into a spinning fluff halo pairs classic cat verbs with dreamy charm, though making procedural fluff and unravelling read softly at 60 fps is risky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Peeling a giant FRAGILE sticker to sleeve a hidden kitten picture—or getting your own paw solemnly sleeved—is a sharp visual gag, though peeling stretches existing cat verbs and paw-wrapping risks clipping."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Sliding a giant spyglass between huge reflected paws and a waving mitten is a whimsical two-way toy, though framing a lens view at cat height without a costly render pass or clunky controls is tough."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting a tub plug to reveal a printed duck or loafing beside it for Robin's misreading uses cheap existing cat verbs, though selling Robin's subtle mistake silently through procedural art and sound is fragile."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Triggering a squeaky floorboard to alert Robin as a toy mouse peeks out is cheap to prototype, but jumping beside the board yields no payoff and Robin looking up risks playing above cat-height framing."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Pulling out a giant yellow measuring tape to get reeled slowly back is a tactile Under prop, but 'let go before grabbing' is a muddled non-choice and releasing the tape reeling you back feels counterintuitive."
+    },
+    {
+      "id": "H3",
+      "score": 3,
+      "reason": "Nudging a food mat aside for a kneeling Robin has grounded warmth, but leaving the mat alone hides the button Robin supposedly serves breakfast to, breaking the fiction alongside a hard-to-read tiny smile."
+    }
+  ]
+}

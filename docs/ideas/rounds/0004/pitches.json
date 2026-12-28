@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Morning Edition",
+    "pitch": "You jump onto Robin’s folding newspaper while she reads. Land in the middle and the pages fold around you like a paper tent; land on an edge and the whole spread opens across her lap, leaving her peering over it."
+  },
+  {
+    "id": "H2",
+    "title": "Scarf Weather",
+    "pitch": "You grab the end of Robin’s wool scarf and pull it off the chair. Tug gently and it drapes over your back like a cape; tug hard and it pools around your paws, making your next step comically short."
+  },
+  {
+    "id": "H3",
+    "title": "The Slipper Occupant",
+    "pitch": "You poke your head into Robin’s empty slipper beside the sofa. Push forward and the slipper travels with you like an enormous nose; back out instead and it stays upright, with its fluffy lining sticking out like a startled tongue."
+  },
+  {
+    "id": "U1",
+    "title": "Cork and Orbit",
+    "pitch": "You jump onto a cork raft floating beside a giant lost thimble. Land near the center and the raft glides through its open end; land on the rim and it tips, sending you slowly around the outside like a furry moon."
+  },
+  {
+    "id": "U2",
+    "title": "A Flake of Shelter",
+    "pitch": "You swat a giant paper snowflake drifting above a lost mitten. Tap its center and it settles flat as a lace roof; tap one point and it spins upright, briefly framing your face in a different hole with each turn."
+  },
+  {
+    "id": "U3",
+    "title": "Buttonhole Bounce",
+    "pitch": "You leap toward a giant lost coat button floating beside a spool. Jump through a hole and the button slides down around your middle like a belt; land on its edge and it rolls slowly away beneath your scrambling paws."
+  },
+  {
+    "id": "D1",
+    "title": "Shelf Life",
+    "pitch": "You climb the lost parcel shelf and swat a dangling label. Turn it outward and a passing scanner slides the shelf forward to present you; tuck it inward and the shelf retreats into its cubby, leaving your tail hanging out."
+  },
+  {
+    "id": "D2",
+    "title": "Locker Service",
+    "pitch": "You paw the label on a parcel locker door. Flatten it and the locker opens to offer you an empty cubby; peel up one corner and the door opens instead to reveal a tiny conveyor carrying your label back to you."
+  },
+  {
+    "id": "D3",
+    "title": "Handle With Whiskers",
+    "pitch": "You sit on a padded parcel scale beneath a scanner. Loaf with your tail tucked in and its label printer wraps you in a snug paper collar; let your tail hang off and it prints a label long enough to trail behind you."
+  }
+]

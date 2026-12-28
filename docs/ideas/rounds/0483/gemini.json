@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:39:41.378Z",
+  "digest": "18b1d5c7a68f8b9321fc9c11015ca802cbd86a1c6cf44140610f7e270820f17a",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting a light onto labels nails Depot's premise with iconic, cheap cat-height payoffs (giant shadow vs. overhead awning), though aiming a swinging beam at floor-level text risks feeling fiddly without icons."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Riding a giant zipper pull creates a tactile, reversible dream-toy with great procedural audio and a smug button reveal, though smooth vertical drift steering and making zip-up as fun as release are the main risks."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Nosing a floor-level potato delivers warm domestic comedy with two distinct loops—fetch with Robin or a hidden under-table stash—though keeping Robin's procedural offer lively without stiff animation is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Leaping onto either end of a floating domino pairs a clean weight-based choice with a hypnotic hover-wave on cheap geometry, though riding a full tile flip cleanly and keeping the lone dot replayable are tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing on a label-driven roller turns a quintessential cat pose into deadpan Depot comedy via the formal tail-brush, though the nearby sorting mat sounds too thin next to FAR and risks a one-sided choice."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Jumping near POUR or PUFF promises slapstick cat energy with two funny, contrasting toys, but simulating cascades and swirling peanut clouds at 60 fps without visual clutter or accidental triggers is risky."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A giant pinwheel and whisker-tickling feather fit The Under cheaply, but separating forward from backward swats reliably and making a tiny hub doodle readable at cat height—or worth repeating—are major risks."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a melting ice cube fits everyday kitchen mischief, yet an instant sink plop and a subtle wet-on-dust paw print feel slight, one-note, and hard to read at grazing cat-height angles."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Yanking a hanging sock to uncover Robin's hair tie is amusing slapstick, but targeting toe versus cuff mid-leap is unreadable from floor height and procedural unrolling-sock cloth physics risks clipping at 60 fps."
+    }
+  ]
+}

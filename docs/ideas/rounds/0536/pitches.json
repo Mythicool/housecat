@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle Has a Tail",
+    "pitch": "You jump and cling to a low door handle. If you let go at once, the door swings open and Robin's scarf slides into view; hang on longer and the door closes again, leaving the scarf dangling like a tail."
+  },
+  {
+    "id": "H2",
+    "title": "The Case of the Traveling Shirt",
+    "pitch": "You hide in Robin's open suitcase and stay perfectly still. Robin lays a shirt over you, making a suspicious cat-shaped hill; pop up before the shirt lands and Robin folds it neatly beside the case instead."
+  },
+  {
+    "id": "H3",
+    "title": "The Impossible Yoga Pose",
+    "pitch": "You swat the loose end of Robin's rolled yoga mat. A gentle tap lets it unfurl beneath your paws; a harder shove sends the roll across the floor, where it stops with Robin's slipper perched on top."
+  },
+  {
+    "id": "U1",
+    "title": "Four Ways to Miss a Landing",
+    "pitch": "You leap onto the blade of a giant paper windmill. Stay still and it turns slowly, carrying you past a floating button; jump off early and the freed blade flips upward, flicking the button into an oversized teacup."
+  },
+  {
+    "id": "U2",
+    "title": "Bellows with Opinions",
+    "pitch": "You land on a giant accordion's bellows and loaf. Your weight squeezes out a slow puff that lifts a lost glove into a waving pose; jump away midway and the glove settles with one finger pointing accusingly at you."
+  },
+  {
+    "id": "U3",
+    "title": "The Brush That Grew Legs",
+    "pitch": "You grab a bristle on a giant floating toothbrush. Pull toward the handle and the brush rotates beneath you like a tiny bridge; release it instead and it drifts away bristles first, wearing a lost sock on its head."
+  },
+  {
+    "id": "D1",
+    "title": "Peanut Forecast",
+    "pitch": "You dive into a shallow tray of packing peanuts beneath a label reading FILL TO RIM. Stay still and a hopper buries your ears in a neat mound; jump out early and it fills your empty cat-shaped hollow instead."
+  },
+  {
+    "id": "D2",
+    "title": "The Paddle's Night Off",
+    "pitch": "You swat a sorting paddle beside a parcel marked TURN LEFT. One tap sends the parcel onto a belt that loops back to you; leave the paddle alone and it turns the parcel in place until its bow faces front."
+  },
+  {
+    "id": "D3",
+    "title": "A Window for the Night Shift",
+    "pitch": "You hide inside a clear packing sleeve labeled DISPLAY, with its open end in sight. Stay still and a machine raises you upright like a shop mannequin; wriggle out and the empty sleeve rises instead, wobbling in your shape."
+  }
+]

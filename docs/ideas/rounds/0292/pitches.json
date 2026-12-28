@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Reluctant Ruler",
+    "pitch": "You swat the extended tape measure across the rug to reach Robin’s chair, making a narrow bridge over a cushion. Leave it alone and Robin retracts it with a zip; the startled cat hops onto the cushion instead."
+  },
+  {
+    "id": "H2",
+    "title": "Laundry with a View",
+    "pitch": "You jump into the laundry basket from the sofa, tipping it onto its side and spilling shirts into a soft ramp. Jump past it instead and Robin carries the basket away, with one sock dangling like a tail."
+  },
+  {
+    "id": "H3",
+    "title": "The Wobbly Fruit Bowl",
+    "pitch": "You paw an orange out of the fruit bowl, sending it rolling under Robin’s chair while the bowl rocks noisily. Leave the orange in place and jump beside the bowl instead; Robin steadies it, then eyes you suspiciously."
+  },
+  {
+    "id": "U1",
+    "title": "A Light with Two Jobs",
+    "pitch": "You push a giant flat flashlight across a drifting book, aiming its beam into one of two open drawers. One reveals a lost mitten waving in the low gravity; the other exposes a teaspoon slowly pirouetting in a teacup."
+  },
+  {
+    "id": "U2",
+    "title": "Blink and Drift",
+    "pitch": "You jump onto one blade of an old camera shutter, tilting its overlapping blades into a spiral ramp around the lens. Land on the opposite blade instead and the opening widens, letting a giant floating hairpin drift through like a solemn fish."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Colander",
+    "pitch": "You grab the rim of a giant drifting colander and pull it over an oversized marble. Hold on and the marble bumps through a hole into your path; let go early and the colander floats off wearing it like a nose."
+  },
+  {
+    "id": "D1",
+    "title": "Return to Sender, Eventually",
+    "pitch": "You jump onto the returns counter beside two labels and swat one onto your fur. The machine sends you down a short belt marked HOME, depositing you in a nesting tray; choose INSPECT and a lamp examines your whiskers."
+  },
+  {
+    "id": "D2",
+    "title": "The Upright Shipment",
+    "pitch": "You tug a label marked KEEP FLAT onto a hand truck, and its motor lowers the platform into a bridge across a floor gap. Choose THIS WAY UP instead and it stands the platform upright, displaying your reflection in its shiny plate."
+  },
+  {
+    "id": "D3",
+    "title": "Priority Nap",
+    "pitch": "You loaf on a label marked URGENT beside the sorting machine, and it slides a padded tray under you to hurry you along. Swat the label onto an empty tray instead and the machine rushes that away while you watch."
+  }
+]

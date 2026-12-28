@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:27:46.705Z",
+  "digest": "ef0a5abdad36f91ae286c2efcf1f7f23c446de03fee8481efb80bb7132c8ec68",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Toggling a giant sundial lid turns a cast shadow into a bridge or reveals a sunlit buttonhole to drop through, though making shadow solidity readable without text at cat height is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Landing on a giant snowflake's edge to glide or its center to rise offers joyous, cheap-to-prototype dream flight, with the main risk being clear visual readability of center versus edge zones."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Peeking from a grocery bag or flipping it to scoot backward is peak house-cat comedy with cheap paper audio, though inside-bag camera occlusion and fiddly bag turning are the biggest risks."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Stepping on low or high xylophone bars pairs cheap procedural audio with two lively reactions from Robin or a toy mouse, though framing the elevated mouse clearly from cat height is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Meowing for a green exit arrow versus staying silent to pop open a row of hiding lockers is a clever cheap gag, though signaling the silence wait window and tying it to label obedience are risks."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Tugging opposite scarf ends for a cozy hood or a Robin-luring trail is a charming two-way prank, but believable procedural cloth draping at 60 fps and unclear end-to-outcome affordance are big risks."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting a FRAGILE sticker to slow a fast turntable nails the label-obeying depot theme cheaply, but leaving the label untouched plays like an idle nudge rather than a second choice worth trying twice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant teaspoon's bowl down or tipping its handle for a solemn salute is whimsical and cheap to build, but the handle branch is a one-note gag and framing both ends at cat height is awkward."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Pairing a meow with a HOLD label lets you halt a climbable box or dispatch it for a spotlight joke, but requiring a meow after removing HOLD feels causally muddy and the label-off branch lacks replayability."
+    }
+  ]
+}

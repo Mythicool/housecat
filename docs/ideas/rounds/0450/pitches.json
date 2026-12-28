@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Crumb Beneath the Edge",
+    "pitch": "You follow a crumb trail and paw the last crumb beneath Robin's placemat. Lift the edge to uncover a forgotten cat treat; leave it flat and Robin spots the trail, then slides the treat out while you watch."
+  },
+  {
+    "id": "H2",
+    "title": "The Cord's Little Reveal",
+    "pitch": "You bat a loose lamp cord along the floor beside Robin's chair. Push it under the chair and it nudges a hidden toy into view; pull it toward you and the toy stays put while the cord loops around your paws."
+  },
+  {
+    "id": "H3",
+    "title": "The Envelope Inspector",
+    "pitch": "You hook a paw under an envelope Robin left on the rug. Flip it over and a sheet of cat stickers slides out face up; sit on it instead and Robin lifts you gently to find the stickers stuck to your belly."
+  },
+  {
+    "id": "U1",
+    "title": "The Missing Corner's Two Shores",
+    "pitch": "You jump onto a giant jigsaw piece floating between two broad ledges, both visible from a fixed side view. Swat its raised tab to tilt toward a landing scattered with enormous buttons; swat the opposite edge to reach a ledge of bobbing spools."
+  },
+  {
+    "id": "U2",
+    "title": "A Top With a Passenger",
+    "pitch": "You grab the string around a giant wooden top and leap off its rim. Pull hard to spin it beneath you like a slow carousel, or let go early and watch it wobble to a stop with you perched crookedly on top."
+  },
+  {
+    "id": "U3",
+    "title": "The Thimble's Quiet Cargo",
+    "pitch": "You float down onto an enormous thimble resting on its side. Swat its rim to roll it open end first and reveal a cluster of drifting marbles; push from inside instead and ride as the thimble rolls, marbles rattling behind you."
+  },
+  {
+    "id": "D1",
+    "title": "Doorway for a Delicate Parcel",
+    "pitch": "You jump onto the pedal beneath an automatic loading door marked with two parcel labels. Land on FRAGILE and the door rises politely in tiny increments; land on EXPRESS and it shoots up, startling a row of waiting cardboard boxes into a neat topple."
+  },
+  {
+    "id": "D2",
+    "title": "The Inspection That Blinks",
+    "pitch": "You swat an inspection lamp's hanging tag between two labeled hooks. Choose HOLD and its beam lingers, revealing a cat-shaped outline on the box beneath you; choose PASS and the beam sweeps away, stamping your shadow across three boxes in quick succession."
+  },
+  {
+    "id": "D3",
+    "title": "The Stamp Pad's Finest Work",
+    "pitch": "You step onto a parcel stamp pad beside two labeled levers. Swat COPY and a rubber stamp prints your paw mark down a strip of paper; swat ORIGINAL and it stamps one enormous paw on the box you are sitting inside."
+  }
+]

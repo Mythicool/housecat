@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Saucer Salute",
+    "pitch": "You swat a saucer in the dish rack and choose how long to keep it rocking. Stop gently and it settles; keep going and a spoon slowly rises from behind it, presenting you with a very formal salute."
+  },
+  {
+    "id": "H2",
+    "title": "A Floorboard Between Friends",
+    "pitch": "You step onto the squeaky floorboard beside Robin’s chair. Linger and Robin reaches down to stroke you; hop off quickly and the board gives one late squeak, making Robin look accusingly at their own foot."
+  },
+  {
+    "id": "H3",
+    "title": "The Unfinished Jigsaw",
+    "pitch": "You grab a loose jigsaw piece from the coffee table and choose where to drop it. Leave it beside Robin and they fit it into the puzzle; drop it on the picture and the cardboard sheep gains an enormous hat."
+  },
+  {
+    "id": "U1",
+    "title": "A Sail Beneath the Sand",
+    "pitch": "You dig beside a buried toy sailboat, uncovering either its bow or its sail. Free the bow and the boat noses upward; free the sail and, a moment later, the whole boat floats out backward with a tiny sand dune aboard."
+  },
+  {
+    "id": "U2",
+    "title": "The Very Distant Eyelash",
+    "pitch": "You jump onto a giant telescoping spyglass and pad toward either end. At the narrow end, it stretches and reveals a distant floating button; at the wide end, it collapses and frames your enormous whiskers against the sky."
+  },
+  {
+    "id": "U3",
+    "title": "The Missing Half of a Teacup",
+    "pitch": "You swat a giant broken teacup handle drifting beside its cup. Send it toward the cup and it briefly completes the silhouette; send it away and it loops slowly around you, turning you into the world's least practical handbag."
+  },
+  {
+    "id": "D1",
+    "title": "Weighting for Dinner",
+    "pitch": "You loaf on a weighbridge beneath a label reading LIGHT LOAD. Stay still and a machine raises you gently to shelf height; stand up before it finishes weighing and the empty platform rises instead, delivering absolutely nothing with great ceremony."
+  },
+  {
+    "id": "D2",
+    "title": "An Arrow Takes Sides",
+    "pitch": "You swat a loose direction arrow on a parcel label so it points left or right. A conveyor follows your choice: left brings the parcel to a neat stop, while right parks it beneath a machine that folds its flaps into ears."
+  },
+  {
+    "id": "D3",
+    "title": "The Complimentary Wrinkle",
+    "pitch": "You hide inside an open carton marked GIFT WRAP and choose whether to meow before its turntable starts. Meow early and the machine wraps the empty carton; stay quiet and it wraps you loosely, leaving your ears poking through a paper bow."
+  }
+]

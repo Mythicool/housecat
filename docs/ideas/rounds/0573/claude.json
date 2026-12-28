@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:45:53.291Z",
+  "digest": "6f48aa5928b87817d8a34efae8c82970cda9acecdb5d8967fb64130f48ab2191",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A box lowered over the cat with one peanut on top is an iconic cat gag with clear label logic; the risk is that being covered feels like a trap or hides the camera."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Batting an ice cube is true cat play, and Robin's tiny-ship payoff is charming; the risk is that the delayed reveal goes unseen and melt physics add cost."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Forcing the door versus asking politely is a readable social choice at cat height; the risk is that door opening feels generic and the payoff rests on Robin's animation."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The paper moustache is a funny reward worth a second try; the risk is that riding a rotating blade needs fiddly physics and the scrap particles strain the budget."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin's quiet napkin reply is sweet and believable; the risk is that cloth dragging is costly to simulate and the vague delay makes the payoff easy to miss."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A spotlight that trails the cat is delightful; the risk is that the ceiling shadow sits far above cat height and dynamic lights and shadows threaten 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Domino dots as stepping stones and a surprised row of dots are whimsical; the risk is that the tipping is hard to read and precise platforming feels like a test."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A tape gun that waits obediently is a cute show of label rules; the risk is that tape stretched over a cat's head reads as unsafe and the curled ring is a weak payoff."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A bowl of bubbles in an umbrella is a pretty image; the risk is that both choices end in escaping bubbles, so the contrast is too weak to invite a second try."
+    }
+  ]
+}

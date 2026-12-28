@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Face Beneath the Dresser",
+    "pitch": "You swat Robin's little hand mirror across the floor, revealing your own gray face peering from under the dresser. Nudge it toward the window instead, and a bright patch climbs Robin's sock until Robin checks for an unusually shiny flea."
+  },
+  {
+    "id": "H2",
+    "title": "The Cup That Stayed Behind",
+    "pitch": "You reach into the dish rack and hook a drying cup by its handle. Pull gently and it rotates to reveal a tiny fish painted inside; push instead and it rocks against its neighbor, making Robin inspect the innocent-looking cups."
+  },
+  {
+    "id": "H3",
+    "title": "The Fridge's Hidden Tenant",
+    "pitch": "You paw at a loose corner of a fridge magnet while Robin reads nearby. Peel it down and a faded kitten drawing appears underneath; press it flat instead and the magnet slides, giving the drawn kitten a ridiculous square hat."
+  },
+  {
+    "id": "U1",
+    "title": "A Mouse With Different Plans",
+    "pitch": "You grab the key of a giant wind-up mouse and drift backward to turn it. Let go after one turn and it waddles across a floating saucer; wind longer and it spins in place, its painted eyes circling you accusingly."
+  },
+  {
+    "id": "U2",
+    "title": "The Shore Under Your Paws",
+    "pitch": "You dig at a sail tip poking from a mound of floating sand. Clear the bow and a buried toy sailboat noses upward; clear the stern instead and its rudder sticks up like a flag while the bow remains buried."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Borrowed Voice",
+    "pitch": "You meow into the mouthpiece of a giant forgotten telephone receiver drifting beside you. Face the earpiece toward yourself and a delayed meow puffs your cheek fur; turn it outward and the receiver slowly spins away, apparently answering nobody."
+  },
+  {
+    "id": "D1",
+    "title": "An Exact Measure of Cat",
+    "pitch": "You jump onto a shipping scale beneath a label reading WEIGH AS SEATED. Loaf and the display draws a compact cat-shaped outline; stand tall instead and the outline stretches upward, prompting the printer to issue a comically long parcel tag."
+  },
+  {
+    "id": "D2",
+    "title": "Traffic for One",
+    "pitch": "You step onto the weighbridge under a label reading ONE AT A TIME. Cross slowly and the barrier lifts for you alone; hop off and back on quickly and it counts two arrivals, flashing a polite WAIT sign at your tail."
+  },
+  {
+    "id": "D3",
+    "title": "The Neatness Department",
+    "pitch": "You swat a loose label onto the warehouse's automatic corner folder. Stick it to your back with FOLD HERE showing and the machine gently folds a cardboard flap around your middle; leave the label on the flap and it folds itself instead."
+  }
+]

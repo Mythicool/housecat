@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:53:58.759Z",
+  "digest": "daaee235cd619e922e07eddb46fb8be99de906cb3923e49a7c504c6b1a92f901",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Release timing gives a skill-based choice with two funny endings, bow on the handle or a cat wrapped in a bow. Risk: ribbon physics and wrap animation may cost more than a cheap prototype allows."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Two labels give a clear speed choice, and the worker startled three times is a good joke. Risk: a spiral chute is hard to keep in frame at cat height without camera problems."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The cozy flap blanket fits the rule that machines obey labels, and players will want to see it. Risk: rubbing to turn a label is an unclear input, and a taped box can look like a trap."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Wearing Robin's slipper is a believable and delightful image that reads well at floor height. Risk: pulling the tongue gives a toy that feels flat next to the slipper gag."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Turning the key forward or backward is a simple choice, and the sock hat has good dream logic. Risk: the backward ending is too abstract to read without a clear prompt."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The hidden smiley and Robin's answering drawing give a warm, cheap moment at floor height. Risk: the second choice only covers the first reveal, so there is little reason to try it twice."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Swatting the fan up or down is believable mischief, and the dancing cuffs read at cat height. Risk: the note and doodle happen above the cat's view, and paper physics is fiddly."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The driver politely scanning a tail is a strong gag that fits the Depot. Risk: the UP ending gives only a view of parcels, so the two outcomes feel unbalanced."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Changing scale through a lens is a distinctive dream idea. Risk: lens distortion is costly at 60 fps, and the size swap is hard to read as a consequence of the choice."
+    }
+  ]
+}

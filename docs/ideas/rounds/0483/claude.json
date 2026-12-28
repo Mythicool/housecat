@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:38:48.196Z",
+  "digest": "18b1d5c7a68f8b9321fc9c11015ca802cbd86a1c6cf44140610f7e270820f17a",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin playing fetch with a potato and a hidden row of escaped potatoes both read well and feel warm. Risk: Robin's catch-and-return animation needs good timing or the joke falls flat."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A peanut cloud around the cat is a strong, cheap particle laugh with clear label cause. Risk: POUR is much weaker than PUFF, and dense particles may strain the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Toe versus cuff is a tactile choice with a believable payoff and a small story about Robin. Risk: the cat must hit a small grab target mid-jump, and the hair tie is tiny at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A flash photo of a giant cat shadow is a memorable image that fits machines obeying labels. Risk: swatting a light toward a parcel is unclear causality, and the awning can read as a punishment."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The button floating through like a smug moon is distinctive and dreamlike. Risk: riding a zipper pull is not a natural cat action, and closing versus opening may look alike at first glance."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The wet trail that reveals an old paw print is a clever, quiet discovery. Risk: a faint print and a tiny plop are hard to read, and a procedural wet trail costs more than it seems."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The slow wave through hovering dominoes is satisfying, and the giant dot is a good dream gag. Risk: domino chains feel familiar, and the two ends of a tile give weak choice contrast."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A brush that gives the tail a formal parting is charming and fits a parcel machine. Risk: loafing and being carried is passive, so NEAR versus FAR feels like little agency."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The feather to the whiskers is a gentle tactile moment. Risk: a tiny doodled face at the hub is hard to see, and a paper windmill lacks the strange scale of The Under."
+    }
+  ]
+}

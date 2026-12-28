@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:08:34.615Z",
+  "digest": "bc1d2eccd5ab9ff9136b5270a7535b2e9bb8ba05f98ca2dcc8616ddc08660817",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a cat chasing a sliding light patch with Robin joining in is instantly readable and worth repeating. Risk: the mirror glow must be a cheap faked decal, not real reflection, to hold 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: a cat rewarded with an absurdly huge box versus a paw-sized one is a joke players will try twice. Risk: weight versus label logic is muddy, so the cause of each box size needs a clear on-screen signal."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: squeak-drag versus one long loaf squeak gives two believable ways to summon Robin. Risk: repeated squeaks can grate fast, so pitch variation and a cooldown are needed."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: a slow, feet-first train ride is a charming payoff, with a feather scoop as the alternative. Risk: feather particles and track physics could strain the frame budget and feel fiddly to push."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: Robin's face framed by a tipped pot and a two-ear surprise are sweet moments. Risk: the tunnel view needs careful camera framing at cat height, and the upright option is hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the floppy mitten crown is a good visual gag set against a useful bridge. Risk: tipping the egg cup up or down is a subtle input whose result is hard to predict before swatting."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: inking your own label to reroute your box fits The Depot's rule that machines obey labels. Risk: label stripes are tiny at cat height, and the striped versus plain shelf payoff is flat."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: strips clinging to whiskers is a nice tactile touch. Risk: the choice depends on which way the label faces, which is nearly invisible, and the returns shelf feels like a quiet failure."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: magnet poles that make a lid platform are a dreamlike image. Risk: the pole choice is abstract with no cat motive, and the noodle reflection is costly to render at 60 fps."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pastry Patrol",
+    "pitch": "You swat a rolling pin toward Robin's dough or toward the flour bowl. The first leaves a tidy trench Robin tries to smooth; the second puffs your paws white, and Robin follows your little footprints across the counter."
+  },
+  {
+    "id": "H2",
+    "title": "The Tailor's Assistant",
+    "pitch": "You grab the end of Robin's tape measure and back away slowly or spring sideways. Slowly, you stretch it across the rug for Robin to retrieve; sideways, you pull it around a chair leg, leaving Robin measuring the furniture's ankle."
+  },
+  {
+    "id": "H3",
+    "title": "The Uninvited Gardener",
+    "pitch": "You paw a dry leaf off Robin's spider plant onto the windowsill or into an empty shoe below. On the sill, Robin sweeps it straight back toward you; in the shoe, Robin discovers it while getting dressed and inspects the plant suspiciously."
+  },
+  {
+    "id": "U1",
+    "title": "Snow Globe Taxi",
+    "pitch": "You jump onto a giant snow globe and shift your weight toward its rubber stopper or its curved glass. The stopper keeps your strange vehicle turning in place; the glass sends it drifting past enormous falling flakes, with you paddling to stay aboard."
+  },
+  {
+    "id": "U2",
+    "title": "A Beam With Passengers",
+    "pitch": "You swat a flat flashlight's switch while it points at a wall or into open space. Against the wall, its beam reveals drifting dust like a crowded parade; in open space, the same dust follows its bright path past your nose."
+  },
+  {
+    "id": "U3",
+    "title": "The Cushion's Feather Ferry",
+    "pitch": "You pull a loose feather from an enormous pincushion and ride its broad quill toward the cushion or away from it. Near the cushion, the feather catches on a pin and spins you gently; away, it glides under a floating spool."
+  },
+  {
+    "id": "D1",
+    "title": "Jack of Two Deliveries",
+    "pitch": "You grab a pallet jack's low handle and pull it beneath a crate marked HEAVY or a cushion marked LIGHT. The label reader sends the jack crawling solemnly with the cushion aboard, or zipping past the crate before the forks reach it."
+  },
+  {
+    "id": "D2",
+    "title": "Counteroffer",
+    "pitch": "You push a RETURN label onto an empty box or onto the counter's little bell. The scanner sends the box back down its chute; on the bell, it makes the chute deliver the bell to you, ringing all the way."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Personal Sorter",
+    "pitch": "You jump into a sorting bin beneath a label marked FRAGILE or a label marked EXPRESS. The machine gently wraps the first bin in paper, leaving your ears poking out; it slides the second briskly to the next station, where you arrive sitting backwards."
+  }
+]

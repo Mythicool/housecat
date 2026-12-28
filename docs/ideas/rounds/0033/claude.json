@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:54:22.672Z",
+  "digest": "7e1bd566c2b1a3bc58643e94ca3f1b165c6ef945e58a6a3421115f2aa003bfc3",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hide-and-seek at a door is instantly readable, and both choices pay off with a warm reaction from Robin; risk: replay value rests on Robin having varied reactions."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Ice-cube physics with Robin chasing in socks is slapstick that is easy to read at floor height; risk: the overshoot could read as a fall or harm, and the human chase animation is costly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A peanut snowstorm is a spectacle worth repeating, and burrowing is a cosy alternative; risk: the particle count strains 60 fps, and the link between the OPEN label and the reader may be unclear."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The flipped label maps cleanly to ramp direction and is cheap to prototype; risk: sliding back to the starting nest can feel like a reset, not a reward."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The giant clip and the cowboy pose are distinctive dream images; risk: jaws closing near the cat read as pinching danger, and the hinge choice is not obvious."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A domino seesaw is a cheap physics prototype with a charming punctuation-mark payoff; risk: picking the left or right end is a thin choice with similar results."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Timing a swat against a drifting blade has a pleasant rhythm; risk: both branches only move the cat to a perch, so the choice barely matters."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A beam that reverses belts fits the Depot's label logic; risk: the chain from beam to label to belt is hard to read, and the waiting is passive."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "An unrolling paper tail is a believable household mess; risk: the leave-it-alone branch is passive, and paper simulation costs more than it delights."
+    }
+  ]
+}

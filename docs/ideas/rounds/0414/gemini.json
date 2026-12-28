@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:27:22.999Z",
+  "digest": "9acc2e3f62883de6529b228bdead160ff4c69bfcb082b2b2325e6ab6f0b2cb10",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Stamping a blank label for a paw-shadowing copy or your own paw for a label parade nails Depot literalism cheaply, though making self-stamping discoverable and capping spawned strips at 60 fps are key risks."
+    },
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Wiping frost to chase Robin's drawn mouse or pausing for tiny doodled ears is an intimate, cheap mask-shader hook, risking sluggish wait-state timing and muddied glass readability at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A literal BALANCE scale lifting you level with a rubber duck or swapping heights to let it preside is cheap deadpan comedy, risking quick novelty decay once players see both states."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting a kitchen onion toward Robin's slipper or under a chair for an eye-level negotiation is grounded, cheap slapstick, though finicky swat aim and flat procedural NPC reactions could dull the punchline."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Pulling a RETURN cord to reel yourself aboard a cart or letting it deliver an empty loop cleanly fits Depot logic, but snag-prone tether physics and a thin one-joke ride loop threaten replayability."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Bouncing inside giant springy whisk wires or snapping them shut to burst floating crumbs makes a cheap tactile toy, yet overlapping wires can clutter cat-height sightlines and feel like a brief fidget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Peeling a giant eraser curl to ride upward or drift off wearing your paw print has dreamy Under charm, but procedural curling deformation and rotating-surface riding are costly and clipping-prone to prototype."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Loafing for a bath-mat slide or bailing so Robin offers an empty ride to the soap is classic cat mischief, yet procedural cloth-snap timing is fiddly to sell cheaply and the stay-or-hop gag wears thin."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Shifting a marble's reflection between giant paw and distant cat via a magnifying glass is surreal, but framing both cat and marble at floor level while paying projection costs for low interactivity needs a rethink."
+    }
+  ]
+}

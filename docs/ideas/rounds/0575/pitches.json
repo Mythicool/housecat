@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Roller Apprentice",
+    "pitch": "You swat Robin’s lint roller across the sofa, and Robin copies your sweeping motion with a cushion, chasing a stripe of fluff. Leave the roller alone and Robin sits down instead, emerging with that same stripe on their trousers."
+  },
+  {
+    "id": "H2",
+    "title": "A Face on the Ceiling",
+    "pitch": "You bat a little hand mirror on Robin’s dressing table, tipping a patch of sunlight onto the ceiling. Robin cranes upward to investigate. Nudge it toward the wall instead, and the light lands on Robin’s nose, prompting a spectacular squint."
+  },
+  {
+    "id": "H3",
+    "title": "The Wool Inspector",
+    "pitch": "You grab the loose end of Robin’s knitting and pull it beneath a chair. Robin follows on hands and knees, trailing a wiggling line of wool. Leave the end alone and Robin keeps knitting, until your tail becomes an accidental scarf."
+  },
+  {
+    "id": "U1",
+    "title": "Thimble Acrobatics",
+    "pitch": "You leap into a giant thimble floating beside an enormous spool. Land near its rim and it tumbles slowly, spilling you out like a dignified acrobat. Land in its center instead, and it drifts upright with only your ears showing."
+  },
+  {
+    "id": "U2",
+    "title": "Mouse With a View",
+    "pitch": "You swat the key on a giant wind-up mouse, sending it skittering across a floating tabletop. Jump aboard while it moves and its nose rises, revealing a shelf above. Wait until it stops and it tips nose-down toward a lower cushion."
+  },
+  {
+    "id": "U3",
+    "title": "The Teetering Teaspoon",
+    "pitch": "You jump onto one end of a giant teaspoon balanced across a floating sugar bowl. The other end rises slowly, lifting a stranded sugar cube into view. Loaf in the spoon’s middle instead, and the cube stays put while you drift away."
+  },
+  {
+    "id": "D1",
+    "title": "Gate Etiquette",
+    "pitch": "You slip through a swing gate beneath a label reading HOLD OPEN, and it stays wide for the next parcel, which sails past the sorting belt. Push through beneath CLOSE AFTER USE instead, and the gate gently shuts on the parcel’s trailing ribbon."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Light Parcel",
+    "pitch": "You hop onto a shipping scale beside a label marked ROUND UP, and its display jumps to the next weight; a machine supplies an absurdly large box. Loaf beneath ROUND DOWN instead, and it offers a box that fits only your head."
+  },
+  {
+    "id": "D3",
+    "title": "The Copier's New Standard",
+    "pitch": "You sit on a label copier beneath a sticker marked COPY, and it prints a neat row of labels showing your rump. Swat the sticker onto a nearby parcel instead, and the copier covers that parcel in increasingly crooked duplicates."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Rolling Supervisor",
+    "pitch": "You swat a rolling pin across the kitchen floor toward Robin's feet. She stops it with a slipper and solemnly rolls it back; leave it alone and she steps over it, only to find you waiting on the other side."
+  },
+  {
+    "id": "H2",
+    "title": "A Measurement of Patience",
+    "pitch": "You crouch beside Robin's extended tape measure as she measures a shelf. Stay perfectly still and she measures around your loaf, announcing an extra cat; swat the metal strip and it retracts, leaving her measuring her own surprised hand."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron's Other Pocket",
+    "pitch": "You hide in the pocket of Robin's apron while it hangs on a chair. Stay still and she puts it on, carrying you to the kitchen before noticing your ears; poke your head out early and she brings the chair to you instead."
+  },
+  {
+    "id": "U1",
+    "title": "A Forecast From Below",
+    "pitch": "You jump onto the rim of a giant snow globe lying on its side. Hold perfectly still and its drifting flakes settle into a tiny wig around the model house; hop again and the house disappears beneath a spectacular white beard."
+  },
+  {
+    "id": "U2",
+    "title": "The Beam Takes a Seat",
+    "pitch": "You land on the broad switch of a giant flat flashlight, pointing it at a floating teacup. Stay loafed there and the beam pins the cup's shadow to a wall like a hat; jump off and the hat vanishes midfloat."
+  },
+  {
+    "id": "U3",
+    "title": "The Enormous Thimble's Echo",
+    "pitch": "You slip inside a giant lost thimble drifting through the dark and meow. Your voice comes out as a visible wobble that tips a nearby floating spool; stay quiet inside and the spool drifts past with the thimble perched on top."
+  },
+  {
+    "id": "D1",
+    "title": "Forks for a Formal Parcel",
+    "pitch": "You drag a TALL label onto a pallet jack, then climb aboard. Its forks rise just enough to carry you past a low shelf, where a scanner bows to you; choose a FLAT label and the forks stay low as the scanner bows to your tail."
+  },
+  {
+    "id": "D2",
+    "title": "Counterfeit Contents",
+    "pitch": "You jump onto the returns counter beside two labels: EMPTY and OCCUPIED. Push EMPTY onto your box and the machine politely offers you a smaller box; push OCCUPIED instead and it places a tiny privacy screen around your ears."
+  },
+  {
+    "id": "D3",
+    "title": "The Box With Opinions",
+    "pitch": "You sit inside an open carton beneath a label applicator. Stay perfectly still and it stamps the flap DO NOT DISTURB, prompting a conveyor to tiptoe past; swat the flap and it stamps INSPECT, making a little mirror descend for your approval."
+  }
+]

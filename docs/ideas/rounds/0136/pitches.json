@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Boing at the Baseboard",
+    "pitch": "You swat the spring doorstop toward the wall or pull it sideways. A wallward flick sends it rattling behind the door; a sideways pull makes it wobble in plain sight, and Robin pauses mid-step to watch your tiny concert."
+  },
+  {
+    "id": "H2",
+    "title": "The Pot's New Tenant",
+    "pitch": "You push the empty flowerpot upright or onto its side. Upright, it hides your face while your ears poke over the rim; sideways, it rolls gently across the rug with your paws paddling furiously inside."
+  },
+  {
+    "id": "H3",
+    "title": "A Cushion for Two",
+    "pitch": "You jump onto one end of Robin's couch cushion or settle in its middle. The end pops up beside you like a crooked ear; the middle lifts both corners, neatly framing your loaf while Robin negotiates for a seat."
+  },
+  {
+    "id": "U1",
+    "title": "The Lid That Kept a Breeze",
+    "pitch": "You leap onto either edge of a giant music box lid floating ajar. One edge tips you into a slow glide over the silent comb; the other lifts the lid until your reflection appears inside, upside down and apparently equally surprised."
+  },
+  {
+    "id": "U2",
+    "title": "A Horseshoe with Two Shores",
+    "pitch": "You grab either end of a floating magnetic horseshoe, each marked by a different color, and drift toward a giant spoon. One end pulls its bowl close enough to board; the other pushes it away, leaving you waving at your reflection."
+  },
+  {
+    "id": "U3",
+    "title": "The Lantern of Lost Daylight",
+    "pitch": "You swat the clasp on a giant floating lunchbox or land on its lid. The clasp swings it open, releasing a glowing afternoon sky; your weight closes it again, leaving you perched on a cheerful picture of a sandwich."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Misdelivery",
+    "pitch": "You jump onto either end of the dock leveler beneath a label reading FLOOR LEVEL. One end tips down to meet the floor; the other rises to a waiting platform, where a parcel lamp politely welcomes your tail first."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Long Barcode",
+    "pitch": "You swat the barcode roller forward or backward across a blank label. Forward prints short stripes and sends your box onto a little conveyor; backward prints long stripes and parks it beneath a lamp that stretches your shadow across the wall."
+  },
+  {
+    "id": "D3",
+    "title": "Handle with Care",
+    "pitch": "You grab a loose HANDLE label and drag it onto either a small crate or your own blanket. A nearby machine folds a paper handle onto the crate; on the blanket, it raises two loops around you like shopping-bag handles."
+  }
+]

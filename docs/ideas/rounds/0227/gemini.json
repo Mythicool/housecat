@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:41:35.892Z",
+  "digest": "4b23974807467324e5a6845fdbfd70560f1260ed0bae54bd7bd351487f5335a3",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Flattening the mat for Robin vs. scooting underneath as a two-pawed lump is hilarious, readable, and cheap to deform, though hiding under fabric risks obscuring the player's own sightline."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Sticking a suction cup on HOLD or SLIDE gives ultra-readable, cheap-to-prototype lift-or-glide routing with jump-off freedom, though it risks feeling utilitarian unless the inspection adds cat charm."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Squashing a giant cushion button to float its corners vs. tipping into a slow somersault is tactile and cheap as a spring mesh, though it risks feeling like an isolated toy without nearby targets."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Stamping PLAY vs. REST so an arm wiggles a cord or mistakes you for one nails Depot comedy, though being dangled in REST risks feeling passive unless you can wiggle or hop free."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Trailing yarn across the sofa vs. sitting on the ball to be gently rolled by Robin is a cozy, cheap-to-prototype choice, though yarn mischief feels familiar and the rolled-ball branch risks low player agency."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Popping out of a hanging shirt neck vs. walking it across the rack is charming Robin comedy, though procedural cloth draping risks clipping and awkward camera angles to show your face."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Slapping STILL on a cradle so the obedient machine rocks itself is a cheap, deadpan Depot joke, though both outcomes are stationary sight gags with little ongoing play beyond the first laugh."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Bouncing inside a giant whisk vs. clinging to its rolling belly offers neat inside-outside contrast, though curved enclosing wires risk cluttering cat-height sightlines and disorienting airborne controls."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Drifting giant sand grains inside a broken hourglass build dreamy mood, though both branches read as passive vignettes while glass sorting, procedural tiny hats, and dense particles strain 60 fps."
+    }
+  ]
+}

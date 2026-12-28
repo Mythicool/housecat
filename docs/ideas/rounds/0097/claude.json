@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:14:32.279Z",
+  "digest": "2523fa3683bc46b6c46d8a988ddb23b8db44cc35977044e03966ca3b304f70d6",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A whiskered mitten and a gift for Robin are two strong, funny choices you'd try twice. Risk: wearing the mitt may need a new head-in pose and a clear hide reaction."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A tape coiling around the cat or a tongue-like tip drifting past is striking and cheap to draw. Risk: edge and center landings may be hard to tell apart."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Sealing the drain or splashing Robin's sponge gives clear, believable results. Risk: wet-rim physics and puddle wobble could cost frame time and feel fiddly."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A shadow that gives the cat a crown or giant ears is a charming dream image. Risk: tab and notch targets may be unclear, and dynamic wall shadows cost performance."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting a label to route parcels fits the Depot's label logic, and the nesting clatter is fun. Risk: text labels mean little at cat height, and the payoff is passive."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin lifting a foot or inspecting a slipper is gentle, believable comedy. Risk: a one-crumb nudge is tiny and hard to read, and the two outcomes feel too alike."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A vast slow sneeze of fluff is a lovely dream image. Risk: both choices release the same fluff, so the choice has little meaning, and particle counts strain 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Tipping into a standing carton plays on a real cat love. Risk: the ROLL result, where the scanner follows a tube, is abstract and hard to read as a consequence."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Meowing at a door that brings a box is a cute idea. Risk: OUT only undoes IN, so the second choice is a letdown that adds no new result."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T17:10:01.544Z",
+  "digest": "84c0fdb19bf0d63995c1e1912622ccc14f04cae5b05ff76e836e30644062323f",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "The FLUFF blower's shake-off fur crest versus its stray-paper crown is a replayable cat-height gag, though procedural fur must read as a comic hairdo rather than visual noise."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant bouncing stamp to ink a colossal pawprint or wear its hollow handle is a hilarious physical toy, though aiming swats reliably and reading flat floor ink at cat height are key risks."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pawing the wardrobe door to frame giant slipper reflections or a tail that Robin pairs with a slipper is a clever analog sight gag, though cheap 60 fps reflections can easily misalign."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Pushing through INSPECT strips for a stretched wall shadow or dodging around to spotlight an empty doorway nails Depot humor, though framing cat and wall silhouette together at cat height is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tipping a giant train's whistle for a silent bubble or floating out its moving carriage captures Under dreaminess, though the tall scale risks pushing payoffs above cat-height sightlines."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Swatting Robin's paper crown onto your water bowl or leaving it for a houseplant is classic mischief, though the passive leave-it branch needs awkward wait timing and plays like a one-shot gag."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Waiting on the WAIT scale for a sleeping-cat icon and rising bed versus raising an empty platform is cute deadpan humor, though passive waiting feels slow and the beside-it trigger may confuse players."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Choosing sun for Robin's chair nudge or shade for a soft sock is warm and cheap to build, but low-agency lounging with delayed payoffs lacks mischievous interplay and a clear sock cause."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Rocking a floating spoon to invert your reflection or scoop air toward the ceiling is poetic on paper, but concave reflections hurt 60 fps clarity and empty air reads as nothing at cat height."
+    }
+  ]
+}

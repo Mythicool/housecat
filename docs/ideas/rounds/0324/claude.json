@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:14:09.736Z",
+  "digest": "a62bdc1d28be13bade9e311824de539e2e86289d10b465f35d33be137855c74f",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A stamp that makes the lamp obey a ceiling arrow is funny and shows the Depot's label logic clearly. Risk: the ceiling result sits far above cat height, so the camera must show the cause and effect."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hiding under the mat versus making it creep is a believable choice with a clear reaction from Robin. Risk: cloth deformation and slipper pathing may cost frame time."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Choosing where to clear the window steers Robin's gaze, and the shoelace reward invites a second try. Risk: the reflection gag is hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A comet tail of crumbs that becomes eyebrows is a distinctive dream joke. Risk: the particle count may hurt 60 fps, and players may not read the stamped lettering as a face."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Curling or stretching to get a smug pillow frame is cheap, readable and fits the label logic. Risk: the payoff is one-note, so players may not replay it after seeing both results."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding the reel as it rewinds the cord is a fun moment of motion. Risk: rope physics is costly, and the KEEP TIDY link to the result is weak."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A tag landing on the cat's head or a slow kite drifting away gives gentle charm. Risk: letting go while pulling is a fiddly input, and the two results feel similar in weight."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "The whisk closing like a carriage or opening into a metal flower is a strong image. Risk: neither result changes the world, so the choice feels cosmetic."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Poking an egg carton is believable cat play. Risk: the results are small, Robin only watches, and the choice has little consequence or reason to replay."
+    }
+  ]
+}

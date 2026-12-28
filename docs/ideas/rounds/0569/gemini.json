@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:39:31.762Z",
+  "digest": "2b34caff1e9393089ede94000ae180e72c12397bfe6bc4a71ef674e18ae7e107",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Tactile rug-level tape wrapping and snap-back mischief give hilarious, repeatable play with Robin on a cheap procedural ribbon, though tangled furniture collisions could feel glitchy instead of playful."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Weight-shift steering paired with a hilarious center-balance helmet capsize makes a dreamy, cheap-to-prototype Under toy, though camera framing inside an enclosed or inverted thimble risks blocking sightlines."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Using meow versus stillness to subvert a Depot label delivers two distinct, cheap-to-build payoffs in plush stealth or hat-scattering chaos, though being inside the chute can hide destinations before you commit."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A clear counter-level label turns simple sit-or-bolt timing into two cheap, immediately funny wearable paper gags, though keeping the novelty fresh and the curling strip clip-free after you leave is a risk."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Counter-height flour tracks and paw-fringed dough offer charming, readable kitchen mischief with Robin, though procedural dough shaping and safe-looking human rolling animations are fussy to prototype cheaply."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Ear peaks behind a sheer curtain and an accidental bridal train create two iconic cat-comedy silhouettes, but convincing cloth tenting and dragging risks blowing a cheap 60 fps procedural prototype budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding a pallet jack into a parcel display or cushion delivery fits the Depot vibe, but the label poorly telegraphs why swatting changes destinations and balancing on a narrow handle muddies cat-height framing."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a giant snow globe toward under-sofa landmarks has whimsical spectacle, but the rolling-base physics feel contrived, sightlines split between dish and diorama, and procedural glass plus snow strain 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Casting an enormous rabbit shadow from a dust bunny is a cheap, atmospheric Under image, yet stepping off merely cancels the trick instead of offering a second playful payoff worth retrying."
+    }
+  ]
+}

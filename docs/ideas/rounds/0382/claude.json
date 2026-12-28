@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:20:07.461Z",
+  "digest": "bdbb59ca89cc052857abe24e15405e1c9f828842961f6dd56b1e9e66ae919ca6",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The tape ribbon grows and zips home, and the 'cat lengths' twist rewards holding on. Risk: the ribbon must read clearly at floor scale and not look like it might snap at the cat."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The machine obeys FLATTEN EMPTY literally, so it presses the envelope into a loaf shape around the cat. Risk: the pressing must look soft and safe, never like squashing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Ears rising above the rim are a funny reveal, and the meow branch is a sweet contrast. Risk: animating Robin carrying the basket and the cat costs more than the other cards."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Giant procedural shutter blades are cheap, and the whiskers through the star make a strong image. Risk: the timed jump could feel like a failure test unless the timing is generous."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "KEEP UPRIGHT tilting the cat to face the ceiling is a good literal-label joke. Risk: forcing the cat's pose takes control away, and the handles-as-ears payoff is weak."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A machine building a little waiting room for HOLD is charming and the whisker window is cute. Risk: both branches are passive, so the choice has little visible consequence."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Believable mischief, and the dodger tipping onto the cat's cheek is gentle. Risk: the paper fan happens above cat height, so a draft is hard to read."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Dust motes in a giant beam give a dreamy look. Risk: the dark branch of bumping into a dot is unclear, and many particles strain the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A giant hole punch showering paper dots is a fun image. Risk: the telegraph-then-opposite logic is confusing, and the two choices feel like mirror copies."
+    }
+  ]
+}

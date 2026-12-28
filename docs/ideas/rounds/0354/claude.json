@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:22:01.829Z",
+  "digest": "d6a0db58165e32592d66f63d25b2f2bfd4f58f3a199b515263fdcfbe35157e53",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A swat that rewrites a label so the machine tucks you in for a nap shows the Depot's rule perfectly. Risk: the player must clearly see which box they are riding before the stamp lands."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A shared startle through a fog stripe, or a crooked cat face drawn for you, is warm and believable. Risk: the sill framing must keep Robin's eye readable at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tugging the mat into a hill so Robin takes long strides is cheap, readable mischief. Risk: Robin's exaggerated stride and tiptoe animations need careful foot placement to sell the joke."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A meow that gets you pillow-tucked with only your ears showing is adorable and uses the label rule. Risk: the FILL-to-CLOSE timing window is easy to miss, and the folding box must not read as a trap."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A sleeve popping up like a periscope is a funny image. Risk: believable cloth on a worn cardigan is expensive at 60 fps, and the backing-out outcome is weak."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Choosing between walking and sitting on a reel to pick a lane is readable and fits the labels. Risk: the outcomes feel like transport, not delight, and the trailing cord is the only joke."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A half-closed zipper that becomes a giant hammock is a lovely dream payoff. Risk: large fabric flaps need costly cloth simulation, and drifting backward is hard to read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tilting a floating eraser to find a hidden doodle has charm. Risk: weight-shift steering is a new control, and landing in the center gives no reward, so the choice feels empty."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Bouncing through a giant whisk is playful. Risk: the spring physics are fiddly, and a cage rotating around the cat is visually confusing and has an unclear payoff."
+    }
+  ]
+}

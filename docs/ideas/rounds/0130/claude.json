@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:25:48.023Z",
+  "digest": "6e641b5bc645216460b736bb151c8445bce3e974e41e8207a1a94eb0bb6f2f2b",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A box obediently chasing a mirror reflection is a perfect label-logic gag and cheap to build. Risk: the swat aim must clearly show where the light will land, or the mirror outcome feels random."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Batting an ice cube is believable cat mischief with a clear two-way aim and a satisfying plink or mug landing. Risk: Robin's mug reaction must be readable from counter height without close-ups."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Dominoes are cheap to prototype, and a tile tumbling upward into a smug door sells the dream logic. Risk: it can feel like a generic domino toy unless the giant lost-object scale comes through."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The awkward two-parcel swivel dance is funny and simple to build with FACE FRONT logic. Risk: the difference between sitting beside a parcel and sitting between them is subtle and needs strong spatial cues."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A floating fluff mustache is a distinctive, silly payoff to low-gravity comb steering. Risk: spine versus tip grabbing is hard to read and control, and gathering fluff particles could cost frame time."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The tiny laundry tent with Robin staring at it is charming household comedy. Risk: sock and towel drapes need cloth-like motion that is costly at 60 fps and hard to make predictable."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding a parcel on a warehouse arm is a fun spectacle that fits the Depot. Risk: the UPRIGHT label barely drives the choice, and wearing the parcel like a wall is an unclear payoff."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Getting offered a drink after flipping the coaster is a sweet reward. Risk: the tilting glass that Robin must catch reads as a near-accident, and the push-side difference is hard to see."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A ghostly sand hourglass around the cat is a striking dream image. Risk: the link between landing side and sand path is abstract, and dense floating sand particles strain the 60 fps budget."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pot Luck for Robin",
+    "pitch": "You swat an empty flowerpot across the floor, sending it spinning to a stop around Robin’s sock like a tiny terracotta boot. Nudge it from the other side and it rolls away, leaving Robin hopping after their new footwear."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe's Extra Resident",
+    "pitch": "You jump against one sliding wardrobe door and watch it glide open, revealing Robin’s shirts and your reflection in the mirror behind them. Push the other door instead and the shirts disappear while your reflection gets the whole wardrobe."
+  },
+  {
+    "id": "H3",
+    "title": "The Couch's Paper Crown",
+    "pitch": "You grab the loose end of a paper party streamer on the couch and pull, draping a crooked crown across Robin’s head. Bat the roll instead and it unravels around your own paws, making you the reluctant party guest."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Hitchhiker",
+    "pitch": "You jump onto a giant magnetic horseshoe and swat a floating tin lid toward one pole, where it sticks like an enormous ear. Swat the lid toward the other pole and it sticks there instead, giving the horseshoe a lopsided grin."
+  },
+  {
+    "id": "U2",
+    "title": "The Train Takes a Bow",
+    "pitch": "You leap onto a giant toy train’s front carriage, tipping its nose downward as the remaining carriages float up behind you like a ridiculous bow. Land on the rear carriage instead and the engine points skyward, pretending to be a rocket."
+  },
+  {
+    "id": "U3",
+    "title": "A Brush with Flight",
+    "pitch": "You grab one bristle of a giant floating hairbrush and pull, turning it until its bristles point toward you like an enormous welcoming committee. Push the handle instead and the brush rolls over, presenting its smooth back as a floating runway."
+  },
+  {
+    "id": "D1",
+    "title": "Reading Between the Stripes",
+    "pitch": "You swat a loose barcode label under the roller lengthwise, and the machine reads it as UP, raising your parcel platform to the ceiling. Feed it sideways instead and it reads DOWN, lowering you until only your ears peek out."
+  },
+  {
+    "id": "D2",
+    "title": "The Curtain's Wrong Guess",
+    "pitch": "You push through the plastic strip curtain beneath a label marked HANG, and the strips cling around you like an oversized coat. Tug the label down first and the curtain switches to FLAT, parting neatly while a platform presses your cardboard parcel bed level."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Literal Corner",
+    "pitch": "You drop a CORNER label onto a warehouse packing table, and a folding arm tucks a cardboard corner snugly around you like a pointed hat. Drop it upside down instead and the arm folds the corner underneath, leaving you perched on a cardboard beak."
+  }
+]

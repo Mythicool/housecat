@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Measuring Game",
+    "pitch": "You swat the tape measure as Robin extends it across the rug, making the metal strip snap back into its case. Hold it down with a paw instead, and Robin measures your tail with exaggerated care while you supervise."
+  },
+  {
+    "id": "H2",
+    "title": "Basket Passenger",
+    "pitch": "You jump into the laundry basket while Robin sorts clothes, and she lifts you for a slow lap of the room as her unusually furry laundry. Jump onto the overturned basket instead, and she drapes a shirt over your little lookout."
+  },
+  {
+    "id": "H3",
+    "title": "The Hair Tie Negotiation",
+    "pitch": "You grab Robin's hair tie from the bedside table and drop it at her feet; she flicks it across the floor for you to chase. Keep it around your paw instead, and she follows your prancing foot, trying to retrieve it."
+  },
+  {
+    "id": "U1",
+    "title": "A Beam with a Passenger",
+    "pitch": "You jump onto a giant flat flashlight and swat its switch, sending a broad beam across the nearby wall and casting your enormous silhouette. Loaf on the switch instead, and the beam stays off while the flashlight drifts gently beneath you."
+  },
+  {
+    "id": "U2",
+    "title": "Portrait of a Very Patient Cat",
+    "pitch": "You jump through a giant old camera shutter while its blades are open, and they close behind you around your floating tail like a blinking eye. Wait on the rim instead, and the blades open around you in a sudden metallic flower."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Zipper",
+    "pitch": "You grab the pull of a giant zipper and drift upward, drawing its teeth together behind you until your tail sticks out of the seam. Drop the pull instead, and the teeth part again, releasing a slow cloud of floating lint."
+  },
+  {
+    "id": "D1",
+    "title": "Counter Offer",
+    "pitch": "You jump onto the returns counter and swat a label marked KEEP onto the counter mat; a machine lowers a clear cover over you like a prized exhibit. Push RETURN onto the mat instead, and a belt carries you back to the floor."
+  },
+  {
+    "id": "D2",
+    "title": "Truck for One",
+    "pitch": "You climb onto a hand truck beneath a label marked ROLL, and the warehouse tips it back for a short, stately ride past a row of boxes. Swat the label to PARK instead, and the truck stands still while its wheel spins beside you."
+  },
+  {
+    "id": "D3",
+    "title": "The Wrapping Appointment",
+    "pitch": "You jump onto a wrapping station beneath a label marked BOW, and a machine loosely loops a ribbon around your middle, leaving you looking like a gift. Swat the label to PLAIN instead, and it rolls out a paper mat for your nap."
+  }
+]

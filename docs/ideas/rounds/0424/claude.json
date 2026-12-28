@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:46:46.909Z",
+  "digest": "109ebb808ccbecc00940a67bd319b9e98e4e5295b706bfde367bae38831b01ac",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Riding Robin's slipper toe is a warm payoff at cat height, and pairing slippers is a clear, cheap choice. Risk: the hiding branch has no visible result, and Robin's shuffle animation needs care."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Putting a label on your own fur so the shelf treats you as a parcel fits the Depot rule well. Risk: both choices end in the same cubby, so the difference may feel cosmetic."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A teaspoon seesaw is cheap lever physics that reads well, and the shiny helmet is funny. Risk: the bowl can block the view of the cat and confuse the camera."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Sitting on the headlines is believable and charming cat mischief. Risk: a creased newspaper that holds a cat as a ramp strains the believability that H depends on."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Riding a conveyor to a padded bin as a parcel shows how Depot machines obey labels. Risk: the jump branch only lets you watch, so that choice feels passive."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "An empty box with a bow is strong cat bait, and the two doors read well. Risk: a label reader that responds to a meow breaks the rule that machines obey labels."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "A scarf nest that Robin steps around is a sweet result. Risk: hopping over a soft ridge is a trivial action, so the scarf choice is uneven."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The tall captain reflection is a lovely dream image. Risk: water drift and reflections cost a lot at 60 fps, and steering by pushing off is hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A folding snowflake staircase is distinctive. Risk: turning the cat upside down confuses the view and controls, and folding a point is not an existing cat action."
+    }
+  ]
+}

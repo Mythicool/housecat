@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:09:35.501Z",
+  "digest": "65d19b9e3501c7b12e912d03b08eac6d480ed88e5917bfdaa2274e633015eab1",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Freezing a robot behind its own loupe or getting your magnified nose inspected makes two hilarious cat-height gags via a cheap zoom shader, though it risks feeling like a one-shot vignette."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Aiming swats at a giant bouncing stamp's handle or face creates a replayable, tactile physics toy with cheap decals, though a ceiling stamp risks sitting above a cat-height camera's sightline."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Swatting a FORWARD label through floor-level curtain flaps turns Depot's label rule into a readable spatial toy, though the waiting sensor-tickle branch risks feeling passive behind occluding strips."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Waving a hanging sleeve at Robin or getting caught as a deadpan furry coat offers two funny payoffs worth trying twice, though framing Robin's human-height reaction from inside a wardrobe is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tugging a floating brush to draw a crooked moustache or letting it dust your ears white leaves charming visual souvenirs, though a pull input risks feeling fiddly or pre-scripted after two tries."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Snapping a clothespin for a sharp clap or batting it off to claim Robin's basket fits floor-level mischief, though distinguishing both swats on one dangling pin risks finicky input ambiguity."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Catching a fluttering EXPRESS label for a windblown fur crest delivers instant silhouette comedy on the cat, though letting it pass feels like missing a jump and realistic fur could strain 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a giant toy carriage into a mound of lost buttons promises tactile Under spectacle at cat height, though jumping off early yields a flat non-event and scattering many buttons threatens 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Loafing in sun for a towel or sprawling on Robin's recipe nails cozy cat attitude cheaply, though picking two static spots lacks active play and reading aloud is hard to sell with procedural sound."
+    }
+  ]
+}

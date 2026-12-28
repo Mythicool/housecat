@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:20:12.391Z",
+  "digest": "1e0c36253b89b596db2c06d8f38363f1cbab57cb112d7cd37529c32b5e802b3b",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Ears peeking from an upright bag is classic, believable cat comedy with two clear outcomes. Risk: stillness that Robin must notice may feel passive unless Robin's reaction is fast and warm."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Meowing at a machine that answers with a scarf of tiny labels or one huge label is charming and on theme. Risk: silence is the default input, so the blanket outcome can trigger by accident."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a tilting snowflake into a mitten cuff or onto the thumb is dreamy and easy to read. Risk: the drift and tilt physics need tuning so the walk-to-tip choice feels deliberate, not slippery."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A shadow that turns into silly clock hands is a lovely visual joke. Risk: the reward depends on dynamic shadows, which cost frame time, and the shadow may be hard to read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A scarf that slithers off like a giant tail is funny and believable. Risk: 'wearing the other end' is unclear, and modelling the cloth tug cheaply at 60 fps is hard."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A billowing stretch-wrap royal train is a strong image. Risk: wrapping a cat's middle in plastic reads as unsafe, which conflicts with the no-harm tone."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Spectacles that give a cloud a crooked wink are whimsical. Risk: a cat on the bridge sees the lenses from behind, so the face joke only reads from a camera far away."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Silicone cups that rise like a tiny audience make a cheap, tactile toy. Risk: the pop-up physics is not believable household mischief, and Robin has no part in it."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Labels that route the cat to a window or a shelf fit the Depot rules. Risk: both outcomes are flat relocations with little surprise, so few players would try it twice."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:58:22.763Z",
+  "digest": "60238d79d85df66b072eef396b58eb0bf760283f1e4a5d640dec1df217022b97",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Loafing on KEEP CLEAR makes a robot politely wait. The red or green lamp makes the result easy to read and cheap to build. Risk: the cushion payoff must be clear, or sitting beside the decal feels like nothing happens."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The literal rule 'one at a time' produces a well-timed pause. Slipping under the gate feels like a cat choice. Risk: the joke depends on the pause timing, and two boxes touching noses may be hard to read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Both results are clear and funny: a fountain into the mug or a beard on the cat. Risk: real tinsel physics is costly at 60 fps, so the coils need a cheap simulation that still looks right."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Cheap rigid cups and Robin's feet as a landmark make this easy to prototype. Risk: the two results are both small wobbles, so the choice may not feel different enough to try twice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a teabag up like a slow elevator gives The Under a distinct dream image. Risk: a string that wraps around two objects needs a rope simulation, and the swat result is vague."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Fur collecting on the lint roller is believable and a little guilty. Risk: the stripe and mustache are small textures on a moving barrel and are hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A spring ride on a safety pin is a good toy. Risk: the hinge landing gives a weak result, so the alternative feels like a failed jump instead of a second choice."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "A thimble with a marble fits the giant-objects dream. Risk: both results only move a marble around a rim, so the choice is unclear and has little payoff."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Label-obeying tape fits The Depot. Risk: a 'shiny center part' and 'clasped hands' are abstract shapes that a player cannot read at cat height."
+    }
+  ]
+}

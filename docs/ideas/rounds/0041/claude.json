@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:13:21.625Z",
+  "digest": "e322e7b5e546fb441bb35c6fde09e92fb186ec7cff16b21ee9fa1f77ff5679cb",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A walking cereal box is instant, believable comedy that is cheap to attach to the cat. Risk: the cat cannot see out of the box, so steering and camera need care."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Both outcomes pay off: a fly on the nose with crossed eyes, or a paw slowly sliding down the glass. Risk: a tiny fly is hard to read, and a long wait to stay still can drag."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A crown that drops around the cat from a tipping raft is a strong reward, and tilting physics is cheap. Risk: the choice to loaf in the middle leads to nothing that the player can see clearly."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A machine that turns a belly-up cat until its paws point at the ceiling fits the label rule exactly. Risk: the slow turn of the stand can feel passive after the first try."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A flat sheet with two ears poking out is a funny reveal that fits the Depot. Risk: a roller pressing over the cat can look like harm, which breaks the no-harm rule."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A bubble that slowly lifts the cat out of a giant thimble feels like a dream. Risk: the swat outcome of peering through a dimple is a weak and unclear reward."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The cat that waits as an unclaimed parcel under a ringing bell uses label logic well. Risk: both outcomes are small, and a hand that grabs an empty spot reads poorly from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A rainbow that crawls over a huge shoe is pretty and easy to make procedurally. Risk: a rainbow trapped inside the shoe is abstract, so the result of each choice is hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A cat that rises up like a headline in a folding newspaper is a charming image. Risk: it is not believable as real mischief, and the reaction of Robin needs costly animation to read."
+    }
+  ]
+}

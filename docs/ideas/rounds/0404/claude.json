@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:04:24.378Z",
+  "digest": "5b0b8a20e36983b78abb61d334d57cfca768ec455af1d95eee7b978c292552a7",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hook: one tape gives three playful results (a path, a party-blower wrap, a slow lift), and players will try each. Risk: tuning the coil physics so each result reads clearly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: Robin mistakes a washcloth heap for the cat, which is believable and funny. Risk: a plug chain dragging a cloth may look forced unless the tub geometry makes the path obvious."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a squeaky board gives the cat away, and staying still makes Robin a gentle accomplice. Risk: both endings put a sock on the cat, so the choice can feel like it changes little."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: a spyglass makes scale itself the toy, which suits The Under. Risk: the lens view needs a second camera or zoom, and that costs frame time."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: Robin's hidden cat doodle is a warm discovery that is cheap to build. Risk: once players see the doodle, they have little reason to try the choice again."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the folded porch and the tail left outside are cute, readable results. Risk: players may not see why a swat makes the machine fold the rear flap."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: swatting an arrow to reroute the conveyor fits the label logic of The Depot. Risk: both endings deliver the same cushion, so the choice feels flat."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a seesaw toothbrush tickling a giant button is a strange image. Risk: the seesaw is a familiar lever puzzle, and the result is hard to read."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: the tray reads your parcel tag and sorts you like cargo. Risk: slippers versus mittens is an arbitrary result that gives players little reason to choose."
+    }
+  ]
+}

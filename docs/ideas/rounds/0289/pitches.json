@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Packing Consultant",
+    "pitch": "You climb into Robin's open suitcase and loaf on one half. Robin packs around you, leaving a neat cat-shaped gap. Jump onto the other half instead and Robin moves the clothes over, giving your furry silhouette a completely different wardrobe."
+  },
+  {
+    "id": "H2",
+    "title": "Festive Bad Example",
+    "pitch": "You swat a tinsel garland off the sofa arm, and Robin hangs it back. Repeat the swat and Robin starts dangling it for you automatically. Leave it alone instead, and Robin carefully drapes it out of paw's reach."
+  },
+  {
+    "id": "H3",
+    "title": "The Unreliable Page Turner",
+    "pitch": "You tap the corner of Robin's open book, and Robin turns the page for you. Tap again and Robin starts turning pages whenever your paw rises. Curl that paw under your chest instead, and Robin waits expectantly through your entire nap."
+  },
+  {
+    "id": "U1",
+    "title": "Bellows in the Blue",
+    "pitch": "You jump onto one end of a giant floating accordion, squeezing its bellows and puffing a cloud of dust stars toward a nearby cup. Loaf across both ends instead, and the bellows stay open, letting the stars drift back inside."
+  },
+  {
+    "id": "U2",
+    "title": "The Pinwheel That Wasn't",
+    "pitch": "You swat the clasp of a giant open safety pin, sending it slowly spinning around its curled end. Jump onto its long side instead, and your weight closes it with a soft click, leaving you riding a very dignified silver loop."
+  },
+  {
+    "id": "U3",
+    "title": "A Stamp's Upside-Down Journey",
+    "pitch": "You jump onto the sticky back of a giant lost postage stamp and drift past a floating envelope. Step onto the picture side instead, and the stamp sticks to the envelope, leaving you perched on its enormous upside-down king."
+  },
+  {
+    "id": "D1",
+    "title": "Left Is the New Right",
+    "pitch": "You swat a sorting paddle toward a parcel marked LEFT, and it nudges the parcel into the left chute. Keep swatting it right and the machine copies you, sending the next LEFT parcel right. Leave the paddle alone and it sorts properly."
+  },
+  {
+    "id": "D2",
+    "title": "A Lesson in Short Wraps",
+    "pitch": "You grab the end of a tape dispenser's strip and pull it across a parcel marked WRAP. Give it a short tug and the dispenser copies your little strip onto the next parcel. Pull farther instead and it makes a full shiny belt."
+  },
+  {
+    "id": "D3",
+    "title": "The Scale's Generous Estimate",
+    "pitch": "You jump onto a parcel scale beside a box marked WEIGH. Stay there and the display shows a cat-shaped mountain of weight, making the lift crawl upward. Hop off before it reads and the box shoots up alone, looking embarrassingly light."
+  }
+]

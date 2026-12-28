@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Crumb Curator",
+    "pitch": "You follow a crumb trail across the kitchen and swat the last crumb toward Robin’s slipper or under the table. Robin examines the slipper like a crime scene; under the table, you emerge wearing a tiny breadcrumb moustache."
+  },
+  {
+    "id": "H2",
+    "title": "A Cordial Wake-Up",
+    "pitch": "You bat the loose end of an unplugged lamp cord off a low table, or leave it hanging. When it drops, Robin turns to find you sitting beneath an empty tabletop; if you leave it, you can hide behind the dangling loop."
+  },
+  {
+    "id": "H3",
+    "title": "Coaster Consultation",
+    "pitch": "You push an empty cork coaster across the coffee table or hold it still with one paw. Robin sets a mug on the moving coaster and follows it across the table; hold it still and the mug lands beside your possessive paw."
+  },
+  {
+    "id": "U1",
+    "title": "The Piece That Won't Commit",
+    "pitch": "You grab a giant jigsaw piece beside a shelf and either release it immediately or hold on as it drifts upward. Released, it settles into a nearby gap upside down; held, it carries you past the shelf like a stubborn little balcony."
+  },
+  {
+    "id": "U2",
+    "title": "A Top With Destinations",
+    "pitch": "You jump onto a giant wooden top and swat its rim left or right. It spins gently across a patch of floating dust, leaving a corkscrew trail in one direction and a lopsided loop in the other, with you clinging to its stem."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Hairbrush",
+    "pitch": "You jump between the bristles of a giant lost hairbrush, then grab one or let it spring free. Holding it bends a whole row into a tidy arch; releasing it sends the row bobbing while you float away with impressively spiky fur."
+  },
+  {
+    "id": "D1",
+    "title": "Delivery With Reservations",
+    "pitch": "You sit on either side of an automatic loading door’s threshold beneath a label reading IN or OUT. The door slides toward your chosen side and gently carries you with it, delivering you to the same little platform with a different ceremonial entrance."
+  },
+  {
+    "id": "D2",
+    "title": "Shadow Under Inspection",
+    "pitch": "You swat an inspection lamp toward a label reading TALL or SHORT. The warehouse swivels the lamp until your shadow stretches up the wall or shrinks beneath you, then slides an absurdly long or tiny measuring stick alongside it."
+  },
+  {
+    "id": "D3",
+    "title": "Priority Napping",
+    "pitch": "You climb onto a low parcel scale and paw its HIGH or LOW priority label. The scale raises your cushion to the next shelf or lowers it beneath the counter, while a mechanical flag pops up announcing your newly assigned urgency."
+  }
+]

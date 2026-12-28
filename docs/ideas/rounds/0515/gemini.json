@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:42:38.256Z",
+  "digest": "cd98d3643807ff15be114ec94c34b4cf4357788ece3bdf5ac3d48bd5484d4ee1",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Iconic kneading turns cheap procedural sequins into readable paw-print or halo art, though distinguishing quick-settle from circling naturally without finicky input detection is the main risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Flipping one OPEN label's side turns a literal gate into a crisp escape-or-boxed comedy rule, though swatting a hanging tag cleanly onto the gate's far side risks awkward aiming."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A comb's fine and wide teeth fuel cheap spring physics, twangy procedural audio, and a hilarious grin, though launching between narrow teeth risks fussy alignment without generous snapping."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a fur-gathering lint roller delivers tactile snowballing mischief and distinct Robin payoffs, though tuning distance cutoffs and reading her sheet-peel from cat height is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Mailing yourself to a box throne versus returning to sender nails Depot humor cheaply, though hiding the cat inside a chute risks awkward camera transitions and thin on-off depth."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Aiming a wind-up mouse through or past a ribbon loop creates two distinct dreamlike silhouettes, though faking clean wrapping around a spinning key at 60 fps risks tangled procedural visuals."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Mislabeling a scale to earn an absurdly grand loaf spotlight is cheap and readable, though toggling one versus two lamps feels mechanically thin and loosely tied to weight after one laugh."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tilting a hand mirror for an upside-down reflection or giant-eye reveal is charming, though real-time mirrors strain 60 fps and Robin's eye view is hard to read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a floating thimble into a dimple-peeking tumble has dreamy charm, though concave rim-cling physics and interior camera occlusion risk clipping and hiding the payoff at cat height."
+    }
+  ]
+}

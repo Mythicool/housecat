@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:28:16.999Z",
+  "digest": "6a8360e6ede65b6d22cc1158287c4e9723ae19e54a3670377d66ba9bedfcb868",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: one jump gives a paper beard or a solemn reveal, both clear at cat height and cheap to fold. Risk: the two landing zones on a small paper need a forgiving split so the choice feels intended."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the pressed cat silhouette is a funny payoff, and the labels make machine logic readable. Risk: burrowing and then pushing paper is a two-step input that may hide which parcel the paper will reach."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the chain of swaying spoons versus a lone tiny conductor is a charming contrast, and pendulum motion is cheap. Risk: the silent choir payoff can feel flat unless sound and motion give it clear rhythm."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: give the sock or keep it is a natural cat choice, and both puppet results are warm and funny. Risk: Robin's hand puppetry and the dance need careful procedural animation to read as play, not as a grab."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: an oversized collar versus a royal breakfast tray is a strong visual contrast that fits the Depot. Risk: turning the label may need a new action, and the result is passive while the cat stands still."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: the bubble-lifted raft bow is a lovely slow image. Risk: aiming a swat at a far saucer is indirect, so players may not see the upright versus upside-down difference before they act."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: striped rainbow fur is a pretty, distinct dream reward. Risk: the flat and sloped outcomes look too alike, and reflection and fur-tint effects may stress the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Hook: Robin's duster salute rewards patience. Risk: the chain of smudge, wipe, fly move, wait and pounce is long, and the real choice (wait or swat again) is hard to read at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hook: a dangling tag that tickles the ears is a small, cute touch. Risk: a box that loops back is a weak payoff, so neither label gives a result worth a second try."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T23:28:58.902Z",
+  "digest": "a70eda8beef746c0950a6a46bf8574ddb26875fbb82f0be53e255655f8bc0843",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Getting boxed by your own digging shows the label-obeying Depot rule perfectly, and the lonely peanut is funny. Risk: many peanut particles could strain the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A melting cube on a slick floor is believable and cheap, and it makes a clear choice about where Robin goes. Risk: sliding physics must stay predictable, or players will feel the cube chose for them."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A pocket with ears is a lovely reveal, and bridge versus hideout is a real choice. Risk: cloth simulation and two readable apron states could cost more than a cheap prototype allows."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A machine that mistakes the cat for a parcel is a strong Depot joke. Risk: which way the stripes face is hard to read at cat height, so the choice may feel random."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Edge versus center landing on a giant domino is readable and cheap with rigid bodies. Risk: both outcomes are just ways across, so the second try may not feel different enough."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hanging on a door handle is true cat behavior and easy to build. Risk: Robin folding laundry and a glimpse of tail are weak payoffs for holding on."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A band that curls into a springy path is a nice dream transformation. Risk: catching one strand with a paw is a precise input, and a snapping band can read as a hazard."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The wobbling eyebrow blades add charm to a slow ride. Risk: ride or let go is generic platforming with little cause and effect, so it needs a rethink to stand out."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Patient blinking headlights are a sweet image. Risk: a cat choosing a labeled option is abstract, and an empty truck versus closed shutters gives little to discover."
+    }
+  ]
+}

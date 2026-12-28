@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:20:08.237Z",
+  "digest": "6c50309f6e35f2b3c31ea0c5351fc892c8393abc7641c53d4a6ae7233fdeda09",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Being curled into a striped tape spiral just by staying still is a lovely, readable payoff, and the tape is a cheap spline. Risk: the golden runway branch is vague and may feel like a lesser option."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "A slow button moon you can leap through to wear it is distinctive and worth trying twice. Risk: timing the jump through a moving hole could feel like precision play or failure."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Meow for a tissue ghost or swat the label to PLAIN and ride the belt. It is clear label logic with two funny results. Risk: draping cloth over the cat is costly at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A giant eyebrow on your own shadow is a strong dream-logic joke and is cheap to build. Risk: the finished giant picture is hard to read at cat height, so the completion branch is weak."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Loafing next to the squeezer and getting a lemon neighbor is charming and believable for Robin, and it costs little. Risk: the rocking-cup branch has a thin payoff."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Being sorted as an UPRIGHT parcel or laid lengthwise in a bin fits the Depot well and is cheap. Risk: both outcomes are mild placements with little spectacle."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A comically oversized LARGE door is a good gag. Risk: tail position is subtle, may not be an existing cat action, and is hard to read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "A plug boat that the drain pulls back to your paw is a cute, believable loop. Risk: puddle and drain physics strain the budget, and Robin's waiting washcloth feels staged."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "The biscuit-bodyguard ending is cute. Risk: following crumbs is passive, and Robin sweeping just ahead feels like a chore or a telling-off, not mischief."
+    }
+  ]
+}

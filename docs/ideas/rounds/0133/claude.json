@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:31:24.446Z",
+  "digest": "e2c5d5691bfc901ba970c98d5712a550f725b020f412cb7b2c04d9cd4f52b0f5",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a delayed trap whose payoff, a tissue against the nose or a tissue blanket, reads well at cat height. Risk: the wait for Robin can feel long or unclear."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: both choices change Robin's behavior, and Robin sitting on the floor to wait is lovely. Risk: the floor-sitting and waiting animations cost more to build than the other ideas."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: loafing or meowing gets a cheeky printed verdict that fits the label rules. It is cheap and distinctive. Risk: the payoff is text-only, with no physical change in the world."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: the umbrella parked beside you like a roommate is warm and funny. Risk: staying put is a passive choice, so players may not see that a choice exists."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a polite crowd of bubbles bouncing around you is dreamy and silly. Risk: handle-side versus far-side landing is hard to read, and bubble physics may strain 60 fps."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: the scanner reads your shiny trail as a label, which is a clever use of the Depot rule. Risk: the wide and narrow markings feel arbitrary, and dragging a strip is hard to control."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: chalk dust gathers into a moon or a caterpillar along your mark. Risk: drawing a circle or a line by swatting is imprecise, so the outcome feels random."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: a floor robot delivers an odd gift you chose. Risk: a route map is abstract at cat height, so the link from tag to gift is weak."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a second bead gently bumps your bottom. Risk: the dust-puff outcome is flat by comparison, so one side of the choice is not worth trying twice."
+    }
+  ]
+}

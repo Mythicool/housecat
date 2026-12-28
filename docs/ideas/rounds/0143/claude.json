@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:52:23.445Z",
+  "digest": "4ed9b6bb631f0c9e51fb00467c425d063319551a8ae9f34e26e040952d888142",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Both outcomes reward the choice: the napkin lands on Robin's head, or Robin finds a solemn cat face. Risk: cloth simulation cost and reading Robin's reach timing at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "The boing timing gag is tactile and readable, with a clear payoff when Robin kneels. Risk: the early-swat result is weak, and the kneel animation needs a reliable cue."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "The creeping rug edge and the lump Robin steps around are believable, quiet comedy. Risk: pulling a lamp cord can read as a hazard, and the rug deform must be clear."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Landing on the music box lid is a crisp timing choice, and the bowing reflection is memorable. Risk: a reflective lid costs frame time, and the dancer ride may feel passive."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Loaf versus stretch under a literal label-obeying lamp is cheap, on-theme and cute. Risk: low agency, because the cat only picks a pose and the outcome may not invite a second try."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant top's shadow suits the dreamy scale. Risk: low-gravity spin physics is hard to read and tune, and the somersault can feel like losing control."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "The bowing diverter is a charming way to make machines obey labels. Risk: both outcomes are mild, and the swat window may not read until the carton arrives."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Flattened cheeks squeezing through an arch with the marble is a funny image. Risk: physics squeezing is costly, and releasing early gives a flat outcome with little reward."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The HIGH and LOW labels give a readable cause and effect. Risk: the two outcomes are near-identical, and a carton sliding toward the cat can feel threatening."
+    }
+  ]
+}

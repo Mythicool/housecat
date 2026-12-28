@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:56:40.606Z",
+  "digest": "eab5be185751308ff22bfd92efb529f53bf539a091df3e717cbb846ff1cc0feb",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: the TOP label is read literally, so the cat becomes either a lookout or wears a wooden hat. Risk: the camera must frame the tall stack and the hat clearly from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: a riding arc with stamped results, where a perfect star and a crooked row both feel good. Risk: the timing can read as a skill test, so the crooked outcome needs to feel like a reward."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a swat or a nudge gives two believable, gentle reactions from Robin. Risk: the flake and the cross-eyed stare happen at face height, so the camera must make them visible from the floor."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a gentle pull or a hard tug on the thread changes what comes out, and the hat payoff is good. Risk: the stitched smile inside the hollow is small, so it may be hard to see from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a FLUFF label gives the cat a dramatic halo of fur. Risk: the procedural fur could strain the 60 fps budget, and the half-open flap may feel like a lesser result."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the dusty outline neatly tells the player where the slipper was. Risk: Robin using the twin slipper as a puppet is not believable, and the stretch choice has a weak causal link."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the one-paw mini chute is a charming joke about scale. Risk: the feather reading is a thin gag, and the needle is small and hard to read at a glance."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: the tie looped on the spoon is a nice hidden find. Risk: leaving the spoon is a passive choice, and the sock puppet repeats the gag from H1 with no clear cause."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Hook: a mitten that drifts toward you as if asking directions. Risk: the compass logic is abstract, the two pushes look alike, and the payoff is too slight to try twice."
+    }
+  ]
+}

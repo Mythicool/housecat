@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:37:30.412Z",
+  "digest": "bd2ffe46d6b90de8c8bc08c4d7161807790b4aaba3085507ec3ddde2e20acf40",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: a hidden swat or patient stillness each ends in a readable, believable reveal with Robin. Risk: the cat is hidden under the basket, so the camera must still show the cat's choice clearly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: one stamp changes the whole chute, and both rides feel good to try. Risk: changing the spiral into a ramp in real time may cost too much procedural geometry and frame time."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: the turning key and the 'small king' landing are both charming and cheap to build. Risk: the choice depends on jump precision, so a missed ring can feel like failure instead of a choice."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: the label joke is clear and the hand truck is cheap to prototype. Risk: after the choice the cat only rides, so the payoff is passive and may not invite a second try."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: shutter timing with a 'paper crown' payoff is distinctive dream logic. Risk: waiting for a timing window can feel like a skill test, and blades closing over the cat may read as danger."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: an ambush at foot level is easy to read at cat height. Risk: Robin sliding into slippers can look like a trip or harm, and the toe spring is weaker than the main choice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: putting a HOLD label on yourself is a clever label rule. Risk: the outcomes contradict, because the cat walks in place on a stopped belt, so the result is hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: the ribbon halo is a pretty image. Risk: ribbon physics while drifting is expensive at 60 fps, and the difference between pull and release is weak at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a standing brush 'shrub' is a mild visual gag. Risk: the drop angle is a weak choice, Robin barely reacts, and the title says oven mitt but the pitch says pastry brush."
+    }
+  ]
+}

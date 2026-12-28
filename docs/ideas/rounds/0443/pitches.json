@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Lamp's New Shadow",
+    "pitch": "You paw the slack lamp cord, turning the shade just enough to throw your enormous ear shadow across Robin's book. Leave it alone and the page stays bright; nudge it again and Robin reads beneath a pair of monstrous cat ears."
+  },
+  {
+    "id": "H2",
+    "title": "A Lesson in Boing",
+    "pitch": "You swat the spring doorstop and Robin copies its wobble with a finger. Swat twice and Robin keeps tapping after you leave, making the doorstop dance alone; walk past instead and the spring remains still, despite Robin's hopeful finger."
+  },
+  {
+    "id": "H3",
+    "title": "The Napkin Professor",
+    "pitch": "You grab a cloth napkin hanging from Robin's lap and pull until it lands over one slipper. Robin tucks the other slipper under it too. Release the napkin early and only one foot gets a tiny, ridiculous blanket."
+  },
+  {
+    "id": "U1",
+    "title": "Top of the World",
+    "pitch": "You jump onto the broad side of a giant wooden top floating in low gravity. Land near its tip and it slowly pirouettes, carrying you upside down; land near its middle and you drift past riding a stubbornly sideways top."
+  },
+  {
+    "id": "U2",
+    "title": "The Lid's Gentle Rebuttal",
+    "pitch": "You leap onto the open lid of a giant music box, making it drift shut around a floating paper dancer. Leap off early and the dancer peeks out; stay aboard and the lid closes, leaving its tiny painted shoes sticking out."
+  },
+  {
+    "id": "U3",
+    "title": "A Brush With the Ceiling",
+    "pitch": "You grab a giant paintbrush drifting bristles first and tug it toward a low floating shelf. Pull hard and its bristles fan across the underside like a drooping mustache; let go sooner and the brush sails past, perfectly coiffed."
+  },
+  {
+    "id": "D1",
+    "title": "The Lamp Learns to Linger",
+    "pitch": "You swat an inspection lamp toward a parcel labeled INSPECT, and it follows the box down the belt, lighting its back end. Swat toward the label instead and the lamp stays there, proudly illuminating the word long after the parcel departs."
+  },
+  {
+    "id": "D2",
+    "title": "The Dock's Big Stretch",
+    "pitch": "You jump onto a dock leveler beside a parcel labeled BRIDGE. Land on the raised end and it lowers into place, leaving the parcel perched like a toll collector; land on the flat end and it stays tilted, giving the parcel a splendid ramp."
+  },
+  {
+    "id": "D3",
+    "title": "The Wrapper's Bad Habit",
+    "pitch": "You hide behind a stretch-wrap machine as a parcel labeled WRAP passes. Meow from one side and the machine adds an extra loop there, giving the box a lopsided sash. Stay quiet and it wraps a neat belt instead."
+  }
+]

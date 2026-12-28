@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:55:58.972Z",
+  "digest": "46e54a861c13e011f517d0e85b955943bfc986eb77efa320651d56a4c80e62a5",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turn a cat-scale cardboard tube into either a steep slide or a gentle gripper delivery via literal label logic, though inside-tube framing and gripper handoff must avoid stealing control."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tactile light-vs-hard coat swats deliver crisp cat-height mischief from boot puffs to a guilty snow silhouette, risking accidental full dumps if tap and swat inputs are too close."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Cheap, immediately readable magnetic puppetry turns a giant watch hand into an eager or shy pet at cat height, though the toy risks plateauing unless the sweeping hand moves other props."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Swat-flipping a giant bouncing stamp trades an ink blot for a deep cushion dimple with cheap procedural tech, but riding atop it hides the imprint at cat height until rebound."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pulling a tissue ribbon into an accidental scarf Robin discovers is classic cat-height comedy, but clean procedural scarf draping is fiddly and letting go early feels underwhelming."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Meowing from either end of a giant kazoo offers a funny balloon-vs-pucker audio-visual gag, yet crawling inside an opaque tube risks hiding the membrane payoff from a cat-height camera."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Labeling an air curtain to sculpt your fur into a crest or flat helmet is a charming sight gag, but readable procedural fur reshaping is costly and the side-choice logic feels arbitrary."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Flipping top or bottom pallets via FACE UP labels to form eyes or a moustache fits Depot logic, yet tall stack pareidolia reads poorly at cat height and bottom-pallet rotation is clunky."
+    },
+    {
+      "id": "H1",
+      "score": 4,
+      "reason": "Loafing or shifting in a sun patch feels cozy and cat-like, but both passive choices leave near-identical rug marks that barely read at grazing cat-height camera angles."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:03:57.313Z",
+  "digest": "0666247958e6bb0778ef118daffd44b65b3912782f4d2fd78b857bba148f0ca4",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Warm, believable choice between cosy kindness and a hopping-Robin prank, cheap to build; risk: the kind option may feel like the obvious right answer, so players skip the prank."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Digging uses an existing action, and the captain tipping into your paws is a lovely payoff; risk: drifting sand particles may strain the 60 fps budget, and bow versus stern must read clearly."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A light patch on a sock and the cat seeing its own ears are charming, readable results; risk: a live reflection costs render time, and players may not spot the propped result."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "This shows best that machines obey labels, with a clear up-or-down result at cat height; risk: it plays like a dry switch puzzle unless the parcel and the peering pose add charm."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A drooping giant label over the cat's eyes is funny and cheap; risk: the label is only a costume and drives no machine, so it fits The Depot rule weakly."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A lumpy moving sock foot is a strong dream image and cheap as a silhouette; risk: turning the sock inside out needs costly cloth deformation that is hard to make procedurally."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin's pause and laugh give good human reactions; risk: a nosed spoon lifting a tea towel is not believable, and towel cloth adds cost."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant wind-up mouse is a fine lost thing to play with; risk: clockwise versus counter-clockwise is hard to read at cat height, and the tail wrap may feel like a trap."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A foam corner hat with a peeking cat is cute; risk: both choices give nearly the same result on different sides, so the choice has little meaning."
+    }
+  ]
+}

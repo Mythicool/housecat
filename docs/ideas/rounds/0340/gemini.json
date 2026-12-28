@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:51:18.369Z",
+  "digest": "882eaed067e25b66f86886de0b50fc8954c8d079d9222bfd869753b6c519bcb8",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swapping an AIRMAIL label between pillow and cat turns one rule into two hilarious, cheap physical gags, though smooth label transfer and readable procedural windblown fur are the main risks."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Red-light/green-light under a bay scanner gives crisp, cheap floor-level tension with two funny no-fail payoffs, risking unclear HOLD STILL cues without readable text or a flat parked-cat beat."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Wearing a sofa cushion as a lopsided shell versus Robin's peekaboo reveal delivers unforgettable household slapstick, risking camera clipping under the cushion and a slightly passive wait branch."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tipping a giant floating saucer to free a cloud puff or flip it into a tiny following waiter is charming and readable at cat height, risking fussy controls separating gentle lifts from full flips."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Baiting a warehouse hoist with a suction cup on a KEEP UPRIGHT box makes punchy, cheap Depot slapstick, risking an unreadable 'confused label' joke at cat height and an undo-like second choice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Swatting opposite ends of giant floating dominoes to form a surprised face or crooked grin is a clever visual gag, risking broken cat-height framing and over-scripted physics to align the spots."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Parting floating hourglass sand for a hidden face or curling up for a drifting sandy beard fits the dream world nicely, risking unreadable tiny engravings and messy procedural sand at 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Tugging a dangling sock to reveal Robin's swinging measuring spoon feels authentically cat-like and cheap to build, risking a passive leave-it branch and poor cat-height readability behind the sock."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Batting a mint-filled ice cube across the counter is tactile cat fun, but waiting for it to melt in the tray is far too passive and a tiny leaf inside translucent ice reads poorly in procedural art."
+    }
+  ]
+}

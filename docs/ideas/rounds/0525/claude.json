@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:00:03.910Z",
+  "digest": "8857c47544e4df2d91b3ea3acacb81af33d2a041f866892c129fdf091ac3ca01",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Two contrasting arrivals from one input, slow corkscrew versus a formal cushion landing, invite a second try. Risk: the spiral path and camera framing must stay readable at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Robin turning the cat into a shirt-roofed or sleeve-eared bundle is warm, funny mischief. Risk: draping and folding procedural cloth around the cat is costly to animate cleanly at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "KEEP LEVEL shows the label rule clearly, and the shift supervisor perch rewards standing up. Risk: the careful tipping must look deliberate, not like the cat might fall off."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A giant iris closing under the paws is a striking dream image that is cheap to draw procedurally. Risk: the hop-off-early timing window may be unclear without a visible cue."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Crouch versus stretch maps cleanly onto FIT TO SIZE, and the prototype is cheap. Risk: the oversized collar payoff is weak and hard to read at floor height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Floor-level slippers suit cat height, and Robin's toe nudge is believable mischief. Risk: both outcomes are small, so players may miss that their choice changed anything."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Drifting on a ribbon to a cushion or a shelf feels dreamy and gives a real route choice. Risk: ribbon physics and the jump timing could feel floaty and imprecise."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A marble orbiting the cat like a slow moon is a lovely, cheap image. Risk: the hard-push outcome, an empty bowl, gives little payoff and blurs the meaning of the choice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Flipping pages to a snowy garden is a quiet joke. Risk: the calendar sits above cat height, and Robin's brief stare is too subtle to read as a consequence."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:57:30.740Z",
+  "digest": "eab5be185751308ff22bfd92efb529f53bf539a091df3e717cbb846ff1cc0feb",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Full-body versus single-paw weighing delivers hilarious deadpan Depot literalism at cat height on a tiny budget, though distinguishing a deliberate paw tap from an accidental edge-step needs forgiving hitboxes."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Riding a giant bouncing stamp lets players trade one neat star for a tumbling crooked-star cascade with cheap decals, but early bailouts must clearly read as comic mischief rather than a failed jump."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting either end of a giant compass needle turns the cat into magnetic north for a drifting mitten with great dream logic, though signposting which end triggers which outcome without clutter is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing to perch on top or hide under a pallet stack creates instant lookout-versus-wooden-hat comedy with cheap geometry, but pallets can occlude a cat-height camera and blur the TOP-label logic."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Jumping or creeping through a FLUFF air curtain changes the cat's silhouette and flap access with existing moves, but procedural fur puffing risks looking cheap and the half-open flap feels less rewarding."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pulling a giant spool's thread to uncover a stitched smile or wear it as a hat is endearing, but tuning gentle-versus-hard pull controls and showing a tiny detail inside a floating spool strain readability."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting or gently nosing a snowy coat is crisp, believable cat mischief, but a single snowflake on Robin's nose and a cross-eyed reaction are practically unreadable from cat height with procedural art."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Loafing or stretching in a floor-level sun patch fits cat height well, but why loafing reveals dust or hiding it triggers a slipper puppet feels arbitrary and demands costly Robin animations."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hooking a radiator spoon for a dusty hair tie is floor-friendly, but making the second option passive waiting with an arbitrary sock-puppet payoff weakens replayability and inflates human-animation cost."
+    }
+  ]
+}

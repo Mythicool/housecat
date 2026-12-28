@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:24:16.430Z",
+  "digest": "26647b4e33401659f567d61423441d0f1204f6100a66664f9e2ce4bb09027bb8",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A tap-and-copy duet with Robin is cheap, funny and worth trying twice; the risk is that the one-tap ending, Robin answering a silent jar, may look like nothing happened."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Teaching a reader your beep, which it then repeats for every crate, fits The Depot well and is cheap to build; the risk is that the repeated beeps become irritating."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Sleeve or pocket gives two believable results you can see from the floor; the risk is that indoor snow needs a clear reason and a fast melt so it does not look like a mess to clean."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Being shown off like a tiny shop window is a good surprise; the risk is that a hidden cat has no clear way to pick STACK or DISPLAY."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin moving your blanket with the sun is warm and gentle; the risk is that loafing is a passive choice and the crooked blanket is too small a result to want to repeat."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a bouncing stamp is fun and suits a giant dream; the risk is that the print sits flat on the sheet, so it is hard to read from cat height and the jump timing may feel fussy."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A needle that points at your tail is charming; the risk is that floating movement and a flat compass face make the result hard to read and hard to control."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A meow that sets off an air gust is a cute label gag; the risk is that a fur ridge and a flipped tag are small results, and the fur effect costs a lot to render."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Pushing a large fan has some physical appeal; the risk is that dust trails are not exciting and the swap rule is hard to understand."
+    }
+  ]
+}

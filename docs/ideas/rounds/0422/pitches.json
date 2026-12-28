@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Wardrobe Wings",
+    "pitch": "You hook a paw into the sliding wardrobe door and pull it left or right. One way reveals Robin's hanging trousers, which sway like dancing legs; the other exposes a shoe rack, where a startled slipper tumbles into the room."
+  },
+  {
+    "id": "H2",
+    "title": "The Sunlit Decoy",
+    "pitch": "You loaf in a sun patch on the rug, or stretch across its edge. Loafing leaves room for Robin's feet, which carefully step beside you; stretching makes Robin take an exaggerated sideways route around your magnificent sunbathing perimeter."
+  },
+  {
+    "id": "H3",
+    "title": "The Coaster Passenger",
+    "pitch": "You swat a cork coaster across the coffee table toward Robin or away from them. Robin slides it back with a biscuit perched aboard; send it toward the edge instead, and it drops neatly onto the rug like a tiny flying saucer."
+  },
+  {
+    "id": "U1",
+    "title": "The Train's Two Tunnels",
+    "pitch": "You jump onto a giant toy train and shift your weight forward or backward as it floats toward two tunnels. Lean forward and its chimney emerges wearing a lampshade; lean back and its caboose collects a towering stack of teacups."
+  },
+  {
+    "id": "U2",
+    "title": "Bounce of Authority",
+    "pitch": "You swat a giant rubber stamp as it bounces slowly through the air, sending it face-first or handle-first into a floating sheet. Face-first leaves an enormous red star; handle-first punches through, and the sheet drifts away wearing the stamp like a hat."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant Key's Turning",
+    "pitch": "You grab either end of an enormous floating key and kick off a nearby wall. Hold the teeth and the round bow slowly circles you like a halo; hold the bow and the teeth sweep through a cloud of loose feathers."
+  },
+  {
+    "id": "D1",
+    "title": "Curtain Call for One",
+    "pitch": "You push through a plastic strip curtain headfirst or back through it tail first. A label reader marks the moving strips as an arriving parcel in one direction and a return in the other, sending a tiny trolley scurrying to opposite sides."
+  },
+  {
+    "id": "D2",
+    "title": "Priority Breeze",
+    "pitch": "You carry an EXPRESS label into the air curtain and either hold on or let go. Held tight, it flags you for the fast conveyor, where your fur streams backward; released, it flaps onto an empty box that zooms away instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Turntable",
+    "pitch": "You jump onto a small sorting turntable and swat its label toward HOME or DEPOT before the reader scans it. HOME sends you past a painted front door; DEPOT spins you toward a row of waiting boxes, each wearing identical cat ears."
+  }
+]

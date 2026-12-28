@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:19:57.648Z",
+  "digest": "95e4d1ecd714679fdbcc883ae81877922d384021cd7689a27181c1e013776442",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A spoon seesaw with two funny helmet outcomes that read clearly at cat height. Risk: the balance physics must land the colander the same way every time, or the joke falls apart."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Wearing the label so the machine obeys it is the purest Depot idea, and being carried gently is a delight. Risk: the box outcome is dull, and the gripper carrying a cat needs careful animation."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The cat watches in plain sight while Robin searches, a funny and true-to-life moment. Risk: Robin's search needs costly animation, and the player only watches after a single jump."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Seeing your own giant eye in the lens is a memorable dream reveal. Risk: the lens view costs extra render time at 60 fps, and drifting backward to pull may feel imprecise."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Turning a label arrow to steer your own ride fits the Depot and is cheap to build. Risk: the ride is passive, and the mirror and the camera flash are too similar to make a second try worth it."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Being stamped LIGHT and having a fan lift your fur is a good label joke. Risk: the PARTIAL LOAD curtain is confusing, and simulating the fur may break the frame budget."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Digging out a giant boat has a nice slow scale. Risk: bow-first and stern-first look almost the same, and the large sand cloud is costly to draw."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A flipping ice tray could look fun. Risk: gentle and hard pulls are hard to tell apart with existing actions, and sixteen hats has no clear owner or payoff."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Giving the notebook staple ears is a faint visual gag. Risk: both outcomes are small and quiet, so the choice barely matters and the player has little reason to try it twice."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Wardrobe Watch",
+    "pitch": "You hide behind a sliding wardrobe door and wait for Robin's feet. Swat it shut as she passes and your tail remains sticking out; wait longer and she slides it open to reveal you sitting expectantly beside her shoes."
+  },
+  {
+    "id": "H2",
+    "title": "A Place on the Rug",
+    "pitch": "You loaf in a sun patch on the rug while Robin folds laundry. Stay put and she folds around you, building a little wall of shirts; move to the other end and she claims your warm spot for the towels."
+  },
+  {
+    "id": "H3",
+    "title": "The Bag Announces You",
+    "pitch": "You hide inside an empty paper grocery bag while Robin puts groceries away. Leap out when she approaches and the bag comes with you like a crumpled cape; stay still and she peers inside to find your eyes looking back."
+  },
+  {
+    "id": "U1",
+    "title": "The Last Carriage",
+    "pitch": "You jump onto a giant toy train as it slowly circles a floating rug. Ride the engine and your weight tips its nose upward; leap onto the last carriage instead and the train rears up like an eager wooden dog."
+  },
+  {
+    "id": "U2",
+    "title": "Spring-Loaded Punctuation",
+    "pitch": "You crouch beneath a giant rubber stamp as it bounces slowly through the air. Swat it on the way down and it stamps a huge dot on a floating pillow; let it land and the pillow stamps the dot on you."
+  },
+  {
+    "id": "U3",
+    "title": "The Pawn's Promotion",
+    "pitch": "You jump onto a giant chess pawn drifting beside its board. Perch on its round head and it slowly turns upside down, carrying you beneath it; cling to its broad base and it settles upright with you posing like its crown."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile Fringe",
+    "pitch": "You push through a plastic strip curtain beneath a scanner marked FRAGILE. Pause halfway and the scanner applies the label to your exposed tail, making a conveyor crawl; dash through and it labels the swinging curtain, leaving the conveyor at full speed."
+  },
+  {
+    "id": "D2",
+    "title": "This Side Up",
+    "pitch": "You sit beneath an air curtain while a label reader watches the belt. Swat a THIS SIDE UP label onto your back and the blower lifts your fur into a tall ridge; leave it on the belt and an empty carton gets the same treatment."
+  },
+  {
+    "id": "D3",
+    "title": "The Circular Shipment",
+    "pitch": "You jump onto a small turntable beside a label applicator. Grab a ROTATE label before it lands and stick it to the turntable: you spin in a stately circle. Leave the label alone and an empty box takes the ride."
+  }
+]

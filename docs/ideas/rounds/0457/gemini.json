@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:50:59.575Z",
+  "digest": "0a94623ed475648e5d328180f518dcdb4a3cbbf965e6ce8612c167b9109de639",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "One springy Under prop creates two tactile choices—flattening a bridge or curling a button past your nose—cheaply via splines, though keeping ribbon deformation and cat footing crisp is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Using a crumb to steer Robin into eye-level peekaboo or broom-sweeping nails cat-height household mischief, though tiny crumbs can be finicky to nudge and Robin's reactions risk feeling like canned cutscenes."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Literal-minded OPEN and CLOSED door responses deliver peak Depot comedy—carts or a polite lowered blind—in a cheap prototype, though floor labels need bold icons at cat height and follow-up beyond a one-joke switch."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting the FRAGILE box before hitting the pedal hilariously swaps a folded ramp for a tiny hat, though animating procedural paper folds cheaply and keeping label logic intact without the box is tricky."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Using a giant jigsaw piece as a surreal bridge or flipped cardboard slide offers clever spatial contrast, though basic cat actions may not cleanly separate pushing from flipping and top art fades at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Dragging the plug for wet paw prints or a rattling runaway-train chain has great tactile charm, though curved-tub chain physics risks 60 fps jitter and wet paws beside an empty tub break logic."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tilting a giant button to hop its holes or centering it for bead-eyes is charming, though hole-hopping collisions and flat-surface eye gags read poorly at cat height and the center option feels passive."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing on a tilting tray to launch a parcel or puzzle a loading arm is cheap and cute, though no machine actually obeys the UP label, leaving it a generic seesaw that misses The Depot's core premise."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Batting a laundry peg upright into a slipper is cheap to build, though omitting Robin and pairing a tiny static sight gag with a passive cheek-rub leaves too little mischief or contrast to try twice."
+    }
+  ]
+}

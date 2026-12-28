@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:47:54.965Z",
+  "digest": "f9d2a4c6c27c23e74d936470e234e9576a4a06d441bf2cf8230fbcf908b09b76",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: one swat rewrites the label, and the cat watches the machine change its rule, which is the Depot idea in one move. Risk: a paddle pressing down near a loafing cat can read as a threat."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: a slow upside-down ride or a spin that shows a huge shadow chasing its tail. It is cheap to build as one rotating object. Risk: an upside-down cat and camera can confuse orientation."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a believable door tug, Robin's reaction, and a funny second tug that leaves only ears showing. Risk: the robe needs cloth motion that stays readable and fits the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a peanut beard or a squeaky avalanche chasing the cat, both loud and very readable. Risk: the EMPTY CONTENTS logic is muddled, and many peanut particles can break the frame budget."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: the accordion's breath gives strong procedural sound, and a slow lift makes a shy-performer moment. Risk: puffed cheeks are hard to see at cat height, and bellows motion takes tuning."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: giant magnified waving paws are a lovely dream image. Risk: a refraction effect is costly at 60 fps, and the curl-up branch is passive and quiet."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: loafing in a suitcase is real cat behavior with a tender reward from Robin. Risk: the two spots feel too alike, and a pillow that unfolds by itself breaks believability."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a machine kindly giftwraps the cat. Risk: both branches end in a wrapped cat, so the choice is weak, and a band around the middle can read as restraint."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a tiny gray quiff on the brush is a sweet payoff. Risk: the result is small, delayed and hard to see at cat height, and the leave-it branch gives almost nothing."
+    }
+  ]
+}

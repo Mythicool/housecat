@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:35:36.794Z",
+  "digest": "f668c9f5935122e53651908fceb2ade5ae7ab9d8c2fbf968293a2184dc3e38e9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Sitting on the evidence while Robin searches is instant cat comedy at floor height. The main risk is Robin's search: it must look believable without costly AI."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A lamp that solemnly inspects your whiskers is a pure label-obeys-machine joke and cheap to build. The risk is that the blank-side branch feels like nothing happened."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Rising as a napkin tent is a cozy surprise worth repeating. The risk is the cloth lift: it needs cheap fake cloth physics that still read clearly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A bristle launch gives tactile timing play and a strong reason to try again. The risk is tuning the release window and keeping the bristle mesh within the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Wearing a paper sash from a label-driven machine is funny and suits the Depot. The risk is that wrapping a cat can read as trapping, so the band must stay loose and easy to escape."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The staring painted eye is a striking dream image. The risk is a weak payoff: flipping a piece is a reveal, but it gives the player little reason to play again."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A striped top spinning overhead is distinctive Under spectacle. The risk is that slow rotation around the camera can cause motion sickness and blur cause and effect."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A bobbing switch shadow is a cute target to chase. The risk is that tugging lamp cords reads as an electrical hazard, and ignoring the cord barely changes anything."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A door framing your loaf in the empty night has quiet charm. The risk is low agency: standing still or stepping off gives the player almost no playful choice."
+    }
+  ]
+}

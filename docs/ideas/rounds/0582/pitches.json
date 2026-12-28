@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Garland's Other End",
+    "pitch": "You paw a tinsel garland from beneath the sofa, choosing the left or right end. Pull left and Robin's forgotten party hat emerges; pull right and the garland drapes across your back, making Robin bow to their unexpectedly festive cat."
+  },
+  {
+    "id": "H2",
+    "title": "Evidence on a Roll",
+    "pitch": "You swat a lint roller across the rug, choosing whether to send it under the chair or toward Robin. Underneath, it gathers a secret stripe of shed fur; toward Robin, it collects a stray paper crown and wears it sideways."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion's Confession",
+    "pitch": "You knead one end of a sofa cushion or flop onto the other. Kneading squeezes a forgotten mitten into view beside Robin; flopping pops its thumb upright behind your head, where Robin mistakes it for a very small wave."
+  },
+  {
+    "id": "U1",
+    "title": "Pinwheel Departure",
+    "pitch": "You jump onto either curve of an open giant safety pin floating beside a pillow. One landing makes it spin gently around you; the other sends the pin drifting through the pillowcase, leaving you peeking from its enormous buttonhole."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Small Eclipse",
+    "pitch": "You push off a giant thimble's rim or duck inside as it floats past a lamp. Push off and its dotted shadow crawls over you; hide inside and the thimble covers the lamp, projecting your pointy-eared silhouette across a nearby bedsheet."
+  },
+  {
+    "id": "U3",
+    "title": "The Comb's Slow Waltz",
+    "pitch": "You grab a tooth of a giant floating comb or leap onto its smooth spine. Grabbing makes the comb pivot around your paw like an absurd dance partner; landing on top sends it gliding sideways through a cloud of feathers."
+  },
+  {
+    "id": "D1",
+    "title": "Complimentary Whisker Care",
+    "pitch": "You swat either of two loose labels onto a tape dispenser: BRUSH or GIFT WRAP. The dispenser reads BRUSH and rolls a soft brush along your back; choose GIFT WRAP and it dispenses a paper sleeve that slides over your head."
+  },
+  {
+    "id": "D2",
+    "title": "Authorized Tail",
+    "pitch": "You nudge a swing gate's label to IN or OUT, then walk toward it. The gate reads IN and ushers you through with a little flourish; OUT makes it swing around behind you, politely escorting your tail back where you started."
+  },
+  {
+    "id": "D3",
+    "title": "The Bellhop's Dilemma",
+    "pitch": "You jump onto a parcel bell labeled ARRIVAL or swat the nearby label to RETURN before ringing it. ARRIVAL sends a robot porter to present you with an empty tray; RETURN makes it carry the tray away with your paw still resting on it."
+  }
+]

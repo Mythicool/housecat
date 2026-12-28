@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:02:30.258Z",
+  "digest": "c75ee14b85fa8d4bf9713fb11d5282eecaaea126b41cb8b567ea9498f2c63c62",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The hook is a clear two-way choice: a tissue over your own head or a mustache on Robin. Both are funny and believable. The risk is cheap but convincing tissue cloth and timing Robin's reaction."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The hook is a machine that classifies the cat by how it passes, and an absurd tall-parcel sketch rewards repeat tries. The risk is a display that is hard to read from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The hook is a homely physics toy with a self-focused result and a Robin result. The ritual of Robin offering the spoon back invites another go. The risk is an unclear 'inspection' moment and a fiddly spin."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "The hook is a dreamy chalk portrait whose particles become cheap costume pieces. The risk is that the whisker and tail results feel too alike, and that a flat floor drawing reads poorly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The hook is a slow ride on the minute hand, which fits the lost-giant-object mood well. The risk is that the hour-hand result is nearly static and reads as a dud, not a joke."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The hook is a playful paper wrap or a streamer that follows your tail. The risk is weak use of the label rule and a ribbon simulation that costs frame time on a long belt."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The hook is Robin's applause for a clean dismount. The risk is that the umbrella path reads as a failed landing, and both paths end on the same mat, so the choice feels thin."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "The hook is an emotional contrast: beads gather like an audience or drift away to leave you alone. The risk is an abstract cause and effect, and the lonely result may feel sad, not delightful."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The hook is the joke of a face photo against a tail screen. The risk is high: you swat a map away from your body and then ride past passively, so the consequence is indirect and hard to read."
+    }
+  ]
+}

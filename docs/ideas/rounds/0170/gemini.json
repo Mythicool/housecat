@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:48:31.468Z",
+  "digest": "2f543d4940cc2bbd7b28ec3793ddd21aae06e73d13dd36d19f8f76f59d69a97f",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Trailing a winding tissue path for Robin to follow—or dropping it early onto your rump—is peak floor-level mischief, though snag-free ribbon physics and Robin's pathing are the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Tipping a floating spoon to spill sparkling sugar cubes or curling up so they gather like square kittens is pure wordless Under magic, though twitchy pivot balance could cause accidental spills."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Riding a turntable and swatting FRAGILE for a billowing cape or KEEP DRY for a personal canopy nails Depot label comedy, though faking translucent wrap without clipping or spin nausea is risky at 60 fps."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting chalk into a raised doorway curb to make a giant pencil hop—or leaving a gap so it sails past—delivers crisp dream logic, though aiming loose chalk accurately by paw swat may feel finicky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Tugging parcel-lift tags to choose between eye-level ribbons and unspooling floor twine is cozy and readable at cat height, though prototyping the lift plus two separate physics toys stretches scope."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Commanding a sorting arm to deliver a comfy cushion or a wobbling hat stack onto your ears is charming Depot slapstick, though pressing flat map labels feels menu-like and splits cat-height sightlines."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Popping ears over a paper bag rim for Robin or letting it fold around you nails classic cat mischief and crinkle audio, though the passive wait branch is weak and opaque bag walls risk blocking the view."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Casting a giant sundial shadow to stripe a floating cushion is evocative Under imagery, but leaving the pointer flat offers no real payoff and the distant shadow effect is hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Combing rug fringe into a neat arrow toward Robin or a startled moustache is cheap and clear at paw height, but without a strong Robin reaction it feels like a brief ambient gag rather than a replayable mechanic."
+    }
+  ]
+}

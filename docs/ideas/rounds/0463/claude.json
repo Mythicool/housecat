@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:01:05.042Z",
+  "digest": "a6c74b65bd072aa05ee2edd082967f49a4a8268b6d100683fa3abb0ec4638ec9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: an iconic cat crime with a clear choice between an endless tissue ghost and Robin tidying up. Risk: tissue cloth motion and Robin's reach animation could cost more than the rest of the prototype."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a label you can read decides the route, and the bowing arch adds a joke. Risk: the payoff is a ride you watch, so you see the result at a distance more than you feel it at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: floating inside a giant lost whisk that gathers or spreads like a bouquet is a fresh dream image. Risk: the wire cage may block the camera and blur the shape of the cat."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the reveal of your face or your tail is funny and fits the label rule. Risk: a live mirror reflection needs an extra render pass, which strains the 60 fps budget, and the joke fades after one viewing."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: shy beads that crowd you or leave you alone give a lost abacus some personality. Risk: the link between left and right and the bead behavior feels arbitrary, so the player cannot predict it."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: kneading that turns a washcloth into a blanket is cozy and cheap to build. Risk: both results are mild and pleasant, so the choice has little tension and the player may not try it twice."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: a very long receipt that settles around your loaf is a good image. Risk: the strip has only a weak link to the Depot rule that machines obey labels, and strip physics could get expensive."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: Robin's fingertip greeting is a warm cat-height moment. Risk: an umbrella that turns to ask for a greeting breaks the believable household tone that H depends on."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: a startled chalk fish is a cute joke. Risk: a dust cloud that drifts forward or backward is hard to read and gives only a weak payoff for the choice."
+    }
+  ]
+}

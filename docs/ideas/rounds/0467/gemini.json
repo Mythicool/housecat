@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:09:39.947Z",
+  "digest": "012fad5215b42bd336c8a215e2ba1fadc08dac0de518b6cdc3a8da53ca1c680f",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Turns a giant whisk into a spring-loaded air catapult driven by your jump-off, though aiming wire bends with simple cat movement risks feeling finicky unless both boats offer distinct payoffs."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Nails Depot's literal-machine comedy by letting you stamp yourself or an empty cushion onto a conveyor, though the joke peaks after two tries unless the ride leads somewhere playful."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Rewards label tinkering with a thrilling spatial shift between floor gliding and warm ceiling lamps, but obeying a covered arrow is counterintuitive and targeting adjacent arrows at cat height risks mis-slaps."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pairs two natural cat actions into an instant physics wave or a hilarious sock hat on a cheap pendulum rig, but omits Robin and risks feeling like an isolated toy with clippy procedural cloth."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Offers charming cat-height setup and Robin payoff as kneading shapes wet footprints or a fluffy moat, but procedural plush deformation can look flat and the aftermath stays mostly passive."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Creates dreamy tether physics and crisp wet-versus-dusty audio contrast as a giant teabag drifts behind your jump, but cat-height framing struggles to show both cat and bag and landings feel too similar."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Delivers endearing Robin warmth with an absentminded place mat or polite tail tuck, yet plays more like two one-off vignettes and demands tricky procedural human hand animation at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Uses meow acoustics for a fun cardboard-tube echo gag, but making silence half the choice feels passive and voice-based sorting muddies Depot's visual-label logic while overlapping D1."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Paints surreal lost-thing imagery with a sand ribbon or sandy hat, but upright-balancing cause-and-effect is murky and both saucer balance physics and convincing sand particles strain a cheap 60 fps build."
+    }
+  ]
+}

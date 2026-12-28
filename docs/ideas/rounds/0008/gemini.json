@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T12:56:56.537Z",
+  "digest": "4a9966eceebe153f16b833a36894f36631f78ea662ea54eb434bd2c50856994c",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Turning label obedience into either an endlessly orbiting parcel toy or a dizzy cat-coaster gives two cheap, readable payoffs, though camera motion during the spiral ride risks nausea or disorientation."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Choosing between a glorious puffed lion-mane and blasting Robin's sticky note onto the fan grille is cheap, readable household comedy, though rear camera framing could hide the cat's face unless guided."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Staying still for a cozy stapler-yawn nap or bailing early for a lazy staple shower makes a cheap, iconic Under silhouette, though any snap or projectile speed could accidentally read as physical harm."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Halting an obedient loader by loafing on WAIT before hitching a tray ride up the ramp reads crisply at floor level, though the polite pause risks feeling passive and tray boarding needs forgiving timing."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Holding on to drift inside a giant bow or releasing to tie the spool shut offers dreamy two-way comedy, though procedural ribbon wrapping and knot-tying risk bloating prototype cost and hurting 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Being airlifted gently into a basket via a pop-up belly loop is an adorable Depot punchline, though it overlaps D1's parcel-vs-self twist while risking awkward overhead crane framing and loop clipping."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Leaping through giant spectacle lenses to appear huge or tiny to a floating rubber duck is a charming Under premise, though identical duck reactions and tricky cat-height lens optics blunt the payoff."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Stealing one slipper to trigger Robin's floor-level hopping commute is charming at cat height, though leaving both alone gives no rival payoff and procedural one-legged hopping is costly to animate."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Tipping an open drying umbrella shut into a lumpy cat bundle is a cute single gag, though staying outside is a non-event and folding cloth over the cat hides the player behind fussy bulge rigging."
+    }
+  ]
+}

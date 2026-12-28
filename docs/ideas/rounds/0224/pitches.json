@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Board Has a Voice",
+    "pitch": "You step on the squeaky floorboard beside Robin's desk. Robin peeks under the chair and waves; keep stepping and a hand appears for each squeak. Jump over the board instead, and Robin stays focused while your silent entrance earns a startled double take."
+  },
+  {
+    "id": "H2",
+    "title": "Drain Detective",
+    "pitch": "You bat the bathtub plug across the dry tub. Send it toward the drain and Robin reaches in to rescue the supposed runaway; bat it toward the sloping wall instead and it slides back to your paws, neatly undoing the rescue."
+  },
+  {
+    "id": "H3",
+    "title": "The Peg's Big Reveal",
+    "pitch": "You grab a wooden clothespin from the edge of Robin's laundry basket. Drop it beside the basket and Robin clips it to a sock; drop it inside instead and Robin lifts a sock with the peg clinging to its toe."
+  },
+  {
+    "id": "U1",
+    "title": "A Very Long Look",
+    "pitch": "You jump onto a giant lost spyglass drifting in low gravity. Land on its narrow end and it telescopes outward, revealing your enormous eye in the far lens; land on the wide end and it collapses, squashing your reflection into a dot."
+  },
+  {
+    "id": "U2",
+    "title": "The Uncoiling Moon",
+    "pitch": "You swat the loose end of a giant coiled measuring tape floating beside you. Push it outward and the coil opens into a glowing spiral you can drift through; push it inward and it tightens around an oversized pencil like a ridiculous striped cuff."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Comb's Parting",
+    "pitch": "You leap between the teeth of a giant lost comb suspended in low gravity. Push off toward its handle and the comb slowly rolls, presenting a tidy row of teeth; push toward the tips and it flips, giving the nearby floating hairball a spectacular fringe."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow of Employment",
+    "pitch": "You swat a parcel's hinged direction arrow beside a conveyor. Point it toward the packing machine and the belt delivers you a tiny cardboard hat; point it toward dispatch and the belt carries the hat away while a chute politely waves goodbye."
+  },
+  {
+    "id": "D2",
+    "title": "Tray for One",
+    "pitch": "You jump onto either end of a tilting tray beneath a label reader. Weigh down the end marked OPEN and the machine spreads a box flat like a welcome mat; choose CLOSED and it folds the empty box into a neat little roof beside you."
+  },
+  {
+    "id": "D3",
+    "title": "Express Napping",
+    "pitch": "You loaf on one of two labeled floor cushions beside the parcel lift. Settle on RUSH and the lift whisks your cushion one shelf up, where a flag pops out; choose HOLD and the lift stays put while a tiny waiting sign rises beside you."
+  }
+]

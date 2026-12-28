@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:00:22.658Z",
+  "digest": "d4803a63b96be1cd819c1715081cd04fb75290b1c3d28f6b34eec5c583ad87b9",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Batting a label off turns a passive ride into a mystery that ends with a lamp examining your ears. Risk: the conveyor ride is passive, so the trip must be short and lively."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "One swat changes how Robin walks, and the ambush on the heap is a pure cat payoff. Risk: Robin's careful step and plain walk-through must be clearly different at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "IN and OUT labels drive the machines, and the mechanical bow is charming. Risk: players must read the text at cat height, and being sent back may feel like a failure."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The floor surface decides the result, so the fur stripe is easy to read and funny. Risk: the wrong-end inspection joke is subtle, and the fur stripe needs a cheap procedural texture."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding the ring or letting the key swing to you gives a neat reversal of who moves. Risk: both options reach the same place, so the choice feels like a matter of style only."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant safety pin that wobbles like a puzzled eyebrow suits the dream. Risk: floating makes the springy walkway pointless, so the two outcomes do not differ much."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Rolling inside a drifting thimble or riding its crown gives two clear ways to move. Risk: the rolling camera and the physics are costly and could hide the view at cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Being read as a sealed parcel fits the Depot's label logic. Risk: a cat on sticky tape suggests a trap or harm, and the empty-strip stamp is a weak second outcome."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "The coaster works as a step or as a place for Robin's mug. Risk: the mug outcome means you only watch, so the payoff is too small to try twice."
+    }
+  ]
+}

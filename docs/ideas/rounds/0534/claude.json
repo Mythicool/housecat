@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:17:59.865Z",
+  "digest": "08247ed2253a7eca48e58c538439c4306842d3766659f658363f06bd155eaa59",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A stamp that buys a tucked-in nap is a funny, label-driven choice you'd repeat. Risk: the swat branch is a weak payoff, and players may not link stamping HOLD to the bed stopping."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Revealing Robin's face through frost with a paw or a cheek is cheap and tender. Risk: there is little to explore after the reveal, so a second try mostly repeats the first."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The crate unfolding around a prim cat, and the tail waving through the handhold, are both charming and cheap. Risk: hiding is passive, so the choice may feel like watching rather than doing."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A rattle that lures Robin is believable, driven by sound, and cheap to build. Risk: the cause and effect is hard to read at cat height, and the open-carton branch is a plain swat."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The labels raise or lower the reel, which is clear and gives a good dangling-ride payoff. Risk: the cord bridge and handle physics may cost frame time, and the result is mainly getting from one place to another."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Being shown off inside a giant whisk is a distinctive, absurd image. Risk: springy wire collision is expensive and hard to read, so squeezing through may feel fiddly."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A wriggling silhouette drifting off in a pillowcase is delightful. Risk: cloth simulation strains the 60 fps budget, and anchoring the corner is unclear without strong cues."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a slowly turning eraser toward a pink horizon has a nice dream tone. Risk: the ramp branch is generic platforming and gives The Under little that is new."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Tugging the mat into a path to a sock is believable mischief. Risk: being stepped on feels close to harm, the bathing scene is awkward, and the floor-level view of the mat is hard to read."
+    }
+  ]
+}

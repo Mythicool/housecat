@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:02:10.473Z",
+  "digest": "cf4487a6526e2e34d724d10ee6b3cfe224775f94655a7d742e91ce9daf31693c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hiding in a suitcase while Robin packs socks around your face is instantly readable and worth trying twice; risk is Robin's lift-and-discover animation costing more than the rest of the prototype."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Wearing a label so the machine sorts you is the purest Depot fantasy, and the choice is clear; risk is that label text must stay legible at cat height and in motion."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "A tape ribbon trailing from a labelled tail is a playful systemic toy; risk is a long procedural ribbon and a following dispenser straining the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Slow bellows, a wheezing sound and a pleated collar give The Under a strong mood; risk is that the leap-off branch reads as a weak, distant payoff next to the loaf."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "The napkin hat is cheap and cute at table height; risk is that the two cloth results look too similar to feel like a real choice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Loafing on a HOLD scale to make a crooked box queue is a funny cause and effect; risk is that the player mostly waits, and agency feels thin."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding upside down inside a whisk cage is a gentle dream image and simple to model; risk is that both branches are passive drifts with little contrast."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A tinsel sash is a sweet reward; risk is costly garland rope physics, a seasonal prop and a slipper bridge that is hard to read from the floor."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A mitten flag on a turning pin is whimsical; risk is that weight-driven rotation is hard to read, and the cause and effect stay unclear for the player."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:19:45.531Z",
+  "digest": "d432b95434f807fd04653eb88064ca6d42ca973e53c07a5c550685724110241e",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Timing the boing so Robin turns to find an innocent cat is pure, readable cat comedy. Risk: Robin's walking path must be predictable, or the timing window will feel random."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The paper sticking to the nose or pinned neatly gives two cute results you would try twice. Risk: the flutter of the falling scrap must stay readable and not depend on fussy physics."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Choosing where to land on a giant seesaw ladle is natural and very cheap to build. Risk: the dust ring and the rising bowl may feel too similar unless the astonished face reads clearly."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a slow giant top past your floating shadow is a strong dream image. Risk: telling one tap from two is arbitrary, and spinning at cat height can be hard to watch."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The giant whisker mustache shadow is a great reward. Risk: the COVER branch is a dull opposite, and the player must read label text to understand the choice."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Using your weight to tip the lid and flip the dancer upside down is gentle and dreamlike. Risk: where you loaf is a subtle input, and a lid closing near the cat may look unsafe."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Lifting yourself to window height with a label is clear and cheap to prototype. Risk: it is a literal elevator with little surprise, so it fails the try-twice test."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Draping a cord loop across Robin's toes is a small household prank. Risk: it reads as tripping someone, and the 'leave it alone' branch gives almost no reward."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Spinning on a turntable fits the label-obeying Depot. Risk: facing a wall or an empty hall are both flat results, so the choice gives no delight."
+    }
+  ]
+}

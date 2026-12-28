@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Handle's Hair Appointment",
+    "pitch": "You jump at the bedroom door handle while Robin brushes their hair nearby. Hang on and the door swings open, revealing Robin's startled face beside you in the mirror; let go early and it swings shut, giving you both matching squashed reflections."
+  },
+  {
+    "id": "H2",
+    "title": "Unscheduled Packing Assistant",
+    "pitch": "You climb into Robin's open suitcase and loaf on one side, tipping its lid upright like a privacy screen. Swat the lid instead and it flops down beside you, leaving Robin staring at one very conspicuous tail."
+  },
+  {
+    "id": "H3",
+    "title": "The Apron Inspector",
+    "pitch": "You grab the dangling tie of Robin's kitchen apron and tug. Pull it sideways and the apron pocket swings around to your nose, presenting a wooden spoon; release it instead and the pocket swings back, tapping Robin's elbow like an impatient customer."
+  },
+  {
+    "id": "U1",
+    "title": "Windmill Taxi",
+    "pitch": "You jump onto a giant paper windmill drifting above a lost button. Stand near a blade tip and your weight slowly turns the wheel, carrying you over the button; move toward the center and it barely turns, leaving you suspended like a stern weather vane."
+  },
+  {
+    "id": "U2",
+    "title": "The Accordion's Long Stretch",
+    "pitch": "You jump onto the end of a giant accordion floating in the dark. Walk outward and its bellows stretch into a striped bridge; loaf on the near end instead and they stay folded, leaving you perched atop a very compact staircase."
+  },
+  {
+    "id": "U3",
+    "title": "An Umbrella Full of Sky",
+    "pitch": "You grab a giant upside-down umbrella by its curved handle and drift beside a lost marble. Hold on to pull its canopy underneath you like a slow boat; let go and the umbrella floats upward, leaving the marble sitting in its empty seat."
+  },
+  {
+    "id": "D1",
+    "title": "The Peanut Commuter",
+    "pitch": "You jump into an open carton labeled FLOAT, and its packing peanuts lift the box just above the floor. Swat peanuts over the edge to drift beneath a low shelf; stay loafed inside and the rising carton parks you face to face with a baffled label printer."
+  },
+  {
+    "id": "D2",
+    "title": "Paddle's Choice",
+    "pitch": "You swat a sorting paddle beside two chutes while wearing a label that reads PICTURE SIDE UP. Push left and the machine turns your little platform toward its camera; push right and it turns you toward a mirror, where you inspect the inspector."
+  },
+  {
+    "id": "D3",
+    "title": "The Very Small Loading Bay",
+    "pitch": "You hide inside a tape dispenser's empty cardboard core beneath a label reading ROLL. Stay tucked in and a machine gently rolls you to a loading mark; poke your head out and it stops, presenting your whiskers with a tiny cardboard ramp."
+  }
+]

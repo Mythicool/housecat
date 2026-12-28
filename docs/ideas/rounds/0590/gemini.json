@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:18:08.587Z",
+  "digest": "aee16db9fd6ad2b0f184dfb2a17521efb173a81c7314ea54111da45b883fa079",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turning around before the PORTRAIT flash to print a giant backside sticker is peak Depot comedy and cheap as a one-frame snapshot, though it risks feeling like a one-off photo booth unless the sticker persists."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Driving a grocery bag across the kitchen or freezing to pop your ears out nails iconic, replayable Robin mischief on a cheap prop, but being inside an opaque bag risks obscuring Robin and steering at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting giant chalk into a launch ramp or pawing out the middle to snap it apart delivers tactile dream physics, but dynamic drawing, erasing, and reading the moustache split from cat height risk prototype bloat."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tugging an escalating tissue scarf or swatting the box at Robin offers lively slapstick mischief, but procedural paper-ribbon physics can clip or bog down 60 fps and Robin's face reaction sits high above cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Choosing whether you spin on the swivel chair or curl up so Robin orbits you is cheap, readable royal cat comedy, yet both branches play like variations of the same passive orbit with thin replay pull."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Fooling a parcel scanner with a draped route map fits The Depot well and prototypes cheaply on a forked track, but pulling paper over your head muddies arrow causality while both paths end in similar arm gags."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Wearing a giant lost button as a spinning coin is a charming Under image, yet pushing it to frame your face through tumbling holes relies on awkward camera choreography and risks rigid-prop clipping."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Turning a giant sundial pointer or riding it to cast a huge cat shadow evokes The Under nicely, but neither branch defines a clear mechanical payoff for the pebble and ground shadows read poorly from atop the pointer."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Swatting DISPLAY to STORE so a turntable parks you facing a blank wall has dry Depot wit, but both branches are passive rides and rendering a row of real-time mirrors threatens the tight 60 fps budget."
+    }
+  ]
+}

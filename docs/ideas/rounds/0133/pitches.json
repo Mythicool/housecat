@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Tissue That Waited",
+    "pitch": "You tug one tissue halfway out and hide beside the box. When Robin takes it later, the next tissue pops up against your nose. Pull the first tissue all the way out instead, and Robin drapes it over you."
+  },
+  {
+    "id": "H2",
+    "title": "A Place for Paws",
+    "pitch": "You curl up beside the umbrella stand while Robin comes home. Stay put and Robin rests a warm hand on your back before putting the umbrella away. Move into the stand's empty space and Robin parks the umbrella beside you like a roommate."
+  },
+  {
+    "id": "H3",
+    "title": "The Mitten Negotiation",
+    "pitch": "You hook Robin's knitted mitten off the radiator. Drop it at Robin's feet and watch it become a tiny pillow beside you; carry it under the chair instead, and Robin sits on the floor waiting for the mitten to emerge."
+  },
+  {
+    "id": "U1",
+    "title": "Chalk Shore",
+    "pitch": "You swat a giant piece of chalk across a dark tabletop, drawing either a circle or a long line. After a pause, loose chalk dust gathers along your mark: a tiny moon inside the circle, or a drifting white caterpillar along the line."
+  },
+  {
+    "id": "U2",
+    "title": "Beads with Ideas",
+    "pitch": "You jump onto a giant abacus and push a bead toward either end of its wire. At one end it releases a floating puff of dust; at the other, a second bead rolls over and gently bumps your bottom."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Measuring Cup",
+    "pitch": "You leap into a giant measuring cup drifting among lost objects. Land near its handle and it slowly tips, spilling a cluster of floating bubbles; land opposite and the bubbles stay inside, bouncing around you like an extremely polite crowd."
+  },
+  {
+    "id": "D1",
+    "title": "The Map Has Feet",
+    "pitch": "You swat one of two hanging tags on the warehouse route map. The matching label directs a little floor robot to you: choose the bed route and it brings an empty tray; choose the shoe route and it parks a lone boot beside you."
+  },
+  {
+    "id": "D2",
+    "title": "A Strip of Authority",
+    "pitch": "You grab a loose label backing strip and drag it across one of two floor markings. A scanner mistakes the shiny trail for a parcel label: cross the wide marking and a roller offers you a flat ride; cross the narrow one and it delivers a snug empty carton."
+  },
+  {
+    "id": "D3",
+    "title": "Inspection Pending",
+    "pitch": "You hop onto a small inspection platform beneath a label printer. Loaf there and the machine slowly prints a label reading READY FOR NAP beside you; stand up and meow instead, and it prints one reading VOCAL DELIVERY."
+  }
+]

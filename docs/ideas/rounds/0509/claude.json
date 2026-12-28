@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:30:17.967Z",
+  "digest": "0f9c7a28c04c4c7340fbd8714caff50caa16f4038fb97c6ab411a043fc78bdaa",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A cat poking ears out of a paper mound is instant delight, and swatting the label is a clear Depot verb. Risk: the procedural paper mound must look fluffy, not noisy, within the frame budget."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Robin measuring an imaginary cat is a funny, believable payoff you would repeat. Risk: Robin's measuring animation must read clearly at cat height without costly custom animation."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Flour tracks and Robin's puzzled finger make the consequence easy to read. Risk: the paw-print apron on the dough is vague, so the second branch may feel arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Riding a giant thimble or being poured out like a pea is a strong physical gag that fits The Under. Risk: leaning by shifting weight is not an existing cat action and may feel imprecise."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hiding a label to fool a polite machine is distinctive and cheap to build. Risk: a growing pile of mats is a quiet payoff that may not tempt a second try."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tilting a giant snow globe gives cheap, pretty particle snow. Risk: the giant footprint branch is hard to read from below and feels like a weaker reward."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Riding a pallet jack that obeys its label fits The Depot well. Risk: the conveyor-belt salute is abstract, so the high branch lacks a clear visible payoff."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A fur mustache is silly. Risk: flipping a brush is hard to read, and putting the mustache on Robin strains household believability."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A giant shadow is an evocative image. Risk: the choice gives no clear cue, and a tiny moth speck is too small to read as a reward."
+    }
+  ]
+}

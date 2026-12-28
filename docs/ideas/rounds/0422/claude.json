@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T03:42:51.354Z",
+  "digest": "1325ecf0871d2d3afd43c15e498e211aa3ca405e4c553b97dd6566244a17d84b",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a swat starts a real trade with Robin, who returns the coaster with a biscuit, while the edge gives a saucer drop. Risk: Robin's return needs tight timing or the loop feels scripted."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: you change Robin's whole route just by lying differently, and their feet are clear at cat height. Risk: a passive choice may feel slight unless the sideways route is exaggerated enough to be funny."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: one swat gives two clear physical results, a giant star or a sheet that wears a hat. Risk: judging which way a slowly bouncing stamp faces may be hard, so the choice could feel like luck."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: the label rule is easy to read, and you can ride the express belt yourself or send a box. Risk: the two results feel alike unless the fur-streaming ride is clearly the more fun choice."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: cheap and believable, with swaying trousers to bat or a slipper that tumbles out. Risk: Robin takes no part, so it is a moment you watch more than mischief you cause."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a clever label joke where your direction makes you an arrival or a return. Risk: head-first and tail-first look alike, and a trolley crossing the hall is a weak result at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a timed swat on a spinning turntable, and the boxes with cat ears are a good gag. Risk: a cat cannot read HOME or DEPOT, and the painted door result is flat."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: the key feels huge and dreamlike, and sweeping through feathers suits a cat. Risk: grabbing in zero gravity and pushing off a wall need new handling, and the halo result does little."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: riding a giant floating train is appealing. Risk: leaning has no clear link to a lampshade or teacups, so the results feel random and the choice is not readable."
+    }
+  ]
+}

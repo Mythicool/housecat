@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fluffy Runway",
+    "pitch": "You swat a lint roller across Robin's rug, leaving a clean stripe through the cat hair. Follow it and Robin mistakes your neat runway for an invitation to brush you; leave it alone and your camouflage remains magnificent."
+  },
+  {
+    "id": "H2",
+    "title": "The Sunbeam's Appointment",
+    "pitch": "You paw a little hand mirror on the floor, tipping its reflected sunbeam onto Robin's slipper or your blanket. Robin lifts the glowing slipper in surprise; aim for the blanket instead and you get a warm patch to loaf in."
+  },
+  {
+    "id": "H3",
+    "title": "The Upside-Down Umbrella",
+    "pitch": "You jump into Robin's open umbrella resting upside down by the door, making it rock across the floor. Stay inside and arrive at Robin's feet like a furry passenger; hop out early and watch it wobble there empty."
+  },
+  {
+    "id": "U1",
+    "title": "Thimble Treads",
+    "pitch": "You float onto a giant thimble and swat it onto its side, turning its dimples into footholds up to a hovering spool. Leave it standing and jump inside instead; you drift upward wearing a very dignified metal hat."
+  },
+  {
+    "id": "U2",
+    "title": "Mouse on a Leash",
+    "pitch": "You grab a giant wind-up mouse's loose key as it waddles beneath a floating lampshade. Hold on and the mouse winds you slowly around it; let go and it marches off alone, proudly towing the lampshade by its tail."
+  },
+  {
+    "id": "U3",
+    "title": "The Feather's Other End",
+    "pitch": "You land on the quill of a giant feather and send its fluffy end drifting toward a floating book. Walk along it to cross, or jump off the tip and watch the feather tickle the book until its pages flutter."
+  },
+  {
+    "id": "D1",
+    "title": "Gate Crasher",
+    "pitch": "You swat a swing gate marked FORWARD or slip around its other side. Push through and the gate sends you down a short belt into a waiting basket; go around and it solemnly directs an empty basket onto the belt."
+  },
+  {
+    "id": "D2",
+    "title": "The Heavyweight Label",
+    "pitch": "You loaf on a shipping scale beside a label marked HEAVY, making a lift lower to your floor. Jump onto the lift to ride up; step off the scale first and it rises empty, presenting the ceiling with an invisible parcel."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Long Address",
+    "pitch": "You grab the loose end of a shipping label feeding from a printer and walk toward either of two chutes. The printer keeps feeding until the label touches one, whereupon that chute delivers you a stream of empty boxes."
+  }
+]

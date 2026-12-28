@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Fly's Tiny Commute",
+    "pitch": "You swat at a fly on the window and it sidesteps into Robin's view, where Robin joins the chase with a cloth. If you crouch instead, the fly strolls across the glass above Robin's head while you both stare."
+  },
+  {
+    "id": "H2",
+    "title": "Front Page Cat",
+    "pitch": "You jump onto Robin's newspaper while it's being folded, and the two halves rise around you like a paper throne. If you wait and pounce after the fold, the bundle scoots away, leaving Robin holding two empty corners."
+  },
+  {
+    "id": "H3",
+    "title": "The Borched Bath Mat",
+    "pitch": "You hook a claw into the bath mat and pull, bunching it into a little ridge that makes Robin take an exaggerated step over it. If you loaf on it instead, Robin carefully slides the whole mat, with you aboard, toward the tub."
+  },
+  {
+    "id": "U1",
+    "title": "Prism Detour",
+    "pitch": "You swat a giant glass prism in low gravity and send a rainbow crawling across a nearby wall; a floating moth follows it in a baffled loop. If you jump onto the prism, it turns the rainbow onto your own paws instead."
+  },
+  {
+    "id": "U2",
+    "title": "Cork Captain",
+    "pitch": "You jump onto a giant cork raft and swat one edge, sending it spinning gently past a suspended teacup. If you push off from the opposite edge, the raft glides straight into the cup and parks you inside like an oversized garnish."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Whisk Ride",
+    "pitch": "You grab a wire of an enormous floating kitchen whisk and kick off, riding it in a slow loop around a hanging loaf of bread. If you swat the whisk away instead, it circles the loaf alone and returns wearing a slice."
+  },
+  {
+    "id": "D1",
+    "title": "Paperwork With Legs",
+    "pitch": "You hide under crumpled packing paper beside a label reader, then walk forward so the reader sees the label on top and sends you through the outbound flap. If you swat the paper off first, the flap opens for the paper alone."
+  },
+  {
+    "id": "D2",
+    "title": "Lost and Found You",
+    "pitch": "You jump onto the lost parcel shelf and nudge a label marked RETURN toward its scanner; the shelf rolls you gently back to the loading mat. If you leave the label facing inward, the shelf presents you to the ceiling instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel Bellhop",
+    "pitch": "You climb onto a low wheeled platform bearing a label marked DELIVER, and it carries you to a closed hatch that opens onto a pile of soft mailbags. If you swat the label off before boarding, the platform stays put and the hatch ignores you."
+  }
+]

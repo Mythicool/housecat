@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:09:14.901Z",
+  "digest": "84c0fdb19bf0d63995c1e1912622ccc14f04cae5b05ff76e836e30644062323f",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A FLUFF crest that lasts until you shake is a lasting, readable joke that uses an existing action. Risk: the sheltered packing-slip crown is a weaker payoff and echoes H3's crown."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting things off tables is a core cat urge, and a regal water bowl or crowned plant reads well from the floor. Risk: the crown landing neatly around the bowl strains household believability."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin moving the chair to keep you in the sun is warm and believable, and it costs little to build. Risk: the payoff comes later, so players may miss the link, and the sock feels arbitrary."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Roof or carriage is a clear spatial choice with dreamy, giant-scale payoffs. Risk: floating out through the window may read as lost control, and the silent bubble may not feel like your doing."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A colossal pawprint is a great mark of your choice, and wearing the handle is funny. Risk: swatting a bouncing stamp needs timing and physics tuning that a cheap prototype may not get right."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Obeying WAIT by sitting still fits the Depot's label rule and suits cat patience. Risk: waiting can feel dull, and the empty platform rising alone is a thin second outcome."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A stretched silhouette on the loading bay wall is a strong visual at cat height. Risk: the empty suspicious doorway is a weak payoff, so players may only try the curtain once."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "A reflection wearing Robin's slippers is charming. Risk: it reads as magic rather than household mischief, and a live reflection strains the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "An upside-down reflection in a spoon is a neat real-world detail at giant scale. Risk: the handle outcome, empty air shown to the ceiling, has almost no visible payoff, and reflections cost frame time."
+    }
+  ]
+}

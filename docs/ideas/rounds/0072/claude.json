@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:22:23.047Z",
+  "digest": "03b6ff7ddc0ff3ac55a6c0bce12404c62c880ce079ee0d597a48296afab580e5",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a ringing timer is mischief Robin must hunt down, and ringing from your own hiding spot is a gag worth replaying. Risk: Robin's search behaviour needs clear, readable staging at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: loafing, the laziest cat action, gets read as a label and rewarded with a back-brush and an open hatch. Risk: a timed wait can feel passive unless the scan countdown is shown clearly."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: one card is either a plain bridge or a reveal of an upside-down seaside, a wonder moment players will try twice. Risk: a procedural seaside on a large flipping plane may strain art quality and the frame budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a taut path versus a proud sit inside the loop is charming, and Robin's detour makes the choice visible. Risk: garland rope physics and route-around logic may cost more than the prototype budget allows."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: the safety pin works as a lever with a funny second outcome, the cat lifted slowly like a baffled flag. Risk: players may read it as a missed jump rather than a choice, so the landing zones need clear cues."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: tipping the thimble opens a route, and sinking paws into the dimples is a nice tactile detail. Risk: the standing option only gives a view, so the second choice feels like a dead end, not a delight."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: taping over a label to change the machine's command fits the Depot's logic well. Risk: the LOW-to-OW wordplay is hard to read at cat height, and both outcomes are just shelf heights."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Hook: the fluff-coated roller is a funny visual payoff. Risk: climbing on a lint-cleared strip of cardigan is not believable, and the two outcomes do not feel like one connected choice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: IN and OUT labels make a clear, cheap belt toggle. Risk: OUT just resets you to the start, so the second choice is a null result with no surprise or delight."
+    }
+  ]
+}

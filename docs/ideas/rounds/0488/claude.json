@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:48:10.686Z",
+  "digest": "d194788b5e80867f58f6af6fcd7ff8aec663369a62833efa2bcad781c922bc9f",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin limping off in one slipper is funny, believable and sits right at cat height. Risk: an asymmetric shuffle animation for Robin is the costliest part and must read instantly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Ride along or leave a fur-coated parcel is a clean binary that tempts a second try. Risk: riding into the van may feel like an exit, so the belt must return the cat to the hall."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Loaf position flips a giant key into a staff or a somersault, which is cheap rigid-body fun. Risk: the choice is only where you sit, so players may not see that position matters."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Spectacles rescale a mitten with a dream-logic sight gag, cheap through sprite scaling. Risk: the result is purely visual, with no lasting change for the cat to play with."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A polite glove shaking your paw is a charming, cheap moment. Risk: one gentle gesture is thin, so the second try may feel identical to the first."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Kibble or a masked-detective reveal is a lovely payoff. Risk: the cat ending up under a tipped cup is not an existing action, so the cause and effect feel unclear."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A fan carrying mail to Robin is plausible mischief. Risk: controlling face-on versus edge-on with a swat is fiddly, and fan airflow physics are hard to keep readable."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Floating past a spool inside a ribbon loop is distinctive. Risk: gentle versus sharp pulls are hard to read, and ribbon simulation strains the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A pirouetting SPIN parcel fits the label-obeying depot. Risk: tipping a parcel onto its edge is unclear, and a box rolling in circles around the cat is muddled physics."
+    }
+  ]
+}

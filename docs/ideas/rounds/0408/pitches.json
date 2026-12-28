@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Snow on the Welcome Home",
+    "pitch": "You swat the fresh snow from Robin’s coat onto the floor, leaving a tiny white avalanche. Or you curl against the coat instead; after a moment, melting snow drips onto your nose, and Robin offers a warm sleeve."
+  },
+  {
+    "id": "H2",
+    "title": "The Fly’s Two Exits",
+    "pitch": "You tap the window beside the fly, sending it skittering upward until Robin cranes their neck to follow. Or you crouch below it and meow; Robin opens the window, and the fly leaves you inspecting an empty pane."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion’s Hidden Greeting",
+    "pitch": "You knead Robin’s sofa cushion and make its corner slowly rise until it nudges their elbow. Or you settle on the opposite corner, flattening it; Robin discovers the other end has politely offered them the television remote."
+  },
+  {
+    "id": "U1",
+    "title": "Needle Without a Compass",
+    "pitch": "You swat a loose compass needle drifting beside a giant glove. Tap its painted end and it slowly points at your nose; tap the other end and it turns away, leaving you followed by a very determined metal tail."
+  },
+  {
+    "id": "U2",
+    "title": "A Prism for Two",
+    "pitch": "You land on one end of a giant glass prism, tipping a band of colored light across your paws. Land on the other end and the colors drift onto a huge lost teddy bear, giving it a magnificent striped mustache."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Corkscrew",
+    "pitch": "You grab a giant lost corkscrew and pull its handle, making the spiral slowly twirl around you like a climbing frame. Or you push the handle away; the corkscrew rotates outward and gently unscrews itself from an enormous floating cork."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Parking",
+    "pitch": "You jump onto the low stack of empty pallets beside a label marked HOLD. The forklift obediently parks and waits with you. Or you swat the label onto the top pallet; the forklift lifts it, leaving you presiding over a much shorter stack."
+  },
+  {
+    "id": "D2",
+    "title": "The Rustle Manifest",
+    "pitch": "You paw crumpled packing paper onto a label marked FLATTEN, and a roller presses it into a satisfyingly enormous sheet. Or you drag the label onto your own back; the roller stops short and politely smooths only your ruffled fur."
+  },
+  {
+    "id": "D3",
+    "title": "The Sleepless Mailbag",
+    "pitch": "You climb into an open mailbag beneath a label marked HANG, and a hook hoists the bag just high enough for your ears to peek out. Or you swat the label onto the empty bag; it rises alone, waving its floppy mouth."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:02:16.041Z",
+  "digest": "8b318cf7d5b0a7626b41e732268178acde90eaa5e250f0ab57b3d22ca7eb6804",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hiding in a swinging apron pocket and being carried until Robin spots your ears is warm and believable; risk is cheaply attaching the cat to Robin's walk without jitter or clipping."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Loafing as an input that makes a box SIT on a cushion like a cat is clever and fits the Depot; risk is that players may not discover that holding and tapping the pedal give different results."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The clean cat-shaped patch on the sofa is a lovely reveal; risk is that Robin following a swatted roller feels contrived and that the fur contrast is hard to read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Robin mimicking your tugs into a tangled chair leg is funny; risk is that copying a cat strains household believability and that tinsel rope physics costs frame time."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A feather burst versus a slow marble procession gives a satisfying contrast in scale; risk is that the choice only picks a target and that many particles strain the 60 fps budget."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Label-driven taping of cartons as inseparable coworkers reads clearly and suits the Depot; risk is a flat binary payoff with little reason to try the other label."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A gate that learns your direction and politely ushers boxes has charm; risk is a muddy rule mixing labels with imitation and a consequence that is subtle after only two crossings."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A lopsided fluff wig on a giant comb is a good dream joke; risk is costly soft fluff simulation and a grab-and-twist input that existing cat actions may not support."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "A giant safety pin pivoting under the cat has some dreamlike scale; risk is a weak, slow consequence where one button spinning instead of the other gives little delight."
+    }
+  ]
+}

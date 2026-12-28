@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:25:15.016Z",
+  "digest": "bd56019e72d5496eedce0dc414b737f559db69f255141ca3639575c190564c61",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Label-driven low crawl versus ceiling-height lift transforms cat-scale space cheaply and fits The Depot cleanly; the risk is keeping both rides visually active without camera clipping."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tugging a floor tape measure to fish out a hair tie or snapping it back to fool Robin nails tactile mischief on cheap procedural geometry; the risk is framing Robin's confusion cleanly from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Toggling a giant flashlight between drifting dust trails and a dark-reveal glow sticker delivers cheap, high-contrast Under play; the risk is players missing the underside sticker from a low floating angle."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting FRAGILE or BULKY onto a basket for feather dusters or an absurdly huge gate delivers crisp Depot comedy cheaply; the risk is finicky label-to-basket swat targeting before a largely passive ride."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swatting a rolling pin to paint a flour stripe or uncover a dusted toy mouse is cheap, readable floor mischief; the risk is a contrived floor-to-apron setup and thin payoff unless Robin reacts to the mess."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Self-labeling for a snug cubby or a reverse belt back to an empty door brings deadpan Depot humor cheaply; the risk is awkward fur-labeling input and a subtle entrance gag that overlaps stronger Depot cards."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Jumping inside a giant thimble for a bubble lift versus tipping its rim is tactile Under whimsy; the risk is twitchy rim-landing precision and a tiny underside daisy that reads poorly from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Landing on a giant snow globe's base or dome creates poetic Under imagery with a hideable giant snowflake; the risk is costly procedural glass and snow rendering at 60 fps plus an arbitrary upward drift."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hiding in a hanging apron pocket or swatting out a recipe card is a cute cat gag, but costly cloth-pocket deformation, hiding occlusion, and passive paper-hat animation make it weak for a cheap cat-height toy."
+    }
+  ]
+}

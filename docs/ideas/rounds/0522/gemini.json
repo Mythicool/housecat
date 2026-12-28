@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:55:57.615Z",
+  "digest": "795e160188b0fde8510c384daea6623e5cee183469bfc3d666df1a296b6abdf1",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Unmistakably feline tactile comedy with clear fur-coat payoff and cheap rigid physics, though the sticky cheek-follow state risks feeling like control lock if not easy to shake off."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Clever weight-shift transport turning one jump into two distinct over-or-under glove routes with cheap pivot physics, though the open safety-pin tip risks reading as sharp unless warmly stylized."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Charming cat-height mischief that pairs a sparkling collar payoff for Robin against crowning a table leg, though free-form tinsel wrapping risks messy clipping or CPU cost unless faked with staged splines."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Poetic cat-in-a-cup choice contrasting a cozy upright float with a gentle spill into drifting thread, though hiding inside an opaque thimble risks occluding the cat at eye level without a clear peek view."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Best literal Depot gag with a readable wrapped-box versus tape-tail contrast on a simple belt, though leaving tape hanging is passive inaction that players may miss as an intentional choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Tidy articulated-hinge puzzle fitting giant lost-object scale cleanly at 60 fps, though both folds reach the same shelf and swatting a far hinge across a gap is awkward to read and reach at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Playful crumb-spill reveal from poking a hanging mitt, though the bowing tap feels thin alongside an awkward procedural inside-out cloth flip and a contrived reason for hidden crumbs."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Strong label-obedience premise with a cute TOP-arrow gag, though a stamp hitting underneath a box is hidden at cat height and leaving the box oddly pleased lacks a concrete readable visual payoff."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Clean, cheap IN/OUT label joke that fits Depot's literal machines, though summoning or dismissing an empty box plays like a utilitarian toggle with too little delight to try twice."
+    }
+  ]
+}

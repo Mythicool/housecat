@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:38:57.213Z",
+  "digest": "0c8c83b4e1b59bd21c4d6b975baf02ce02e98cf3832d2d86dc9b80d8eb9c3d72",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Swatting a bouncing giant stamp's handle versus face offers joyful, readable mark-making you will replay immediately, though distinguishing both hit zones reliably mid-bounce is the main feel risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Actively pawing LOOSE or TIGHT labels onto a dispenser nails The Depot's fantasy with tactile crinkle audio and distinct paper shapes, though draping paper over a moving cat without clipping is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pushing a sliding wardrobe door halfway or farther delivers a cheap, floor-level gag with two charming payoffs, though clean slipper-to-head physics and low-angle framing of Robin's reaction are the main risks."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Landing in a drifting giant umbrella's canopy versus its curled handle creates two hilarious dream-physics silhouettes, though camera occlusion beneath the canopy and narrow handle landings are the biggest risks."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting a lint roller to unroll a fur trail versus grabbing the handle to spin-groom is peak relatable cat comedy, though procedural unrolling ribbon physics and low-contrast gray fur decals risk looking messy."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Negotiating a sunbeam on Robin's book versus shading the page with your tail is spot-on cozy mischief, though passive loafing poses and subtle procedural lighting shifts risk feeling flat and hard to read."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Walking under CAT or FLAT labels turns a strip curtain into a funny VIP parting or center-parted fur gag, though passive walk-through input, subtle fur-part readability, and overlap with D2 limit its punch."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Choosing carriage or engine on a drifting giant toy train makes a sweet dream vignette, though a tiny passenger in a giant window reads poorly from cat height and passive drifting lacks tactile replayability."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Riding a conveyor under UPRIGHT or SIDEWAYS air curtains aims for silly wind-blown fur comedy, though tiny whisker effects read poorly at cat scale and the passive gag feels repetitive alongside D1."
+    }
+  ]
+}

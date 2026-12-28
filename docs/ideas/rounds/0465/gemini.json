@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:05:49.574Z",
+  "digest": "093a1031349f0519d956c9fc454a3c591ea2b290b88b21a3849b990bdb86e6d1",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Swatting BED or WINDOW labels delivers a clear two-destination ride plus a delightful habit-learning twist, though the truck parking early after repeated rides risks feeling like a glitch without a crisp visual cue."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Dragging a slipper puts Robin's habit shift and startled heel wiggle right at cat eye level for a cheap, replayable prank, though only two scripted spots risk feeling brittle when players drop slippers elsewhere."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Using crouch weight versus an early leap to land or slap-flip a giant stamp onto a saucer is hilarious, readable physical comedy, though tuning the float-and-flip physics to feel intentional rather than finicky is tricky."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Holding or tapping a giant camera shutter to frame floating buttons or snap one onto the iris is surreal and cheap to build, though seeing the front lens clearly from atop the shutter button is a tough sightline risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Picking a stately SLOW loaf or chaotic FAST whirl with flapping paper ears is an instant two-try Depot toy, though tight spiral walls risk awkward cat-height camera clipping and thin replay value beyond both rides."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Meowing to teach a scanner to greet your back with a bright beam is charming, readable, and dirt cheap, though passing silently is just non-interaction rather than a fun second choice."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Being chauffeured between laundry piles is adorable cat fantasy, but staying seated is passive while hopping out simply ends the toy, and the basket rim risks blocking the low camera."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Looping an unspooling ribbon around a drifting giant pencil has lovely dreamlike imagery, but dynamic wrap physics and loop detection are costly and glitch-prone while passing by offers no real second payoff."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Teaching Robin's dangling oven mitt to bow on approach is a sweet ritual, but ignoring it creates no competing outcome and a hand-held mitt sits awkwardly high for clear cat-height interaction."
+    }
+  ]
+}

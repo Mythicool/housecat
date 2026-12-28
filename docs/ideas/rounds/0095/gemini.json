@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:11:33.927Z",
+  "digest": "0823d32b4c4ea394cb7d1725573c8bf83be27af7004b29ac5ab4000a725a585c",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Loaf-vs-jump turns one pillow into a cozy shoe-bound raft or a soft lace-bound catapult, though tuning the off-center bounce to land reliably without feeling canned is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Keys-vs-bellows pairs procedural accordion comedy with a sideways loaf ride and Robin's puzzled reaction, though it risks feeling like a two-trigger gag unless repeated play adds musical variety."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Holding the wind-up key turns a giant toy mouse into a timing-based ride from nose perch to tail-first tow, though telegraphing the hold threshold and keeping the mid-air turnaround readable are tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Curl-vs-stretch nails the Depot's literal label humor as the scale collar snaps to your loaf or tail cheaply at 60 fps, though it risks feeling like a static pose gag without a wider world payoff."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tilting a floor mirror to chase a wall sunbeam or startle yourself with your giant eye is classic cat play, though split vertical framing at cat height and mirror rendering at 60 fps are real hurdles."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Shoving a lint roller under your belly to roll backward like an indignant log is great slapstick, though the gentle tap feels underwhelming and riding a rolling cylinder risks animation clipping."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Crowning a glowing marble with a giant thimble or popping inside to drift is wonderfully dreamy, though aiming rim-vs-crown in mid-air and keeping the camera unoccluded inside the thimble are big risks."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Turning a packing brush into an eager circling playmate has cute charm, though the label feels contrived and steering in a circle while hanging onto a dangling tag risks clunky controls."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A literal THIS SIDE UP swing gate is a fun Depot premise, but walking upright has no payoff and the upside-down paw-push outcome muddles the gag while straining standard cat controls."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:19:57.614Z",
+  "digest": "5a18c24a9b913df2898a51005f01c02c262bf625c98371bb26045293d481f275",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Being handled as FRAGILE cargo is a funny label-logic payoff, and edge position is a clear choice at cat height. Risk: the wrapping basket must open fast so it never feels like a trap."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Pulling a giant tape into a walkway, or letting it snap into a perch, is a tactile timing choice worth trying twice. Risk: tape spring physics could cost frame time and feel unstable."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Robin's startled slipper hop is believable mischief with a warm second option. Risk: a crumb is tiny, so the trail and the slipper drop need strong cues to read at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A HOLD label that stops the printer and makes a paper ramp fits The Depot, and the paper hat is a charming reward. Risk: aiming the swat onto the printer may feel fiddly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A swinging circle of light across Robin's book is cheap to build and cozy. Risk: the consequence is mostly visual, and Robin's reaction is undefined, so the choice may feel thin."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Choosing a landing side on a tipping puzzle piece is a cheap, clear seesaw. Risk: blue versus spotted sides are hard to read mid-jump, and the destinations feel arbitrary."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A hair clip that opens into a grinning bridge is a distinctive dream image. Risk: why a closed clip drifts is unclear, so the second outcome lacks readable cause and effect."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A PAUSE label that leaves a cat-sized gap fits the machine rules. Risk: sitting versus walking past is a weak trigger, and the bowing boxes do not compete with the gap route."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "A cat on a rubber island is a cute image. Risk: a plug is too small to perch on, a dry-tub slide strains belief, and the reflection option is passive."
+    }
+  ]
+}

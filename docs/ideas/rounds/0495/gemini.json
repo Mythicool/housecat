@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T06:03:27.571Z",
+  "digest": "8a6d92dde235b072e587a1bccb2c440c038270a783e871017597f6f9517835ec",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Sitting backward turns a cheap literal-label turntable into deadpan comedy as it spins twice before the cart backs up, though double-spinning risks camera disorientation or sluggish pacing."
+    },
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Floor-level slapstick lets you swat Robin's approaching toe or hitch a shuffling slipper ride right at cat height, though the entry timing window and anchoring the cat during the shuffle risk feeling finicky."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Classic laundry ambush contrasts startling Robin into tossing a shirt over their head with stowing away for a ride, though staging Robin's reaction from inside a cat-height basket risks cramped framing and stiff cloth."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Literal DO NOT TIP comedy offers a cheap two-zone choice between a careful shelf ride and being frozen aloft like a trophy, though players may not instantly read why clinging to the handle triggers the freeze."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Whimsical spatial play lets orbiting a giant spool tie a floppy bow or letting go trail a slow ribbon mustache, though procedural ribbon physics risk tangling or looking janky unless both shapes are cleanly faked."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Directional nudging turns a loose lampshade into giant-looming or tiny shoulder-perch shadow gags, though framing shadows behind and onto Robin from cat height—with no stated Robin reaction—risks dulling the mischief."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Moody Under iris toy pairs cheap procedural shutter blades with wide-versus-sliver shadow play, though toggling open and closed risks feeling like a thin light switch and splits focus between the rim and distant wall."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Cute chute timing pits swatting a parcel early against catching it on your head, but reversing a SEND TO BOTTOM chute upward contradicts Depot label logic while repeating the early-swat-versus-wait pattern."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Cozy kneading on a giant floating pillow offers a nice tactile verb, but both corners merely pop up a feather with muddled far-versus-chin causality that is easy to miss across a huge pillow at cat height."
+    }
+  ]
+}

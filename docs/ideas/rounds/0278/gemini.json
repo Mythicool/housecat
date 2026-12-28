@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:34:45.847Z",
+  "digest": "64c1a5bca2a021e55a54285daa66e7e69161d28859258353d0ebfa1060591645",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Improvised biscuit-tin duets where stopping mid-beat makes Robin finish alone are endlessly replayable and cheap procedurally, though overly strict or loose rhythm detection risks making Robin feel robotic."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Training a literal-minded gate with meows until it nods in silence is distinct and cheap to prototype, but the learned habit risks reading like a sensor bug without crisp audio-visual cues."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Tagging chute parcels UPRIGHT or SIDEWAYS creates slapstick physical contrasts that land right beside you, though poor vertical sightlines or exit pile-ups could obscure the descent and jam collisions."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loafing under WAIT to stall a polite loader before swatting GO to hijack the ramp is peak cat comedy at low prototype cost, but the binary loop risks feeling like a one-shot gag without mid-lift interruptions."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Baiting Robin into shuffling or crawling at cat height by hiding slippers is hilarious household mischief, yet procedural human slip-on and crawling animation is costly and fragile at 60 fps."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Choosing whether to drop into a ribbon nest or wind onto a giant pencil eraser delivers dreamy agency, but procedural ribbon curling and wrapping without clipping or frame drops is a major physics risk."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Co-decorating a desk fan with fluttering sticky notes is cheap and charming, but it plays as a narrow two-beat gag whose desk-height payoff is awkward to read from typical cat eye level."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Leaping through giant buttonholes to wear a thread sash or spin the button feels tactile and whimsical, yet the hole-choice rule is opaque and dynamic thread draping on a moving cat risks ugly clipping."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Turning giant floating spectacles into a winking sky-face is poetic and cheap to render, but sitting on the bridge breaks cat-height readability of the clouds while offering minimal replayable agency."
+    }
+  ]
+}

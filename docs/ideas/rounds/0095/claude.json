@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:10:30.077Z",
+  "digest": "0823d32b4c4ea394cb7d1725573c8bf83be27af7004b29ac5ab4000a725a585c",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A sunbeam the cat steers and then chases is instantly cat-true and readable. Risk: a real reflection can cost too much at 60 fps, so the light patch and the eye close-up should be faked."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The label joke pays off when 'this side up' means paws to the ceiling. Risk: the upside-down view can confuse the player, and rolling onto the back to push may need a new action."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The role reversal is the hook: the toy mouse plays with the cat like a feather. Risk: the result depends on how long the player holds, which is hard to read, and mid-air riding controls can feel loose."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Robin searching for the musician gives a strong human reaction, and a procedural chord is cheap. Risk: bellows that carry a loaf sideways stretch belief in the realistic mode."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The scale fitting itself to the cat is a cute inversion of the cat-in-box idea. Risk: both outcomes only frame the cat, so the payoff is passive and weak on a second try."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Putting a hat on the moon is a charming dream image, and the end inside the drifting hat is lovely. Risk: pushing a thimble in open air makes the angles and the result hard to predict at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "The cat rolled backward like an indignant log is cheap physics comedy. Risk: it reads as slapstick, not believable mischief, and Robin plays no part in it."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A brush that follows the cat in circles is a friendly playmate moment. Risk: the label feels made up to fit the mechanic, and the swat and grab outcomes barely differ."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The breathing pillow and seesaw bounce are soft and dreamy. Risk: both choices only deliver the cat to the shoe, so the decision barely matters and the scene lacks a clear hook."
+    }
+  ]
+}

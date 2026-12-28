@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:09:30.171Z",
+  "digest": "f14b9d639af89e1f16fda03e2e9d1fd7efe66d6be9bb8878b67744905586bb5d",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin waving at a mirror 'visitor' is warm, funny and worth a second try with the door shut. Risk: a live reflection may break the 60 fps budget, so fake it with a flipped cat sprite."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "The cat applies the label itself, which shows the Depot rule clearly, and a giant bow crown is a strong payoff. Risk: the bow on an empty platform is a weak second outcome."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Puffed fur is a funny result that shows on the cat itself and is cheap to prototype. Risk: the two outcomes feel too alike, and procedural fur needs a clear, readable shape change."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Both choices are believable mischief with a fun result: a slipper halo or a cat-ear pancake. Risk: the pancake result is slow and happens at counter height, not cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Each bounce prints a star, which gives instant, readable cause and effect at low cost. Risk: catching the stamp ends the fun, and tuning the bounce physics can take much time."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin copies the cat, which is a sweet, cheap system. Risk: the result is slow and quiet, and following the cat into the shade gives little delight to try twice."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A curious arm that watches the strips fits the label logic and gives a light stealth choice. Risk: an arm that watches an empty doorway is a mild payoff that players can miss."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Shifting weight to steer is readable and physical. Risk: the dip and the rise feel like the same spectacle, and a moving train with confetti blocks costs more to build."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Buttons that orbit the cat are pretty dream imagery. Risk: neither choice has a clear reason or a funny result, so it plays like a toggle that needs a rethink."
+    }
+  ]
+}

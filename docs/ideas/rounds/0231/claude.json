@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T20:48:09.423Z",
+  "digest": "19978a44a15de062ff4658919f8e3dafd309314eebf7f547e749b0c4b20fdc3a",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a tense ambush where both choices end in a shared startle that reads clearly from the floor. Risk: Robin's approach must be timed reliably so the wait choice always pays off."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: the classic cat edge-push gets a gentle twist, with Robin's careful rescue close to the cat. Risk: knocking things off is expected, so it may feel familiar rather than new."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: digging chooses how a giant boat rises, and riding the mast is a memorable view. Risk: a rising, tilting boat that carries the cat needs careful and costly motion tuning."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: a label arrow the cat can swat gives a silly fur-style payoff and shows the Depot rule well. Risk: procedural fur grooming is costly, and left versus right may feel arbitrary."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: hiding in a sleeve and getting oversized ears is charming cat-in-box comedy. Risk: the label rule plays little part, and folding a sleeve around the cat is costly to animate."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: the spoon found balanced across two cup handles is a sweet hidden payoff. Risk: the dish rack sits above cat height, so the slide and the reveal are hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: perched on top like a furry teapot lid is a funny image. Risk: a gentle push versus a hard push is a fuzzy choice, and an upside-down camera can confuse the player."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: the dream changes scale through a giant lens. Risk: the payoff is only a view of a sock, a lens view is hard to frame at cat height, and the cat itself changes nothing."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: loafing on a weighbridge is calm and believable cat behaviour. Risk: hopping off ends with a curtain around empty floor, which wastes half of the choice."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:47:21.467Z",
+  "digest": "dd1314361dffebd319450a687153fa60eb51becf20991962d1b1166960b95ce8",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A moving bag that Robin trails is instantly readable, funny and worth trying both ways. Risk: Robin's follow and peek behavior needs solid pathing and timing to sell the joke."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "A chalk cat that adopts you or becomes a bridge is a vivid dream image, and each choice has a clear payoff. Risk: the procedural chalk curl and flatten deformation must stay legible at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "A tissue box frame disguise and a stuck tissue are believable, cheap gags. Risk: Robin's reaction must be strong, or walking around in the box feels like one joke with no follow-up."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Suspicious passport portraits fit the Depot's label logic and reward curiosity. Risk: both outcomes are passive rides, so the choice is a swat followed by watching."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Patience earns a rosette and impatience pins it to your tail, which is a charming pair of outcomes. Risk: loafing through a full slow turn is low agency and may feel like waiting."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin playing spoon through a colander is a warm, shared moment. Risk: swatting through holes is hard to read at cat height, and Robin needs costly two-party animation."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "A shadow sweeping like a giant hand is a lovely dreamlike idea. Risk: the contrast between outcomes is subtle, and long dynamic shadows strain the 60 fps budget."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "The DELIVER and COLLECT pun suits the Depot well. Risk: both choices only move the cat to a soft spot, so the consequences feel flat and interchangeable."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Orbiting a marble like a moon is a pretty image. Risk: grab-and-orbit is not an existing cat action, and live reflections inside the marble are expensive to render."
+    }
+  ]
+}

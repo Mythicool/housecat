@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Mat Makes a Bridge",
+    "pitch": "You grab the bath mat's corner and drag it across the shallow gap between two floor tiles, making a soft bridge to Robin's slippers. Leave it bunched instead, and Robin steps over your little hill like a very careful giant."
+  },
+  {
+    "id": "H2",
+    "title": "Sock Flags",
+    "pitch": "You leap onto the drying rack's lower bar and make two socks swing into Robin's view like tiny flags. Land beside it instead, and the socks stay still while Robin searches the room for whoever made the suspicious thump."
+  },
+  {
+    "id": "H3",
+    "title": "The Pencil's Escape",
+    "pitch": "You swat Robin's pencil along the desk until it rolls into an open notebook, drawing a crooked line as it goes. Tap it the other way and it rolls into Robin's waiting hand, earning you an extremely serious inspection."
+  },
+  {
+    "id": "U1",
+    "title": "Whisk Across the Gap",
+    "pitch": "You jump onto a giant springy whisk and push its handle down until the wires touch a nearby ledge, making a bouncy bridge. Jump off early instead, and the whisk springs upright, leaving you bobbing beside the unreachable ledge."
+  },
+  {
+    "id": "U2",
+    "title": "Sand Through the Side",
+    "pitch": "You paw a broken hourglass onto its side, spilling a slow golden stream through its cracked waist to reveal a buried stepping stone. Leave it upright instead, and the sand piles around your paws until you look like a tiny desert statue."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Funnel",
+    "pitch": "You jump into a giant floating funnel and push against its wall, tipping its wide mouth toward a nearby shelf so you can drift out. Push the opposite wall instead, and the funnel turns you gently around to face where you started."
+  },
+  {
+    "id": "D1",
+    "title": "Express Ears",
+    "pitch": "You jump onto a rubber stamp marked EXPRESS, pressing it onto a blank label beneath. A conveyor rushes your box past a drowsy sorting arm, flattening your ears in the breeze. Leave the stamp untouched, and the arm gives your box a slow, puzzled turn."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Attached Label",
+    "pitch": "You pull a suction cup off a parcel label, revealing the word UPRIGHT. A machine promptly lifts the box vertical, leaving your tail hanging over its edge. Leave the cup in place, and the machine slides the box along flat."
+  },
+  {
+    "id": "D3",
+    "title": "The Label on the Scale",
+    "pitch": "You nudge a loose FEATHERWEIGHT label onto a parcel scale, and the warehouse hoist lifts your box just high enough to reach a low platform. Push the label aside instead, and the hoist stays put while your box trundles underneath."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:13:32.358Z",
+  "digest": "ca7c7fe97ed373426a62577545d613eb95ebb3ddba062fa8ad7435c231c7b80c",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: Robin learns to fold the paper around the cat, so the habit is visible and true to cat life. Risk: the newspaper fold and face-hiding animation must read clearly at cat height without costly cloth simulation."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: cats love boxes, and a machine presenting a cat like room service is a strong, readable payoff that is cheap to build. Risk: the step-out branch delivers an empty compartment, which may be too dull to try."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a scarf habit that Robin learns grows into a lopsided loop, a lasting and gentle result. Risk: scarf rope physics and the winding animation could break the 60 fps budget and be hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a tape gun that obeys a swatted label shows the Depot rule clearly with a funny paper belt. Risk: placing the label needs precise aim, and the single tidy strip is a weak reward for the second choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: dust bunnies that scatter like birds or squeeze into one indignant puff give two charming results. Risk: the strike points look alike, and flocking particles could cost frame time."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: landing position on a cork raft tips or stacks dream bubbles, which is simple and readable. Risk: the bubble effect is brief, leaves no lasting change and could be costly with many particles."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a shelf that obeys a RETURN label and piles parcels around itself fits the Depot well. Risk: the inward-facing label is hard to read at cat height, and many stacked parcels strain physics."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a giant snowflake that folds to reveal lost buttons is a pretty dream image. Risk: the opposite-point fold and slow unfold are spatially confusing, so the player cannot predict either result."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: a hanger that seems to volunteer itself is a small household gag. Risk: hook versus crossbar is too fine to read, the payoff is weak, and the title promises a honk that the pitch never gives."
+    }
+  ]
+}

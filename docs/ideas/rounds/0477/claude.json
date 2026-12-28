@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T05:26:50.470Z",
+  "digest": "ef0a5abdad36f91ae286c2efcf1f7f23c446de03fee8481efb80bb7132c8ec68",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Your face peeking from the bag versus a mysterious bag scooting backward is a joke worth repeating. Risk: turning the bag around first may feel fiddly and hide the choice."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Choosing hood or trailing lure turns one scarf into a costume or a chase with Robin. Risk: rope physics can cost frame time, and the hood may block the player's view."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Landing spot chooses glide or rise, and both outcomes read clearly as dreamlike traversal. Risk: the landing zones need clear tells, and the float physics need careful tuning."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Low clonk calls Robin and high ping knocks a mouse loose, and both are cheap with procedural sound. Risk: the two outcomes feel unrelated, and the rolling mouse stretches believability."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Light versus shadow as a bridge or a hole is a distinctive dream rule. Risk: players at cat height may not read a shadow as a solid surface, and dynamic shadows can cost frame time."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A HOLD label that machines obey fits the Depot well, and a box to climb is a clear payoff. Risk: the meow trigger is not obvious, and the second outcome leaves only a weak gag."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A row of opening locker doors gives a funny burst of hiding places. Risk: silence causing an action breaks the label logic, and the green arrow outcome is flat."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A giant spoon used as a seesaw is cheap to build and easy to read. Risk: the salute outcome is a joke with no play value, so the second choice feels empty."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A FRAGILE label that slows a machine fits the Depot theme. Risk: the other outcome only returns the label, so the choice is circular rather than a real fork."
+    }
+  ]
+}

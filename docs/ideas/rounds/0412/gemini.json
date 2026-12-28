@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T03:23:02.505Z",
+  "digest": "d25e319d3b3c41c1730c84d25080f42a0db34ccf05c50e8fc0610b3579fa824d",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "A giant flashlight switch lets you ride your own shadow across a drifting lampshade or click it dark with cheap procedural lighting, though staying pinned to the switch risks making the ride feel static."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Sitting on a RETURN label rides a conveyor to the floor while swatting it makes the roller deadpan-offer it back with cheap geometry, but the loop risks plateauing after two tries unless it escalates."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pinning or releasing Robin's tape measure gives tactile comic timing and a bright ribbon frame at cat height, though the short-cat punchline risks losing readability if Robin's reaction sits above the camera."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pulling a sleeve through laundry-basket holes or hitching a peeking ride offers charming household mischief, but procedural cloth threading through perforations risks ugly clipping at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Squeezing into a FLUFF dispenser for a paper crown or meowing for a paper throne yields two cute tactile props, though procedural crumpled paper risks clipping your ears and the meow trigger stretches label logic."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Tilting into a dignified statue beneath a KEEP UPRIGHT label is cheap and reads great at floor height, yet peeling the label off merely cancels the gag into an ordinary nap unless labels can be moved."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Grabbing a giant comb tooth to spin it into a crooked skyline gives a bold, cheap silhouette, but holding versus letting go creates weak outcome contrast and risks floaty zero-g grab controls."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Dipping a paw to leave wet tile prints is cute low-stakes mischief, yet the rival ripple-halo reflection is passive, awkward to read at cat height, and pricey to fake cleanly with procedural water."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Blinking giant shutter blades around your face is a striking beat, but drifting past is a non-choice whose tiny inverted lens reflection is hard to read, costly at 60 fps, and spatially awkward from the shutter button."
+    }
+  ]
+}

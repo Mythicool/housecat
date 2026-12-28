@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "A Patch Worth Sharing",
+    "pitch": "You loaf in a sun patch beside Robin's puzzle, and Robin slowly turns the puzzle board to keep working around you. Jump onto the windowsill instead, and the freed board turns back, revealing that your warm spot hid the last piece."
+  },
+  {
+    "id": "H2",
+    "title": "The Coat's Winter Surprise",
+    "pitch": "You swat Robin's freshly hung coat once, shaking a small flurry of snow onto your own head. Walk underneath without touching it instead, and Robin lifts the coat away, leaving you dry while a snowy heap lands in your empty spot."
+  },
+  {
+    "id": "H3",
+    "title": "The Dusting Appointment",
+    "pitch": "You rub against Robin's fluffy hand duster, and Robin gently moves it back and forth while you chase the handle, making you look like you're dusting yourself. Hide beneath the chair instead, and Robin dusts around you, leaving a neat cat-shaped gap."
+  },
+  {
+    "id": "U1",
+    "title": "The Stamp's Favorite Landing",
+    "pitch": "You jump onto a giant rubber stamp as it bounces across a floating sheet. Stay aboard and each landing leaves a crooked cat silhouette; leap off before impact and the stamp rebounds upright, printing one enormous, perfectly ordinary star beside you."
+  },
+  {
+    "id": "U2",
+    "title": "A Needle With No North",
+    "pitch": "You swat a loose compass needle floating above its giant case, sending it spinning around you like a slow clock hand. Curl up inside the case instead, and the needle settles across the rim, making your ears look like its chosen direction."
+  },
+  {
+    "id": "U3",
+    "title": "The Gigantic Eyeglass Wink",
+    "pitch": "You jump through one lens of a giant pair of floating spectacles, tilting the frame until the other lens dips over your head. Push the bridge instead, and both lenses rotate past you, briefly giving the empty air a very serious face."
+  },
+  {
+    "id": "D1",
+    "title": "Special Handling for Fluff",
+    "pitch": "You step into an air curtain beneath a scanner, and your fur billows as the machine reads your collar's FLUFF label and lowers the blower to a gentle puff. Duck under the beam instead, and the full blast sends loose packing paper dancing around you."
+  },
+  {
+    "id": "D2",
+    "title": "The Stack Takes Attendance",
+    "pitch": "You jump onto a stack of empty pallets marked COUNT EACH LAYER, and a scanner counts you as the top layer before displaying one pallet-shaped cat. Hide between two pallets instead, and the display shows the correct stack with a pair of blinking eyes inside."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Takes a Seat",
+    "pitch": "You sit on a low rotating platform marked FACE LABEL OUT, and it turns until your collar label faces the scanner, presenting your tail to the waiting robot. Swat the label around to your back first, and the platform presents your face instead."
+  }
+]

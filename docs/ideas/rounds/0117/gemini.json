@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:56:42.631Z",
+  "digest": "d62e87109b06b196af84075db0622eff16c41808bba254bdcf612f2120f599e6",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Kicking a giant wedge to prop open a lost door or loafing to drift away offers an iconic, cheap two-way toy, though aiming the backward recoil without frustrating misses is the main risk."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Landing on a giant snowflake's edge to tip upside down or its center to ride calmly makes a cheap, tactile balance toy, though inverting the camera and controls smoothly is the main risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Tugging Robin's scarf to skid across the rug or letting go to baffle them is replayable, floor-level mischief, though tuning cloth tension without physics jitter or stiff human anchoring is risky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Stamping an oversized pawprint onto a literal-minded locker or dodging its ankle-height pad is cheap, sharp Depot comedy, though reading the label at cat height and keeping the refusal lively is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting a peeking oven mitt or flopping to wear it as a giant glove delivers memorable Robin slapstick, though slipping it onto front paws and handling gloved movement cheaply is the big rig risk."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Getting hoisted with pedaling paws or freeing the tag to lift an empty harness is funny crane slapstick, though explaining how the harness attaches and animating floppy cloth cheaply is a major risk."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Staying hidden inside Robin's rattling grocery bag or popping out as its driver is cute cat comedy, though bag interior camera occlusion and passive waiting while Robin pushes undercut playability."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Parading past an inspection window on a display turntable fits the Depot's label humor, though jumping off early yields a flat idle loop and real-time reflections threaten the tight 60 fps budget."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Spinning a giant sundial to chase its shadow or let it sweep past has dreamy Under imagery, though flat shadows read poorly at cat height and both choices lack tactile feedback worth replaying."
+    }
+  ]
+}

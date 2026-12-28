@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:51:10.760Z",
+  "digest": "bf8843fc9df328a1375bd67437e52d25da00db57e7e782a3a59b77a40c34ef24",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Stretching a giant ribbon into a springy bridge or letting it curl into a nest gives two joyful Under toys, though tuning spline tension and button snapping reliably at 60 fps is the biggest risk."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Splitting Robin's slippers for a one-footed hop versus a solemn shuffle is peak cat-height mischief and cheap to build, though waiting on Robin's patrol loop can feel passive if timing drags."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Wearing a stolen 'WIPE CLEAN' label turns Depot rules into a hilarious systemic toy with clear fur-parting feedback, though attaching a label to your own back risks feeling clunky with simple grab controls."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Low-gravity batting of a giant pincushion into lightbulb or grinning-suitcase gags is cheap, tactile cat fun, though floaty swat aiming and high floating targets risk frustrating cat-height readability."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loafing to make a labeled ramp deliver you like royalty on a tray is charming, readable, and trivial to prototype, though the passive label and dull walk-on alternative limit replay after two tries."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Flipping an ice tray to turn Robin's socked walk bumpy versus tiptoeing is cheap and ultra-readable on the floor, though a binary flip feels thin after two tries and an empty floor tray seems staged."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Weight-tilting giant floating spectacles to warp a curtain pattern is a cute surreal gag, but reading the illusion from atop a lens fights cat-height framing and adds risky refraction cost at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Riding a labeled spiral chute for windswept versus flattened fur reads clearly on the cat, but the non-interactive label and unclear rim-still-slides trigger leave the choice feeling passive and thin."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Swatting an oscillating desk fan to tease Robin's reach aims for physical comedy, yet a hand-tracking fan breaks household plausibility and his upright hair happens far above cat height."
+    }
+  ]
+}

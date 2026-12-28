@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:18:08.146Z",
+  "digest": "b05b92161e10faead161010dcd96ca8a05405e5e23cf0622577b1d42fe06e92b",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Being packed until only your ears show is real cat behavior, and both choices are funny and readable. Risk: Robin's layered packing animation around a cat-shaped space is costly."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "The FRAGILE label gives the Depot's rule a clear payoff, and the nose poking out of the peanuts is charming. Risk: many peanut particles can break the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Riding the door handle as the latch clicks is a believable, well-timed thrill. Risk: Robin is hidden behind the door, so the player cannot see the cause and effect from cat height."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A note shaped by your own weight is distinctive and cheap with procedural sound. Risk: the jump-off branch is weak and feels like a nonchoice."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "The glove as a sneaky puppet opponent is playful and invites a second try. Risk: hand-puppet animation is costly, and a kitchen counter near heat may feel unsafe."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "The labeled chutes make the Depot's machine logic easy to read and cheap to build. Risk: the choice feels like a sorting test, and the HEAVY branch is never the delightful option."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The empty cup that follows you like a puzzled pet is a sweet image. Risk: drifting around a saucer has little consequence or reason to try twice."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Low-gravity drifting past buttons looks dreamy. Risk: the motion is passive and generic, and the outcome of each choice is hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A cat presented to the night as a small delivery is a striking image. Risk: the tone feels lonely, and staying put gives the player almost nothing to do."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:15:08.012Z",
+  "digest": "194d13a4938b81d7f02070e744acb939dc8d4b7bd1c116b3808dea3b128f15d4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Tactile hold-or-release tension on a marching tape gives crisp cat-height comedy and procedural zip audio, though selling Robin's kneel-and-crawl cleanly in procedural art is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Using landing position to tip a giant floating thimble into a button-hat or rattling bowl feels wonderfully physical and cheap to synth, though low-gravity rim physics can misfire or spill without hidden assists."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Turning body orientation through a sizing frame into a deadpan mugshot or tail portrait is peak Depot comedy, though backing smoothly through a frame may strain existing cat controls and labels need bold icons."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting a coaster at eye level to herd Robin's mug is natural, cheap to prototype with just a hand rig, and invites replay, though the folded-receipt fallback risks reading as a flat or unrecognizable rectangle."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Timing a giant procedural iris shutter against a drifting feather delivers a laugh-out-loud moustache sight gag, but swatting a side lever while aligning the cat's face inside the aperture is spatially awkward."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Stamping yourself APPROVED or REJECTED for a proud conveyor ride or pop-out cushion is super readable, cheap, and on-theme, though a static two-button toggle offers little tactile play after seeing both rides."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Contrasting a huge wobbly wall silhouette with a tiny spoon reflection fits The Under's dreamy scale, but aiming a beam two ways via one switch feels muddled and a legible curved reflection is costly at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Nesting in warm laundry fits household mischief well, but jumping out onto socks somehow leaving you wearing a shirt feels contrived, basket rims block cat-height views, and procedural cloth draping is fiddly."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Shipping-label humor fits The Depot, but swatting overhead text labels is hard to read at cat height, both outcomes park beside the same box, and the belly-up pose feels canned rather than driven by the truck."
+    }
+  ]
+}

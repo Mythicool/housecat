@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Coat-Check Blizzard",
+    "pitch": "You swat Robin’s snowy coat where it hangs by the door. A little avalanche lands in her open slipper; she lifts it and finds a miniature drift. Swat the other sleeve and the snow crowns your own head instead."
+  },
+  {
+    "id": "H2",
+    "title": "Window Seat for One",
+    "pitch": "You leap at a fly on the window, and it sidesteps onto the glass directly above your nose. Robin watches you slowly slide down beneath it. Crouch and wait instead, and the fly lands on your still ear."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion Understudy",
+    "pitch": "You burrow beneath the edge of a sofa cushion while Robin searches for her glasses. Your moving lump convinces her to pat the cushion; she finds your ears instead. Loaf openly beside it, and she finds the glasses beneath you."
+  },
+  {
+    "id": "U1",
+    "title": "North Has Paws",
+    "pitch": "You grab a loose compass needle floating beside its enormous case. Carry its red end toward the case and it swings around to point at your tail; carry the other end and it points stubbornly at your nose."
+  },
+  {
+    "id": "U2",
+    "title": "A Pocketful of Corners",
+    "pitch": "You jump onto a giant floating glass prism and ride it through a pale beam. Colored patches drift across your fur as it slowly rolls. Land on its flat face instead, and the patches spread across the floor beneath you."
+  },
+  {
+    "id": "U3",
+    "title": "The Missing Marble’s Moon",
+    "pitch": "You swat a giant lost marble resting in the hollow of an enormous spoon. It drifts up, carrying your reflection across its surface like a tiny moon. Climb into the spoon instead, and the marble gently rolls overhead."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Stack Passenger",
+    "pitch": "You jump onto a stack of empty pallets beneath a LIFT label. The warehouse hoist raises the whole stack, displaying you like the world’s smallest forklift driver. Hide underneath instead, and the hoist lifts the pallets away to reveal you."
+  },
+  {
+    "id": "D2",
+    "title": "Paper With a Pulse",
+    "pitch": "You hide inside crumpled packing paper beneath an INSPECT label. A scanner circles your twitching bundle and projects a neat cat silhouette on the wall. Swat your way out first, and it projects the paper’s lumpy outline instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Return Chute’s New Hire",
+    "pitch": "You climb into a small empty tote marked RETURN. A conveyor carries you to a hatch that pops open and presents you to the night supervisor. Swat the label off first, and the tote stops beside a stack of waiting totes."
+  }
+]

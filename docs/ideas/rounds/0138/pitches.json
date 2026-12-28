@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Coat's Indoor Winter",
+    "pitch": "You bat Robin's snow-dusted coat where it hangs by the door. One pawful falls into your water bowl and floats like a tiny iceberg; tug the hem instead and the snow lands on Robin's waiting boot, giving it a ridiculous white moustache."
+  },
+  {
+    "id": "H2",
+    "title": "Fly on the Pane",
+    "pitch": "You leap at a fly on the window and leave a pair of foggy pawprints. Wait on the sill instead, and the fly lands between them; Robin looks over to find you apparently framing your very small, very smug guest."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion Folder",
+    "pitch": "You hook a claw into Robin's accordion file and pull. Open it wide to make a pleated bridge onto the sofa, or push it shut and watch the paper tabs spring up in a row like an audience with excellent posture."
+  },
+  {
+    "id": "U1",
+    "title": "North for a Moment",
+    "pitch": "You swat a loose compass needle drifting beside two giant cups. Nudge its painted end to point at the nearer cup and it settles into a slender bridge; flip it around and the needle drifts to the farther cup, carrying you sideways like a dignified weather vane."
+  },
+  {
+    "id": "U2",
+    "title": "A Rainbow You Can Stand On",
+    "pitch": "You push a giant glass prism across a floating windowsill. Set it flat to cast a broad rainbow path to a nearby saucer; tip it onto an edge and the rainbow narrows toward a spoon, painting your belly in stripes as you cross."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Zipper Pull",
+    "pitch": "You grab the oversized pull on a drifting coin purse and kick away. Zip it closed to squeeze out a slow puff that carries you to a nearby saucer; unzip it instead and a single giant button floats out, offering a wobblier ride."
+  },
+  {
+    "id": "D1",
+    "title": "Pallet Boarding",
+    "pitch": "You bump an OPEN label onto a stack of empty pallets. The warehouse forklift spreads them into steps up to a low shelf; bump a CLOSE label onto the stack instead, and it neatly restacks them around you, leaving your face framed in a square."
+  },
+  {
+    "id": "D2",
+    "title": "Paperwork Has Volume",
+    "pitch": "You drag crumpled packing paper beneath a parcel chute. Bump a FLATTEN label onto it and the press makes a ramp to the conveyor; use EXPAND instead and a blower puffs it into a noisy paper cloud with your tail poking out."
+  },
+  {
+    "id": "D3",
+    "title": "The Night Shift's Nameplate",
+    "pitch": "You swat a loose luggage tag onto the sorting table and bump a TURN label onto it. The machine rotates the tag into a bridge to a nearby bin; use LIFT instead and it raises the tag like a sign announcing your arrival."
+  }
+]

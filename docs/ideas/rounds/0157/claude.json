@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T18:21:55.620Z",
+  "digest": "22db7c29348c33e055f66fb13215e3105968c48b47e367fd9931c9d83c56a3e3",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Both choices pay off at floor level: a tidy trail that leads Robin to the empty bowl, or a comic crouching search. Risk: crumb nudging and Robin's search route must read clearly and not feel fiddly."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hearing your own meow announced by a machine is funny and makes you want to try the other choice. Risk: the loop can get repetitive, and the crate's route must stay visible from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant mitten that waves back, and riding inside it like a captain, are both charming outcomes. Risk: floaty drifting may feel aimless, and finger-puff deformation adds animation cost."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "A staircase versus a pointless island is a clear, playful fork with something you can walk on. Risk: pushing the piece into its gap needs forgiving snapping, or the choice turns into a precision chore."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Body weight tipping a label shows the Depot's label rule well. Risk: the hidden label and scanner chain is hard to read at cat height, and the centered choice feels like nothing happened."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Teaching Robin to call back to the timer is a sweet, cheap, sound-led bond. Risk: the result is mostly audio and slow to appear, and the quiet choice gives the player little to see."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A door that bows to you is readable and cheap, and it lasts. Risk: hiding the label just leaves a shut door, which reads as a block or a failure, not a fun alternative."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Drifting past giant numbers on a coiling tape is dreamy and cheap to build with splines. Risk: the link between swat direction and coil shape is abstract, and both outcomes feel alike."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Believable and cheap, and Robin's puzzled tub check fits the household tone. Risk: leaving the plug out produces no visible result, so there is little reason to try it twice."
+    }
+  ]
+}

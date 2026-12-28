@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T09:08:19.681Z",
+  "digest": "68cc3e8add124623c3e6c0380e9adbd3804523d28fe9669a3f42511f194ceb95",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Misdirecting a blind warehouse label system onto yourself or a cushion is a hilarious, cheap systemic hook, though sloppy label placement or printer spam could clutter props and cause softlocks."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Landing on the rim versus center turns cheap radial geometry into a crisp low-gravity platform-or-portal choice, though floaty air control could make the threshold feel accidental without clear radial cues."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Dragging Robin's slipper into a chase or a cozy ambush delivers peak cat-height floor comedy, though procedural leg animation risks looking stiff or turning Robin's reactions into brittle canned beats."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Using loaf versus hang postures to tip a hand truck and shove your face into a door scanner is sharp physical comedy, though it risks feeling like a one-joke ride unless both outcomes unlock distinct warehouse reactions."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Swatting SLOW or HOLD turns a parcel chute into a cute shop-window sight gag with clean Depot fit, though gameplay turns passive mid-ride and overhead labels plus spiral camera motion hurt cat-height readability."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Shifting weight inside Robin's basket to spill a sleeve or stow away for an ear-poking reveal is charmingly feline, though procedural cloth draping is costly and leaning away feels loosely tied to Robin lifting it."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding an unspooling ribbon arc feels dreamy and tactile, though tangle-free curling ribbon physics are expensive at 60 fps and the early-release mustache gag reads poorly at cat height with little traversal payoff."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Floating inside a giant whisk creates an amusing rotating centerpiece, though wire-cage collision and camera occlusion make entry finicky while jumping out early feels like abandoning the toy rather than a real choice."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Graduated swats on a hinged lemon squeezer are dirt-cheap to prototype and readable on the floor, though without Robin or broader spatial consequences it plays as a two-second fidget toy you would rarely revisit."
+    }
+  ]
+}

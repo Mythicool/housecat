@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Crumb Census",
+    "pitch": "You follow a crumb trail across the kitchen and swat the last crumb under Robin's chair. Robin sweeps toward the empty end, leaving the rest untouched. If you eat that crumb instead, Robin follows the trail straight to you."
+  },
+  {
+    "id": "H2",
+    "title": "Cord Curiosity",
+    "pitch": "You hook a loose lamp cord with one paw and tug until the shade tilts toward Robin's crossword. Robin peers into the sudden spotlight. If you leave the cord alone, Robin settles back and the crossword stays comfortably dim."
+  },
+  {
+    "id": "H3",
+    "title": "The Patient Potholder",
+    "pitch": "You settle perfectly still on a quilted potholder while Robin cooks. Robin reaches for it, spots your ears, and fetches another. If you grab the potholder and drag it away, Robin follows the tiny oven mitt thief instead."
+  },
+  {
+    "id": "U1",
+    "title": "Piece of Somewhere Else",
+    "pitch": "You jump onto a giant floating jigsaw piece, tipping it toward either of two gaps. One reveals a painted sky beneath you; the other frames an enormous painted eye that seems to watch you float past."
+  },
+  {
+    "id": "U2",
+    "title": "A Top-Heavy Decision",
+    "pitch": "You land on the broad rim of a giant wooden top drifting in low gravity. Walk around its edge and its painted stripes wind into a blur; stay perfectly still and the top slowly turns you upside down instead."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Whisk",
+    "pitch": "You grab a wire loop on a giant floating whisk and drift inside its cage. Swat a second loop to make the wires gently wobble around you, or stay still and watch a stray bubble float through untouched."
+  },
+  {
+    "id": "D1",
+    "title": "Special Delivery, One Cat",
+    "pitch": "You sit beneath a label marked OPEN on an automatic loading door, and the warehouse raises it to reveal a waiting trolley. Jump onto the nearby CLOSED label instead, and the door lowers a little parcel flap to admit you alone."
+  },
+  {
+    "id": "D2",
+    "title": "Inspection by Whisker",
+    "pitch": "You stand perfectly still beneath the inspection lamp, and its label reader stamps your shadow APPROVED on the floor. Swat the dangling REJECT label first, and the lamp projects a giant red X beside your very surprised shadow."
+  },
+  {
+    "id": "D3",
+    "title": "The Indecisive Turntable",
+    "pitch": "You jump onto a parcel turntable beside two labels: FACE FORWARD and FACE WALL. Swat either label onto the platform, and the machine slowly presents you to the empty aisle or parks you nose-first before a blank wall."
+  }
+]

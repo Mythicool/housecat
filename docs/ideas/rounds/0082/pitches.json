@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Measuring Assistant",
+    "pitch": "You hook a paw over the tape measure while Robin measures a table. Hold it still and Robin reaches the far edge; let it slide and the yellow strip curls around your loaf, making Robin measure you instead."
+  },
+  {
+    "id": "H2",
+    "title": "Fresh Laundry, Firm Opinion",
+    "pitch": "You jump into a laundry basket as Robin folds warm towels. Knead the top towel and it slumps over the rim like a sleepy tongue; curl up beside it instead and Robin folds around you, leaving a cat-shaped gap."
+  },
+  {
+    "id": "H3",
+    "title": "The Plant's Uninvited Gardener",
+    "pitch": "You rub your cheek against a low houseplant's broad leaf. Push gently and the leaf springs back to brush your whiskers; press harder and it flips inside the pot, leaving you staring at a very sudden bald patch."
+  },
+  {
+    "id": "U1",
+    "title": "A Beam With Edges",
+    "pitch": "You swat a flat flashlight drifting beside a giant lost mitten. Turn its beam toward the mitten and your enormous shadow gives you floppy fingers; point it away and the mitten casts a shadow that seems to wear you."
+  },
+  {
+    "id": "U2",
+    "title": "The Shutter's Patient Blink",
+    "pitch": "You jump onto an old camera shutter floating above a giant lost scarf. Land on its rim and the blades close around your tail's shadow; land in the center and they open, revealing your face reflected in the lens below."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Whisk's Nest",
+    "pitch": "You grab a giant lost kitchen whisk drifting through the air. Pull one wire and the others spread into a floating nest; push it instead and they bunch together, gently popping you out beside an impressively empty cage."
+  },
+  {
+    "id": "D1",
+    "title": "Counterfeit Customer",
+    "pitch": "You hop onto the returns counter and swat one of two labels onto your fur. The return label sends a belt backward beneath you; the keep label raises a clear display cover, presenting you as the counter's newest acquisition."
+  },
+  {
+    "id": "D2",
+    "title": "The Upright Delivery",
+    "pitch": "You climb onto a hand truck and paw either its upright or sideways label. The warehouse tips the truck back and rolls you along like a stately parcel, or lays it flat and slides you under a low shelf."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Thorough Dusting",
+    "pitch": "You rub against a label dispenser beside a dusting machine. Wear the clean label and its soft brushes sweep your fur into a ridiculous crest; wear the dusty label and the brushes polish the floor around your carefully untouched paws."
+  }
+]

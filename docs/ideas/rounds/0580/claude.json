@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:58:35.531Z",
+  "digest": "bc3f9e173a3ae92c62302b8a2dafd8e2c794f1454dd60e2e11a025f85308079d",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Stillness turns off a real motion sensor, so the label logic is easy to read and cheap to build. Risk: the wait for the light to switch off may feel slow."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A swat that makes empty trousers dance is funny, real mischief, and a sock cape rewards patience. Risk: cloth swing and chained motion may cost frame time."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Covering TOP or BOTTOM is a clever use of labels, and a foam hat on the ears is a charming result. Risk: small label text may be hard to read at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin folding the flap over a still cat is a lovely household moment. Risk: stepping off only earns a stamp sniff, so that choice feels flat."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "One dot or six dots is a clear dream choice, and the bouncy cushions invite play. Risk: landing on a turning domino may feel fiddly, and the hook is thin."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A basket stuck sideways to a wall is a funny result of a machine obeying a label. Risk: the chain from cup to label to hoist may be hard to follow."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Treats on squares or one hidden treat gives a small search game with Robin. Risk: tiny props and a weak contrast make the choice feel minor."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Pulling a giant zipper to free feathers is a strong dream image. Risk: teeth closing around the cat may look threatening, and feathers cost particles."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Sand that forms a moustache or a ruff is whimsical cosmetic play. Risk: many sand particles strain 60 fps, and the choice has little effect beyond looks."
+    }
+  ]
+}

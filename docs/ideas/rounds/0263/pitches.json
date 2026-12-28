@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cord Under the Sofa",
+    "pitch": "You paw the slack lamp cord and discover its shadow connects to a forgotten toy mouse under the sofa. Tug gently and the mouse peeks out; leave the cord alone and Robin retrieves it, earning a deeply suspicious stare."
+  },
+  {
+    "id": "H2",
+    "title": "The Wall Has a Tail",
+    "pitch": "You swat the spring doorstop beside Robin's chair, making it wobble and buzz. Keep a paw on it and the noise stops, leaving Robin searching for the culprit; let go and it twangs again, sending Robin's eyebrows skyward."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue's Secret Passenger",
+    "pitch": "You pull a tissue from its box and uncover the feather that Robin absentmindedly tucked inside. Drag the tissue away and the feather follows like a ridiculous tail; release it and the feather stays perched on the box."
+  },
+  {
+    "id": "U1",
+    "title": "A Top Too Proud to Fall",
+    "pitch": "You jump onto a giant wooden top floating on its side. Walk toward its point and it slowly turns upright beneath you; stay near its broad end and it rolls instead, carrying you past its enormous painted grin."
+  },
+  {
+    "id": "U2",
+    "title": "The Lid That Waits for You",
+    "pitch": "You land on a giant music box lid and notice it rise whenever you stand still. Stay put and a tiny painted dancer appears beneath your paws; pace across the lid and it closes, leaving only her hat visible."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Mitten's Thumb",
+    "pitch": "You crawl into a giant floating mitten and push your head into its thumb. Keep pushing and the thumb slowly points at a nearby moonlike pearl; back out and it droops, making the mitten appear terribly disappointed."
+  },
+  {
+    "id": "D1",
+    "title": "Inspection in Duplicate",
+    "pitch": "You sit beneath an inspection lamp labeled COPY, and the warehouse projects your enormous silhouette onto a parcel. Swat the label away and the light returns to the box; leave it there and your shadow receives a second inspection."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Short Departure",
+    "pitch": "You step onto a dock leveler marked SHIP, and it slowly lowers toward a waiting cart. Jump onto the cart and it carries you one cat length; stay on the leveler and it rises again, returning you to your starting pose."
+  },
+  {
+    "id": "D3",
+    "title": "The Crinkle Department",
+    "pitch": "You hide beneath a loose parcel label marked CUSHION, and a dispenser gently releases one sheet of crinkly packing paper over you. Push the label off and it stops; remain hidden and a second sheet makes your disguise magnificently obvious."
+  }
+]

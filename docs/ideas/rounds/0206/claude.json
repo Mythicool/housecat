@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T19:57:00.819Z",
+  "digest": "6e08305d74f7e99e5ff54abf5439342c4b73e7463af0cb2489fc5e2362a163ce",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Real cat behaviour with two warm, funny outcomes: a sock blanket or a sock on Robin's nose. Risk: Robin's packing animation and reach timing must read clearly, or staying still feels like idling."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "The FILL label makes the rule instant, and the single peanut in a cat-shaped hollow is a great payoff. Risk: hundreds of peanut particles could break the 60 fps budget, so it needs instanced or faked fill."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "The accordion wheeze suits procedural sound, and a slow lift to a button rewards patience. Risk: one path is pure waiting, so the bellows need visible, audible progress to make staying feel like a choice."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hanging on a door handle is iconic cat mischief and easy to read at cat height. Risk: the let-go outcome is a non-event, and the shirt-on-head reveal needs a clear setup to feel earned."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A fur moustache on a CLEAN brush is a strong visual gag. Risk: a fur clump is hard to read at cat height, and presenting it to a carton is a weak payoff for the swat path."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Shifting weight along a slow paper blade is a tactile, dreamlike idea. Risk: scoop and miss look similar from cat height, and blade-weight physics may need a lot of tuning."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A tea-towel cape from a swatted peg is charming and cheap to build. Risk: the leave-it outcome reads as a penalty rather than a fun result, and the link to the hiding place is unclear."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "The TURN label is readable and a cheap prototype. Risk: both outcomes just move the cat to a different spot, so the startled cartons need far more personality to make the choice worth repeating."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A giant marble orbiting brush bristles looks lovely. Risk: hitting the swirl side or the clear side needs precise aim that is hard to read, and the two outcomes give little emotional contrast."
+    }
+  ]
+}

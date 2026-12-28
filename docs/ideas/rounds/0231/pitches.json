@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Draining Board Orchestra",
+    "pitch": "You swat a spoon on the dish rack and watch it slide beneath a row of cups. Robin catches the spoon before it escapes; leave it alone and Robin lifts the rack, revealing the spoon balanced across two handles."
+  },
+  {
+    "id": "H2",
+    "title": "The Board That Gives You Away",
+    "pitch": "You hide beside the squeaky floorboard as Robin approaches, then choose whether to pounce across it. If you do, Robin spots you and jumps; wait instead, and Robin steps on it first, startling both of you."
+  },
+  {
+    "id": "H3",
+    "title": "The Wobbly Hairbrush",
+    "pitch": "You nudge Robin's hairbrush toward the edge of the table, then decide whether to push it off. It lands bristles up, and Robin carefully rescues it; leave it teetering and Robin steadies it while you watch from inches away."
+  },
+  {
+    "id": "U1",
+    "title": "A Sail Below the Sand",
+    "pitch": "You dig beside a buried toy sailboat and choose which end to uncover. Free the bow and the boat rises nose first, lifting you on its deck; free the stern and it floats up backwards, leaving you riding the mast."
+  },
+  {
+    "id": "U2",
+    "title": "The Telescope's Other End",
+    "pitch": "You jump onto a giant telescoping spyglass and pull a section outward with your paws. Extend it fully and a distant floating sock appears enormous through the lens; push it closed instead, and the sock shrinks to a speck."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Tea Strainer",
+    "pitch": "You leap inside a giant floating tea strainer and swat its handle. Push gently and it slowly turns you upside down beneath its mesh; push hard and it flips over, leaving you perched on top like a furry teapot lid."
+  },
+  {
+    "id": "D1",
+    "title": "Weight for the Curtain",
+    "pitch": "You loaf on the weighbridge until its label reader flashes, then choose whether to stay or hop off. Stay and a padded curtain closes around you for weighing; hop off and it closes around an empty square of floor."
+  },
+  {
+    "id": "D2",
+    "title": "An Arrow with Conviction",
+    "pitch": "You swat a loose direction arrow on your parcel label before a conveyor junction. Point it left and a brush neatly parts your fur; point it right and another brush sweeps your fur into a ridiculous peak."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Parcel Nest",
+    "pitch": "You hide inside an open packing sleeve and wait as a machine reads its label. Poke your head out and it folds the sleeve into a snug collar; stay hidden and it folds the ends into two oversized ears."
+  }
+]

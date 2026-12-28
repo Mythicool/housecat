@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Traveling Cube",
+    "pitch": "You swat an ice cube from the tray toward the sink or across the counter. The wet trail reveals a dusty paw print you made earlier; at the sink, the cube vanishes with a tiny plop."
+  },
+  {
+    "id": "H2",
+    "title": "Handle With Whiskers",
+    "pitch": "You jump for a door handle with a sock hanging from it. Grab the toe and the sock unrolls into your face; grab the cuff and it comes free, leaving Robin's missing hair tie dangling underneath."
+  },
+  {
+    "id": "H3",
+    "title": "The Magnificent Potato",
+    "pitch": "You nose a potato on the kitchen floor toward Robin or under the table. Robin catches it and offers it back like a ball; under the table, it rolls into a row of other escaped potatoes."
+  },
+  {
+    "id": "U1",
+    "title": "Dots in Formation",
+    "pitch": "You leap onto either end of a giant floating domino, tilting it toward a neighboring tile or away. One choice sends a slow wave through a hovering row; the other flips your tile, revealing a single enormous dot underneath."
+  },
+  {
+    "id": "U2",
+    "title": "The Unscheduled Breeze",
+    "pitch": "You swat a giant paper windmill blade forward or backward. Forward, it spins and blows a floating feather into your whiskers; backward, its folds open just enough to reveal a tiny doodled face at the hub."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Large Zipper",
+    "pitch": "You grab the pull of a giant floating zipper and drift upward or downward along its teeth. Upward, you close a gap around a hovering button; downward, you open it and the button floats through like a smug moon."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Portrait",
+    "pitch": "You swat the loading bay light toward a parcel labeled PHOTOGRAPH or one labeled SHADE. The warehouse follows the chosen label: a camera flashes your enormous shadow on the wall, or an awning drops over your head."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut Forecast",
+    "pitch": "You jump into a shallow bin of packing peanuts beside boxes labeled POUR and PUFF. Landing near POUR sends a pale cascade into a waiting carton; near PUFF, the blower lifts the peanuts into a ridiculous cloud around you."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Roller",
+    "pitch": "You loaf on either end of an address roller beside labels reading NEAR and FAR. The machine rolls you to the nearby sorting mat or the far end of the belt, where a waiting brush gives your tail a formal parting."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Cube Undercover",
+    "pitch": "You swat an ice cube from Robin's tray toward the rug or leave it on the kitchen tile. On the rug, it hides in the pile and later leaves a suspicious wet paw-shaped patch; on tile, it skitters straight back to Robin."
+  },
+  {
+    "id": "H2",
+    "title": "Handle With Whiskers",
+    "pitch": "You jump and hang from the bedroom door handle, or sit beneath it and meow. The handle dips, but the door stays shut until Robin opens it from inside and finds you dangling; if you meow, Robin opens it with a blanket ready."
+  },
+  {
+    "id": "H3",
+    "title": "The Quiet Kneading Test",
+    "pitch": "You knead Robin's padded knee or curl up beside it while Robin reads. Kneading slowly pushes one sock down until Robin notices and wiggles bare toes at you; curling up leaves the sock on, and Robin rests a hand against your back."
+  },
+  {
+    "id": "U1",
+    "title": "Double Six, Single Cat",
+    "pitch": "You jump onto one end of a giant floating domino or push its edge from below. Landing tips the opposite end up and gently launches a stranded teacup into a slow somersault; pushing underneath flips the domino and reveals its enormous blank face."
+  },
+  {
+    "id": "U2",
+    "title": "A Breeze for Nobody",
+    "pitch": "You swat a giant paper windmill's lower blade or cling to its hub. Swatting sends the blades turning until their striped shadows briefly dress you like a peppermint; clinging keeps them still while the whole windmill slowly revolves around you."
+  },
+  {
+    "id": "U3",
+    "title": "The Lost Measuring Spoon",
+    "pitch": "You leap into the bowl of a giant measuring spoon or bat its handle. In the bowl, your weight tips it just enough to pour a floating pearl button into your lap; batting the handle sends the empty spoon spinning away."
+  },
+  {
+    "id": "D1",
+    "title": "Night Shift Eclipse",
+    "pitch": "You jump onto a loading bay light's pull cord or loaf on the illuminated parcel below. Pulling switches the lamp off, and a glow-in-the-dark DELIVERY label appears across your fur; loafing keeps the light on and casts your ears enormously across the bay."
+  },
+  {
+    "id": "D2",
+    "title": "Peanut Packing Department",
+    "pitch": "You dig into a box of packing peanuts or sit on its PEANUTS INSIDE label. Digging sends peanuts tumbling onto the belt, where a machine funnels them back over your head; covering the label makes it send the box onward without its confetti shower."
+  },
+  {
+    "id": "D3",
+    "title": "The Two-Stop Chute",
+    "pitch": "You peel the FIRST label from a parcel or leave it beside the visible SECOND label. With both labels, the chute visits two shelves in order; without FIRST, it skips straight to the second, where a soft brush promptly sweeps your whiskers sideways."
+  }
+]

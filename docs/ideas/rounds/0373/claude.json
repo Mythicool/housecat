@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:01:05.527Z",
+  "digest": "b9592c9a39b197034a94d14ac4dce3589ce561320032aa32ea9fbcd5f1357a4a",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A box-as-hat is instant cat comedy, readable at floor height and cheap to build. Risk: a mouse under a tissue box feels staged unless the earlier scene sets it up."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Pull speed picks which label the machines obey, which is the Depot premise in its purest form. Risk: players may not see slow versus fast as a choice without a clear tension cue."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "The surprised robot holding a plush cat is a strong reveal, and LISTEN fits the label logic. Risk: telling a short meow from a long one needs a clear input and feedback."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant lost waffle fits The Under well, and a dust bunny wearing your pawprint is charming. Risk: the choice can feel like a blind guess, so the glint must invite a second try."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Rising chalk lines that form a door or stairs look dreamlike and distinctive. Risk: the staircase leads nowhere, so neither result pays off, and the line particles may strain 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin talking to a flat frame is a gentle joke, and the kitten photo adds warmth. Risk: a hidden photo behind the frame is hard to read at cat height and lacks believable cause."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "A courier robot looping around the cat is a funny, visible result. Risk: a map corner is not a label, so it weakens the rule that machines obey labels."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin snagged and dressed for a walk with the cat is a sweet shared moment. Risk: a paw swat that opens an umbrella strains household believability and is fiddly to animate."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A bead necklace on a cat is a cute image. Risk: the two results contrast weakly, and the counting theme gives no clear reason to try the other choice."
+    }
+  ]
+}

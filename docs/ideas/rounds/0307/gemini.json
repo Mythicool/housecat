@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:38:11.873Z",
+  "digest": "cffc05a5d76580335fa83580b7da9c58c4bd86141384feba8c1dd15cff4c4fa5",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Sticking an applause label onto a packer or your own fur creates a hilarious, systemic Depot toy, though self-applying a tag must read clearly with existing cat actions without the clapping growing grating."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Choosing between a brisk Express dump and a comically careful Fragile lowering nails Depot slapstick cheaply, though the slow ride risks feeling sluggish if the reversing conveyor is hard to spot from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Turning a coiled tape measure into either a springy seesaw or an unwinding comet via curling up is pure dreamlike cat logic, though keeping the ribbon legible and cheap at 60 fps requires careful procedural faking."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Swatting a door tag to enter the warehouse or waiting to claim an empty box is a crisp, cheap cat punchline, though restraint is easy to miss and the box needs tactile follow-up so it feels playable, not one-off."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Prying into a luminous button-filled tin or riding its gently spinning lid offers a lovely surreal contrast, though faking bright reflections at 60 fps is tricky and staying outside risks feeling purely passive."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Pulling the tub plug yourself or meowing for Robin to uncover the twin toy fish is a charming household gag, though staging Robin and a fish hidden beneath the cat cheaply risks reading like a brittle cutscene."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Nudging giant sofa-lost jigsaw pieces together or apart is cheap to prototype and fits The Under, though tab-and-gap alignment is hard to read at cat height and drifting apart offers little payoff to try twice."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting a kitchen crumb to uncover a hidden mouse hints at playful sleuthing, but both cause-and-effect chains feel contrived and Robin sweeping up the trail plays like a flat dead-end rather than a second delight."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Varying push force on a wobbly egg cup beside Robin's paper taps classic cat mischief, but a shed whisker on a rolling cup is too tiny to read at cat height and neither branch earns a reaction from Robin."
+    }
+  ]
+}

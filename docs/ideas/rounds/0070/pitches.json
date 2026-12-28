@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sock Diplomat",
+    "pitch": "You swat a sock hanging from the drying rack. Flick it gently and it lands on Robin's shoulder like a tiny shawl; pull harder and the whole sock slips over your head. Robin applauds either fashion decision."
+  },
+  {
+    "id": "H2",
+    "title": "Cube With Stage Fright",
+    "pitch": "You paw an ice cube across the kitchen floor. Nudge it toward Robin and it spins between their feet, making them dance; push it under the fridge and Robin lies flat to retrieve it, nose to nose with you."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Emerges",
+    "pitch": "You grab a tissue from its box. Pull slowly and the next one rises behind it like a white flag; yank it and several follow in a billowing chain. Robin tries to stuff them back while you supervise."
+  },
+  {
+    "id": "U1",
+    "title": "Sand Between Seconds",
+    "pitch": "You jump onto a broken hourglass and swat its drifting sand. Send the grains through the narrow neck and they form a glittering stream; scatter them through the crack and they hover around you like an enormous sandy halo."
+  },
+  {
+    "id": "U2",
+    "title": "A Very Tall Full Stop",
+    "pitch": "You leap onto a floating domino and land near either end. One end tips its spots toward you, making a black stepping-stone path; the other reveals a blank white slide. You drift down whichever side you chose."
+  },
+  {
+    "id": "U3",
+    "title": "The Sleeping Zipper",
+    "pitch": "You grab the huge pull of a lost zipper and float along its teeth. Drag it closed to make a narrow silver walkway; tug it open to release two curling fabric edges that bounce you apart like a sleepy pair of eyebrows."
+  },
+  {
+    "id": "D1",
+    "title": "Priority Plunger",
+    "pitch": "You press a suction cup onto a parcel label and pull. Lift the EXPRESS label onto your back and the sorter whisks you down a short chute; move the HOLD label instead and a machine parks you neatly on a shelf."
+  },
+  {
+    "id": "D2",
+    "title": "Spotlight for Delivery",
+    "pitch": "You swat the loading bay light toward one of two labels stuck to your fur. Lit as INSPECT, you get a slow revolving platform; lit as DISPATCH, you ride a short conveyor past the same lamp like a departing celebrity."
+  },
+  {
+    "id": "D3",
+    "title": "The Scale's Little Guest",
+    "pitch": "You jump onto the warehouse scale beside two loose labels. Sit on LIGHT and the machine raises you gently to a high shelf; sit on HEAVY and it lowers you to floor level, where a robotic arm strains theatrically to lift you."
+  }
+]

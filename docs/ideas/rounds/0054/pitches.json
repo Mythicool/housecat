@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Unfinished Portrait",
+    "pitch": "You rub your cheek against a frosted window, clearing a patch that reveals Robin making a ridiculous face outside. Rub a second patch and Robin adds another face; walk away and you leave one lonely eye peering through."
+  },
+  {
+    "id": "H2",
+    "title": "The Mat's Other Occupant",
+    "pitch": "You hook a claw under the bath mat and lift its corner, revealing a toy mouse Robin thought was lost. Drag the mat aside and Robin discovers it; let the corner fall and you can keep the mouse's hiding place."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion Confession",
+    "pitch": "You jump onto a sofa cushion, squeezing a forgotten knitted glove from the gap beside it. Bat the glove into view and Robin tries it on upside down; settle on the cushion instead and its fingers slowly wave behind you."
+  },
+  {
+    "id": "U1",
+    "title": "Crumbs in Orbit",
+    "pitch": "You swat a giant rubber eraser, sending a cloud of tiny rubber crumbs drifting around it like moons. Jump through the cloud to scatter them across the sky, or loaf beneath it and watch the crumbs crown your ears."
+  },
+  {
+    "id": "U2",
+    "title": "The Whisk's Wide Secret",
+    "pitch": "You jump between the wires of a giant springy whisk and press them apart, revealing a lost marble tucked inside. Let go and the whisk pops the marble into a slow orbit; stay wedged in and wear it like a helmet."
+  },
+  {
+    "id": "U3",
+    "title": "A Pocketful of Sky",
+    "pitch": "You grab the loose thread of an enormous floating coat pocket and pull, turning it inside out to reveal a tiny cloud. Release the thread and the pocket swallows it again; climb inside first and emerge wearing the cloud."
+  },
+  {
+    "id": "D1",
+    "title": "The Reel Deal",
+    "pitch": "You swat a cord reel bearing a large CAT label, unrolling its cord across a floor sensor. A machine rolls over to collect you, then follows the retreating cord as you walk away; leave it stretched out and the machine waits politely."
+  },
+  {
+    "id": "D2",
+    "title": "Marked for a Stretch",
+    "pitch": "You step on a rubber stamp and print a large STRETCH symbol on the paper beneath it. A label reader makes the nearby packing arms extend toward you; stamp the blank side instead and the arms fold themselves into a neat loaf."
+  },
+  {
+    "id": "D3",
+    "title": "The Chute's Day Off",
+    "pitch": "You grab a dangling CLOSED label and drop it onto a parcel chute's reader. The chute folds shut and presents its flat top as your bed; leave the label hanging and it stays open, sliding an empty box gently past your nose."
+  }
+]

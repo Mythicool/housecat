@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Laundry Basket Orchestra",
+    "pitch": "You leap into Robin’s laundry basket and knead either the towel or the pile of socks. The towel makes the basket rock, and Robin steadies it with one foot; the socks spill out, leaving you wearing a very lopsided crown."
+  },
+  {
+    "id": "H2",
+    "title": "The Slipper Parade",
+    "pitch": "You grab the toe of Robin’s empty slipper and drag it across the floor, or hide inside it and wait. Dragging makes its partner tumble after you; hiding makes Robin slide the slipper forward until your surprised face emerges."
+  },
+  {
+    "id": "H3",
+    "title": "The Kneading Cushion",
+    "pitch": "You knead one end of a squishy sofa cushion, or curl up in its middle. Kneading makes the far end rise under Robin’s elbow; curling up makes both ends fold around you until only your mildly offended ears show."
+  },
+  {
+    "id": "U1",
+    "title": "Aperture Acrobat",
+    "pitch": "You float toward a giant old camera shutter and swat its broad lever in either direction. One way opens the blades into a landing ledge; the other closes them gently around your middle, presenting you like the world’s fluffiest photograph."
+  },
+  {
+    "id": "U2",
+    "title": "Ribbon Wrangler",
+    "pitch": "You grab the end of an unspooling ribbon and drift above or below its giant spool. Above, the ribbon stretches into a taut walkway; below, it loops around you and gently swings you back and forth like its favorite toy."
+  },
+  {
+    "id": "U3",
+    "title": "The Saucer’s Second Moon",
+    "pitch": "You jump onto the rim of a giant floating teacup, or land in its empty saucer. The cup tips and slowly revolves around you like an enormous helmet; the saucer sends you gliding in a dignified little circle."
+  },
+  {
+    "id": "D1",
+    "title": "The Upright Parcel",
+    "pitch": "You jump onto a hand truck’s toe plate and swat either its UPRIGHT or FLAT label. The truck obediently tilts you against a padded backrest or lays you on a loading mat, where its wheels salute with a squeak."
+  },
+  {
+    "id": "D2",
+    "title": "Chute Yourself",
+    "pitch": "You grab a loose FAST label on a spiral chute or leave its SLOW label showing, then hop in. FAST sends you around in a brisk blur; SLOW delivers you with a stately turn at each bend and a final squeak."
+  },
+  {
+    "id": "D3",
+    "title": "Handle with Curiosity",
+    "pitch": "You loaf on a padded packing table and swat either the HANDLE WITH CARE label or the SHAKE TO SETTLE label. The table gently carries you to a cushion or gives you a tiny wobble that rearranges your whiskers."
+  }
+]

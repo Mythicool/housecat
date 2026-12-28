@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:53:29.676Z",
+  "digest": "e7897f6ea8145d02f20af58b688450348a66cf0628f41d970a80638c5fe5f3cf",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: hopping in to become Robin's surprised passenger is believable and worth repeating. Risk: the carried trip removes player control, so it must be short and keep the cat's reactions lively."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: moving a label to steer the tray shows the Depot rule at cat height. Risk: players may not see that the label can be dragged, so it needs a strong visual cue."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: wearing OPEN turns the cat into a parcel the machine obeys, a lovely twist. Risk: both choices end with an open door, so the two outcomes must look clearly different."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: steering a crumb trail to call Robin or the moustached vacuum is funny and readable. Risk: real cats fear vacuums, so the nozzle must stay playful and never threatening."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: fitting the piece versus seeing its cardboard belly gives a dreamlike change of view. Risk: going beneath the floor needs a camera transition that is clear but cheap."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: riding a giant marble while your reflection rolls inside is pure delight. Risk: real-time refraction and reflection may break the tight 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: a numbered tape spiral is a distinctive image for The Under. Risk: being wrapped can read as trapped, and the curling tape physics is costly to prototype."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: a dancing plug under the tap is a nice small sight. Risk: water rising around a cat suggests distress, and the water simulation costs performance."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the lamp inspecting a cat in a paper tray is charming. Risk: picking BED or DESK feels like a menu, not a physical cat action, so the choice is weak."
+    }
+  ]
+}

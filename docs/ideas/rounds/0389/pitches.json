@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Pastry Escort",
+    "pitch": "You nudge a rolling pin across the kitchen floor. Robin follows it on hands and knees, trying to retrieve it; nudge it toward the table and she has to crawl under it. Leave it alone and she simply picks it up."
+  },
+  {
+    "id": "H2",
+    "title": "The Yellow Visitor",
+    "pitch": "You pin the extended tape measure with one paw while Robin gently reels it in. Its curved end pops upright like a tiny yellow head. Lift your paw instead and it zips away, leaving Robin inspecting your mysteriously innocent foot."
+  },
+  {
+    "id": "H3",
+    "title": "Pillow Fort Regulations",
+    "pitch": "You jump onto one end of a sofa bolster while Robin arranges cushions. The other end rises and tips a cushion onto her head. Curl up beside the bolster instead and she builds the cushion wall neatly around you."
+  },
+  {
+    "id": "U1",
+    "title": "A House in a Flurry",
+    "pitch": "You jump onto a giant snow globe and roll it slowly. Inside, a tiny house disappears in a blizzard while its miniature door swings open. Hold the globe still instead and the flakes settle, revealing a snowman leaning against the door."
+  },
+  {
+    "id": "U2",
+    "title": "The Wandering Spotlight",
+    "pitch": "You swat the switch of a flat flashlight floating beside you. Its broad beam illuminates an enormous suspended dust bunny wearing a bottle cap. Leave the switch alone and the dust bunny drifts past unseen until its fuzzy tail brushes your nose."
+  },
+  {
+    "id": "U3",
+    "title": "The Umbrella's Second Sky",
+    "pitch": "You grab a giant umbrella's dangling wrist loop and pull. Its canopy opens beneath you, catching a drifting pile of oversized leaves like a ridiculous salad. Release the loop instead and the umbrella closes, letting the leaves float gently around your ears."
+  },
+  {
+    "id": "D1",
+    "title": "Forklift for a Featherweight",
+    "pitch": "You jump onto a pallet jack marked HEAVY, and it strains upward until its wheels dangle beneath you. Jump onto the adjacent EMPTY label instead and it lowers its forks to the floor, politely offering a ramp for your departure."
+  },
+  {
+    "id": "D2",
+    "title": "Counter Offer",
+    "pitch": "At the returns counter, you swat a label marked REFUND onto your collar. The counter slides a single packing peanut toward you as payment. Swat EXCHANGE onto your collar instead and it presents an identical peanut on a tiny tray."
+  },
+  {
+    "id": "D3",
+    "title": "The Fragile Nap",
+    "pitch": "You loaf beneath a dangling FRAGILE label, and a packing machine surrounds you with a neat fence of cardboard corners. Stand beneath the RUSH label instead and it folds those corners into a little cardboard hat before whisking the scraps away."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:01:06.783Z",
+  "digest": "033f3ff946bb164c12bf8557c4d866f4a4e2d5beb26ace78181e1aadfac0fca9",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Claw-bunching the mat for Robin's exaggerated step or loafing for a chauffeured slide delivers two hilarious floor-level gags, though making procedural cloth bunching feel reactive is the main risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Choosing whether to spin past a giant teacup or glide straight inside like a garnish makes a cheap, readable low-gravity toy, though tuning drift and torque so players reliably land inside the rim is tricky."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Rising inside a folded newspaper throne or scooting the bundle from Robin's hands is peak timing-based mischief, though procedural paper folding and fold-window timing risk clipping or feeling finicky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hiding under packing paper to trick a label reader into shipping you is a brilliant, cheap Depot gag, though the swat-off branch feels thinner to replay and paper over the cat risks blocking visibility."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Rotating a RETURN label to roll home or lift toward the ceiling neatly ties label facing to cheap shelf motion, though the ceiling lift risks feeling arbitrary without clear scanner tells."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Sparking a cloth chase with Robin or staring together at a bold window fly has sweet charm, though a tiny fly above Robin's head hurts cat-height readability and crouching feels passive."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Leading a baffled moth with a giant prism's rainbow creates a dreamy toy, though rainbow paws feel mostly cosmetic and faking believable glass refraction and projected light cheaply at 60 fps is risky."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Riding a giant whisk or sending it back wearing a bread slice is a fun surreal gag, though thin-wire grabs and bread skewering bloat prototype cost and a hanging loaf stretches the under-sofa fit."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Riding a labeled cart to soft mailbags cleanly states Depot's rule and prototypes cheaply, though swatting the label off creates a flat do-nothing dead end instead of a second choice worth trying."
+    }
+  ]
+}

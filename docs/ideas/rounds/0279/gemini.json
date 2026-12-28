@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:36:25.167Z",
+  "digest": "b4c3b58290dc8dbb105ceec09c9ffc3a1c9565183dffaf2877bfbd7f051127ee",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Using floor-level barcode orientation to steer a parcel lift is a cheap, iconic Depot toy you will test twice, though teaching stripe direction without text and giving both heights real payoff are the main risks."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Riding a giant floating toy train like a bow-or-rocket seesaw delivers hilarious Under physics on cheap linked rigid bodies, but wild tilting could throw off cat-height camera framing or leave players stranded."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting a terracotta pot onto Robin's sock or rolling it free creates peak floor-level household comedy you will replay, though selling Robin's safe hopping reaction with procedural animation is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Flipping a giant floating hairbrush between a bristle forest and a smooth runway turns a lost object into two playable terrains, but simulating grabbable bristles cleanly within a 60 fps budget is risky."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Flipping a CORNER label to get either a cardboard hat or a beak perch nails Depot literalism on a cheap folding rig, but making a cat intentionally invert a flat label and giving both forms lasting utility is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pulling a streamer to crown Robin versus tangling your own paws offers charming couch mischief, but reliable paper-ribbon physics without clipping at 60 fps and framing Robin's head from cat height are tough risks."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Re-labeling a strip curtain from clinging coat to neat flat press fits Depot humor, but overhead text is hard to read at cat height, clinging strips are physics-heavy at 60 fps, and the dual effect feels muddled."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Sticking a floating tin lid to a giant horseshoe magnet is cheap to prototype and fits The Under, but both poles feel mechanically identical and a cat riding the magnet is too close to read the ear-or-grin joke."
+    },
+    {
+      "id": "H2",
+      "score": 3,
+      "reason": "Sliding wardrobe doors to uncover a mirror reflection feels cat-like, but real-time reflections and swaying shirts tax 60 fps for a passive gag set above cat height with no real mischief involving Robin."
+    }
+  ]
+}

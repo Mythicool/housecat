@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Dripping Salute",
+    "pitch": "You swat an umbrella handle toward Robin, who catches the wobbling stand and bows as if accepting a bouquet. Swat it toward the wall instead, and Robin steadies it with one foot while you inspect the row of dripping tips."
+  },
+  {
+    "id": "H2",
+    "title": "Countertop Supervisor",
+    "pitch": "You nudge the rolling pin across the counter toward Robin, who catches it and rolls a tiny dough circle for you to sniff. Nudge it back against the flour jar instead, and Robin draws a little mustache on the jar."
+  },
+  {
+    "id": "H3",
+    "title": "The Cardigan Inspection",
+    "pitch": "You knead Robin's folded cardigan on the sofa, choosing the sleeve or the body. Knead the sleeve and Robin slips a hand inside to wave at you; knead the body and Robin lifts the cardigan with you perched on top."
+  },
+  {
+    "id": "U1",
+    "title": "Counting the Long Way Home",
+    "pitch": "You jump onto a giant abacus bead and shove it along its wire. Push it toward the frame and a loose bead above rolls down to meet you; push it away and that bead drifts upward, trailing a ridiculous string of dust."
+  },
+  {
+    "id": "U2",
+    "title": "Snow Globe Shake-Up",
+    "pitch": "You leap onto an enormous snow globe and swat its base. Turn it toward the miniature house and slow snow buries the chimney; turn it toward the little tree and the flakes settle on its branches like an extravagant wig."
+  },
+  {
+    "id": "U3",
+    "title": "The Magnificent Loose Tooth",
+    "pitch": "You grab a giant lost zipper pull tab drifting beside its detached zipper. Tug it toward the teeth and they close behind it with a slow, enormous grin; tug it away and the teeth peel apart, releasing a cloud of lint."
+  },
+  {
+    "id": "D1",
+    "title": "The Peel Parade",
+    "pitch": "You grab a dangling label backing strip and pull it left or right across a sensor. Pull left and the machine feeds you a procession of empty label frames; pull right and it winds the strip into a giant paper mustache."
+  },
+  {
+    "id": "D2",
+    "title": "Forks at Attention",
+    "pitch": "You jump onto a pallet jack's foot pedal beneath a label reading RAISE OR REST. Press it and the forks lift your empty box to nose height; step off instead and the jack parks its forks neatly beside you like enormous slippers."
+  },
+  {
+    "id": "D3",
+    "title": "The Cushion Department",
+    "pitch": "You loaf on a padded mailer labeled FLUFF or swat it onto the adjacent FLATTEN belt. The first machine gently puffs the mailer around you like a throne; the second presses it into a surprisingly crisp, cat-sized welcome mat."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:07:12.843Z",
+  "digest": "fd13e8da2fd036376bfb13e9e8efe4ea72d75ea830e2e0811843a5c654697fb8",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Stamping EXPRESS with your body weight turns Depot label rules into a joyful speed-versus-puzzled-arm comedy toy, though it risks feeling like a one-off gag unless stamping expands into a broader label system."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Swatting a pencil creates two funny desk-level payoffs, scribbling in Robin's notebook or earning a serious inspection, though twitchy rolling physics and procedural staging for Robin's look are tricky."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Peeling a suction cup to expose UPRIGHT pairs a tactile pop with a funny vertical-lift versus flat-slide fork, though flat label text and cat footing during the upright tilt risk awkward readability."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Nudging FEATHERWEIGHT onto a scale creates a witty high-road versus low-road depot fork, though players may question why a scale reads text and framing the scale, hoist, and platform at cat height is tight."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tipping a giant cracked hourglass contrasts uncovering a stepping stone with becoming a sand-buried statue, though faking convincing pouring and piling sand at 60 fps without sluggish waiting is hard to tune."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Dragging or bunching a bath mat makes Robin's careful giant steps charming at floor height, yet deformable cloth bunching is costly to prototype cleanly and a gap between floor tiles feels contrived."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Leaping onto a rack bar turns swinging socks into cheap Robin comedy with a no-fail thump fallback, yet hitting versus missing the bar feels less like a deliberate choice and the rack can obscure Robin."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Bending a giant springy whisk into a bouncy bridge brings playful Under physicality, yet jumping off early feels like a failed crossing rather than a fun second choice and flexing wire footing risks jank."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Steering a dreamy floating funnel from inside feels novel for The Under, but pushing the other wall merely resets your heading with no comic payoff and the funnel walls block cat-height sightlines."
+    }
+  ]
+}

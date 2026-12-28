@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:35:51.991Z",
+  "digest": "e2cc9a8887e4de53b2fc9802609539ee4b56c7f9cdaf907c1691b0499d566ff4",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Revealing Robin's face through fog with a dragged paw is intimate, readable and cheap with a mask texture. Risk: drag input with existing cat actions and a convincing procedural face."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Peekaboo with Robin is a warm game you'd replay to test both ends. Risk: the cat is hidden, so twitching fabric and Robin's guessing must carry all the readability."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "A paper chase that ends with Robin bringing the basket is charming and believable. Risk: tuning fan-blown paper physics and Robin's pathing so each outcome reads clearly."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "WIND or UNWIND gives a clear label verb with a visible cord trail at cat height. Risk: simulating the cord as a rope within 60 fps, and an outcome that feels tidy rather than delightful."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Riding a recoiling tape ribbon and tying a bow on a shoe is a lovely dream image. Risk: hold-timing on a curling spline is fiddly to read and costly to tune."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Two lenses that make a mitten huge or tiny is a distinctive dream choice. Risk: lens distortion shaders cost fill-rate, and the chase payoff after the choice is vague."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "UP or DOWN labels give a simple, cheap ramp prototype. Risk: the two outcomes feel lopsided, and sliding out whiskers first is a weak payoff to try twice."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A silly pink eraser halo is a funny image. Risk: little real choice or consequence, and drifting particle curls strain the frame budget for a mild payoff."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A mirror patiently inspecting an ordinary box corner has dry humor. Risk: a mirror reflection is costly to render, and the payoff is too small to invite a second try."
+    }
+  ]
+}

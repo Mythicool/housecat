@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Scarf at the Threshold",
+    "pitch": "You hide behind the sofa and wait for Robin to pass, then grab the trailing end of a wool scarf. Robin stops and discovers a remarkably long tail; if you let it pass, the scarf curls neatly around your hiding place instead."
+  },
+  {
+    "id": "H2",
+    "title": "The Bag's Standing Ovation",
+    "pitch": "You jump into a paper grocery bag lying on its side. Your landing pops its flat bottom upright, presenting Robin with a bag that has ears. If you creep in slowly, the bottom stays flat and your tail gives you away."
+  },
+  {
+    "id": "H3",
+    "title": "A Brush with Fame",
+    "pitch": "You rub your cheek against Robin's hairbrush on the bedside table. It pivots, leaving your reflection wearing a magnificent row of bristles. Swat the handle instead and the brush turns away, giving Robin the same improbable hairstyle."
+  },
+  {
+    "id": "U1",
+    "title": "Six Ways to Drift",
+    "pitch": "You jump onto a giant paper snowflake and push off one point. It slowly rotates, carrying a different point within reach of a floating shelf. Wait on it instead and it settles against a huge teacup, making you its fluffy centerpiece."
+  },
+  {
+    "id": "U2",
+    "title": "Afternoon Takes a Seat",
+    "pitch": "You loaf on the rim of a giant pocket sundial, tilting its face toward a floating lampshade. The pointer's shadow stretches across the shade like an enormous cat ear. Jump onto the pointer instead, and your shadow becomes the world's shortest sundial hand."
+  },
+  {
+    "id": "U3",
+    "title": "The Floating Funnel",
+    "pitch": "You jump into the wide mouth of a giant funnel drifting beside a shelf. Your weight turns its narrow end toward a nearby cushion, and you slide out onto it. Grab the rim instead and the funnel rotates around you like an oversized collar."
+  },
+  {
+    "id": "D1",
+    "title": "Locker for a Long Cat",
+    "pitch": "You hide inside an open parcel locker as its scanner approaches. Stay loafed and the visible SMALL label lights one snug compartment; stretch out before the scan and LONG lights a wider one, whose doors open to reveal your spectacularly overestimated delivery."
+  },
+  {
+    "id": "D2",
+    "title": "The Turntable's Best Side",
+    "pitch": "You jump onto a stationary stretch wrap turntable beside a box marked FACE FORWARD. Swat the label before the cycle and the machine presents the box's front; leave it alone and the turntable presents your face, to an empty loading bay."
+  },
+  {
+    "id": "D3",
+    "title": "A Queue of One",
+    "pitch": "You wait behind a label printer until its next tag emerges. Grab the tag marked SINGLE and a sorting arm sends your empty box down one lane; let it stick to your fur and the arm politely sends you after it."
+  }
+]

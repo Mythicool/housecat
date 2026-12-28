@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:55:07.438Z",
+  "digest": "795e160188b0fde8510c384daea6623e5cee183469bfc3d666df1a296b6abdf1",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hook: hide inside a bobbing thimble or tip out through a drifting cloud of thread, which is cozy and worth trying twice. Risk: the hiding outcome conceals the cat and can confuse the player."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: a lint roller follows your cheek or rolls off wearing your fur, which is believable and funny. Risk: sticky-follow physics may be fiddly, and the fur coat must read at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: Robin finds you in a sparkling collar or finds the table leg crowned, a clear pull/push choice. Risk: tinsel around a cat's neck can suggest a hazard, so it needs a soft, safe staging."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: the label choice drives the machine, and the arrow above your ears is a good Depot joke. Risk: the BOTTOM result is vague, and a stamp coming down near the cat's head feels a little tense."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: a giant ruler unfolds into a walkway or folds into a wobbly staircase, which is cheap and readable. Risk: both paths reach the same shelf, so the choice may feel cosmetic."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: the mitt's polite bow is charming at cat height. Risk: Robin hiding crumbs inside a mitt is hard to believe, which weakens the reveal."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: where you land on a giant pin sets the swing path, which is a nice physical choice. Risk: an open pin tip implies a sharp edge, and swinging over versus under the glove feels too similar."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: the ridiculous tape tail is a funny result. Risk: the alternative is to do nothing, so there is no real choice, and the wrapped box does not involve the cat."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hook: a gate label decides the conveyor direction, which fits the Depot. Risk: a box that appears or leaves is a flat consequence with little delight or cat-scale drama."
+    }
+  ]
+}

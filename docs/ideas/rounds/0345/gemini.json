@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T01:02:50.543Z",
+  "digest": "3582b259b5f35b345cece4f0760044058c1223ba3031c605e0a87decc634a442",
+  "ranked": [
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "A cheap counterweight toy turning loaf-or-jump into an iconic flag-or-balloon gag, though buoyant tether physics risk awkward spinning or lifting the bag out of cat-height frame."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Intuitive tap-or-hold tablecloth mischief delivers contrasting ripple and floor-slide payoffs, though keeping cloth waves and Robin's hand legible from floor height without pricey cloth sim is tricky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A cheap folding gate turns OPEN/CLOSED labels into a grand entrance or cozy tail-poking trap, though the two-step meow-then-rub trigger and enclosing panels risk sluggish flow and camera occlusion."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Scanning stand-or-loaf into UPRIGHT or FLAT shipping labels nails Depot comedy cheaply, though both hand-truck rides risk feeling identical unless motion or box reactions visibly diverge."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Picking striped eyebrows or a towel wig for Robin's basket lift is an instant replayable laugh, though procedural fabric folds may fail to read clearly inside cramped basket sightlines."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Procedural iris blades offer a cheap, moody framing toy in a giant camera, though distinguishing gentle from hard swats feels finicky and the two outcomes mostly vary camera framing."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Cat-height slipper slapstick is cheap and charmingly domestic, though choosing left or right is a blind guess on try one and the left slipper cuts the gag short compared to the right."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Orbiting a giant button with a trailing ribbon has dreamy imagery, though mapping orbit direction to a loop versus a bow feels arbitrary and procedural ribbon geometry risks messy tangling."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Flipping a spiral chute's floor via directional labels fits Depot machinery, though clockwise versus counterclockwise reads as a minor mirrored animation that tracks poorly down a vertical drop."
+    }
+  ]
+}

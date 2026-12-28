@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T18:08:43.755Z",
+  "digest": "21ac74495b64fd7194a24b3127a14c43051cfc8437c30072ca6c5fc20564cbcf",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Nudging a FRAGILE label onto yourself turns a high-contrast scan beam into a witty, cat-height Depot gag, though the passive shadow-lurking branch risks feeling thin without a payoff."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swapping EXPRESS and HOLD tags cheaply flips a loading door between a brisk flourish and a cat-face-sized gap, though a single door risks losing replay pull once both reactions are seen."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Swatting a giant top to ride its spinning rim or watch its painted face wink blends kinetic play with surreal charm, though fast spinning risks camera discomfort and missed winks."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Popping tissues or hiding your face behind one as Robin reaches in nails eye-level cat mischief, though procedural cloth and Robin's hand timing risk clipping or fussy tuning."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Meowing inside a giant thimble for a tiny chorus or tapping it adrift leverages cheap procedural audio and dream physics, though ear swivels and a cat-shaped shadow risk reading poorly at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting turntable labels to face a ceiling mirror or window reflection plays nicely on cat vanity, though both choices feel similar and live reflections strain cat-height framing and 60 fps."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a crumb so Robin wipes around you or waiting for an ant is cozy mischief, though waiting passively for a tiny ant feels thin and animating Robin's cloth cleanup is costly to prototype."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Stepping over or ducking under a lamp cord makes a cute obstacle choice, but Robin's serious expression and applause sit far above cat height and demand costly procedural human animation."
+    },
+    {
+      "id": "U1",
+      "score": 4,
+      "reason": "Landing on a floating jigsaw piece to tilt toward painted sky or a watching sheep eye has surreal mood, but the sky choice feels thin and flat art on a tilting tile is awkward to read at cat height."
+    }
+  ]
+}

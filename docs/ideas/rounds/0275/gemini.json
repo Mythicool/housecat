@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:29:31.208Z",
+  "digest": "fe17a5976fac5d82f46e7abbb1c45ebf6f1b9f5b02624661033e3551a297f42f",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 9,
+      "reason": "Classic cat-and-Robin stalk-and-pounce comedy with punchy, cheap-to-build thumb-versus-cuff payoffs at cat height, though separating the two hitboxes on a wiggling mitt risks fussy aim."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a moving PUSH label onto a swing gate turns The Depot's rule into a crisp, readable spatial reversal, though timing the intercept on a moving parcel risks feeling finicky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Stalling a conveyor roller under a WAIT label for a tail-only gag before swatting free is cheap and tactile, though framing both the label and peeking tail inside a chute risks camera occlusion."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Sliding a mirror under a chair to ambush yourself or coax Robin into pouncing back is pure cat-height charm, though faking reflections without awkward mirror angles or chair-leg clipping is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Bouncing off a giant jaw harp blends joyful spring physics with resonant procedural audio, though making the alternate dust-drift side feel deliberate rather than a missed jump is a clarity risk."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Loafing under a ROUND UP label to print a comically plump parcel readout is witty and dirt-cheap to prototype, though it leans on English wordplay and plays mostly as a one-shot sight gag."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Releasing a giant wind-up mouse upright or upside down offers playful clockwork slapstick, though flipping a giant toy with basic actions, combing dust stripes, and ceiling action hurt readability and budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Meowing inside versus outside a giant thimble creates a poetic acoustic-and-dust contrast, though the single-input gag is thin and neither the rim puff nor the giant spotty face frames well at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a lint roller over rug versus tile adds believable household texture, though the payoff lacks a strong Robin reaction and a reflection chasing beneath a tiny roller is unreadable and awkward to fake."
+    }
+  ]
+}

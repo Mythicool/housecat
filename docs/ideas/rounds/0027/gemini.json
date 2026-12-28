@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:42:15.735Z",
+  "digest": "d1467878ae09abf3d3b4f6df39b49a34ea52dc672d258f7bae2b428c478defea",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Turns a giant floating snowflake into a cheap, dreamlike traversal choice between gentle descent and springy launch, though landing on thin outer tips risks feeling finicky without generous hit zones."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Dropping iconic shipping labels onto a conveyor tray teaches a reusable verb with cute rotation and umbrella payoffs, though chaining grab, drop, and board risks feeling fussy or cropping the umbrella."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Pawing a label before climbing into a parcel locker delivers cheap, physical upright-or-paws-up slapstick, though tilting an enclosed box at cat height risks camera clipping and unclear label cues."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Classic cat comedy with cheap bag physics and crinkle audio as turning rolls it sideways or backing out makes a tail handle, though stepping inside an opaque bag risks camera occlusion."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Spinning on a stretch-wrap turntable into a spiral or gift-bow centerpiece is cute and easy to stage, though both labels feel purely decorative and procedural ribbons risk clipping the cat."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Kneading Robin's wool scarf to leave a cozy dent or unravel a question mark nails household mischief, though procedural cloth deformation is costly at 60 fps and floor silhouettes read poorly at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pushing a giant marble along a card crease to orbit you or off the edge to drift away is poetic dream physics, though a shallow crease and tiny wobbling reflection are costly and hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a giant pocket sundial pointer to cast cat-eared or long-nosed shadows is a cute visual pun, though foreshortened ground shadows read poorly at cat height and offer little replayable depth."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pulling Robin's sock onto your head is a funny household beat, though flipping it to hang evenly is a weak second payoff and fussy cloth targeting hurts prototype value."
+    }
+  ]
+}

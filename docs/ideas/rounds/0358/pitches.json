@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Flash Across the Hall",
+    "pitch": "You grab the little hand mirror by its handle and drag it into a sunbeam, sending a bright patch up the hall for you to chase. Leave it facing Robin instead, and the patch lands on Robin's nose, making them sneeze."
+  },
+  {
+    "id": "H2",
+    "title": "The Plate Gap",
+    "pitch": "You swat a loose plate along the dish rack to open a gap, then squeeze through to reach the windowsill. Push it the other way and the gap closes; Robin looks up from washing to find your face framed between two plates."
+  },
+  {
+    "id": "H3",
+    "title": "The Slipper Crossing",
+    "pitch": "You grab Robin's slipper and drag it against the sofa, making a soft step to the armrest. Leave it by the doorway instead, and Robin slips a foot in, then discovers you have tucked both front paws inside too."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse on the Ceiling",
+    "pitch": "You grab the key of a giant wind-up mouse and turn it before letting go. Its feet paddle it across the ceiling, trailing you through low gravity; leave the key alone and it drifts nose-first into your belly, whiskers trembling."
+  },
+  {
+    "id": "U2",
+    "title": "Sandbank Sailor",
+    "pitch": "You dig around a buried toy sailboat until its hull floats free, then jump aboard as it drifts over the sand. Dig out only the sail instead, and the buried boat tips upright, lifting you gently on its mast like a tiny flag."
+  },
+  {
+    "id": "U3",
+    "title": "The Colander Moon",
+    "pitch": "You jump onto a giant floating colander and tip it toward a nearby shelf, riding its rim across the gap. Crouch in its middle instead, and it stays level while loose marbles drift through the holes and orbit your ears."
+  },
+  {
+    "id": "D1",
+    "title": "Heavy Reading",
+    "pitch": "You loaf on the shipping scale beneath a label marked HEAVY, and a belt carries you past a mountain of cushions to the loading dock. Step off before it settles, and a LIGHT label sends you bobbing through a curtain of packing paper."
+  },
+  {
+    "id": "D2",
+    "title": "Bridge of Two Labels",
+    "pitch": "You jump onto the weighbridge while its LOAD label faces up, and the floor rolls you toward the dispatch door. Swat the label over to EMPTY first, and the bridge rolls backward, delivering you to a row of empty baskets."
+  },
+  {
+    "id": "D3",
+    "title": "The Sorting Brush",
+    "pitch": "You swat a RETURN label onto the sorting brush, and its bristles sweep you gently back to your starting crate. Leave the label on the crate instead, and the brush stays put while the belt carries your empty crate away."
+  }
+]

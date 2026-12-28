@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Bag Handles, Two Ways",
+    "pitch": "You slip into a paper grocery bag and walk, making its handles bob like oversized ears. Robin follows the moving bag with a puzzled look. Stay perfectly still inside instead, and she fills it with groceries until your nose pokes out."
+  },
+  {
+    "id": "H2",
+    "title": "The Tissue Offering",
+    "pitch": "You pull a tissue from the box, and the next one pops up beneath your chin like a white beard. Keep pulling and Robin finds a fluffy trail. Leave it alone instead, and she uses the waiting tissue herself."
+  },
+  {
+    "id": "H3",
+    "title": "The Footstool Standoff",
+    "pitch": "You jump onto Robin’s footstool before she sits down. Loaf there without moving, and she rests her feet carefully on either side of you. Hop off instead, and she props up her feet, leaving you her warm chair."
+  },
+  {
+    "id": "U1",
+    "title": "Shadow at Your Service",
+    "pitch": "You land on a giant pocket sundial and sit still, letting its shadow creep across a floating stepping stone until the stone turns to face you. Swat the dial instead, and the stone spins away, presenting its underside."
+  },
+  {
+    "id": "U2",
+    "title": "The Chalk Puddle",
+    "pitch": "You paw at a giant chalk puddle drawn on a slab, smudging its edge until a slow, white ripple floats upward. Jump cleanly over it instead, and your landing shakes loose the whole drawing, which drifts past intact."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant’s Safety Pin",
+    "pitch": "You grab the open end of a giant safety pin and drift backward, bending it toward its clasp. Let go early and it springs open, gently flipping you upside down. Hold on until it clicks, and you ride a tidy silver loop."
+  },
+  {
+    "id": "D1",
+    "title": "Wrap With a View",
+    "pitch": "You step onto a stretch wrap turntable marked “ROTATE” and ride as it slowly circles, giving you a revolving view of a puzzled loading camera. Crouch beneath the label instead, and the machine stops, waiting for its missing parcel."
+  },
+  {
+    "id": "D2",
+    "title": "A Detour in Ink",
+    "pitch": "You swat a loose corner of the warehouse route map over the label beneath it. A nearby conveyor turns toward the covered route and delivers an empty crate to your feet. Leave the corner flat, and the crate passes straight by."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Printer’s Dilemma",
+    "pitch": "You sit beneath a label printer marked “ONE PER PARCEL” and hold still. It prints one label, then patiently waits for you to leave. Meow instead, and it mistakes the sound for another arrival, printing a second label beside the first."
+  }
+]

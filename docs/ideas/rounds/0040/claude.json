@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:10:55.244Z",
+  "digest": "c05a41ffa507142c670954ab0e3a8d977dcd66dc346182bdc1b586a6b61381df",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: a lamp that obeys the INSPECT label turns hiding into playful peekaboo, and the twitching tail is a great tell. Risk: the dynamic shadowed spotlight must stay cheap at 60 fps."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Hook: a drifting teapot taxi with a spout exit or a lid hat gives two charming outcomes. Risk: the tipping physics and the camera inside the pot must stay readable from cat height."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: swinging socks and Robin peering through the rack feel true to life and easy to read. Risk: the sock swing needs cheap pendulums instead of cloth physics, and Robin's search animation must stay simple."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: slow, glittering sand and a furry pendulum give a distinct dream image, and the sand trail rewards a second try. Risk: the particle count and the float controls could break the frame budget or feel vague."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a reflected face that seems to answer, then a close-up of toes, makes a good joke. Risk: real reflections cost render time, and Robin's subtle tilting is hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: Robin skating after an ice cube, or fussing over a puddle, is a lively choice. Risk: a human sliding in socks reads as a possible fall, and full-body slide animation is costly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a clear LIFT label and a simple hold-or-drop choice make a cheap prototype. Risk: both outcomes feel plain and overlap with D1, so the mechanic lacks a memorable payoff."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a giant domino that rolls or spins depending on where you push it. Risk: the face-versus-edge rule and the framing-in-a-spot result are hard to read, and the payoff is weak."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Hook: riding a FRAGILE parcel as a stowaway. Risk: a cat swatting a suction cup into place is not believable or readable, and the ride repeats D3's dangling."
+    }
+  ]
+}

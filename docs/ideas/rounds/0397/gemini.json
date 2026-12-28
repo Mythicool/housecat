@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T02:51:19.021Z",
+  "digest": "f80d4fa7e5934a64ac9eb320303af0baee0e0a227d09d9d61a98923a3629bb58",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Jumping center or outer loop turns a giant measuring tape into a towering spiral lift or drifting ribbon raft, though smooth coil collision and camera framing during unwinding are the biggest risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a reachable RETURN label to reprogram a turntable delivers cheap, witty Depot agency with two fun reveals, though signaling label interaction and keeping the static cutout charming are the main risks."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Becoming a crinkling walking paper bag with ears-out or nose-poke Robin reactions is peak cozy mischief, though keeping navigation readable inside the bag and selling Robin's animation cheaply are the main risks."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Batting a tub plug to spiral the drain or tap the porcelain for Robin's peek is a tactile, cheap household toy, though leaving it dangling risks feeling passive unless nudging it starts the tap."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "A giant colander offering a light-dappled tilting cradle or spinning peephole rim is wonderfully sensory, though faking the moving light dots at 60 fps and staging interesting views through the holes are key risks."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A tilting SORT BY TAIL tray contrasting fluffy dusters with tail-inspecting coiled hoses is a charming Depot gag, though making the overhead label legible at cat height so the joke lands is the biggest risk."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Completing a giant jigsaw cloud-sky or flipping it to bare cardboard has poetic Under charm, though reading piece-to-gap alignment at cat height is awkward and the plain underside risks feeling anticlimactic."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Following crumbs under a chair for a chin rub or nudging one out for a solemn empty palm is warm, though tiny crumbs feel mechanically thin and subtle human hand-acting is hard to sell with procedural art."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Approaching a loading door for empty carts or crouching for a half-open welcome mat fits Depot quirks, though the unexplained parcel-label trigger feels arbitrary and static carts make a dry payoff."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:27:32.242Z",
+  "digest": "c4868d44f5cc333686e04b5719f1d65b9c66a31933e5e9906c6626935424474b",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: carrying one label and choosing whether the machine or the cat gets it shows the Depot rule clearly. Risk: a cat sticking a label on itself needs a clear, believable carry-and-press action."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: how long you stay under the air curtain decides between a ribbon and an absurd sash, which is very cat-like. Risk: a choice based on timing is hard to discover unless the label printer shows it building up."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Hook: swatting snow off Robin's coat is believable mischief, and the two spots lead to two visible results. Risk: the collar landing neatly on a slipper looks staged and could break the household realism."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: squeezing into a pallet gap is natural cat behavior, and the lift literally obeys DELIVER TO FLOOR. Risk: a stack lowering around the cat can look like it crushes the cat, which breaks the no-harm rule."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: bouncing off a giant stamp in low gravity is fun to move through, and the crooked star is a clear result. Risk: the stamp marking its own handle makes no physical sense, so players may not see why it happened."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a steam hairstyle is cheap to make with particles and easy to see at cat height. Risk: it involves no mischief and no reaction from Robin, and a cat near a kettle can make players worry about safety."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Hook: Robin fitting a slipper into your cat-shaped outline is a funny picture. Risk: a visible warm outline is not believable in this world, and the difference between oval and sprawl is hard to read."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: a parade of lint trailing the cat has a quiet charm that suits the dream. Risk: a ring of lint and a parade of lint look too much alike, so players will not see that their choice mattered."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Hook: the needle pointing solemnly at the cat is a small joke. Risk: two balance spots on a mitten give a weak, low-energy result that few players would try twice."
+    }
+  ]
+}

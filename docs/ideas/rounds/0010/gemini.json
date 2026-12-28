@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:02:09.393Z",
+  "digest": "daac4b7757cafb22051e065ecaef3d53d7bba5eb39c95a6ddfecb8e1b70ac791",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Turning a domino's pip hollows and blank face into snail-spotting versus a teacup slide is cheap, readable magic, though telegraphing which corner flips which face without snagging physics is the key risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Batting one floor-level ice cube into either a sliding-mat foot prank or a crouching toy-mouse rescue is pure cat mischief and cheap to build, though slick cube steering can easily feel finicky."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting off a CLING label so a sorting arm hugs itself instead of the parcel nails the Depot's systemic comedy, though keeping the arm readable at cat height and signaling both box targets takes care."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swapping REST and STRETCH parcels to turn a low belt into a sagging hammock or slow treadmill is tactile and cat-height clear, though making both surfaces feel distinct under paws is tricky."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Pushing DIM or BRIGHT parcels for a sleepy glimmer or a diva spotlight tracking you is ultra-cheap and instantly readable on the floor, though it risks feeling like a thin light switch without follow-up play."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Uncovering a sock puppet that silently mimics your swats is a delightful toy at rack height, but the passive leave-it branch feels thin and risks breaking household realism if the puppet peeks on its own."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Swatting hourglass sand up for a floating crown or down for a staircase is a vivid dream choice, but interactive sand in curved glass risks hurting readability and the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Bouncing an enormous upside-down umbrella to make lost mittens rise or tumble has cozy surreal charm, but both landings yield nearly identical visual payoffs while the giant canopy threatens sightlines."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Rising from Robin's cardigan pocket as a stern passenger is a funny gag, yet both paths play like passive cutscenes, the hidden-mouse payoff is unreadable at floor level, and pocketed cloth is costly to animate."
+    }
+  ]
+}

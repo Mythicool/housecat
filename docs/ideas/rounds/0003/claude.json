@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T12:44:40.114Z",
+  "digest": "99912d2af5577744a14de490a84be9e354367fc2e592430dc84b27e76bf11619",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Paw-print trails that end impossibly are pure cat comedy, readable at floor height and cheap with decals; risk is that Robin's mopping and rug search reactions need convincing animation."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Riding a carton that the machine rotates by its label is a perfect Depot rule with clear stakes; risk is camera and physics clarity while the cat clings through the full roll."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Cheek-rub distraction to steal from the other hand is charming and very cheap; risk is that it becomes a short guessing game unless Robin's bluffing adapts with readable tells."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Batting treasures back under the fridge while Robin sweeps is believable and has a great payoff; risk is that the left/right guidance feels like a remote control instead of cat play."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Chalk lines that bunnies follow make an expressive, dreamlike tool; risk is that path drawing with a rolling stub is fiddly and the line rendering costs frame budget."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Sailing an empty box on door gusts is delightful and fits cat behavior; risk is that wind steering feels floaty and the fleet physics strains the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Climbing typewriter arms has a strong giant-object image and a clear bell warning; risk is that the key-to-arm mapping is hard to read from cat height."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Braking a spinning mat to choose chutes uses label logic, but the hook is timing-heavy; the main risk is that circling the robot reads as abstract rather than mischief."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hiding inside a thimble for the sleeper's reveal is a cute twist, but the shell game is familiar; risk is that tracking shuffles is a visual test, not a cat choice."
+    }
+  ]
+}

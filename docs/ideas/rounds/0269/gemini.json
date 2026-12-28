@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:07:49.406Z",
+  "digest": "280fa161a0bd4972e61adf9e9be1c7524c3c919010a116cb5762fafa354d5f1c",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Turns a flashlight beam into a solid, buoyant dream-path past whisker-like floating bootlaces, though cheap procedural lighting must keep the beam's lift edges unmistakable at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Delivers tactile spring-tension mischief with great procedural zip audio and a funny leg-belt payoff, but the snap-back needs a soft comedic bow so it never reads as startling or harsh."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Deadpan overkill versus tender minimalism makes swatting MORE and LESS irresistible to test twice, though simulating loose packing peanuts could blow the 60 fps budget unless faked as a mound."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hilarious literal label-reading contrasts snug foam armor with riding a huge empty pallet on cheap geometry, yet the ride risks feeling like a passive cutscene once you land."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pairs an instant spiky-cheek gag with Robin dropping to hands and knees at cat eye level, though procedurally animating a crawling human cleanly is expensive for a tight prototype."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "The paper sleeve popping ears out is a delightful visual gag for The Under, but the drifting crumb trail feels comparatively passive and sleeve-on-head clipping is finicky."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Cozy baking mischief gives two charming counter gags, yet why swatting one end stripes your nose while the other wraps a dishcloth feels arbitrary and cloth rolling is hard to fake cleanly."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding giant drifting snowflakes to a chimney tail-wig is dreamy, but the plain snowbank option feels lopsided and color-coded flakes fail to telegraph their destinations intuitively."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Mailing yourself to a clerk's lap is sweet, but literal question marks clash with tactile Depot machines, strain cat-height framing vertically, and add costly human character animation."
+    }
+  ]
+}

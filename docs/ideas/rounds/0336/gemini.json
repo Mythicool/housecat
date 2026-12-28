@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:40:37.294Z",
+  "digest": "e0b139f367981d23d838937ae1ffc1890b8f69244c27ca85fd1215a73840457c",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Taut-versus-curled tape turns cat ribbon play into clever label-spoofing with strong audio comedy, though making the scanner's arrow-versus-loop read obvious at cat height without text is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Pulling a giant zipper gives a tactile analog choice between a neat pencil ladder and joyful floating chaos, but the loose pencil school risks cluttering cat-height sightlines and collision."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Rhythmic pedal bouncing delivers a cheap, hilarious step-or-get-boxed escalation every player will test twice, though getting boxed risks feeling like a dead-end gag unless you can still waddle or pop out."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "One counter swat offers crisp cat-height mischief between a climbable towel ridge and a spinning spoon salute, though faking the bunching cloth cheaply and giving the ridge a clear payoff need care."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Giant abacus beads split neatly into ramp-tilting and spring-launch traversal using cheap geometry, but reading a distant seesaw lift at cat height and telegraphing why the wire bows are key risks."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Swatting a hanging arrow tag fits the label-obeying depot with cute paper-nest and upright-delivery payoffs, yet it risks feeling like a flat two-state switch without follow-up play at either end."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Leading a dignified umbrella parade past Robin is charming, but the hallway branch is flat, the collar-hook trigger feels arbitrary, and a long prop clipped to a tiny cat risks messy camera and collision."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Popping upright or pancaking a mesh hamper is funny cat slapstick, but arbitrary directional triggers, camera occlusion inside the mesh, and faking spring-wire folding cheaply make it hard to read."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Twisting a giant snow globe for a glowing path or upside-down blizzard is dreamy, but kicking a drifting mitten to grade torque is fiddly and glass refraction plus dense particles strain cat-height clarity and 60 fps."
+    }
+  ]
+}

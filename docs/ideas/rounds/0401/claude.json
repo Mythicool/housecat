@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T02:57:55.554Z",
+  "digest": "4dd070f6f664783d628517c8168935cc55de02404698cd32fcc1dd2424512d76",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hiding is a native cat act, and UP and FLAT give clear, funny outcomes, a hat or a crackling blanket. Risk: the cat is hidden, so the result on the cat may be hard to read."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "The cat lands on the paper, and a paper wall or a hidden breakfast is believable mischief with a clear choice. Risk: the paper sim and the timing before the last crease may be costly and hard to read."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Being tipped belly-up at a startled scanner is a strong comic payoff from a simple label rule. Risk: the small tag is hard to read at cat height, and the forced rotation may feel like lost control."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Sitting nose to nose with the fly while Robin searches overhead is charming and readable. Risk: the fly path and Robin's pursuit animation make the prototype more expensive."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Pawing a glass is very true to life, and the gentle tap versus hard swat choice is cheap to build. Risk: the outcomes are small, and Robin's scramble implies a spill that is never shown."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Rainbow stripes and a giant shadow are memorable dream images. Risk: both outcomes are passive to watch, and refraction effects could strain the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A slow spin inside a giant thimble is a funny, distinct payoff for a near or far push. Risk: the near and far sides of a floating object are hard to read, and the rim condition is unclear."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Label-driven delivery fits The Depot, and the lamp inspecting the cat's whiskers is a nice touch. Risk: it is mostly a ride, and the destinations feel arbitrary, not caused by the cat."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Seeing the same teabag drift past twice is a gentle joke. Risk: grab-and-kick is a poor fit for cat actions, and the gentle and hard outcomes look too much alike."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Crumb Detour",
+    "pitch": "You nose a trail of biscuit crumbs toward Robin’s slipper, and she follows the suspicious trail until you emerge beside her foot. Push the crumbs under the sofa instead, and she kneels to investigate while you claim her warm chair."
+  },
+  {
+    "id": "H2",
+    "title": "A Cordial Interruption",
+    "pitch": "You bat the loose lamp cord against the table leg, making its switch click and the shade light up over Robin’s puzzle. Bat it again and the light goes out, leaving Robin holding a puzzle piece like a tiny accusation."
+  },
+  {
+    "id": "H3",
+    "title": "The Uninvited Bookmark",
+    "pitch": "You drop a clean oven mitt onto Robin’s open book, and she slips her hand inside to make it nod at you. Drop it beside the book instead, and she wears it to turn a page with enormous, clumsy fingers."
+  },
+  {
+    "id": "U1",
+    "title": "A Piece of the Sky",
+    "pitch": "You jump onto a giant jigsaw piece floating beside an incomplete cloud picture, tipping it into the gap so a painted bird suddenly has three wings. Land on the opposite edge and the piece drifts away, leaving the bird wingless and cross-eyed."
+  },
+  {
+    "id": "U2",
+    "title": "The Top Takes a Bow",
+    "pitch": "You swat the rim of a giant wooden top, sending it into a lazy spin that makes its painted face wink at you. Swat its pointed end instead, and it somersaults slowly, presenting its dizzy face upside down."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Long Yawn",
+    "pitch": "You jump onto one end of a giant floating clothespin, opening its jaws around an oversized sock so the sock hangs like a tongue. Land on the other end instead, and the pin drifts past with the sock balanced on its nose."
+  },
+  {
+    "id": "D1",
+    "title": "Doorstep Delivery",
+    "pitch": "You drag a parcel marked HOLD beside the automatic loading door, and the door freezes halfway up like a surprised mouth. Carry a RELEASE label there instead, and it opens fully, revealing a row of waiting carts wearing matching parcel hats."
+  },
+  {
+    "id": "D2",
+    "title": "The Inspector Blinks",
+    "pitch": "You place a DUST label beneath the inspection lamp, and it sweeps the floor until your shadow grows a giant tail. Place a POLISH label there instead, and the lamp points at a shiny parcel, reflecting a bright circle onto its own shade."
+  },
+  {
+    "id": "D3",
+    "title": "The Conveyor's Lunch Break",
+    "pitch": "You slap a BREAK label onto a parcel as it reaches a conveyor roller, and the roller stops while the others keep turning, making the box politely wiggle in place. Use a GO label instead, and the roller sends it straight into a waiting padded bin."
+  }
+]

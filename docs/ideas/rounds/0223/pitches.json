@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "One More for Robin",
+    "pitch": "You pull a tissue from the box and leave it beside Robin, who absentmindedly offers you another. Keep pulling and Robin builds you a ridiculous white nest; stop after one and they tuck it around you like a tiny blanket."
+  },
+  {
+    "id": "H2",
+    "title": "The Umbrella Audience",
+    "pitch": "You hide behind the umbrella stand and bat a dangling wrist strap. Robin comes to investigate; repeat the swat and they start peeking behind the stand whenever they pass. Stay still instead, and they apologize to an umbrella for staring."
+  },
+  {
+    "id": "H3",
+    "title": "The Kitchen Sponge Negotiation",
+    "pitch": "You drop a dry sponge beside Robin’s feet, and they slide it back across the kitchen floor. Keep returning it and Robin starts serving it to you like a waiter; carry it away instead and they bow to an empty floor."
+  },
+  {
+    "id": "U1",
+    "title": "A Door Drawn Sideways",
+    "pitch": "You swat a giant stick of chalk across a floating floor, drawing a crooked door. Jump through its outline and the floor rotates beneath you; rub out one side instead and the unfinished door drifts away like a lazy swing."
+  },
+  {
+    "id": "U2",
+    "title": "Beads with Places to Be",
+    "pitch": "You jump onto an enormous abacus and shove a bead along its wire. Push it toward the cluster and the gathered beads huddle around you; send it the other way and the lone bead slowly follows you across the gap."
+  },
+  {
+    "id": "U3",
+    "title": "The Wandering Whisk",
+    "pitch": "You grab a wire loop of a giant floating whisk and kick off a nearby shelf. Hold on and the whisk turns you gently upside down; let go early and it drifts into a mound of feathers, emerging with an enormous feathery mustache."
+  },
+  {
+    "id": "D1",
+    "title": "A Detour Worth Copying",
+    "pitch": "You paw a loose corner of the route map over a conveyor junction. The belt follows your improvised bend and carries you around a pillar; flatten the map instead, and it sends you straight past a mirror labeled incoming parcel."
+  },
+  {
+    "id": "D2",
+    "title": "The Strip That Keeps Giving",
+    "pitch": "You grab the trailing label backing strip and pull it past a dispenser. The machine copies your tug, slowly unrolling a paper tail behind you; drop the strip instead, and it neatly coils the tail around its own base."
+  },
+  {
+    "id": "D3",
+    "title": "Break Time for the Scale",
+    "pitch": "You loaf on a parcel scale until its display settles, and the scale switches on a tiny desk fan for you. Jump off and back on repeatedly, and it learns to switch the fan on for every empty scale reading."
+  }
+]

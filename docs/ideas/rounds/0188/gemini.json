@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:23:18.620Z",
+  "digest": "8742f589ca4f4d1ca2ab9f0aabb4bdaa48f91d29e7c121dfc166c8920c211022",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turns classic cat-in-a-box play into two instant, cat-height Depot payoffs (awning vs paper bow), though the label scanner must clearly telegraph OPEN vs CLOSED so the rule clicks."
+    },
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Delightful floor-level choice between reuniting slippers or provoking a one-sock shuffle that is cheap to prototype, though Robin's delayed arrival risks players missing the punchline."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Swatting bristles vs handle turns a giant toothbrush into a funny ferry or upright bristle ride at cat height, though snapping the cat onto the turning brush risks jitter or camera spin."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Heartwarming notebook choice yields an outline traced around your loaf or a tiny portrait at desk height, though procedural drawing and Robin's hand presentation risk looking stiff or illegible."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Tipping giant spectacles to enlarge or shrink a checkerboard is a memorable dream toy to test twice, though cheap 60 fps lens scaling without the cat blocking the view is tricky."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Picking SPIN vs STRAIGHT parcels creates a funny contrast between a spiral loop and an offended straight slide, though passive rail rides and reading chute labels at cat height risk falling flat."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Drifting on an unspooling ribbon to wear a giant lampshade hat or crown a marble has lovely dream imagery, though hold-or-drop is a thin interaction and the shade risks occluding the cat and camera."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Commanding a van ramp like a tiny executive fits Depot humor, though meowing and swatting labels beside the reader clashes awkwardly with being seated on the cushion for a thin up-or-down payoff."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Sharing a startled fan-breeze moment with Robin is cute in theory, though doing nothing vs one swat is barely a two-way choice and subtle procedural whisker, fur and hair ruffling reads poorly at cat height."
+    }
+  ]
+}

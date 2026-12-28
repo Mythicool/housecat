@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T22:50:13.400Z",
+  "digest": "d0f3fdf78ab5caf776e24937d6884912f11d59398b142248536a3bfbcdf33166",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Defying \"RING ONCE\" so the tray politely returns the bell is peak Depot comedy, clear at cat height, and cheap to build, though the gag may plateau unless extra taps escalate."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Timing a baseboard doorstop twang to make Robin check their heel is iconic, cheap procedural mischief right at cat height, though reading Robin's turn window from floor level requires crisp telegraphing."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Creeping a flowerpot to spook Robin with wandering pottery is a great cat-height stealth gag on a tiny budget, though pushing while staying hidden risks finicky alignment or clipping that breaks the illusion."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Swatting a hairpin to give a floating magnet an antenna or mustache is a distinctive, replayable Under gag, though aiming from cat height into 3D space risks feeling finicky without aim assist."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Kneading a giant pillow for a feather and getting nudged by it feels delightfully dreamy, but releasing the feather to make it chase your bottom is muddled causally and pricier to animate cleanly."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a giant music-box lid down in slow motion fits The Under cheaply and atmospherically, but leaping off early just resets it and riding atop a closing lid clashes with ears peeking above the rim."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Loafing on a \"KEEP FLAT\" dock leveler is a cheap, readable Depot pun, but jumping away early merely resets a standard pressure-plate bridge and gives little reason to try the alternate choice twice."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Pulling or yanking a kitchen glove for a wave or limp high five is cute slapstick, but reliable procedural cloth flipping is expensive at 60 fps and Robin barely participates in the mischief."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Rubbing a barcode roller to stop a cat print upright or upside down is trivial to build, but nothing actually scans or reacts, leaving a flat gag that underuses The Depot's literal-machine premise."
+    }
+  ]
+}

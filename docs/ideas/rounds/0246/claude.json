@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:17:28.702Z",
+  "digest": "898a098fc093940aa061282d5cab6d97553af6d4f47977605d1c7d3e768cd4c8",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hook: the KEEP LEVEL label visibly tilts the jack, giving a physical, cat-height result for each choice. Risk: players may not see why levelling lifts the paws without a clear label cue."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: the floured tracks lead Robin to a cat with a white moustache, which is believable and funny. Risk: procedural flour deformation and Robin's track-following may cost too much at 60 fps."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a spotlight ring around the cat's nose is a cheap, clear reward that shows the label at work. Risk: the chain of tube, machine and light may read as random, and the empty-floor branch is weak."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: an umbrella springs open and Robin peeks around it, a clear and plausible gag. Risk: the stripe from the tipped umbrella is unclear, and the canopy can block Robin's pathing or the camera."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Hook: tilting a giant snow globe gives the house a beard or a doormat, cheap and charming particle play. Risk: small flakes behind glass may be hard to read at cat height."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Hook: spinning a huge comb in low gravity to part lint into curtains looks lovely. Risk: rotation around the cat may disorient players, and the two directions feel too much alike to try twice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Hook: a waving oven mitt is a cheap pendulum gag with warmth. Risk: a mitt that lands upright as a thumbs up strains household believability, and Robin's reaction stays minor."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: question marks printed on a box neatly show how machines follow labels. Risk: a blank strip read as a missing address is abstract, and the lamp-wave branch feels flat."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Hook: being framed by drifting giant beads gives a pleasant dream image. Risk: the abacus has little emotional pull, the outcomes are subtle, and the two choices barely differ."
+    }
+  ]
+}

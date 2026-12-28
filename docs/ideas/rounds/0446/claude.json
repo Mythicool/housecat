@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T04:29:11.652Z",
+  "digest": "a4c2614a9d98741256e79fae1e2647d8ca73f177bec46f50815ac53c75b57179",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "A cat-shaped gap in the packed suitcase is an instantly readable, iconic payoff. Risk: Robin's packing animation is costly, and hopping out early gives a flat result."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Ears poking from a peanut mound is a joyful payoff that shows the label rule clearly. Risk: many peanut particles could break the 60 fps budget."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Swinging open the door by hanging on its handle is believable cat mischief with a clear result. Risk: the swat branch only earns a glance from Robin, which is weak."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Choosing your own label to become a smug parcel fits The Depot's rule perfectly. Risk: carrying a label may need a new action, and the two rides feel alike."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A bridge or a hidden passage gives two real paths through dream space. Risk: it is unclear why jumping off stretches the bellows, so players may not read cause and effect."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Weight on a giant clothespin jaw is a simple lever that reads well at cat height. Risk: the quick-jump outcome snaps shut on nothing and gives no payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding the slow blades of a paper windmill is a pretty image. Risk: a gentle or hard push needs force control that existing cat actions may lack."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "A solemn weighing ritual is mildly funny. Risk: up versus down is a thin choice with little to try twice, and it overlaps D2's transport idea."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Revealing a lone rubber duck is a gentle household gag. Risk: the reward is tiny, both endings look similar, and cloth simulation is costly."
+    }
+  ]
+}

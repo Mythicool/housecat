@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:44:54.416Z",
+  "digest": "d9f6f896a5a8e32846b027e3c0b08dc992a7f62fb08b5a910623b6c86d1eefd4",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: staying put earns a tiny shirt blanket from Robin, which is warm, believable and worth trying twice. Risk: cloth draping and the tail-print decal could strain the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Hook: the bellows bridge versus the wheezing key bounce gives a funny, audible contrast, and procedural sound suits it. Risk: the two landing zones may be hard to tell apart at cat height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Hook: the peek-a-boo reveal under the towel is charming and cheap to build. Risk: the bridge outcome is flat because Robin only steps around it, so one branch may feel like nothing happened."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: a slow, absurd handshake from a giant glove is memorable and suits the dream. Risk: the finger-curl rig and the grab timing must read clearly, or the choice feels random."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: turning a label to steer the belt shows the Depot's rule that machines obey labels. Risk: riding a conveyor is passive, so the delight depends on the trip being fun to watch."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: loafing becomes a real choice, and the welcome leaflet is a gentle joke. Risk: both outcomes involve little play, and the break room needs extra scene work for a small payoff."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a glittery path to the cat's hiding place is festive and readable. Risk: tinsel rope physics is costly, and the springing slipper cuff stretches believability."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Hook: a scanner chasing shiny tape to the cat's paws is cute. Risk: the label logic is unclear and the snap-back branch is dull, so the rule may not read without text."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: a bowing pin that drops the cat on a spool is whimsical. Risk: a safety pin suggests danger, and the clasp and hinge targets are too similar to read."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:04:23.791Z",
+  "digest": "c5fb1503477c13110fecca7220b35a288b21125ce3f9acfef7a960a0d5e86311",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Swatting WIDE onto a turnstile nails The Depot's label comedy with a cheap, cat-height grand entrance or gentle spin-out, though label aiming needs generous snap so the rejection feels playful, not frustrating."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Grabbing Robin's tape measure offers tactile hold-or-release slapstick with a cheap procedural snapback, though staging Robin's reaction to measuring a cat clearly from floor height is the biggest risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Zero-G shadow puppetry turns one flashlight click into huge, readable ear or drifting-backside silhouettes cheaply, though wall alignment and mid-drift aiming could make players miss the visual punchline."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Popping a giant snow globe for low-gravity snow versus shaking a sealed blizzard delivers dreamy Under spectacle, though dense particles on glass threaten 60 fps and leaving the stopper feels passive after landing."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Getting scanned for an enormous green checkmark or a puzzled question mark is instantly readable, low-cost Depot comedy, though staying hidden is passive and never lets the cat manipulate the INSPECT label."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Wearing a giant drifting swim ring as a collar versus getting towed belly-first offers playful zero-G movement, though threading cleanly through a torus hole risks fussy collision physics for a modest payoff."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Popping out wearing a teapot cozy as a crooked hat versus a surprise reveal is charming household peekaboo, though procedural cloth fitting without clipping is pricey and the behind-to-beneath staging feels muddled."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Swatting a rolling pin cover into a timed pounce is a clean floor-level ambush hook, though both outcomes boil down to Robin noticing you and staying still feels too passive without stronger human reaction staging."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Riding pallet forks up to a pigeon-shaped dust bunny gives fun verticality, though the HIGH label is passive scenery rather than a machine rule you steer and parking under the shelf feels like a flat dud."
+    }
+  ]
+}

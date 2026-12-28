@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Face Under the Table",
+    "pitch": "You swat a little hand mirror across the floor, sending a patch of reflected sunlight under the table to reveal Robin's missing earring. Leave the mirror tilted toward yourself instead, and Robin finds you solemnly washing beside your own reflection."
+  },
+  {
+    "id": "H2",
+    "title": "Rack Reconnaissance",
+    "pitch": "You paw a spoon in the dish rack, making it teeter until Robin catches it and discovers a cherry tomato hiding beneath. Nudge the spoon the other way and it settles safely between two plates, leaving Robin peering suspiciously at you."
+  },
+  {
+    "id": "H3",
+    "title": "The Cushion's Visitor",
+    "pitch": "You dig at a sofa cushion until a forgotten catnip mouse pops into view, startling Robin into checking every cushion. Curl up on that cushion instead and Robin sits beside you, unaware that your secret companion is poking out behind you."
+  },
+  {
+    "id": "U1",
+    "title": "Mouse on the Loose",
+    "pitch": "You grab the key of a giant wind-up mouse and turn it, then ride its back as it trundles across a floating rug. Leave the key alone and jump onto its nose instead; the mouse tips upward, giving you an absurdly high perch."
+  },
+  {
+    "id": "U2",
+    "title": "Sails Beneath Your Paws",
+    "pitch": "You dig beside a visible mast in a mound of drifting buttons, uncovering a toy sailboat that gently rises into view. Jump aboard and it carries you over the mound; swat its sail from shore instead and it circles you like an admiring duck."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Spectacles",
+    "pitch": "You jump onto one lens of a giant pair of spectacles, tipping the frame until the other lens lifts a floating pebble into view. Land on the bridge instead and both lenses bob level, framing your face twice for nobody in particular."
+  },
+  {
+    "id": "D1",
+    "title": "A Very Light Delivery",
+    "pitch": "You loaf on a shipping scale beneath a label reading LIGHT, and its lamp clicks on above you. Jump off before it settles and the lamp goes dark; stay put and the machine proudly illuminates its extremely furry reading."
+  },
+  {
+    "id": "D2",
+    "title": "Bridge of Shortcomings",
+    "pitch": "You walk across a weighbridge marked HOLD FOR LENGTH, and its gates close around your full, stretched-out stride. Crouch halfway across instead and the gates stop closer together, leaving your tail sticking out like a parcel that was packed in a hurry."
+  },
+  {
+    "id": "D3",
+    "title": "Corner Protection",
+    "pitch": "You swat a loose CORNER PROTECTORS label onto a box, and a machine fits it with four padded caps. Sit on the label instead and the machine caps your four paws, leaving you to step away in a set of enormous cardboard slippers."
+  }
+]

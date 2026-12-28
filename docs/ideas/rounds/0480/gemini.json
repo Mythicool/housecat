@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T05:33:40.496Z",
+  "digest": "b511993500802e845e957e8ecbe69d7adc424da8a8429b9fe4de33c9dc26a06f",
+  "ranked": [
+    {
+      "id": "D2",
+      "score": 9,
+      "reason": "Toggling a literal spotlight between frozen pose-beam and overeager sneak-detector is a cheap, readable stealth toy, though getting caught behind boxes needs funny machine reactions so tracking stays playful."
+    },
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Becoming the living jigsaw piece or leaping away to leave a cat-shaped hole is an iconic dream choice, but a flat puzzle can foreshorten badly at cat height unless tilted to frame the silhouette."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Pranking Robin's slipper versus inviting a doorway sparrow is super readable at floor height and cheap to build, though the passive leave-it branch risks going unnoticed unless the sparrow cues clearly."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Using tap force to choose between an orbiting dance partner and a wobbly pirouette ride is a tactile dream toy, but separating gentle from firm swats cleanly without spinning-camera discomfort is tricky."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Earning a ridiculous brushed cowlick or flipping a bristly rival is cozy and immediately clear at sofa level, though the swat branch ends in a static prop unless the upturned brush sparks a follow-up."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Flipping WAIT and GO on a loading door fits The Depot cheaply with a fun toy-duck reveal, but the halfway portrait pause feels thinner than GO and risks reading like a step rather than a rival choice."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Getting tucked into a cushion or receiving a neatly wrapped pillow is charming Depot comedy, yet distinguishing label orientation is fussy for cat controls and procedural cushion wrapping risks clipping."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Sharing a drifting thimble with a moth has sweet quiet atmosphere, but hiding inside an opaque shell blocks a cat-height view of the roof-moth payoff and thimble holes read awkwardly."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Clicking a lamp cord to lure Robin is a clever decoy premise with crisp audio, yet selling her tail mistake procedurally at cat height is hard and staying put lacks a defined second payoff."
+    }
+  ]
+}

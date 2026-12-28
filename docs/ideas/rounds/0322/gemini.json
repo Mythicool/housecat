@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:10:25.028Z",
+  "digest": "e752fe39c1d7b0d663fc221f7a71c820f9561fcf7e38b74b81333a2a2c856cf6",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Training Robin with a rug-level tape measure or snapping it home is instant, cheap cat-height comedy, though repeated tugs risk feeling repetitive unless Robin escalates and the snap stays harmless."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Mapping meow length to tiny hellos or floor-trailing banners on every passing box is hilarious systemic mischief, though uncapped paper ribbons risk 60 fps tangles and the extra mic-swat step feels fiddly."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Riding a literal-minded hand truck past the night clerk either dignified or conspicuously crooked nails physical Depot comedy at cat height, though the clerk's reaction risks reading as a fail state instead of a gag."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Loafing to earn a cat-shaped shirt stack or hiding under laundry for a stealth ride to the wardrobe is endearing mischief, but procedural cloth folding and occluded under-shirt framing are costly to prototype cleanly."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Sliding a fridge magnet over the shopping list or knocking it down to bait a moving shoelace creates clever cause-and-effect play, but bridging a high fridge door and a floor-level shoelace strains cat-height staging."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Lighting a giant mitten's fingers like cozy windows or letting it wave goodbye nails dreamy Under charm cheaply, yet aiming a drifting flashlight from its switch feels clunky and the interaction lacks replayable depth."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hold-vs-tap shutter timing for an upside-down feather or absurd lens eyebrow has sharp surreal wit, but showing both front lens and rear viewfinder at cat height brings nasty sightline and render costs."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Rubbing labels to get shelved like a parcel fits Depot logic cheaply, but rubbing RETURN TO DESK while already on the counter risks feeling like a pointless reset rather than a rewarding second outcome."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Stealing a notebook's pencilled moustache with floating eraser dust is a cute surreal gag, but leaving it alone is a non-choice and a moustache on the cat's own face is hard to read from behind."
+    }
+  ]
+}

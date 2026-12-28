@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:27:06.751Z",
+  "digest": "d4b773bea0bb459fce5aaf9e760a63a7346e90c02a4e3d25c5bc4227c95f601f",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Hilarious Depot-native choice between feeding a low slot to ride out or loafing on your label to get crowned with a blank card, though handling and belly-tucking a tiny label risks clunky controls."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Great cat-height ambush comedy contrasting a startled ankle hop with a shoe-flag drape via simple pendulum physics, though reading Robin's walk-stop timing and landing the sock cleanly could feel finicky."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Strong acoustic prank pitting a hidden ringing cereal box against a brazen chef pose with cheap occlusion logic, though Robin's reaction must read from tabletop height without the timer dragging pace."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Ultra-cheap, crisp Depot mechanic where holding or bailing on a spotlight switch routes you to a cushioned shelf or box queue, though it risks feeling like a thin binary toggle without belt-timing tension."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Playful slick-counter ice physics contrasting a cloth-chased water trail with a glass dunk, though swatting an ice cube into a narrow rim is fiddly and Robin's puzzled toast plays above cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Surreal low-gravity hourglass seesaw trading a sand hat for rising sand and floating pawprints, though overhead prints sit outside cat-height framing and crisp procedural sand is hard to fake cheaply at 60 fps."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Readable crate-height suction gag offering a reverse ride or solo send-off, though it underuses The Depot's label rules since the crate always reverses and needs extra cling and paw-wave animations."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Cheap-to-build giant domino gag trading a blanket cover for a spotted silhouette, though a falling slab easily blocks a cat-height camera and both payoffs feel like brief one-off visuals with low replayability."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Tactile low-gravity zipper pull promising a fabric cape or whisker peek, though procedural drifting flaps risk heavy cloth-sim cost, bad clipping, and camera occlusion around the cat at 60 fps."
+    }
+  ]
+}

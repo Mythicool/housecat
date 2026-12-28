@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Fan Club",
+    "pitch": "You crouch beside Robin’s desk fan, then swat a loose receipt into its breeze. It flutters onto Robin’s shoulder like a tiny sash. Wait until the fan turns away, and the receipt lands squarely on your head instead."
+  },
+  {
+    "id": "H2",
+    "title": "The Window's Secret Visitor",
+    "pitch": "You watch Robin’s fingertip approach through the frosted window, then pounce where its blurry shape appears. Your nose clears a little circle, revealing Robin’s startled face. Wait instead, and Robin draws whiskers around your silhouette from the other side."
+  },
+  {
+    "id": "H3",
+    "title": "The Accordion of Bills",
+    "pitch": "You hide behind Robin’s folded newspaper and wait for a turning page, then bat its lower corner. The paper opens across Robin’s face like a folding screen. Pull the corner toward yourself instead, and the pages tent over you."
+  },
+  {
+    "id": "U1",
+    "title": "Through a Giant's Eyes",
+    "pitch": "You leap onto one lens of a giant’s spectacles drifting above a lost button. Your weight tips the frame, and the button suddenly appears enormous through the glass. Land on the bridge instead, and both lenses frame empty space like puzzled eyes."
+  },
+  {
+    "id": "U2",
+    "title": "An Eraser's Long Journey",
+    "pitch": "You push off a giant rubber eraser floating beside an enormous pencil line. It drifts across the line, leaving a clean gap shaped like a doorway. Jump from its other end, and the eraser floats away while the line remains unbroken."
+  },
+  {
+    "id": "U3",
+    "title": "The Upside-Down Umbrella",
+    "pitch": "You land inside a giant open umbrella drifting beside a floating marble. Crouch low and the umbrella cups the marble as it rolls in, making you both bob upward. Leap out first, and the marble settles alone into the gently spinning canopy."
+  },
+  {
+    "id": "D1",
+    "title": "A Ramp With Opinions",
+    "pitch": "You wait at the foot of the van ramp for a parcel marked UP, then bump its label onto the ramp’s reader. The ramp lifts you slowly toward the van. Leave the label alone, and you can walk up while the ramp stays put."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Long Reception",
+    "pitch": "You grab the loose end of a cord reel beside a scanner marked EXTEND, then carry it across the floor. The reel slowly rolls after you like an obedient pet. Drop the end early, and it stops beside the scanner with cord piled at its feet."
+  },
+  {
+    "id": "D3",
+    "title": "Pigeonhole for One",
+    "pitch": "You swat a label marked SORT onto a nearby sorting rack, then hide in its lowest cubby. The rack slides your cubby gently to the top, displaying you above the parcels. Stay outside instead, and an empty cubby rises to greet the ceiling."
+  }
+]

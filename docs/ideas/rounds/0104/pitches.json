@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Creaking Lesson",
+    "pitch": "You step on a squeaky floorboard, then hide as Robin copies the noise with a careful toe. Keep crossing it and Robin starts squeaking along; walk around it instead, and Robin waits, toe poised, for a cue that never comes."
+  },
+  {
+    "id": "H2",
+    "title": "Plug in the Puddle",
+    "pitch": "You bat the bathtub plug into a shallow puddle and watch it bob away from your paw. Leave it floating and Robin fishes it out; pin it down instead, and Robin finds you standing solemnly in the puddle."
+  },
+  {
+    "id": "H3",
+    "title": "The Napkin Fold",
+    "pitch": "You grab the corner of a cloth napkin hanging off the table and pull until it folds over itself. Tug again and it flops onto your head; let go early and Robin finds a neatly folded napkin with one suspiciously damp corner."
+  },
+  {
+    "id": "U1",
+    "title": "Through the Wrong End",
+    "pitch": "You jump onto a giant telescoping spyglass and push one section inward, making a distant lampshade suddenly look enormous through the lens. Pull the section out instead, and the lampshade shrinks until it appears to fit between your ears."
+  },
+  {
+    "id": "U2",
+    "title": "The Unruly Spiral",
+    "pitch": "You land on a giant coiled measuring tape and swat its loose end. Push it outward and the spiral opens around you like a striped flower; nudge it inward instead, and it curls into a tiny throne beneath your paws."
+  },
+  {
+    "id": "U3",
+    "title": "A Very Large Clothespin",
+    "pitch": "You jump onto one arm of a giant wooden clothespin floating beside a sock. Your weight opens its jaws around the sock; jump onto the other arm instead, and the jaws close on empty air while the sock drifts past unclaimed."
+  },
+  {
+    "id": "D1",
+    "title": "Arrow With an Opinion",
+    "pitch": "You swat a direction arrow on the sorting belt until it points left, and the belt delivers you to a window marked ARRIVALS. Point it right instead, and you glide past the same window under a sign reading DEPARTURES."
+  },
+  {
+    "id": "D2",
+    "title": "Tray Service",
+    "pitch": "You loaf at one end of a tilting tray marked KEEP LEVEL, and a little platform rises to balance you. Sit in the middle instead, and both platforms rise together, framing your loaf like a remarkably ordinary exhibit."
+  },
+  {
+    "id": "D3",
+    "title": "The Polite Scanner",
+    "pitch": "You meow beneath a hanging scanner labeled ANNOUNCE ARRIVAL, and its green light gives you a slow, ceremonial sweep. Slip underneath silently instead, and the scanner swivels after you, flashing a puzzled question mark across the floor."
+  }
+]

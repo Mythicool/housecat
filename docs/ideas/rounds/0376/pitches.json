@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Doorstop Solo",
+    "pitch": "You swat the spring doorstop and it twangs under Robin's chair. Robin peers beneath the cushion, convinced something is trapped. Tap it gently instead and the spring barely moves; Robin keeps reading while you inspect the unimpressive culprit yourself."
+  },
+  {
+    "id": "H2",
+    "title": "The Pot's New Tenant",
+    "pitch": "You push the empty flowerpot across the kitchen floor until it tips over Robin's dropped measuring spoon. Robin lifts it expecting a plant and finds the spoon standing upright. Leave the pot standing instead and Robin casually drops a packet of seeds inside."
+  },
+  {
+    "id": "H3",
+    "title": "The Oven Clock Critic",
+    "pitch": "You jump onto a stool and press your nose against the oven clock's shiny face. Robin catches your reflection apparently glaring at the time and checks dinner. Stay on the floor instead and Robin keeps chopping while your reflection stretches into a long gray noodle."
+  },
+  {
+    "id": "U1",
+    "title": "Lid With a View",
+    "pitch": "You jump onto a giant music box lid and shift your weight to tilt it. Ride it open and you drift upward past a towering row of silent teeth; crouch near the hinge instead and the lid settles, leaving your ears poking over its rim."
+  },
+  {
+    "id": "U2",
+    "title": "Horseshoe Taxi",
+    "pitch": "You grab one end of a floating magnetic horseshoe and ride as it drifts toward a giant steel teaspoon. Let go early and you float into the spoon's bowl; hold on and the horseshoe clamps to its handle, leaving you dangling like a very small charm."
+  },
+  {
+    "id": "U3",
+    "title": "The Monumental Zester",
+    "pitch": "You swat a giant floating citrus zester, sending it slowly rolling through the air. Jump onto its curved back and ride it toward a ledge, or stay put and watch it snag a drifting handkerchief, which billows behind it like a ridiculous flag."
+  },
+  {
+    "id": "D1",
+    "title": "Dockside Formalwear",
+    "pitch": "You jump onto a dock leveler labeled KEEP UPRIGHT, and it tilts to keep you standing as it rises. Loaf instead and it stays flat, carrying you upward so sedately that a dangling dock curtain settles over you like a ceremonial cape."
+  },
+  {
+    "id": "D2",
+    "title": "A Stripe Too Far",
+    "pitch": "You rub against a barcode roller marked LONG PARCEL, and it prints stripes down a dangling paper sleeve before extending the sleeve around you. Swat the roller once instead and it prints a single stripe, which the scanner promptly treats as a very short parcel."
+  },
+  {
+    "id": "D3",
+    "title": "The Address Window",
+    "pitch": "You poke your head through a loose label window on a parcel sack. A reader sees the label FACE FORWARD and turns the sack toward the loading door, presenting your face to the night. Hide completely instead and the sack rotates until its blank back faces out."
+  }
+]

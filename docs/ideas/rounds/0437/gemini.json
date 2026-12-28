@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T04:13:45.038Z",
+  "digest": "7e1ab2c5f75c6cf03e02873d4274770227989021b17862d4fac28ce38fdb0c28",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Two active cat verbs sculpt a floor mat to steer Robin's gait at cat height cheaply, though the joke risks feeling binary unless partial ridges and damp prints reward inspection."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Two active label choices deliver hilarious penguin-wobble versus barrel-roll physics on cheap boxes, though using a rubber stamp risks feeling un-catlike unless framed as paw-tapped pads."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Making the cat a labeled parcel delivers pure cardboard-box delight on cheap hinged geometry, though sitting beside FOLD to trigger a tent over your ears risks unclear spatial cueing."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Snappy lid-slam timing versus polite doorman duty makes cheap, replayable mischief, though Robin's spoken thanks plays above cat height and risks feeling thinner than the physical slapstick."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Meowing into a resonant giant teacup creates a rare audio toy alongside a cozy label-blanket gag, though the falling tag can obscure the cat and needs musical variety to reward repeat meows."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Wearing a drifting sand pyramid gives charming persistent payoff in The Under, though batting a grain feels purely decorative and dense glittering grains risk visual noise or 60 fps strain."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Spring-riding a giant whisk across a gap is a vivid dream-traversal hook, though procedural wire-bending and fur puffs raise prototype cost and crouching for a slow bloom feels like a one-off gag."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "The swaying sock-ears gag is adorable household comedy, but hitting Robin's face and clipping socks overhead break cat-height readability and force awkward upward framing."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "A teetering frozen parcel has slapstick spark, but suction-cup handling violates cat actions and covering HOLD to pause before removing it to RELEASE turns a muddled label rule into a sequence."
+    }
+  ]
+}

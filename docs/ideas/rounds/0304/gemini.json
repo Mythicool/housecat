@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:32:00.564Z",
+  "digest": "7ec3c390218ba41be3aea3dec9bf6bcdf040dd709f45d7e1e558f5478741a2f1",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Iconic cat-on-newspaper mischief using cheap folding planes and a clear half-vs-crease loaf choice, though Robin folding or lifting the paper risks briefly occluding the cat-height camera."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Spot-on Depot comedy turning cat crouching behind eye-level FOUND and UNCLAIMED signs into cheap scanner-driven shelf slides, though forward/back motion risks feeling thin without distinct payoffs."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Tactile seesaw physics on a giant drifting spoon lets walk-vs-curl choices shift balance cheaply at 60 fps, though tall curved walls risk crowding the low camera and hiding the dessert silhouette."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Playful paw-height tug-of-war with a thermal printer gives snappy procedural audio and paper souvenirs, though mapping pull-vs-release to tail or nose outlines feels arbitrary and sidelines Depot's label rule."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Dreamy giant snowflake cutouts make a cheap, striking aerial toy with a spinning paper collar, though clipping the edge mid-jump can feel accidental and framing your disappearing tail reads poorly at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Charming teacup-and-cork recoil physics fit The Under's dreamy scale, but hinging both payoffs on water reflections strains a 60 fps procedural budget and breaks down visually at flat cat-height angles."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Cozy hide-and-twitch scarf mischief fits Robin's living room well, but soft wool lump deformation is costly to fake procedurally at 60 fps and hiding under fabric ruins cat-height visibility."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Cute kitchen puppet rapport with Robin gives a warm household beat, but it demands a bespoke head-tuck action and complex hand-in-mitt lifting animation that risk awkward camera clipping."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Cheap hinged-door peekaboo inside a parcel locker is easy to prototype, but a meow-triggered door contradicts its OPEN AT NIGHT label and leaves the noisy-vs-quiet binary too thin to try twice."
+    }
+  ]
+}

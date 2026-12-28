@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:34:07.861Z",
+  "digest": "64c1a5bca2a021e55a54285daa66e7e69161d28859258353d0ebfa1060591645",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Call-and-response rhythm with Robin finishing your beat is warm and worth replaying. Risk: forgiving timing input and audio sync must stay tight, or the copy will feel random."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "The forked slipper choice gives a believable, funny image of Robin crawling after it. Risk: crawling and shuffle animations and sofa pathing for Robin cost more than the cat side does."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A gate that learns your meow count and then nods along in silence is a charming payoff. Risk: the switch to silent nodding is vague, so players may never notice it."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "WAIT versus GO is a clean use of the label rule, and riding the ramp is easy to read at cat height. Risk: a polite pause can read as nothing happening, so the loader needs a visible idle."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Two labels give a cheap, readable and silly result, and the paired parcels land in view. Risk: the outcome is only cosmetic, so a second try may feel flat."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Holding on or letting go of a ribbon gives two lovely dream images, the nest and the eraser perch. Risk: ribbon physics and winding are costly within the 60 fps budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The flapping note tongue and the matching ears are cute and cheap to build. Risk: Robin adding a note has weak believable motive, and the choice reads as small."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A sky face that winks is whimsical. Risk: the face reads poorly at cat height, and sitting still versus swatting is a weak choice."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "The sash versus the spinning coin is a pleasant contrast. Risk: the two holes look the same, so the outcome feels arbitrary, and thread simulation adds cost."
+    }
+  ]
+}

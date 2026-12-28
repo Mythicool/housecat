@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Scarf Weather",
+    "pitch": "You tug one end of Robin’s wool scarf off the sofa, and the other end slips over your head like a hood. Tug the other end instead, and it trails behind you; Robin follows the wandering scarf to reclaim it."
+  },
+  {
+    "id": "H2",
+    "title": "The Bag Has Opinions",
+    "pitch": "You crawl into a paper grocery bag with its open end toward Robin, and your blinking face appears in the doorway. Enter from the other side after turning it around, and Robin sees only a mysterious bag scooting backward."
+  },
+  {
+    "id": "H3",
+    "title": "Piano for One Paw",
+    "pitch": "You step onto the low end of Robin’s toy xylophone and make a deep clonk that brings Robin over. Step onto the high end instead, and a bright ping sends a nearby toy mouse rolling off its perch."
+  },
+  {
+    "id": "U1",
+    "title": "A Flake for Sailing",
+    "pitch": "You land on one point of a giant paper snowflake, tilting it into a slow glide toward a towering mitten. Land in its center instead, and it floats straight upward, carrying you past the mitten’s enormous, waving thumb."
+  },
+  {
+    "id": "U2",
+    "title": "The Sundial's Short Afternoon",
+    "pitch": "You swat the giant pocket sundial’s hinged lid open, and its shadow stretches across a floating button, making a dark bridge. Close the lid instead, and the button drifts into sunlight, revealing a hole you can drop through."
+  },
+  {
+    "id": "U3",
+    "title": "The Great Lost Teaspoon",
+    "pitch": "You jump into the bowl of an enormous teaspoon and ride it down toward a floating sugar cube. Jump onto its handle instead, and the spoon tips the other way, presenting the cube with a very solemn metal salute."
+  },
+  {
+    "id": "D1",
+    "title": "Locker With a Guest",
+    "pitch": "You squeeze into an open parcel locker and meow. Its label reader marks the compartment occupied, lighting a green arrow toward your exit. Stay silent instead, and the locker gently opens every neighboring door, offering you a ridiculous row of hiding places."
+  },
+  {
+    "id": "D2",
+    "title": "Fragile Rotation",
+    "pitch": "You swat a FRAGILE label onto the stretch wrap turntable, and it rotates slowly enough for you to hop aboard. Leave the label on its dispenser instead, and the empty turntable spins briskly while the dispenser carefully presents you with the label."
+  },
+  {
+    "id": "D3",
+    "title": "The Parcel That Asked",
+    "pitch": "You meow beside a label marked HOLD, and a nearby conveyor stops with a box close enough to climb. Swat the label off first, then meow, and the belt carries the box away, leaving your tail in its former spotlight."
+  }
+]

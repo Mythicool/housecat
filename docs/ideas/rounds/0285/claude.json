@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T22:46:58.124Z",
+  "digest": "ade73a106190d54cde3dc1457c2b29af46d5ca66ec28c0b647cf90e6cf4cdf76",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Robin offering a sock mate to your paw is a warm, readable joke, and hide-or-pop gives a real choice. Risk: Robin needs believable timing and a gentle startle that never reads as fear."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A receipt with your ears that grows into a nest rewards the most cat-like choice, sitting still. Risk: the procedural paper curl must look good at low cost and read as a nest."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The lid-as-hat exit is a payoff players will repeat, and the bubble gives a contrast. Risk: the camera and readability inside a giant enclosed teapot at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Placing and removing a label to bend the chute shows the Depot rule clearly and invites replays. Risk: a loop that returns you to the start can feel like nothing happened."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Closing shutter blades and a framed floating shadow are striking and distinct. Risk: the stay-aboard outcome is vague, and a dark shrinking view may feel like being trapped."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Posture-driven height changes show the label logic and alter the viewpoint. Risk: meeting a wall clock or riding past skirting boards is a weak payoff for either choice."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A hidden painted mouse and a staring contest with Robin is charming and cheap. Risk: a tiny coaster drawing is hard to read from cat height, and the choice has little weight."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "The flopping slipper is believable slapstick. Risk: the alternative is an ordinary entrance, so the choice feels empty, and the result is hard to see from the floor."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pulling a tag from a ribbon roll has dream logic. Risk: the drawing of the roll wearing a bow is an unclear payoff, and the bobbing tag adds little to a repeat play."
+    }
+  ]
+}

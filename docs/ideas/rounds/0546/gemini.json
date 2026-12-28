@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:42:19.478Z",
+  "digest": "1e5fa0d5ff0f82f27dbac3c20fd416187bc055943ab8fa07a67c94170259e89c",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Iconic countertop mischief yielding flour pawprints or a squashed pancake at cat height for cheap, though tuning the rolling pin's catch window so stopping it feels deliberate is the main risk."
+    },
+    {
+      "id": "U3",
+      "score": 9,
+      "reason": "Turning short versus long meows into a puff pop-out or wobbly drift is a standout, cheap audio-physics toy, though entering the giant mouthpiece cleanly without camera clipping is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Swatting a FRAGILE label onto either side of a barrier to spotlight yourself or just your tail gives true agency over Depot rules, but the two-step tag-aim and crawl alignment could easily misfire."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Deadpan cargo comedy that turns you at floor height toward an empty doorway or a close brick is cheap and funny, though text labels risk poor readability at cat height without bold icons."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Posing in an umbrella stand so Robin tugs your tail or carries the stand is charming mischief, but tight tube occlusion at cat height and keeping the tail lift visibly gentle are tough staging risks."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Starting a kitchen timer to act innocent or frame a banana is cheap, believable mischief, though waiting out the countdown can drag and the banana punchline risks missing without sharp staging."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a giant abacus bead through a gap or bouncing off a neighbor is readable and cheap, but the choice risks feeling like a progress-versus-reset switch rather than two distinct comic payoffs."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Rocking a giant snow globe into an indoor blizzard nails the dreamy scale, but burying ears or showing a floor silhouette from outside the base is spatially confusing, hard to read low, and particle-heavy."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "Pulling a loose label backing strip to direct a sorting arm fits the Depot theme, but revealing two static painted faces is a flat payoff and pulling a thin strip toward a box is fiddly at cat height."
+    }
+  ]
+}

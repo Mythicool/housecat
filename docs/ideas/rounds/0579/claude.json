@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:56:35.316Z",
+  "digest": "af69fe951fc1f8f16464dc49c8c17176b703bc6e003ff8db30ba1a536793627e",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Hook: Robin plays along with a cat-as-plant, and the head-out versus hidden choice reads at a glance. Risk: Robin needs believable peer and water animations, which could cost a lot."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: drift versus cling gives a wearable eraser moon or a smudge trail you draw yourself, so you want to try both. Risk: floating control must stay crisp and the trail rendering must stay cheap."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: the label size directly sets the bow size, and a nose peeking under a huge bow is an instant laugh. Risk: there is little to explore after both swats, so the toy may feel used up fast."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Hook: a scanned stripe turns into a fat or skinny projected cat outline, a clear label-obeys-machine joke that is cheap to scale. Risk: it is one gag with a binary choice, so replay value is thin."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: a lampshade cone on your shadow versus on your head in a mirror is a charming dream joke. Risk: real-time mirror and shadow rendering strains 60 fps, and the lever direction is an arbitrary map."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: magnetic keys form a crown or a slow orbiting skirt, which is a striking giant-lost-things image. Risk: the teeth versus heads aim is hard to read at cat height, so the result feels random."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a door gap that sets the belt as a lure versus a framed face is a nice analog choice. Risk: being spotted is a weak payoff compared to the lure, so players may only try the gap once."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Hook: tug strength sets where the spoon rides, a cheap physics toy. Risk: both outcomes are mild, the counter is above cat height, and the title does not match the sink mat."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Hook: a label on a strip curtain sends you or a box through the curtain. Risk: the left versus right mapping is arbitrary and the payoff is hard to read, so it needs a rethink."
+    }
+  ]
+}

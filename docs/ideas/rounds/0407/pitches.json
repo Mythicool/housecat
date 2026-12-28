@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Mat That Remembers Feet",
+    "pitch": "You hide beneath the bath mat and wait for Robin to approach. Pounce early and the mat bunches around your ears; wait until Robin steps beside it and your sudden exit leaves a neat cat-shaped wrinkle behind."
+  },
+  {
+    "id": "H2",
+    "title": "Laundry Lookout",
+    "pitch": "You crouch beside the drying rack and watch a dangling sleeve sway. Swat its cuff and an empty shirt spins toward Robin as if waving; grab the hem instead and the shirt settles over you like a tiny tent."
+  },
+  {
+    "id": "H3",
+    "title": "The Pillow Negotiation",
+    "pitch": "You jump onto one end of a sofa pillow while Robin sits at the other. Land near the edge and the pillow tips you into Robin's lap; land in the middle and both of you slowly slide apart."
+  },
+  {
+    "id": "U1",
+    "title": "Whisker Slingshot",
+    "pitch": "You grab a wire of the giant springy whisk and pull it toward a floating cork. Release while facing the cork and you bounce onto its broad top; turn away before releasing and you drift through the whisk's wires wearing a wobbling cage."
+  },
+  {
+    "id": "U2",
+    "title": "Sandstorm in Slow Motion",
+    "pitch": "You swat a loose shard beside the broken hourglass. Push it under the hovering sand and the grains pile into a drifting dune; flick it above them and they cascade over your back, leaving you briefly striped in gold."
+  },
+  {
+    "id": "U3",
+    "title": "The Umbrella Moon",
+    "pitch": "You jump onto the giant lost umbrella as it floats upside down. Land in its fabric bowl and it folds around you like a sleepy flower; catch a curved rib instead and the umbrella slowly pirouettes with you dangling beneath."
+  },
+  {
+    "id": "D1",
+    "title": "A Very Official Tail",
+    "pitch": "You wait beside a rubber stamp until its handle rises, then swat either the handle or its loose label. The machine stamps PAUSE on your tail and freezes the belt, or stamps EXPRESS and sends an empty box scurrying ahead."
+  },
+  {
+    "id": "D2",
+    "title": "Handle with Whiskers",
+    "pitch": "You grab a suction cup stuck to a parcel and tug it onto either of two labels. On LIFT, the machine raises the parcel with you clinging to its side; on ROTATE, it turns both of you to face the wall."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Packing Pillow",
+    "pitch": "You loaf on a loose air pillow beside two parcel labels. If you press COVER, the packing machine drapes another pillow over you; if you press FILL, it inflates the one beneath you until you rise above the conveyor."
+  }
+]

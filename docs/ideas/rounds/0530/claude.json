@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T07:09:51.317Z",
+  "digest": "e26b9a9cbefd8d206fdf19f549c11d1ea27337ad8715133cebadc428835c4ac9",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Rocking versus hiding gives two funny, readable outcomes with Robin's reaction as the reward. Risk: the bag's deformation and Robin's peek animation must look believable on a cheap budget."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Ballooning whiskers and looming buttons are a distinctive dream joke worth retrying. Risk: a full-screen lens distortion pass and paddle steering could strain the 60 fps budget and feel fiddly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pulling out an endless tissue is instantly recognizable cat mischief, and Robin follows the trail. Risk: the long tissue tail needs cheap rope physics that still reads as soft paper."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Wearing KEEP UPRIGHT while the machine politely spins you is a clear label-obeys-machine gag. Risk: the parcel-wrap alternative is passive watching, so the second choice feels weaker."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A scale that shows a cat-shaped silhouette is a charming payoff. Risk: the alternative outcome (an empty tote leaves) has no payoff, and the idea overlaps with D1's ride-the-machine loop."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Drawing your own bridge or curve with giant chalk is playful, and the dusty nose lands. Risk: it can read as a puzzle with a correct answer, and the curling bank is hard to read at cat height."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Riding a sundial pointer is an original dream image. Risk: a shadow that seems to flee is abstract, so it is hard to read from cat height and may not invite a second try."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A simple batting toy is cheap to prototype. Risk: a peg leaning on a chair leg is a tiny, low-stakes result with little reason to try the other choice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Steering the belt with a route map fits The Depot's rules. Risk: a hanging arrow is unreadable from cat height, and the empty loading bay is an anticlimax."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T01:54:50.834Z",
+  "digest": "27e3d2778d6ba758537c5d44ee4a549fd981e69ec982c2b48561de66d4a38265",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Towel on Robin's head versus a cape is a funny, readable choice worth trying twice; the risk is cloth draping cost at 60 fps, so it may need baked poses instead of simulation."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A smug loaf carried in a dustpan is very cat and cheap to stage; the risk is the jump branch, since swept fur is a weak payoff that few players will pick twice."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Padding the cat or the lonely light post fits the label logic and reads well at cat height; the risk is muddled cause, because the light carries the label, not the cat."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "A glittering sand tail and a cat-shaped gap are distinctive dream images; the risk is particle cost at 60 fps and two outcomes that may look too similar in motion."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Dangling under a HOLD cup shows the machines obeying labels clearly; the risk is the empty-cup branch, which is a dry joke that may not tempt a second try."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Dangling like a prize or peeking from a rosette is cute; the risk is weak fit with lost things under a sofa and a collar hook that can read as uncomfortable."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A gentle tip onto a clerk's lap is warm; the risks are a hidden cat inside the sack, an extra human in the Depot, and a flat empty-delivery branch."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Robin sliding the tray back like a puck is a nice exchange; the risk is a fiddly aim and a paw trapped under a dome, which reads as confusing or unpleasant."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A domino dot framing the cat's face is an odd image; the risk is a vague hook and a second branch where nothing much happens, so the choice feels empty."
+    }
+  ]
+}

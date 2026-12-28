@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sock Beneath",
+    "pitch": "You paw a sock off the drying rack, revealing Robin’s missing sock puppet perched behind it. Robin puts it on and silently mimics your swats. Leave the sock hanging instead, and the puppet peeks out between the rails."
+  },
+  {
+    "id": "H2",
+    "title": "The Last Cube",
+    "pitch": "You bat an ice cube across the kitchen floor toward Robin’s bare foot. Robin hops onto a bath mat, which slides a little. Nudge the cube under the cabinet instead, and Robin crouches to retrieve a forgotten toy mouse beside it."
+  },
+  {
+    "id": "H3",
+    "title": "The Pocket Witness",
+    "pitch": "You climb into Robin’s open cardigan pocket and settle down. When Robin lifts the cardigan, your head rises out like a very stern passenger. Hide behind it instead, and Robin puts it on with your toy mouse still tucked inside."
+  },
+  {
+    "id": "U1",
+    "title": "Sand on the Ceiling",
+    "pitch": "You leap into the broken hourglass and swat its drifting sand toward the upper bulb. A buried toy crown emerges and floats onto your head. Scatter the sand downward instead, and a tiny staircase appears along the glass."
+  },
+  {
+    "id": "U2",
+    "title": "Two Different Landings",
+    "pitch": "You push a giant floating domino by one corner. Its spotted face rolls toward you, revealing a sleeping snail in one hollow. Push the opposite corner and the blank face turns up, giving you a smooth slide into a waiting teacup."
+  },
+  {
+    "id": "U3",
+    "title": "The Umbrella Orchard",
+    "pitch": "You jump onto the handle of an enormous upside-down umbrella and make it bob. A cluster of lost mittens rises from its canopy like strange fruit. Land on the rim instead, and the mittens tumble gently around you."
+  },
+  {
+    "id": "D1",
+    "title": "The Clinging Parcel",
+    "pitch": "You pull a suction cup off a parcel marked CLING. The nearby sorting arm immediately hugs the parcel and carries it away. Leave the cup attached and swat the label loose instead, and the arm stands there hugging itself."
+  },
+  {
+    "id": "D2",
+    "title": "A Very Bright Dispatch",
+    "pitch": "You swat a parcel marked DIM beneath the loading bay light, and the lamp lowers its glow to a sleepy glimmer. Push a BRIGHT parcel underneath instead, and the lamp swivels toward you like a spotlight awaiting your grand exit."
+  },
+  {
+    "id": "D3",
+    "title": "The Conveyor's Day Off",
+    "pitch": "You drag a parcel marked REST onto a small conveyor belt, and the belt stops with its rubber surface sagging like a hammock. Put a parcel marked STRETCH there instead, and the belt rolls slowly taut beneath your paws."
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T14:27:39.180Z",
+  "digest": "b369f9b8d57c00dce249a79b273f7c3bfd10c5e6dd9b69f8ac45724b3c7ec20f",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Robin learns to offer tissues, and the payoff fork (buried Robin or tissue hat) is warm and worth replaying. Risk: a growing tissue pile can strain the 60 fps budget unless it is faked."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "A cheap, believable learning loop: Robin starts to flip the mat for you, and the tiptoe reaction is quietly funny. Risk: it needs several entries of Robin, so the payoff can arrive too slowly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "One swat sets off a sock chorus that is very readable at cat height, and the gentle or firm choice feels tactile. Risk: players may not see a clear threshold between a nod and a rush."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "A machine that keeps dodging imaginary peanuts is a distinctive joke that fits the label rule. Risk: the drops take repetition, and a phantom dodge can look like a bug."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Bobbing in a box under the claw is charming, and the empty polite claw is a sweet alternative. Risk: the two-step setup weakens the link between your action and the result."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "The springy whisk gives a clear timing choice with a cheap slow float of a button. Risk: the button outcome is mild and less distinctive than the dream setting promises."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A sand mustache or an ear crown is a cute cosmetic reward. Risk: both outcomes feel the same, and giant tilting halves are hard to read from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A feather parade around the cat is a lovely image. Risk: dragging a giant pillowcase needs costly cloth simulation, and the lumpy sky reads poorly."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "The stamp-to-route idea fits the Depot rule well. Risk: a return to the start cushion feels like a reset, and parking by a clock is a flat payoff."
+    }
+  ]
+}

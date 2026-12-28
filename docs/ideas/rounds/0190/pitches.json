@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Sock Instructor",
+    "pitch": "You swat a sock off the drying rack or leave it hanging. If it falls, Robin picks it up and starts clipping socks at cat height, where you can reach them; leave it alone and the laundry stays safely overhead."
+  },
+  {
+    "id": "H2",
+    "title": "Kitchen Floor Ice Ballet",
+    "pitch": "You bat an ice cube across the kitchen floor or pin it under your paw. The sliding cube sends Robin tiptoeing after it in socks; hold it still and Robin arrives with a towel while you sit on an expanding puddle."
+  },
+  {
+    "id": "H3",
+    "title": "The Tissue Box Accomplice",
+    "pitch": "You pull one tissue from the box or leave it alone. If you pull, Robin tucks the trailing end back in, leaving a fresh tuft for you to grab; otherwise, Robin uses a tissue and leaves the box tempting but undisturbed."
+  },
+  {
+    "id": "U1",
+    "title": "Sand With Second Thoughts",
+    "pitch": "You jump onto either half of a broken giant hourglass. One half sends its sand drifting upward around you like a golden beard; the other pours a slow cloud downward, leaving you perched above a tiny desert."
+  },
+  {
+    "id": "U2",
+    "title": "The Polite Domino",
+    "pitch": "You push a giant floating domino from its spotted face or its blank back. From the face it rolls away, exposing its bare bottom; from the back it turns toward you and hangs there, looking improbably pleased with its spots."
+  },
+  {
+    "id": "U3",
+    "title": "The Pillowcase Nebula",
+    "pitch": "You grab either corner of a giant floating pillowcase and tug. One corner turns it inside out around you, making you a drifting lump; the other opens its mouth wide enough for you to float through and pop out the far end."
+  },
+  {
+    "id": "D1",
+    "title": "The Clingy Collector",
+    "pitch": "You swat a parcel label onto a suction cup marked for pickup or leave the label on the box. The cup dutifully collects whichever you label: it carries the box away, or lifts itself off its hook and dangles uselessly."
+  },
+  {
+    "id": "D2",
+    "title": "The Bay's Bad Example",
+    "pitch": "You meow beneath the loading bay light or wait quietly beside the labeled parcel. Your meow teaches the light to flash whenever you meow again, even after the parcel leaves; wait quietly and it flashes only while the parcel is there."
+  },
+  {
+    "id": "D3",
+    "title": "A Very Patient Turntable",
+    "pitch": "You jump onto the warehouse turntable beside a label reading DISPLAY, or shove the label onto an empty box. The machine slowly rotates its chosen parcel for inspection: either you pose magnificently, or the box reveals the same brown side again."
+  }
+]

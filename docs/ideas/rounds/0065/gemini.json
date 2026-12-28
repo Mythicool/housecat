@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T15:07:13.009Z",
+  "digest": "505f1d18aa90d84bdbfc873aa0f894ebfee8a411feee7251c12c55f04312986a",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Relabeling your own box to swap a hushed sneak past a drowsy robot for a loud salute nails The Depot's core rule cheaply, though text-heavy tags risk illegibility at cat height without strong iconography."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Swatting to uncover Robin's earring versus grabbing to stripe Robin's sock delivers peak floor-height cat mischief, though staging Robin's foot reliably in the roll-back path risks feeling brittle."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "An inside-versus-outside thimble choice cheaply delivers both a whimsical drifting vehicle and a shiny treasure reveal, though camera occlusion inside an inverted thimble threatens cat-height readability."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Tipping a tin for a ball versus batting its lid into a spinning metallic saucer makes a cheap, tactile cat-height toy, though Robin is largely absent and jump-versus-nudge triggers risk blurring."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Riding a giant wind-up mouse's key versus swatting it into a mitten hat offers joyful slapstick, though aligning the floating mitten behind a moving toy and grabbing mid-air keys risks fussy timing."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Rotating a parcel platform under a literal THIS WAY UP gate has crisp Depot slapstick, but turning an empty platform feels thin on replay and overhead labels read poorly from cat height."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Using a giant watch cover as a hinged sock scoop fits The Under well, but landing on the face just closes the lid like a soft fail state and a disappointed floating sock is hard to read procedurally."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Loafing versus keeping one paw off a scale is an adorable cat-posture input, but the ROUND UP gag loosely connects to balloons or feathers and screen-bound payoffs sit awkwardly above cat eye level."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "A double-sided mirror hiding a note for Robin creates a sweet domestic beat, but real-time reflections strain the 60 fps budget and spoken reading clashes with procedural audio and mischief play."
+    }
+  ]
+}

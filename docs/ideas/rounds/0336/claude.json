@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:39:37.714Z",
+  "digest": "e0b139f367981d23d838937ae1ffc1890b8f69244c27ca85fd1215a73840457c",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a believable hamper dive gives two clear, funny shapes, upright tunnel or head-out pancake, using cheap two-state art. Risk: the link to Robin feels arbitrary and needs a visible cause."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Hook: one swat turns a tag arrow, and the chute obeys, so the Depot rule reads at once and the fluffy delivery is a treat. Risk: the two outcomes may feel like cutscenes rather than play."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: you set how far the zipper opens, from a pencil ladder to a floating swarm of sticks, which invites a second try. Risk: many free-floating pencils can strain physics and the 60 fps budget."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hook: an abacus bead becomes a seesaw slope or a gentle launch, a readable cause and effect in a dream setting. Risk: launch arcs need careful tuning so the cat lands where the player expects."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: bouncing on a pedal raises a step, then a polite machine boxes the cat, a classic cat delight. Risk: it ignores the label rule, so it fits the Depot less well than the other Depot ideas."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Hook: a dignified umbrella parade is a memorable image with good comic timing. Risk: the handle catching a collar strains belief, and trailing-object physics costs more than it looks."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "Hook: a peeled backing strip fools a scanner, which fits machines that obey labels. Risk: taut versus curled is a subtle input state, and arrows on a strip are hard to read at cat height."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: a cat swatting a rolling pin along a counter is very true to life. Risk: a cloth sim for the rolled towel is expensive, and the spinning-spoon outcome is thin as a goal."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Hook: an upside-down blizzard in a snow globe is a lovely sight. Risk: the cat's position and the mitten kick are unclear, and the outcome is mostly decoration with little play."
+    }
+  ]
+}

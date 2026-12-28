@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:03:08.202Z",
+  "digest": "b907fe6e63507f854f739a532a39b4ba3b3aa4c12b042d282819e85073b06aaa",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Hijacking a talking scale to announce your loafing self or an empty box is a hilarious, dirt-cheap audio toy at cat height, though repeated meows risk grating without pitch variation and cooldowns."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Using cat weight to politely level a van ramp or bail early for a harmless box tumble is crisp, replayable physical comedy, though scattered cartons could jam the ramp unless they reset cleanly."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Toggling an oscillating fan to make a sock dance or pester Robin into surrendering it nails playful household mischief, though framing the fan button and Robin's face at cat height needs tight staging."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tipping giant spectacle lenses as a seesaw to steer a floating cushion either way is readable and cheap to prototype, though both drift paths need distinct interactive payoffs beyond passive scenery."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Snubbing an overly polite cord reel until its offered loop ties itself in a bow fits cat humor at floor level, though waiting while ignoring it feels passive and a procedural bow is finicky at 60 fps."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Clearing frosted glass high or low to steer Robin into a crouch or accidental cheek print is tactile and sweet, though reading a tiptoeing human through frost from cat height strains framing and posing."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Flipping a pencil case to train Robin and walking away to judge them is a sharp cat punchline, though it plays more like a one-off skit relying on deadpan human acting that is hard to sell procedurally."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Timing a release on a giant floating teabag string for a paper-tag hat or string loop has whimsical dream charm, though vertical scale fights cat-height framing and leaves little systemic follow-through."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Pushing a giant eraser back and forth as a world slider has surreal ambition, though erasing to reveal an arrow defies intuition while the bulky block hides floor marks and links two disjointed effects."
+    }
+  ]
+}

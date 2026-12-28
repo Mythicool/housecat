@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T06:40:00.534Z",
+  "digest": "57ac219ba4c78a1872aaf084c0d399bb18d2cca480d1b3f810a24b52e5337f92",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Holding still to keep a tent up while Robin peers in is warm, and the fold onto the glasses is a funny payoff. Risk: Robin's face and the paper fold must read clearly from cat height."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A slipper skating with a paw aboard, versus Robin's one-sock hop, is pure floor-level comedy. Risk: Robin's step toward the paw must read as playful surprise, never a near-stomp."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Moving a label to fool the machines is the most distinctive use of the Depot rule, and the umbrella over the cat is charming. Risk: players may not follow the label-to-umbrella cause chain."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Pulling a scarf into a woolly snake is believable mischief, and the cushion-hat outcome adds a soft joke. Risk: cheap procedural cloth that uncoils convincingly could strain the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Swinging a giant button upright to reveal a lost sock gives a nice discovery beat. Risk: staying on top is a clearly worse option, so the choice feels one-sided and dull."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Tipping a cork raft is easy to read and cheap to prototype with simple physics. Risk: the calm drift through bubbles is pleasant but weak, and the hook lacks a memorable payoff."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Cutouts that frame the cat's face are a lovely dream image, and the tail clock hand is whimsical. Risk: little agency, and the tail-through-openings motion may read as visual noise."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "A cat loafing as an unclaimed parcel is a sweet idea that fits the Depot. Risk: both outcomes are small flag and light changes, so the consequences are hard to see and barely differ."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "A locker room service with a tail poking out of the slot is cute in theory. Risk: shutting the cat inside can feel like being trapped, and the empty-slip alternative gives almost no payoff."
+    }
+  ]
+}

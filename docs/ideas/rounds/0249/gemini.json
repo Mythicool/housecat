@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:25:04.327Z",
+  "digest": "f2c1a5297c2b3d478e6bfd5821086451129502b760645b5af703fa2bac5122a4",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Hopping between a giant magnet and tin lunchbox flips tugboat and ferry roles in a cheap two-body physics toy, though bouncy coupling could feel unruly at 60 fps without soft damping."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Turning yourself into a scanned parcel or batting the laser to sort an empty box nails cat-height Depot comedy, though requiring a roll-plus-meow combo risks hiding the trigger."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Carrying or dropping a RETURN tag to redirect a strip-curtain air puff teaches Depot's core label rule cheaply, though why a dropped tag puffs a nearby box needs clear visual coupling."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Landing on a giant floating stamp album's page or spine cheaply turns one jump into a cozy blanket or fluffy-stamp showcase, though the folding page risks awkward camera occlusion."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Shuffling toward Robin as a wandering flowerpot is instant slapstick at cat height, though pot-occluded steering and a thin jump-over decoy branch could make replay feel one-sided."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Sliding the wardrobe open to bat Robin's belt or hide among the shoes delivers cozy two-way household play, though resetting the door for Robin's reveal and tight closet framing are tricky."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Swatting a GIFT tag for a bow between your ears is an adorable Depot gag, but aiming loose swats is fussy and leaving the tag on the box turns the second branch into passive watching."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Using a ticking timer to pester Robin or claim a warm chair fits cat mischief cheaply via audio, but waiting out the ring drags and swatting a timer to follow Robin fights floor physics."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Pushing a giant toy train through pictured gaps to swap smokestack props is a cute dream image, but both choices act identically and the high smokestack punchline sits above cat height."
+    }
+  ]
+}

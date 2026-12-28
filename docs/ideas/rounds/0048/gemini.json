@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T14:30:47.252Z",
+  "digest": "e24826af98335bad608c76b93a97d49a33d60a86a73950266a408469a50975a2",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Turning STACK HIGHER into a rising pallet ride or a wooden doorway is a funny, cheap Depot choice, though lifting pallets overhead risks feeling unsafe or hiding the label at cat height."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "Hide-or-swat play under FLUFF yields both an ear-poking paper mountain and a rolling tumbleweed at floor height, though procedural paper piles risk swallowing the cat's silhouette."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "A floor-level hold-or-release tug-of-war delivers classic cat mischief via a shoe bump or lace wig, though procedural rope physics can snag or fail to drape convincingly on the cat's head."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Nudging a giant prism to stripe a colossal glove or your gray fur is a vivid, cheap Under toy, though without reactive feedback the underdressed-glove gag risks feeling purely cosmetic."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Unspooling stretch wrap beside ROTATE is a tactile warehouse toy, though clear film is hard to read procedurally at cat height and leaving it alone feels like a reset rather than a second choice."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A giant floating teaspoon doubling as a bridge and proud cat-elevator nails The Under's charm, though stepping on the handle to lift the bowl beneath you contradicts intuitive lever physics."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Swatting snow onto your nose or supervising a melting puddle is cozy household comedy, though waiting passively for snow to melt makes a weak second choice and puddle reflections strain a cheap prototype."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Tipping a giant compass needle toward floating keys fits The Under cheaply, though jumping to the other end just to point back at the start is a thin gag and reading the far tip from cat height is awkward."
+    },
+    {
+      "id": "H2",
+      "score": 4,
+      "reason": "Window-fly slapstick on your ear or Robin's nose is classic cat humor, though a tiny fly and Robin's cross-eyed face high above sill level are unreadable in procedural art and staying still feels passive."
+    }
+  ]
+}

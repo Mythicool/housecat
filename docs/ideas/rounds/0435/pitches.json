@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Basket Balcony",
+    "pitch": "You jump into the laundry basket or crouch beneath its raised rim. Inside, your weight tips a rolled towel into a ramp to the sofa; underneath, you hold the basket level and Robin peers in, puzzled by an apparently empty basket."
+  },
+  {
+    "id": "H2",
+    "title": "The Hallway Escort",
+    "pitch": "You grab one slipper and drag it across the polished hall, or leave it beside its partner. Dragging it makes Robin hop after you on one foot; leaving it lets Robin shuffle past while you ambush the moving tassel."
+  },
+  {
+    "id": "H3",
+    "title": "The Colander Crown",
+    "pitch": "You swat the colander on the kitchen floor, turning it upright or upside down. Upright, it catches a rolling pea for you to retrieve; upside down, it traps the pea underneath, where you can watch it wobble through the holes."
+  },
+  {
+    "id": "U1",
+    "title": "Blink Between Shelves",
+    "pitch": "You jump onto an old camera's shutter lever and hold it down, or spring off immediately. Held open, the giant blades form a round passage to a shelf; released, they close into a star you can ride slowly upward."
+  },
+  {
+    "id": "U2",
+    "title": "The Unraveling Stair",
+    "pitch": "You grab an unspooling ribbon and float toward the high shelf, or let it drift toward the low drawer. Pulled high, it stretches into a wavering ramp; released low, it piles into a soft spiral that gently spins you around."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Die",
+    "pitch": "You swat a floating die toward its one-dot face or its six-dot face. The recessed dots collect drifting crumbs: one makes a single fat stepping stone, while six make a scattered path that leaves you wearing a crumb moustache."
+  },
+  {
+    "id": "D1",
+    "title": "Handle With Classification",
+    "pitch": "You jump onto a hand truck facing two visible bays, then swat its label to read UP or DOWN. The truck lifts you to the high bay for an absurdly grand inspection, or lowers you to the floor bay for a rolling brush-down."
+  },
+  {
+    "id": "D2",
+    "title": "The Scenic Misdelivery",
+    "pitch": "You loaf on a parcel marked SLOW or swat its label to FAST before entering the spiral chute. SLOW sends you around in stately circles past the same baffled scanner; FAST shoots you out with a label stuck to your forehead."
+  },
+  {
+    "id": "D3",
+    "title": "Officially Flat",
+    "pitch": "You hide under a loose FLAT label on the sorting scale, or sit openly on top of it. Hidden, you are sent through a low, wide flap that ruffles your fur; visible, you ride a lift as the scale displays CAT."
+  }
+]

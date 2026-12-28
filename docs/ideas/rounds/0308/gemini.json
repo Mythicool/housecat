@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T23:40:12.562Z",
+  "digest": "2ed1a456c61e48c6d4f42b0bc4cc2074a0549786bc0d6ffcaeced7a72df01b6f",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Labeling your own fur to reprogram a spiral chute delivers a replayable, tactile speed-versus-cushion ride at cat height, though tight spiral framing and RUSH turn speeds risk camera disorientation."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Resisting a ticking timer turns audio tension into a crisp act-early-or-startle dilemma with cheap physics, though waiting for the bell risks feeling passive or overly scripted into the bowl."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Timing a hop under GIFT or PLAIN nails Depot comedy with an immediately readable wearable punchline, though the gag falls flat if the bow and paper band lack distinct movement feel or audio afterward."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Hold-or-release drifting on a giant unwinding spool offers an expressive kinetic choice in The Under, though procedural ribbon curls can tangle and the eyebrow silhouette is hard to read at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Leaping through giant mismatched lenses creates an irresistible dreamlike urge to test both sides, though real-time optical scaling strains a 60 fps prototype budget and lacks tactile payoff past the sock."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Batting a sticky note beside Robin's desk fan is authentic, eye-level, and cheap to prototype with flutter audio, though the two vibrating outcomes are too visually similar and edge targeting can feel fiddly."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Ambushing Robin's slippers promises charming household comedy at cat height, though getting both slippers to face each other relies on brittle physics or stiff scripting and leaves the passing foot unused."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Rubbing cargo labels to trigger warehouse shade or breeze fits Depot's premise with a sweet cat verb, though an overhead canopy and tiny whisker shifts read poorly at cat height and feel purely cosmetic."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Swatting a giant pillowcase into a ghost costume or self-swallowing fold has playful dream charm, though procedural cloth draping and corner inversion risk 60 fps cost, clipping, and camera occlusion."
+    }
+  ]
+}

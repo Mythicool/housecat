@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T16:39:36.418Z",
+  "digest": "7975834c1e72a9587bba121ee3cfe713ee190974a446bc80b02599457613cd0c",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Tug-and-back-off tinsel gives two funny, readable outcomes at cat height with simple rope physics. Risk: a sagging garland must look tense enough to signal how far is too far."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "A giant accordion as a bounce and drift toy makes sound the movement, which suits The Under. Risk: tuning puff height and sideways bob so landings feel playful rather than random."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "A reflected double that boxes back or sits in calm company is charming and cheap with a mirrored cat. Risk: a mirror gag is familiar, and the pendulum must clearly frame the double."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Label-driven care versus brisk handling shows The Depot's rule in one comic contrast. Risk: moving the label onto the paddle is hard to read, so players may miss why the machine changed."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A machine that wraps itself in its own tape is a strong punchline and sells label logic. Risk: tape physics and reading SEALED at cat height may cost more than the gag is worth."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "CAT: HOLD and a museum-style spotlight are cheap, charming and on theme. Risk: the choice is mostly waiting or leaving, so players may not feel any agency or want to try it twice."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Sitting on Robin's younger face is a sweet human moment. Risk: a small photo is hard to read from cat height, and the lining-over-ears branch feels vague and unrewarding."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A tiny upside-down room inside a marble is a striking dream image. Risk: rolling an inner room around the cat needs costly rendering and may confuse the camera and sense of up."
+    },
+    {
+      "id": "U2",
+      "score": 4,
+      "reason": "Spinning a giant safety pin like a clock hand is a calm, odd image. Risk: the pillow stealing the loop has an unclear payoff, and both branches lack a readable reason to care."
+    }
+  ]
+}

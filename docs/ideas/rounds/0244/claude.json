@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T21:12:50.684Z",
+  "digest": "261372c05714accd372696701821fef111d5e19e678aac961b996e3df982f6f9",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Hook: a cheap rope-chain scarf gives two believable, funny outcomes, a slither past Robin's feet or a cat in a hammock. Risk: Robin lifting the cat needs careful animation."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: moving one label changes what leaves, the whole shelf or one box, so the label rule reads instantly. Risk: the cat only watches, so the payoff must stay big at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Hook: a labeled tube that rolls you to a bay, paws flashing at each end, is cheap and repeatable. Risk: the cat is hidden inside the tube, so camera and audio must sell the ride."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: a tent versus a paper clam is a clear, believable fork with a readable silhouette. Risk: the paper fold needs convincing procedural deformation within the 60 fps budget."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Hook: becoming a button's missing thread is a striking, distinctive dream image built from cheap shapes. Risk: end-over-end tumbling may disorient the player and hurt readability at cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: dangling from a paper snowflake, ears poking through a cutout, is lovely and cheap to draw. Risk: the 'leave it alone' branch is passive, and floating control may feel vague."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: the cork crest combed by key teeth is a funny payoff. Risk: steering a raft by swatting keys is fiddly, and the ring-versus-teeth outcomes may not read before you commit."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Hook: an indignant face in a locker window is a strong gag. Risk: closing the cat in can feel like being trapped, and the swap branch gives a weak payoff."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Hook: a springy basket pop is cheap and believable. Risk: there is no real catapult, and both branches end with the cat in the basket, so the choice barely matters."
+    }
+  ]
+}

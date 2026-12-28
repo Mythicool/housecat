@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "The Lamp's Lost Tail",
+    "pitch": "You swat the loose cord of an unplugged lamp, pulling its little plug out from beneath the sofa. Robin mistakes it for a dropped biscuit and reaches down; if you sit still instead, she offers you the biscuit she actually found."
+  },
+  {
+    "id": "H2",
+    "title": "Boing at the Door",
+    "pitch": "You can see the spring doorstop poking above the baseboard from cat height. Swat its tip and Robin answers the boing with a ridiculous bow; sit perfectly still beside it and she tiptoes past, trying not to disturb the inspector."
+  },
+  {
+    "id": "H3",
+    "title": "The Magnet's Audience",
+    "pitch": "You jump onto the fridge-side stool and tap a fruit-shaped magnet. It slides down, taking Robin's shopping list with it; if you loaf on the stool instead, Robin draws whiskers on the magnet while you watch."
+  },
+  {
+    "id": "U1",
+    "title": "Top of the World",
+    "pitch": "You jump onto a giant wooden top lying on its side and swat its peg. It rolls slowly beneath you, turning your horizon into a lazy somersault; stay perfectly still and the top settles with its painted eye staring back."
+  },
+  {
+    "id": "U2",
+    "title": "A Lidful of Moonlight",
+    "pitch": "You land on the edge of a giant music box lid, gently pressing it shut and silencing a tiny dancer mid-curtsey. Jump off instead and the lid floats open again, letting her finish with an extravagantly delayed bow."
+  },
+  {
+    "id": "U3",
+    "title": "The Yawning Zipper",
+    "pitch": "You grab the pull of a giant lost zipper and drift backward, opening a gap in the fabric. A cloud of enormous feathers floats out; release the pull and the zipper closes, leaving one feather trapped like a ridiculous moustache."
+  },
+  {
+    "id": "D1",
+    "title": "Fragile in the Spotlight",
+    "pitch": "You sit beneath an inspection lamp marked FRAGILE, and its beam follows you while a nearby machine unfolds a cushion at your paws. Swat the lamp's label to face away, and the machine folds the cushion around your tail instead."
+  },
+  {
+    "id": "D2",
+    "title": "Dockside Delivery",
+    "pitch": "You jump onto a dock leveler beside a label reading RAISE, making the platform lift you level with a waiting van. Step off before it rises and the platform delivers an empty patch of floor to the van instead."
+  },
+  {
+    "id": "D3",
+    "title": "The Patient Turntable",
+    "pitch": "You loaf on a parcel turntable beneath a label reading FACE FORWARD. The machine slowly turns you toward the loading door, complete with a cardboard bow; jump off halfway and it presents the bow alone to the waiting conveyor."
+  }
+]

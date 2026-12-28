@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Weather",
+    "pitch": "You jump into Robin's laundry basket and settle perfectly still, letting a shirt drape over you like a tent. Robin lifts the basket and spots your ears poking out. Jump straight back out instead, and the shirt lands on Robin's head."
+  },
+  {
+    "id": "H2",
+    "title": "The Slipper Escort",
+    "pitch": "You grab the fuzzy edge of Robin's slipper while it's being dragged across the rug. Hold on and ride a short, wobbly lap past Robin's toes; let go and the empty slipper slides neatly under the sofa, leaving Robin hopping after it."
+  },
+  {
+    "id": "H3",
+    "title": "Lid Inspector",
+    "pitch": "You swat the loose lid of an empty salad spinner on the kitchen floor. One swat sends it spinning around your paws; sit still beside it instead and Robin puts it away, then discovers your paw resting firmly on top."
+  },
+  {
+    "id": "U1",
+    "title": "Blink and Drift",
+    "pitch": "You crouch on the open shutter of an enormous old camera as it slowly closes. Stay perfectly still and it carries you gently upward like a closing eyelid; jump off early and you float past its lens, enormous and upside down in the glass."
+  },
+  {
+    "id": "U2",
+    "title": "The Unruly Measuring Tape",
+    "pitch": "You grab the end of a ribbon unspooling from a giant spool and drift backward. Hang on and the ribbon curls around the spool's middle like an untidy belt; release it and the loose end floats up and tickles your nose."
+  },
+  {
+    "id": "U3",
+    "title": "A Spoonful of Moon",
+    "pitch": "You leap into the bowl of a giant spoon floating beside a saucer. Stay still and the spoon tips, pouring you slowly onto the saucer; scramble toward its handle and the spoon swings around, serving the saucer to you instead."
+  },
+  {
+    "id": "D1",
+    "title": "This Side Up-ish",
+    "pitch": "You climb onto a hand truck bearing a THIS SIDE UP label. Loaf perfectly still and it tilts you upright against its padded back; jump as it moves and it stops to rotate the label until the arrow points at your ears."
+  },
+  {
+    "id": "D2",
+    "title": "Fragile Descent",
+    "pitch": "You swat a FRAGILE label onto the lip of a spiral chute, then hop in. The chute lowers you in a slow padded cradle; leave the label alone and you slide down briskly, arriving with a harmless puff of packing paper."
+  },
+  {
+    "id": "D3",
+    "title": "Do Not Stack",
+    "pitch": "You crouch beneath a packing table beside a DO NOT STACK label. Stay still and a lifting arm places an empty box beside you; swat the label onto your back and the arm carefully stacks the box on its own platform instead."
+  }
+]

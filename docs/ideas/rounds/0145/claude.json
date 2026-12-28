@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T17:56:29.969Z",
+  "digest": "e3c24a7c4cfb87fe76f958f21934e8c06f4566b07b99f6f868b544eb74f44e74",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "A huge bow tied around a loafing cat is an instant, readable gag that shows the label rule clearly; risk: wrapping ribbon around a moving, posed cat may need costly deformation."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Choosing warm shelter or a breezy prank on Robin feels believable and worth retrying; risk: paper folding and flapping needs cheap, convincing cloth motion and a clear Robin reaction."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Snow shaken into a boot or striped down your own back is charming and cheap with particles; risk: both outcomes are small and may not read from cat height."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Riding a bouncing stamp gives a playful dream-physics ride with a stamped payoff; risk: low-gravity timing may feel fiddly, which blurs the link between action and result."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Label-driven fur styling is distinctive and cheap to prototype with a fur shader offset; risk: both results are cosmetic and too subtle to make the choice feel meaningful."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "A hollow echo in the bowl is a nice procedural-sound hook that also draws Robin in; risk: the bowl spinning to stop around your paws feels contrived, and the echo is easy to miss."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "A cat inside a rolling tube is an appealing image; risk: the thread-ring payoff is weak, and the tube hides the cat during the most interesting part."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "A lift that presents the cat to an audience of portraits is funny; risk: the payoff is only a view, and a LOW SHELF lift that rises to shoes is confusing."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swinging between floating gloves fits the dream scale; risk: the two endings feel almost the same, and a compass needle as a ferry is too abstract to read."
+    }
+  ]
+}

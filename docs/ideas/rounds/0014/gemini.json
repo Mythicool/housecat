@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T13:12:08.756Z",
+  "digest": "1ebab4616cccb4388e50d1f29d9cf69330aebd34173b65e18c2cddb3bb3625aa",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Stepping on or jumping over a squeaky board to toggle Robin's tiptoe is a crisp, cat-height comedy loop, though patrol timing could feel finicky and the single gag may fade without escalating reactions."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting a reversible floor arrow to send a literal-minded robot to an empty crate or beside you nails Depot's label rule cheaply, though the robot waiting to be loaded may feel unfinished without a follow-up verb."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Tipping a giant saucer to launch a feather away or slide it under your chin as an absurd beard delivers two charming cat-height payoffs cheaply, though the toy loses flow unless launched feathers drift back smoothly."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Pulling a giant tape measure short or far to curl it around a pebble or yourself is a tactile dream-logic choice, though faking clean spring coils without clipping or physics jitter could inflate prototype cost."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Jumping on a tilting tray to bin a parcel or coax a polite bow from a nearby robot offers a cute utility-versus-etiquette twist, though it sidelines Depot's label rule and needs crisp animation cues plus parcel refills."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Sliding a giant spyglass barrel to magnify a distant button or ride backward is a memorable surreal hook, but viewing through the lens while perched on top creates an awkward camera problem and 60 fps render risk."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "Tugging Robin's apron string to trigger paranoid pocket checks fits household mischief, but waist-high checks read poorly from cat height and leaving the string alone is a passive non-choice."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting a tub plug into an upright hat or back down the sloped wall is readable and cheap to build, but Robin is missing from the gag and the wall slide acts as a mere reset rather than a second outcome."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Ringing a counter bell so a label printer rolls out tiny pillows is a cute spam gag, but walking past silently offers no real second choice, pillows stretch Depot's label logic, and stacks risk 60 fps clutter."
+    }
+  ]
+}

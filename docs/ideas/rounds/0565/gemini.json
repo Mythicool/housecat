@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T08:31:56.076Z",
+  "digest": "caf2c01c14e7de6a8bd0c6de3f2c407580d899f6ab5ab5f38a26d7c1680b5292",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 9,
+      "reason": "Turning your back on a literal photo booth to print a tail sticker on your box is hilarious and cheap to prototype, though the flash needs a clear countdown and a big, readable sticker."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Puffing into a parcel or flattening into an envelope under FLUFF/FLAT air curtains is an instant, cheap cat-height gag, though it risks feeling thin unless the fur state lingers or triggers machines."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Choosing between dusting Robin's boots or slipping snow inside is peak cat-height mischief with cheap particles, though the gag depends on snappy Robin timing and readable snow inside a dark boot."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Tipping a bouncing giant stamp by landing spot to print a smile or O is a fun, cheap Under toy, though timing mid-air jumps can frustrate and the giant stamp risks hiding its own print at cat height."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Turning your sunbeam shadow into a furry bookmark or a moustache on Robin's face is warm and distinct, but aligning crisp face shadows while keeping them readable at cat height is fragile."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Pulling a low-g pillowcase onto a pillow or wearing it as a ghost costume is an adorable contrast, but procedural cloth physics risks clipping, camera occlusion, and blowing the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Riding a priority-labeled pallet lift to pillows or a water bowl fits Depot cheaply, but it feels like a passive two-stop elevator with awkward start-height staging and weak replay pull."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a drifting compass needle into a north moustache or flagpole is cheap to build, but flat dial lettering reads poorly at cat height and both static pose jokes feel underwhelming."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Rocking a biscuit tin lid to reveal a biscuit audience or sitting atop it fits household charm, but sitting on a closed lid muddles Robin's reveal and leaves the second choice weak."
+    }
+  ]
+}

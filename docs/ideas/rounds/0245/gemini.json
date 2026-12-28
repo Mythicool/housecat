@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T21:16:00.753Z",
+  "digest": "69e6e179755141e976beedbc08b56c59bb32dbddc9042aa3f744b6a08d44c6ba",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Hilarious cat-authentic trade-off between losing your nap spot or hiding the roller to keep it, though Robin's searching and cleaning must read clearly from floor height without heavy animation."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Cheap, immediately readable swat-aim slapstick with two adorable outcomes on a surreal pillow, though both loops risk feeling static unless the cat can re-bat or chain them."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Iconic Under toy where rim versus hollow landings give two distinct floating-thimble payoffs, though a spilling pin cloud risks 60 fps physics overhead and unwanted hazard vibes."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Playful analog mirror-aiming creates two funny Robin reactions with cheap raycast light, though tracking a ceiling beam alongside Robin waving breaks cat-height camera framing."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Best fit for Depot's label-obeying machines with a cheap systemic hijacking hook, though dropping the label back on the belt feels like a plain reset rather than a second fun payoff."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Distinctive loaf-versus-rim-jump contrast turns a giant contact lens into a memorable surreal toy, though real-time refraction, jelly physics, and sightlines strain a cheap 60 fps prototype."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Grounded, cheap, floor-level mischief with a charming slipper-insole punchline, though dropping the strainer beside the slipper is a dull reset that undercuts trying it twice."
+    },
+    {
+      "id": "D2",
+      "score": 5,
+      "reason": "Getting comically gift-wrapped beside a parcel is a fun gag, though stepping off is a dull default, weight triggers ignore the label theme, and wrapping risks feeling like a trap."
+    },
+    {
+      "id": "D1",
+      "score": 4,
+      "reason": "A mimic gate that spins the next box has light slapstick potential, though leaving it alone is a passive non-choice and the FRAGILE label does not meaningfully drive machine behavior."
+    }
+  ]
+}

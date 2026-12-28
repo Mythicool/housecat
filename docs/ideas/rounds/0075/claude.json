@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T15:28:47.458Z",
+  "digest": "b84909bd8483e47a5ec856904fb255d52ad84aa9c306fff8c4576775025ce9e1",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Being buried to the ears in packing paper and getting a funnel hat are both very cat payoffs that read instantly; the risk is that the label rule feels arbitrary unless the machine's response is clearly shown."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Shirts sliding over the cat and a floppy sock hat are believable, funny, and readable at cat height; the biggest risk is the frame cost of cloth for many shirts, so fake it with a few stiff panels."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "The powder silhouette on a giant mirror is a striking dream image with a clear trace of the cat; the risk is that drifting particles use too much of the 60 fps budget and that the title promises a comb."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "A hand truck that lifts the cat with solemn care is a clear, funny case of a label being obeyed; the risk is that the flat 'small stage' outcome lacks a payoff unless something reacts to the cat on it."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Riding slowly down a spiral beside an obedient parcel is a pleasant journey; the risk is camera trouble on the curve and a weak paper-collar result that does not involve the cat."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "A giant shutter that frames a bright room or a drifting duck is distinctive and dreamlike; the risk is that the outcome stays abstract, and rendering a second room costs budget."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Robin sitting with one foot oddly high is gentle, believable mischief; the risk is that the tea-towel cape is a weak cause-and-effect link and that Robin needs costly custom animation."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "A ribbon fringe or a bow on a floating boot gives two clear endings; the risk is that ribbon physics is costly and that the cat is only a carrier, not the center of the joke."
+    },
+    {
+      "id": "H3",
+      "score": 5,
+      "reason": "A spinning colander is quick to build, but it lands above cat height and puts no helmet on the cat; the risk is that the loaf outcome, Robin rinsing lettuce, has no real payoff."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T16:47:03.631Z",
+  "digest": "89aa5ae1f5a967ef54fc99e07897cc7a3ed6211cf06ec5520e4892fb568ad7ac",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 9,
+      "reason": "Toggling a giant shutter between a snug perch and a drop-through portal is an iconic, cheap cat-height toy, though thread-grab timing and the lens destination below need careful tuning."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Swatting KEEP for a cozy cubby or RETURN to get your pawprints bureaucratically labeled nails Depot comedy cheaply at eye level, but it risks peaking as a one-off gag unless chained to wider play."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Shifting from a loaf-sled coast to a pink-streaked corner tumble is a cheap, replayable cat-height physics toy, though flipping the eraser risks disorienting camera spin or clumsy recovery."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Pinning Robin's tape versus letting it snap back is tactile, hilarious household mischief, but Robin's crooked furniture plan and pencil zigzag are hard to read from floor height."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Escalating from a soft tin-and-spoon duet with Robin to flipping the lid is charming audio play, but making Robin's startled reflection readable on a procedural lid at 60 fps is risky."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Riding for a sock hat or bailing early so the lighter basket scoops a slipper is a clever mass trade-off, but basket walls hurt cat-height sightlines and the single nudge limits replayability."
+    },
+    {
+      "id": "D3",
+      "score": 5,
+      "reason": "Pulling BUNDLE for a messy bow or SEPARATE for a neat ear-ribbon fits Depot's literal machines, but simulating procedural wrapping ribbons cleanly at 60 fps is costly for a mostly cosmetic payoff."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Spinning a giant flashlight beam over lost buttons sets a vivid Under mood, but passive floating versus a visual shadow show lacks mechanical stakes and dynamic shadows risk the 60 fps budget."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Switching a hand truck between upright rolling and a belly-up tip is cheap to build, but it feels like a thin pose toggle that obscures cat-height views behind cartons or aims at the ceiling."
+    }
+  ]
+}

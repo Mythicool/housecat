@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T09:02:47.977Z",
+  "digest": "5681c5d8b416cca160a46ab5ecee14af84e90390413132fdb702bd3add45b3e4",
+  "ranked": [
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Hiding to cast a giant pointy-eared silhouette is a striking payoff you would repeat; risk is that the push-off shadow branch feels flat beside it, and projection must stay cheap."
+    },
+    {
+      "id": "D2",
+      "score": 8,
+      "reason": "A gate that obeys IN or OUT is clear at cat height and cheap to build, and the tail escort is funny; risk is that OUT reads as being refused rather than as a joke."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Choosing a garland end leads to a warm Robin bow that makes household mischief feel loved; risk is that the hat branch is a weaker payoff and that draping tinsel costs cloth simulation."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Dancing with a giant comb that pivots around a paw is absurd and charming in The Under; risk is that the pivot animation and attach physics are fiddly, and the feather glide is the plainer branch."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Label-driven pampering suits The Depot, and the gift-wrap sleeve is a good gag; risk is that both outcomes are cosmetic, and the sleeve hides the cat's face, which hurts readability."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Robin mistaking a mitten thumb for a tiny wave is a sweet gag; risk is that it happens behind the cat's head, so the player may miss the punchline at cat height."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "A porter carrying the tray off with the paw still on it is a cute image; risk is a two-step input, an empty-tray anticlimax, and a costly robot to animate."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "A lint roller wearing a paper crown has whimsy; risk is that the under-chair fur stripe is hidden from view and the cause-and-effect logic is muddled."
+    },
+    {
+      "id": "U1",
+      "score": 5,
+      "reason": "Riding a giant drifting pin has dream-like scale; risk is that a safety pin has no buttonhole, so the payoff is confusing, and an open pin hints at harm."
+    }
+  ]
+}

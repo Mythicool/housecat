@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T00:44:55.241Z",
+  "digest": "9ab1625a108656c065d651443ace34eac512dd7181b8fe5e2b8a1c17d3250938",
+  "ranked": [
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Hook: a believable floor object becomes a saucer or a silly collar, read instantly at cat height and cheap to deform. Risk: telling a jump from a careful rim step needs clear input feedback."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Hook: one label swat reshapes the chute, while the other choice gives a funny tail-first ride, which fits the label logic. Risk: the slide outcome needs its own payoff so the cat is not just a watcher."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Hook: being worn as slippers or sharing them with Robin is warm, readable, floor-level mischief. Risk: Robin stepping in next to the cat may read as a near-miss, and clinging slippers can strain believability."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Hook: sitting still is rewarded with a lift, and walking makes a runaway welcome mat, which uses a natural cat action. Risk: a wait-to-win choice can feel passive unless the settling is clearly signalled."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Hook: paper riding a fan is cheap, believable mischief, and the tiny-clerk image is charming. Risk: the payoff on Robin's head sits above cat-height framing, and fluttery paper physics can read poorly."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "Hook: a tail as a signature is a sharp, label-literal joke at cat height and is cheap to build. Risk: a machine clipping near the tail can read as harm, so the clip must look obviously soft."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "Hook: tilting giant spectacles to make a cross-eyed face is a distinctive dream gag. Risk: lens distortion and reflection rendering threaten the 60 fps budget, and the face reads only from a distance."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Hook: wrapping a marble moon in a ribbon gives a lovely dreamlike image. Risk: rope or ribbon simulation is costly, and the drift steering may make both outcomes feel like the same thing."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Hook: spinning a giant whisk cage is a clear physical toy. Risk: both outcomes are weak and similar, so there is little reason to try it twice or to remember it."
+    }
+  ]
+}

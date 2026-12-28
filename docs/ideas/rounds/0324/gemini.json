@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T00:15:06.318Z",
+  "digest": "a62bdc1d28be13bade9e311824de539e2e86289d10b465f35d33be137855c74f",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 9,
+      "reason": "Rubbing frost high or low steers Robin from a reflection peek to a crouching shoelace bait at cat height, though signaling the height threshold and window reflection cleanly without UI is the main risk."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Freezing or creeping under the bath mat turns Robin's tiptoeing or retreating slippers into classic floor-level slapstick, but faking readable mat deformation without obscuring steering or taxing 60 fps is risky."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Curling or stretching inside a box to game a literal FILL EMPTY SPACE pillow dispenser is cheap, snug cat comedy at eye level, though it risks feeling like a two-gag animation if pillow spacing isn't responsive."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Holding or releasing a KEEP TIDY cord reel to get towed across the floor or make it wrap its own stand nails Depot slapstick cheaply, though cord clipping and a flat stand-wrap reaction are key risks."
+    },
+    {
+      "id": "U2",
+      "score": 7,
+      "reason": "Curling or kicking inside a giant floating whisk shifts it between a wire carriage and blooming metal flower with cheap procedural springs, but without external payoff it risks staying a cluttered fidget toy."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Stamping a box versus flinging a stamp at the ceiling to swivel an overhead lamp is a sharp Depot label gag, yet ceiling consequences read poorly at cat height and the face-jump launch feels physically murky."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Kicking off a giant eraser to trail a crumb comet or fluff up its stamped lettering into fuzzy eyebrows has lovely Under whimsy, but reading giant letter eyebrows at cat height without zooming out is a major risk."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "Tugging a giant teabag for a paper-tag hat or releasing it like a slow kite has dreamy charm, but letting go sends the toy drifting away to stall play while floating string physics easily jitter or tangle."
+    },
+    {
+      "id": "H3",
+      "score": 4,
+      "reason": "Pulling an egg carton lid onto your paw or unfolding six hollows is cheap and cat-like, but both outcomes feel thin and passive with Robin merely watching instead of fueling a repeatable mischief loop."
+    }
+  ]
+}

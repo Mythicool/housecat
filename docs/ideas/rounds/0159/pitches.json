@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Pot Inspection",
+    "pitch": "You tuck yourself into an empty flowerpot or swat it onto its side first. Sitting upright leaves your ears poking out like an odd new plant; tipping it lets you peer through the drainage hole while Robin searches the windowsill for you."
+  },
+  {
+    "id": "H2",
+    "title": "The Wardrobe Gap",
+    "pitch": "You nose the sliding wardrobe door wider or squeeze through its narrow gap. Push it open and a row of hanging shirts slowly turns toward you; squeeze in and your tail stays outside, waving while Robin wonders which sleeve has come alive."
+  },
+  {
+    "id": "H3",
+    "title": "The Paper Bag Vigil",
+    "pitch": "You step into a paper shopping bag or flatten it with a careful loaf. Inside, your turning makes the handles bob above you like antennae; on top, your settled weight pops both sides upright, briefly presenting Robin with a very smug centerpiece."
+  },
+  {
+    "id": "U1",
+    "title": "Horseshoe Halo",
+    "pitch": "You swat a giant magnetic horseshoe toward a floating cluster of bottle caps or jump onto it yourself. The caps gather along its curve like crooked teeth; riding it leaves you drifting past the cluster, wearing a ridiculous metal halo."
+  },
+  {
+    "id": "U2",
+    "title": "The Train Takes a Breath",
+    "pitch": "You land on a giant toy train's springy roof or swat its loose smokestack. Your weight sends the engine drifting nose up like a proud seal; the smokestack pops free and floats beside it, making the train look alarmingly bald."
+  },
+  {
+    "id": "U3",
+    "title": "Comb Through the Clouds",
+    "pitch": "You jump between the teeth of a giant floating comb or swat its smooth spine. Between the teeth, you drift along with your fur standing in little peaks; a swat sends the comb slowly tumbling, parting a nearby dust cloud into neat stripes."
+  },
+  {
+    "id": "D1",
+    "title": "A Stripe Too Many",
+    "pitch": "You rub against a barcode roller or jump over it. A rub prints a stripe across your flank, and the scanner sends you to the oversized parcel bay; a clean jump lands you on the small parcel belt, where a padded divider gently separates your paws."
+  },
+  {
+    "id": "D2",
+    "title": "Curtain Call for Whiskers",
+    "pitch": "You push through the plastic strip curtain or duck underneath it. The swaying strips brush a label onto your back, and a nearby machine raises a welcome flag; ducking keeps you unlabeled, so the machine presents an empty label on a tiny tray."
+  },
+  {
+    "id": "D3",
+    "title": "The Label Dispenser's Choice",
+    "pitch": "You swat the loose end of a label dispenser or sit on it. A swat sticks a THIS SIDE UP label to your forehead, making the belt gently tilt upright; sitting leaves the label on the dispenser, which tips its own little stand instead."
+  }
+]

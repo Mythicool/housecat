@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T20:52:30.131Z",
+  "digest": "72818a1114b3f41c4cc510cce6b202c534e363403022e9a819c29fcfb56cbe6d",
+  "ranked": [
+    {
+      "id": "H2",
+      "score": 9,
+      "reason": "Iconic tap-vs-swat-and-hide spring prank shines at cat height with cheap damped-spring audio, though cleanly distinguishing tap from swat strength and tuning the hide window before Robin turns is the key risk."
+    },
+    {
+      "id": "D1",
+      "score": 8,
+      "reason": "Tricking the scanner into giving the cat a FRAGILE spotlight and bodyguard shield nails Depot's label rule cheaply, though keeping the shield reactive and reversible without blocking movement is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Steering a rolling mail cart by flipping its hanging tag between climbable boxes and dangling paper is cheap, readable, and repeatable, but risks feeling like a plain two-stop shuttle unless stops stay lively."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Weight-shifting on a giant top to roll across the floor or rock onto its nose offers tactile dream-scale charm cheaply, though smooth cone-rolling physics without cat jitter or camera wobble is the main risk."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Pulling a hanging napkin into a cozy blanket or a tiny waiter drape on Robin's foot reads clearly at cat height, though convincing 60 fps procedural cloth draping and clean resets for repeat tries are big risks."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Loafing on a tilting dock leveler to brush or lift a curtain is a charming, cheap weight-plate toy, but both curtain payoffs read subtly at cat height and bypass Depot's core label-obeying hook."
+    },
+    {
+      "id": "H1",
+      "score": 5,
+      "reason": "Wrapping a lamp cord around a table leg to trade a shadow hat with Robin is a clever visual gag, but reliable cord-wrapping physics and reading a shadow on Robin's head from cat height are brittle."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Pushing off a giant music-box lid to glimpse a reflection or rebound toward painted dancers is poetic, yet pushing off contradicts riding the rebound and real-time reflections strain a tight 60 fps procedural budget."
+    },
+    {
+      "id": "U3",
+      "score": 4,
+      "reason": "Piloting a floating giant glove from inside to point at a shelf or wave past it is delightfully surreal, but hiding the cat inside breaks readability, obscures finger choices, and requires costly mesh deformation."
+    }
+  ]
+}

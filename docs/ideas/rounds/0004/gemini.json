@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T12:47:29.084Z",
+  "digest": "29b01775513db876d095dbefbb5fdc7497f8864fa844dbbc08e1316a81078962",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Turns the cat into label-driven cargo via a cheap, readable shelf slide or tail-dangling cubby, though a slow scanner cycle could dull the snappy swat-to-machine feedback."
+    },
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Delivers iconic Robin mischief from a cheap hinged-panel jump into a paper tent or lap-covering spread, but keeping the tented cat and Robin's peering reaction readable at cat height is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Turns one giant button jump into two hilarious, cat-height physical toys—a wearable belt or log-rolling treadmill—but threading a floating hole needs generous aim-assist so it never feels fussy."
+    },
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Cleverly turns cat posture on a parcel scale into a wearable paper collar or long trailing label, though distinguishing tucked-tail loafing from tail-out sitting with existing actions risks ambiguity."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Offers cheap, instant floor-level comedy by wearing a slipper like a giant snout or flipping its lining out, but backing out is a static one-shot gag without Robin and the snout can block sightlines."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Captures dreamlike Under scale with a crisp center-versus-rim jump onto a cork raft, yet tipping into a slow orbit feels physically arbitrary and the giant thimble risks camera occlusion."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "Pairs a cute scarf-cape gag with a funny short-step stumble at cat height, but procedural cloth draping and paw pooling threaten the 60 fps budget and gentle-versus-hard tugs feel finicky."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Fits procedural paper art nicely as a lace roof or spinning face-frame, but targeting center versus a point on an overhead drifting flake is awkward at cat height and the spin gag relies on camera angle."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Has a playful tiny conveyor returning your peeled locker label, yet flattening versus corner-peeling is too fussy for simple paw actions and the teleporting label muddies readable machine logic."
+    }
+  ]
+}

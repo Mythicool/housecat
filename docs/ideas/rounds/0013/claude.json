@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-27T13:09:11.356Z",
+  "digest": "415c1615b116822d93983a515abbb35265cf1fa2d1269072338162829664683f",
+  "ranked": [
+    {
+      "id": "H1",
+      "score": 8,
+      "reason": "Gentle tug versus hard yank is an instant, believable choice, and the long tissue train is a funny payoff worth repeating. Risk: the trailing tissue needs cheap cloth physics that holds 60 fps."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Small versus big swipe makes Robin hurry over to an empty counter, a clear social payoff. Risk: the dial and pointer are hard to read at cat height, and Robin's reaction needs extra AI work."
+    },
+    {
+      "id": "U1",
+      "score": 7,
+      "reason": "Two low-gravity launch paths around a giant crescent feel dreamy and distinct. Risk: players may not predict which tip leads where, and a flat chalk drawing as a launch pad may feel odd."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "The machine obeys the exposed label, which suits the Depot, and rising like a portrait is a strong gag. Risk: the two labels stay hidden until the pull, so the choice may feel blind."
+    },
+    {
+      "id": "H2",
+      "score": 6,
+      "reason": "The curved tip shows the target clearly, and the umbrella worn like a hat is cute. Risk: there is weak motive to repeat, and the hooked outcome may read as a stuck physics state rather than a joke."
+    },
+    {
+      "id": "D3",
+      "score": 6,
+      "reason": "IN and OUT labels make the choice very readable and cheap to build. Risk: being left outside on the doorstep can feel like rejection or failure, and both endings feel final rather than playful."
+    },
+    {
+      "id": "D1",
+      "score": 6,
+      "reason": "The round shadow patrolling the wall like a guard is a lovely visual gag. Risk: the choice only changes lighting, which gives low agency, and the title does not explain the idea."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Riding a giant abacus bead fits the lost-things dream. Risk: pushing a neighbor toward you to make your own bead move goes against intuition, so the outcome is hard to predict."
+    },
+    {
+      "id": "U3",
+      "score": 5,
+      "reason": "A floating eraser ferry has charm. Risk: a sliding paper sleeve as a sail that steers the boat is a confusing cause, and the two results look too similar to read at cat height."
+    }
+  ]
+}

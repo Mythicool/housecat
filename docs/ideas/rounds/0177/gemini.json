@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-27T19:01:33.595Z",
+  "digest": "1e55bb89a5a147ced107a5ccb17b7d58e200f2dc95299d29594738f8bcfe1261",
+  "ranked": [
+    {
+      "id": "U1",
+      "score": 9,
+      "reason": "Landing off-center versus dead-center turns a cheap procedural snowflake into two crisp, cat-height doorway gags, though the landing zones must telegraph cleanly so outcomes feel earned rather than accidental."
+    },
+    {
+      "id": "H2",
+      "score": 8,
+      "reason": "Staying quiet versus meowing inside a crinkly paper bag delivers two hilarious, cheap-to-prototype Robin reveals, but framing both reactions from inside the bag without camera occlusion is tricky."
+    },
+    {
+      "id": "U3",
+      "score": 8,
+      "reason": "Choosing short or long thread flips a giant lost button from floating pet to nose-first buttonhole landing, yet making thread lengths clearly readable and grabbable without tangled tether physics is the main risk."
+    },
+    {
+      "id": "D3",
+      "score": 7,
+      "reason": "Pawing HOLD or GO converts one cheap, cat-height parcel flap into a cozy backrest or gentle mat slide, risking a flat two-button novelty unless belt motion and re-entry give it tactile rhythm."
+    },
+    {
+      "id": "H3",
+      "score": 7,
+      "reason": "Swatting a cork coaster under Robin's mug or sticky palm gives snappy tabletop mischief on a tiny prototype budget, though swat aiming may feel finicky and Robin's startled look sits above cat height."
+    },
+    {
+      "id": "U2",
+      "score": 6,
+      "reason": "A delayed sundial shadow granting a giant moustache or eyebrows is a charmingly surreal, cheap dream gag, but aligning projected facial shadows cleanly at cat height breaks easily if the cat moves or turns."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Claiming Robin's wool scarf on the sofa or floor creates warm household bonding, yet procedural cloth kneading and two full human sitting animations are costly for a mild replay contrast."
+    },
+    {
+      "id": "D1",
+      "score": 5,
+      "reason": "Polite parcel lockers reacting to meow or silence add dry depot charm cheaply, but the mechanic drops the label-obeying rule, echoes H2's verb split, and hides the neighboring locker from inside."
+    },
+    {
+      "id": "D2",
+      "score": 4,
+      "reason": "Swatting LOOSE or SNUG fits Depot labels safely on a turntable, yet leaving the cat as a passive spectator beside fiddly procedural stretch-wrap film yields little physical delight."
+    }
+  ]
+}

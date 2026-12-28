@@ -1,0 +1,52 @@
+{
+  "model": "gemini-4-neon-high",
+  "at": "2026-12-28T07:55:10.151Z",
+  "digest": "5487a3b12e972f12c72e47316c74fcee600dd53958a5fafffb455f1af5513349",
+  "ranked": [
+    {
+      "id": "D1",
+      "score": 9,
+      "reason": "Showing AIR MAIL or HOLD to a scanner delivers two hilarious, cheap, readable Depot payoffs, though aiming label rotation with cat swats while staying paired with the prop is the biggest risk."
+    },
+    {
+      "id": "U2",
+      "score": 8,
+      "reason": "Rolling inside a giant dimpled thimble or tipping it upright so only your ears peek out is peak cat comedy for The Under, though interior camera occlusion and differentiating rim-versus-base pushes are major risks."
+    },
+    {
+      "id": "U1",
+      "score": 8,
+      "reason": "Swinging around a giant safety pin or releasing into a pop-up mitten thumb makes a joyful, replayable dream toy, though mid-arc release aim and swinging camera readability at cat height are the main risks."
+    },
+    {
+      "id": "U3",
+      "score": 7,
+      "reason": "Pulling a threaded shoelace gently for a button elevator or sharply for a runaway wheel is charmingly tactile, though separating pull speeds with basic actions and resetting the freed lace add prototype friction."
+    },
+    {
+      "id": "D2",
+      "score": 7,
+      "reason": "Pushing an IN/OUT gate to gain or lose an empty box is dirt-cheap and instantly readable cat comedy, though the OUT payoff relies on a box already being there and risks feeling like a thin binary toggle."
+    },
+    {
+      "id": "H1",
+      "score": 7,
+      "reason": "Dragging tinsel across the hall for Robin's goofy high-knee step or trailing it along the wall is classic household mischief, though flexible ribbon physics and procedural high-step animation raise prototype cost."
+    },
+    {
+      "id": "H3",
+      "score": 6,
+      "reason": "Jumping on a footstool's edge to tip its cushion or landing dead-center as a stern supervisor is cheap and authentic cat behavior, though the center-landing branch risks feeling like an unrewarding non-event."
+    },
+    {
+      "id": "H2",
+      "score": 5,
+      "reason": "Swatting a lint roller hard to wrap a sock or gently to gather fur has a cute visual punchline, though a gently nudged roller mysteriously returning feels physically contrived and analog swat force is finicky."
+    },
+    {
+      "id": "D3",
+      "score": 4,
+      "reason": "Squashing a FRAGILE chute for a head-cushion tuck or popping it open to launch the cushion overhead has cute slapstick, though landing beside it to spring open and tying chute state to label logic feel arbitrary."
+    }
+  ]
+}

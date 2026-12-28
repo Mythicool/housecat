@@ -1,0 +1,47 @@
+[
+  {
+    "id": "H1",
+    "title": "Basket Case",
+    "pitch": "You jump into the laundry basket while Robin sorts shirts. Stay still and Robin drapes a shirt over you like a tiny roof; poke your head out instead and Robin folds the sleeves around your face like a pair of ears."
+  },
+  {
+    "id": "H2",
+    "title": "The Slipper Lineup",
+    "pitch": "You grab one of Robin's slippers and drag it beside the other. Leave it neatly aligned and Robin steps into both; turn it sideways instead and Robin pauses mid-stride, then nudges it straight with a toe."
+  },
+  {
+    "id": "H3",
+    "title": "The Calendar Inspector",
+    "pitch": "You swat the dangling corner of a wall calendar while Robin waters a plant. Let it settle and Robin checks today's date; keep batting it and the pages flip ahead, making Robin stare briefly at a picture of a snowy garden."
+  },
+  {
+    "id": "U1",
+    "title": "Blink of a Giant",
+    "pitch": "You jump onto an old camera's shutter button and watch its enormous iris close beneath you. Stay still and it opens slowly around your paws; hop off early and it snaps open, tossing a floating lens cap gently overhead."
+  },
+  {
+    "id": "U2",
+    "title": "Ribbon With Room to Drift",
+    "pitch": "You ride a short length of ribbon unspooling from a giant spool, with both the ribbon and its rim always visible. Stay still to drift onto a broad cushion; jump early to float onto a nearby shelf, leaving the ribbon dangling like a tongue."
+  },
+  {
+    "id": "U3",
+    "title": "The Giant's Lost Marble",
+    "pitch": "You swat a marble resting in an enormous upturned bottle cap. Nudge it lightly and it circles you like a slow moon; push harder and it floats over the rim, leaving you alone in a suddenly very important-looking bowl."
+  },
+  {
+    "id": "D1",
+    "title": "Passenger on the Hand Truck",
+    "pitch": "You loaf on a hand truck beneath a label reading KEEP LEVEL. Stay still and the machine tips its handle carefully around you; stand up and it parks upright, leaving you perched on a tiny platform like the shift supervisor."
+  },
+  {
+    "id": "D2",
+    "title": "One Chute, Two Arrivals",
+    "pitch": "You jump into a parcel tray beneath a label reading GENTLE. Stay still and the spiral chute lowers you in a slow corkscrew; wiggle and it sends the tray through a side exit, where a cushion unfolds into an absurdly formal landing pad."
+  },
+  {
+    "id": "D3",
+    "title": "The Measuring Arch",
+    "pitch": "You walk beneath a measuring arch marked FIT TO SIZE. Crouch and its padded arms slide inward to frame you snugly; stretch tall and they rise instead, leaving a comically oversized cardboard collar standing around your feet."
+  }
+]

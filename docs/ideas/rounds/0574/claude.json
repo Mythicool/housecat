@@ -1,0 +1,52 @@
+{
+  "model": "claude-opus-5-5",
+  "at": "2026-12-28T08:47:37.147Z",
+  "digest": "180de9f83bbf40ec8081cf2e532f048780704779b3ddfd39be9a69e7a282f02e",
+  "ranked": [
+    {
+      "id": "D3",
+      "score": 8,
+      "reason": "Labeling yourself turns the Depot's core rule into a reusable cat-as-parcel verb with two clear outcomes; risk is aiming a swat precisely enough to pick between the truck and your own flank."
+    },
+    {
+      "id": "H3",
+      "score": 8,
+      "reason": "Classic believable cat hiding with a clear still-versus-peek choice and a warm Robin payoff; risk is that the passive stay-down option feels like doing nothing, and the folding animation is costly."
+    },
+    {
+      "id": "H2",
+      "score": 7,
+      "reason": "Tug direction maps cleanly to a funny result at ankle height that Robin must live with; risk is cheap but stable rope physics, and why a scarf is in the laundry at all."
+    },
+    {
+      "id": "D1",
+      "score": 7,
+      "reason": "Literal-minded machine treats a stretched paw as a second parcel, a cheap and charming gag; risk is low stakes, since both outcomes are just awnings and may not invite a second try."
+    },
+    {
+      "id": "H1",
+      "score": 6,
+      "reason": "Landing spot changes how the paper folds around Robin's face, a lovely domestic image; risk is that the action sits above cat height and needs fiddly paper deformation to read."
+    },
+    {
+      "id": "U3",
+      "score": 6,
+      "reason": "Choosing a buttonhole that tips or frames you is a striking dream image with cheap rigid-body physics; risk is that the two holes look alike and the outcomes differ too subtly."
+    },
+    {
+      "id": "U1",
+      "score": 6,
+      "reason": "Cork raft balance gives a playful scale fantasy at water level; risk is that both landings converge on the same captain moment, so the choice feels cosmetic, and water motion costs frames."
+    },
+    {
+      "id": "D2",
+      "score": 6,
+      "reason": "Timing your exit so a tray bows over a stolen door is a nice joke; risk is muddled label logic, since COLLECT taking a door is unclear and the stay-inside result is an empty tray."
+    },
+    {
+      "id": "U2",
+      "score": 5,
+      "reason": "Swatting a drifting snowflake to steer it is pretty; risk is that point lengths are hard to read mid-swat and the short-point result undoes progress, which feels like failure."
+    }
+  ]
+}
