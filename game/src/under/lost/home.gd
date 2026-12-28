@@ -104,7 +104,6 @@ func cushion() -> void:
 func offer(id: String, p: Prop, where: Vector3) -> void:
 	remember(id)
 	_waiting[id] = p
-	p.claim(&"found")
 	p.freeze = true
 	p.collision_layer = 0
 	p.collision_mask = 0

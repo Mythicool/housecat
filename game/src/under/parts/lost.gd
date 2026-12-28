@@ -13,6 +13,7 @@ var displays: Home
 var _under: Node3D
 var _places := {}
 var _light := {}
+var _contact := {}
 var _time := 0.0
 
 
@@ -29,7 +30,6 @@ func count() -> Array:
 func at_home(under: Node3D) -> void:
 	_under = under
 	add_child(heap)
-	under.connect(&"left", _left)
 	under.connect(&"restored", _restore)
 	Bus.prop_fell.connect(_fell)
 	Bus.prop_broke.connect(_broke)
@@ -89,6 +89,7 @@ func build(under: Node3D) -> void:
 	_places = Relics.places(under)
 	for id: String in Relics.IDS:
 		_light[id] = Relics.glint(self)
+		if id in ["key", "ring"]: _contact[id] = Relics.contact(self, id)
 		var opts := Relics.options(id)
 		PropLooks.of(Relics.KINDS[Relics.IDS.find(id)], opts)
 		await under.call(&"breath")
@@ -114,8 +115,14 @@ func wake() -> void:
 
 
 func sleep() -> void:
+	# The slide out can be interrupted after the crossing, before Under emits left.
+	var p := World.cat.holding as Prop if is_instance_valid(World.cat.holding) else null
+	if p and p.has_meta(&"lost"):
+		var id: String = p.get_meta(&"lost")
+		if relics.get(id) == p: _data()[id] = "home"
 	heap.sleep()
 	for m: MeshInstance3D in _light.values(): m.visible = false
+	for d: Decal in _contact.values(): d.visible = false
 
 
 func _physics_process(dt: float) -> void:
@@ -126,15 +133,15 @@ func _physics_process(dt: float) -> void:
 	for id: String in _light:
 		var m: MeshInstance3D = _light[id]
 		var p: Prop = relics.get(id)
+		var d: Decal = _contact.get(id)
+		if d:
+			d.visible = is_instance_valid(p) and not p.carried and p.global_basis.y.y > 0.94 and _under.is_in(p.global_position)
+			if d.visible:
+				d.global_transform = p.global_transform.translated(Vector3.DOWN * 0.004)
 		m.visible = sense and is_instance_valid(p) and not p.carried and _under.is_in(p.global_position)
 		if m.visible:
 			m.global_position = p.center() + Vector3.UP * 0.055
 			m.scale = Vector3.ONE * (0.7 + 0.32 * sin(_time * 7.2))
-
-
-func _left(_how: StringName) -> void:
-	var p := World.cat.holding as Prop
-	if is_instance_valid(p) and p.has_meta(&"lost"): _data()[p.get_meta(&"lost")] = "home"
 
 
 func _offered(p: Prop, where: Vector3) -> void:
@@ -145,6 +152,7 @@ func _offered(p: Prop, where: Vector3) -> void:
 	var close := World.human != null and World.human.global_position.distance_to(where) < 1.3
 	var rug := World.ray(where + Vector3.UP * 0.03, where + Vector3.DOWN * 0.55, World.SOLID)
 	if not close and (rug.is_empty() or World.surface(rug.collider) != &"carpet"): return
+	if not p.claim(&"found"): return
 	_data()[id] = "found"
 	relics.erase(id)
 	displays.offer(id, p, where)
