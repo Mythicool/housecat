@@ -63,6 +63,7 @@ func build(under: Node3D, d: Vector4) -> void:
 	material_override = m
 	var f := MultiMeshInstance3D.new()          # from near it is fluff, from afar the heap itself is enough
 	f.name = "Fluff"
+	f.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF          # or the engine reads the whole field back from the card
 	f.multimesh = _fluff
 	f.custom_aabb = custom_aabb
 	f.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
@@ -190,7 +191,7 @@ func blow(from: Vector3, way: Vector3, far: float) -> void:
 		if p.y + radius < FLOOR: break
 		if p.y - radius <= FLOOR + high * 1.4:
 			gone += press(p, radius, maxf(p.y - radius, FLOOR + 0.02 + 0.06 * d))
-		d += 0.35
+		d += maxf(0.35, radius * 0.6)          # far away the breath is wide, and smaller steps would dig the same furrow again and again (up to 57,000 cells in one tick)
 	if gone > 8.0: Cloud.puff(get_parent() as Node3D, from + flat * 0.8 + Vector3.UP * 0.1, 0.9)
 
 

@@ -5,6 +5,7 @@ extends Node3D
 const Travel := preload("res://src/under/travel.gd")
 const Away := preload("res://src/under/away.gd")
 const Giant := preload("res://src/under/giant.gd")
+const Work := preload("res://src/under/shell_work.gd")
 
 const AT := Vector3(24.2, 2.4, -2.35)         ## on the cushion, left of the first look to the east: whoever arrives sees how to get home
 const R := 0.38
@@ -36,12 +37,16 @@ func build(under: Node3D) -> void:
 	_look = Node3D.new()
 	_look.name = "Bellows"
 	add_child(_look)
-	_make_foot()
+	var m := _materials()
 	await under.breath()
-	_make_lid()
-	await under.breath()
-	_make_folds()
-	await under.breath()
+	Work.show(_look, "Foot", await Work.mesh(under, _draw_foot.bind(m)))
+	_lid = Node3D.new()
+	_look.add_child(_lid)
+	Work.show(_lid, "Lid", await Work.mesh(under, _draw_lid.bind(m)))
+	_folds = Node3D.new()
+	_folds.position.y = LOW
+	_look.add_child(_folds)
+	Work.show(_folds, "Canvas", await Work.mesh(under, _draw_folds.bind(m)))
 	_make_lint()
 	await under.breath()
 	body = StaticBody3D.new()
@@ -72,65 +77,61 @@ func stop() -> void:
 
 # --- how it looks ---
 
-func _wood() -> Material:
-	return Giant.old("walnut", Color(1.1, 0.95, 0.85), 1.0, {"dust": 0.22, "worn": 0.72})
-
-
-func _brass() -> Material:
-	return Giant.old("brass", Color(1.0, 0.94, 0.83), 1.0, {"dust": 0.10, "worn": 0.8, "grime": 0.55})
+## All of them, asked for before the drawing goes on beside the game.
+func _materials() -> Dictionary:
+	return {"wood": Giant.old("walnut", Color(1.1, 0.95, 0.85), 1.0, {"dust": 0.22, "worn": 0.72}),
+		"brass": Giant.old("brass", Color(1.0, 0.94, 0.83), 1.0, {"dust": 0.10, "worn": 0.8, "grime": 0.55}), "black": Mats.of("black_metal"),
+		"pad": Giant.old("leather", Color(0.17, 0.105, 0.065), 1.0, {"worn": 0.68}),
+		"hide": Giant.old("leather", Color(0.42, 0.22, 0.125), 1.0, {"worn": 0.85, "dust": 0.15}),
+		"seat": Giant.old("leather", Color(0.59, 0.30, 0.17), 1.0, {"worn": 0.8, "grime": 0.38, "dust": 0.2}),
+		"strip": Giant.old("leather", Color(0.50, 0.27, 0.15), 0.58, {"worn": 0.85, "dust": 0.2}),
+		"thread": Mats.of("linen", Color(0.85, 0.68, 0.43)),
+		"canvas": Giant.old("linen", Color(0.84, 0.74, 0.59), 0.85, {"grime": 0.38, "dust": 0.18})}
 
 
 ## Turned moulding in the edge of each walnut plate. Inset brass catches the light
 ## even looking across the cushion, when the top of the bellows is out of sight.
-func _edge(k: Kit, y: float, brass: Material) -> void:
+func _edge(k: Kit, y: float, m: Dictionary) -> void:
 	var r := R + 0.012
-	k.lathe([[r - 0.003, -0.007], [r + 0.001, -0.005], [r + 0.001, 0.005], [r - 0.003, 0.007]], Vector3.UP * y, "black_metal", 0.0005, 72)
-	k.lathe([[r, -0.003], [r + 0.002, -0.002], [r + 0.002, 0.002], [r, 0.003]], Vector3.UP * y, brass, 0.0005, 72)
+	k.lathe([[r - 0.003, -0.007], [r + 0.001, -0.005], [r + 0.001, 0.005], [r - 0.003, 0.007]], Vector3.UP * y, m.black, 0.0005, 72)
+	k.lathe([[r, -0.003], [r + 0.002, -0.002], [r + 0.002, 0.002], [r, 0.003]], Vector3.UP * y, m.brass, 0.0005, 72)
 
 
-func _make_foot() -> void:
-	var k := Kit.new()
-	var wood := _wood()
-	var brass := _brass()
-	k.lathe([[0, 0], [R - 0.006, 0], [R + 0.012, 0.010], [R + 0.012, LOW - 0.012], [R - 0.004, LOW], [0, LOW]], Kit.HERE, wood, 0.002, 72)
+func _draw_foot(k: Kit, m: Dictionary) -> void:
+	var brass: Material = m.brass
+	k.lathe([[0, 0], [R - 0.006, 0], [R + 0.012, 0.010], [R + 0.012, LOW - 0.012], [R - 0.004, LOW], [0, LOW]], Kit.HERE, m.wood, 0.002, 72)
 	# A dark padded sole bears on the velvet even in the hollows between tufts.
-	var pad := Giant.old("leather", Color(0.17, 0.105, 0.065), 1.0, {"worn": 0.68})
-	k.lathe([[0.29, -0.106], [0.34, -0.074], [0.36, -0.023], [0.36, -0.006], [0.355, 0.002]], Kit.HERE, pad, 0.004, 48)
-	_edge(k, LOW * 0.5, brass)
+	k.lathe([[0.29, -0.106], [0.34, -0.074], [0.36, -0.023], [0.36, -0.006], [0.355, 0.002]], Kit.HERE, m.pad, 0.004, 48)
+	_edge(k, LOW * 0.5, m)
 	# the mouth of the bellows looks at the wall, with a brass pipe
 	var pipe := Kit.put(-R + 0.01, LOW * 0.5 + 0.004, 0.0, 0.0, 0.0, 90.0)
 	k.lathe([[0.045, 0.015], [0.050, 0.025], [0.047, 0.033], [0.034, 0.050], [0.026, 0.150],
 		[0.034, 0.166], [0.033, 0.170], [0.030, 0.172], [0.025, 0.171], [0.022, 0.166],
 		[0.020, 0.10]], pipe, brass, 0.0015, 48)
-	k.lathe([[0.021, 0.101], [0, 0.101]], pipe, "black_metal", 0.0, 48)
+	k.lathe([[0.021, 0.101], [0, 0.101]], pipe, m.black, 0.0, 48)
 	for d in [0.056, 0.066, 0.134]:
 		var r: float = 0.034 - (d - 0.05) * 0.08
 		k.lathe([[r - 0.001, d - 0.004], [r + 0.003, d - 0.002], [r + 0.003, d + 0.002], [r - 0.001, d + 0.004]], pipe, brass, 0.001, 48)
 	for i in 10:
 		var a := i * TAU / 10.0 + 0.3
 		k.sphere(Vector3(0.0075, 0.0035, 0.0075), Vector3(cos(a) * (R - 0.022), LOW + 0.001, sin(a) * (R - 0.022)), brass)
-	k.build(_look, "Foot")
 
 
-func _make_lid() -> void:
-	var wood := _wood()
-	var brass := _brass()
-	var hide := Giant.old("leather", Color(0.42, 0.22, 0.125), 1.0, {"worn": 0.85, "dust": 0.15})
-	_lid = Node3D.new()
-	_look.add_child(_lid)
-	var l := Kit.new()
-	l.lathe([[0, -LID], [R - 0.004, -LID], [R + 0.012, -LID + 0.012], [R + 0.012, -0.012], [R - 0.004, 0.0], [R - 0.05, 0.001]], Kit.HERE, wood, 0.002, 72)
-	_edge(l, -LID * 0.5, brass)
+func _draw_lid(l: Kit, m: Dictionary) -> void:
+	var brass: Material = m.brass
+	var hide: Material = m.hide
+	l.lathe([[0, -LID], [R - 0.004, -LID], [R + 0.012, -LID + 0.012], [R + 0.012, -0.012], [R - 0.004, 0.0], [R - 0.05, 0.001]], Kit.HERE, m.wood, 0.002, 72)
+	_edge(l, -LID * 0.5, m)
 	# worn leather with a rolled edge, and in its middle the brass grille where the air comes out
-	l.lathe([[R - 0.03, 0.0], [R - 0.036, 0.008], [R - 0.06, 0.011], [0.135, 0.007], [0.128, 0.001]], Kit.HERE, Giant.old("leather", Color(0.59, 0.30, 0.17), 1.0, {"worn": 0.8, "grime": 0.38, "dust": 0.2}), 0.0015, 72)
+	l.lathe([[R - 0.03, 0.0], [R - 0.036, 0.008], [R - 0.06, 0.011], [0.135, 0.007], [0.128, 0.001]], Kit.HERE, m.seat, 0.0015, 72)
 	l.lathe([[0.142, 0.004], [0.138, 0.012], [0.120, 0.013], [0.114, 0.004]], Kit.HERE, brass)
-	l.lathe([[0.118, 0.005], [0.118, -0.014], [0.0, -0.014]], Kit.HERE, "black_metal")
+	l.lathe([[0.118, 0.005], [0.118, -0.014], [0.0, -0.014]], Kit.HERE, m.black)
 	for i in 9:
 		var x := (i - 4) * 0.026
 		var half := sqrt(maxf(0.118 * 0.118 - x * x, 0.0))
 		l.rod(Vector3(x, 0.004, -half), Vector3(x, 0.004, half), 0.0042, brass)
 		l.rod(Vector3(-half, -0.002, x), Vector3(half, -0.002, x), 0.0028, brass)
-	_stamp(l, brass, hide)
+	_stamp(l, brass, hide, m.thread)
 	for i in 14:
 		var a := i * TAU / 14.0
 		l.sphere(Vector3(0.0085, 0.0045, 0.0085), Vector3(cos(a) * (R - 0.043), 0.010, sin(a) * (R - 0.043)), brass)
@@ -144,12 +145,11 @@ func _make_lid() -> void:
 			var mount := Vector3(x, -0.020, s * (R + 0.013))
 			l.box(Vector3(0.028, 0.036, 0.016), mount, hide, 0.005)
 			l.sphere(Vector3(0.009, 0.009, 0.005), mount + Vector3(0, 0, s * 0.008), brass, 12)
-	l.build(_lid, "Lid")
 
 
 ## A saddler's sunburst around the air intake. The waxed thread dives through the
 ## leather at both ends of a stitch. All the trim travels with the existing lid.
-func _stamp(k: Kit, brass: Material, hide: Material) -> void:
+func _stamp(k: Kit, brass: Material, hide: Material, thread: Material) -> void:
 	for r: float in [0.158, 0.298]:
 		var y := lerpf(0.007, 0.011, (r - 0.135) / 0.185)
 		k.lathe([[r + 0.004, y - 0.001], [r + 0.002, y + 0.0015], [r - 0.002, y + 0.0015], [r - 0.004, y - 0.001]], Kit.HERE, hide, 0.0, 72)
@@ -159,19 +159,14 @@ func _stamp(k: Kit, brass: Material, hide: Material) -> void:
 			Vector3(0.247, 0.0094, 0.018), Vector3(0.214, 0.0086, 0.022), Vector3(0.166, 0.0076, 0)]
 		k.tube(leaf, 0.0026, turn, hide, false, 0, 5)
 		k.sphere(Vector3(0.019, 0.003, 0.006), turn * Kit.put(0.229, 0.0087, 0), brass, 10)
-	var thread := Mats.of("linen", Color(0.85, 0.68, 0.43))
 	for i in 84:
 		var turn := Transform3D(Basis(Vector3.UP, (i + 0.5) * TAU / 84.0), Vector3.ZERO)
 		k.tube([Vector3(0.313, 0.009, -0.009), Vector3(0.313, 0.012, -0.005), Vector3(0.313, 0.012, 0.005), Vector3(0.313, 0.009, 0.009)], 0.0015, turn, thread, false, 0, 5)
 
 
 ## The canvas between the two boards, one metre high. It is squeezed by its scale, so the folds become sharper the flatter it is.
-func _make_folds() -> void:
-	_folds = Node3D.new()
-	_folds.position.y = LOW
-	_look.add_child(_folds)
-	var k := Kit.new()
-	var canvas := Giant.old("linen", Color(0.84, 0.74, 0.59), 0.85, {"grime": 0.38, "dust": 0.18})
+func _draw_folds(k: Kit, m: Dictionary) -> void:
+	var canvas: Material = m.canvas
 	var line := []
 	for i in FOLDS:
 		# Fabric rounds over as it leaves the pinch. The edge lies under a
@@ -188,11 +183,10 @@ func _make_folds() -> void:
 		cloth.c[j] = Color(0.39, 0.31, 0.25).lerp(Color.WHITE, amount)
 	# Bind the canvas in the same coordinates as the pleats. The rolled
 	# edges turn under the linen even when the lid has only 20 mm left.
-	var hide := Giant.old("leather", Color(0.50, 0.27, 0.15), 0.58, {"worn": 0.85, "dust": 0.2})
 	for i in FOLDS:
 		var mid := Vector3.UP * ((i + 0.5) / FOLDS)
 		k.lathe([[R - 0.027, -0.016], [R - 0.013, -0.013], [R - 0.008, -0.0055],
-			[R - 0.008, 0.0055], [R - 0.013, 0.013], [R - 0.027, 0.016]], mid, hide, 0.0, 56)
+			[R - 0.008, 0.0055], [R - 0.013, 0.013], [R - 0.027, 0.016]], mid, m.strip, 0.0, 56)
 		# Waxed stitches bite into each strip. They use the linen surface.
 		k.tint = Color(0.92, 0.80, 0.62)
 		for j in 56:
@@ -202,7 +196,6 @@ func _make_folds() -> void:
 				Vector3(0.3725, 0.0003, 0.010), Vector3(0.369, 0.00035, 0.015)],
 				0.00125, seam, canvas, false, 0, 5)
 		k.tint = Color.WHITE
-	k.build(_folds, "Canvas")
 
 
 func _make_lint() -> void:
@@ -302,6 +295,9 @@ func slide_out() -> void:
 	var y := travel.floor_at(Vector3(Away.DOOR.x, 0.0, UNDER_SOFA), 0.1, 0.5, 0.0)
 	travel.put(Transform3D(Basis.IDENTITY, Vector3(Away.DOOR.x, y, UNDER_SOFA)), Vector3.ZERO, 0.0)
 	cat.reset_physics_interpolation()
+	for i in 3:          # the first pictures of the house take long, as those of the hall do
+		await get_tree().process_frame
+		if not travel.on: return
 	travel.eyes.open(0.22)
 	Sfx.play(&"cork_plop", cat.global_position, 0.0, 1.1)
 	Sfx.play(&"cloth", cat.global_position, 0.0, 1.2)

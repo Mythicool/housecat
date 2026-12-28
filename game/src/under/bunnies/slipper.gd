@@ -21,31 +21,23 @@ func build(under: Node3D) -> void:
 	rotation.y = deg_to_rad(72.0)
 	position = THRESHOLD - basis.z * BACK
 	await Giant.prepare(under, &"slipper", TIMES, SKIN)
+	var made: Array[ArrayMesh] = []
+	await under.call(&"aside", func() -> void: made.append(Giant.remade(&"slipper", TIMES, SKIN, _inside)))
 	_body = Giant.stand(self, &"slipper", TIMES, Transform3D.IDENTITY, SKIN)
-	var look := _body.get_node(^"Looks") as MeshInstance3D
-	look.mesh = _inside(look.mesh)
+	(_body.get_node(^"Looks") as MeshInstance3D).mesh = made[0]
+	await under.call(&"breath")
 
 
 ## The wool under the instep gets little light. Shade just the lining
 ## and footbed of this slipper, preserving the original shared mesh.
-static func _inside(source: Mesh) -> ArrayMesh:
-	var m := ArrayMesh.new()
-	for i in source.get_surface_count():
-		var arrays := source.surface_get_arrays(i)
-		var mat := source.surface_get_material(i)
-		if mat is ShaderMaterial and mat.get_shader_parameter("product") == 1:
-			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
-			var colours: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
-			for j in vertices.size():
-				var p := vertices[j]
-				var opening := 0.035 + 1.2 * p.x * p.x
-				var shade := 1.0 - smoothstep(-0.82, 0.19, p.z - opening)
-				shade *= smoothstep(0.09, 0.145, p.y)
-				colours[j] *= Color.WHITE.lerp(Color(0.39, 0.35, 0.34), shade)
-			arrays[Mesh.ARRAY_COLOR] = colours
-		m.add_surface_from_arrays(source.surface_get_primitive_type(i), arrays)
-		m.surface_set_material(i, mat)
-	return m
+static func _inside(mat: Material, points: Kit.Buf) -> void:
+	if not mat is ShaderMaterial or mat.get_shader_parameter("product") != 1: return
+	for j in points.v.size():
+		var p := points.v[j]
+		var opening := 0.035 + 1.2 * p.x * p.x
+		var shade := 1.0 - smoothstep(-0.82, 0.19, p.z - opening)
+		shade *= smoothstep(0.09, 0.145, p.y)
+		points.c[j] *= Color.WHITE.lerp(Color(0.39, 0.35, 0.34), shade)
 
 
 ## The floor behind the heel.

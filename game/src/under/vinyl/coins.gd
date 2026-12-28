@@ -91,14 +91,16 @@ func _many(title: String, coin: Mesh, buffer: PackedFloat32Array) -> MultiMesh:
 	m.use_custom_data = true
 	m.mesh = coin
 	m.instance_count = buffer.size() / STRIDE
+	var moves := title.begins_with("Loose")
+	if moves and m.instance_count > 0: m.set_instance_transform(0, Transform3D.IDENTITY)          # so the engine has a copy of its own. Later it would read the coins back from the card, at the first one that a paw kicks
 	m.buffer = buffer
 	var i := MultiMeshInstance3D.new()
 	i.name = title
 	# The rigid bodies already supply interpolated transforms in _process.
 	# Interpolating those a second time trails the paw by a physics tick.
-	if title.begins_with("Loose"):
-		i.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-		i.custom_aabb = AABB(Vector3(18, -0.5, -28), Vector3(36, 10, 56))
+	# The coins that lie still need it even less: for the smoothing the engine reads each field back from the card, and the picture waits.
+	i.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
+	if moves: i.custom_aabb = AABB(Vector3(18, -0.5, -28), Vector3(36, 10, 56))
 	i.multimesh = m
 	i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	i.gi_mode = GeometryInstance3D.GI_MODE_DISABLED

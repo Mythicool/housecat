@@ -97,6 +97,12 @@ func _door() -> void:
 	_push(0, 5)
 	await there()
 	var h := lost.heap
+	var drawn := 0
+	for item: Dictionary in h._more:
+		var o: Dictionary = h._empty(item)
+		var key: String = h.Giant._key(StringName(item.kind), h._times(item, o), h.Giant._sorted(o))
+		if h.Giant._half.has(key) or h.Giant._made.has(key): drawn += 1
+	expect(drawn == h._more.size() and h._more.size() + h.drops == 5, "what will fall in this visit was drawn behind shut eyes: %d of %d" % [drawn, h._more.size()])
 	var worst := 0.0
 	cat.teleport(Vector3(23.0, 2.45, 0.0), -PI * 0.5)
 	for i in 700: await get_tree().physics_frame

@@ -72,6 +72,7 @@ func build(under: Node3D) -> void:
 	face = Face.new()
 	face.sneeze = self
 	add_child(face)
+	await under.call(&"aside", face.lint.prepare)
 	swept = Swept.new()
 	add_child(swept)
 	await swept.prepare(under)
@@ -93,6 +94,8 @@ func wake() -> void:
 	filler.start(World.cat)
 	_calm_down()
 	Cloud.warm(self)
+	var b := Face._body()
+	if b: face.lint.hang(b)
 	set_physics_process(true)
 
 

@@ -140,7 +140,7 @@ SIZE. shots/gd_under_all_cost.log hides one picture of about 150 ms in the first
 - **Repair**: As proposed, tested. In start.gd before line 18, after the settings are read: var level: Dictionary = Quality.LEVELS[clampi(int(Cfg.v("video/quality")), 0, 3)]; var part: float = Cfg.v("video/render_scale"); if part <= 0.0: part = level.scale; ProjectSettings.set_setting("rendering/anti_aliasing/quality/msaa_3d", Viewport.MSAA_2X if part < 0.99 else int(level.msaa)). The engine reads the setting anew in each picture, so setting it at run time is enough. The lead measures the picture times on this PC.
 - **Proof**: REPLAY on the HP with a window: the project setting msaa_3d is 0, the window draws with 2x. Programs made while drawing (Performance.PIPELINE_COMPILATIONS_DRAW): 109 before the build, 2 during it, 83 on the way in through the sofa, 1 at the first sneeze, 1 at the first dust from above. The same run with the repair: 0 at every one of these places. PATH: render_forward_clustered.cpp:4144-4151 (one level, from the project setting) and 498-532 (the picture waits), quality.gd:10 and 22, no msaa line in project.godot. CORRECTION: after a real arrival the looks at crown, records, dunes, cliffs and east made no more programs, because the first lens already sees the hall. What remains is the way in and each thing that appears later. It is worst at the first start and after a new graphics driver.
 
-## stalls5 · A thing that was lost in this session is drawn only in the moment in which it falls from the sky, so the picture stops at every drop.
+## stalls5 · A thing that was lost in this session is drawn only in the moment in which it falls from the sky, so the picture stops at every drop. · DONE 28 December
 
 `src/under/lost/heap.gd:207` · clearly visible or audible · confirmed, replayed
 
@@ -150,8 +150,9 @@ The old heap has the same fault: tick (241) calls _stack_one once per tick, and 
 - **Should**: The forms are made while the eyes are shut.
 - **Repair**: As proposed. At the end of wake(): for item: Dictionary in _more: var o := _options(item); Giant.look(StringName(item.kind), _times(item, o), o). Then: var t := Time.get_ticks_msec(); while _stack < _lost.size() and Time.get_ticks_msec() - t < 400: _stack_one(). It is the same key that _drop asks for, and wake() runs behind shut eyes. The code runs in my repaired copy, but I did not measure a drop after it. The dark can last up to about 0.6 s longer when much was lost.
 - **Proof**: Script time of one heap._drop with a thing that had not been drawn before, on the HP without a window: vase 19.9, china figure 18.8, frame 8.7, mug 6.6, book 3.4 ms. One _stack_one: 3.1 ms. By the rule of the project (2 ms there = 5 ms here) that is up to about 50 ms here for a vase or a figure and 8 to 17 ms for a book or a mug, in one tick, plus the waits for the card. PATH: heap.gd:102-106 prepares only what already waited when the hall was built. tick() (240-246) hands later things to _drop (207), and giant.gd:225 look() then does everything at once. The lead measures the whole stop on this PC.
+- **Done**: `heap.wake()` draws what will fall in this visit behind the shut eyes, for at most 0.3 s. The rest of the work, also a skin that gets old for the first time, happens on another core. The longest time from tick to tick while five things fell went from 277 to 20 ms. Checked by `t_under_lost --only=door`.
 
-## stalls6 · The first time the fur gets dusty, 24,000 points of lint are built within one picture.
+## stalls6 · The first time the fur gets dusty, 24,000 points of lint are built within one picture. · DONE 28 December
 
 `src/under/sneeze/lint.gd:26` · clearly visible or audible · confirmed, replayed
 
@@ -160,6 +161,7 @@ The old heap has the same fault: tick (241) calls _stack_one once per tick, and 
 - **Should**: The lint is made while the eyes are shut, and only shown when the coat is dusty.
 - **Repair**: As proposed, tested. At the end of wake() in src/under/parts/sneeze.gd: var b := Face._body(); if b: face.lint.show(b, 0.31); face.lint.show(b, 0.0). At 0.31 everything is built and nothing is visible. The later call with 0.5 shows it in 0.02 ms.
 - **Proof**: REPLAY on the HP without a window: the first lint.show(body, 0.31) takes 22.3 ms of script, every later one 0.02 ms. By the rule of the project (2 ms there = 5 ms here) that is about 55 ms here, plus 45 reads from the card (lint.gd:61). PATH: face.gd:66 calls it in each picture. lint.gd:23-27 calls _make when the coat passes 0.30 for the first time: 15 meshes, 36 balls with 5 layers, 24,300 points. Once per program start, in the middle of play.
+- **Done**: the lint is made on another core while the hall is built, and hangs hidden in the fur from then on. Showing it only makes it visible. Checked by `t_under_regression`. In the picture it looks the same as before.
 
 ## home4 · Robin gasps and applauds right after the return, for a run that the cat made in the hall. · DONE 28 December
 
@@ -183,7 +185,7 @@ The old heap has the same fault: tick (241) calls _stack_one once per tick, and 
 - **Proof**: REPLAY on the HP with the jar of buttons above the south pan. The heap is laid at the height that the pan has at that moment: 1.311 m in one run, 1.741 m in another. Afterwards the pan rests at 1.585 m. So the buttons hang 27 cm below its floor in the first run and 16 cm above it in the second. On the second visit the jar is whole again and the old heap still lies at the same place. PATH: spills.gd:18-27, grains.gd:88-96 (fixed places in the world), the life of buttons, shells and soil is 0 (grains.gd:12, 17, 18), and pieces.gd:142-147 and 178-185 never touch the group mess.
 - **Done**: `things.gd` has `sweep()`, called when the cat goes home. `scale.gd` hangs what is spilled over a pan on that pan. Checked by `t_under_return --only=mess`: the pan moves 1.04 m and the buttons stay with it, before they were up to 0.75 m beside. After the visit nothing is left.
 
-## stalls4 · The 110 small lost things on the floor are read back from the graphics card one after the other, and the picture waits at each of them.
+## stalls4 · The 110 small lost things on the floor are read back from the graphics card one after the other, and the picture waits at each of them. · DONE 28 December
 
 `src/under/giant.gd:153` · small · confirmed, replayed
 
@@ -194,6 +196,7 @@ shots/gd_r1_smooth.log has eight stops of 46 to 123 ms in the part 'shell'. How 
 - **Should**: Each of the ten forms is read at most once, or never.
 - **Repair**: As proposed, tested in a whole build. In class Look (giant.gd:19): var arrays: Array = []. In into(), instead of line 153: if l.arrays.size() <= s: l.arrays.append(l.mesh.surface_get_arrays(s)), then var a: Array = l.arrays[s]. into() only reads these lists, so sharing them is safe. It also makes the dangerous moment of life1 shorter, but does not replace that repair.
 - **Proof**: REPLAY on the HP with a window: Giant.into for the same button takes 69 to 75 ms each time, one whole picture of the card there. With the list kept it takes 0.1 to 0.2 ms. PATH: shell_floor.gd:97 and 119-130 (110 things, ten forms), giant.gd:153, mesh_storage.cpp:641-668 (several buffer_get_data), rendering_device.cpp:1288-1316 (waits for all pictures of the card), carried out by the main core. On this PC one picture of the card is about 5 to 9 ms. So I expect a lower picture rate for a second or two, not the stops of 46 to 123 ms, those fit stalls3 better. Not measured on this PC.
+- **Done**: `Giant` keeps the points of which a mesh was made while the hall is built, and `into()`, `stand()` and the yarn, slipper and cushion of the hall work with these. Nothing is read back from the card any more. After the build the points are thrown away. On this PC the longest piece of the part 'shell' fell from 135 to 9 ms. Checked by `t_under_regression`.
 
 ## stalls1 · The engine stops the picture for about 80 to 160 ms each time it stores its grown collection of graphics programs on the disk. · DONE 27 December, speed not measured yet
 
@@ -228,7 +231,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Repair**: As proposed, tested, with one detail. Take the first of life.json, life_new.json, life_before.json that Save._read accepts and copy it byte for byte, because t_under_tour.gd expects an exact copy. Only when none is whole, write JSON.stringify(Save.mend(Save._raw(path))). Copy to life_import.tmp, delete it after every failure, rename it to life.json at the end. (My test wrote JSON in both cases, the exact copy is the old way.)
 - **Proof**: REPLAY of Start.inherit_life on the HP with folders of my own. (A) life.json is cut off, life_before.json is whole: Save.read() of the game opens this life, inherit_life gives false and copies nothing. The same for a life with one part that does not fit. (B) A half life_new.json lies in the new folder, as an interrupted copy leaves it: the result is false and the file stays, so every later start stops at start.gd:25. PATH: start.gd:24-31 against save.gd:55-62. Rare, and the old life stays untouched.
 
-## stalls7 · Each of the five fields of coins is read back from the graphics card in the moment in which it is hung into the hall.
+## stalls7 · Each of the five fields of coins is read back from the graphics card in the moment in which it is hung into the hall. · DONE 28 December
 
 `src/under/vinyl/coins.gd:98` · small · confirmed, replayed
 
@@ -237,6 +240,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Should**: The buffer goes to the card once and is never read back.
 - **Repair**: As proposed. Before coins.gd:98: i.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF. For the loose field also before line 91: if title.begins_with("Loose"): m.set_instance_transform(0, Transform3D.IDENTITY). This is right: it makes the local copy before there is anything to read back (mesh_storage.cpp:1720-1744). Both ran in my repaired copy, and the longest piece of 'vinyl' fell from 102 to 4 ms on the HP together with stalls3.
 - **Proof**: REPLAY on the HP with a window, with a field of 700 things made like those in coins.gd. add_child takes 66 to 67 ms as it is, one whole picture of the card there, and 0.01 to 0.03 ms with the smoothing off. PATH: coins.gd:91 sets the buffer, line 98 adds the node, project.godot:44 switches the smoothing on. multimesh_instance_3d.cpp:45-67 and mesh_storage.cpp:286-302 then ask for the buffer, and without a local copy it is read back (renderer_rd mesh_storage.cpp:2165-2181). Five times during the build, with a breath between them. Here about 5 to 9 ms each, not measured on this PC.
+- **Done**: as proposed, for all five fields of coins, and for the fluff of the drifts too, which had the same fault. The check in `t_under_regression` looks at every field of small things in the hall.
 
 ## stalls8 · The two warm-ups for the sneeze cloud and for the falling dust lie 20 m behind the lens and are normally never drawn.
 
@@ -248,7 +252,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Repair**: None of its own: the repair of stalls2 makes it needless (tested, 0 and 0). Only if stalls2 is not repaired: place both at Under.HERE + Vector3(3, 0, 0) instead of at the cat.
 - **Proof**: REPLAY on the HP with a window: a real arrival through the sofa, 12 s of waiting, then the first sneeze. One program is made while drawing, and one more at the first dust from above, although both warm-ups had run. So they do not work. PATH: under.gd:333 wakes the parts, only line 334 moves the cat, so cloud.gd:23 and parts/above.gd:97 use the place of the cat in the house, while the first lens stands near x = 20 and looks east. It is one program each. With stored programs I saw no longer picture at the sneeze. Same cause as stalls2: with that repair both counts are 0.
 
-## stalls10 · On the way home the eyes open before the first slow pictures of the house are over.
+## stalls10 · On the way home the eyes open before the first slow pictures of the house are over. · DONE 28 December
 
 `src/under/way_out.gd:235` · small · confirmed by reading
 
@@ -257,8 +261,9 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Should**: The first three pictures of the house are drawn behind shut eyes, as on the way in.
 - **Repair**: As proposed. Before way_out.gd:235: for i in 3: await get_tree().process_frame, and in the loop: if not travel.on: return. Tested for function in my copy: the lids stay shut for three pictures, then open, the cat comes home and has its keys. The dark lasts about 0.14 s longer. The lead can compare with t_under_ways --only=smooth on this PC.
 - **Proof**: Followed through the code, not replayed as a picture. way_out.gd:233-235 places the cat and opens the eyes in the same tick, while the way in waits three pictures behind shut eyes (way_in.gd:246-250). The builder measured on this PC 68 and 56 ms among the first pictures at home (shots/gd_du_smooth.log). The lids open within 0.22 s on a soft curve. So the player sees them shut, then about a quarter open, then about two thirds open, instead of a smooth opening. That is hardly noticeable, and nothing is lost.
+- **Done**: as proposed. The first three pictures of the house are drawn behind shut eyes. The longest picture after the switch takes 35 ms now.
 
-## stalls9 · A strong sneeze across a drift works through up to 57,000 cells of dust in a single tick.
+## stalls9 · A strong sneeze across a drift works through up to 57,000 cells of dust in a single tick. · DONE 28 December
 
 `src/under/sneeze/drift.gd:187` · small · confirmed, replayed
 
@@ -267,6 +272,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Should**: The heap changes just as much, but the work takes a few milliseconds.
 - **Repair**: As proposed, tested. drift.gd:193: d += maxf(0.35, radius * 0.6). For one drift 5.2 to 7.9 ms become 3.6 to 3.9 ms on the HP. The heap differs from today by at most 3 cm and by less than 3 mm on average, while the furrow is 2 to 5 cm deep on average. Look at the furrow once afterwards.
 - **Proof**: Measured on the HP: blow() of all six drifts for one full sneeze (reach 7 m), 192 places around the drifts. Mean 6.2 ms, worst 9.4 ms, all in one tick. The rule of the place is 2 ms there = 5 ms here, so about 15 to 24 ms here. PATH: parts/sneeze.gd:211 calls blow() for every drift in one tick. drift.gd:187-193 walks in 20 steps of 0.35 m, and each press() (151-168) goes through up to 88 x 88 cells. One short stop at a strong sneeze near a drift.
+- **Done**: as proposed. The largest number of cells in one tick fell from 57,000 to 31,000. Pictures of a drift after a full sneeze from 3.4 m, before and now: the same furrow.
 
 ## Looked at and fine
 

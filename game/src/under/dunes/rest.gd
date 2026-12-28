@@ -33,14 +33,18 @@ func build(under: Node3D, land: RefCounted, mat: Material) -> void:
 	var at := Vector3(Land.SUN.x, land.at(Land.SUN.x, Land.SUN.z), Land.SUN.z)
 	place = at + Vector3.UP * HOLLOW
 	var made: Array[ArrayMesh] = []
-	await under.call(&"aside", func() -> void: made.append(_cushion(at).mesh(mat)))
+	var body := ConcavePolygonShape3D.new()
+	await under.call(&"aside", func() -> void:
+		var buf := _cushion(at)
+		made.append(buf.mesh(mat))
+		body.set_faces(buf.faces()))
 	Work.show(self, "Cushion", made[0])
 	var b := StaticBody3D.new()
 	b.name = "CushionBody"
 	b.collision_layer = World.L_FURNITURE
 	b.collision_mask = 0
 	var c := CollisionShape3D.new()
-	c.shape = made[0].create_trimesh_shape()
+	c.shape = body
 	b.add_child(c)
 	Kit.mark(b, &"fabric")
 	b.set_meta(&"bounce", 0.75)

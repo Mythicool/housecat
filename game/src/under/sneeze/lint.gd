@@ -1,5 +1,6 @@
 extends RefCounted
 ## Balls of flock that hang in the fur of a dusty cat, most of them where they really hang: on the brows, the cheeks, the back, the elbows, and one on the tail that nobody has told it about.
+## They have 24,300 points. prepare() works them out on another core while the place is built, hang() puts them into the fur behind shut eyes, show() only grows them.
 
 ## [bone, a place on the skin in the rest pose, the way out of the fur, how many, the biggest radius]
 const PLACES := [
@@ -16,6 +17,23 @@ var _on: Array[Node3D] = []
 var _of: CatBody
 var _mat: ShaderMaterial
 var _shown := -1.0
+var _meshes: Array[ArrayMesh] = []             ## one for each of PLACES
+
+
+## Any thread.
+func prepare() -> void:
+	if not _meshes.is_empty(): return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 12
+	var ball := _ball()
+	var made: Array[ArrayMesh] = []
+	for l: Array in PLACES: made.append(_balls(ball, rng, (l[1] as Vector3) + (l[2] as Vector3) * FUR - CatBodyBones.joint(l[0]), l[2], l[3], l[4]))
+	_meshes = made
+
+
+func hang(b: CatBody) -> void:
+	if _of != b: _make(b)
+	_grow(0.0)
 
 
 func show(b: CatBody, coat: float) -> void:
@@ -24,25 +42,28 @@ func show(b: CatBody, coat: float) -> void:
 	if _of != b:
 		if much <= 0.0: return
 		_make(b)
+	_grow(much)
+
+
+func _grow(much: float) -> void:
 	_shown = much
 	for n in _on: if is_instance_valid(n): n.visible = much > 0.01
 	_mat.set_shader_parameter("grown", much)
 
 
 func _make(b: CatBody) -> void:
+	prepare()
 	_of = b
 	_on.clear()
 	_mat = ShaderMaterial.new()
 	_mat.shader = load("res://shaders/under/dust_lint.gdshader")
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 12
-	for l: Array in PLACES:
+	for k in PLACES.size():
 		var hold := BoneAttachment3D.new()
 		hold.name = "Lint"
 		b.skel.add_child(hold)
-		hold.bone_name = l[0]
+		hold.bone_name = PLACES[k][0]
 		var i := MeshInstance3D.new()
-		i.mesh = _balls(rng, (l[1] as Vector3) + (l[2] as Vector3) * FUR - CatBodyBones.joint(l[0]), l[2], l[3], l[4])
+		i.mesh = _meshes[k]
 		i.material_override = _mat
 		i.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		i.layers = b.skin.layers
@@ -50,18 +71,30 @@ func _make(b: CatBody) -> void:
 		_on.append(hold)
 
 
-static func _balls(rng: RandomNumberGenerator, middle: Vector3, out_of: Vector3, count: int, most: float) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var ball := SphereMesh.new()
-	ball.radius = 1.0
-	ball.height = 2.0
-	ball.radial_segments = 14
-	ball.rings = 7
-	var a := ball.get_mesh_arrays()
-	var v: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
-	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
-	var base := 0
+## The points and triangles of a round ball. The engine has one too, but it would have to be read back from the card.
+static func _ball() -> Array:
+	const ROUND := 14
+	const RINGS := 8
+	var v := PackedVector3Array()
+	var tri := PackedInt32Array()
+	for j in RINGS + 1:
+		for i in ROUND + 1:
+			var wide := sin(PI * j / RINGS)
+			v.append(Vector3(sin(TAU * i / ROUND) * wide, cos(PI * j / RINGS), cos(TAU * i / ROUND) * wide))
+			if i == 0 or j == 0: continue
+			var here := j * (ROUND + 1) + i
+			var above := here - ROUND - 1
+			tri.append_array([above - 1, above, here - 1, above, here, here - 1])
+	return [v, tri]
+
+
+static func _balls(ball: Array, rng: RandomNumberGenerator, middle: Vector3, out_of: Vector3, count: int, most: float) -> ArrayMesh:
+	var v: PackedVector3Array = ball[0]
+	var tri: PackedInt32Array = ball[1]
+	var points := PackedVector3Array()
+	var normals := PackedVector3Array()
+	var colors := PackedColorArray()
+	var indices := PackedInt32Array()
 	for k in count:
 		var aside := Vector3(rng.randf_range(-1, 1), rng.randf_range(-1, 1), rng.randf_range(-1, 1)) * SPREAD * (0.0 if k == 0 else 1.0)
 		var at := middle + aside - out_of * aside.dot(out_of)
@@ -71,10 +104,20 @@ static func _balls(rng: RandomNumberGenerator, middle: Vector3, out_of: Vector3,
 		var tone := rng.randf()
 		for l in LAYERS:
 			var out := l / float(LAYERS - 1)
-			for i in v.size():
-				st.set_color(Color(out, some, tone))
-				st.set_normal(form * n[i])
-				st.add_vertex(at + form * v[i] * r * lerpf(0.45, 1.0, out))
-			for i: int in a[Mesh.ARRAY_INDEX]: st.add_index(base + i)
-			base += v.size()
-	return st.commit()
+			var base := points.size()
+			points.append_array(Transform3D(form * (r * lerpf(0.45, 1.0, out)), at) * v)
+			normals.append_array(Transform3D(form, Vector3.ZERO) * v)          # of a round ball the way out is the point itself
+			var tint := PackedColorArray()
+			tint.resize(v.size())
+			tint.fill(Color(out, some, tone))
+			colors.append_array(tint)
+			for i in tri: indices.append(base + i)
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = points
+	a[Mesh.ARRAY_NORMAL] = normals
+	a[Mesh.ARRAY_COLOR] = colors
+	a[Mesh.ARRAY_INDEX] = indices
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	return m

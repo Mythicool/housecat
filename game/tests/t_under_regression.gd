@@ -33,6 +33,7 @@ func go() -> void:
 	_audio()
 	_drift()
 	_blanket()
+	await _stalls(cat)
 	_sling(cat)
 	await wait(12)
 	await _rain(cat)
@@ -65,6 +66,26 @@ func _audio() -> void:
 	var after := AudioServer.get_bus_volume_db(i)
 	expect(is_equal_approx(muted,after), "muted effects during and after resting %.2f / %.2f dB" % [muted,after])
 	Cfg.put("audio/effects",old)
+
+## What made the picture stand still (docs/under/REVIEW.md, stalls3 to stalls7). The times themselves: t_under_ways --only=smooth.
+func _stalls(cat: Cat) -> void:
+	var smoothed := []
+	for m: Node in under.place.find_children("*", "MultiMeshInstance3D", true, false): if m.is_physics_interpolated(): smoothed.append(String(under.place.get_path_to(m)))
+	expect(smoothed.is_empty(), "the engine smooths no field of small things, for that it would read it back from the card: %s" % [smoothed])
+	for i in 900:
+		if under._jobs.is_empty(): break
+		await get_tree().process_frame
+	expect(under._jobs.is_empty() and under.Reader._job < 0, "every job on another core comes to its end and is collected")
+	var kept: Array = under.Giant._made.values().filter(func(l: Object) -> bool: return not l.points.is_empty())
+	expect(not under.Giant._made.is_empty() and kept.is_empty(), "nobody keeps the points of the giant things after the build: %d" % kept.size())
+	var lint: RefCounted = under.part(&"sneeze").face.lint
+	var body: CatBody = cat.get_meta("body") if cat.has_meta("body") else null
+	if body == null: return
+	expect(lint._of == body and lint._on.size() == lint.PLACES.size() and not lint._on[0].visible, "the lint hangs in the fur before it is dusty")
+	lint.show(body, 0.7)
+	expect(lint._on[0].visible, "and it is seen when it is dusty")
+	lint.show(body, 0.0)
+
 
 func _drift() -> void:
 	var d: Node3D = under.part(&"sneeze").drifts[0]

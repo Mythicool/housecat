@@ -111,9 +111,8 @@ func _toys(zone: Node3D, under: Node3D) -> void:
 		var at := Kit.put(p.x, land.at(p.x, p.y) - 0.06, p.y, 40)
 		var ball := Giant.stand(zone, &"yarn_ball", row[1], at, o)
 		var looks := ball.get_node(^"Looks") as MeshInstance3D
-		var original := looks.mesh as ArrayMesh
 		var draped: Array[ArrayMesh] = []
-		await under.call(&"aside", func() -> void: draped.append(_trail(original, at, row[1], curl)))
+		await under.call(&"aside", func() -> void: draped.append(Giant.remade(&"yarn_ball", row[1], o, _trail.bind(at, row[1], curl))))
 		looks.mesh = draped[0]
 		await under.call(&"breath")
 	_trail_shade(curl)
@@ -172,39 +171,27 @@ func _rise(p: Vector3, at: Transform3D, scale_: float) -> float:
 
 ## The red and ochre ends share the same curl at different scales. Trace
 ## the centre of the stock tube from its underside before fitting it.
-func _trail(original: ArrayMesh, at: Transform3D, scale_: float, curl: PackedVector2Array) -> ArrayMesh:
-	var fitted := ArrayMesh.new()
+func _trail(_mat: Material, b: Kit.Buf, at: Transform3D, scale_: float, curl: PackedVector2Array) -> void:
 	var e := 0.015
-	for i in original.get_surface_count():
-		var data := original.surface_get_arrays(i)
-		var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
-		var normals: PackedVector3Array = data[Mesh.ARRAY_NORMAL]
-		var tangents: PackedFloat32Array = data[Mesh.ARRAY_TANGENT]
-		var line := PackedVector2Array()
-		for j in points.size():
-			var p := points[j]
-			if p.x < 0.022 * scale_ or p.y > 0.015 * scale_: continue
-			if curl.is_empty() and p.x > 0.039 * scale_ and normals[j].y < -0.60:
-				var mid := at.basis * (p / scale_ - normals[j] * 0.00148)
-				var q := Vector2(mid.x, mid.z)
-				if line.is_empty() or line[-1].distance_to(q) > 0.0005: line.append(q)
-			var lift := _rise(p, at, scale_)
-			if is_zero_approx(lift): continue
-			points[j].y += lift
-			var dx := (_rise(p + Vector3.RIGHT * e, at, scale_) - _rise(p - Vector3.RIGHT * e, at, scale_)) / (2.0 * e)
-			var dz := (_rise(p + Vector3.BACK * e, at, scale_) - _rise(p - Vector3.BACK * e, at, scale_)) / (2.0 * e)
-			var slope := Vector3(dx, 0, dz)
-			normals[j] = (normals[j] - slope * normals[j].y).normalized()
-			var t := Vector3(tangents[4 * j], tangents[4 * j + 1], tangents[4 * j + 2])
-			t = (t + Vector3.UP * t.dot(slope)).normalized()
-			for axis in 3: tangents[4 * j + axis] = t[axis]
-		if line.size() > 10: curl.append_array(line)  # ignore the short split fibres
-		data[Mesh.ARRAY_VERTEX] = points
-		data[Mesh.ARRAY_NORMAL] = normals
-		data[Mesh.ARRAY_TANGENT] = tangents
-		fitted.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, data)
-		fitted.surface_set_material(i, original.surface_get_material(i))
-	return fitted
+	var line := PackedVector2Array()
+	for j in b.v.size():
+		var p := b.v[j]
+		if p.x < 0.022 * scale_ or p.y > 0.015 * scale_: continue
+		if curl.is_empty() and p.x > 0.039 * scale_ and b.n[j].y < -0.60:
+			var mid := at.basis * (p / scale_ - b.n[j] * 0.00148)
+			var q := Vector2(mid.x, mid.z)
+			if line.is_empty() or line[-1].distance_to(q) > 0.0005: line.append(q)
+		var lift := _rise(p, at, scale_)
+		if is_zero_approx(lift): continue
+		b.v[j].y += lift
+		var dx := (_rise(p + Vector3.RIGHT * e, at, scale_) - _rise(p - Vector3.RIGHT * e, at, scale_)) / (2.0 * e)
+		var dz := (_rise(p + Vector3.BACK * e, at, scale_) - _rise(p - Vector3.BACK * e, at, scale_)) / (2.0 * e)
+		var slope := Vector3(dx, 0, dz)
+		b.n[j] = (b.n[j] - slope * b.n[j].y).normalized()
+		var t := Vector3(b.t[j].x, b.t[j].y, b.t[j].z)
+		t = (t + Vector3.UP * t.dot(slope)).normalized()
+		b.t[j] = Vector4(t.x, t.y, t.z, b.t[j].w)
+	if line.size() > 10: curl.append_array(line)  # ignore the short split fibres
 
 
 ## Stamp one small contact map. The knit shader takes care of the slope

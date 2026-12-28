@@ -43,6 +43,7 @@ static func build(zone: Node3D, under: Node3D) -> void:
 	_mats["enamel"] = Mats.plain(Color(0.95, 0.92, 0.84), 0.5)
 	var binding := ShaderMaterial.new()
 	binding.shader = preload("res://src/under/cliffs/binding.gdshader")
+	await Giant.age(under, [binding], {"dust": 0.32, "worn": 0.75, "grime": 0.52})
 	_mats["binding"] = Close.of(binding, {"dust": 0.32, "worn": 0.75, "grime": 0.52})
 	var contacts := ShaderMaterial.new()
 	contacts.shader = preload("res://src/under/cliffs/book_feet.gdshader")
