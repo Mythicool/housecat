@@ -15,7 +15,8 @@ const DECK := Rect2(18.05, -3.5, 7.45, 7.0)
 const LANDS := 23.42                 ## x where the slide ends and the cat comes down on the cushion
 const WAVE := 5.0                    ## metres per second: so fast a landing runs through the cushion
 const FAR := 2.6                     ## and so far
-const SMALL := [[&"coin", 2.4, Vector3(24.62, TOP, -0.52), 0.5], [&"button", 2.2, Vector3(24.40, TOP, 0.98), 1.2], [&"hair_tie", 1.6, Vector3(24.66, TOP, 0.26), 0.0]]
+## The button lies where the fingers of above/ get to (Fingers.LAND). They found nothing on the cushion any more.
+const SMALL := [[&"coin", 2.4, Vector3(24.62, TOP, -0.52), 0.5], [&"button", 2.2, Vector3(23.90, TOP, -1.02), 1.2], [&"hair_tie", 1.6, Vector3(24.66, TOP, 0.26), 0.0]]
 const PAW := 0.019                   ## the radius of a paw in the velvet
 const LINT := Color(0.66, 0.66, 0.58)
 
