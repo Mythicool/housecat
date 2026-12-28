@@ -7,7 +7,7 @@ extends Node3D
 const Close := preload("res://src/under/close.gd")
 const Motes := preload("res://src/under/air_motes.gd")
 const Contact := preload("res://src/under/shell_contact.gd")
-const HALL := AABB(Vector3(16.5, 0.3, -29.0), Vector3(39.0, 24.6, 58.0))          ## the air in which dust can stand in the sun
+const Beams := preload("res://src/under/air_beams.gd")
 
 const FALL := Vector3(-0.35, -1.0, 0.55)       ## the way of the sun for each metre down. The same numbers stand in cave.gdshaderinc
 const SKY := 24.0
@@ -27,6 +27,9 @@ const COAT := Vector3(0.70, 0.66, 0.60)         ## so much of the light from all
 const COAT_LAMP := 0.16                        ## the same for lamps: fur takes the whole light of a lamp, but only a third of a sun
 const OUTLINE := 0.9                           ## energy of the light behind the cat, see _outline()
 const NO_SUN := 1 << 19                        ## picture layer of boards and beams: the sun is behind them, but in their joints it would still draw bright dots
+const LACQUER := AABB(Vector3(26.0, 0.0, 5.0), Vector3(22.0, 9.0, 23.0))          ## only from here one sees what the records mirror: the arm, the dice. Everywhere else mirror images cost 0.5 ms of the card and show nothing
+const OUT := 0.002                             ## a lamp below this energy is switched off
+const BALLS := {&"under_hips": ["hips", 0.028], &"under_chest": ["chest", 0.022]}          ## the body of the cat as two balls for the shade below it: bone, radius squared
 
 var cracks: Array[Dictionary] = []
 var sun: DirectionalLight3D
@@ -45,6 +48,10 @@ var _far: ImageTexture3D
 var _before := {}
 var _is_on := false
 var _has_feet := false
+var _mirrors := false                          ## the quality of the game wants mirror images
+var _put_out := {}                             ## lamps that we have switched off, because nobody has asked for their light
+var _furs: Array[Node3D] = []                  ## who wears a coat: the cat and the sleeper. Only they know the twins of the lamps
+var _turn := 0
 
 
 func _init() -> void:
@@ -81,7 +88,11 @@ func build(under: Node3D) -> void:
 	_far.create(Image.FORMAT_RF, 1, 1, 1, false, [white])
 	_make_cracks()
 	await under.call(&"breath")
-	_make_shafts()
+	var veils: Array[Array] = []
+	await under.call(&"aside", func() -> void: veils.append(Beams.clouds()))
+	var beams := Beams.new()
+	add_child(beams)
+	beams.build(LINES, FALL, SKY, veils[0])
 	outline = SpotLight3D.new()
 	outline.name = "Outline"
 	outline.light_color = Color(0.86, 0.92, 1.0)
@@ -96,19 +107,6 @@ func build(under: Node3D) -> void:
 	var made: Array[ArrayMesh] = []
 	await under.call(&"aside", func() -> void: made.append(Motes.mesh(LINES, FALL)))
 	add_child(Motes.make(made[0]))
-
-
-## The dust that one sees in the sun, thick only where the sun is (shaders/under/air_shafts.gdshader).
-func _make_shafts() -> void:
-	var f := FogVolume.new()
-	f.name = "Shafts"
-	f.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
-	f.size = HALL.size
-	f.position = HALL.get_center()
-	var m := ShaderMaterial.new()
-	m.shader = load("res://shaders/under/air_shafts.gdshader")
-	f.material = m
-	add_child(f)
 
 
 ## The bright room above, seen through the crack, and the sole of whoever stands on it.
@@ -236,6 +234,9 @@ func on() -> void:
 			if o is Node3D: (o as Node3D).visible = false
 			o.process_mode = Node.PROCESS_MODE_DISABLED
 		_lay_air(light)
+	_furs.assign([World.cat])
+	_furs.append_array(get_parent().find_children("*", "CatBody", true, false))
+	(get_node(^"Shafts") as Beams).wake()
 	set_process(true)
 	_process(0.0)
 	if not _has_feet:
@@ -319,7 +320,6 @@ func off() -> void:
 	if light == null: return
 	(_before.world as WorldEnvironment).environment = light.env
 	env = null
-	RenderingServer.environment_set_volumetric_fog_volume_size(ProjectSettings.get_setting("rendering/environment/volumetric_fog/volume_size", 64), ProjectSettings.get_setting("rendering/environment/volumetric_fog/volume_depth", 64))
 	light.sun.visible = _before.sun
 	light.moon.visible = _before.moon
 	light.exposure = _before.exposure
@@ -348,13 +348,16 @@ func _lay_air(light: Node) -> void:
 	env.ambient_light_energy = 0.4
 	# Occlusion is sampled at paw height. A room-sized kernel on the half-size
 	# buffer stamped a grid into the concertina folds and the sleeve lining.
-	env.ssao_radius = 0.55
-	env.ssao_intensity = 2.5
-	env.ssao_power = 1.6
-	env.ssao_sharpness = 0.45
+	env.ssao_radius = 0.9
+	env.ssao_intensity = 3.2
+	env.ssao_power = 1.45
+	env.ssao_sharpness = 0.5
+	env.ssao_light_affect = 0.5                    # most lamps here are soft light without a shadow of their own: what lies on something has to darken it in their light too
 	env.glow_intensity = 0.55
 	env.glow_hdr_threshold = 1.1
-	env.volumetric_fog_density = 0.0016            # a breath of haze, so that the far wall stands far away. The shafts have their own dust
+	_mirrors = env.ssr_enabled
+	# A breath of haze, so that the far wall stands far away, and the air for the storm. The shafts are drawn without the fog (air_beams.gd), so the coarse grid of the house is enough: the fine one cost 1.4 ms of the card.
+	env.volumetric_fog_density = 0.0016
 	env.volumetric_fog_albedo = Color(0.94, 0.96, 1.0)
 	env.volumetric_fog_emission = Color(0.30, 0.33, 0.38)
 	env.volumetric_fog_emission_energy = 0.03
@@ -363,7 +366,7 @@ func _lay_air(light: Node) -> void:
 	env.volumetric_fog_detail_spread = 1.6
 	env.volumetric_fog_ambient_inject = 0.0
 	env.volumetric_fog_gi_inject = 0.0
-	if env.volumetric_fog_enabled: RenderingServer.environment_set_volumetric_fog_volume_size(192, 128)
+	(get_node(^"Shafts") as Beams).visible = env.volumetric_fog_enabled
 	(_before.world as WorldEnvironment).environment = env
 	RenderingServer.global_shader_parameter_set(&"gi_far", _far)
 	RenderingServer.global_shader_parameter_set(&"gi_on", 1.0)
@@ -384,15 +387,15 @@ func _process(delta: float) -> void:
 		if sole.visible: sole.scale.x = (LINES[i].y - LINES[i].x + 0.8) * _dark[i]
 	RenderingServer.global_shader_parameter_set(&"under_cracks", c)
 	sun.light_energy = SUN * _boost_now
-	for l: Light3D in _lamps.values():
-		var twin := l.get_node(^"Coat") as Light3D
-		twin.light_energy = l.light_energy * COAT_LAMP
-		twin.light_color = l.light_color
+	_tend_the_lamps()
 	_outline()
+	if World.cat: _tell_where_the_cat_is(World.cat)
 	var light: Node = World.light
 	if light == null or env == null: return
 	var seen := EXPOSURE * lerpf(DARK_AT_FIRST, 1.0, smoothstep(0.0, SEEING, _since))
 	env.tonemap_exposure = seen
+	var eye := get_viewport().get_camera_3d()
+	env.ssr_enabled = _mirrors and eye != null and LACQUER.has_point(eye.global_position)
 	light.exposure = seen                          # the paw reads it for the glow of what it could touch
 	if not light._moods.is_empty(): light._fade_moods(delta)
 	env.adjustment_enabled = light.env.adjustment_enabled
@@ -402,6 +405,38 @@ func _process(delta: float) -> void:
 	RenderingServer.global_shader_parameter_set(&"sky_down", light_at(at, Vector3.DOWN, c) * COAT / 0.8)
 	var g := GOLD.srgb_to_linear() * sun.light_energy
 	RenderingServer.global_shader_parameter_set(&"sun_color", Vector3(g.r, g.g, g.b))
+
+
+## The card works out every lamp in the picture, also one without any light. So a lamp that is out is put away, and so is the twin of a lamp that reaches no coat.
+func _tend_the_lamps() -> void:
+	var all := _lamps.values()
+	for l: Light3D in all:
+		var is_out := l.light_energy < OUT
+		if is_out and l.visible:
+			l.visible = false
+			_put_out[l] = true
+		elif not is_out and _put_out.erase(l): l.visible = true
+		var twin := l.get_node(^"Coat") as Light3D
+		twin.light_energy = l.light_energy * COAT_LAMP
+		twin.light_color = l.light_color
+	if all.is_empty(): return
+	_turn = (_turn + 1) % all.size()          # where the light falls is asked for one lamp in each picture
+	var one: Light3D = all[_turn]
+	(one.get_node(^"Coat") as Light3D).visible = _furs.any(func(f: Node3D) -> bool: return is_instance_valid(f) and _shines_on(one, f.global_position))
+
+
+static func _shines_on(l: Light3D, at: Vector3) -> bool:
+	if l is SpotLight3D: return reaches(l as SpotLight3D, AABB(at - Vector3.ONE * 0.7, Vector3.ONE * 1.4))
+	return l.global_position.distance_to(at) < (l as OmniLight3D).omni_range + 0.7
+
+
+## Close to the cat it gets darker: cave_cat() in cave.gdshaderinc wants to know where its body is.
+func _tell_where_the_cat_is(cat: Node3D) -> void:
+	var body := cat.get_meta(&"body") as CatBody if cat.has_meta(&"body") else null
+	for ball: StringName in BALLS:
+		var at := cat.global_position + Vector3(0.0, 0.14, 0.0)
+		if body and body.skel: at = body.skel.global_transform * body.skel.get_bone_global_pose(body.skel.find_bone(BALLS[ball][0])).origin
+		RenderingServer.global_shader_parameter_set(ball, Vector4(at.x, at.y, at.z, BALLS[ball][1]))
 
 
 ## A gray cat in a dark hall is a black hole. A photographer puts a weak cool light behind it: here it stands where the light of the cracks would come from, always on the other side of the cat than the eye, and only the cat knows it.

@@ -9,9 +9,8 @@ const float CAVE_FLOOR = 0.5;
 // x from, x to, z, width
 const vec4 CAVE_CRACK[4] = { vec4(32.0, 47.5, -3.2, 0.62), vec4(27.6, 44.4, -22.4, 0.62), vec4(33.6, 50.4, 6.4, 0.62), vec4(28.7, 32.4, -12.8, 0.56) };
 const vec3 CAVE_GOLD = vec3(1.0, 0.74, 0.46);
-#ifndef CAVE_CAT_KNOWN
-global uniform vec4 cat_pos;                             // the feet of the cat
-#endif
+global uniform vec4 under_hips;                          // the body of the cat as two balls: the middle, and the radius squared (air.gd)
+global uniform vec4 under_chest;
 global uniform vec4 under_cracks;                        // how bright each crack is: 0 = somebody stands on it, 1 = as always
 const float CAVE_GAIN = 2.5;
 
@@ -33,6 +32,16 @@ float cave_sun(vec3 p, float more) {
 		all += (smoothstep(-soft, soft, d + wide) - smoothstep(-soft, soft, d - wide)) * step(0.0, wide) * min(under_cracks[i], 1.0);
 	}
 	return share * all;
+}
+
+// How much of the light from all sides the body of the cat leaves for n at p. It stands on everything here, and no lamp throws that shade: without it a cat hovers.
+// The long names are on purpose: Godot writes a uniform of the shader in the place of a local variable with the same name.
+float cave_cat(vec3 p, vec3 n) {
+	vec3 to_hips = under_hips.xyz - p, to_chest = under_chest.xyz - p;
+	float hips_far = dot(to_hips, to_hips) + 0.0001, chest_far = dot(to_chest, to_chest) + 0.0001;
+	if (min(hips_far, chest_far) > 0.7) return 1.0;
+	float hips_left = 1.0 - min(under_hips.w / hips_far, 1.0) * clamp(dot(to_hips, n) / sqrt(hips_far) * 1.1 + 0.15, 0.0, 1.0);
+	return hips_left * (1.0 - min(under_chest.w / chest_far, 1.0) * clamp(dot(to_chest, n) / sqrt(chest_far) * 1.1 + 0.15, 0.0, 1.0));
 }
 
 // Light that comes from all sides onto n at p. Linear, the same measure as sky_up. It has a direction and a colour, as in a real room: warm from the strips on the floor, cool from the cracks and from the side that no sun reaches.
@@ -57,11 +66,7 @@ vec3 cave_light(vec3 p, vec3 n) {
 		f = max(dot(q, n) / sqrt(r2 + 0.01), 0.0);
 		all += vec3(0.74, 0.86, 1.0) * share * f * 5.2 / (r2 + 12.0);
 	}
-	// the cat stands on everything here, and no lamp throws its shade: it takes light from all sides away from what is close below it
-	vec3 cat = cat_pos.xyz + vec3(0.0, 0.11, 0.0) - p;
-	float d2 = dot(cat, cat);
-	if (d2 < 0.8) all *= 1.0 - 0.88 * min(0.017 / max(d2, 0.0001), 1.0) * clamp(dot(cat, n) / sqrt(d2 + 0.0001) * 1.25, 0.0, 1.0);
-	return all * CAVE_GAIN;
+	return all * CAVE_GAIN * (0.06 + 0.94 * cave_cat(p, n));
 }
 
 // What a smooth surface sees of the hall when it looks along d: boards with the cracks in them, beams, walls, and the strips on the floor.

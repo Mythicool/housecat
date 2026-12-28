@@ -12,7 +12,7 @@ const SUN := '#include "res://shaders/under/cave_sun.gdshaderinc"\n'          ##
 const HERE := """
 	{
 		vec3 cave_w = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
-		cave_here = vec2(cave_sun(cave_w, 0.0), 0.16 * SPECULAR * SPECULAR);
+		cave_here = vec3(%s, 0.16 * SPECULAR * SPECULAR, 0.4 + 0.6 * cave_cat(cave_w, normalize(mat3(INV_VIEW_MATRIX) * NORMAL)));
 	}
 """
 const OURS: Array[String] = ["res://shaders/under", "res://src/under"]
@@ -75,7 +75,7 @@ static func aged(old: Shader) -> Shader:
 		if v >= 0: code = code.insert(_end_of(code, v), VERTEX)
 		else: code = code.insert(from, "void vertex() {%s}\n" % VERTEX)
 		var first := code.find("void vertex()")
-		code = _in_the_sun(code.insert(first if v < 0 or first < from else from, ("#define CAVE_CAT_KNOWN\n" if code.contains("vec4 cat_pos") else "") + HEAD), old.resource_path.get_base_dir())
+		code = _in_the_sun(code.insert(first if v < 0 or first < from else from, HEAD), old.resource_path.get_base_dir())
 		made = Shader.new()
 		made.code = code
 	else: push_warning("The Under: %s stays young, its fragment() was not found" % old.resource_path)
@@ -85,15 +85,16 @@ static func aged(old: Shader) -> Shader:
 
 # --- the exact sun ---
 
-## Every shader of this place that knows the light of the hall (cave.gdshaderinc) also gets the soft rim of the sun, in memory, before anybody uses it. So nobody has to think of it when they write one.
+## Every shader of this place that knows the light of the hall (cave.gdshaderinc) also gets the soft rim of the sun and the shade of the cat, in memory, before anybody uses it. So nobody has to think of it when they write one.
 static func teach(under: Node3D) -> void:
 	need_cracks()
 	for from in OURS: for path in _shaders_in(from):
 		if _taught.has(path): continue
 		var s := load(path) as Shader
 		_taught[path] = s          # it stays in memory, or the next load() reads the file again
-		if not s.code.contains("cave.gdshaderinc") or s.code.contains("cave_here") or s.code.contains("unshaded"): continue
-		var code := _in_the_sun(_flat(s.code), path.get_base_dir())
+		var text := _flat(s.code)
+		if not text.contains("cave.gdshaderinc") or text.contains("cave_here") or text.contains("unshaded"): continue
+		var code := _in_the_sun(text, path.get_base_dir())
 		if code != "": s.code = code
 		await under.call(&"breath")
 
@@ -106,14 +107,14 @@ static func _shaders_in(folder: String) -> Array[String]:
 	return r
 
 
-## The text of a shader with the rim of the sun in it: its own light() gets it in its shade, one without gets the usual light. "" when there is no place for it.
+## The text of a shader with the rim of the sun in it: its own light() gets it in its shade, one without gets the usual light. "" when there is no place for it. A shader that asks cave_sun() by itself only gets the shade of the cat.
 static func _in_the_sun(code: String, folder: String) -> String:
 	var end := _end_of(code, code.find("void fragment()"))
 	if end < 0: return ""
-	code = code.insert(end, HERE)
-	var head := "varying vec2 cave_here;\n"
+	code = code.insert(end, HERE % ("1.0" if code.contains("cave_sun(") else "cave_sun(cave_w, 0.0)"))
+	var head := "varying vec3 cave_here;\n"
 	var own := code.find("void light()")
-	if own >= 0: code = code.left(own) + code.substr(own).replace("ATTENUATION", "(ATTENUATION * (LIGHT_IS_DIRECTIONAL ? cave_here.x : 1.0))")
+	if own >= 0: code = code.left(own) + code.substr(own).replace("ATTENUATION", "(ATTENUATION * (LIGHT_IS_DIRECTIONAL ? cave_here.x : cave_here.z))")
 	else:
 		for m in RegEx.create_from_string('#include\\s+"([^"]+)"').search_all(code):
 			var part := m.get_string(1)
@@ -124,9 +125,11 @@ static func _in_the_sun(code: String, folder: String) -> String:
 	return code.insert(first if first >= 0 and first < from else from, head)
 
 
-## One number for each crack, for every shader of the place. It has to exist before the first of them is read.
+## One number for each crack and the body of the cat, for every shader of the place. They have to exist before the first of them is read.
 static func need_cracks() -> void:
-	if not _has_cracks: RenderingServer.global_shader_parameter_add(&"under_cracks", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ONE)
+	if not _has_cracks:
+		RenderingServer.global_shader_parameter_add(&"under_cracks", RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ONE)
+		for ball: StringName in [&"under_hips", &"under_chest"]: RenderingServer.global_shader_parameter_add(ball, RenderingServer.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
 	_has_cracks = true
 
 
