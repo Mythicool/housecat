@@ -31,6 +31,7 @@ static func fall(parent: Node3D, at: Vector3, big: float) -> MeshInstance3D:
 	m.set_shader_parameter("ease_in", EASE)
 	v.material_override = m
 	parent.add_child(v)
+	v.add_to_group(&"under_puff")
 	v.global_position = at
 	var t := v.create_tween()
 	t.tween_interval(LONG)

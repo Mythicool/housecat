@@ -52,6 +52,7 @@ func sweep() -> void:
 	var tree := World.props.get_tree()
 	for n: Node in tree.get_nodes_in_group(&"mess") + tree.get_nodes_in_group(&"shard"):
 		if (n is Grains or n is Puddle or n is RigidBody3D) and BOX.has_point((n as Node3D).global_position): n.queue_free()
+	for n: Node in tree.get_nodes_in_group(&"under_puff"): n.queue_free()          # dust in the air (cloud.gd, veil.gd). Its clock stands still while the hall sleeps, so after many short visits several of them hung there
 	for p: Prop in Props.all.duplicate():
 		if not is_instance_valid(p) or p.kind != &"plant" or p.carried or not BOX.has_point(p.global_position) or Props.INSIDE.has_point(p.home.origin): continue
 		Props.all.erase(p)

@@ -18,7 +18,7 @@ static func puff(parent: Node3D, at: Vector3, big: float) -> void:
 	_make(parent, at, Vector3.UP, {"far": 0.85 * big, "ball": 1.0, "big": big, "thick": 0.75})
 
 
-## Out of sight and long over: only so that the graphics card has its program before the first sneeze.
+## Out of sight and long over: only so that the graphics card has its program before the first sneeze. It does not have to be drawn, the engine prepares whatever enters the scene.
 static func warm(parent: Node3D) -> void:
 	var c := _make(parent, (World.cat as Cat).global_position, Vector3.UP, {"far": 0.1, "spread": 0.1, "big": 0.02, "thick": 0.0})
 	c.name = "WarmUp"
@@ -38,6 +38,7 @@ static func _make(parent: Node3D, at: Vector3, way: Vector3, values: Dictionary)
 	m.set_shader_parameter("born", World._time)
 	c.material_override = m
 	parent.add_child(c)
+	c.add_to_group(&"under_puff")
 	c.global_transform = Transform3D(Basis.looking_at(way, Vector3.UP if absf(way.y) < 0.98 else Vector3.RIGHT), at)
 	var t := c.create_tween()
 	t.tween_interval(LONG)
