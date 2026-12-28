@@ -13,6 +13,7 @@ var coat := 0.0
 var sneezed := false
 var prints := 0                  ## gray ones, for the tests
 var _count := 0
+var _had := [0, 0, 0, 0]         ## what each paw carried a tick ago
 var _wait := 0.0
 var _shown := -1.0
 
@@ -35,6 +36,7 @@ func start(how: float) -> void:
 		return
 	var p := _prints()
 	_count = p.count if p else 0
+	_had = [0, 0, 0, 0]
 	set_physics_process(true)
 
 
@@ -69,23 +71,26 @@ func _physics_process(dt: float) -> void:
 
 
 ## The prints of the game know no dust, so they are laid as an unknown dirt and painted gray right after.
+## Whose print it is the paws tell: one that carries less than a tick ago has just left one. The colour of the print itself cannot be read yet, a MultiMesh gives back what it draws between two ticks.
 func _paws() -> void:
 	var p := _prints()
 	if p == null: return
+	var stepped: Array[int] = []
+	for i in 4: if p._dirt[i] < _had[i]: stepped.append(i)
+	var ground := (World.cat as Cat).floor_body
+	var in_snow := is_instance_valid(ground) and ground.has_meta(&"paw_tracks")          # there a paw leaves a hole, whatever it carries
+	if p.count - _count == stepped.size() and not in_snow:
+		for k in stepped.size():
+			if p._kind[stepped[k]] != &"dust": continue          # milk and soil stay what they are
+			prints += 1
+			p.multimesh.set_instance_custom_data((_count + k) % Prints.MOST, Color(PAW.r, PAW.g, PAW.b, World._time))
+	_count = p.count
 	if coat > 0.12:
 		for i in 4:
-			if p._dirt[i] > 0 and p._kind[i] != &"dust": continue          # milk and soil stay what they are
+			if p._dirt[i] > 0 and p._kind[i] != &"dust": continue
 			p._kind[i] = &"dust"
 			p._dirt[i] = maxi(p._dirt[i], int(Prints.STEPS * clampf(coat * 0.9, 0.15, 0.7)))
-	while _count < p.count:
-		var n := _count % Prints.MOST
-		_count += 1
-		# Only dust uses the fallback pigment. A fresh milk or soil print keeps its own colour.
-		var ink := p.multimesh.get_instance_custom_data(n)
-		if not p._kind.has(&"dust") or not Vector3(ink.r, ink.g, ink.b).is_equal_approx(Vector3.ONE * 0.1): continue
-		if p.multimesh.get_instance_color(n).a <= 0.30 and p._kind.has(&"water"): continue
-		prints += 1
-		p.multimesh.set_instance_custom_data(n, Color(PAW.r, PAW.g, PAW.b, World._time))
+	for i in 4: _had[i] = p._dirt[i]
 
 
 func _sneeze(cat: Cat, dt: float) -> void:
