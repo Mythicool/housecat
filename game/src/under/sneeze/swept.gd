@@ -66,7 +66,8 @@ func _mark(at: Vector3, yaw: float, long: float) -> Decal:
 	d.modulate = WOOD
 	d.albedo_mix = 0.0
 	d.size = Vector3(long * 1.15, 0.7, long * 1.15)
-	d.cull_mask = 1
+	# Fixed hall surfaces still receive the same swept-dust decal.
+	d.cull_mask = 1 | preload("res://src/under/air.gd").FIXED
 	d.upper_fade = 0.6
 	d.lower_fade = 0.6
 	d.normal_fade = 0.4

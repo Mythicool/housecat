@@ -14,11 +14,15 @@ const SKY := 24.0
 const FLOOR := 0.5
 const LINES: Array[Vector4] = [Vector4(32.0, 47.5, -3.2, 0.62), Vector4(27.6, 44.4, -22.4, 0.62), Vector4(33.6, 50.4, 6.4, 0.62), Vector4(28.7, 32.4, -12.8, 0.56)]          ## x from, x to, z, width. The last one is short: it shines on the overlook
 const GOLD := Color(1.0, 0.89, 0.74)           ## a low sun in December, as in the rooms of the house. More yellow, and the whole hall is one brown
-const SUN := 8.0
-const EXPOSURE := 1.55
+const SUN := 7.0
+const EXPOSURE := 1.85
 const DARK_AT_FIRST := 0.70                    ## the eye comes out of a sleeve
 const SEEING := 1.6                            ## seconds until it is used to the dark
 const LAMPS_WITH_SHADOW := 4
+# Only the four stationary spots use these bits. Keep the normal layer for
+# anything free to move through the hall, including props brought from home.
+const FIXED := 1 << 12
+const SPOTS := {&"overlook": 1 << 14, &"spire": 1 << 16, &"cliffs": 1 << 17, &"vinyl": 1 << 18}
 const COAT := Vector3(0.70, 0.66, 0.60)         ## so much of the light from all sides reaches the cat and the things from the house. More, and the gray coat is white, as in no room upstairs
 const COAT_LAMP := 0.16                        ## the same for lamps: fur takes the whole light of a lamp, but only a third of a sun
 const OUTLINE := 0.9                           ## energy of the light behind the cat, see _outline()
@@ -234,7 +238,65 @@ func on() -> void:
 		_lay_air(light)
 	set_process(true)
 	_process(0.0)
-	if not _has_feet: _look_for_feet()
+	if not _has_feet:
+		_light_bounds()
+		_look_for_feet()
+
+
+## The renderer can submit a whole district to several shadow maps when
+## their bounding boxes overlap. Reject only boxes entirely beyond range
+## or outside a supporting plane of the light cone. A grazing box stays.
+static func reaches(lamp: SpotLight3D, box: AABB) -> bool:
+	var origin := lamp.global_position
+	if origin.distance_squared_to(origin.clamp(box.position, box.end)) > lamp.spot_range * lamp.spot_range:
+		return false
+	var axes := lamp.global_basis
+	var slope := tan(deg_to_rad(lamp.spot_angle))
+	for side: Vector3 in [axes.x, -axes.x, axes.y, -axes.y]:
+		var inward := side - axes.z * slope
+		if inward.dot(box.get_center() - origin) + 0.5 * inward.abs().dot(box.size) < 0.0: return false
+	return true
+
+
+func _light_bounds() -> void:
+	var reserved := FIXED
+	for bit: int in SPOTS.values(): reserved |= bit
+	var spots := {}
+	for id: StringName in SPOTS:
+		var lamp := _lamps.get(id) as SpotLight3D
+		if lamp == null or not lamp.shadow_enabled: continue
+		lamp.shadow_caster_mask = (lamp.shadow_caster_mask & ~reserved) | SPOTS[id]
+		spots[lamp] = SPOTS[id]
+	if spots.is_empty(): return
+	# Only permanent fittings and mechanisms with a bounded sweep. The
+	# margin covers displacement, interpolation and the shadow filter.
+	var place := get_parent()
+	for path: String in [
+		"Overlook/Velvet/ClothShade", "Overlook/Velvet/Buttons", "Overlook/Overlook", "Overlook/Sleeve",
+		"Spire/HeapShade", "Spire/Bridge/Nails", "Spire/Metronome/Case",
+		"Dunes/Hills", "Dunes/Clothes", "Dunes/Bobble", "Dunes/Pillow", "Dunes/Organ/Copper",
+		"Dunes/SunPlace/Cushion", "Cliffs/Case", "Cliffs/Books", "Cliffs/Marble/Ruler",
+		"WayOut/Bellows/Foot", "Lost/LostHeap/TheCatch"]:
+		var item := place.get_node_or_null(NodePath(path)) as GeometryInstance3D
+		if item: _assign_spots(item, spots, 0.35)
+	# The pans travel 0.75 m vertically. The cords and pegs swing at
+	# most 0.63 m from rest. The keys can swing around the ceiling nail.
+	for path: String in ["Cliffs/Scale", "Spire/Bridge", "Storm/Keys"]:
+		var root := place.get_node_or_null(NodePath(path))
+		if not root: continue
+		for item: GeometryInstance3D in root.find_children("*", "GeometryInstance3D", true, false):
+			_assign_spots(item, spots, 4.0 if path == "Storm/Keys" else 1.5)
+
+
+func _assign_spots(item: GeometryInstance3D, spots: Dictionary, margin: float) -> void:
+	if item.layers != 1 or item.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF: return
+	var bounds := item.custom_aabb if item.custom_aabb.has_volume() else item.get_aabb()
+	if not bounds.has_surface(): return
+	var box := (item.global_transform * bounds).grow(margin + item.extra_cull_margin)
+	var mask := FIXED
+	for lamp: SpotLight3D in spots:
+		if reaches(lamp, box): mask |= spots[lamp]
+	item.layers = mask
 
 
 ## The first time that somebody is here everything stands in its place: now the floor learns what stands on it.
@@ -284,9 +346,12 @@ func _lay_air(light: Node) -> void:
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.36, 0.32, 0.28)
 	env.ambient_light_energy = 0.4
-	env.ssao_radius = 0.75
-	env.ssao_intensity = 2.6
-	env.ssao_power = 1.7
+	# Occlusion is sampled at paw height. A room-sized kernel on the half-size
+	# buffer stamped a grid into the concertina folds and the sleeve lining.
+	env.ssao_radius = 0.55
+	env.ssao_intensity = 2.5
+	env.ssao_power = 1.6
+	env.ssao_sharpness = 0.45
 	env.glow_intensity = 0.55
 	env.glow_hdr_threshold = 1.1
 	env.volumetric_fog_density = 0.0016            # a breath of haze, so that the far wall stands far away. The shafts have their own dust

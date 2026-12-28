@@ -9,6 +9,9 @@ const float CAVE_FLOOR = 0.5;
 // x from, x to, z, width
 const vec4 CAVE_CRACK[4] = { vec4(32.0, 47.5, -3.2, 0.62), vec4(27.6, 44.4, -22.4, 0.62), vec4(33.6, 50.4, 6.4, 0.62), vec4(28.7, 32.4, -12.8, 0.56) };
 const vec3 CAVE_GOLD = vec3(1.0, 0.74, 0.46);
+#ifndef CAVE_CAT_KNOWN
+global uniform vec4 cat_pos;                             // the feet of the cat
+#endif
 global uniform vec4 under_cracks;                        // how bright each crack is: 0 = somebody stands on it, 1 = as always
 const float CAVE_GAIN = 2.5;
 
@@ -39,8 +42,9 @@ vec3 cave_light(vec3 p, vec3 n) {
 	vec3 all = mix(vec3(0.034, 0.040, 0.052), vec3(0.128, 0.122, 0.116), 0.5 + 0.5 * to_mid);
 	all += vec3(0.020, 0.026, 0.036) * max(n.y, 0.0) + vec3(0.040, 0.027, 0.016) * max(-n.y, 0.0);
 	// it gets darker where the hall ends, and in its corners
-	float deep = smoothstep(16.0, 25.0, p.x) * smoothstep(60.0, 44.0, p.x) * smoothstep(32.0, 17.0, abs(p.z));
-	all *= mix(0.60, 1.0, deep);
+	// Keep the name distinct from the velvet and steam uniforms in the compiled shader.
+	float cave_interior = smoothstep(16.0, 25.0, p.x) * smoothstep(60.0, 44.0, p.x) * smoothstep(32.0, 17.0, abs(p.z));
+	all *= mix(0.60, 1.0, cave_interior);
 	for (int i = 0; i < CAVE_CRACKS; i++) {
 		vec4 c = CAVE_CRACK[i];
 		float share = under_cracks[i] * (c.y - c.x) * 0.075;
@@ -53,6 +57,10 @@ vec3 cave_light(vec3 p, vec3 n) {
 		f = max(dot(q, n) / sqrt(r2 + 0.01), 0.0);
 		all += vec3(0.74, 0.86, 1.0) * share * f * 5.2 / (r2 + 12.0);
 	}
+	// the cat stands on everything here, and no lamp throws its shade: it takes light from all sides away from what is close below it
+	vec3 cat = cat_pos.xyz + vec3(0.0, 0.11, 0.0) - p;
+	float d2 = dot(cat, cat);
+	if (d2 < 0.8) all *= 1.0 - 0.88 * min(0.017 / max(d2, 0.0001), 1.0) * clamp(dot(cat, n) / sqrt(d2 + 0.0001) * 1.25, 0.0, 1.0);
 	return all * CAVE_GAIN;
 }
 

@@ -79,7 +79,7 @@ void fragment() {
 		float smear = 1.0 - smoothstep(-0.015, 0.02, edge - 0.17 * (1.0 - raked) * smoothstep(0.30, 0.75, skin.b * 0.7 + fine.r * 0.35));
 		a = mix(a, lime_mortar, smear * 0.9);
 		open *= mix(0.55, 1.0, smoothstep(0.0, 0.11, rim.y + (at.y > 0.5 ? 0.09 : 0.0))) * mix(0.75, 1.0, smoothstep(0.0, 0.08, rim.x));          // its underside
-		rough = mix(0.93, 0.60, burnt * step(0.8, r.w));
+		rough = mix(0.95, 0.80, burnt * step(0.8, r.w));
 	}
 	// lime: two coats, the lower one yellow. It has kept to the middle of the wall
 	float firm = (wide.g - 0.5) * 1.15 + 0.10 * smoothstep(3.0, 8.0, p.y) * smoothstep(23.0, 15.0, p.y) - 0.12 - 0.15 * (0.5 - skin.b);
@@ -97,7 +97,7 @@ void fragment() {
 	float wet = smoothstep(tide + 0.5, tide - 0.9, p.y);
 	a = mix(a, a * vec3(0.40, 0.42, 0.43), wet);
 	a = mix(a, vec3(0.040, 0.050, 0.022), wet * smoothstep(2.6, 0.4, p.y) * smoothstep(0.40, 0.75, mild.g) * 0.75);
-	rough = mix(rough, 0.58, wet * 0.8);
+	rough = mix(rough, 0.76, wet * 0.8);
 	a = mix(a, vec3(0.42, 0.41, 0.39), exp(-pow((p.y - tide - 0.35) / 0.42, 2.0)) * smoothstep(0.38, 0.72, skin.b * 0.6 + fine.r * 0.5) * 0.65);
 	// soot
 	for (int i = 0; i < 2; i++) {
@@ -116,10 +116,10 @@ void fragment() {
 	ALBEDO = a;
 	NORMAL = normalize(mat3(VIEW_MATRIX) * wn);
 	ROUGHNESS = rough;
-	SPECULAR = mix(0.22, 0.45, wet);
+	SPECULAR = mix(0.16, 0.34, wet);
 	// it is lit from the hall alone, mostly from above: that shows every pit and every ledge
 	float rake = dot(wn - face, normalize(face * 0.35 + vec3(0.0, 1.0, 0.0)));
 	vec3 l = cave_light(place, wn) * clamp(1.0 + 0.85 * rake, 0.18, 1.9) * open * COLOR.r;
 	IRRADIANCE = vec4(l, 1.0);
-	RADIANCE = vec4(mix(l, cave_mirror(place, reflect(normalize(mat3(INV_VIEW_MATRIX) * VERTEX), wn), rough) * open * COLOR.r, wet), 1.0);
+	RADIANCE = vec4(l, 1.0);
 }

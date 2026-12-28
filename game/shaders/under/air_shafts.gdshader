@@ -3,7 +3,7 @@ shader_type fog;
 // It drifts, so a shaft is never an even sheet, and near the floor it thins out, where feet and paws have stirred it for years.
 #include "res://shaders/under/cave.gdshaderinc"
 global uniform float game_time;
-uniform float thick = 0.030;
+uniform float thick = 0.024;
 
 float grain(vec3 c) { return fract(sin(dot(c, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
 
@@ -19,7 +19,7 @@ float cloud(vec3 p) {
 
 void fog() {
 	vec3 p = WORLD_POSITION;
-	float sun = cave_sun(p, 0.09);
+	float sun = cave_sun(p, 0.17);
 	float dust = 0.0;
 	if (sun > 0.002) {
 		float down = CAVE_SKY - p.y, t = game_time;

@@ -75,7 +75,7 @@ static func aged(old: Shader) -> Shader:
 		if v >= 0: code = code.insert(_end_of(code, v), VERTEX)
 		else: code = code.insert(from, "void vertex() {%s}\n" % VERTEX)
 		var first := code.find("void vertex()")
-		code = _in_the_sun(code.insert(first if v < 0 or first < from else from, HEAD), old.resource_path.get_base_dir())
+		code = _in_the_sun(code.insert(first if v < 0 or first < from else from, ("#define CAVE_CAT_KNOWN\n" if code.contains("vec4 cat_pos") else "") + HEAD), old.resource_path.get_base_dir())
 		made = Shader.new()
 		made.code = code
 	else: push_warning("The Under: %s stays young, its fragment() was not found" % old.resource_path)
