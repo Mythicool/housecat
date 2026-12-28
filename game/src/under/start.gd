@@ -4,6 +4,7 @@ extends "res://src/main.gd"
 ## --mods=core,gen,house,props,cat loads half a game without the place, --mods=core,gen,house,props,cat,under loads it too.
 
 const Boot := preload("res://src/under/boot.gd")
+const Reader := preload("res://src/under/reader.gd")
 const OWN := "Housecat The Under"          ## this name gives the program a folder of its own for lives and settings
 const DOOR := 47261                        ## only on this computer: the first copy listens here and says its name to whoever knocks
 
@@ -30,6 +31,8 @@ func _ready() -> void:
 			Cfg._ready()
 			Cfg.changed.emit("audio/master")
 	_calm_the_card()
+	Reader.begin()
+	tree_exiting.connect(Reader.end)
 	World.booted.connect(_with_the_under, CONNECT_ONE_SHOT)
 	await super()
 

@@ -25,6 +25,8 @@ const SOFT_AIR := 0.35                         ## light bones of the cat down he
 
 const Away := preload("res://src/under/away.gd")
 const Things := preload("res://src/under/things.gd")
+const Reader := preload("res://src/under/reader.gd")
+const Giant := preload("res://src/under/giant.gd")
 
 static var now: Node3D
 
@@ -41,6 +43,8 @@ var things := Things.new()                     ## the loose things of the place,
 var visits := 0
 var build_ms := {}                             ## part -> milliseconds of work, for the tests
 var bites := {}                                ## part -> its longest bite between two breaths, in milliseconds
+var bitten := {}                               ## part -> where that was, only in a test
+var doing := ""                                ## what works on another core now and who asked for it, only in a test
 var waits_ms := {}                             ## time waiting for background work, excluded from build_ms
 var _frame_start := 0
 
@@ -56,7 +60,7 @@ var _in_a_hurry := false
 var _since := 0
 var _worked := 0
 var _trip := 0
-var _job := -1
+var _jobs: Array[int] = []                     ## what works for us on other cores now. Each has to be waited for, see _exit_tree
 var _now_builds: StringName = &""
 
 
@@ -85,14 +89,16 @@ func _ready() -> void:
 	know_parts()
 
 
+## The game ends, or a test takes the place away. No job may be left behind: the pool would keep it, and with it the last hold on its script, until after the script language is gone. Then the program crashes at its very end.
 func _exit_tree() -> void:
-	# Whoever closes the game while the hall is being built: the builder on the other core waits for the renderer, and that one waits for this core. Only waiting here would never end.
-	if _job >= 0:
-		while not WorkerThreadPool.is_task_completed(_job):
+	for job in _jobs:
+		# A builder on another core waits for the renderer, and that one waits for this core. Only waiting here would never end.
+		while not WorkerThreadPool.is_task_completed(job):
 			RenderingServer.force_sync()
 			OS.delay_msec(1)
-		WorkerThreadPool.wait_for_task_completion(_job)
-	_job = -1
+		WorkerThreadPool.wait_for_task_completion(job)
+	_jobs.clear()
+	Reader.end()
 	if now == self: now = null
 
 
@@ -177,7 +183,12 @@ func build(hurry := false) -> void:
 	if not _known: await know_parts()
 	elif not _listed: await _all_known
 	_frame_start = Time.get_ticks_usec()
-	air = _extra("air", place)
+	Giant.building = true
+	_now_builds = &"shaders"
+	_since = Time.get_ticks_usec()
+	await Reader.done(self)
+	air = _extra("feet", place)
+	if air: air.name = "Air"
 	await _build_one(&"air", air)
 	shell = _extra("shell", place)
 	if shell == null: shell = _plain_floor()
@@ -188,7 +199,9 @@ func build(hurry := false) -> void:
 	_building = false
 	_in_a_hurry = false
 	_now_builds = &""
+	Giant.building = false
 	_all_built.emit()
+	if air and air.has_method(&"learn_feet"): air.call(&"learn_feet")          # nobody has to wait for that
 signal _all_built()
 
 
@@ -209,8 +222,14 @@ func _account() -> void:
 	var now_usec := Time.get_ticks_usec()
 	var spent := now_usec - _since
 	_worked += spent
-	bites[_now_builds] = maxf(bites.get(_now_builds, 0.0), spent / 1000.0)
+	if spent / 1000.0 > bites.get(_now_builds, 0.0):
+		bites[_now_builds] = spent / 1000.0
+		if World.is_test: bitten[_now_builds] = _where()
 	_since = now_usec
+
+
+## Who has called, for a test: "case.gd:51 < cliffs.gd:24".
+func _where() -> String: return " < ".join(get_stack().slice(3, 6).map(func(at: Dictionary) -> String: return "%s:%d" % [String(at.source).get_file(), at.line]))
 
 
 ## In every long building loop: goes on at once, or waits for the next picture when this one has had its share.
@@ -225,15 +244,20 @@ func breath() -> void:
 
 ## One large piece of work beside the game, on another core: await under.aside(func() -> void: mesh = kit.mesh()). For everything that takes more than 5 ms in one go and cannot be cut.
 ## In there only arithmetic and meshes: no node of the tree, no Props, no names of materials (Mats.of keeps lists that the game writes too: ask for the materials before).
+## Several may run at once. Never call WorkerThreadPool yourself: whoever only waits with await is not there any more when the game ends, and then nobody collects the job.
 func aside(work: Callable) -> void:
 	_account()
 	if not inside: things.put_away()          # the wait lasts many ticks, and the floors of this place are switched off meanwhile: a jar would fall through its shelf
 	var start := Time.get_ticks_usec()
 	var frame := Engine.get_process_frames()
-	_job = WorkerThreadPool.add_task(work, false, "The Under builds")
-	while not WorkerThreadPool.is_task_completed(_job): await get_tree().process_frame
-	WorkerThreadPool.wait_for_task_completion(_job)
-	_job = -1
+	if World.is_test: doing = _where()
+	var job := WorkerThreadPool.add_task(work, false, "The Under builds")
+	_jobs.append(job)
+	while _jobs.has(job) and not WorkerThreadPool.is_task_completed(job): await get_tree().process_frame
+	if not _jobs.has(job): return          # the game has ended meanwhile
+	WorkerThreadPool.wait_for_task_completion(job)
+	_jobs.erase(job)
+	doing = ""
 	_since = Time.get_ticks_usec()
 	if _now_builds != &"":
 		waits_ms[_now_builds] = waits_ms.get(_now_builds, 0.0) + (_since - start) / 1000.0
@@ -361,6 +385,7 @@ func _fall_asleep() -> void:
 	Bus.spells_end.emit(&"under")          # release Static Fur on this side of the door
 	if Tricks.me: Tricks.me.run.finish()          # it belongs to this place as long as inside is true
 	for i in range(_order.size() - 1, -1, -1): if _parts[_order[i]].has_method(&"sleep"): _parts[_order[i]].call(&"sleep")
+	things.sweep()
 	things.send_home()
 	inside = false
 	_put_cat(Away.DOOR, 0.0)

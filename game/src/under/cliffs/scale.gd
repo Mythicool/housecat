@@ -74,6 +74,20 @@ func build(under: Node3D) -> void:
 	_needle = await Look.needle(self, under)
 	for i in 2: _chains.append(await Look.chain(self, under))
 	_move()
+	Bus.spilled.connect(_keep)
+
+
+## What runs out of a jar in a pan belongs to the pan and goes up and down with it. The spill itself only knows the height that the pan had in this moment.
+func _keep(_kind: StringName, at: Vector3, _liters: float, _by_cat: bool) -> void:
+	for p in _pans:
+		if not _is_over(p, at): continue
+		for n: Node in get_tree().get_nodes_in_group(&"mess"):
+			if n.get_parent() == World.props and n is Node3D and _is_over(p, (n as Node3D).global_position): n.reparent(p)
+
+
+static func _is_over(pan: Node3D, at: Vector3) -> bool:
+	var off := at - pan.global_position
+	return Vector2(off.x, off.z).length() < WIDE and off.y > -0.1 and off.y < ROOM
 
 
 ## Nothing of the last visit is left.

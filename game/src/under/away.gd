@@ -111,6 +111,7 @@ func _people() -> void:
 			senses.set("_best", best)
 			(senses.get("findings") as Array).assign(found))
 		_set_value(senses, &"seen", false)
+		_set_value(senses, &"unseen_for", 60.0)          # the mind stands still, so it would remember the last look at the cat below the sofa, and applaud a run down here
 	for what: StringName in [&"patience", &"love"]: _set_value(mind, what, mind.get(what))
 
 
@@ -162,7 +163,12 @@ func _modules() -> void:
 		if n is ShockRing or n is ZapFlash: continue
 		_stop(n)
 		if n is Node3D: _set_value(n, &"visible", false)
-	if PetCams.me: _set_value(PetCams.me, &"_alert", 0.0)
+	# Robin knows nothing of the hall. What falls and breaks there leaves no trace in the house, and no film of the pet cameras gets its words from a run down here.
+	if HouseMemory.me: _suspend(HouseMemory.me, [Bus.prop_fell])
+	if HouseStaff.now: _suspend(HouseStaff.now, [Bus.prop_broke])
+	if PetCams.me:
+		_suspend(PetCams.me, [Bus.run_banked, Bus.trick])
+		_set_value(PetCams.me, &"_alert", 0.0)
 
 
 ## Keys must not reach them either: a tin can that opens would call the cat home.
@@ -205,6 +211,7 @@ class HallScents extends Scents:
 func _screen() -> void:
 	var hud: Object = World.ui.get("hud") if World.ui else null
 	if hud == null: return
+	_wishes(hud)
 	_suspend(hud, [Bus.wish_done])
 	_set_value(hud, &"_note_time", -INF)
 	var note: Variant = hud.get("_note")
@@ -234,6 +241,18 @@ func _screen() -> void:
 		nose._again = 0.0
 		hud.scents = nose
 		senses.queue_free())
+
+
+## A wish can come true down here, but nobody writes on the note meanwhile. So it is told at home, and the note goes on with an open one. This is the last thing that back() does with the screen.
+func _wishes(hud: Object) -> void:
+	var news: Array[Array] = []
+	var remember := func(id: StringName, words: String) -> void:
+		news.append(["A big plan is done" if WishList.BIG.any(func(r: Array) -> bool: return r[0] == String(id)) else "A wish came true", words])
+	Bus.wish_done.connect(remember)
+	_undo.append(func() -> void:
+		Bus.wish_done.disconnect(remember)
+		for n in news: hud._news.append(n)
+		if not news.is_empty(): hud._note_time = 100.0)
 
 
 # --- the records of the runs ---

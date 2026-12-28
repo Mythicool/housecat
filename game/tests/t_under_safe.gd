@@ -1,14 +1,15 @@
 extends "res://tests/under_bench.gd"
 ## What must never cost the player a life or a page of it (docs/under/REVIEW.md: life1 to life5, home1).
 ## --auto=t_under_safe --mods=core,gen,house,props,cat,human,sim,ui,goat --ui --mind --only=door,pictures,mouth,diary
-## --only=closing stands alone: it leaves the game while the hall is being built, and the run has to end by itself.
+## Two parts stand alone, because they close the game, and the run has to end by itself with exit 0:
+## --only=closing while the hall is being built, --only=leaving right after a visit, while a job on another core still goes on (exit1)
 
 const Start := preload("res://src/under/start.gd")
 
 
 func go() -> void:
-	if World.arg("only") == "closing":
-		await _closing()
+	if World.arg("only") in ["closing", "leaving"]:
+		await call("_" + World.arg("only"))
 		return
 	if wants(&"door"): _door()
 	if wants(&"pictures"): _pictures()
@@ -99,15 +100,33 @@ func _diary() -> void:
 func _closing() -> void:
 	await load_place()
 	under.build()
-	var same := -1
+	var same := []
 	var n := 0
 	for i in 6000:
 		await get_tree().process_frame
 		var due: bool = under.shell != null and under.shell.get_node_or_null(^"Ground") != null and under.shell.get_node_or_null(^"LostInTheDust") == null
-		n = n + 1 if due and under._job >= 0 and under._job == same else 0
-		same = under._job
+		n = n + 1 if due and not under._jobs.is_empty() and under._jobs == same else 0
+		same = under._jobs.duplicate()
 		if n >= 14 or under.is_built: break
 	expect(n >= 14, "the builder on the other core is in the middle of its work")
 	print("RESULT ok, the game closes now. A run that does not end by itself has failed.")
+	get_tree().quit()
+	await wait(3)
+
+
+## The first visit of a game that is over before the map of the floor is drawn. The job for it was left behind once, and the program crashed at its very end.
+func _leaving() -> void:
+	await load_place()
+	under.build(true)
+	var floor_: ShaderMaterial
+	for i in 6000:
+		await get_tree().process_frame
+		if under.is_built and not under._jobs.is_empty(): break
+	floor_ = (under.shell.find_child("Ground", true, false) as MeshInstance3D).mesh.surface_get_material(0)
+	expect(under.is_built and not under._jobs.is_empty() and floor_.get_shader_parameter("feet") == null, "the hall is built, and the map of the floor is being drawn")
+	await under.enter(&"test")
+	await under.leave(&"test")
+	print("  jobs that still go on: ", under._jobs.size())
+	print("RESULT ok, the game closes now. A run that does not end by itself with exit 0 has failed.")
 	get_tree().quit()
 	await wait(3)

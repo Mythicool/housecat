@@ -3,16 +3,15 @@
 Three reviewers read the finished version of 26 December (`build/final26/ship/game`, commit 37480dc): line numbers are from there. A fourth tried to disprove each finding, its verdict stands below it.
 Repairs may only touch files of The Under. Whoever repairs one writes `DONE <commit or date>` behind its title.
 
-## exit1 · After a visit to the hall with all parts the program can crash while it shuts down.
+## exit1 · After a visit to the hall with all parts the program can crash while it shuts down. · DONE 28 December
 
-`cause open` · found 27 December · replayed five times, also with the core file of commit 37480dc
+`src/under/shell_contact.gd:25` · found 27 December · cause proven, repaired
 
-- **Steps**: `TAG=x bash tools/gd.sh 300 --audio-driver Dummy --resolution 960x540 -- --auto=t_under_safe --mods=core,gen,house,props,cat,human,sim,ui,goat --ui --mind --only=mouth --plain=1` (2 minutes). It goes down, comes home and ends 10 pictures later.
-- **Happens**: the test is green, then `Segmentation fault`, exit 139 here and -1073741819 on the HP. Runs that end cleanly: `--only=diary` (all parts, ends 2 s after the return), `t_under_lost --only=home` (six parts), the tour of the finished program.
-- **Should**: exit 0. A life is written before this point, so no progress was seen to be lost.
-- **Next**: `CRASH=1` before the same line names the place (`tools/crash.py`). Then leave out parts one after the other.
-- **28 December**: `CRASH=1` was run. The main thread crashes while it takes the program apart. It enters the lock of an object that is not there (`RtlEnterCriticalSection`, write at address 1b0). The way there in the engine, from outside to inside: 391ecfa, 3e55597, 3e553fa, 3b2c1d4, 4e10bd0, 5483a3, 536b8d. `t_under_regression --ui --mind` ends the same way in one of two runs.
-- **A guess, not tested**: something with a script is freed after the script language itself is gone. Candidates are a function that still waits for `RenderingServer.frame_post_draw` (`World.drawn()`, used by `pet_cams.gd`, `cat_copy.gd` and `photograph.gd`) and a task of `WorkerThreadPool` that nobody has waited for.
+- **Steps**: `TAG=x bash tools/gd.sh 300 --audio-driver Dummy --resolution 960x540 -- --auto=t_under_safe --mods=core,gen,house,props,cat,human,sim,ui,goat --ui --mind --only=mouth --plain=1` (2 minutes, with `BLIND=1` too). It goes down, comes home and ends 10 pictures later.
+- **Happened**: the test was green, then `Segmentation fault`, exit 139 here and -1073741819 on the HP.
+- **Cause**: at the first visit `Contact.lay()` starts a job on another core that draws the shade at the feet of all things. It takes about a second. `lay()` only waited with `await`, so nobody collected the job when the game ended in this second. The pool of the engine keeps such a job, and the job keeps its script, until after the script language itself is gone. Freeing the script then enters a lock that does not exist any more. The names of the addresses that `CRASH=1` printed, from outside to inside: `Main::cleanup`, `~WorkerThreadPool`, `WorkerThreadPool::finish` ("Task waiting was never re-claimed"), the destructor of `GDScript`, `GDScript::cancel_pending_functions`, the lock of `GDScriptLanguage`. A run that waited 362 ms longer, until the shade was drawn, ended with exit 0.
+- **Repair**: every job of The Under goes through `Under.aside()`. It keeps a list, several jobs may run at once, and `_exit_tree` collects all of them. `feet.gd` draws the shade that way, and right after the build instead of at the first visit. The heap of lost things had its own list and could have waited for ever at the end, because its job asks the card for points: it uses `aside()` too.
+- **Proof**: the line above without the repair: exit 139. With it: five clean ends in a row, exit 0. `t_under_regression --ui --mind`: exit 0. New check `t_under_safe --only=leaving`: it leaves right after the build, while the job still runs, and has to end with exit 0.
 
 ## life1 · Closing the program soon after the title appears can freeze it for good, because the main thread and the builder of the hall wait for each other. · DONE 27 December
 
@@ -84,7 +83,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: As proposed, tested. After start.gd:16: Cfg.changed.emit("audio/master"). One signal sets all volumes.
 - **Proof**: REPLAY on the HP with a window. The settings get new values without a signal, as Cfg._ready() does it: they show master 0.2 and music 0.0, but the buses stay at -1.5 and -5.0 dB. After Cfg.changed.emit("audio/master") they are at -22.4 and -80 dB. PATH: Sfx is an autoload and sets the volumes before the import (sfx.gd:75), then only after Cfg.changed with "audio/" (sfx.gd:76-77). Cfg._ready() sends nothing (cfg.gd:19-25). It lasts for the first session, or until a volume is moved.
 
-## home2 · A wish that comes true in the hall is never told, and at home the note still asks for it.
+## home2 · A wish that comes true in the hall is never told, and at home the note still asks for it. · DONE 28 December
 
 `src/under/away.gd:208` · clearly visible or audible · confirmed, replayed
 
@@ -93,8 +92,9 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Should**: At home the player sees and hears that the wish came true, and the note shows an open wish.
 - **Repair**: As proposed, tested. In _screen() before away.gd:208: connect a collector to Bus.wish_done and append an undo that disconnects it, calls hud._news.append(["A wish came true", words]) for each wish, and sets hud._note_time = 100.0 when there was one. It must be appended before _suspend, so that it runs last. Result: the news come one after the other right after the return, and the note shows an open wish at once.
 - **Proof**: REPLAY on the HP, second trip of a life. The note shows 'Be a problem worth 60 points', and a run of tricks in the hall fulfils it (done = true). After the bellows the note still asks for it, no news waits, and it changes without a word after 37.6 s. Sim counts the wish (stats.wishes 1). CORRECTION: after the first flight of a life the old note goes after about 7 s, because that launch also moves the plan 'Be thrown by four different things' (hud.gd:101, 416). The message is missing in both cases. PATH: wishes.gd:108-112, sim.gd:242-255, away.gd:208-209, hud.gd:381-410 and 416.
+- **Done**: `_wishes()` in `away.gd` keeps the words and hands them to the notes at home. Checked by `t_under_return --only=wish`, which is red without the repair.
 
-## home3 · The house remembers a mug or a vase that fell in the hall: next morning a strange mended mug stands on the coffee table, or a vase wears a scarf for nothing.
+## home3 · The house remembers a mug or a vase that fell in the hall: next morning a strange mended mug stands on the coffee table, or a vase wears a scarf for nothing. · DONE 28 December
 
 `src/under/away.gd:163` · clearly visible or audible · confirmed, replayed
 
@@ -103,6 +103,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Should**: Robin knows nothing of the hall (away.gd:97). What falls there leaves no trace in the house.
 - **Repair**: As proposed, tested. After away.gd:165: if HouseMemory.me: _suspend(HouseMemory.me, [Bus.prop_fell]); if HouseStaff.now: _suspend(HouseStaff.now, [Bus.prop_broke]); if PetCams.me: _suspend(PetCams.me, [Bus.run_banked]). After a mug broke in the hall the memory stays {}. The undo of _suspend connects everything again.
 - **Proof**: REPLAY on the HP. The red mug of the cliffs falls and breaks in the hall: HouseMemory.me.today = {mug: {color b33826, title mug}}, and it is still there at home. Next morning at 6:33 a new mug in this colour with Putty stands on the coffee table at (-1.24, 0.42, 1.2). PATH: house_memory.gd:63-72 does not ask for the place, away.gd:158-165 only stops the processing and leaves the connections. The same gap exists by the code for the staff (house_staff.gd:190-193) and the words of a film (pet_cams.gd:458-463). I did not replay these two.
+- **Done**: all three modules rest, as proposed. Checked by `t_under_return --only=mug`, red without the repair.
 
 ## stalls3 · While the hall is built beside the game, the living room stops many times for 50 to 120 ms, and for up to 760 ms when the shaders are new.
 
@@ -116,7 +117,7 @@ bunnies/slipper.gd:16 makes an exact body: giant.gd:188 reads the mesh back from
 - **Repair**: Right, but not complete. I ran the main part: Close.need_cracks() and every .gdshader through aside() with get_rid() before under.gd:170, and the same for Close.aged(shader) in Giant.prepare. Longest pieces on the HP before and after: above 409 to 24, vinyl 102 to 4, sneeze 79 to 0.4, lost 75 to 15, storm 72 to 5, air 21 to 1 ms (stalls4 and stalls7 were repaired in the same copy). Still long: shell 43, spire 63, cliffs 54, dunes 51, bunnies 60 ms. That is about one whole picture of the slow card there, which fits meshes that are read back (giant.gd:188). I did not test the extra breaths. Print get_stack() in _account() to find the next ones. The lead has to measure on this PC with t_under_ways --only=smooth, QUIET=1.
 - **Proof**: Measured by the builder on this PC (shots/gd_du_smooth.log). While the hall is built beside the living room the longest picture takes 115 ms, and 1 of 100 is over 79 ms. After the build the longest is 19 ms. Longest pieces there: sneeze 107, shell 87, bunnies 67, spire 39, air 35 ms. The rule in docs/under/CONTRACTS.md is 5 ms. My run on the HP with a window shows long pieces too: above 409, vinyl 102, sneeze 79, lost 75, storm 72, shell 70, bunnies 59 ms. PATH: breath() (under.gd:207-213) cannot cut a piece, and a shader is translated on the core that first asks for it (engine shader.cpp:56-62). stalls4 and stalls7 are other causes of the same symptom.
 
-## life6 · The robot vacuum swallows the gold ring and the last puzzle piece when they lie on the floor at home.
+## life6 · The robot vacuum swallows the gold ring and the last puzzle piece when they lie on the floor at home. · DONE 28 December
 
 `src/under/lost/relics.gd:69` · clearly visible or audible · confirmed, replayed
 
@@ -125,6 +126,7 @@ bunnies/slipper.gd:16 makes an exact body: giant.gd:188 reads the mesh back from
 - **Should**: A keepsake cannot disappear.
 - **Repair**: As proposed, tested. In Relics.make after line 70: if p.kind in [&"coin", &"button"]: p.kind = &"keepsake". The robot drove over a puzzle piece with this kind and only pushed it aside. Robin still accepts the ring, its state becomes 'found'.
 - **Proof**: REPLAY on the HP. The gold ring is carried home and dropped on the floor at (-3.31, 0, 1.59), then the robot starts its round. After 76 s the ring does not exist any more, the state still says 'home', and on the next visit it is not in the hall either. In addition lost.gd:128 then reports a script error in the hall (a freed thing in a typed variable), so the glints of the things after it are not updated. PATH: relics.gd:69 (kinds coin and button), robot_vac.gd:27 and 1138-1144, lost.gd:101. The next start of the program brings it back (lost.gd _restore).
+- **Done**: as proposed. Checked by `t_under_return --only=vacuum`: the robot eats a coin beside the ring and leaves the ring.
 
 ## stalls2 · Every material is prepared for a picture without edge smoothing, but the game draws with 2x smoothing, so it is finished only at its first sight and the picture waits. · DONE 27 December, speed not measured yet
 
@@ -159,7 +161,7 @@ The old heap has the same fault: tick (241) calls _stack_one once per tick, and 
 - **Repair**: As proposed, tested. At the end of wake() in src/under/parts/sneeze.gd: var b := Face._body(); if b: face.lint.show(b, 0.31); face.lint.show(b, 0.0). At 0.31 everything is built and nothing is visible. The later call with 0.5 shows it in 0.02 ms.
 - **Proof**: REPLAY on the HP without a window: the first lint.show(body, 0.31) takes 22.3 ms of script, every later one 0.02 ms. By the rule of the project (2 ms there = 5 ms here) that is about 55 ms here, plus 45 reads from the card (lint.gd:61). PATH: face.gd:66 calls it in each picture. lint.gd:23-27 calls _make when the coat passes 0.30 for the first time: 15 meshes, 36 balls with 5 layers, 24,300 points. Once per program start, in the middle of play.
 
-## home4 · Robin gasps and applauds right after the return, for a run that the cat made in the hall.
+## home4 · Robin gasps and applauds right after the return, for a run that the cat made in the hall. · DONE 28 December
 
 `src/under/away.gd:113` · clearly visible or audible · confirmed, replayed
 
@@ -168,8 +170,9 @@ The old heap has the same fault: tick (241) calls _stack_one once per tick, and 
 - **Should**: Robin has seen nothing of the hall and does not react to it.
 - **Repair**: As proposed, tested. After away.gd:113: _set_value(senses, &"unseen_for", 60.0). Result: nothing in mind._wants, no scene 'stunt', and the old value is back at home.
 - **Proof**: REPLAY on the HP. Robin stands at (-0.5, 0, 0.2) and looks at the cat, which crawls below the sofa into the crack. In the last tick at home: seen false, unseen_for 1.08. After a run of 900 points in the hall mind._wants holds 'stunt' until 36.7, while the time of the mind stands still at 33.7. In the first tick after the bellows the scene 'stunt' begins. Robin says two lines, one of them laughing, and love rises from 0.537 to 0.579. When Robin had not seen the cat for 3.03 s, nothing happened. PATH: away.gd:113, mind_senses.gd:48, mind_slapstick.gd:183-187, mind.gd:161-178.
+- **Done**: as proposed. Checked by `t_under_return --only=applause`, red without the repair.
 
-## home5 · What runs out of broken jars is never cleared away: buttons hang in the air above the pan, and buttons, shells, soil and honey of earlier visits still lie in the hall.
+## home5 · What runs out of broken jars is never cleared away: buttons hang in the air above the pan, and buttons, shells, soil and honey of earlier visits still lie in the hall. · DONE 28 December
 
 `src/under/cliffs/pieces.gd:142` · clearly visible or audible · confirmed, replayed
 
@@ -178,6 +181,7 @@ The old heap has the same fault: tick (241) calls _stack_one once per tick, and 
 - **Should**: The hall starts clean on each visit, as the comment above tidy() says. What lies in a pan moves with it.
 - **Repair**: As proposed, both parts tested. (1) At the end of tidy(): for group in [&"mess", &"shard"]: for n in get_tree().get_nodes_in_group(group): if n is Node3D and BOX.has_point(n.global_position): n.queue_free(). BOX is the one of under.gd:16, cliffs/pieces.gd needs its own copy. After it no heap is left and the jars stand there again. (2) On Bus.spilled, when the place lies within a pan: reparent the newest child of World.props that is in the group mess to that pan (scale.gd _pans[i]). Its distance to the pan then stays the same (0.234 m at the blow and at rest).
 - **Proof**: REPLAY on the HP with the jar of buttons above the south pan. The heap is laid at the height that the pan has at that moment: 1.311 m in one run, 1.741 m in another. Afterwards the pan rests at 1.585 m. So the buttons hang 27 cm below its floor in the first run and 16 cm above it in the second. On the second visit the jar is whole again and the old heap still lies at the same place. PATH: spills.gd:18-27, grains.gd:88-96 (fixed places in the world), the life of buttons, shells and soil is 0 (grains.gd:12, 17, 18), and pieces.gd:142-147 and 178-185 never touch the group mess.
+- **Done**: `things.gd` has `sweep()`, called when the cat goes home. `scale.gd` hangs what is spilled over a pan on that pan. Checked by `t_under_return --only=mess`: the pan moves 1.04 m and the buttons stay with it, before they were up to 0.75 m beside. After the visit nothing is left.
 
 ## stalls4 · The 110 small lost things on the floor are read back from the graphics card one after the other, and the picture waits at each of them.
 
@@ -203,7 +207,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Repair**: As proposed, tested. In start.gd before line 18: ProjectSettings.set_setting("rendering/rendering_device/pipeline_cache/save_chunk_size_mb", 4096.0). In a whole visit of the hall the file was not written once, and at the end the program stored it (150.9 to 155.2 MB). After a crash the newest programs are made again. The lead measures on this PC: t_under_tour --only=cost before and after, with the stored programs of the TEST profile renamed.
 - **Proof**: REPLAY on the HP with a window: only the house in the picture, new materials behind the lens. Store kept back (4096 MB): about 2000 pictures of 26 ms, not one longer picture. Store written after each new program: exactly one long picture for each of four materials, 158, 215, 178 and 183 ms, always the very picture in which the file was written (store 165 MB). The checksum alone of 106 MB takes 43 ms there. PATH: rendering_device.cpp:8617-8666 holds the lock while pipeline_cache_serialize copies and hashes everything (vulkan driver 5348-5365). The main thread needs the same lock in each picture. That the stops of finalcost.log on this PC (vinyl 155, dunes 80, east 140 ms) are these stays an inference. The stops end when the collection stops growing.
 
-## home6 · The pause menu lies behind the shut eyes: Esc or a change of the window during a trip leaves a black screen.
+## home6 · The pause menu lies behind the shut eyes: Esc or a change of the window during a trip leaves a black screen. · DONE 28 December
 
 `src/under/travel.gd:27` · small · confirmed, replayed
 
@@ -212,6 +216,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Should**: The pause menu can be seen at every moment.
 - **Repair**: The second variant, tested: after travel.gd:29: Bus.state_changed.connect(func(s: StringName) -> void: if is_instance_valid(_screen): _screen.visible = s != &"paused"). In stop(), before line 86: if eyes._tween: eyes._tween.kill(). Result: the menu can be seen, the trip goes on afterwards, and a trip broken off by the vet ends with lids 0. Do not use layer 9: the papers of the interface (layer 10) would then stand in the dark on every trip.
 - **Proof**: REPLAY on the HP on both ways: pause() while the lids are at 0.98 and 0.99. The menu is open on layer 10, and the lids stay visible on layer 40 as long as the pause lasts. go_on() continues the trip, so nothing is lost. The second part is real too: when the vet comes while the lids are closing (0.33), they are at 1.0 two seconds later although the cat has its keys. It then stays black until the next trip, because travel.gd:86 calls half(0.0) and the tween goes on (eyelids.gd:32-35).
+- **Done**: `travel.gd` hides the lids while the game rests, and `stop()` ends a closing that has begun. Checked by `t_under_return --only=pause`, red without the repair.
 
 ## life8 · If the old life cannot be read or copied at the first start, the import can be blocked for ever, without a word. · DONE 27 December by Codex, only Save.mend is not used
 

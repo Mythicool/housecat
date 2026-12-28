@@ -73,6 +73,7 @@ static func make(id: String, at: Transform3D, in_hall: bool) -> Prop:
 	p.set_meta(&"lost", id)
 	p.breaks_at = 0.0
 	p.is_toy = true
+	if p.kind in [&"coin", &"button"]: p.kind = &"keepsake"          # the robot vacuum eats coins and buttons, and what it has eaten is gone for good
 	if in_hall:
 		Props.leave_room(p)
 		p.visible = true

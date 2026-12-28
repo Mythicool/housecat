@@ -16,6 +16,7 @@ const HIGH := 21.8
 const NEAR := 8.5                              ## metres from the cushion: whoever is here has come for it
 const PATIENCE := 40.0                         ## seconds. After that the next one falls for nobody
 const SEEN := 16                               ## so many lie on top, older ones have sunk in
+const DARK := 300                              ## milliseconds. So much longer the eyes may stay shut for new forms
 const WORDS := ["WORLDS", "OKAYEST", "HUMAN"]
 const NOT_KEPT: Array[String] = ["hanging", "hook", "inner_floor", "stands"]          ## how it was fixed in the house
 
@@ -37,7 +38,9 @@ var _lost: Array = []
 var _tops: Array[Vector2] = []                 ## each of the sixteen places: how high it is, and how wide its top
 var _change := true
 var _round := 0                                ## work that began in an earlier visit stops when it sees another number
-var _jobs: Array[int] = []
+var _under: Node3D
+var _picture := 0                              ## in which this work goes on, and since when
+var _since := 0
 var _label: ArrayMesh
 
 
@@ -91,26 +94,24 @@ static func _times(item: Dictionary, o: Dictionary) -> float:
 
 # --- work beside the game ---
 
-func breath() -> void: await get_tree().process_frame
+## Waits for the next picture when two milliseconds of this one are used.
+func breath() -> void:
+	if Engine.get_process_frames() == _picture and Time.get_ticks_usec() - _since < 2000: return
+	await get_tree().process_frame
+	_picture = Engine.get_process_frames()
+	_since = Time.get_ticks_usec()
 
 
-func aside(work: Callable) -> void:
-	var job := WorkerThreadPool.add_task(work, false, "Lost things")
-	_jobs.append(job)
-	while _jobs.has(job) and not WorkerThreadPool.is_task_completed(job): await get_tree().process_frame
-	if not _jobs.has(job): return
-	_jobs.erase(job)
-	WorkerThreadPool.wait_for_task_completion(job)
+## The place collects it also when the game ends meanwhile. Only waiting here would never end when the work asks the card for the points of a piece.
+func aside(work: Callable) -> void: await _under.call(&"aside", work)
 
 
-func _exit_tree() -> void:
-	_round += 1
-	for job in _jobs: WorkerThreadPool.wait_for_task_completion(job)
-	_jobs.clear()
+func _exit_tree() -> void: _round += 1
 
 
 func build(under: Node3D, d: Dictionary) -> void:
 	name = "LostHeap"
+	_under = under
 	_pile = Node3D.new()
 	_fragments = Node3D.new()
 	add_child(_pile)
@@ -183,7 +184,21 @@ func wake(d: Dictionary) -> void:
 	_next = null
 	_after = 1.0
 	_waits = 0.0
+	_draw_in_the_dark()
 	_get_ready()
+
+
+## The eyes are shut now, and nobody sees the picture stand still. Later each new form would stop it for 10 to 50 ms, right when the thing falls.
+func _draw_in_the_dark() -> void:
+	var from := Time.get_ticks_msec()
+	for item: Dictionary in _more:
+		if Time.get_ticks_msec() - from > DARK: return
+		var o := _empty(item)
+		Giant.begin(StringName(item.kind), _times(item, o), o)
+	if stacked == _lost.size(): return
+	for item: Dictionary in _lost:
+		if Time.get_ticks_msec() - from > DARK: return
+		PropLooks.of(StringName(item.kind), _options(item))
 
 
 func sleep() -> void:
@@ -254,10 +269,13 @@ func _lay(item: Dictionary, n: int, sunk: bool, mine: int) -> void:
 	var x := Transform3D(Basis(Vector3.UP, 0.5 * sin(n * 7.5) + floorf(sin(n * 2.3) * 2.0) * PI * 0.5), at)
 	var b := look.box
 	x = x.translated_local(-Vector3(b.get_center().x, b.position.y, b.get_center().z) * times)
+	var skin := {"dust": 0.75 if sunk else 0.45}
+	await Giant.age(self, range(look.mesh.get_surface_count()).map(look.mesh.surface_get_material), skin)
+	if mine != _round: return
 	var m := Work.show(_pile, "Lost", look.mesh, false)          # no lamp with a shadow shines in here
 	m.transform = x.scaled_local(look.fit * times)
 	m.visibility_range_end = 13.0
-	for i in look.mesh.get_surface_count(): m.set_surface_override_material(i, Giant.old(look.mesh.surface_get_material(i), Color.WHITE, 1.0, {"dust": 0.75 if sunk else 0.45}))
+	for i in look.mesh.get_surface_count(): m.set_surface_override_material(i, Giant.old(look.mesh.surface_get_material(i), Color.WHITE, 1.0, skin))
 	if kind == &"mug": _write_on(m, 0.1, o)
 	if not sunk: Giant.block(_pile, size.max(Vector3.ONE * 0.018), x * Transform3D(Basis.IDENTITY, b.get_center() * times), StringName(PropKinds.of(kind)[1]), true).set_meta(&"dust", 0.55)
 

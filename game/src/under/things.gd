@@ -47,6 +47,18 @@ func send_home() -> void:
 		_join_house(p)
 
 
+## What broke and what ran out down here is swept up: shards, puddles, heaps of soil and buttons, the plant without a pot. So each visit finds a clean hall, and nothing piles up.
+func sweep() -> void:
+	var tree := World.props.get_tree()
+	for n: Node in tree.get_nodes_in_group(&"mess") + tree.get_nodes_in_group(&"shard"):
+		if (n is Grains or n is Puddle or n is RigidBody3D) and BOX.has_point((n as Node3D).global_position): n.queue_free()
+	for p: Prop in Props.all.duplicate():
+		if not is_instance_valid(p) or p.kind != &"plant" or p.carried or not BOX.has_point(p.global_position) or Props.INSIDE.has_point(p.home.origin): continue
+		Props.all.erase(p)
+		Props.leave_room(p)
+		p.queue_free()
+
+
 ## The thing in the mouth has come along to the other side.
 func follow(p: Prop) -> void:
 	if p == null or not is_instance_valid(p): return

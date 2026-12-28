@@ -27,6 +27,11 @@ func _init(owner: Node) -> void:
 	_screen.layer = 40
 	_screen.add_child(eyes)
 	owner.add_child(_screen)
+	Bus.state_changed.connect(_on_state)
+
+
+## The pause menu lies below the lids. Whoever stops the game in the dark has to see it.
+func _on_state(s: StringName) -> void: if is_instance_valid(_screen): _screen.visible = s != &"paused"
 
 
 func cat() -> Cat: return World.cat as Cat
@@ -83,6 +88,7 @@ func stop() -> void:
 	unfilm()
 	give()
 	unflat()
+	if eyes._tween: eyes._tween.kill()          # lids that were just closing would go on, and it would stay dark until the next trip
 	eyes.half(0.0)
 
 
