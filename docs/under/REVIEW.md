@@ -11,6 +11,8 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Happens**: the test is green, then `Segmentation fault`, exit 139 here and -1073741819 on the HP. Runs that end cleanly: `--only=diary` (all parts, ends 2 s after the return), `t_under_lost --only=home` (six parts), the tour of the finished program.
 - **Should**: exit 0. A life is written before this point, so no progress was seen to be lost.
 - **Next**: `CRASH=1` before the same line names the place (`tools/crash.py`). Then leave out parts one after the other.
+- **28 December**: `CRASH=1` was run. The main thread crashes while it takes the program apart. It enters the lock of an object that is not there (`RtlEnterCriticalSection`, write at address 1b0). The way there in the engine, from outside to inside: 391ecfa, 3e55597, 3e553fa, 3b2c1d4, 4e10bd0, 5483a3, 536b8d. `t_under_regression --ui --mind` ends the same way in one of two runs.
+- **A guess, not tested**: something with a script is freed after the script language itself is gone. Candidates are a function that still waits for `RenderingServer.frame_post_draw` (`World.drawn()`, used by `pet_cams.gd`, `cat_copy.gd` and `photograph.gd`) and a task of `WorkerThreadPool` that nobody has waited for.
 
 ## life1 · Closing the program soon after the title appears can freeze it for good, because the main thread and the builder of the hall wait for each other. · DONE 27 December
 
