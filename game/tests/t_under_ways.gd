@@ -189,8 +189,27 @@ func _state() -> Dictionary:
 		busy += int(n.is_processing()) + int(n.is_physics_processing())
 		todo.append_array(n.get_children())
 	d["busy nodes of the house"] = busy
-	d["nodes"] = World.stage.find_children("*", "", true, false).filter(func(n: Node) -> bool: return not n is Grains and not n is OmniLight3D).size()          # flakes that lie about, and the spare lamps of MoverLamps
+	d["nodes of the house"] = _names().size()
 	return d
+
+
+## The nodes of the house by name. Not of the place, and not what it keeps for the next visit: its own things that sleep below Props, the fluff in the coat of the cat. That these do not grow is asked in _many().
+## Nor the flakes that lie about for a while, and the spare lamps of MoverLamps.
+func _names() -> Dictionary:
+	var d := {}
+	var todo := World.stage.get_children().filter(func(n: Node) -> bool: return n != under and n != World.cat)
+	while not todo.is_empty():
+		var n: Node = todo.pop_back()
+		if n is Grains or n is OmniLight3D or n is Prop and not n in Props.all: continue
+		d[n.get_instance_id()] = "%s (%s)" % [World.stage.get_path_to(n), n.get_class()]
+		todo.append_array(n.get_children())
+	return d
+
+
+func _tell_new(before: Dictionary) -> void:
+	var now := _names()
+	for id: int in now: if not before.has(id): print("        new: ", now[id])
+	for id: int in before: if not now.has(id): print("        gone: ", before[id])
 
 
 func _compare(before: Dictionary, after: Dictionary) -> void:
@@ -209,6 +228,7 @@ func _house() -> void:
 	_cat().teleport(Vector3(-1.2, 0.02, 1.88), 0.0)
 	await secs(2.5)
 	var before := _state()
+	var names := _names()
 	under.enter(&"test")
 	expect(under.inside, "a built place is there within the same call")
 	hold("forward")
@@ -224,6 +244,7 @@ func _house() -> void:
 	var after := _state()
 	if World.sim: after["rules"][4] = before["rules"][4]          # what was broken down there counts, that is wanted
 	_compare(before, after)
+	_tell_new(names)
 	await secs(3.0)
 	expect(World.house.visible and _cat().rescues == 0, "the house goes on")
 	if World.human: expect(World.human.is_physics_processing() or World.human.is_processing(), "Robin goes on")
@@ -312,6 +333,7 @@ func _many() -> void:
 	await secs(1.5)
 	var count := func() -> int: return World.stage.find_children("*", "", true, false).filter(func(n: Node) -> bool: return not n is Grains and not n is OmniLight3D).size()          # flakes that lie about, and the spare lamps of MoverLamps
 	var nodes: int = count.call()
+	var visits: int = under.visits
 	var things := Props.all.size()
 	for i in 10:
 		await under.enter(&"sofa")
@@ -324,7 +346,7 @@ func _many() -> void:
 	expect(count.call() <= nodes, "no nodes are left over: %d -> %d" % [nodes, count.call()])
 	print("  heaps of flakes on the floor: ", World.stage.find_children("*", "", true, false).filter(func(n: Node) -> bool: return n is Grains).size())
 	expect(Props.all.size() == things, "no thing is lost: %d" % things)
-	expect(under.visits == 11 and _cat().rescues == 0 and Props.found == 0, "eleven visits, no rescue")
+	expect(under.visits == visits + 10 and _cat().rescues == 0 and Props.found == 0, "ten more visits, no rescue")
 
 
 # --- pictures ---

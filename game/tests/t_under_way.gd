@@ -21,7 +21,11 @@ var _list: Array[Image] = []
 
 
 func go() -> void:
-	for id: StringName in [&"steps", &"whole", &"marble", &"bounce", &"crown"]: if wants(id): await call("_" + id)
+	var asked := [&"steps", &"whole", &"marble", &"bounce", &"crown"].filter(func(id: StringName) -> bool: return wants(id))
+	if asked.size() > 1: await load_place([] if World.args.has("all") else PARTS + [&"storm"])          # only the first call can choose, so it takes what all of them need
+	for id: StringName in asked:
+		if under and under.inside: await home()          # two of them begin at the sofa
+		await call("_" + id)
 	if World.arg("only").contains("film"): await _whole(true)
 	if World.arg("only").contains("pins"): await _pins()
 

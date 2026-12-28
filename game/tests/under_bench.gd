@@ -24,6 +24,7 @@ func load_place(ids: Array = []) -> void:
 	if World.state != &"playing": World.set_state(&"playing")
 	if Under.now == null: await Boot.install(ids)
 	under = Under.now
+	if under: for id: StringName in ids: if id != &"none" and under.part(id) == null: print("  (the part %s is not there: the first call of this run has chosen others)" % id)
 
 
 func there(ids: Array = []) -> void:

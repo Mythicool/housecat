@@ -19,7 +19,7 @@ const TRIES := {
 
 
 func go() -> void:
-	for part: StringName in [&"lens", &"keys", &"early", &"air", &"tick", &"smooth", &"ledge", &"shine", &"jar"]:
+	for part: StringName in [&"early", &"lens", &"keys", &"air", &"tick", &"smooth", &"ledge", &"shine", &"jar"]:          # early first: it wants to see how the place is built
 		if part in [&"lens", &"smooth", &"ledge", &"shine", &"jar"] and World.arg("only") == "": continue          # they need a window
 		if wants(part): await call("_" + part)
 
@@ -82,7 +82,8 @@ func _keys() -> void:
 	var cat := _cat()
 	var eye := _eye()
 	var travel: RefCounted = under.way_in.travel
-	# nobody touches anything: the hall stays, then the lens glides back
+	# nobody touches anything: the hall stays, then the lens glides back. Only the first visit takes so long
+	under.visits = 0
 	under.enter(&"sofa")
 	expect(await _until(func() -> bool: return not under.is_travelling, 20.0) >= 0.0, "it lands")
 	expect(cat.listening() and cat.is_physics_processing(), "the keys are free when it lands, at %s" % cat.global_position)
