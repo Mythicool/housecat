@@ -6,13 +6,16 @@ const Shapes := preload("res://src/under/spire/shapes.gd")
 const Pile := preload("res://src/under/spire/pile.gd")
 const Give := preload("res://src/under/spire/give.gd")
 const Pincushion := preload("res://src/under/spire/pincushion.gd")
+const Press := preload("res://src/under/vinyl/looks.gd")
 
 var springs: Array[Give] = []
 
 
 func build(m: Dictionary, under: Node3D) -> void:
+	var record := Press.vinyl(0, Shapes.RECORD_RADIUS)
+	record.set_shader_parameter("spindle", Vector2(Shapes.RECORD_SHIFT, 0))
 	# a long nap holds it by one corner
-	var sleeve := _make("Sleeve", Transform3D(Basis(Vector3.UP, deg_to_rad(-7.0)) * Basis(Vector3.BACK, deg_to_rad(-5.0)), Vector3(38.62, 9.22, 1.36)), await Work.mesh(under, func(k: Kit) -> void: Shapes.sleeve(k, m, Kit.HERE, 2.6, 0.075, Pile.TEAL)), &"paper")
+	var sleeve := _make("Sleeve", Transform3D(Basis(Vector3.UP, deg_to_rad(-7.0)) * Basis(Vector3.BACK, deg_to_rad(-5.0)), Vector3(38.62, 9.22, 1.36)), await Work.mesh(under, func(k: Kit) -> void: Shapes.sleeve(k, m, record, 2.6, 0.075, Pile.TEAL)), &"paper")
 	_box(sleeve, Vector3(2.6, 0.075, 2.6), Vector3(0, 0.0375, 0))
 	sleeve.hinge = Vector3(-1.3, 0, 0)
 	sleeve.soft = 0.0
@@ -30,7 +33,8 @@ func build(m: Dictionary, under: Node3D) -> void:
 	ruler.damp = 1.3
 	ruler.voice = &"floor_creak"
 	# half full of something that nobody wants to know about
-	var tin := _make("Tin", Kit.put(36.40, 11.66, -2.55, 160.0), await Work.mesh(under, func(k: Kit) -> void: Shapes.tin(k, m, Kit.HERE, 0.70, 1.30, Pile.PLUM, {"second": Pile.CREAM, "words": "FULL"})), &"metal")
+	var tin := _make("Tin", Kit.put(36.40, 11.66, -2.55, 160.0), await Work.mesh(under, func(k: Kit) -> void:
+		Shapes.tin(k, m, Kit.HERE, 0.70, 1.30, Pile.PLUM, {"second": Pile.CREAM, "words": "FULL", "moon": true})), &"metal")
 	var can := CylinderShape3D.new()
 	can.radius = 0.70
 	can.height = 1.294

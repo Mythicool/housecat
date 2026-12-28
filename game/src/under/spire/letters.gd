@@ -23,6 +23,28 @@ static func write(k: Kit, words: String, high: float, mat: Material, place: Call
 			k.tube(p, thick * high, Kit.HERE, mat, false, 1, 6)
 
 
+## Print on a plane. A bent tube can fold over itself at the sharp turn
+## of an N or a 4. A short overlap keeps the ink continuous at each corner.
+static func stamp(k: Kit, words: String, high: float, mat: Material, at: Transform3D, weight := 0.14) -> void:
+	var save := k.frame
+	k.frame = save * at
+	for i in words.length():
+		var x := (i - (words.length() - 1) * 0.5) * WIDE * high
+		for stroke: Array in _of(words[i]):
+			var last := Vector3.ZERO
+			for j in stroke.size():
+				var q: Vector2 = stroke[j]
+				var p := Vector3(x + (q.x - 1.5) * high * 0.2, (2.5 - q.y) * high * 0.2, 0)
+				if j > 0:
+					var along := (p - last).normalized() * high * weight * 0.5
+					var n := Vector3(-along.y, along.x, 0)
+					var a := last - along * 0.72
+					var b := p + along * 0.72
+					k.quad(a + n, b + n, b - n, a - n, mat)
+				last = p
+	k.frame = save
+
+
 ## The largest letters that fit into this width.
 static func fit(words: String, wide: float, high: float) -> float: return minf(high, wide / maxf(words.length() * WIDE, 0.1))
 

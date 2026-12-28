@@ -3,6 +3,34 @@ extends "res://tests/under_bench.gd"
 
 const Pile := preload("res://src/under/spire/pile.gd")
 const VIEWS := {
+	"guide": [Vector3(33.27, 4.73, 1.055), Vector3(35.42, 4.75, 0.435), 42.0],
+	"cup": [Vector3(33.00, 3.67, 0.52), Vector3(35.47, 3.60, 0.201), 43.0],
+	"nap": [Vector3(33.19, 6.14, 0.69), Vector3(35.34, 6.20, 0.25), 44.0],
+	"jacket": [Vector3(39.82, 10.62, 3.36), Vector3(38.89, 9.28, 1.49), 57.0],
+	"opening": [Vector3(40.55, 9.34, 2.29), Vector3(39.93, 9.15, 1.72), 43.0],
+	"edgeprint": [Vector3(39.26, 9.32, 3.40), Vector3(39.13, 9.23, 2.73), 45.0],
+	"landing": [Vector3(38.24, 9.62, 2.63), Vector3(39.47, 9.18, 1.41), 61.0],
+	"lead": [Vector3(35.41, 11.67, -4.01), Vector3(35.91, 11.53, -3.39), 53.0],
+	"paint": [Vector3(35.28, 11.53, -2.70), Vector3(35.95, 11.52, -2.04), 52.0],
+	"rubber": [Vector3(32.97, 2.29, 0.53), Vector3(32.62, 2.61, 0.10), 48.0],
+	"measure": [Vector3(39.71, 10.74, -2.78), Vector3(37.91, 10.25, -1.25), 67.0],
+	"fold": [Vector3(38.53, 11.56, -1.84), Vector3(37.82, 11.35, -1.31), 51.0],
+	"bearing": [Vector3(36.38, 11.53, -4.62), Vector3(36.38, 11.55, -2.43), 38.0],
+	"end": [Vector3(41.18, 10.66, -0.05), Vector3(40.55, 10.31, -0.21), 55.0],
+	"scale": [Vector3(40.56, 10.79, 0.38), Vector3(39.95, 10.31, -0.42), 50.0],
+	"pins": [Vector3(34.78, 14.78, 2.68), Vector3(35.75, 14.74, 1.88), 48.0],
+	"felt": [Vector3(35.33, 15.48, 2.37), Vector3(35.75, 14.99, 1.88), 52.0],
+	"tassel": [Vector3(34.81, 17.96, 1.96), Vector3(35.296, 17.80, 1.337), 42.5],
+	"cord": [Vector3(35.90, 18.25, 1.36), Vector3(36.25, 18.01, 0.905), 43.0],
+	"pages": [Vector3(37.80, 12.98, 0.76), Vector3(37.20, 13.06, 0.70), 54.0],
+	"lid": [Vector3(37.31, 13.43, -2.89), Vector3(36.63, 12.96, -2.58), 51.0],
+	"moon": [Vector3(36.54, 13.93, -2.93), Vector3(36.40, 12.95, -2.55), 49.0],
+	"enamel": [Vector3(36.64, 13.20, -3.11), Vector3(36.40, 12.95, -2.55), 46.0],
+	"lamp": [Vector3(33.64, 1.74, 0.40), Vector3(32.895, 1.87, 0.584), 42.0],
+	"eye": [Vector3(33.42, 2.06, -0.26), Vector3(32.876, 2.39, -0.478), 58.0],
+	"cotton": [Vector3(30.66, 0.94, 2.17), Vector3(31.69, 1.08, 1.78), 54.0],
+	"ply": [Vector3(31.12, 0.97, 2.10), Vector3(31.67, 0.96, 1.78), 43.0],
+	"draughts": [Vector3(35.47, 8.23, -1.96), Vector3(34.98, 8.24, -1.62), 40.0],
 	"far": [Vector3(21.6, 3.35, 0.35), Vector3(33.0, 8.2, 0.0), 72.0], "south": [Vector3(38.5, 7.5, 15.0), Vector3(36.4, 8.6, 0.0), 68.0], "east": [Vector3(50.0, 8.0, -4.0), Vector3(36.4, 9.0, 0.0), 68.0], "north": [Vector3(33.0, 6.5, -15.0), Vector3(36.4, 8.8, 0.0), 68.0],
 	"plinth": [Vector3(29.6, 0.85, 4.6), Vector3(34.4, 2.0, 1.6), 62.0], "books": [Vector3(33.4, 3.5, 2.2), Vector3(36.4, 5.2, 0.2), 62.0], "room": [Vector3(33.6, 0.9, 1.6), Vector3(37.4, 1.5, -0.9), 78.0],
 	"passage": [Vector3(35.4, 8.32, -2.7), Vector3(35.4, 8.22, 1.0), 62.0], "ruler": [Vector3(40.9, 10.9, 1.6), Vector3(37.6, 10.9, -0.6), 62.0], "tin": [Vector3(38.4, 13.2, -3.4), Vector3(35.6, 13.0, -0.9), 62.0], "last": [Vector3(35.2, 14.8, 3.0), Vector3(36.1, 16.7, 0.0), 78.0],
@@ -135,8 +163,29 @@ func _probe() -> void:
 	expect(bad == 0, "%d of %d steps work alone" % [WAY.size() - 1 - bad, WAY.size() - 1])
 
 
+func _check_heap() -> void:
+	var zone: Node3D = under.zone(&"spire")
+	var heap := zone.get_node(^"Heap") as MeshInstance3D
+	var shade := zone.get_node(^"HeapShade") as MeshInstance3D
+	expect(heap.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and
+		shade.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY,
+		"only the silhouette casts the tower shadow")
+	var full := heap.get_aabb()
+	var outline := shade.get_aabb()
+	expect(full.grow(0.05).encloses(outline) and outline.grow(0.05).encloses(full),
+		"the silhouette reaches the floor, crown and edges of the tower")
+	var detailed := heap.mesh as ArrayMesh
+	var simple := shade.mesh as ArrayMesh
+	var count := 0
+	for i in detailed.get_surface_count(): count += detailed.surface_get_array_index_len(i) / 3
+	var shadow_count := simple.surface_get_array_index_len(0) / 3
+	expect(simple.get_surface_count() == 1 and shadow_count > 0 and shadow_count < count / 2,
+		"one opaque surface for the tower shadows, %d triangles for %d visible" % [shadow_count, count])
+
+
 func _bridge() -> void:
 	await there([&"spire"])
+	_check_heap()
 	var cat := World.cat as Cat
 	var bridge: Node3D = under.part(&"spire").bridge
 	cat.teleport(Vector3(25.0, 2.42, 0.0), Under.EAST)
@@ -162,9 +211,17 @@ func _bridge() -> void:
 	bridge.still()
 	cat.teleport(bridge._pegs[8].global_position + Vector3(0, 1.0, 0.1), Under.EAST)
 	var far := 0.0
+	var gaps: Array[float] = []
+	var inspect := func() -> void:
+		if bridge._awake: gaps.append(_bridge_gap(bridge))
+	RenderingServer.frame_post_draw.connect(inspect)
 	for i in 150:
 		far = maxf(far, absf(bridge.swing))
 		await get_tree().physics_frame
+	RenderingServer.frame_post_draw.disconnect(inspect)
+	if DisplayServer.get_name() != "headless":
+		var gap: float = gaps.max() if not gaps.is_empty() else INF
+		expect(gap < 0.0001, "cord ends and timber follow sixteen pegs within %.3f mm over %d rendered frames" % [gap * 1000.0, gaps.size()])
 	expect(far > 0.12, "a hard landing on a loose peg swings it %.2f m" % far)
 	expect(cat.global_position.y > 1.9 and cat.rescues == 0, "and the cat stays on it: %s" % cat.global_position)
 	bridge.still()
@@ -179,6 +236,22 @@ func _bridge() -> void:
 	await secs(14.0)
 	expect(not bridge._awake, "after a while it hangs still again")
 	expect(cat.rescues == 0, "nobody had to be rescued")
+
+
+func _bridge_gap(bridge: Node3D) -> float:
+	var gap := 0.0
+	for i in bridge.PEGS:
+		var body: Transform3D = bridge.global_transform.affine_inverse() * bridge._pegs[i].get_global_transform_interpolated()
+		var batch: MultiMesh = bridge._wood[bridge._finish(i)]
+		var wood := batch.get_instance_transform(bridge._slot[i])
+		var tip := Vector3(0, 0, 0.75)
+		gap = maxf(gap, (body * tip).distance_to(wood * (-tip if i * 5 % 3 == 1 else tip)))
+		for side in 2:
+			var anchor := body * Vector3(0, -bridge.PEG.y * 0.5 + 0.004, (side * 2 - 1) * bridge.CORD)
+			var before: Transform3D = bridge._cord.get_instance_transform(i * 2 + side)
+			var after: Transform3D = bridge._cord.get_instance_transform((i + 1) * 2 + side)
+			gap = maxf(gap, maxf(anchor.distance_to(before * Vector3.FORWARD), anchor.distance_to(after.origin)))
+	return gap
 
 
 func _crown() -> void:
@@ -215,13 +288,16 @@ func _crown() -> void:
 
 
 func _things() -> void:
+	if under and under.inside: await home()          # a visit of its own: the cat of the climb pushes some of them
 	await there([&"spire"])
 	var drops: Node3D = under.part(&"spire").drops
 	var cat := World.cat as Cat
 	expect(drops.things.size() == 24, "24 things stand at the edges")
 	await secs(1.5)
 	var moved: Array[String] = []
-	for d: Dictionary in drops.things: if (d.prop as Prop).global_position.distance_to(d.at.origin) > 0.05: moved.append("%s %s" % [d.kind, (d.prop as Prop).global_position])
+	for d: Dictionary in drops.things:
+		if not is_instance_valid(d.prop): moved.append("%s at %s is gone" % [d.kind, d.at.origin])
+		elif (d.prop as Prop).global_position.distance_to(d.at.origin) > 0.05: moved.append("%s %s" % [d.kind, (d.prop as Prop).global_position])
 	expect(moved.is_empty(), "nothing falls by itself %s" % [moved])
 	for i in drops.cans.size(): if drops.cans[i].global_position.distance_to(drops._cans_at[i].origin) > 0.06: moved.append("can %d" % i)
 	expect(moved.is_empty(), "the pyramid stands %s" % [moved])
@@ -233,6 +309,7 @@ func _things() -> void:
 	Bus.noise.connect(func(_p: Vector3, _l: float, kind: StringName, _s: Node) -> void: if kind in [&"bell", &"pan"]: rang[0] += 1)
 	cat.teleport(Under.HERE, Under.EAST)
 	for d: Dictionary in drops.things:
+		if not is_instance_valid(d.prop): continue
 		var p := d.prop as Prop
 		var out := Vector3(p.global_position.x - 36.4, 0.0, p.global_position.z)
 		if d.kind == &"spring": out = Vector3.RIGHT
@@ -326,10 +403,124 @@ func _cost() -> void:
 	print("  one tick of the bridge: %.3f ms" % ((Time.get_ticks_usec() - t0) / 100000.0))
 
 
+func _check_jacket() -> void:
+	var sleeve := under.zone(&"spire").get_node(^"Loose/Sleeve") as Node3D
+	var shape := sleeve.find_children("*", "CollisionShape3D", false, false)[0] as CollisionShape3D
+	var box := shape.shape as BoxShape3D
+	expect(box.size.is_equal_approx(Vector3(2.6, 0.075, 2.6)) and
+		shape.position.is_equal_approx(Vector3(0, 0.0375, 0)) and
+		sleeve.get(&"hinge").is_equal_approx(Vector3(-1.3, 0, 0)), "original sleeve landing and hinge")
+	var mesh := (sleeve.get_node(^"Looks") as MeshInstance3D).mesh as ArrayMesh
+	var disc := AABB()
+	for i in mesh.get_surface_count():
+		var mat := mesh.surface_get_material(i) as ShaderMaterial
+		if mat == null or not mat.shader.resource_path.ends_with("/vinyl.gdshader"): continue
+		var points: PackedVector3Array = mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+		disc = AABB(points[0], Vector3.ZERO)
+		for p in points: disc = disc.expand(p)
+	var seam := box.size.z * 0.5 - maxf(-disc.position.z, disc.end.z) - 0.018
+	expect(seam > 0.0 and disc.end.x > 1.65 and disc.position.x > -1.28,
+		"record emerges %.0f mm at the opening, %.1f mm clear of the folds" % [(disc.end.x - 1.3) * 1000, seam * 1000])
+	# Probe the empty end of the pocket, clear of the record and the folds.
+	var inside := Vector3(-1.1, box.size.y * 0.5, 0.15)
+	var floor_y := -INF
+	var lid_y := INF
+	var faces := mesh.get_faces()
+	for i in range(0, faces.size(), 3):
+		var hit: Variant = Geometry3D.segment_intersects_triangle(inside, inside + Vector3.DOWN * 0.1,
+			faces[i], faces[i + 1], faces[i + 2])
+		if hit != null: floor_y = maxf(floor_y, hit.y)
+		hit = Geometry3D.segment_intersects_triangle(inside, inside + Vector3.UP * 0.1,
+			faces[i], faces[i + 1], faces[i + 2])
+		if hit != null: lid_y = minf(lid_y, hit.y)
+	var gap := disc.position.y - floor_y
+	expect(absf(gap) < 0.0001 and is_finite(lid_y) and disc.end.y < lid_y,
+		"vinyl rests on the card, gap %.3f mm below and %.1f mm above" % [gap * 1000, (lid_y - disc.end.y) * 1000])
+
+
+func _spines() -> void:
+	var least := INF
+	var titles := 0
+	for volume: Array in Pile.BOOKS:
+		var words := String(volume[0])
+		if words.is_empty(): continue
+		var size: Vector3 = volume[4]
+		var high := Pile.Shapes.title_height(words, size)
+		var edge := size.x * 0.20 - 0.058 - 0.0055
+		least = minf(least, edge - words.length() * Pile.Letters.WIDE * high * 0.5)
+		titles += 1
+	expect(titles == 15 and least >= 0.0329,
+		"%d spine titles have at least %.1f mm to the gold bands" % [titles, least * 1000.0])
+	# The guide has the tightest bend. Test the emitted foil, including
+	# the middle of each facet where a chord can vanish under the hide.
+	var guide: Vector3 = Pile.BOOKS[2][4]
+	var k := Kit.new()
+	var gold := StandardMaterial3D.new()
+	Pile.Shapes._back(k, {"leather": StandardMaterial3D.new(), "gilt": gold},
+		guide, Color.WHITE, {"title": Pile.BOOKS[2][0]})
+	var foil: Kit.Buf = k._bufs[gold]
+	var pad_faces := 0
+	var clearance := INF
+	var reversed := 0
+	for face in foil.tri:
+		var a := foil.v[int(face.x)]
+		var b := foil.v[int(face.y)]
+		var c := foil.v[int(face.z)]
+		var p := (a + b + c) / 3.0
+		if absf(p.x + 0.285 * guide.x) > 0.132: continue
+		var dy := 2.0 * p.y / guide.y - 1.0
+		var hide := guide.z * 0.5 - 0.035 + 0.15 * guide.y * (1.0 - dy * dy)
+		clearance = minf(clearance, p.z - hide)
+		if (c - a).cross(b - a).z <= 0.0: reversed += 1
+		pad_faces += 1
+	expect(pad_faces > 0 and reversed == 0 and clearance > 0.0 and clearance <= 0.0021,
+		"%d gilt paw faces, %d reversed, %.2f mm minimum clearance at centres" % [pad_faces, reversed, clearance * 1000.0])
+
+
+func _spools() -> void:
+	var heap := under.zone(&"spire").get_node(^"Heap") as MeshInstance3D
+	var mesh := heap.mesh
+	var seams := 0
+	var gap := 0.0
+	var mismatch := 0
+	var nearest := INF
+	var fringes := {}
+	var lid_radius := float(Pile.TINS[-1][2]) + 0.026
+	for i in mesh.get_surface_count():
+		var mat := mesh.surface_get_material(i) as ShaderMaterial
+		if mat == null or not mat.shader.resource_path.ends_with("/spun.gdshader"): continue
+		var arrays := mesh.surface_get_arrays(i)
+		var v: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var uv: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+		var dye: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+		var start := 0
+		for j in v.size():
+			if dye[j].a < 0.75:
+				if v[j].y > 17.0 and v[j].y < 17.83:
+					var radial := Vector2(v[j].x - Pile.MID.x, v[j].z - Pile.MID.z)
+					fringes[radial.sign()] = true
+					nearest = minf(nearest, radial.length() - lid_radius)
+				continue
+			if uv[j].x == 0.0: start = j
+			if uv[j].x != 1.0: continue
+			seams += 1
+			gap = maxf(gap, v[start].distance_to(v[j]))
+			if dye[start] != dye[j] or uv[start].y != uv[j].y: mismatch += 1
+	expect(seams > 0 and gap < 0.0001 and mismatch == 0,
+		"%d winding joins, %.3f mm largest gap, %d breaks in dye or twist" % [seams, gap * 1000.0, mismatch])
+	expect(mesh.get_surface_count() <= 12, "the spire with all the reels takes %d draws" % mesh.get_surface_count())
+	if World.arg("view").split(",").has("tassel"):
+		expect(fringes.size() == 4 and nearest > 0.0,
+			"%d tassels, at least %.1f mm clear of the tin lid" % [fringes.size(), nearest * 1000.0])
+
+
 func _film() -> void:
 	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
 	await there([&"spire"])
 	await TexBaker.finish()
+	if World.arg("view").split(",").has("jacket"): _check_jacket()
+	if World.arg("view").split(",").has("guide"): _spines()
+	if World.arg("view").split(",").has("cotton"): _spools()
 	for n: String in VIEWS:
 		if World.args.has("view") and not World.arg("view").split(",").has(n): continue
 		look(VIEWS[n][0], VIEWS[n][1], VIEWS[n][2])

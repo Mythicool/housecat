@@ -19,9 +19,11 @@ func build(under: Node3D) -> void:
 	var zone: Node3D = under.call(&"zone", &"spire")
 	var pile: RefCounted = load(DIR % "pile").new()
 	await pile.ask(under)
-	Work.show(zone, "Heap", await Work.mesh(under, func(k: Kit) -> void:
-		pile.plinth(k)
-		pile.tower(k)))
+	var heap: Array[ArrayMesh] = []
+	await under.call(&"aside", func() -> void: heap.assign(pile.draw()))
+	Work.show(zone, "Heap", heap[0], false)
+	var shade := Work.show(zone, "HeapShade", heap[1])
+	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 	await under.call(&"breath")
 	await pile.bodies(zone, under)
 	loose = _add(zone, "Loose", "loose")
