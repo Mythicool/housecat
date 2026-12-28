@@ -1,11 +1,11 @@
 # The Under: diary, newest first
 
-**28 December, 09:15, all open work is committed.** The work of Codex, R1, R2 and T9 lay in 81 changed and 18 new files. It was read, played and committed part by part, 6cfca37 to 42d1bbf. All tests ran in a copy "last commit plus The Under", because the program is built from the last commit.
+**28 December, 10:20, all open work is committed.** The work of Codex, R1, R2 and T9 lay in 81 changed and 18 new files. It was read, played and committed part by part, 6cfca37 to 42d1bbf. All tests ran in a copy "last commit plus The Under", because the program is built from the last commit.
 - Two files used functions of the old game that are not committed there. In the program the cushion and the sounds would not have loaded. The ball has a winding of its own now, and the sounds ask first.
 - Repaired on the way: a dusty cat leaves gray prints again. The end of the slide dips into the cushion. The two fingers find a button again. A giant tumbler has clean facets.
 - Tests that ran several parts in one start disturbed each other. Now each part gets a visit of its own. `t_under_ways` said that a visit changes the house: it had counted the nodes of the place.
 - Green: the tests of all twelve parts, `welcome`, `arrive`, `ways`, `safe`, `return`, `batches`, `all`, the tour (74), and the ways with keys only (from the sofa to the records 26 of 26 steps, to the crown 28 of 28).
-- Storm, bunnies and metronome had one red check each in the full run, a fault of the test. The repaired parts are green, the full runs were not repeated.
+- On a clean copy of the last commit the long runs were played once more in full: `above` 84, `way` 26, `storm` 103, `bunnies` 49, `metronome` 31, `sneeze` 85, `spire` 41. `t_under_ears` needs `FPS=60` here, then the trio is at most 11 ms beside the metronome.
 - Red: `t_under_regression` is green and then ends with exit 139, see `exit1` in `REVIEW.md`.
 - Speed at 2560 x 1440, before and after: arrival 86 and 88, east 84 and 85, crown 96 and 103, back 107 and 111, above 80 and 85.
 - Before and after beside each other: `shots/under/views_28_december.jpg`. The list of all runs: `shots/under/results_28_december.txt`. The open work as it was found: `build/under-open/start`.
