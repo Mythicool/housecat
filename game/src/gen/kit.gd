@@ -42,6 +42,7 @@ var frame := Transform3D.IDENTITY
 var tint := Color.WHITE
 var grain := -1                   ## axis of the grain for box and slab: 0 x, 1 y, 2 z, -1 the longest side
 var shift := true                 ## false: textures start at the origin (tiles, bricks)
+var lod_edge := 0.0               ## opt in per piece, in metres. Never set for lights or shared shadow geometry.
 static var keep := false          ## while the rooms are built: a node remembers its kit, so that RoomShadows can put all shadows of a room into one mesh
 var _bufs := {}                   ## Material -> Buf
 var _parts := 0
@@ -546,6 +547,83 @@ func add(mesh: Mesh, at: Variant, mat: Variant = null) -> void:
 
 
 # =====================================================================  results
+## An alternate index buffer only. Keep every original vertex, seam and skin weight for close views.
+## Godot projects edge (metres) at the nearest point of the bounds. At 1440p and 60 degrees
+## a 1.6 mm edge reaches one pixel about 2 m away. Limit the simplifier to half that error.
+static func distance_indices(v: PackedVector3Array, full: PackedInt32Array, edge: float) -> Dictionary:
+	if edge <= 0.0 or not is_finite(edge) or v.is_empty() or full.size() < 240 or full.size() % 3 != 0: return {}
+	var a := []
+	a.resize(Mesh.ARRAY_MAX)
+	a[Mesh.ARRAY_VERTEX] = v
+	a[Mesh.ARRAY_INDEX] = full
+	# Each input index owns its UVs, shading and possibly skin weights. Neutral normals
+	# with a zero merge angle keep coincident seams distinct and measure shape alone.
+	var neutral := PackedVector3Array()
+	neutral.resize(v.size())
+	a[Mesh.ARRAY_NORMAL] = neutral
+	var source := ImporterMesh.new()
+	source.add_surface(Mesh.PRIMITIVE_TRIANGLES, a)
+	source.generate_lods(0.0, 0.0, [])
+	# Godot makes discrete levels. Aim for one third of the triangles within budget.
+	# If even the first level exceeds half a pixel, delay the switch until it fits.
+	var target := (full.size() / 9) * 3
+	var far := PackedInt32Array()
+	var at_edge := edge
+	for i in source.get_surface_lod_count(0):
+		var error := source.get_surface_lod_size(0, i)
+		if not is_finite(error) or error < 0.0: continue
+		if error > edge * 0.5 and not far.is_empty(): break
+		var ids := source.get_surface_lod_indices(0, i)
+		if ids.is_empty() or ids.size() % 3 != 0 or ids.size() > full.size() * 0.85: continue
+		# Pruning disconnected parts can undershoot even the first level by far.
+		# Keep the original surface if the importer discarded most of the piece.
+		if far.is_empty() and ids.size() < target: break
+		if not far.is_empty() and absi(ids.size() - target) >= absi(far.size() - target): break
+		far = ids
+		at_edge = maxf(edge, 2.0 * error)
+	return {} if far.is_empty() else {at_edge: far}
+
+
+## Sofa and skinned meshes already keep their own buffers. The other 39 Kit
+## surfaces took 392 ms to simplify on the 2600K, mostly in the large ones.
+## Only keep the selected indices, keyed by the exact geometry and tolerance.
+static func _kit_indices(v: PackedVector3Array, full: PackedInt32Array, edge: float) -> Dictionary:
+	if full.size() < 3000 or World.arg("fresh") != "" or OS.has_feature("web"):
+		return distance_indices(v, full, edge)
+	var digest := HashingContext.new()
+	digest.start(HashingContext.HASH_SHA256)
+	digest.update(var_to_bytes([1, Engine.get_version_info().hex, edge, v, full]))  # Bump 1 if level selection changes.
+	var key := digest.finish().hex_encode()
+	var file := "user://cache/lod/kit_%s.idx" % key
+	var f := FileAccess.open(Keep.source(file), FileAccess.READ)
+	if f:
+		# A switch distance, a checksum bound to this surface, then complete triangles.
+		var size := f.get_length() - 12
+		if size > 0 and size % 12 == 0 and size < full.size() * 4:
+			var cached_edge := f.get_double()
+			var check := f.get_32()
+			var cached := f.get_buffer(size).to_int32_array()
+			if cached_edge >= edge and is_finite(cached_edge) and hash([key, cached_edge, cached]) == check:
+				var valid := true
+				for i in cached:
+					if i < 0 or i >= v.size():
+						valid = false
+						break
+				if valid: return {cached_edge: cached}
+		f.close()
+	var levels := distance_indices(v, full, edge)
+	if levels.is_empty(): return {}
+	var distance: float = levels.keys()[0]
+	var ids: PackedInt32Array = levels[distance]
+	var saved := Keep.write(file, func(out: FileAccess) -> void:
+		out.store_double(distance)
+		out.store_32(hash([key, distance, ids]))
+		out.store_buffer(ids.to_byte_array()))
+	# Room for two builds. Prune only files of this format in our subdirectory.
+	if saved: Keep.prune(file, "kit_", 63, RegEx.create_from_string("^kit_[0-9a-f]{64}\\.idx(\\.[0-9]+_[0-9]+\\.new)?$"))
+	return levels
+
+
 func mesh() -> ArrayMesh:
 	var m := ArrayMesh.new()
 	for mat: Material in _bufs:
@@ -558,7 +636,8 @@ func mesh() -> ArrayMesh:
 		a[Mesh.ARRAY_TEX_UV] = b.uv
 		a[Mesh.ARRAY_COLOR] = b.c
 		a[Mesh.ARRAY_INDEX] = PackedInt32Array(Array(b.tri.to_byte_array().to_float32_array()))
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		var lods := _kit_indices(b.v, a[Mesh.ARRAY_INDEX], lod_edge) if lod_edge > 0.0 else {}
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], lods)
 		m.surface_set_material(m.get_surface_count() - 1, mat)
 	return m
 

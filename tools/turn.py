@@ -1,7 +1,7 @@
 """The queue of the tests, see take_turn in tools/env.sh. One of these waits for one test, and it starts no other program while it waits.
 (24 Dec 2026: 40 waiting tests asked for a place with mkdir, sleep, python and tasklist, about 100 new programs per second. The games got 1.6 of 8 threads.)
 
-usage: turn.py <folder of the places> <window|blind|bench|quiet> <MB it needs> <pid of the bash> <its pid in Windows> <time of arrival> <seconds>
+usage: turn.py <folder of the places> <window|blind|bench|quiet> <MiB it needs or auto for a window> <pid of the bash> <its pid in Windows> <time of arrival> <seconds>
 Prints the place that it took, or "wait <reason>" when the seconds are over. The script then clears away dead places and asks again with the same time of arrival.
 
 A place is a folder with the files pid, win, need and, for a live bench, bench. A ticket is a file in shots/.queue: <arrival>_<kind>_<pid in Windows>.
@@ -11,6 +11,9 @@ from ctypes import wintypes as w
 
 # Which places a kind may use, the best one first. At most four games at once: a fifth one was tried on 24 Dec 2026, all together were no faster (4 cores), and the page file grew by 4 GB in half an hour.
 PLACES = {"window": "321", "blind": "432", "bench": "12", "quiet": ""}
+# 26 Dec: 4.5 GB of Windows commit after the snow shader fix. Allow another half GiB.
+# For older builds (8.4 GB) use NEED=9216. The system margin in room() is separate.
+WINDOW_MB = 5 * 1024
 K = ctypes.WinDLL("kernel32", use_last_error=True)
 K.OpenProcess.restype = w.HANDLE
 K.CreateToolhelp32Snapshot.restype = w.HANDLE
@@ -147,17 +150,26 @@ class Turns:
                     self.drop(t)
         return n
 
-    def room(self, need):
-        """Is there memory for one more? When Windows has too little left to promise, the page file grows until C: is full, and programs crash."""
+    def room(self, need, own=None):
+        """Allow for starts whose full cost is not yet visible in Windows' available commit."""
         a, c = memory()
+        others = False
         for p in "123456789":
+            if p == own or not self.taken(p):
+                continue
             d = os.path.join(self.dir, p)
             try:
-                if time.time() - os.path.getmtime(d) < 60:      # it has just begun and has not taken its part yet
-                    a -= int(read(os.path.join(d, "need")) or 2900) * 2 // 3
-            except (OSError, ValueError):
-                pass
-        others = self.tests()      # they still grow, and Chrome and the agents live beside them. One test alone may always run, or the whole night waits for a full drive
+                age = time.time() - os.path.getmtime(d)
+            except OSError:
+                continue
+            others = True      # even a resting bench still uses memory
+            if age < 90:       # a window took 73 to 80 s to finish starting on 26 Dec
+                text = read(os.path.join(d, "need"))
+                reserved = (int(text) if text.isdecimal() else 0) or WINDOW_MB
+                if reserved >= 1500:
+                    a -= reserved
+                elif age < 60:
+                    a -= reserved * 2 // 3
         return a >= need + (2000 if others else 300) and c >= (1200 if others else 250)
 
     def why_not(self, kind, need, ticket):
@@ -167,12 +179,14 @@ class Turns:
         free = [p for p in PLACES[kind] if not self.taken(p)]
         n = self.ahead(ticket)
         if kind == "quiet":
-            return ("another speed test is first", []) if n or self.taken("quiet") else (None, [])
-        if len(free) - self.promised() <= n:
-            return "all places are taken, %d of this kind %s first" % (n, "is" if n == 1 else "are"), []
-        t = person()
-        if t is not None and (t < 1500 or self.tests()):      # or their game stutters. After 25 minutes one at a time, perhaps it was only left open
-            return "somebody plays the finished game, this test waits", []
+            if n or self.taken("quiet"):
+                return "another speed test is first", []
+        else:
+            if len(free) - self.promised() <= n:
+                return "all places are taken, %d of this kind %s first" % (n, "is" if n == 1 else "are"), []
+            t = person()
+            if t is not None and (t < 1500 or self.tests()):      # or their game stutters. After 25 minutes one at a time, perhaps it was only left open
+                return "somebody plays the finished game, this test waits", []
         if not self.room(need):
             return "waits for memory: %d MB of memory, %d MB on C: free" % memory(), []
         return None, free
@@ -191,7 +205,8 @@ class Turns:
 
 def main():
     folder, kind, need, pid, win, arrival, seconds = sys.argv[1:8]
-    q, need, end, why = Turns(os.path.abspath(folder)), int(need), time.monotonic() + float(seconds), ""
+    need = WINDOW_MB if need == "auto" else int(need)
+    q, end, why = Turns(os.path.abspath(folder)), time.monotonic() + float(seconds), ""
     ticket = "%020d_%s_%s" % (int(arrival), kind, win)
     open(os.path.join(q.line, ticket), "a").close()
     share()
@@ -200,7 +215,6 @@ def main():
         if not why:
             for p in (free if kind != "quiet" else ["quiet"]):
                 if q.take(p, need, pid, win, kind == "bench"):
-                    q.drop(ticket)
                     if p == "quiet":
                         while born(win):
                             while q.tests() and born(win):
@@ -208,9 +222,19 @@ def main():
                             time.sleep(2)
                             if not q.tests():      # one that had looked just before may have begun meanwhile
                                 break
+                    # Two different places may have been claimed together, or memory may
+                    # have filled up while quiet waited for the other tests to finish.
+                    if not q.room(need, p):
+                        d = os.path.join(q.dir, p)
+                        if read(os.path.join(d, "win")) == win:
+                            shutil.rmtree(d)
+                        why = "waits for memory: %d MB of memory, %d MB on C: free" % memory()
+                        break
+                    q.drop(ticket)
                     print(p, flush=True)
                     return
-            why = "all places are taken"
+            else:
+                why = "all places are taken"
         if time.monotonic() > end:
             print("wait " + why, flush=True)
             return

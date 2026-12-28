@@ -1,5 +1,5 @@
 extends CatBench
-## What nobody will believe. Parts: walls pounce robin (things in the walls), lives two eyes (nine lives), mirror once (the mirror), save cost, and film filmrobin filmlives filmmirror with a window, speed on a computer that nobody else uses
+## What nobody will believe. Parts: walls pounce robin (things in the walls), lives two eyes (nine lives), mirror once (the mirror), save cost review, and film filmrobin filmlives filmmirror with a window, speed on a computer that nobody else uses
 ##   WITH="src/goat/ghosts src/goat/boot.gd src/house/light.gd src/sim/save.gd src/audio tests/t_ghosts.gd" bash tools/hp.sh <<< "g 200 --auto=t_ghosts --mods=core,gen,house,props,cat,human,sim,goat --mind --only=walls,pounce"
 
 var cat: Cat
@@ -31,7 +31,7 @@ func go() -> void:
 	World.clock.set_time(14.2)
 	World.clock.running = true
 	await secs(0.5)
-	for part: String in World.arg("only", "walls,pounce,robin,lives,two,eyes,mirror,once,save,cost").split(","):
+	for part: String in World.arg("only", "walls,pounce,robin,lives,two,eyes,mirror,once,save,cost,review").split(","):
 		Ghosts.me.stop()
 		hunt.rest = 0.0
 		lives.rest = 0.0
@@ -622,6 +622,217 @@ func _save() -> void:
 	Ghosts.me.unpack(kept)
 	expect(Ghosts.me.best == 7 and lives.used == 4 and mirror.over, "the best hunt is kept, the lives that are used, and that the mirror has had its turn")
 	expect(Save.fault(JSON.parse_string(JSON.stringify(Ghosts.me.pack())), Save.MORE.ghosts) == "", "and fits the form of the saved life")
+
+
+# =====================================================================  review
+
+func _review() -> void:
+	var h := robin()
+	h.mind._cancel()
+	h.mind._wants.clear()
+	h.stop()
+	h.sleep(false)
+	h.dress(14.2)
+	h.mind._wear = "day"
+	h.teleport(Vector3(-3.0, 0.0, -1.6), PI)
+	await stand(Vector3(HIGH.x, 0.0, HIGH.z))
+	var spare := SpareCat.new()
+	spare.lie(SecondCat.snapshot(cat.get_meta("body")))
+	spare._lies = 120.0
+	lives.spares.append(spare)
+	await stand(Vector3(HIGH.x + 0.9, 0.0, HIGH.z))
+	await _review_requests(spare)
+	_review_grips()
+	_review_pyjamas(spare)
+	await _review_cleanup(spare)
+	_review_replay(spare)
+	lives.stop()
+	await _review_knock()
+	_review_papers()
+	_review_rubber()
+	await _review_flight()
+	await _review_basin()
+
+
+## 12: an expired request must not spend the rest before the glasses come off.
+func _review_requests(spare: SpareCat) -> void:
+	var h := robin()
+	var block := MindScene.new(h.mind, &"review_busy", HumanMind.STERN, null)
+	h.mind.scene = block
+	LifeRobin._rest = 0.0
+	LifeRobin._wait = 0.0
+	LifeRobin._saw = [0.0, 0.0]
+	LifeRobin.tick(0.21, lives.spares)
+	var asked := h.mind._wants.any(func(w: Dictionary) -> bool: return w.id == LifeRobin.ID)
+	await secs(6.0)
+	var waiting := LifeRobin._rest == 0.0 and LifeRobin._loose == null
+	h.mind._cancel()
+	var took := await until(func() -> bool: return is_instance_valid(LifeRobin._loose), 14.0)
+	expect(asked and waiting and took and LifeRobin._rest > 70.0 and not spare.is_gone, "12: after a long scolding Robin still takes the glasses off")
+	h.mind._cancel()
+	LifeRobin.give_eyes_back()
+
+
+## 13: another scene has already given both arms a new job.
+func _review_grips() -> void:
+	var h := robin()
+	var loose := LooseGlasses.new(h)
+	loose.hold()
+	h.let_go("l")
+	h.let_go("r")
+	h.motion.play(&"flinch", null)
+	loose.put_away()
+	expect(h.motion.arms.grip[0] < 0.0 and h.motion.arms.grip[1] < 0.0 and h.motion.arms.job[0] == HumanMotionArms.PLAY and h.motion.arms.job[1] == HumanMotionArms.PLAY, "13: pocketing the glasses releases empty grips and keeps the new arm jobs")
+	h.stop_play()
+
+
+## 16 and 38: neither a fresh request nor one queued before changing clothes may invent glasses.
+func _review_pyjamas(spare: SpareCat) -> void:
+	var h := robin()
+	h.mind._wants.clear()
+	h.dress(0.0)
+	h.mind._wear = "pyjama"
+	LifeRobin._rest = 0.0
+	LifeRobin._wait = 0.0
+	LifeRobin._saw = [0.0, 0.0]
+	LifeRobin.tick(0.21, lives.spares)
+	var asked := h.mind._wants.any(func(w: Dictionary) -> bool: return w.id == LifeRobin.ID)
+	h.mind._start(LifeRobin.ID, HumanMind.REACT, spare.body)
+	expect(not asked and h.mind.scene == null and LifeRobin._loose == null and not h.sees_nothing, "16/38: pyjamas never produce a pair of glasses")
+	h.mind._cancel()
+	h.dress(14.2)
+	h.mind._wear = "day"
+
+
+## 18: spell cleanup can remove the glasses while their scene is still waiting.
+func _review_cleanup(spare: SpareCat) -> void:
+	var h := robin()
+	h.mind._start(LifeRobin.ID, HumanMind.REACT, spare.body)
+	var took := await until(func() -> bool: return is_instance_valid(LifeRobin._loose), 14.0)
+	LifeRobin.give_eyes_back()
+	var ended := await until(func() -> bool: return h.mind.scene == null, 12.0)
+	expect(took and ended and LifeRobin._loose == null and not h.sees_nothing and h.body.glasses, "18: a scene whose glasses were removed ends without writing to them")
+	h.mind._cancel()
+
+
+## 30: a teleport is a cut, including the bones and face on either side.
+func _review_replay(spare: SpareCat) -> void:
+	var actor := OnceMore.Actor.new(cat.get_meta("body"), OnceMore.CAT)
+	var a := actor.now()
+	var b: Array = a.duplicate(true)
+	b[0] = Transform3D((a[0] as Transform3D).basis, (a[0] as Transform3D).origin + Vector3.RIGHT * 3.0)
+	actor.keep()
+	actor.show(a, b, 0.25, 0.0)
+	var cut := actor.body.global_position.is_equal_approx((a[0] as Transform3D).origin)
+	actor.show(a, b, 0.75, 0.0)
+	cut = cut and actor.body.global_position.is_equal_approx((b[0] as Transform3D).origin)
+	actor.give_back()
+	var made := OnceMore.me == null
+	if made: World.stage.add_child(OnceMore.new())
+	var o := OnceMore.me
+	o._forget()
+	var t := o._now
+	Bus.trick.emit(&"life", "Spare cat", 60, spare.body.at)
+	o.clip.assign([{"t": t - 1.0, "cat": actor.now(), "man": [], "things": {}}, {"t": t + 1.0, "cat": actor.now(), "man": [], "things": {}}])
+	o.marks = [[t, "Spare cat", 60]]
+	o.play()
+	var hidden := not spare.body.is_on
+	o._u = 1.2
+	o._run(0.0)
+	var shown := spare.body.is_on
+	o.stop()
+	expect(cut and hidden and shown and spare.body.is_on, "30: a replay cuts teleports, reveals the spare at its mark and gives its visibility back")
+	if made: o.queue_free()
+
+
+## 14: cancelling the knock wakes its wait before the next scene starts.
+func _review_knock() -> void:
+	var h := robin()
+	var w := bare(&"hall", 1.4)
+	var ring: WallRing = w[0]
+	var x: float = w[1]
+	var out := ring.out(x)
+	h.teleport(ring.place(Vector2(x, 0.0)) + out * 0.42, atan2(out.x, out.z))
+	hunt.begin(ring, Vector2(x, 0.3))
+	hunt._asked = INF
+	var s := MindScene.new(h.mind, &"review_knock", HumanMind.REACT, null)
+	h.mind.scene = s
+	WallRobin._knock(s)
+	var knocked := await until(func() -> bool: return h.motion.arms.grip[1] > 0.99, 16.0)
+	h.mind._cancel()
+	expect(knocked and h.motion.arms.grip[1] < 0.0, "14: an interrupted knock gives back the right grip")
+	h.stop()
+	hunt.stop()
+
+
+## 15: the same paper parents work with or without the optional UI module.
+func _review_papers() -> void:
+	var before_ui := World.ui
+	var ui := Ui.new()
+	ui.hud = Control.new()
+	add_child(ui.root)
+	ui.root.add_child(ui.hud)
+	World.ui = ui
+	var w := bare(&"hall", 1.4)
+	hunt.begin(w[0], Vector2(w[1], 0.3))
+	hunt._come_out()
+	var used := lives.used
+	lives.used = 1
+	lives._count()
+	expect(hunt._tally.get_parent() == ui.hud and ui.hud.get_children().any(func(n: Node) -> bool: return n is LifeSlip), "15: both ghost papers belong to the HUD that hides outside play")
+	lives.used = used
+	hunt._tally = null
+	World.ui = before_ui
+	ui.root.free()
+	ui.free()
+	hunt.stop()
+
+
+## 28: rubber wall hits cost no life.
+func _review_rubber() -> void:
+	lives.on = true
+	lives.rest = 0.0
+	var eligible := lives.can()
+	cat.rubber = 1.0
+	var safe := not lives.can()
+	cat.rubber = 0.0
+	expect(eligible and safe, "28: rubber bones excludes an otherwise eligible hit")
+	lives.on = false
+
+
+## 17: the flight eye advances between physics ticks even in slow motion.
+func _review_flight() -> void:
+	lives.set_physics_process(false)
+	var cam := cat.camera
+	var own := cam.global_transform
+	var old_scale := Engine.time_scale
+	Engine.time_scale = 0.25
+	for i in 60:
+		await wait(1)
+		if Engine.get_physics_interpolation_fraction() > 0.05: break
+	lives._t = NineLives.FLIGHT * 0.5
+	lives._old_view = Transform3D(own.basis, own.origin - Vector3.RIGHT * 3.0)
+	lives._old_fov = cam.fov
+	lives._arch = 0.0
+	cam.global_transform = own
+	lives._fly(0.0)
+	var fraction := Engine.get_physics_interpolation_fraction()
+	expect(fraction > 0.05 and cam.global_position.x > own.origin.x - 1.5, "17: the eye advances beyond the last physics tick in slow motion")
+	Engine.time_scale = old_scale
+	cam.global_transform = own
+	lives.set_physics_process(true)
+
+
+## 33: the view remains available until Robin has left the basin.
+func _review_basin() -> void:
+	var h := robin()
+	h.teleport(Vector3(-3.0, 0.0, -1.6), PI)
+	await at_the_mirror()
+	var clear := mirror._is_due(cat)
+	h.teleport(BathParts.BASIN * Vector3(0.0, 0.0, 0.86))
+	expect(clear and not mirror._is_due(cat) and not mirror.over, "33: Robin at the basin postpones the only mirror scene")
+	h.teleport(Vector3(-3.0, 0.0, -1.6), PI)
+	await jump_down()
 
 
 # =====================================================================  what it costs

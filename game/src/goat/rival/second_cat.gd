@@ -107,12 +107,19 @@ func _reset() -> void:
 
 
 func release() -> void:
-	set_active(false)
+	park()
 	for s: Signal in [arrived, landed, stepped]: for c: Dictionary in s.get_connections(): s.disconnect(c.callable)
 	if not _pool.has(self): _pool.append(self)
 
 
+## Between visits only. A brief pause off camera keeps the buffers warm.
+func park() -> void:
+	set_active(false)
+	body.bind_meshes(false)
+
+
 func set_active(on: bool) -> void:
+	if on: body.bind_meshes(true)
 	is_on = on
 	visible = on
 	body.visible = on            # the bell is a top level node, it asks its own parent

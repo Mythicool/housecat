@@ -23,6 +23,7 @@ var _age := 0.0
 func _ready() -> void:
 	name = "VisibleRooms"
 	process_priority = 90        # after the camera has moved
+	World.booted.connect(_use_walls, CONNECT_ONE_SHOT)
 	for n: StringName in Plan.OPENINGS:
 		var o: Dictionary = Plan.OPENINGS[n]
 		if o.run == "x" and o.at == Plan.BOUNDS.end.y:
@@ -32,6 +33,16 @@ func _ready() -> void:
 		_link(o.run, o.at, o.from, o.to, n if o.kind == "door" else &"")
 	_link("x", -1.0, 0.4, 2.4, &"")          # hall and entry are one space
 	for r: StringName in Plan.ROOMS: _left[r] = LINGER
+
+
+## Reuse the inset, open-door wall occluder built for the garden. Indoors
+## it also rejects furniture behind walls during the half-second overlap.
+func _use_walls() -> void:
+	if not on or not World.house or not World.house.garden: return
+	for node in (World.house.garden as Node).get_children():
+		if node is OccluderInstance3D and node.occluder:
+			get_viewport().use_occlusion_culling = true
+			return
 
 
 func _link(run: String, at: float, from: float, to: float, door: StringName) -> void:
@@ -50,7 +61,7 @@ func _link(run: String, at: float, from: float, to: float, door: StringName) -> 
 func attach(room: StringName, node: Node3D) -> void:
 	_extra.get_or_add(room, []).append(node)
 	if node is RigidBody3D and World.house.shadows: World.house.shadows.follow(node, room)
-	node.visible = _left.get(room, 1.0) > 0.0
+	_draw(node, _left.get(room, 1.0) > 0.0)
 
 
 ## The node has gone to another room.
@@ -62,6 +73,7 @@ func move(node: Node3D, from: StringName, to: StringName) -> void:
 ## The node leaves the lists: its room no longer shows or hides it.
 func detach(node: Node3D, room: StringName) -> void:
 	if _extra.has(room): _extra[room].erase(node)
+	if node.has_meta(&"room_culled"): _draw(node, true)
 
 
 func is_open(door: StringName) -> bool:
@@ -77,10 +89,14 @@ func _process(delta: float) -> void:
 		_age = 0.0
 		_last = cam.global_position
 		look(_last)
+	var changed := false
 	for r: StringName in _left:
 		var before: bool = _left[r] > 0.0
 		_left[r] = LINGER if seen.has(r) or not on else _left[r] - delta
-		if (_left[r] > 0.0) != before: _show(r, not before)
+		if (_left[r] > 0.0) == before: continue
+		_show(r, not before)
+		changed = true
+	if changed: _lamps(Plan.room_at(cam.global_position) == &"outside")
 
 
 ## Fills seen for an eye at this place.
@@ -141,9 +157,31 @@ func _show(room: StringName, yes: bool) -> void:
 		var other := false                   # hall and entry share one node
 		for r: StringName in NODES:
 			if r != room and NODES[r] == NODES[room] and _left[r] > 0.0: other = true
-		root.visible = yes or other
+		_draw(root, yes or other)
+		if World.house.shadows: World.house.shadows.show_room(room, yes or other)
 	for n: Variant in _extra.get(room, []):
-		if is_instance_valid(n): (n as Node3D).visible = yes
+		if is_instance_valid(n): _draw(n, yes)
+
+
+## Removing any caster invalidates every local shadow map it touches. Only
+## withdraw the separate colour meshes, leaving moving and shared shadows live.
+func _draw(root: Node3D, yes: bool) -> void:
+	if not World.house or not World.house.shadows:
+		root.visible = yes
+		return
+	if yes:
+		if not root.has_meta(&"room_culled"): return
+		for g: Variant in root.get_meta(&"room_culled"):
+			if is_instance_valid(g): RenderingServer.instance_set_visible(g.get_instance(), g.is_visible_in_tree())
+		root.remove_meta(&"room_culled")
+	elif not root.has_meta(&"room_culled"):
+		var list := []
+		for g: GeometryInstance3D in root.find_children("*", "GeometryInstance3D", true, false):
+			# A leaf can switch back to casting its own shadow while out of view.
+			if g.cast_shadow != GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or g.has_meta(&"leaf_shadow") or not g.is_visible_in_tree(): continue
+			list.append(g)
+			RenderingServer.instance_set_visible(g.get_instance(), false)
+		root.set_meta(&"room_culled", list)
 
 
 ## A lamp shines into the next room, but no further.
@@ -159,6 +197,12 @@ func _lamps(outside := false) -> void:
 		var l: Dictionary = World.light.lamps[id]
 		if l.has("street"): continue
 		var near: bool = not on or lit.has(Plan.room_at(l.light.global_position))
+		# A floor lamp formerly inherited its room's visibility. Ceiling lamps
+		# hang from the shell, so only the neighbour rule applies to them.
+		var parent: Node = l.light.get_parent()
+		while near and parent and parent != World.house:
+			if parent.has_meta(&"room_culled"): near = false
+			parent = parent.get_parent()
 		if near != l.near:
 			l.near = near
 			l.light.visible = l.on and near

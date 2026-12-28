@@ -19,6 +19,13 @@ func _ready() -> void:
 
 func _run() -> void:
 	await go()
+	if World.args.has("gpu-memory"):
+		await wait(3)  # Let the last frames reach the renderer before sampling.
+		var memory := gpu_memory()
+		if memory.is_empty():
+			expect(false, "GPU memory unavailable. Run with a window and a renderer that reports memory (unset BLIND).")
+		else:
+			expect(true, "GPU memory (MiB) video %.2f, textures %.2f, buffers %.2f" % [memory.video, memory.textures, memory.buffers])
 	done()
 
 
@@ -124,6 +131,21 @@ func mouse(rel: Vector2) -> void:
 
 
 # --- speed ---
+## Godot counters in MiB, independent of --extra-gpu-memory-tracking. Video includes other allocations too.
+## Append --gpu-memory after -- on a Bench run, or use -- --auto=bench --gpu-memory for a boot snapshot.
+## Live: t.say(t.gpu_memory()). An empty dictionary means the renderer has no reading.
+func gpu_memory() -> Dictionary:
+	if DisplayServer.get_name() == "headless": return {}
+	var video := RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED)
+	if video <= 0: return {}
+	const MIB := 1048576.0
+	return {
+		"video": video / MIB,
+		"textures": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / MIB,
+		"buffers": RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED) / MIB,
+	}
+
+
 ## Measures the frame rate without a limit. The target is 60 frames per second at 2560 x 1440 with quality 2.
 func perf(label: String, seconds := 4.0) -> Dictionary:
 	var vp := get_viewport().get_viewport_rid()

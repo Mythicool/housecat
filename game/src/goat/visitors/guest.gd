@@ -304,7 +304,7 @@ func _put_mug_back() -> void:
 		mug.linear_velocity = Vector3.ZERO
 		mug.angular_velocity = Vector3.ZERO
 		mug.reset_physics_interpolation()
-		Sfx.play(&"ceramic_s_soft", _table.origin, -4.0)
+		Sfx.play(&"hit_ceramic_s_soft", _table.origin, -4.0)
 	if _sip > 0: he.let_go("r")
 	_set_sip(0)
 	_next_sip = randf_range(16.0, 28.0)
@@ -362,4 +362,42 @@ func clean() -> void:
 	sits = false
 	if is_instance_valid(_hand): _hand.queue_free()
 	if is_instance_valid(mug) and is_instance_valid(he) and he.held("r") == mug: he.drop_now(1)
-	if is_instance_valid(mug) and not mug.is_broken and mug.claimed_by == &"": mug.queue_free()
+	if is_instance_valid(mug) and not mug.is_broken and mug.claimed_by == &"":
+		# The mug waits until nobody sees it, even after this guest is gone.
+		var cleanup := TeaCleanup.new()
+		cleanup.mug = mug
+		cleanup.name = "GuestTea%d" % mug.get_instance_id()
+		mug.add_child(cleanup)
+	mug = null
+
+
+class TeaCleanup extends Timer:
+	var mug: Prop
+
+	func _ready() -> void:
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		wait_time = 0.5
+		timeout.connect(_tidy)
+		Bus.state_changed.connect(_on_state)
+		if World.sim:
+			if (World.sim as Sim)._restoring: return unpack({})
+			(World.sim as Sim).keepers[String(name)] = self
+		_tidy()
+		start()
+
+	func _exit_tree() -> void:
+		if is_instance_valid(World.sim): (World.sim as Sim).keepers.erase(String(name))
+
+	func _on_state(_state: StringName) -> void: _tidy()
+
+	func _tidy() -> void:
+		if not is_instance_valid(mug):
+			queue_free()
+			return
+		if World.state != &"playing" or mug.claimed_by == &"" and not Toys.is_seen(mug.global_position): unpack({})
+
+	func pack() -> Dictionary: return {}
+
+	func unpack(_data: Dictionary) -> void:
+		Secrets.away(mug)
+		queue_free()

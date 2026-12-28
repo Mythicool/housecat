@@ -22,6 +22,7 @@ var ready_ := false
 var played := 0                                ## for the tests
 var cost_usec := 0                             ## time spent here since the test set it to 0
 var listener: AudioListener3D
+var run_lift: Callable = func() -> float: return 1.0   ## RunSounds brings in the cat and tricks. Let the audio step supply it, not the autoload.
 
 var _thread: Thread
 var _wake := Semaphore.new()
@@ -75,35 +76,53 @@ func _ready() -> void:
 	Cfg.changed.connect(func(key: String) -> void:
 		if key.begins_with("audio/"): Space.levels())
 	_thread = Thread.new()                     # starts at once, so the sounds are made while the house is built
-	_thread.start(_work)
+	if _thread.start(_work) != OK:
+		_thread = null
+		bank = null
 
 
 func _exit_tree() -> void:
 	if _thread == null: return
-	_end = true
+	_stop_work()
 	_wake.post()
 	_thread.wait_to_finish()
+	_thread = null
 
 
 # =====================================================================  the sound thread
 
 func _work() -> void:
 	var y := Synth.new()
+	var available := false
 	if y.open():
+		# Voice brings in the speech recipes, even on a cache hit. Load them here only when sound is enabled.
+		var voice: GDScript = load("res://src/audio/voice.gd")
 		bank.fill(y, func(part: float) -> void: share = part)
-		Voice.warm(y)
-		_done.call_deferred()
+		available = not y.failed
+		if available: voice.warm(y)
+	_done.call_deferred(available)
+	if available:
 		bank.save()
-		while not _end:
+		# Each queued job posts once. Shutdown drops pending jobs, wakes the worker
+		# and lets the current job finish before releasing the device on this thread.
+		while not y.failed:
 			_wake.wait()
-			while true:
-				_lock.lock()
-				var job: Variant = _jobs.pop_front()
+			_lock.lock()
+			if _end:
 				_lock.unlock()
-				if job == null or _end: break
-				(job as Callable).call(y)
-		y.close()
-	else: _done.call_deferred()
+				break
+			var job: Callable = _jobs.pop_front()
+			_lock.unlock()
+			job.call(y)
+	_stop_work()
+	y.close()
+
+
+func _stop_work() -> void:
+	_lock.lock()
+	_end = true
+	_jobs.clear()
+	_lock.unlock()
 
 
 ## Gives work to the sound thread. job(y: Synth) runs there, it must not touch nodes.
@@ -111,13 +130,20 @@ func _work() -> void:
 func work(job: Callable, first := false) -> void:
 	if _thread == null: return
 	_lock.lock()
+	if _end:
+		_lock.unlock()
+		return
 	if first: _jobs.push_front(job)
 	else: _jobs.append(job)
 	_lock.unlock()
 	_wake.post()
 
 
-func _done() -> void:
+func _done(available := true) -> void:
+	if not available:
+		bank = null
+		return
+	if not is_inside_tree(): return
 	for i in VOICES:
 		_voices.append(_player())
 		_until.append(0.0)
@@ -199,7 +225,7 @@ func ui(sound: StringName, db := 0.0, pitch := 1.0) -> void:
 	_turn = (_turn + 1) % _flat.size()
 	_flat[_turn].stream = take[0]
 	_flat[_turn].volume_db = bank.rows[n][4] - take[1] + db
-	_flat[_turn].pitch_scale = pitch * (RunSounds.lift() if pitch == 1.0 and bank.rows[n][5].has("climbs") else 1.0)
+	_flat[_turn].pitch_scale = pitch * (run_lift.call() if pitch == 1.0 and bank.rows[n][5].has("climbs") else 1.0)
 	_flat[_turn].play()
 
 
@@ -244,7 +270,7 @@ func _start(n: StringName, pos: Vector3, db: float, pitch: float, bright := 2000
 	var row: Array = bank.rows[n]
 	var take := _take(n)
 	var vary: float = row[5].get("vary", 0.03)
-	if pitch == 1.0 and row[5].has("climbs"): pitch *= RunSounds.lift()
+	if pitch == 1.0 and row[5].has("climbs"): pitch *= run_lift.call()
 	var p := play_stream(take[0], take[1], row[4] + db + randf_range(-0.8, 0.8) * (1.0 if vary > 0.0 else 0.0), pos, pitch * randf_range(1.0 - vary, 1.0 + vary), _group(row))
 	if p and pos == Vector3.ZERO and String(n).begins_with("drum_"): p.bus = &"Music"          # the drums of a run belong to the band
 	if p and bright < space.dull: _shape(p, p.volume_db, bright)

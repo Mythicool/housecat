@@ -32,10 +32,12 @@ static func shoo(s: MindScene) -> void:
 	var d := s.about as WindowDuel
 	s.most = 70.0
 	s.mood(&"oh")
-	s.look(d.maple.c)
+	# The body moves through the garden while its parent stays at the origin.
+	s.look(d.maple.c.body)
 	s.tell(&"notice")
 	one(s, SEES, false)
 	if not await s.empty_hands() or s.over: return
+	if is_instance_valid(d): s.look(d.maple.c.body) # Putting something down borrowed the gaze.
 	for i in 4:
 		if s.over or not is_instance_valid(d) or not d.is_on() or d.phase in [WindowDuel.LEAVES, WindowDuel.TRUCE]: break
 		var w := d.maple.window
@@ -71,7 +73,8 @@ static func shoo(s: MindScene) -> void:
 ## The pillow is round the head, both hands press it to the ears, and so Robin walks through the house.
 static func please(s: MindScene) -> void:
 	var c := s.about as Choir
-	s.most = 75.0
+	# Robin must wait through the slowest song and its last reply.
+	s.most = 120.0
 	if not await s.empty_hands() or s.over: return
 	var hat := EarPillow.new()
 	hat.put_on(s)

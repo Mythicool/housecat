@@ -173,18 +173,26 @@ func _off() -> void:
 	var read := func() -> Dictionary:
 		return {"env": world.environment, "sun": light.sun.visible, "moon": light.moon.visible, "exposure": light.exposure, "paused": light.bounce.paused, "works": light.is_processing()}
 	var before: Dictionary = read.call()
+	var shadow := World.cat.find_child("Shadow", true, false) as VisualInstance3D
+	var layers := shadow.layers if shadow else 0
 	await there()
+	expect(shadow != null and shadow.layers == (layers | 1), "the hall lamps see the cat's shadow")
 	expect(depot.light.shadows() == 4, "four lamps have a shadow")
 	expect(world.environment != before.env, "the hall has air of its own")
 	depot.light.dim(0.2, 0.2)
 	depot.light.alarm(true)
 	await secs(0.5)
 	expect(absf(depot.light._lamps[&"stage"].light.light_energy - 0.2 * depot.light._lamps[&"stage"].energy) < 0.01, "dim() reaches the lamps")
-	await home()
+	# Measure the restoration itself. Ten frames later the house eye has
+	# already adjusted to the doormat, which can be a different room.
+	await depot.leave(&"test")
 	var after: Dictionary = read.call()
+	expect(shadow != null and shadow.layers == layers, "the cat's original shadow layers are restored")
 	for key: Variant in before:
 		var same: bool = absf(before[key] - after[key]) < 0.02 if before[key] is float else before[key] == after[key]
 		expect(same, "%s is back: %s, before %s" % [key, after[key], before[key]])
+	await wait(10)
+	expect(light.exposure > 0 and is_equal_approx(light.exposure, light.env.tonemap_exposure), "the eye adapts to the house again")
 
 
 func _cost() -> void:

@@ -122,6 +122,7 @@ func _ready() -> void:
 	shovel.home = shovel.transform
 	shovel._good = shovel.transform
 	PorchMake.pot(self, Vector3(-6.18, DECK, 5.62))
+	field.deck_shade(self)
 	lights = PorchMake.lights(self, LAMP)
 	_ground()
 	add_child(preload("res://src/goat/porch/back_garden.gd").new())

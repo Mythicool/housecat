@@ -757,8 +757,10 @@ func stroke_cat(seconds := 6.0) -> void:
 		_begin(&"stroke", [[func() -> void: hands.strokes = true, func() -> bool: return _job_time > seconds], [func() -> void: hands.strokes = false, func() -> bool: return true]], true)
 		return
 	var from := cat.global_position
+	# The crossed legs stay solid while the cat lies on them.
+	var stays := motion.posture == &"sit" or motion.posture == &"floor" and cat.floor_body == sleeper
 	var first := _near_job(func() -> Vector3: return cat.global_position + Vector3.UP * 0.18)
-	if motion.posture == &"sit" and global_position.distance_to(cat.global_position) < 1.05:                # on the lap or beside it: Robin stays seated
+	if stays and global_position.distance_to(cat.global_position) < 1.05:                # on the lap or beside it: Robin stays seated
 		first = [func() -> void: _with = "r" if (global_transform.affine_inverse() * cat.global_position).x > -0.05 else "l", func() -> bool: return true]
 	_begin(&"stroke", [first,
 		[func() -> void:
@@ -774,7 +776,7 @@ func stroke_cat(seconds := 6.0) -> void:
 			return _job_time > seconds],
 		[func() -> void:
 			hands.unfollow(_side(_with))
-			look(null), func() -> bool: return _job_time > 0.5]], motion.posture == &"sit")
+			look(null), func() -> bool: return _job_time > 0.5]], stays)
 
 
 ## Fetches the broom, goes to a place and sweeps there for some seconds.

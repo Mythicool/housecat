@@ -2,6 +2,7 @@ extends Node3D
 ## A face pressed onto a crack of the sky: one eye, as wide as six cats are long, its lids, its lashes, and a torch beside it. It only looks and moves here, look.gd says when.
 ##   come(crack, x)   leave()   here: 0 .. 1        look_to(world place)   lids_to(1.0)   blink(true) slowly   squeeze_shut(2.0)
 
+const Plain := preload("res://src/under/plain.gd")
 const SKY := 24.0
 const BALL := 1.75
 const FRONT := 24.14             ## y of the ball's lowest point
@@ -288,9 +289,8 @@ func _make_torch(under: Node3D) -> void:
 	var Giant := load("res://src/under/giant.gd")
 	var iron: Material = Giant.old("black_metal", Color(1.0, 1.0, 1.05), 4.0, {"dust": 0.1, "worn": 0.7, "grime": 0.3})
 	await under.call(&"breath")
-	_lens = StandardMaterial3D.new()
+	_lens = Plain.lamp()
 	_lens.albedo_color = Color(0.85, 0.85, 0.8)
-	_lens.emission_enabled = true
 	_lens.emission = Color(1.0, 0.95, 0.84)
 	_lens.emission_energy_multiplier = 0.0
 	var k := Kit.new()

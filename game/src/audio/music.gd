@@ -47,9 +47,17 @@ func _ready() -> void:
 	Bus.mischief.connect(func(_k: StringName, _w: Node, points: int, _at: Vector3) -> void: _chain = minf(_chain + clampf(points * 0.02, 0.05, 0.4), 1.2))
 	Bus.moment.connect(func(weight: float, _at: Vector3) -> void: if weight > 0.7: breathe())
 	Bus.human_slipped.connect(func(_c: StringName, _d: Array, _p: Vector3) -> void: breathe())
-	Sfx.work(func(y: Synth) -> void:
-		band.load_from(Sfx.bank, y)
-		_loaded = true)
+	Sfx.work(_load_band.bind(band, Sfx.bank, _band_ready))
+
+
+# The scene can go away while these jobs run. Keep the trio and the playback alive,
+# and leave the Music node and its flags on the main thread.
+static func _load_band(y: Synth, trio: Band, bank: Bank, done: Callable) -> void:
+	if trio.load_from(bank, y) and done.is_valid(): done.call_deferred()
+
+
+func _band_ready() -> void:
+	_loaded = true
 
 
 ## Silence, at once. Not when it does not play, and not twice in a row.
@@ -80,12 +88,19 @@ func _process(dt: float) -> void:
 	if _size - _out.get_frames_available() > int(AHEAD * 44100.0): return
 	_busy = true
 	band.push = 1.0 + clampf(run - 1.0, 0.0, 3.5) * 0.10
-	Sfx.work(func(y: Synth) -> void:
-		var t0 := Time.get_ticks_usec()
-		_out.push_buffer(band.next(y, want))
-		playing = band.mode
-		cost_ms = (Time.get_ticks_usec() - t0) / 1000.0
-		_busy = false, true)
+	Sfx.work(_beat.bind(band, want, _out, _beat_ready), true)
+
+
+static func _beat(y: Synth, trio: Band, want: int, playback: AudioStreamGeneratorPlayback, done: Callable) -> void:
+	var t0 := Time.get_ticks_usec()
+	playback.push_buffer(trio.next(y, want))
+	if done.is_valid(): done.call_deferred(trio.mode, (Time.get_ticks_usec() - t0) / 1000.0)
+
+
+func _beat_ready(mode: int, ms: float) -> void:
+	playing = mode
+	cost_ms = ms
+	_busy = false
 
 
 ## What the band should do now.

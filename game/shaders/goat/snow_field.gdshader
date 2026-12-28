@@ -7,6 +7,7 @@ global uniform vec3 sky_down;
 global uniform float night;
 uniform sampler2D high : filter_linear, repeat_disable;
 uniform sampler2D untouched : filter_linear, repeat_disable;
+uniform sampler2D deck_contact : filter_linear, repeat_disable, hint_default_black;
 uniform vec2 cells = vec2(200.0);
 uniform float cell = 0.025;
 uniform bool join_lawn = false;
@@ -15,6 +16,7 @@ varying float lawn;
 varying float bank;
 varying vec3 lawn_normal;
 varying float depth;
+varying float deck_shade;
 
 float hash(vec2 p) { uvec2 q = uvec2(ivec2(p) + 65536); uint n = q.x * 1597334677u ^ q.y * 3812015801u; n = n * 1664525u + 1013904223u; n ^= n >> 16u; n *= 1664525u; return float(n ^ (n >> 15u)) / 4294967295.0; }
 // Reuse the four values for the height and its exact derivatives. This
@@ -99,6 +101,10 @@ void vertex() {
 		// Even the highest ripple or kicked-up lip must end under the crust.
 		top = mix(min(top, VERTEX.y - 0.014), top, smoothstep(0.025, 0.10, inset));
 	}
+	// The map has exactly one sample at each snow vertex. Let the shade
+	// fall away as the outer edge joins the lawn or the cat digs down.
+	deck_shade = textureLod(deck_contact, UV, 0.0).r * (1.0 - lawn)
+		* (1.0 - smoothstep(0.025, 0.105, depth));
 	VERTEX.y = top;
 	wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	NORMAL = vec3(0.0, 1.0, 0.0);
@@ -157,6 +163,7 @@ void fragment() {
 	n = normalize(mix(n, lawn_normal, lawn));
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	ALBEDO = mix(vec3(0.80, 0.84, 0.90), vec3(0.70, 0.79, 0.92), pit * 0.8);
+	ALBEDO *= 1.0 - vec3(1.0, 0.90, 0.74) * deck_shade;
 	ALBEDO *= 1.0 + loose * close * (1.0 - lawn) - vec3(0.085, 0.057, 0.026) * (cut - wall);
 	if (bank > 0.0) {
 		// Continue outdoor.gdshader's wind pattern up the bank, yielding to tracks.
@@ -178,7 +185,6 @@ void fragment() {
 	IRRADIANCE = vec4(l * mix(vec3(1.0), vec3(0.42, 0.52, 0.66), pit), 1.0);
 	RADIANCE = vec4(0.0);
 	ROUGHNESS = 0.9;
-	SSS_STRENGTH = 0.0;
 }
 
 // light goes a little way into the snow, so there is no hard edge between day and shadow. Some crystals happen to face the eye.

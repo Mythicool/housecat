@@ -122,6 +122,13 @@ func _detail_cost() -> void:
 	look(shed.global_position + Vector3(-0.34, 0.44, 0.54), shed.global_position + Vector3(-0.26, 0.46, 0.2), 50.0)
 	await _paired_cost("firewood", pile)
 	if World.args.has("pictures"): await snap("rings")
+	# Look along the landing rail from the ramp, including its snow.
+	var rails: Array[GeometryInstance3D] = []
+	for piece: String in ["Rail", "Bars", "RailSnow"]:
+		rails.append(porch.get_node(piece) as GeometryInstance3D)
+	look(Vector3(-1.82, 0.24, 6.37), Vector3(-2.35, 0.37, 7.11), 68.0)
+	await _paired_cost("rail", rails)
+	if World.args.has("pictures"): await snap("uprights")
 	# Finish with the lamp and the small pieces that catch its light.
 	# Let the clock notify the porch before freezing this last view.
 	get_tree().paused = false
@@ -190,6 +197,16 @@ func _sample_detail(label: String) -> PackedFloat64Array:
 
 
 func _geometry() -> void:
+	# The plank and snow cross in this strip. Here the old height-only
+	# correction left a print 7 mm above the crust on the way back in.
+	var ramp := porch.get_node(^"BackGarden/Ramp") as StaticBody3D
+	var at := Vector3(-1.245544, 0, 6.331896)
+	at.y = garden.snow_level(at.x, at.z)
+	var stamp := Prints.snow_step(garden, at, -ramp.global_basis.x, 0.0)
+	var gap := stamp.origin.y - at.y
+	expect(gap > 0.0 and gap < 0.005 and stamp.basis.x.length() > 1.5
+			and stamp.basis.y.normalized().dot(Prints.snow_normal(garden, at)) > 0.9999,
+			"return track at the plank crossing follows the snow (%.2f mm above crust)" % (gap * 1000.0))
 	var bad := []
 	for j in 10:
 		for i in 25:
@@ -258,7 +275,11 @@ func _walk() -> void:
 		if prints.multimesh.get_instance_color(i).r > 0.5: continue
 		var p := prints.multimesh.get_instance_transform(i).origin
 		if p.z > 7.3: continue
-		clear = maxf(clear, absf(p.y - garden.snow_level(p.x, p.z)))
+		var delta := p.y - garden.snow_level(p.x, p.z)
+		if absf(delta) >= 0.005:
+			print("  ramp print %d at %s, gap %.2f mm, colour %s, data %s" % [i, p, delta * 1000.0,
+				prints.multimesh.get_instance_color(i), prints.multimesh.get_instance_custom_data(i)])
+		clear = maxf(clear, absf(delta))
 	expect(clear < 0.005, "snow prints stay below the ramp (worst %.2f mm above crust)" % (clear * 1000.0))
 	expect(not porch.mole.on and cat.rescues == rescues and porch.door.passes >= 2, "whole round trip without a rescue")
 	bot.let_go_all()

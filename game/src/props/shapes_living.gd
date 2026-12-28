@@ -10,12 +10,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"cushion":
 			var s: float = o.get("size", 0.42) if not o.get("size") is Vector3 else o.size.x
 			_cushion(k, c, s, int(o.get("cover", 0)))
-		&"book":
-			var s: Vector3 = o.get("size", Vector3(0.14, 0.024, 0.21))
-			if o.get("upright", false):       # the size of a standing book is thickness, height, depth. The back looks to the front
-				LivingBooks.book(k, Kit.put(0, 0, -s.z * 0.5), Vector3(s.x, s.y, s.z), c)
-				return true
-			LivingBooks.book(k, Kit.put(-s.x * 0.5, s.y * 0.5, 0, 90) * Transform3D(Basis(Vector3(0, 0, 1), PI * 0.5), Vector3(s.z * 0.5, 0, 0)), Vector3(s.y, s.z, s.x), c)
+		&"book": _bound_book(k, o, c)
 		&"remote": _remote(k)
 		&"yarn_ball": _yarn(k, c)
 		&"slipper": _slipper(k, c, o)
@@ -31,6 +26,175 @@ static func build(k: Kit, kind: StringName, o: Dictionary) -> bool:
 		&"feather": _feather(k)
 		_: return false
 	return true
+
+
+## Loose volumes only. Work with the book lying face up, +X across the
+## boards, +Z from head to tail and the rounded back along the left.
+static func _bound_book(k: Kit, o: Dictionary, c: Color) -> void:
+	var s: Vector3 = o.get("size", Vector3(0.14, 0.024, 0.21))
+	var upright: bool = o.get("upright", false)
+	var title := String(o.get("title", ""))
+	var stock := _book_stock(title, c, upright, s)
+	var colour: Color = o.get("color", Color(stock[3]))
+	var t := s.x if upright else s.y
+	# The old six-point back sampled its deepest point at 0.2, not
+	# 0.0. Keep the old box to the fraction of a millimetre, including
+	# the 0.2 mm setback on the outer boards.
+	var rise := 0.96 * minf(0.16 * t, 0.005)
+	var w := (s.z if upright else s.x) + rise - 0.0002
+	var h := s.y if upright else s.z
+	var offset := -0.5 * (rise + 0.0002)
+	var centre := Vector3(offset, 0.5 * t, 0)
+	var axes := Basis.IDENTITY
+	if upright:
+		axes = Basis(Vector3.BACK, Vector3.LEFT, Vector3.DOWN)
+		centre = Vector3(0, h * 0.5, offset)
+	elif title in ["A Field Guide to Birds", "Winter Stories", "The Night Garden", "Letters Home"]:
+		# These stacks were laid upside down to make the old spines legible.
+		axes = Basis(Vector3.RIGHT, Vector3.DOWN, Vector3.FORWARD)
+	elif title in ["Poems", "Old Gardens", "Home", "Winter walks", "Local birds",
+			"Footpaths and bridleways", "Street atlas", "field notebook"]:
+		# Put the binding along the room edge inside the same footprint.
+		axes = Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT) if title in ["Poems", "Old Gardens", "Home"] else Basis(Vector3.FORWARD, Vector3.UP, Vector3.RIGHT)
+		var swap := h
+		h = w
+		w = swap
+	var save := k.frame
+	var shift := k.shift
+	k.shift = false
+	k.frame = save * Transform3D(axes, centre - axes * Vector3(w * 0.5 - rise, 0, h * 0.5))
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/bound_book.gdshader")
+	ink.set_shader_parameter(&"upper_line", _book_letters(stock[0]))
+	ink.set_shader_parameter(&"lower_line", _book_letters(stock[1]))
+	ink.set_shader_parameter(&"motif", int(stock[2]))
+	ink.set_shader_parameter(&"volume", int(title.get_slice(" ", 2)) if title.begins_with("office reference ") else 0)
+	ink.set_shader_parameter(&"extent", Vector3(w - rise, t, h) * 1000.0)
+	var linen := TexBaker.get_set(&"linen")
+	ink.set_shader_parameter(&"cloth", linen.albedo)
+	ink.set_shader_parameter(&"weave", linen.relief)
+
+	var half := t * 0.5
+	var edge := w - rise
+	var inverse := k.frame.affine_inverse()
+	# A shallow joint impressed into each board beside the spine. The
+	# two return edges end beneath the wrapper, at the pasted endpaper.
+	var profile := [[0.0, -0.00218], [0.0, -0.00039], [-0.00053, 0.0], [-0.0044, 0.0],
+		[-0.0064, -0.00054], [-0.0078, -0.00054], [-0.0098, 0.0],
+		[0.00045 - edge, 0.0], [-edge, -0.00046], [-edge, -0.00177],
+		[0.00041 - edge, -0.00218], [-0.0001, -0.00218]]
+	var pose := k.frame
+	for sign_y: float in [1.0, -1.0]:
+		k.tint = Color(colour, 1.0 if sign_y > 0 else 0.9)
+		k.frame = pose * Transform3D(Basis.from_scale(Vector3(1, sign_y, 1)), Vector3.ZERO)
+		k.trim(profile, [Vector3(0, half, 0), Vector3(0, half, h)], Vector3.UP, ink, false, 0)
+	k.frame = pose
+	var mesh: Kit.Buf = k._bufs[ink]
+	for i in mesh.v.size():
+		var p := inverse * mesh.v[i]
+		mesh.uv[i] = Vector2(p.x, p.z) * 1000.0
+	_binding_back(k, ink, colour, h, half, rise)
+	_book_leaves(k, ink, edge, h, half, int(stock[2]))
+	k.shift = shift
+	k.frame = save
+	k.tint = Color.WHITE
+
+
+## Upper and lower lines of the title, cover design, and a cloth
+## colour where a shelf has not already specified one.
+static func _book_stock(title: String, c: Color, upright: bool, size: Vector3) -> Array:
+	match title:
+		"A Field Guide to Birds": return ["A FIELD", "GUIDE TO BIRDS", 0, "365955"]
+		"Winter Stories": return ["WINTER", "STORIES", 1, "914c39"]
+		"The Night Garden": return ["THE NIGHT", "GARDEN", 2, "ae783e"]
+		"Letters Home": return ["LETTERS", "HOME", 3, "3d5269"]
+		"Poems": return ["POEMS", "", 3, "8d4b47"]
+		"Old Gardens": return ["OLD", "GARDENS", 2, "406352"]
+		"Home": return ["HOME", "", 4, "33536a"]
+		"Winter walks": return ["WINTER", "WALKS", 1, "345c65"]
+		"Local birds": return ["LOCAL", "BIRDS", 0, "9a4c34"]
+		"Footpaths and bridleways": return ["FOOTPATHS", "AND BRIDLEWAYS", 6, "596548"]
+		"Street atlas": return ["STREET", "ATLAS", 5, "214967"]
+		"unpacking inventory": return ["UNPACKING", "INVENTORY", 7, "835040"]
+		"field notebook": return ["FIELD", "NOTEBOOK", 7, "395957"]
+		"a novel, open since October": return ["SINCE", "OCTOBER", 2, "365951"]
+	if title.begins_with("office reference "): return ["OFFICE", "REFERENCE", 8, "61513f"]
+	if upright:
+		if c.r > 0.65: return ["POCKET", "ATLAS", 5, "dfc99f"]
+		if c.b > c.r: return ["AFTER THE", "FROST", 1, "243550"]
+		if c.r > 0.5: return ["THE OLD", "HOUSE", 4, "884533"]
+		return ["FLIGHT", "OF OWLS", 0, "613145"]
+	if is_equal_approx(size.x, 0.17):
+		if c.r > 0.65: return ["WILD", "THYME", 2, "e1cfad"]
+		if c.r > c.b: return ["PAPER", "BOATS", 9, "995338"]
+		return ["THE MOON", "DIAL", 5, "253556"]
+	if is_equal_approx(size.x, 0.135): return ["A TIDAL", "YEAR", 9, "b34c2e"]
+	if c.r > c.b: return ["THE RED", "ROOK", 0, "9f4235"]
+	if c.g > c.b: return ["SINCE", "OCTOBER", 2, "34574d"]
+	return ["HARBOUR", "LIGHTS", 10, "243954"]
+
+
+## Three 30-bit integers of five six-bit character codes, plus the count.
+static func _book_letters(line: String) -> Vector4i:
+	var packed := Vector4i(0, 0, 0, mini(15, line.length()))
+	for i in packed.w:
+		var code := " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.".find(line.substr(i, 1))
+		packed[floori(i / 5.0)] |= maxi(0, code) << ((i % 5) * 6)
+	return packed
+
+
+## A hollow, cloth-covered spine with a woven headband visible between
+## the covers. The cloth folds back onto the end of the page block.
+static func _binding_back(k: Kit, ink: Material, c: Color, h: float, half: float, rise: float) -> void:
+	var ends := [0.0, 0.00152, h - 0.00152, h]
+	k.tint = Color(c, 0.8)
+	var spine := func(u: float, v: float) -> Vector3:
+		var a := 1.0 - 2.0 * v
+		var z: float = ends[roundi(u * 3.0)]
+		var depth := rise * (0.78 if z <= 0 or z >= h else 1.0)
+		return Vector3(0.00022 - (depth + 0.00022) * (1.0 - a * a), a * (half - 0.00042), z)
+	var buf: Kit.Buf = k._bufs[ink]
+	var first := buf.v.size()
+	k.sheet(3, 6, spine, Kit.HERE, ink, Vector2(h, 2 * half) * 1000.0)
+	for i in range(first, buf.v.size()):
+		buf.uv[i].x = float(ends[(i - first) % 4]) * 1000.0
+	for tail: bool in [false, true]:
+		k.tint = Color(c, 0.3)
+		var fold := func(u: float, v: float) -> Vector3:
+			var a := (1.0 - 2.0 * u) * (-1.0 if tail else 1.0)
+			var z := 0.0031 if v > 0.5 else v * 0.00112
+			var x := 0.00022 - (0.78 * rise + 0.00022) * (1.0 - a * a) if v < 0.5 else 0.00142
+			return Vector3(x, a * (half - (0.00042 if v < 0.5 else 0.00213)), h - z if tail else z)
+		k.sheet(6, 2, fold, Kit.HERE, ink, Vector2(2 * half, rise + 0.004) * 1000.0)
+
+
+## A hollow fore edge, with a slight alternating inset at each gathering.
+static func _book_leaves(k: Kit, ink: Material, edge: float, h: float, half: float, motif: int) -> void:
+	var block := half - 0.00213
+	var leaf := func(v: float) -> Vector2:
+		var a := 1.0 - 2.0 * v
+		return Vector2(edge - 0.00448 + 0.00129 * a * a + 0.00019 * (roundi(8 * v) % 2), block * a)
+	k.tint = Color(0.96, 0.909, 0.796, 0.6)
+	k.sheet(1, 8, func(u: float, v: float) -> Vector3:
+		var p: Vector2 = leaf.call(v)
+		return Vector3(p.x, p.y, lerpf(h - 0.003, 0.003, u)),
+		Kit.HERE, ink, Vector2(h - 0.006, 2 * block) * 1000.0)
+	for tail: bool in [false, true]:
+		k.sheet(1, 8, func(u: float, v: float) -> Vector3:
+			var p: Vector2 = leaf.call(v)
+			return Vector3(lerpf(0.00018, p.x, u if tail else 1.0 - u), p.y, h - 0.003 if tail else 0.003),
+			Kit.HERE, ink, Vector2(edge - 0.004, 2 * block) * 1000.0)
+	if motif in [0, 2, 3, 7, 9]:
+		# A narrow silk marker tucked back into the tail, forked at the tip.
+		k.tint = Color(0.78, 0.35, 0.19, 0.4) if motif != 0 else Color(0.90, 0.72, 0.33, 0.4)
+		var x := edge * 0.31
+		var z := h - 0.00279
+		for i in 2:
+			var x0 := x + (i - 1) * 0.00355
+			var a := -block * (0.62 if i == 0 else 0.41)
+			var b := -block * (0.62 if i == 1 else 0.41)
+			k.quad(Vector3(x0, block, z), Vector3(x0 + 0.00355, block, z),
+				Vector3(x0 + 0.0047, b, z), Vector3(x0 + 0.00115, a, z), ink)
 
 
 ## Two cuts of cloth meet on a continuous piped seam. Work in the upright
@@ -399,7 +563,7 @@ static func _fibres(product: int) -> ShaderMaterial:
 
 ## Each winding crosses the one below, pressing its three strands into
 ## the underlying wool. Close the outside edges underneath the core.
-static func _winding(k: Kit, thread: Material, poles: Array[Vector3], layer: int, c: Color) -> void:
+static func _winding(k: Kit, thread: Material, poles: Array[Vector3], layer: int, c: Color, lint: Material, fine: bool) -> void:
 	var axis := poles[layer]
 	var a := axis.cross(Vector3.UP).normalized()
 	var b := axis.cross(a)
@@ -419,15 +583,35 @@ static func _winding(k: Kit, thread: Material, poles: Array[Vector3], layer: int
 		if u == 0 or u == 1: radius = 0.03512
 		return ball + radial * radius
 	k.tint = c.lightened(0.023 * (1.0 + sin(phase))) if layer % 2 else c.darkened(0.035 * (1.0 + cos(phase)))
-	k._grid(6, 22, wind, k.frame, thread, Vector2.ZERO, Vector2(3, 0.2375), false)
+	var across := 18 if fine else 6
+	var around := 72 if fine else 22
+	k._grid(across, around, wind, k.frame, thread, Vector2.ZERO, Vector2(3, 0.2375), false)
 	var buf: Kit.Buf = k._bufs[thread]
-	var start := buf.n.size() - 23 * 7
-	for i in 7:
-		var finish := start + 22 * 7 + i
+	var start := buf.n.size() - (around + 1) * (across + 1)
+	for i in across + 1:
+		var finish := start + around * (across + 1) + i
 		var n := (buf.n[start + i] + buf.n[finish]).normalized()
 		buf.n[start + i] = n
 		buf.n[finish] = n
 	# A few short loops lift out of the outer yarn, returning to that same winding.
+	if fine and layer >= 5:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 1381 + layer
+		for i in 40:
+			var u := ((i % 3) + rng.randf_range(0.32, 0.68)) / 3.0
+			var v := (i + rng.randf()) / 40.0
+			var length := rng.randf_range(0.006, 0.018)
+			var drift := rng.randf_range(-0.071, 0.071)
+			var loft := rng.randf_range(0.00024, 0.00087)
+			var loop := []
+			for j in 6:
+				var f := j / 5.0
+				var p: Vector3 = wind.call(u + f * drift, v + length * f)
+				var high := loft * sin(f * PI) if j > 0 and j < 5 else -0.00065
+				loop.append(p + (p - ball).normalized() * high)
+			k.tint = c.lightened(rng.randf_range(0.045, 0.14))
+			k.tube(loop, rng.randf_range(0.000039, 0.000084), Kit.HERE, lint, false, 0, 3)
+		return
 	if layer < 7: return
 	for i in 3:
 		var u := (i + 0.5) / 3.0
@@ -439,17 +623,17 @@ static func _winding(k: Kit, thread: Material, poles: Array[Vector3], layer: int
 			p - tangent * 0.0009 + normal * 0.00039,
 			p + tangent * 0.00104 + axis * 0.00039 + normal * 0.00059,
 			p + tangent * 0.00268 + axis * 0.00068 - normal * 0.00135]
-		k.tube(arc, 0.000115, Kit.HERE, _finish(k, &"cotton", c.lightened(0.084)), false, 0, 3)
+		k.tint = c.lightened(0.084)
+		k.tube(arc, 0.000115, Kit.HERE, lint, false, 0, 3)
 
 
-static func _yarn(k: Kit, c: Color) -> void:
-	var thread := _fibres(0)
-	var shifted := k.shift
-	k.shift = false
+## The large ball pays out its own moving strand. Both sizes share the
+## same winding directions, colours and fit before adding the loose end.
+static func wound_ball(k: Kit, c: Color, thread: Material, lint: Material, fine := false) -> void:
 	k.tint = c.darkened(0.16)
 	# Hide the ends of the underlying winding beneath the last turn.
 	var yaw := 0.41 if c.b > c.r else 0.0
-	k.sphere(0.03668, Kit.put(0, 0.038, 0, rad_to_deg(yaw), 90), thread, 16)
+	k.sphere(0.03668, Kit.put(0, 0.038, 0, rad_to_deg(yaw), 90), thread, 48 if fine else 16)
 	var buf: Kit.Buf = k._bufs[thread]
 	for i in buf.uv.size():
 		var uv := buf.uv[i]
@@ -462,9 +646,17 @@ static func _yarn(k: Kit, c: Color) -> void:
 		Vector3(0.18, -0.89, 0.41), Vector3(0.83, 0.3, -0.47), Vector3(0.94, -0.36, 0.02)]
 	var turn := Basis(Vector3.UP, yaw)
 	for i in poles.size(): poles[i] = turn * poles[i].normalized()
-	for i in poles.size(): _winding(k, thread, poles, i, c)
+	for i in poles.size(): _winding(k, thread, poles, i, c, lint, fine)
 	# Fit the sphere before the strand, which never enlarges the rolling radius.
 	_cloth_fit(k, Vector3(-0.038555, -0.00058, -0.038024), Vector3(0.038555, 0.076621, 0.038502))
+
+
+static func _yarn(k: Kit, c: Color) -> void:
+	var thread := _fibres(0)
+	var shifted := k.shift
+	k.shift = false
+	wound_ball(k, c, thread, Mats.of(&"cotton"))
+	var buf: Kit.Buf = k._bufs[thread]
 	var trail := [Vector3(0.019, 0.014, 0.013), Vector3(0.023, 0.012, 0.017), Vector3(0.027, 0.0095, 0.020),
 		Vector3(0.030, 0.0067, 0.024), Vector3(0.034, 0.0041, 0.028), Vector3(0.038, 0.0022, 0.031),
 		Vector3(0.043, 0.0015, 0.033), Vector3(0.049, 0.0015, 0.034), Vector3(0.055, 0.0015, 0.033),

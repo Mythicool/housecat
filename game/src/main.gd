@@ -4,12 +4,19 @@ extends Node
 
 const MODULES: Array[String] = ["core", "gen", "house", "props", "cat", "human", "sim", "audio", "ui", "goat"]
 const TIMES := "user://boot_times.json"
+const SCRIPTS := "Learning the house rules"
 
 var loading: Node                ## has tell(share: float, words: String) and finish()
-var timings := {}
+var timings := {}                ## seconds inside run(), including its own awaits (used by room tests)
+var frames := {}                 ## seconds from a step returning to the next step starting, including the last Ready frame
+var engine_seconds := 0.0        ## Godot's monotonic clock starts before autoloads and main.gd
+var scripts_seconds := 0.0
+var boot_seconds := 0.0
+var _reader: Thread
 
 
 func _ready() -> void:
+	engine_seconds = Time.get_ticks_usec() / 1e6
 	World.main = self
 	World.stage = $Stage
 	World.read_args()
@@ -22,39 +29,87 @@ func _ready() -> void:
 		get_window().move_to_center()
 		get_window().grab_focus()
 	_make_loading()
-	await get_tree().process_frame
 	await _boot()
+	boot_seconds = Time.get_ticks_usec() / 1e6
 	World.is_booted = true
 	World.booted.emit()
 	if World.is_test: _start_test(World.arg("auto"))
 
 
-func _boot() -> void:
+## One reader: many modules depend on the same scripts. Keep all references until steps() has run on the main thread.
+static func _read_scripts(paths: PackedStringArray) -> Array[GDScript]:
+	var scripts: Array[GDScript] = []
+	for path in paths: scripts.append(load(path))
+	var goat := paths.find("res://src/goat/boot.gd")
+	if goat >= 0 and scripts[goat]: scripts.append_array(scripts[goat].warm())
+	return scripts
+
+
+func _exit_tree() -> void:
+	if _reader and _reader.is_started(): _reader.wait_to_finish()
+
+
+func _collect() -> Array[Dictionary]:
 	var wanted := World.arg("mods")
-	var steps: Array[Dictionary] = []
+	var selected := wanted.split(",")
+	var paths := PackedStringArray()
 	for m in MODULES:
-		if wanted != "" and not wanted.split(",").has(m): continue
+		if wanted != "" and not selected.has(m): continue
 		var p := "res://src/%s/boot.gd" % m
-		if not ResourceLoader.exists(p): continue
-		for s: Dictionary in load(p).steps(): steps.append(s)
-	steps.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.at < b.at)
-	var known := _known_times()
-	var total := 0.0
-	for s in steps: total += known.get(s.name, 0.3)
-	var done := 0.0
-	for s in steps:
-		loading.tell(done / maxf(total, 0.001), s.name)
+		if ResourceLoader.exists(p): paths.append(p)
+	var scripts: Array[GDScript] = []
+	var steps: Array[Dictionary] = []
+	if paths.is_empty():
 		await get_tree().process_frame
-		var t0 := Time.get_ticks_usec()
-		await s.run.call()
-		timings[s.name] = (Time.get_ticks_usec() - t0) / 1e6
-		done += known.get(s.name, 0.3)
-	loading.tell(1.0, "Ready")
+		return steps
+	_reader = Thread.new()
+	var started := _reader.start(_read_scripts.bind(paths)) == OK
 	await get_tree().process_frame
+	if started:
+		while _reader.is_alive(): await get_tree().process_frame
+		scripts = _reader.wait_to_finish()
+	else:
+		scripts = _read_scripts(paths)
+	_reader = null
+	for i in paths.size():
+		for s: Dictionary in scripts[i].steps(): steps.append(s)
+	steps.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.at < b.at)
+	return steps
+
+
+func _boot() -> void:
+	loading.tell(0.0, SCRIPTS)
+	var start := Time.get_ticks_usec()
+	var steps := await _collect()
+	scripts_seconds = (Time.get_ticks_usec() - start) / 1e6
+	var known := _known_times()
+	var done := scripts_seconds
+	var total := done
+	for s in steps: total += known.get(s.name, 0.3)
+	total = maxf(total, 0.001)
+	if steps.is_empty(): loading.tell(1.0, "Ready")
+	else: loading.tell(done / total, steps[0].name)
+	await get_tree().process_frame
+	var t0 := Time.get_ticks_usec()
+	for i in steps.size():
+		var s := steps[i]
+		await s.run.call()
+		var end := Time.get_ticks_usec()
+		timings[s.name] = (end - t0) / 1e6
+		done += known.get(s.name, 0.3)
+		if i + 1 < steps.size(): loading.tell(done / total, steps[i + 1].name)
+		else: loading.tell(1.0, "Ready")
+		await get_tree().process_frame
+		t0 = Time.get_ticks_usec()
+		frames[s.name] = (t0 - end) / 1e6
 	loading.finish()
-	if World.is_test and World.arg("auto") != "t_boot": return          # half a house has other times, and tests that run side by side would write over each other
+	if World.arg("mods") != "" or World.arg("rooms") != "": return
+	if World.is_test and World.arg("auto") != "t_boot": return
+	# The loading screen sums these weights. It never sees the time before main, nor a second copy of the total.
+	var weights := {SCRIPTS: scripts_seconds}
+	for step: String in timings: weights[step] = timings[step] + frames[step]
 	var f := FileAccess.open(TIMES, FileAccess.WRITE)
-	if f: f.store_string(JSON.stringify(timings))
+	if f: f.store_string(JSON.stringify(weights))
 
 
 func _known_times() -> Dictionary:

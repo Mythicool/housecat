@@ -70,6 +70,7 @@ static func north(root: Node3D) -> void:
 	var middle := P.door(root, "DoorMid", f, _r(WALLS[4] + g, row[0], mid - g, row[1]), FACE, true, P.SAGE)
 	_wake([middle, P.door(root, "DoorRight", f, _r(mid + g, row[0], WALLS[5] - g, row[1]), FACE, false, P.SAGE)], boards[4])
 	P.ajar(middle, 0.035)                          # it never shuts properly
+	k.lod_edge = 0.0016
 	P.build_boxy(k, root, "NorthRun")
 
 
@@ -429,6 +430,7 @@ static func west(root: Node3D) -> void:
 		for z: float in [-0.10, -0.19]: d.lathe([[0.0, 0.0], [0.031, 0.0], [0.033, 0.01], [0.033, 0.17], [0.012, 0.215], [0.012, 0.25], [0.0, 0.25]], Vector3(0, 0.034, z), P.m(d, &"gloss", Color(0.24, 0.30, 0.13)), 0.004, 18)
 		for i in 3: d.box(Vector3(0.004, 0.30, 0.16 + 0.02 * i), Vector3(-0.025 + 0.022 * i, 0.185, -0.35), P.m(d, &"brushed_metal"), 0.001), false)
 	l.sound = &"drawer"
+	k.lod_edge = 0.0016
 	P.build_boxy(k, root, "WestRun")
 
 
@@ -463,6 +465,7 @@ static func wall_units(root: Node3D) -> void:
 	treats.add_to_group("treat_cupboard")
 	treats.latch = 0.9
 	_wake([treats], right[1])
+	k.lod_edge = 0.0016
 	P.build_boxy(k, root, "WallUnits")
 
 

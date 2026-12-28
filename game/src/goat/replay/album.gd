@@ -22,7 +22,8 @@ static var me: Album
 
 var shots: Array = []            ## {file, words, day}, the oldest first
 var _next := 1
-var _dir := "user://album/"
+var _dir := ""
+var _test: PetCams.TestMedia
 
 
 static func steps() -> Array:
@@ -37,14 +38,17 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	if World.is_test: _dir = "user://album_test_%s/" % World.arg("life", str(OS.get_process_id()))
-	DirAccess.make_dir_recursive_absolute(_dir)
+	if World.is_test:
+		_test = PetCams.TestMedia.for_run(World.main, "album")
+		_dir = _test.path
+	else:
+		_dir = "user://album/"
+		DirAccess.make_dir_recursive_absolute(_dir)
 	(World.sim as Sim).keepers["album"] = self
 
 
 func _exit_tree() -> void:
 	if me == self: me = null
-	if World.is_test and not World.args.has("life"): PetCams._wipe(_dir)
 
 
 # --- the pictures ---
@@ -65,15 +69,20 @@ func add(i: Image, words: String, day := -1) -> Dictionary:
 	if i == null or i.is_empty(): return {}
 	i.convert(Image.FORMAT_RGB8)
 	var s := {"file": "shot_%d.jpg" % _next, "words": words, "day": day if day >= 0 else (World.clock.day if World.clock else 1)}
+	if _dir.is_empty() or (_test and not _test.claim(_dir + s.file)): return {}
 	if i.save_jpg(_dir + s.file, 0.88) != OK: return {}
 	_next += 1
 	shots.append(s)
-	while shots.size() > MOST: DirAccess.remove_absolute(_dir + str(shots.pop_front().file))
+	while shots.size() > MOST:
+		var old := _dir + str(shots.pop_front().file)
+		if _test: _test.discard(old)
+		else: DirAccess.remove_absolute(old)
 	return s
 
 
 func texture_of(s: Dictionary) -> Texture2D:
 	var path := _dir + str(s.file)
+	if _dir.is_empty() or (_test and not _test.owns(path)): return null
 	if not FileAccess.file_exists(path): return null
 	var i := Image.load_from_file(path)
 	return ImageTexture.create_from_image(i) if i and not i.is_empty() else null
@@ -164,8 +173,15 @@ func pack() -> Dictionary: return {"shots": shots.duplicate(true), "next": _next
 func unpack(d: Dictionary) -> void:
 	shots.clear()
 	_next = maxi(int(d.get("next", 1)), 1)
+	if _dir.is_empty(): return
 	var list: Variant = d.get("shots")
 	for x: Variant in (list if list is Array else []):
-		if x is Dictionary and x.has("file") and FileAccess.file_exists(_dir + str(x.file).get_file()):          # a picture that is gone is no fault
-			shots.append({"file": str(x.file).get_file(), "words": str(x.get("words", "")), "day": int(x.get("day", 1)), "diary": bool(x.get("diary", false))})
-	if d.is_empty(): for f in DirAccess.get_files_at(_dir): DirAccess.remove_absolute(_dir + f)
+		if not x is Dictionary or not x.has("file"): continue
+		var file := str(x.file).get_file()
+		if _test and not _test.owns(_dir + file): continue
+		if FileAccess.file_exists(_dir + file):          # a picture that is gone is no fault
+			shots.append({"file": file, "words": str(x.get("words", "")), "day": int(x.get("day", 1)), "diary": bool(x.get("diary", false))})
+	if d.is_empty():
+		if _test: _test.clear()
+		else:
+			for f in DirAccess.get_files_at(_dir): DirAccess.remove_absolute(_dir + f)

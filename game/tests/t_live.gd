@@ -16,16 +16,31 @@ func fresh(paths: Array) -> void:
 			res.source_code = text
 			say("%s: %s" % [p, error_string(res.reload(true))])
 
+# A speed test can take the place after live.sh sends a piece. Check again before consuming it.
+func _quiet_elsewhere(quiet: String, owner: String, cmd: String) -> bool:
+	if not DirAccess.dir_exists_absolute(quiet): return false
+	var win_file := FileAccess.open(quiet.path_join("win"), FileAccess.READ)
+	var pid_file := FileAccess.open(quiet.path_join("pid"), FileAccess.READ)
+	if not win_file or not pid_file: return true      # the queue may still be writing the place
+	var slot := pid_file.get_line().strip_edges() + " " + win_file.get_line().strip_edges()
+	if slot == owner: return false
+	# live.sh can also confirm that this particular holder died. Leave cleanup to the queue.
+	var piece := FileAccess.open(cmd, FileAccess.READ)
+	return not piece or piece.get_line() != "# stale quiet " + slot
+
 func go() -> void:
 	_write("ready")
 	print("live")
 	var cmd := dir.path_join("cmd.gd")
-	var quiet := ProjectSettings.globalize_path("res://").path_join("../shots/.turns/quiet").simplify_path()      # another session measures speed
+	var turns := OS.get_environment("TURNS_DIR")
+	if turns.is_empty(): turns = ProjectSettings.globalize_path("res://").path_join("../shots/.turns").simplify_path()
+	var quiet := turns.path_join("quiet")
+	var owner := World.arg("quiet-owner")
 	var rest := float(World.arg("rest", "300"))
 	var last := Time.get_ticks_msec()
 	while true:
 		await get_tree().process_frame
-		if not FileAccess.file_exists(cmd) or DirAccess.dir_exists_absolute(quiet):
+		if not FileAccess.file_exists(cmd) or _quiet_elsewhere(quiet, owner, cmd):
 			var idle := (Time.get_ticks_msec() - last) / 1000.0
 			if idle > 2.0:                                       # nobody looks, so leave the computer to the others
 				Engine.max_fps = 5

@@ -17,6 +17,7 @@ var level_top := false
 var step: float
 var grain := -1
 var bend: Callable
+var press: Callable                         ## final contact after folds and sag
 var known := false
 var _noise := FastNoiseLite.new()
 
@@ -39,6 +40,7 @@ static func block(k: Kit, size: Vector3, at: Variant, mat: Variant, o := {}) -> 
 	s.step = o.get("step", 0.045)
 	s.grain = o.get("grain", -1)
 	s.bend = o.get("bend", Callable())
+	s.press = o.get("press", Callable())
 	s._noise.seed = o.get("seed", k._parts * 31 + 7)
 	s._noise.frequency = 1.0
 	s._noise.fractal_type = FastNoiseLite.FRACTAL_NONE
@@ -100,6 +102,7 @@ func place(axis: int, side: float, a: int, pa: float, b: int, pb: float) -> Vect
 	if level_top: out *= 1.0 - smoothstep(0.0, 1.0, n.y)
 	var s := q + n * out
 	if bend.is_valid(): s += bend.call(q, n, u)
+	if press.is_valid(): s = press.call(s)
 	return s
 
 

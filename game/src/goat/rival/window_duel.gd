@@ -65,7 +65,10 @@ func _ready() -> void:
 	maple.up_again.connect(_onward)
 	(cat.get_node("Paw") as CatPaw).swatted.connect(func(what: Node, _at: Vector3) -> void: if phase == CONTEST: stare.swatted(what))
 	Bus.cat_meowed.connect(_meow)
-	Bus.spells_end.connect(func(why: StringName) -> void: if why != &"paused": end())
+	Bus.spells_end.connect(func(why: StringName) -> void:
+		# A visible neighbour walks home while Smokey's eyelids close.
+		if why == &"sleep" and maple.shown and phase in [WAITS, CONTEST, BREAK, TRUCE, SINGS]: _leave()
+		elif why != &"paused": end())
 	Bus.state_changed.connect(func(s: StringName) -> void: if s == &"title": end())
 	Bus.morning.connect(func(_d: int) -> void: _hour = randi_range(9, 14))
 	Bus.hour_passed.connect(_hours)
@@ -149,8 +152,8 @@ func end() -> void:
 	_calls.clear()
 	_asked = &""
 	if phase == NONE: return
-	phase = NONE
 	stare.stop()
+	phase = NONE
 	stare.view.drop()
 	maple.vanish()
 	_run(false)
@@ -306,8 +309,9 @@ func _wait(dt: float) -> void:
 			_to(CONTEST)
 			stare.begin(0.75 if late else 1.0, not late)
 			if not _robin: _call_robin()
-		return
-	_here = 0.0
+		# Turning away on the sill cannot keep the visit alive forever.
+		if _here < CLAIM: return
+	else: _here = 0.0
 	if late and _t > CLAIM:
 		theirs += 1
 		_last = false
@@ -426,9 +430,13 @@ func _to_the_lawn() -> void:
 	var seen := maple.shown
 	end()
 	for one: SecondCat in [g.rival, g.watcher]:
+		# Only a cat south of the fences and porch can join this lawn directly.
+		if at.z < Porch.Z0 or at.x < Porch.X1 and at.z < Porch.Z1: continue
+		if not is_instance_valid(one): continue
 		if not seen or not String(one.name).begins_with(GardenRivals.NAMES[0]): continue
 		var to := one.at
-		var walk := func(_p: Vector3) -> void: if is_instance_valid(one): one.go([RivalWay.on_snow(Vector2(one.at.x, 7.75)), to], 3.4)
+		var walk := func(_p: Vector3) -> void:
+			if is_instance_valid(one): one.go([to] if at.x < Porch.X1 else [RivalWay.on_snow(Vector2(one.at.x, 7.75)), to], 3.4)
 		one.put(at, yaw)
 		if at.y > RivalWay.snow(at.x, at.z) + 0.3:
 			one.landed.connect(walk, CONNECT_ONE_SHOT)

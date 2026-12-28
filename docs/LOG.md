@@ -1,5 +1,79 @@
 # Diary (newest first)
 
+## 2026-12-27 · The Last Inch (desktop title)
+- The user chose concept 1. The living room, cat, hand-drawn title, oak table, books, bowl, glazed cup and shadows render in Godot with no imported artwork.
+- `TitleView` sets the afternoon light, places the camera at 29.5 cm and hides the normal table and its loose objects until play starts. The real cat rig supplies the gaze and reaching paw.
+- Changing the main selection pushes the mug 16.4 mm. After five steps the sixth change pulls it back. Initial focus, repeat hover and submenu navigation leave it alone.
+- `bash tools/check.sh` checked 825 scripts. The separate full boot passed 5 checks. The full desktop `t_ui --only=inch,game --title` passed 25 checks at 1080p, including the separate rideable salad bowl and the handoff to gameplay.
+- Pictures and logs are in `shots/lastinch27/verified/`. The 8-second preview and the live bench log are one level up. The isolated 1080p title measured 104 fps uncapped with core, gen, house, props, cat and UI loaded.
+
+## 2026-12-26 · Where speed and memory go (analysis)
+- Report: [reviews/performance_2026-12-26.md](reviews/performance_2026-12-26.md), with a list of 14 changes in order.
+- `SSS_STRENGTH = 0.0;` in `snow_field.gdshader` makes the engine load all shaders again with 20 instead of 8 variants: 3.9 GB and 20 s of every start for nothing (proven in a copy). FSR 2 at low and medium quality does the same.
+- 1440p, quality 2, cat and Robin in the picture, with that line removed: rooms 37 to 66 pictures per second, garden 46. Card 10 to 16 ms, scripts 6 ms, drawing on the processor 4 to 9 ms.
+- More than half of the script time is bookkeeping for the cheap shadows (`room_shadows`, `mover_lamps`, `resting_shadows`, 3.1 ms).
+- `t_boot` counts only the steps: it said 20 to 27 s while 73 to 97 s went by.
+
+## 2026-12-26 · Windows release
+
+Stopped overnight work and archived the old test folders, stale test slot and previous Windows build. The release includes local changes on top of `f5a4f27`. No push or web update.
+Fixed Robin reaching for a freed target, saucer clearance around the blanket, laptop idle detection and floor-level meows near the window. The rival test needs the UI. Slow-motion interpolation needs frames between physics ticks.
+All 576 scripts loaded. The HP passed boot, 14 prop checks and the rival, ghost and deed reviews. The packaged demo passed all four checks, averaged 50 FPS at 1280×720 and exited 0 with one storage buffer warning. See [the release checks](../shots/release-20261226/engine.log).
+Both [the Windows ZIP](../build/Housecat-Windows.zip) and [source backup](../build/archive/Housecat-source-20261226.zip) were read back and verified file by file.
+
+## 2026-12-26, T05ai · Framed memories and cut glass
+
+**T05ai art checkpoint.** Three agents built the folding frames, procedural pictures and cut glass. I integrated them, tuned the glazing, levelled the mantel, added the inspection poses, checked the renders and tested the props. Local checkpoint `f5a4f27` covers eight files. No changes to gameplay, room lighting, the cat or the yard.
+
+Every frame used to show the same cat in a box. The nine pictures now match the room descriptions. The mantel has a seaside holiday and young Smokey with a ball of wool. The two people laughing and the cliff house share the piano. Robin holds a sleeping kitten on the kitchen shelf. The snowy garden is in the hall. The lake, kitten in a box and winter walk are in the bedroom. Each print has a pencilled title, a bevelled mount and a separate breakable pane. Three mouldings have mitred corners and brass slips. Behind them are turn buttons, slotted screws, a hinge and a cloth stay. Test poses turn the frame and pane together and put them back.
+
+**Review.** Cut the parcel tape back to the carton where it crossed the kitten's nose. Raised the hats off the glasses, closed a gap in the hair, tidied the tail and gave the lakeside trees a bank. Reduced window glare on the prints. The old hewn mantel broke through the wine glass foot. Its top now meets the existing collider while the front and underside keep their irregularities. Checked the whole foot from the bookcase side.
+
+The two stems have turned knops and a band of wheel-cut diamonds. Eight thumb cuts surround each tumbler. The three waters have a raised meniscus and trapped bubbles. The forgotten coffee has a broken rim of crema. Reduced milky scatter in direct sunlight, added a narrow dark edge to the flutes to catch against pale wood and strengthened the foot and waterline in lamplight. The bar stem stays subtle against the bright counter. At 19 the office is dark. Use the 17 views for the coffee and 22 for the dresser.
+
+**T05ai gallery.** Before and after in `shots/interiors/aiproof_compare.jpg`.. Try `shots/interiors/index.html#mantelportrait/changes`, `#seasidepair/changes`, `#frameback/changes`, `#twofriends/changes`, `#pagecat/changes`, `#wintersmile/changes`, `#nightwater/changes` and `#finelip/changes`. Added 42 comparisons and 14 reframed angles and refreshed 27 existing views. The gallery has 1,767 day and evening pairs, 1,548 comparisons, 1,756 dusk views, 140 late links and five ember views. Chrome decoded all 8,531 linked images locally and passed the comparison, lighting, keyboard and mobile checks.
+
+**T05ai costs and checks.** In the 15 changed props the geometry diagnostic went from 15,206 to 29,468 visible triangles with the same 46 surfaces. Its shadow field also counts the transparent meshes, which the prop shadow builder skips. Static shadow geometry stayed at 84 cells and 213,743 triangles. The new tests check all nine print IDs, UV orientation, the 1.17 mm pane gap, three points of support, glass profiles, collision types, surface counts and removable fills.
+
+* The shared scan checked 576 scripts. In `shots/interiors/gd_interior_*.log`, Irisbud and Indigobloom passed 174 and 426 baseline assertions. Inkberry and Ivygreen each passed 800 on fresh builds. Indigocut passed 507 after the evening glass adjustment. Irisnight passed 231 at 22. Irisglass passed 163 in the three updated bedside views at 22.
+* Both headless and rendered fixed-step `t_props` runs passed 12 checks, including 372 props settling and three successful pushes. The drinking test passed five checks, including drinking from a glass. Living room placement, moving parts and reach passed 45. The rendered boot test passed. The renderer reported an RX 6800 XT. The GTX 1080 still needs a hardware check.
+
+**Shadow budget.** The isolated checkpoint `f5a4f27` passed all 28 reserved views in `gd_interior_islet_draws.log`. At 19, living view 0 used 1,885 draws, 823 for shadows, versus 1,886 and 826 in T05ah. In the shared workspace with concurrent lighting and character edits, 27 of 28 passed. The same view used 2,691 draws against a limit of 2,500, with 1,451 for shadows and no awake or moving props. See `gd_interior_inkberry_shadows.log` and `docs/reviews/open_faults.md`. The lighting owner's separate evening run `shots/lead/lt_run/gd_lew3.log` passed all six checks including the bowl after a 2 mm push, averaging 997 draws and 7.0 M triangles. Recheck the integrated game once the lighting work settles.
+
+**Remaining issues.** No projector errors in these runs. The boot log still has two geometry and light unpairing errors and a storage buffer leak through `src/audio/synth.gd:38`. Several logs have ObjectDB warnings at exit. Jolt reached its job limit in the rendered prop run. The gallery, proof, test logs and shared notes are outside the art checkpoint. No push or publication.
+
+## 2026-12-26, Yard art · Winterberry and boxwood
+
+**Saved.** `e6cb92f` breaks up the snow on the shrubs beside the steps. The leaves curl and turn around the stem. Fruit hangs in small clusters. On the porch the boxwood grows in short sprays and the terracotta shows pale wear at the rim and damp patches near the snow. [Compare twelve views](../shots/yard38/index.html).
+
+**Review.** The low view from the ramp exposed a straight wall under the leaves on the first pass. The second pass tucks the core behind the sprays, rounds the edges of the drifts and softens the mineral marks on the pot. Scanned 575 scripts and checked all 24 comparison pairs and eight route pictures at phone and desktop widths.
+
+**Checks.** [354 passed](../shots/yard38/verification.txt) in an isolated copy of `d399805` with the five yard files. The 1440p test measured 54 fps facing the house, against 51 before. [Planting costs](../shots/yard38/planting.txt). Audio shutdown, lost box and replay warnings remain. The two porch groups ran separately, including Robin’s reaction in the standard group.
+
+## 2026-12-26, T05ah · Cushions, snow scenes and miniature figures
+
+**T05ah art checkpoint.** The trio built four snow globes, six cushions and thirteen figures. I integrated the models, wrote the procedural finishes, fitted the props to the furniture and added inspection poses and tests. Local checkpoint `ab88897` covers twelve files. The cat, gameplay code, lighting and garden are untouched.
+
+**T05ah review.** The turned walnut bases have brass collars and enamel titles. A snowman stands outside Pine Lodge. The bell tower has a clock face, the little steam train crosses a viaduct, and a flag flies above the lookout. All four use the same shell profile and retain the glitter fill. Closed the gap at the foot of the glass, tucked the stream into the snow, closed the roof seam and moved a fir away from an attic window. Reduced glare on the sunlit snow and front wall of the cabin.
+
+Each cover has two fabric panels with piping, folded tabs and a zip with teeth and a wire pull on the reverse. The window seat has a hare and check, the chair a robin. The sofa has two kinds of corduroy and a star pattern. At the near arm the pillows originally crossed by about 90 mm. Their edges now meet to within 1 mm along the test plane. Seated the window pillows further onto the bench, lowered the ginger cushion 9 mm and fixed three labels disappearing into fabric. The test turns the covers for reverse views and restores them afterwards.
+
+Turned the cottage and deer to face into the hall. Seated the chimney and attic pane, tucked the robot's cuffs into its trim, shaped the duck's throat and markings, closed the shepherd's sleeves and rounded the blue thread inside the glass bird. Turned the shepherd to keep the crook clear of his face. The hen, cub and shepherd needed new camera positions. Morning light remains strong across the mantel. Use the 17 views for the mantel and the office shelf. At 19 the study lamp is off.
+
+**T05ah gallery.** `shots/interiors/index.html#mantlesnow/changes`, `#railglass/changes`, `#pinepillow/changes`, `#twinlinen/changes`, `#chairpuff/changes`, `#shepherdpair/changes`, `#foxden/changes` and `shots/interiors/ahproof_compare.jpg`. Added 93 matched pairs and seven more angles. Refreshed 26 older views. The local gallery now has 1,711 day and evening pairs, 1,506 comparisons, 1,700 dusk views, 126 late links and five ember views. Chrome decoded all 8,265 linked images locally and passed the before and after, lighting, keyboard and mobile checks.
+
+**T05ah geometry.** Across these 23 props, visible triangles went from 97,508 to 101,458 and the geometry diagnostic counted 180,809 triangles on shadow-capable meshes, up from 176,016. The diagnostic includes separate shadow copies even when hidden. Batched each cushion, its piping, label, teeth and metal pull in one material, returning the total to the original 36 surfaces. The figures together save 4,208 visible triangles. The four complete globes range from 3,739 to 4,226 each with the same four surfaces per globe. Static shadow cells remain at 84 and 213,743 triangles.
+
+**T05ah tests.** Hawthorn (468 checks) and Honeywort (295) captured the originals. Fresh Hellebore (713) exposed the issues above. Hollyhock (946) covered 126 views at 10, 17 and 19. New probes check the glass clearance, paired plaques and fill, collision shapes, front and back panels, alignment and the support of the props. Fresh Heathrose (360 checks) covered 33 views after refining the mantel grouping, ginger cushion contact and bench seam camera. The capture used the older Heather prefix. Archived it as Heathrose and verified the 76 older files against the pre-run copies. Fresh Honeysilk (405) verified all six single-surface cushions and supplied the final 41 upholstery views. The project scan passed all 576 scripts.
+
+**T05ah play checks.** Headless and fixed 60 FPS rendered prop tests passed 12 checks each. All 372 objects settled. The cat pushed all four kinds over the edge with the real key. Breakage, wet surfaces, litter and ball recovery passed. The living room passed 45 leaf, placement and reach checks. Boot passed in 34.1 seconds over 127 steps.
+
+**T05ah clean checkpoint.** I used `tools/copy.sh ab88897` to verify the saved game separately from uncommitted changes through the same local test queue. All 28 reserved views passed in `gd_interior_hazelgrove_draws.log`. Living room view 0 at 19 used 1,886 draws including 826 for shadows. Kitchen view 1 at 19 used 1,904. The moving test in `gd_interior_hazelgrove_run.log` met both budgets at 1,058 draws and 7.5 M triangles averaged over 780 frames. Five of six assertions passed. The pushed bowl moved 2 mm, below the 10 mm early exit, so the test waited 62 frames before checking for its own shadow. That assertion failed. The mug and the bowl's return to a shared shadow passed. The bowl, its shadow code and the test are outside this change.
+
+**T05ah shared workspace.** The initial reserved draw sweep passed 28 checks, with 2,356 draws in living room view 0 at 19. After batching, the working copy passed 27 of 28. At 19 the same view used 2,689 draws against a cap of 2,500 in `gd_interior_honeysilk_shadows.log`. Non-shadow draws fell from 1,251 to 1,241 while shadow draws rose from 1,105 to 1,448. No prop was awake or moving in either sample. The moving evening test exceeded its budget in the shared workspace. In `shots/interiors/gd_interior_hollyhock_run.log` it averaged 1,130 draws. After batching the cushions `gd_interior_honeysilk_run.log` averaged 1,124 over 764 frames against a limit of 1,100. Both averaged 8.1 M triangles against 11 M. The second run also missed a bowl shadow after a 2 mm push. The bot failed to reach three waypoints on both runs. Logged this in `docs/reviews/open_faults.md`. The lighting owner had edits in `room_shadows.gd`, `stir_lamps.gd` and `t_shadows.gd`. Recheck after the lighting changes settle.
+
+**Remaining checks.** The renderer reported an RX 6800 XT. GTX 1080 performance is unverified. The earlier projector errors from `docs/reviews/open_faults.md` did not appear in this pass. `gd_interior_hollyhock_boot.log` still reports eight errors unpairing geometry from lights during shutdown and one storage buffer leak via `src/audio/synth.gd:38`. Several logs have ObjectDB warnings at exit, and Jolt briefly reached its job limit in Hawthorn and both prop runs. The gallery, proof images, logs and shared notes are outside the art checkpoint. No push or publication.
+
 ## 2026-12-26, Yard art · Beneath the firs
 
 **Saved.** `3eb08be` rounds the edges of the cut in the porch snow. Snow gathers on smaller sprays of needles, which shade the lawn beneath the two firs. Five cones have overlapping scales and a scatter of fallen needles. Each log in the wood store shows its own pattern of growth rings. [Compare twelve views](../shots/yard37/index.html).

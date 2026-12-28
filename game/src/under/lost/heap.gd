@@ -6,6 +6,7 @@ const Giant := preload("res://src/under/giant.gd")
 const Work := preload("res://src/under/shell_work.gd")
 const Pieces := preload("res://src/under/lost/pieces.gd")
 const Letters := preload("res://src/under/spire/letters.gd")
+const Plain := preload("res://src/under/plain.gd")
 const PAD := Vector3(30.50, 0.94, 5.85)
 const DOOR := Vector3(32.6, 0.5, 3.4)          ## of the round room
 const INWARD := Vector3(0.70710678, 0, -0.70710678)
@@ -120,8 +121,7 @@ func build(under: Node3D, d: Dictionary) -> void:
 	var fabric := Giant.old("velvet", Color("375e5e"), 2.0)
 	var trim := Giant.old("cotton", Color("ca9249"), 1.5)
 	var wood := Giant.old("walnut", Color("aa794c"), 2.2)
-	var day := StandardMaterial3D.new()          # the bright room above, as in the cracks, only smaller
-	day.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var day := Plain.day()          # the bright room above, as in the cracks, only smaller
 	day.albedo_color = Color(7.0, 5.4, 3.4)
 	await under.call(&"breath")
 	Work.show(self, "TheCatch", await Work.mesh(under, func(k: Kit) -> void:

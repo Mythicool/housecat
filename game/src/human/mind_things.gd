@@ -135,6 +135,7 @@ func _make_wand(side: int) -> void:
 	var k := Kit.new()
 	k.rod(Vector3(0, 0, 0.08), Vector3(0, 0, -STICK), 0.0035, Mats.of("birch"))
 	_hand[side] = k.build(self, "Wand")
+	MoverLamps.join(_hand[side], World.SEE_HUMAN)
 	_string = MeshInstance3D.new()
 	var line := CylinderMesh.new()
 	line.top_radius = 0.0008

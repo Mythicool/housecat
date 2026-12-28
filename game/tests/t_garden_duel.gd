@@ -84,6 +84,31 @@ func go() -> void:
 	cat.teleport(Vector3(-3.0, 0.02, 2.6))
 	await bot.ticks(6)
 	expect(duel.rival == null and duel.get_child_count() == 0 and cat.attention == null, "the rivals and attention are released inside")
+	await _distant()
+
+
+func _distant() -> void:
+	var p := Vector3(-1.1, World.house.garden.snow_level(-1.1, 10.9) + 0.03, 10.9)
+	cat.teleport(p, 0.0)
+	var camera := p + Vector3(0.0, 0.55, 1.2)
+	look(camera, p + Vector3.FORWARD * 3.0, 54.0)
+	await bot.ticks(80)
+	if not expect(duel.rival and duel.watcher, "neighbours are present beyond the edge of the picture"): return
+	var a := duel.rival.motion
+	var b := duel.watcher.motion
+	expect(a.idle_skip == 0 and b.idle_skip == 1, "distant idle skeletons take turns")
+	var t := a._t
+	await wait(8)
+	expect(a._t > t and duel.rival.body.is_visible_in_tree(), "idle breathing and shadows stay live")
+	var other: Array[StringName] = World.house.view.also.duplicate()
+	World.house.view.also.append(&"living")
+	await wait(2)
+	expect(a.idle_skip == -1 and b.idle_skip == -1, "full animation for a replay camera")
+	World.house.view.also.assign(other)
+	look(camera, duel.rival.at, 54.0)
+	await wait(2)
+	expect(a.idle_skip == -1 and b.idle_skip == -1, "turning toward a neighbour restores both rigs")
+	game_view()
 
 
 func _place() -> void:

@@ -367,6 +367,7 @@ func take_broom(on: bool) -> void:
 		_end_loose()
 		broom = make_broom()
 		broom.top_level = true
+		MoverLamps.join(broom, World.SEE_HUMAN)
 		World.stage.add_child(broom)
 		for i in 2: take_up(i)
 	else:

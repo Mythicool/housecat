@@ -70,6 +70,10 @@ func begin(nerve := 1.0, first := true) -> void:
 func stop() -> void:
 	var cat := duel.cat
 	if is_instance_valid(cat):
+		# Releasing a stare after the contest must not release a pounce.
+		if duel.phase == WindowDuel.CONTEST:
+			cat.stalking = false
+			cat.wiggle = 0.0
 		if _focus and is_same(cat.attention, _focus): cat.attention = null
 		cat.look(&"rival", {})
 	_focus = null

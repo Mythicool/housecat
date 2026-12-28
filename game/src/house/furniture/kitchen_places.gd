@@ -81,6 +81,7 @@ static func bar(root: Node3D) -> void:
 
 ## Keep the detailed bindings and wicker out of the room's shared static caster.
 static func _storage_mesh(k: Kit, dark: Kit, root: Node3D, title: String) -> void:
+	k.lod_edge = 0.0016
 	k.build(root, title, Kit.HERE, false)
 	var b: Kit.Buf = dark._bufs[P.dark(dark)]
 	P._shadow(root, title + "Shadow", b.v, PackedInt32Array(Array(b.tri.to_byte_array().to_float32_array())))
@@ -510,6 +511,9 @@ static func counters(root: Node3D) -> void:
 		dark.box(Vector3(0.014, h, 0.013), lean * Kit.put((i - 2) * 0.019, 0.131 + h * 0.5, (i % 2) * 0.02 - 0.012), ink, 0.0)
 	hold.call(&"knife_block", &"wood")
 	Toaster.place(root, P.NORTH * Kit.put(-2.33, P.TOP, 0.425, 180.0), Color(0.66, 0.74, 0.70))          # in front of the wall cupboards: what it throws goes up beside them
+	# The case shakes and the lever slides. Each keeps a single caster on its own moving mesh.
+	for part: MeshInstance3D in root.get_node("Toaster").find_children("*", "MeshInstance3D", true, false):
+		RoomShadows._one_shadow(part)
 	on.call(-3.53, 0.255, -2.0)
 	S.dish_rack(k)
 	_rack_shadow(dark, ink)
@@ -570,6 +574,7 @@ static func counters(root: Node3D) -> void:
 	k.frame = P.NORTH
 	dark.frame = k.frame
 	_appliance_cords(k, dark, ink)
+	k.lod_edge = 0.0016
 	k.build(root, "OnTheCounter", Kit.HERE, false)
 	var b: Kit.Buf = dark._bufs[ink]
 	P._shadow(root, "OnTheCounterShadow", b.v, PackedInt32Array(Array(b.tri.to_byte_array().to_float32_array())))

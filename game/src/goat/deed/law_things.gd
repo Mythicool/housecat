@@ -14,6 +14,7 @@ var plate: Node3D
 var fork: Node3D
 var _laptop: Node3D
 var _lid: Node3D
+var _solids: Array[StaticBody3D] = []
 var _to := Transform3D.IDENTITY
 var _fade := 1.0                 ## 0 .. 1 of the way from the last place to the present one
 var _from := Transform3D.IDENTITY
@@ -28,6 +29,9 @@ func _init(of: Human) -> void:
 	top_level = true
 	process_priority = -3                        # after the motion, as everything in a hand
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF             # the hand is smooth already, twice would lag behind
+
+
+func _ready() -> void: set_process(false)
 
 
 func _exit_tree() -> void:
@@ -57,6 +61,9 @@ func laptop(to: int) -> void:
 		_to = Transform3D(Basis(Vector3.UP, human.yaw + 0.35), Vector3(l.x, human.global_position.y + 0.004, l.z))
 	state = to
 	_laptop.visible = to != AWAY
+	# The floor laptop is solid to the cat without blocking Robin's map.
+	for body in _solids: if is_instance_valid(body): body.collision_layer = World.L_PROPS if to == FLOOR else 0
+	set_process(to != AWAY or is_instance_valid(plate))
 	if to == LAP: Sfx.play(&"key", _from.origin, 0.0, 0.8)
 
 
@@ -84,6 +91,7 @@ func _make_laptop() -> void:
 	for row in 4: for col in 11: k.box(Vector3(0.0195, 0.0016, 0.0175), Vector3((col - 5) * 0.0232, 0.0216, -0.069 + row * 0.0228), Mats.of("plastic", Color(0.10, 0.10, 0.11)), 0.0006)
 	k.box(Vector3(0.075, 0.0008, 0.045), Vector3(0, 0.0204, 0.068), Mats.of("plastic", Color(0.20, 0.21, 0.22)), 0.0)
 	k.build(_laptop, "Base")
+	_solids.append(Kit.solid(_laptop, Vector3(0.300, 0.020, 0.215), Vector3(0, 0.010, 0), &"plastic", null, 0))
 	_lid = Node3D.new()
 	_lid.position = Vector3(0, 0.021, -0.104)
 	_lid.rotation.x = SHUT
@@ -94,6 +102,7 @@ func _make_laptop() -> void:
 	# a sticker on the lid. It has always been there
 	k.cylinder(0.021, 0.0008, Kit.put(0.08, 0.05, -0.0044, 0, 90), Mats.of("plastic", Color(0.86, 0.52, 0.18)), 0.0)
 	k.build(_lid, "Lid")
+	_solids.append(Kit.solid(_lid, Vector3(0.300, 0.205, 0.008), Vector3(0, 0.103, 0), &"plastic", null, 0))
 	var screen := MeshInstance3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2(0.262, 0.164)
@@ -117,7 +126,9 @@ func dinner(on: bool) -> void:
 		fork.queue_free()
 		plate = null
 		fork = null
+		if state == AWAY: set_process(false)
 		return
+	set_process(true)
 	plate = Node3D.new()
 	add_child(plate)
 	var look := PropLooks.of(&"plate", {"size": 0.21})
@@ -169,6 +180,8 @@ func tidy() -> void:
 
 
 func _process(dt: float) -> void:
+	# The cat gets the lap before the laptop does.
+	if state == LAP and is_instance_valid(World.cat) and (World.cat as Cat).floor_body == human.sleeper: laptop(FLOOR)
 	if plate:
 		plate.global_transform = Transform3D(Basis(Vector3.UP, human.yaw), human.motion.palm(0).origin - Vector3.UP * ON_HAND - human.global_basis.z * 0.02)
 		var hand := human.motion.palm(1)
@@ -179,3 +192,4 @@ func _process(dt: float) -> void:
 	_lid.rotation.x = move_toward(_lid.rotation.x, SHUT if state == ARM else OPEN, dt * 4.5)
 	var at := _place(state)
 	_laptop.global_transform = at if _fade >= 1.0 else _from.interpolate_with(at, smoothstep(0.0, 1.0, _fade))
+	if state == FLOOR and _fade >= 1.0 and is_equal_approx(_lid.rotation.x, OPEN) and not is_instance_valid(plate): set_process(false)

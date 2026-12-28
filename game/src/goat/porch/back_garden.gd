@@ -20,6 +20,7 @@ func _ready() -> void:
 	preload("res://src/goat/porch/garden_tracks.gd").make(self, _garden)
 	_trees()
 	_fir_shade()
+	_shrub_shade()
 	_feeder()
 	preload("res://src/goat/porch/feeder_iron.gd").make(self, _garden)
 	preload("res://src/goat/porch/bark_scars.gd").make(self, _garden)
@@ -209,6 +210,80 @@ func _fir_shade() -> void:
 				cover.set_pixel(kind * SIDE + x, z, Color(amount, 0, 0))
 	_lawn.set_shader_parameter(&"fir_beds", beds)
 	_lawn.set_shader_parameter(&"fir_cover", ImageTexture.create_from_image(cover))
+
+
+# Pack the bed by the house above the one by the fence. The open lawn
+# between them needs no texels. Each texel covers five centimetres.
+func _shrub_shade() -> void:
+	const CELL := 0.05
+	const RADIUS := 20
+	const SIDE := 2 * RADIUS + 1
+	var bushes := _garden.get_node(^"Bushes") as MultiMeshInstance3D
+	var mm := bushes.multimesh
+	var rows := [[], []]
+	var bounds: Array[Rect2] = [Rect2(), Rect2()]
+	for i in mm.instance_count:
+		var at := bushes.global_transform * mm.get_instance_transform(i)
+		var centre := Vector2(at.origin.x, at.origin.z)
+		if centre.y < Porch.Z0 or centre.y > Garden.FENCE.end.y: continue
+		var row := int(centre.y > (Garden.FENCE.end.y + Porch.Z0) * 0.5)
+		if rows[row].is_empty(): bounds[row] = Rect2(centre, Vector2.ZERO)
+		bounds[row] = bounds[row].expand(centre)
+		rows[row].append(at)
+
+	var data := mm.mesh.surface_get_arrays(0)
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var uv: PackedVector2Array = data[Mesh.ARRAY_TEX_UV]
+	var tips := PackedVector3Array()
+	for i in points.size():
+		# Omit the inner mesh and the high sprays. Keep the folded
+		# shoulders of each low blade as well as its tip.
+		if uv[i].x >= 0.0 and uv[i].y > 0.45 and points[i].y < 0.10: tips.append(points[i])
+
+	var span := bounds[0].size.max(bounds[1].size)
+	var size := Vector2i((span / CELL).ceil()) + Vector2i.ONE * (2 * RADIUS + 2)
+	var cover := Image.create(size.x, 2 * size.y, false, Image.FORMAT_R8)
+	cover.fill(Color.BLACK)
+	var beds := PackedVector4Array()
+	for row in 2:
+		var centre := bounds[row].get_center()
+		var extent := Vector2(size) * CELL
+		beds.append(Vector4(centre.x, centre.y, 1.0 / extent.x, 1.0 / extent.y))
+		var origin := centre - extent * 0.5
+		for at: Transform3D in rows[row]:
+			var root := (Vector2(at.origin.x, at.origin.z) - origin) / CELL
+			var corner := Vector2i(root.floor()) - Vector2i.ONE * RADIUS
+			var offset := corner + Vector2i(0, row * size.y)
+			var local := root - Vector2(corner)
+			var unit := CELL / at.basis.x.length()
+			var shade := PackedFloat32Array()
+			shade.resize(SIDE * SIDE)
+			for tip: Vector3 in tips:
+				var p := at * tip
+				var gap := p.y - _garden.snow_level(p.x, p.z)
+				var weight := 1.0 - smoothstep(0.0, 0.24, gap)
+				if weight <= 0.0: continue
+				# A low leaf screens the sky over a small patch, strongest
+				# where it touches the snow. Taper smoothly across cells.
+				var q := (Vector2(p.x, p.z) - origin) / CELL - Vector2(corner)
+				for z in range(maxi(0, floori(q.y) - 2), mini(SIDE, floori(q.y) + 3)):
+					for x in range(maxi(0, floori(q.x) - 2), mini(SIDE, floori(q.x) + 3)):
+						var d := q - Vector2(x + 0.5, z + 0.5)
+						var f := maxf(0.0, 1.0 - d.length_squared() / 6.25)
+						shade[z * SIDE + x] += f * f * weight
+			for z in SIDE:
+				for x in SIDE:
+					var d := Vector2(x + 0.5, z + 0.5) - local
+					var r := d.length() * unit
+					if r >= 0.80: continue
+					var base := 0.48 * (1.0 - smoothstep(0.15, 0.70, r))
+					var above := shade[z * SIDE + x]
+					var edge := 0.34 * above / (above + 4.0) * (1.0 - smoothstep(0.64, 0.80, r))
+					var pixel := offset + Vector2i(x, z)
+					var amount := maxf(cover.get_pixelv(pixel).r, base + edge * (1.0 - 2.0 * base))
+					cover.set_pixelv(pixel, Color(amount, 0, 0))
+	_lawn.set_shader_parameter(&"shrub_beds", beds)
+	_lawn.set_shader_parameter(&"shrub_cover", ImageTexture.create_from_image(cover))
 
 
 func _trunk(p: Vector3, radius: float) -> void:

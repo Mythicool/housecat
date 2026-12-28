@@ -35,7 +35,6 @@ var ending := false
 var notes := []                  ## [start, first sample pair, samples, speed, left, right, let go, dying away]
 var rng := RandomNumberGenerator.new()
 var _bank := {}                  ## name -> list of [first sample pair, samples, gain that makes it 0 dB]
-var _buffer := RID()
 var _bass := 38
 var _hands := 60.0
 var _line := 74
@@ -45,18 +44,24 @@ var _pattern := []
 
 
 ## Puts the notes of the instruments into the memory of the card.
-func load_from(b: Bank, y: Synth) -> void:
+func load_from(b: Bank, y: Synth) -> bool:
+	if y.failed: return false
 	var all := PackedByteArray()
+	var bank := {}
 	for n: StringName in b.rows:
 		if b.rows[n][5].get("kind", "") != "music": continue
+		if not b.takes.has(n) or b.takes[n].is_empty(): return false
 		var list := []
 		for t: Array in b.takes[n]:
 			var pcm: PackedByteArray = t[0].data
+			if pcm.is_empty(): return false
 			list.append([all.size() / 4, pcm.size() / 2, db_to_linear(-t[1])])
 			all.append_array(pcm)
 			if all.size() % 4 != 0: all.resize(all.size() + 2)
-		_bank[n] = list
-	_buffer = y.rd.storage_buffer_create(all.size(), all)
+		bank[n] = list
+	if not y.load_instruments(all): return false
+	_bank = bank
+	return true
 
 
 func is_silent() -> bool:
@@ -83,7 +88,7 @@ func next(y: Synth, want: int) -> PackedVector2Array:
 	if half == 8:
 		half = 0
 		bar += 1
-	return y.mix(part, long, _buffer)
+	return y.mix(part, long)
 
 
 func _change(want: int) -> void:

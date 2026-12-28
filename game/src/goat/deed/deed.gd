@@ -168,8 +168,11 @@ func _physics_process(dt: float) -> void:
 	if cat.camera: cat.camera.come_round(cheek.view(), dt)
 	_loud = minf(_loud + dt * 1.4, 1.0)
 	_tune()
-	_on = 0.0 if cheek.target.id == _last else _on + dt
-	if held >= HOLD and _on >= TOUCH: _sign()
+	# Time without contact cannot sign a thing.
+	if cheek.target.id == _last: _on = 0.0
+	elif cheek._lost == 0.0:
+		_on += dt
+		if held >= HOLD and _on >= TOUCH: _sign()
 	cost_usec = Time.get_ticks_usec() - t0
 
 
@@ -188,6 +191,11 @@ func let_go() -> void:
 	if cheek and cheek.on: cheek.stop()
 	if is_instance_valid(cat) and cat.driver == _drive: cat.driver = Callable()
 	cheek.stick = Vector3.ZERO
+	# A pause or a silent first tick must not leave a loop running.
+	if _purr != 0 and (_loud <= 0.0 or World.state != &"playing"):
+		_loud = 0.0
+		_sound(false)
+		CatSounds.content = -1.0
 
 
 func _sign() -> void:

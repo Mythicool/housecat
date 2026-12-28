@@ -2,7 +2,7 @@ class_name HumanMake
 extends RefCounted
 ## Makes the meshes of Robin and keeps them in user://cache. The shape is written in shaders/human/shape.gdshaderinc.
 
-const VERSION := 1               ## raise it when the numbers in this file change
+const VERSION := 2               ## raise it when the numbers in this file change
 const FACE := preload("res://shaders/human/face.gdshaderinc")
 const CLOTH := preload("res://shaders/human/cloth.gdshaderinc")
 const SHAPE := preload("res://shaders/human/shape.gdshaderinc")
@@ -95,7 +95,14 @@ static func parts() -> Dictionary:
 		var t0 := Time.get_ticks_usec()
 		var a: Array = makers[title][1].call()
 		if a.is_empty(): continue
-		var s := pack(a, title.get_slice("_", 0))
+		# Cache the index buffers with Robin's original skinned surface. Leave the
+		# fine hair strips, eyes, glasses and the other people's pack() calls alone.
+		var kind := title.get_slice("_", 0)
+		var lods := {}
+		if kind in ["skin", "wear", "shadow"]:
+			var edge := 0.0036 if kind == "shadow" else 0.002
+			lods = Kit.distance_indices(a[Mesh.ARRAY_VERTEX], a[Mesh.ARRAY_INDEX], edge)
+		var s := pack(a, kind, lods)
 		out[title] = s
 		log_text += "%s %.2f s, " % [title, (Time.get_ticks_usec() - t0) / 1e6]
 		jobs.append(WorkerThreadPool.add_task(func() -> void: SdfMesher.hold("human_" + title, makers[title][0], s)))
@@ -134,7 +141,7 @@ static func _with(all: Array, a: Array) -> Array:
 
 ## In the format of the graphics card, so that the cache can be read without any work.
 ## kind: "skin", "wear" and "shadow" leave out what their shaders do not ask for.
-static func pack(a: Array, kind := "") -> Dictionary:
+static func pack(a: Array, kind := "", lods := {}) -> Dictionary:
 	const NEEDLESS := {"skin": [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV], "wear": [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_CUSTOM1],
 		"shadow": [Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_COLOR, Mesh.ARRAY_CUSTOM0, Mesh.ARRAY_CUSTOM1]}
 	var b := a.duplicate()
@@ -147,7 +154,7 @@ static func pack(a: Array, kind := "") -> Dictionary:
 			for k in 3: to[i * 4 + k] = roundi(n[i][k] * 127.0 + 128.0)
 		b[Mesh.ARRAY_CUSTOM1] = to
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b, [], {}, FORMAT)
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, b, [], lods, FORMAT)
 	return (m.get("_surfaces") as Array)[0]
 
 

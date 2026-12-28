@@ -3,6 +3,7 @@ extends RefCounted
 ## tube() makes all of them: rings along a line, each with its own width and height. Arithmetic only, it runs on another core (work).
 
 const Wool := preload("res://src/under/dunes/wool.gd")
+const Plain := preload("res://src/under/plain.gd")
 const Land := preload("res://src/under/dunes/land.gd")
 const Ground := preload("res://src/under/shell_floor.gd")
 
@@ -390,12 +391,8 @@ func _contact(line: Array[Vector3], widths: Array, heights: Dictionary, stamps: 
 
 
 func contact() -> ArrayMesh:
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	var mat := Plain.strip()
 	mat.albedo_texture = ImageTexture.create_from_image(fringe_shade)
-	mat.texture_repeat = false
 	fringe_strip.surface_set_material(0, mat)
 	fringe_shade = null
 	return fringe_strip

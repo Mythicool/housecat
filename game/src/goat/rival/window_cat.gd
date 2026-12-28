@@ -52,12 +52,11 @@ func _init() -> void:
 func _ready() -> void:
 	RivalWay.boxes(self)
 	add_child(tracks)
-	c = GardenRivals.make(self, 0, RivalWay.foot(&"living_south"))
+	c = GardenRivals.make(self, 0, RivalWay.foot(&"living_south"), false)
 	c.ground = RivalWay.floor_at
 	c.stepped.connect(func(at: Vector3, _much: float) -> void: tracks.step(at, c.yaw))
 	c.arrived.connect(func() -> void: _reached())
 	c.landed.connect(func(_p: Vector3) -> void: _reached())
-	c.set_active(false)
 	_glow.name = "Glow"
 	_glow.spot_angle = 23.0      # so narrow that it misses the cat inside, which is on the same layer
 	_glow.spot_range = 1.7
@@ -78,6 +77,7 @@ func at() -> Vector3: return c.at if shown else _at
 # =====================================================================  where it goes
 
 func come(w: StringName, seconds: float) -> void:
+	c.body.bind_meshes(true)     # prepare on the way from the fence, before the first sight through a pane
 	window = w
 	seat = RivalWay.seat(w)
 	var legs := RivalWay.from_fence(w)
@@ -128,7 +128,7 @@ func vanish() -> void:
 	doing = AWAY
 	shown = false
 	left = 0.0
-	c.set_active(false)
+	c.park()
 	for f in _fog: f.wipe()
 	_glow.visible = false
 	_glow.light_energy = 0.0

@@ -65,6 +65,7 @@ static func _panel(k: LivingKit, size: Vector3, at: Variant, mat: Material, opti
 
 static func sofa(root: Node3D, at: Transform3D) -> void:
 	var k := LivingKit.start("Sofa")
+	k.lod_edge = 0.0016
 	k.frame = at
 	var velvet: ShaderMaterial = Mats.of("velvet", GREEN).duplicate()
 	velvet.resource_name = &"velvet"

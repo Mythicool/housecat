@@ -74,6 +74,18 @@ static func snow_origin(g: Garden, p: Vector3, up: Vector3) -> Vector3:
 	return p
 
 
+## A hind paw can still point down the ramp where the board crosses the
+## snow at the same height. Keep its heading, but fit the whole print to
+## the crust even when the centre of the paw needs no correction.
+static func snow_step(g: Garden, at: Vector3, ahead: Vector3, yaw: float) -> Transform3D:
+	var up := snow_normal(g, at)
+	if absf(ahead.dot(up)) > 0.95:
+		ahead = Vector3.FORWARD.rotated(Vector3.UP, yaw)
+	var x := ahead.cross(up).normalized()
+	var basis := Basis(x, up, x.cross(up).normalized()).scaled(Vector3.ONE * 1.56)
+	return Transform3D(basis, snow_origin(g, at, up))
+
+
 func _step(i: int, at: Vector3) -> void:
 	var dirt := Spills.at_paw(at)
 	if dirt != &"":
@@ -85,24 +97,17 @@ func _step(i: int, at: Vector3) -> void:
 	if _dirt[i] > 0: _dirt[i] -= 1
 	var n := count % MOST
 	count += 1
-	var up: Vector3 = _motion.paws.up[i]
 	var ahead: Vector3 = _motion.paws.way[i]
-	# A hind paw may still be on the ramp when the body reaches snow.
-	# Project onto the lawn under the board using its slope, not the ramp's.
-	if snow and (up.y < 0.93 or absf(at.y - World.house.garden.snow_level(at.x, at.z)) > 0.003):
-		up = snow_normal(World.house.garden, at)
-		if absf(ahead.dot(up)) > 0.95:
-			ahead = Vector3.FORWARD.rotated(Vector3.UP, cat.yaw)
-	var x := ahead.cross(up).normalized()
-	var basis := Basis(x, up, x.cross(up).normalized())
 	if snow:
 		# The edges of a print crumble outwards in the crust. Tracks fade
 		# with the same clock as wet prints but never wet a clean paw.
-		var origin := snow_origin(World.house.garden, at, up)
-		multimesh.set_instance_transform(n, Transform3D(basis.scaled(Vector3.ONE * 1.56), origin))
+		multimesh.set_instance_transform(n, snow_step(World.house.garden, at, ahead, cat.yaw))
 		multimesh.set_instance_custom_data(n, Color(0.14, 0.23, 0.34, World._time))
 		multimesh.set_instance_color(n, Color(0, 0 if i < 2 else 1, 1, 0.46))
 		return
+	var up: Vector3 = _motion.paws.up[i]
+	var x := ahead.cross(up).normalized()
+	var basis := Basis(x, up, x.cross(up).normalized())
 	multimesh.set_instance_transform(n, Transform3D(basis, at + up * 0.0022))
 	var c: Color = TONE.get(_kind[i], (Spills.LIQUIDS.get(_kind[i], [Color(0.1, 0.1, 0.1)])[0] as Color))
 	multimesh.set_instance_custom_data(n, Color(c.r, c.g, c.b, World._time))

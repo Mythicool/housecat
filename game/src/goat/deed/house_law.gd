@@ -103,6 +103,8 @@ static func place_of(station: StringName) -> Vector3: return (Plan.stations[stat
 func ask(s: MindScene, station: StringName, how: StringName) -> Variant:
 	_at = station
 	_sits = &""
+	# Escaping the vacuum needs a seat above the floor.
+	if s.id == &"robot_rage": return null
 	var id := deed.owner_of(station)
 	if id == &"": return null
 	if not SEATS.has(station): return await _with_a_bow(s, id, station, how)

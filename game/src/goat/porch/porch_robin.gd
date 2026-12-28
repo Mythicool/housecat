@@ -193,6 +193,7 @@ func _take_shovel(take: bool) -> void:
 		n.rotation.y = PI                                 # the hollow side away from Robin
 		h.hands.broom.add_child(n)
 		PorchMake.shovel_looks(n)
+		MoverLamps.join(n, World.SEE_HUMAN)
 		shovel.visible = false
 		shovel.solids.collision_layer = 0
 	else:

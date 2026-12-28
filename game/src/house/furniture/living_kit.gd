@@ -122,7 +122,7 @@ func place(parent: Node, title := "") -> MeshInstance3D:
 		a[Mesh.ARRAY_TEX_UV] = list[i][4]
 		a[Mesh.ARRAY_COLOR] = list[i][5]
 		a[Mesh.ARRAY_INDEX] = list[i][6]
-		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+		m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], list[i][7] if list[i].size() > 7 else {})
 		m.surface_set_material(i, _mats[list[i][0]])
 	var node := _instance(m, title if title != "" else _title, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
 	parent.add_child(node)
@@ -159,7 +159,10 @@ func _finish() -> Dictionary:
 	var tri := _ghost_tri
 	for m: Material in _bufs:
 		var b: Buf = _bufs[m]
-		seen.append([_mats.find(m), b.v, b.n, b.t.to_byte_array().to_float32_array(), b.uv, b.c, _index(b.tri)])
+		var full := _index(b.tri)
+		var surface := [_mats.find(m), b.v, b.n, b.t.to_byte_array().to_float32_array(), b.uv, b.c, full]
+		if lod_edge > 0.0: surface.append(distance_indices(b.v, full, lod_edge))
+		seen.append(surface)
 		if m.resource_name in CLEAR: continue
 		var from := 0
 		var keep := PackedVector3Array()

@@ -92,11 +92,13 @@ func hold() -> void:
 
 ## The hands are free again, if they are not already busy with something else.
 func put_away() -> void:
-	var arms := _human.motion.arms
-	for i in 2:
-		if arms.job[i] != HumanMotionArms.REACH or not is_same(arms.target[i], [left, right][i]): continue
-		_human.let_go("l" if i == 0 else "r")
-		_human.grip("l" if i == 0 else "r", -1.0)
+	if is_instance_valid(_human):
+		var arms := _human.motion.arms
+		for i in 2:
+			var side := "l" if i == 0 else "r"
+			if arms.job[i] == HumanMotionArms.REACH and is_same(arms.target[i], [left, right][i]): _human.let_go(side)
+			# A new arm job can still carry the grip left by the glasses.
+			if not _human.hands.holds(i): _human.grip(side, -1.0)
 	queue_free()
 
 

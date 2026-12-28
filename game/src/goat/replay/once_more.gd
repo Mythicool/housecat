@@ -50,6 +50,8 @@ class Actor extends RefCounted:
 		body.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 
 	func show(a: Array, b: Array, f: float, dt: float) -> void:
+		# A teleport has no places between its two samples.
+		if (a[0] as Transform3D).origin.distance_squared_to((b[0] as Transform3D).origin) > 1.0: f = roundf(f)
 		body.global_transform = (a[0] as Transform3D).interpolate_with(b[0], f)
 		for i in skel.get_bone_count(): skel.set_bone_pose(i, (a[1][i] as Transform3D).interpolate_with(b[1][i], f))
 		for i in names.size(): body.set(names[i], lerp(a[2][i], b[2][i], f))
@@ -132,6 +134,8 @@ var _eye: Camera3D
 var _aim := Vector3.ZERO
 var _over: Control
 var _view_mode := Node.PROCESS_MODE_INHERIT
+var _spare_born := {}            ## body id -> time of its life mark
+var _spares: Array = []          ## [spare cat, born, was active] borrowed for playback
 
 
 static func steps() -> Array:
@@ -152,7 +156,12 @@ func _ready() -> void:
 	var h := World.human as Human
 	if h and h.body: _man = Actor.new(h.body, MAN)
 	Bus.trick.connect(func(_id: StringName, words: String, points: int, _at: Vector3) -> void:
-		if not on: _tricks.append([_now, words, points]))
+		if on: return
+		_tricks.append([_now, words, points])
+		# Keep the body with its mark because a newer spare may leave before an older one.
+		if _id == &"life" and is_instance_valid(Ghosts.me) and not Ghosts.me.lives.spares.is_empty():
+			var spare: SpareCat = Ghosts.me.lives.spares.back()
+			if is_instance_valid(spare.body): _spare_born[spare.body.get_instance_id()] = _now)
 	Bus.run_banked.connect(_on_run)
 	Bus.prop_broke.connect(func(p: Node, _at: Vector3, _c: bool) -> void:
 		var t: Thing = _things.get(p.get_instance_id())
@@ -229,6 +238,7 @@ func _forget() -> void:
 	_tricks.clear()
 	_things.clear()
 	_wet.clear()
+	_spare_born.clear()
 
 
 # --- the tab ---
@@ -298,6 +308,9 @@ func play() -> void:
 		_best = m[0]
 	_cat.keep()
 	if _man and is_instance_valid(_man.body): _man.keep()
+	if is_instance_valid(Ghosts.me):
+		for spare in Ghosts.me.lives.spares:
+			if not spare.is_gone and is_instance_valid(spare.body): _spares.append([spare, _spare_born.get(spare.body.get_instance_id(), -INF), spare.body.is_on])
 	for id: int in _things: (_things[id] as Thing).make(self)
 	for w: Array in _wet: if is_instance_valid(w[0]): w[0].visible = w[1] < clip[0].t
 	for n in World.stage.get_children(): if n is PawMark: n.visible = false          # it comes back by itself
@@ -335,6 +348,10 @@ func _give_back() -> void:
 	if _man: _man.give_back()
 	for id: int in _things: (_things[id] as Thing).give_back()
 	for w: Array in _wet: if is_instance_valid(w[0]): w[0].visible = true
+	for s: Array in _spares:
+		var spare: SpareCat = s[0]
+		if not spare.is_gone and is_instance_valid(spare.body): spare.body.set_active(s[2])
+	_spares.clear()
 	if is_instance_valid(World.cam): World.cam.make_current()
 	if _eye: _eye.queue_free()
 	_eye = null
@@ -375,6 +392,9 @@ func _run(dt: float) -> void:
 		g.copy.set_meta("set", true)
 		g.copy.visible = there
 	for w: Array in _wet: if is_instance_valid(w[0]): w[0].visible = t >= w[1]
+	for s: Array in _spares:
+		var spare: SpareCat = s[0]
+		if not spare.is_gone and is_instance_valid(spare.body): spare.body.set_active(bool(s[2]) and t >= float(s[1]))
 	_aim = _aim.lerp(_middle(i), 1.0 - exp(-dt * 7.0))
 	_look(1.0 - exp(-dt * 3.0))
 	while _said < marks.size() and t >= float(marks[_said][0]) - 0.02:

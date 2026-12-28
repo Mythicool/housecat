@@ -363,7 +363,7 @@ void fragment() {
 		// Vertex tint retains the soft occlusion in the hollows around trunks.
 		a *= COLOR.rgb * (1.0 + 0.095 * drift + 0.025 * (n - 0.5));
 		a *= 1.0 - vec3(0.96, 0.88, 0.79) * fence_shade(wp.xz, pixel);
-		a *= 1.0 - vec3(1.0, 0.90, 0.74) * fir_shade(wp.xz);
+		a *= 1.0 - vec3(1.0, 0.90, 0.74) * max(fir_shade(wp.xz), shrub_shade(wp.xz));
 		a *= 1.0 - vec3(1.0, 0.92, 0.80) * paw_shade(wp);
 		if (dot(wp.xz, wp.xz) > 256.0) {
 			a *= 1.0 - vec3(0.55, 0.49, 0.42) * shelter(wp.xz);

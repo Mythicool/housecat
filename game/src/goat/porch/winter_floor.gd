@@ -32,6 +32,10 @@ static func make(root: Node3D, garden: Garden) -> void:
 	k.build(root, "SeedSpill", Kit.HERE, false)
 
 
+# Snow along the sprig picks up the cooler shade of the low leaves.
+const UNDER_SHRUB := Color("d3dfea")
+
+
 ## Clumps shaken off the snow caps beside the doorstep. Leave gaps between
 ## them and the berries that have rolled past the lowest sprays.
 static func _under_berries(k: Kit, m: Material, garden: Garden) -> void:
@@ -53,24 +57,63 @@ static func _under_berries(k: Kit, m: Material, garden: Garden) -> void:
 		_fruit(k, m, garden, Vector3.ZERO, p.x * 23.0)
 	k.frame = _rest(garden, Vector2(3.84, 7.122), 0.88)
 	var base := Vector3(-0.082, -0.002, 0.012)
-	var fork := Vector3(-0.008, 0.007, -0.006)
-	var tip := Vector3(0.066, 0.004, -0.005)
-	_nest(k, m, garden, base, tip, 0.014)
+	var heel := Vector3(-0.058, 0.004, 0.009)
+	var fork := Vector3(-0.008, 0.008, -0.006)
+	var tip := Vector3(0.066, 0.003, -0.005)
+	_nest(k, m, garden, base, tip, 0.014, 0.10, 0.0, UNDER_SHRUB)
 	k.tint = Color("603122")
-	k.tube([base, fork, tip], [0.0036, 0.0024, 0.0008], Kit.HERE, m, false, 0, 5)
-	# A folded leaf still on the broken sprig.
-	k.tint = Color("516237")
-	k.sheet(4, 5, func(u: float, v: float) -> Vector3:
-		var w := (u - 0.5) * (0.001 + 0.032 * sin(PI * v))
-		var lift := 0.36 * absf(w) + 0.007 * sin(PI * v) - 0.008 * v
-		return fork + Vector3(-0.038 * v + w, lift, 0.054 * v + w * 0.7), Kit.HERE, m)
+	k.tube([base, heel, fork, tip], [0.0036, 0.0031, 0.0024, 0.0008], Kit.HERE, m, false, 0, 5)
+	_sprig_leaf(k, m, garden, fork)
 	for i in 3:
 		var joint := fork.lerp(tip, 0.18 + 0.37 * i)
-		var end := joint + Vector3(0.013, 0.0, 0.024 if i == 1 else -0.022)
-		end.y = 0.004
+		# The last fruit hangs from the tip, clear of the shrub behind it.
+		var end := joint + Vector3(0.013, 0.0, [-0.022, 0.024, -0.002][i])
+		var at := k.frame * end
+		end.y += (garden.snow_level(at.x, at.z) - at.y) / k.frame.basis.y.y
+		var bend := joint.lerp(end, 0.53) + Vector3(-0.003, 0.004, 0)
 		k.tint = Color("71402a")
-		k.tube([joint, end], [0.0017, 0.0009], Kit.HERE, m, false, 0, 4)
-		_fruit(k, m, garden, Vector3(end.x, 0, end.z), 1.2 + 2.37 * i)
+		k.tube([joint, bend, end + Vector3.UP * 0.004], [0.0017, 0.0013, 0.0009], Kit.HERE, m, false, 0, 4)
+		_fruit(k, m, garden, end, 1.2 + 2.37 * i, UNDER_SHRUB)
+
+
+## The heel stays on the twig. One edge curls up and the other settles
+## into a dusting of snow. The three close middle columns form the rib.
+static func _sprig_leaf(k: Kit, m: Material, garden: Garden, fork: Vector3) -> void:
+	const ACROSS := [-1.0, -0.53, -0.063, 0.0, 0.063, 0.53, 1.0]
+	const WIDTH := [0.04, 0.33, 0.65, 0.83, 0.95, 1.0, 0.98, 0.90, 0.75, 0.49, 0.04]
+	var along := Vector3(-0.046, 0.0, 0.048)
+	var side := Vector3.UP.cross(along).normalized()
+	_nest(k, m, garden, fork, fork + along, 0.025, 0.36, 0.001, UNDER_SHRUB)
+	var blade := PackedVector3Array()
+	var tones := PackedColorArray()
+	for j in WIDTH.size():
+		var v := j / 10.0
+		var bow := sin(PI * v)
+		var spine := fork + along * v + side * (0.004 * bow)
+		spine.y += 0.006 * bow - 0.004 * v + 0.002 * smoothstep(0.79, 1.0, v)
+		for u: float in ACROSS:
+			var w := 0.022 * float(WIDTH[j]) * u * (1.0 + 0.12 * u * cos(4.2 * v))
+			var roll := 0.43 * sin(3.6 * v - 0.54) + 0.36 * u
+			var p := spine + (side * cos(roll) + Vector3.UP * sin(roll)) * w
+			p.y -= (0.0085 - 0.0035 * u) * u * u * bow
+			if u == 0.0: p.y += 0.0007 * bow
+			blade.append(p)
+			var tint := Color("294936").lerp(Color("70804a"), 0.24 + 0.47 * v + 0.22 * u)
+			if u == 0.0: tint = Color("a7a567")
+			if absf(u) == 1.0:
+				var frost := smoothstep(0.25, 1.0, sin(j * 2.8 + u)) * smoothstep(0.35, 0.85, v)
+				tint = tint.lerp(Color("d7e2ec"), 0.73 * frost)
+			tones.append(tint)
+	var buf: Kit.Buf = k._bufs[m]
+	var first := buf.v.size()
+	k.sheet(6, 10, func(u: float, v: float) -> Vector3:
+		return blade[roundi(v * 10) * 7 + roundi(u * 6)], Kit.HERE, m)
+	for i in tones.size(): buf.c[first + i] = tones[i]
+	k.tint = Color("899059")
+	for sign_x: int in [-1, 1]:
+		for row in [2, 4, 6]:
+			var a := int(row) * 7 + 3 + (7 if sign_x == 1 else 0)
+			_vein(k, m, blade[a], blade[a + 7 + sign_x * 2], 0.00042, 0.00011)
 
 
 static func _powder(k: Kit, m: Material, garden: Garden, centre: Vector2, r: float, steps: int) -> void:
@@ -83,16 +126,23 @@ static func _powder(k: Kit, m: Material, garden: Garden, centre: Vector2, r: flo
 		return Vector3(p.x, garden.snow_level(p.x, p.y) + rise - 0.002, p.y), Kit.HERE, m)
 
 
-static func _fruit(k: Kit, m: Material, garden: Garden, p: Vector3, phase: float) -> void:
-	var r := 0.009 + 0.0014 * cos(phase)
+static func _fruit(k: Kit, m: Material, garden: Garden, p: Vector3, phase: float,
+		rim := Color("e7ecf4")) -> void:
+	var r := 0.0104 + 0.0012 * cos(phase)
 	var edge := Vector3.RIGHT * r * 2.25
-	_nest(k, m, garden, p - edge, p + edge, r * 2.18, 0.34)
+	_nest(k, m, garden, p - edge, p + edge, r * 2.18, 0.36, 0.0, rim)
 	var up := Vector3(cos(phase), 0.84, sin(phase)).normalized()
 	var pose := Transform3D(Basis(Quaternion(Vector3.UP, up)).scaled(Vector3.ONE * r), p + Vector3.UP * r * 0.44)
 	k.tint = Color("821428").lerp(Color("cc251b"), 0.48 + 0.43 * sin(phase))
-	k.lathe([[0, -0.96], [0.81, -0.58], [1, 0.04], [0.68, 0.74], [0.20, 0.91], [0, 0.76]], pose, m, 0.0, 8)
 	var buf: Kit.Buf = k._bufs[m]
-	for i in 9: buf.c[buf.c.size() - 1 - i] = Color("411922")
+	var first := buf.v.size()
+	k.lathe([[0, -0.96], [0.81, -0.58], [1, 0.04], [0.68, 0.74], [0.20, 0.91], [0, 0.76]], pose, m, 0.0, 10)
+	# A dark collar at the snow line and a small pit at the blossom end.
+	var origin := k.frame * p
+	for i in range(first, buf.v.size()):
+		var h := (buf.v[i].y - origin.y) / r
+		buf.c[i] = k.tint.darkened(0.49 * (1.0 - smoothstep(0.20, 0.95, h)))
+	for i in 11: buf.c[buf.c.size() - 1 - i] = Color("411922")
 
 
 ## A tangent to the triangulated crust. The low points of each object
@@ -108,7 +158,7 @@ static func _rest(garden: Garden, p: Vector2, angle: float) -> Transform3D:
 ## Snow rises a few millimetres against the underside of the litter. The
 ## shaded centre follows the crust itself even where the tangent changes.
 static func _nest(k: Kit, m: Material, garden: Garden, a: Vector3, b: Vector3, width: float,
-		core := 0.10, bank := 0.0) -> void:
+		core := 0.10, bank := 0.0, rim := Color("e7ecf4")) -> void:
 	var along := (b - a) * 0.5
 	var across := Vector3.UP.cross(along).normalized() * width
 	var centre := (a + b) * 0.5
@@ -130,7 +180,7 @@ static func _nest(k: Kit, m: Material, garden: Garden, a: Vector3, b: Vector3, w
 			rise += bank * lee * sin(PI * r) * (0.72 + 0.28 * sin(p.z * 228.0))
 		buf.v[i].y = garden.snow_level(p.x, p.z) + rise
 		buf.n[i] = k.frame.basis.y
-		buf.c[i] = Color("8295ad").lerp(Color("e7ecf4"), smoothstep(core, 0.87, r))
+		buf.c[i] = Color("8295ad").lerp(rim, smoothstep(core, 0.87, r))
 
 
 static func _twig(k: Kit, m: Material, garden: Garden, bend: float) -> void:

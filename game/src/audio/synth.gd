@@ -13,8 +13,9 @@ var rd: RenderingDevice
 var log_text := ""
 var failed := false
 var _pipes := {}
-var _bufs: Array[RID] = []
-var _open: Score
+var _bufs: Array[RID] = []       # scratch for one score or half beat
+var _instruments: RID            # the trio reuses these samples across scores and beats
+var _open: Score                 # non-null only between submit and sync
 var _out: RID
 var _info: RID
 var _info_at := 0
@@ -22,9 +23,11 @@ var _info_at := 0
 
 ## False when there is no graphics card to work with (a run without a window).
 func open() -> bool:
+	if rd != null: return true
 	var t0 := Time.get_ticks_usec()
 	rd = RenderingServer.create_local_rendering_device()
 	if rd == null: return false
+	failed = false
 	DirAccess.make_dir_recursive_absolute(CACHE)
 	note("device", t0)
 	return true
@@ -32,7 +35,13 @@ func open() -> bool:
 
 func close() -> void:
 	if rd == null: return
-	finish()
+	if _open != null:
+		rd.sync()
+		_open = null
+	_free_scratch()
+	if _instruments.is_valid():
+		rd.free_rid(_instruments)
+		_instruments = RID()
 	for p: Array in _pipes.values(): rd.free_rid(p[0])
 	_pipes.clear()
 	rd.free()
@@ -51,8 +60,10 @@ func render(s: Score) -> Array[Dictionary]:
 ## Hands the work to the card and returns at once, so the next recipes can be written meanwhile.
 func begin(s: Score) -> void:
 	s.close()
-	if s.takes.is_empty() or failed: return
-	_open = s
+	if s.takes.is_empty() or failed or rd == null: return
+	if _open != null:
+		push_error("Finish the previous sound score before starting another.")
+		return
 	var all := s.d
 	var at := {}
 	for part: Array in [["ring", s.rings], ["air", s.airs], ["throat", s.throats], ["pieces", s.pieces], ["layers", s.layers], ["refs", s.refs], ["takes", s.takes], ["whole", s.whole_takes], ["sums", s.take_sums], ["press", s.pressed]]:
@@ -68,6 +79,9 @@ func begin(s: Score) -> void:
 	var work := _buffer(maxi(s.used, 1) * 256)
 	_info = _buffer((blocks + (s.blocks + s.take_blocks) * 2) * 4)
 	_out = _buffer(maxi(s.out, 1) * 4)
+	if failed:
+		_free_scratch()
+		return
 	var b := [data, work, _info, _out]
 	var l := rd.compute_list_begin()
 	_run(l, "ring", b, [at.ring, s.rings.size() / 6, 0, 0], s.ring_tiles)
@@ -87,6 +101,7 @@ func begin(s: Score) -> void:
 	_run(l, "press", b, [at.press, takes, _info_at, 0], s.press_tiles)
 	rd.compute_list_end()
 	rd.submit()
+	_open = s
 
 
 ## Waits for the card and gives the takes: pcm (16 bit, one channel), loud (dB, the loudest moment), average (dB), n (samples).
@@ -99,41 +114,63 @@ func finish() -> Array[Dictionary]:
 	t0 = Time.get_ticks_usec()
 	var s := _open
 	_open = null
-	if not failed:
-		var pcm := rd.buffer_get_data(_out)
-		var info := rd.buffer_get_data(_info).to_float32_array()
-		note("read", t0)
-		var at := _info_at
-		for i in s.samples.size():
-			var gain := 0.9 / maxf(info[at + i * 3 + 2] * (1.0 + 0.4 * s.pressed[i * 10 + 8]), 1e-9)
-			out.append({"pcm": pcm.slice(s.starts[i] * 4, s.starts[i] * 4 + s.samples[i] * 2), "n": s.samples[i], "loop": s.loops[i],
-				"loud": linear_to_db(maxf(info[at + i * 3] * gain, 1e-6)), "average": linear_to_db(maxf(info[at + i * 3 + 1] * gain, 1e-6))})
-	for r in _bufs: rd.free_rid(r)
-	_bufs.clear()
+	if failed:
+		_free_scratch()
+		return out
+	var pcm := rd.buffer_get_data(_out)
+	var info := rd.buffer_get_data(_info).to_float32_array()
+	note("read", t0)
+	_free_scratch()
+	var at := _info_at
+	if pcm.size() < s.out * 4 or info.size() < at + s.samples.size() * 3:
+		failed = true
+		return out
+	for i in s.samples.size():
+		var gain := 0.9 / maxf(info[at + i * 3 + 2] * (1.0 + 0.4 * s.pressed[i * 10 + 8]), 1e-9)
+		out.append({"pcm": pcm.slice(s.starts[i] * 4, s.starts[i] * 4 + s.samples[i] * 2), "n": s.samples[i], "loop": s.loops[i],
+			"loud": linear_to_db(maxf(info[at + i * 3] * gain, 1e-6)), "average": linear_to_db(maxf(info[at + i * 3 + 1] * gain, 1e-6))})
 	return out
 
 
-## Mixes notes of the trio, see band.gdshaderinc. notes: 8 numbers each. samples: the memory with the instruments
-func mix(notes: PackedFloat32Array, frames: int, samples_: RID) -> PackedVector2Array:
-	if failed or notes.is_empty():
-		var empty := PackedVector2Array()
-		empty.resize(frames)
-		return empty
+## Only the sound thread owns the device. Every mix has synced before it can replace this bank.
+func load_instruments(pcm: PackedByteArray) -> bool:
+	if failed or rd == null or _open != null or pcm.is_empty(): return false
+	var samples := rd.storage_buffer_create(pcm.size(), pcm)
+	if not samples.is_valid(): return false
+	if _instruments.is_valid(): rd.free_rid(_instruments)
+	_instruments = samples
+	return true
+
+
+## Mixes notes of the trio, see band.gdshaderinc. notes: 8 numbers each.
+func mix(notes: PackedFloat32Array, frames: int) -> PackedVector2Array:
+	var out := PackedVector2Array()
+	if failed or notes.is_empty() or not _instruments.is_valid() or _open != null:
+		out.resize(frames)
+		return out
 	var data := _buffer(notes.size() * 4, notes.to_byte_array())
 	var work := _buffer(frames * 8)
-	var l := rd.compute_list_begin()
-	_run(l, "band", [data, work, samples_], [0, notes.size() / 8, frames, 0], ceili(frames / 64.0))
-	rd.compute_list_end()
-	rd.submit()
-	rd.sync()
-	var out := rd.buffer_get_data(work).to_vector2_array()
+	if not failed:
+		var l := rd.compute_list_begin()
+		_run(l, "band", [data, work, _instruments], [0, notes.size() / 8, frames, 0], ceili(frames / 64.0))
+		rd.compute_list_end()
+		rd.submit()
+		rd.sync()
+		if not failed: out = rd.buffer_get_data(work).to_vector2_array()
+	_free_scratch()
+	if out.size() != frames: out.resize(frames)
+	return out
+
+
+func _free_scratch() -> void:
 	for r in _bufs: rd.free_rid(r)
 	_bufs.clear()
-	return out
+	_info = RID()
+	_out = RID()
 
 
 func _run(l: int, name: String, buffers: Array, push: Array, groups: int) -> void:
-	if groups == 0 or not _pipe(name): return
+	if groups == 0 or failed or not _pipe(name): return
 	var list: Array[RDUniform] = []
 	for i: int in USES[name]:
 		var u := RDUniform.new()
@@ -141,15 +178,21 @@ func _run(l: int, name: String, buffers: Array, push: Array, groups: int) -> voi
 		u.binding = i
 		u.add_id(buffers[i])
 		list.append(u)
+	var uniforms := rd.uniform_set_create(list, _pipes[name][0], 0)
+	if not uniforms.is_valid():
+		failed = true
+		return
 	rd.compute_list_bind_compute_pipeline(l, _pipes[name][1])
-	rd.compute_list_bind_uniform_set(l, rd.uniform_set_create(list, _pipes[name][0], 0), 0)
+	rd.compute_list_bind_uniform_set(l, uniforms, 0)
 	rd.compute_list_set_push_constant(l, PackedInt32Array(push).to_byte_array(), 16)
 	rd.compute_list_dispatch(l, mini(groups, 32768), ceili(groups / 32768.0), 1)
 
 
 func _buffer(bytes: int, data := PackedByteArray()) -> RID:
+	if failed: return RID()
 	var b := rd.storage_buffer_create(bytes, data)
-	_bufs.append(b)
+	if b.is_valid(): _bufs.append(b)
+	else: failed = true
 	return b
 
 
@@ -180,7 +223,12 @@ func _pipe(name: String) -> bool:
 	note("translate " + name, t0)
 	t0 = Time.get_ticks_usec()
 	var shader := rd.shader_create_from_spirv(spv)
-	_pipes[name] = [shader, rd.compute_pipeline_create(shader)]
+	var pipeline := rd.compute_pipeline_create(shader) if shader.is_valid() else RID()
+	if not pipeline.is_valid():
+		if shader.is_valid(): rd.free_rid(shader)
+		failed = true
+		return false
+	_pipes[name] = [shader, pipeline]
 	note("pipeline " + name, t0)
 	return true
 

@@ -55,7 +55,8 @@ func _ready() -> void:
 
 
 func can() -> bool:
-	return on and stage == NONE and rest <= 0.0 and Ghosts.me.mirror.stage == MirrorCat.OFF and spares.size() < MOST and World.state == &"playing" and Plan.room_at(World.cat.global_position) != &"outside" and (World.sim == null or not (World.sim as Sim).director.is_on(&"vet"))
+	# Rubber bones makes these wall hits part of a harmless flight.
+	return on and stage == NONE and rest <= 0.0 and (World.cat as Cat).rubber <= 0.0 and Ghosts.me.mirror.stage == MirrorCat.OFF and spares.size() < MOST and World.state == &"playing" and Plan.room_at(World.cat.global_position) != &"outside" and (World.sim == null or not (World.sim as Sim).director.is_on(&"vet"))
 
 
 func _hit() -> void: if can(): begin()
@@ -210,7 +211,8 @@ func _hand_over() -> void:
 ## The eye rises from the one who lies there and goes over to the one who comes.
 func _fly(_dt: float) -> bool:
 	var cam := (World.cat as Cat).camera
-	var k := smoothstep(0.0, 1.0, _t / FLIGHT)
+	# Use the scaled tick length so the eye also moves between ticks in slow motion.
+	var k := smoothstep(0.0, 1.0, (_t + Engine.get_physics_interpolation_fraction() * get_physics_process_delta_time()) / FLIGHT)
 	if k >= 1.0 and stage == NONE:               # the hand may have had the cat for a while already
 		if cam.guide == _fly: cam.guide = _guide_before
 		return false
@@ -248,7 +250,7 @@ func _free_arch(to: Vector3) -> float:
 
 func _count() -> void:
 	if World.state != &"playing": return
-	if used <= LIVES and World.ui and (World.ui as Ui).hud.visible: (World.ui as Ui).root.add_child(LifeSlip.new(LIVES - used + 1))
+	if used <= LIVES and World.ui and (World.ui as Ui).hud.visible: (World.ui as Ui).hud.add_child(LifeSlip.new(LIVES - used + 1))
 	if used == 1: Ghosts.me.think("life", ["That was ONE. You have EIGHT more."])
 	elif used >= LIVES: Ghosts.me.think("counting", ["Nobody is COUNTING."])
 

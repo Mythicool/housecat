@@ -95,6 +95,8 @@ static func _scene(s: MindScene) -> void: if me: await me._play(s)
 # --- does it begin? ---
 
 func takes(p: Prop) -> bool:
+	# Staff help the cat push instead of protecting the mugs.
+	if is_instance_valid(HouseStaff.now) and HouseStaff.now.left > 0.0: return false
 	if HouseMemory.me and HouseMemory.me.smiles_at(p): return true
 	if on: return true                           # this scene looks after it
 	var now := Props.now()

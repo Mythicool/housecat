@@ -4,7 +4,7 @@ extends RefCounted
 const Steel := preload("res://src/depot/steel.gd")
 const Walls := preload("res://src/depot/shell/walls.gd")
 const Light := preload("res://src/depot/light.gd")
-const DARK_LAMPS := [Vector3(-5.6, 10.3, 12.0), Vector3(5.6, 10.3, 12.0), Vector3(-5.6, 10.3, -11.0), Vector3(5.6, 10.3, -7.0), Vector3(-15.6, 10.3, 0.4), Vector3(15.8, 10.3, 9.6), Vector3(15.8, 10.3, -7.2), Vector3(-14.0, 10.3, 14.6), Vector3(0.6, 10.3, 16.6)]
+const DARK_LAMPS := [Vector3(5.6, 10.3, 12.0), Vector3(-5.6, 10.3, -11.0), Vector3(5.6, 10.3, -7.0), Vector3(-15.6, 10.3, 0.4), Vector3(15.8, 10.3, 9.6), Vector3(15.8, 10.3, -7.2), Vector3(-14.0, 10.3, 14.6)]
 const SKY := Color(0.50, 0.62, 0.82, 0.0)
 
 var _paint: Material

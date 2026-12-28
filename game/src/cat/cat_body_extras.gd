@@ -17,7 +17,7 @@ const LIFT := 3.2                                             ## fur that stays 
 const ROPE := 9.0                                             ## from the ring of the collar to the middle of the bell
 const BRASS := Color(0.78, 0.55, 0.24, 0.24)
 const RED := Color(0.150, 0.012, 0.014, 0.72)
-const IVORY := Color(0.80, 0.74, 0.62, 0.30)
+const IVORY := Color(0.65, 0.59, 0.49, 0.36)
 const HORN := Color(0.52, 0.44, 0.41, 0.35)
 const PINK := Color(0.60, 0.25, 0.25, 0.42)
 
@@ -131,15 +131,15 @@ func _collar(m: SdfMesher) -> Dictionary:
 
 ## Hooks that lie inside the toes until they are pushed out. The numbers fit to paw() in shape.gdshaderinc.
 func _claws() -> void:
-	for side in [-1.0, 1.0]:
+	for side: float in [-1.0, 1.0]:
 		for hind in [false, true]:
 			var bone := ("foot" if hind else "toes") + ("_l" if side < 0.0 else "_r")
 			var at := CatBodyBones.joint(bone) * Vector3(1000.0, 0.0, 1000.0)
 			for i in 4:
 				var x := i - 1.5
 				var far := 1.0 if absf(x) < 1.0 else 0.0
-				var root := at + Vector3(x * 7.2, 9.8 + 0.6 * far, -16.2 - 6.0 * far)
-				_claw(root, Vector3(x * 0.08, -0.10, -1.0).normalized(), 7.6 if not hind else 6.4, CatBodyBones.ORDER.find(bone))
+				var root := at + Vector3(side * x * 7.65, 9.7 + 0.6 * far, -15.8 - 5.85 * far + 0.66 * x)
+				_claw(root, Vector3(side * x * 0.08, -0.10, -1.0).normalized(), 7.6 if not hind else 6.4, CatBodyBones.ORDER.find(bone))
 			if not hind:
 				var hand := "hand_l" if side < 0.0 else "hand_r"
 				var j := CatBodyBones.joint(hand) * 1000.0
@@ -153,7 +153,8 @@ func _claw(root: Vector3, way: Vector3, length: float, bone: int) -> void:
 		var s := i / 6.0
 		path.append(root + way * length * s + Vector3.DOWN * 4.2 * s * s * length / 7.6)
 		wide.append(Vector2(0.72 * pow(1.0 - s, 0.8) + 0.03, 1.55 * pow(1.0 - s, 0.75) + 0.04) * (length / 7.6))
-	_tube(path, wide, way.cross(Vector3.UP).normalized(), 8, HORN, CLAW, 0.0, bone, way + Vector3.UP * 0.12, length + 1.6)
+	# The wide end stays within the knuckle as the tip draws in.
+	_tube(path, wide, way.cross(Vector3.UP).normalized(), 8, HORN, CLAW, 0.0, bone, way + Vector3.UP * 0.08, length + 1.1)
 
 
 ## Places from the middle between the eyes. Fangs, small front teeth and a few cheek teeth.
@@ -161,36 +162,52 @@ func _teeth() -> void:
 	var mid := CatBodyBones.joint("eye_r") * Vector3(0.0, 1000.0, 1000.0)
 	var up := CatBodyBones.ORDER.find("head")
 	var low := CatBodyBones.ORDER.find("jaw")
-	for side in [-1.0, 1.0]:
-		_tooth(mid + Vector3(4.7 * side, -15.6, -17.2), Vector3(0.15 * side, -7.4, -0.6), 1.15, up)
-		_tooth(mid + Vector3(3.5 * side, -22.6, -17.9), Vector3(0.45 * side, 6.0, -0.5), 1.0, low)
+	for side: float in [-1.0, 1.0]:
+		var dx := side * 1.07
+		_tooth(mid + Vector3(6.25 * dx, -16.4, -17.5), Vector3(0.22 * side, -7.84, -0.48), 1.37, up)
+		_tooth(mid + Vector3(4.72 * dx, -22.55, -18.0), Vector3(0.42 * side, 6.14, -0.54), 1.11, low)
 		for i in 3:
-			_tooth(mid + Vector3((0.65 + 1.15 * i) * side, -16.9, -19.6 + 0.35 * i), Vector3(0.0, -1.9, -0.2), 0.58, up)
-			_tooth(mid + Vector3((0.50 + 0.95 * i) * side, -20.9, -19.2 + 0.35 * i), Vector3(0.0, 1.6, -0.2), 0.48, low)
+			var step := float(i)
+			_tooth(mid + Vector3((0.74 + 1.47 * i) * dx, -17.23 - 0.13 * step, -19.45 + 0.19 * step * step), Vector3(0.11 * side, -2.28 - 0.18 * i, -0.16), 0.64 + 0.06 * i, up, true)
+			_tooth(mid + Vector3((0.6 + 1.17 * i) * dx, -21.45, -19.54 + 0.1 * step * step), Vector3(0.07 * side, 1.78 + 0.12 * i, -0.08), 0.52 + 0.04 * i, low, true)
 		for i in 3:
-			_tooth(mid + Vector3((5.6 + 0.8 * i) * side, -15.6, -12.6 + 4.2 * i), Vector3(0.1 * side, -2.6 - 0.9 * i, 0.2), 1.0 + 0.35 * i, up)
-			_tooth(mid + Vector3((4.7 + 0.8 * i) * side, -22.0, -12.4 + 4.2 * i), Vector3(0.2 * side, 2.6 + 0.6 * i, 0.2), 0.95 + 0.3 * i, low)
+			# The cheek teeth get progressively less light behind the canines.
+			var shade := maxf(0.042, 0.36 - 0.23 * i)
+			_tooth(mid + Vector3((6.1 + 0.52 * i) * side, -15.6, -12.6 + 4.2 * i), Vector3(0.1 * side, -2.8 - 0.71 * i, 0.2), 1.05 + 0.32 * i, up, false, shade)
+			_tooth(mid + Vector3((5.6 + 0.57 * i) * side, -22.0, -12.4 + 4.2 * i), Vector3(0.2 * side, 2.5 + 0.53 * i, 0.2), 0.98 + 0.3 * i, low, false, shade)
 
 
-func _tooth(root: Vector3, way: Vector3, r: float, bone: int) -> void:
+func _tooth(root: Vector3, way: Vector3, r: float, bone: int, front := false, shade := 1.0) -> void:
 	var path: Array[Vector3] = []
 	var wide: Array[Vector2] = []
-	for i in 7:
-		var s := i / 6.0
-		path.append(root + way * s + Vector3(0.0, 0.0, 1.1) * s * s * way.length() / 7.0)       # fangs bend back
-		wide.append(Vector2.ONE * (r * pow(1.0 - s, 0.62) + 0.02))
-	_tube(path, wide, Vector3.RIGHT, 8, IVORY, TOOTH, 0.0, bone, Vector3.ZERO, 0.0)
+	var enamel := IVORY
+	if shade < 1.0:
+		enamel *= Color(shade, 0.86 * shade, 0.74 * shade, 1.0)
+	for i in 9:
+		var s := i / 8.0
+		if front:
+			# The little incisors have blunt edges and narrow towards the lip.
+			path.append(root + way * s)
+			var tip := sqrt(maxf(0.0, 1.0 - pow(maxf(s - 0.48, 0.0) / 0.52, 2.0)))
+			wide.append(Vector2(0.80 + 0.14 * s, 0.95 - 0.45 * s) * (r * tip + 0.022))
+		else:
+			path.append(root + way * s + Vector3.BACK * (1.50 * s * s - 0.65 * s) * way.length() / 7.0)
+			wide.append(Vector2(0.94, 1.07) * (r * pow(1.0 - s, 0.70) + 0.04))
+	_tube(path, wide, Vector3.RIGHT, 8 if front else 10, enamel, TOOTH, 0.0, bone, Vector3.ZERO, 0.0)
 
 
 func _tongue() -> void:
 	var mid := CatBodyBones.joint("eye_r") * Vector3(0.0, 1000.0, 1000.0)
 	var path: Array[Vector3] = []
 	var wide: Array[Vector2] = []
-	for i in 17:
-		var s := i / 16.0
+	for i in 41:
+		var s := i / 40.0
 		path.append(mid + Vector3(0.0, -20.6 + 1.7 * sin(PI * minf(s * 1.15, 1.0)) - 0.6 * s, lerpf(1.0, -17.6, s)))
-		wide.append(Vector2(5.2 * sqrt(maxf(1.0 - pow(maxf(s - 0.62, 0.0) / 0.38, 2.0), 0.0)) + 0.05, 1.25 * (1.0 - 0.35 * s) * (1.0 if i < 16 else 0.05)))
-	_tube(path, wide, Vector3.RIGHT, 16, PINK, TONGUE, 0.0, CatBodyBones.ORDER.find("jaw"), Vector3.FORWARD, 17.0)
+		# The last few rings make a round tip even when the tongue stretches out.
+		var cap := sqrt(maxf(1.0 - pow(maxf(s - 0.782, 0.0) / 0.218, 2.0), 0.0))
+		var radius := lerpf(6.35, 5.25, smoothstep(0.28, 0.74, s))
+		wide.append(Vector2(radius * cap + 0.025, 1.94 * (1.0 - 0.29 * s) * cap + 0.02))
+	_tube(path, wide, Vector3.RIGHT, 32, PINK, TONGUE, 0.0, CatBodyBones.ORDER.find("jaw"), Vector3.FORWARD, 17.0)
 
 
 # --- building blocks ---

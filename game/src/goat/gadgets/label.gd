@@ -482,6 +482,7 @@ func _mark_parcels() -> void:
 			var m := MeshInstance3D.new()
 			m.mesh = _meshes[&"fragile"]
 			m.visibility_range_end = 14.0
+			if World.house and World.house.shadows: World.house.shadows.stirs.attach(p, m)
 			n.add_child(m)
 			p.add_child(n)
 			n.transform = Transform3D(Basis(Vector3.UP, 0.25) * Basis(Vector3.RIGHT, PI * 0.5), Vector3(b.get_center().x + b.size.x * 0.12, b.end.y + 0.002, b.get_center().z - b.size.z * 0.22))

@@ -3,6 +3,7 @@ extends CatBench
 ##   QUIET=1 TAG=st bash tools/gd.sh 100 --resolution 2560x1440 -- --auto=t_stutter      --limit=33   --twice plays it a second time in the same start: what is gone then happens only once
 ##   --deep also takes the time of every single script with priority 0
 ##   --still=kitchen --hour=19 only stands in this room for eight seconds, with Robin: where the time of a usual picture goes
+##   --msaa=off, 2, 4 or 8 selects one level at boot. Compare separate starts, even with --twice.
 ## A cause is the part of the picture that took much longer than usual, with what happened in it: signals of the Bus, rooms that came into view, new shader programs, new nodes.
 
 const PIPES := [Performance.PIPELINE_COMPILATIONS_MESH, Performance.PIPELINE_COMPILATIONS_SURFACE, Performance.PIPELINE_COMPILATIONS_DRAW, Performance.PIPELINE_COMPILATIONS_SPECIALIZATION, Performance.PIPELINE_COMPILATIONS_CANVAS]
@@ -22,6 +23,8 @@ var _nodes := 0
 var _seen := {}
 var _ticks := 0
 var _sum := {}                   ## script -> all its time (us), with --deep
+var _msaa: Viewport.MSAA
+var _msaa_changed := false
 
 
 ## Runs after all other nodes with the same priority, and adds the time since the last mark to its part.
@@ -48,6 +51,8 @@ class Deep extends Node:
 
 
 func go() -> void:
+	_msaa = get_viewport().msaa_3d
+	var cap := Engine.max_fps
 	World.set_state(&"playing")
 	game_view()
 	bot = CatBot.new(self)
@@ -60,14 +65,15 @@ func go() -> void:
 	Engine.max_fps = 0
 	if World.args.has("still"):
 		await _stand(World.arg("still"), float(World.arg("hour", "19")))
-		return
-	for round in 2 if World.args.has("twice") else 1:
-		slow.clear()
-		pictures = 0
-		usual.clear()
-		await _play()
-		_report("round %d" % (round + 1))
-	Engine.max_fps = 60
+	else:
+		for round in 2 if World.args.has("twice") else 1:
+			slow.clear()
+			pictures = 0
+			usual.clear()
+			await _play()
+			_report("round %d" % (round + 1))
+	Engine.max_fps = cap
+	expect(not _msaa_changed, "MSAA stayed fixed throughout the run")
 
 
 func _play() -> void:
@@ -210,9 +216,16 @@ func mark(part: String) -> void:
 	_stamp = now
 
 
+func _observe_msaa(mode: Viewport.MSAA) -> void:
+	if not _msaa_changed and mode != _msaa:
+		_msaa_changed = true
+		print("  MSAA changed during ", doing, ". Discard this run.")
+
+
 ## A picture is done.
 func _picture() -> void:
 	var now := Time.get_ticks_usec()
+	_observe_msaa(get_viewport().msaa_3d)
 	var pipes := 0
 	for p: int in PIPES: pipes += int(Performance.get_monitor(p))
 	var nodes := int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))

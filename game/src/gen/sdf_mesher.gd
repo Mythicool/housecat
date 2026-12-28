@@ -195,7 +195,7 @@ static func kept(title: String, key: String, make: Callable) -> Variant:
 
 ## The kept result or null. May be called from any thread, like hold.
 static func held(title: String, key: String) -> Variant:
-	var f := FileAccess.open(_place(title, key), FileAccess.READ)
+	var f := FileAccess.open(Keep.source(_place(title, key)), FileAccess.READ)
 	var v: Variant = f.get_var() if f else null
 	return null if v is Dictionary and v.is_empty() or v is PackedByteArray and v.is_empty() else v          # an empty shape comes from a start without a graphics card
 

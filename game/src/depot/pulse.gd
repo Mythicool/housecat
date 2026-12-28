@@ -4,6 +4,7 @@ extends Node
 
 signal step_changed(step: StringName, before: StringName)
 signal stopped(on: bool)                       ## the red button: everything stands, everything goes on
+signal fuss_added(why: StringName, amount: float)
 
 const SPEEDS := {&"calm": 0.8, &"busy": 1.2, &"wild": 2.4, &"sort": 2.4, &"tidy": 0.8}
 const BUSY := 25.0
@@ -51,10 +52,12 @@ func goal_speed() -> float:
 
 
 ## Every mischief of the hall.
-func add(much: float, _why: StringName) -> void:
+func add(much: float, why: StringName) -> void:
 	if step == &"sort" or much <= 0.0: return
+	var before := fuss
 	fuss = minf(fuss + much, FULL)
 	_quiet = 0.0
+	fuss_added.emit(why, fuss - before)
 	_choose_step()
 
 

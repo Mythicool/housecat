@@ -79,6 +79,8 @@ func opened(can: Node3D, who: StringName) -> void:
 		Sfx.play(&"can_open", can.global_position, 6.0 if who == &"human" else 0.0)
 		if far > 3.0: Sfx.play(&"can_open", cat().global_position.move_toward(can.global_position, 0.9) + Vector3.UP * 0.4, -5.0, 0.94)          # these ears hear it through every wall
 	if rest > 0.0 or cat().mode == Cat.Mode.CARRIED or cat().acts.pose() == &"sleep": return
+	# Contest keys must never offer a journey away from the other cats.
+	if _contested(): return
 	var near := cat().global_position.distance_to(can.global_position) < NEAR
 	if near or left <= 0.0: _far = not near
 	what = can
@@ -93,9 +95,16 @@ func opened(can: Node3D, who: StringName) -> void:
 func takes(key: StringName) -> bool:
 	var c := cat()
 	if left <= 0.0 or going >= 0.0 or not is_instance_valid(what) or not c.listening() or c.mode == Cat.Mode.CARRIED or c.acts.pose() == &"sleep": return false
+	if _contested(): return false
 	if key == &"jump" and not _far: return false
 	if key == &"jump" and by == &"human" and (c.mode != Cat.Mode.GROUND or absf(c.speed) > 1.4): return false
 	return c.global_position.distance_to(what.global_position) > NEAR
+
+
+func _contested() -> bool:
+	var d := WindowDuel.now
+	var g := WindowDuel.lawn()
+	return (is_instance_valid(d) and d.phase in [WindowDuel.CONTEST, WindowDuel.RACE]) or (is_instance_valid(Choir.now) and Choir.now.is_on()) or (is_instance_valid(g) and g._playing())
 
 
 func _input(e: InputEvent) -> void:
@@ -140,7 +149,7 @@ func _physics_process(dt: float) -> void:
 	rest = maxf(rest - dt, 0.0)
 	if left > 0.0:
 		left -= dt
-		if left <= 0.0 or not is_instance_valid(what): stop()
+		if left <= 0.0 or not is_instance_valid(what) or _contested(): stop()
 	if _stare > 0.0:
 		_stare -= dt
 		if _stare <= 0.0 or cat().stick.length() > 0.3: _look_away()

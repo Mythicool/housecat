@@ -30,30 +30,22 @@ static func clock_words() -> String:
 # --- title ---
 
 func title() -> void:
-	var p := Page.new(Vector2(600, 560), "", Paper.BOTTOM | Paper.RIGHT)
-	p.sheet.tape(Vector2(300, 6), -3.0, 130.0)
-	var y := 60.0
+	var p := preload("res://src/ui/title_page.gd").new(ui.root)
 	var life: Dictionary = World.sim.call(&"life") if World.sim and World.sim.has_method(&"life") else {}
 	if not life.is_empty():
-		p.button("Go on as %s" % life.name, Vector2(70, y), func() -> void: ui.play(), "Day %d. The human still thinks it was the wind." % life.day)
-		y += 66.0
+		p.option("Go on as %s" % life.name, ui.play, "Day %d. The human still thinks it was the wind." % life.day)
 	var unreadable := World.sim is Sim and life.is_empty() and Save.exists()
 	if unreadable:
-		p.button("Retry loading", Vector2(70, y), ui.play, "Could not read your save. It is still on disk.")
-		y += 66.0
+		p.option("Retry loading", ui.play, "Could not read your save. It is still on disk.")
 	var hint := "You have nine. Nobody counts." if not life.is_empty() else "Small, gray, innocent."
 	if unreadable: hint = "Starting over will replace your unreadable save."
-	p.button("A new life", Vector2(70, y), new_life, hint)
-	p.button("Settings", Vector2(70, y + 66.0), settings)
-	p.button("Keys", Vector2(70, y + 132.0), keys)
-	p.button("Leave the game", Vector2(70, y + 198.0), func() -> void: ui.leave_game(), "The house will manage. Probably not.")
-	p.foot = p.text(" ", Vector2(74, 440), 33.0, Ink.RED, 470.0, Ink.PEN)
-	var head := Ink.new("Housecat", 190.0, Ink.CHALK, Ink.PEN, {"weight": 1.05, "seed": 11}).outlined(Color(0.06, 0.045, 0.05, 0.55), 1.7)
-	head.position = Vector2(20, -262)
-	p.add_child(head)
-	head.write_in(1.8, 0.3)
-	menu.open(p, Vector2(110, 420), -1.0)
+	p.option("A new life", new_life, hint)
+	p.option("Settings", settings)
+	p.option("Keys", keys)
+	p.option("Leave the game", func() -> void: ui.leave_game(), "The house will manage. Probably not.")
+	menu.open(p, Vector2.ZERO)
 	p.choose(0, false)
+	if ui.title: p.selection_changed.connect(ui.title.nudge)
 
 
 func new_life() -> void:
@@ -332,6 +324,24 @@ func diary(page: Dictionary) -> void:
 
 # --- settings ---
 
+func _restart_note(note: Ink) -> void:
+	var changed := PackedStringArray()
+	if Cfg.selected("video/quality") != Cfg.v("video/quality"): changed.append("Quality")
+	if Cfg.selected("video/render_scale") != Cfg.v("video/render_scale"): changed.append("Sharpness")
+	note.color = Ink.LEAD if changed.is_empty() else Ink.RED
+	note.put("Quality and Sharpness take effect after a restart." if changed.is_empty() else "Restart Housecat to apply %s." % " and ".join(changed))
+
+
+func _restart_choice(row: Page.Row, key: String, note: Ink) -> void:
+	row.read = Cfg.selected.bind(key)
+	row.store = func(value: Variant) -> void:
+		if Cfg.put_on_restart(key, value): _restart_note(note)
+		else:
+			note.color = Ink.RED
+			note.put("Could not save this change. Please try again.")
+	row.refresh()
+
+
 func settings() -> void:
 	var p := Page.new(Vector2(1520, 900), "Settings")
 	p.back = menu.close
@@ -339,8 +349,10 @@ func settings() -> void:
 	var y := 170.0
 	var w := 640.0
 	p.text("Picture", Vector2(x, 126), 34.0, Ink.RED, 0.0, Ink.CRAYON)
-	p.choice("Quality", Vector2(x, y), w, "video/quality", [0, 1, 2, 3], LEVELS)
-	p.choice("Sharpness", Vector2(x, y + 54), w, "video/render_scale", [0.0, 0.5, 0.59, 0.67, 0.77, 1.0], ["as the quality", "50%", "59%", "67%", "77%", "100%"])
+	var note := p.text("", Vector2(292, 797), 32.0, Ink.LEAD, 1160.0, Ink.PEN)
+	_restart_note(note)
+	_restart_choice(p.choice("Quality", Vector2(x, y), w, "", [0, 1, 2, 3], LEVELS), "video/quality", note)
+	_restart_choice(p.choice("Sharpness", Vector2(x, y + 54), w, "", [0.0, 0.5, 0.59, 0.67, 0.77, 1.0], ["as the quality", "50%", "59%", "67%", "77%", "100%"]), "video/render_scale", note)
 	p.slider("Wide view", Vector2(x, y + 108), w, "video/fov", 50.0, 85.0, 1.0, func(v: float) -> String: return "%d°" % int(v))
 	p.tick("Full screen", Vector2(x, y + 162), w, "video/fullscreen")
 	p.tick("Wait for the screen", Vector2(x, y + 216), w, "video/vsync")

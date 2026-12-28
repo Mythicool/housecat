@@ -23,6 +23,7 @@ static func start(room: Node3D) -> void:
 	var l := KitchenLife.new()
 	l.name = "Life"
 	room.add_child(l)
+	if DisplayServer.get_name() != "headless": l._occluders()
 	l._oven_clock()
 	l._lamps(room)
 	l._make_drop()
@@ -30,6 +31,31 @@ static func start(room: Node3D) -> void:
 	if l._fridge:
 		l._fridge.opened.connect(l._cold_light.bind(true))
 		l._fridge.shut.connect(l._cold_light.bind(false))
+
+
+## The room visibility system owns viewport culling. Add only panels inside fixed
+## furniture, leaving the opening over the bar and both moving doors clear.
+func _occluders() -> void:
+	var v := PackedVector3Array()
+	# The bar's single continuous backboard and both sides of the refrigerator.
+	_panel(v, KitchenPlaces.BAR * Vector3(-0.50, 0.005, -0.09), Vector3.LEFT * 0.98, Vector3.UP * 1.01)
+	for side: float in [-1.0, 1.0]:
+		var offset := side * (KitchenMachines.FW - KitchenMachines.WALL) * 0.5
+		_panel(v, KitchenMachines.FRIDGE * Vector3(offset, 0.06, 0.04), Vector3.LEFT * (KitchenMachines.FD - 0.05),
+				Vector3.UP * (KitchenMachines.FH - 0.13))
+
+	var index := PackedInt32Array()
+	for j in range(0, v.size(), 4):
+		index.append_array(PackedInt32Array([j, j + 1, j + 2, j, j + 2, j + 3]))
+	var mesh := ArrayOccluder3D.new()
+	mesh.set_arrays(v, index)
+	var screen := OccluderInstance3D.new()
+	screen.occluder = mesh
+	add_child(screen)
+
+
+static func _panel(points: PackedVector3Array, a: Vector3, u: Vector3, v: Vector3) -> void:
+	points.append_array(PackedVector3Array([a, a + u, a + u + v, a + v]))
 
 
 func _lamps(room: Node3D) -> void:
@@ -115,13 +141,9 @@ static func _bar_lamp(n: Node3D, y: float, glow: Material) -> void:
 			[0.029, 0.070], [0.027, 0.079], [0.017, 0.091], [0.012, 0.099],
 			[0.012, 0.105]], at, glow, 0.002, 24)
 	var lamp := k.build(n, "Lamp")
-	if Kit.keep:
-		var shade := Kit.new()
-		shade.lathe([[0.127, 0], [0.104, 0.080], [0.030, 0.146], [0.020, 0.153],
-				[0.020, 0.194], [0.0, 0.205]], at, KitchenParts.m(shade, &"gloss", sage), 0, 20)
-		shade.tube([Vector3(0, y + 0.202, 0), Vector3(0, -0.019, 0)], 0.003, Kit.HERE, KitchenParts.dark(shade), false, 0, 5)
-		shade.lathe([[0, -0.025], [0.039, -0.016], [0.042, 0]], Kit.HERE, KitchenParts.brass(shade), 0, 12)
-		lamp.set_meta(&"kit", shade)
+	# The light is inside the shade. Its double-sided lining and bulb block upward
+	# rays that the outer shell alone would let through. Merge all five surfaces.
+	RoomShadows._one_shadow(lamp)
 
 
 func _cold_light(on: bool) -> void:

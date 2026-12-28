@@ -4,6 +4,7 @@
 uniform mat4 head_now = mat4(1.0);       // from the rest place of the head to where it is now
 uniform vec2 lids = vec2(0.0);           // left, right: -0.3 wide open, 0 normal, 1 closed
 uniform float breath = 0.0;              // 0 empty .. 1 full
+uniform float jaw_open = 0.0;            // bend the lip corners in a wide yawn
 uniform float puff = 0.0;                // 0 calm .. 1 every hair stands up
 uniform float wet = 0.0;
 uniform float powder = 0.0;              // 0 .. 1 snow that hangs in the tips of the hair
@@ -25,10 +26,15 @@ vec3 close_lids(vec3 rest, out vec3 axis, out float turn) {
 	float up = atan(lid_up(u), 10.5), down = atan(lid_down(u), 10.5), line = mix(down, up, 0.22);
 	float to;
 	// the round rims of the lids stand a little behind the ideal line, so the lids aim past each other
-	if (a > line) to = a > 1.25 ? a : mix(mix(up, line - 0.11, shut), 1.25, (a - up) / (1.25 - up));
-	else to = a < -1.15 ? a : mix(mix(down, line + 0.07, shut), -1.15, (a - down) / (-1.15 - down));
-	turn = (to - a) * smoothstep(21.0, 14.5, r);
-	float s = sin(turn), c = cos(turn), over = 1.0 + (a > line ? 0.085 : 0.045) * clamp(shut, 0.0, 1.0) * smoothstep(14.5, 12.0, r) * smoothstep(9.5, 5.0, abs(u)) * smoothstep(0.75, 0.2, abs(to));
+	if (a > line) to = a > 1.25 ? a : mix(mix(up, line - 0.14, shut), 1.25, (a - up) / (1.25 - up));
+	else to = a < -1.15 ? a : mix(mix(down, line + 0.09, shut), -1.15, (a - down) / (-1.15 - down));
+	// Pin both ends of the blink. Without this falloff the bridge of the nose
+	// also rolls about the eye and folds over the fur beside the tear duct.
+	turn = (to - a) * smoothstep(18.0, 13.2, r) * smoothstep(EYE_WIDE + 2.3, EYE_WIDE - 0.8, abs(u + 0.2));
+	// Travel over the corneal bulge, with the upper lid just outside the lower lid.
+	float bulge = smoothstep(14.5, 12.0, r) * smoothstep(9.5, 5.0, abs(u)) * smoothstep(0.75, 0.2, abs(to));
+	float over = 1.0 + (a > line ? 0.115 : 0.085) * clamp(shut, 0.0, 1.0) * bulge;
+	float s = sin(turn), c = cos(turn);
 	k = vec3(k.x, c * k.y + s * k.z, c * k.z - s * k.y) * over;
 	axis = normalize(eye_space_back(vec3(1.0, 0.0, 0.0)) * vec3(side, 1.0, 1.0)) * side;      // + lifts what points ahead
 	return (eye_space_back(k) + EYE_AT) * vec3(side, 1.0, 1.0) * 0.001;
@@ -47,6 +53,24 @@ float live(vec3 rest, float on_head, inout vec3 v, inout vec3 n, inout vec3 t) {
 			axis = normalize(mat3(head_now) * axis);
 			n = spin(n, axis, turn);
 			t = spin(t, axis, turn);
+		}
+		if (jaw_open > 0.06 && rest.y < 0.277 && rest.z < -0.229) {
+			// Share of the jaw rotation at the lip, measured in moving head space.
+			// Roll the corners in and stretch the cheeks as the jaw drops.
+			vec3 h = rest * 1000.0 - vec3(0.0, EYE_AT.yz);
+			float side = smoothstep(2.5, 11.5, abs(h.x)), corner = smoothstep(8.5, 15.5, abs(h.x));
+			float lip = smoothstep(23.0, 14.0, abs(h.x)) * smoothstep(5.0, -9.0, h.z);
+			lip *= smoothstep(-11.0, -17.0, h.y) * smoothstep(-34.0, -24.0, h.y);
+			vec3 still = (head_now * vec4(rest, 1.0)).xyz;
+			float a = 0.85 * jaw_open;
+			float travel = (26.0 - h.z) * sin(a) + (h.y + 12.0) * (1.0 - cos(a));
+			float fall = clamp(dot(still - v, head_now[1].xyz) * 1000.0 / max(travel * dot(head_now[1].xyz, head_now[1].xyz), 0.5), 0.0, 1.0);
+			float fold = 4.0 * fall * (1.0 - fall);
+			// Let the corner recede without pulling the chin to a point.
+			vec3 cup = vec3(h.x * (0.09 * fold - 0.10 * fall - 0.18 * corner * (1.0 - fall)),
+					mix(-0.95, 3.1, side) * fall - 3.5 * corner * (1.0 - fall),
+					side * (4.2 * fold + 0.8 * fall + 2.4 * corner));
+			v += mat3(head_now) * cup * (0.001 * lip * smoothstep(0.06, 0.63, jaw_open));
 		}
 	}
 	vec3 c = (rest - vec3(0.0, 0.165, -0.005)) / vec3(0.07, 0.06, 0.09);

@@ -2,6 +2,8 @@ class_name Page
 extends Control
 ## One sheet of a menu with rows: buttons, sliders, ticks, choices, a line to type a name. Menu tells it what the player presses. Everything works with mouse, keys and gamepad.
 
+signal selection_changed(index: int)
+
 const ROW := 54.0
 const WORDS := 38.0
 
@@ -73,8 +75,8 @@ class Row extends Control:
 		if line == null:
 			line = Ink.drawing(&"under", 10.0, Ink.RED, Ink.CRAYON, 0.9)
 			add_child(line)
-		line.scale.x = (label.size.x + 14.0) / maxf(line.size.x, 1.0)
-		line.position = Vector2(-6.0, 43.0)
+			line.scale.x = (label.size.x + 14.0) / maxf(line.size.x, 1.0)
+			line.position = Vector2(-6.0, 43.0)
 		line.visible = on
 		if on: line.write_in(0.16)
 		create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(label, ^"position:x", 9.0 if on else 0.0, 0.12)
@@ -180,6 +182,7 @@ func choose(i: int, loud := true) -> void:
 	rows[i].choose(true)
 	if loud: Sfx.ui(&"ui_tick")
 	if foot: foot.put(rows[i].hint if rows[i].hint != "" else " ")
+	selection_changed.emit(i)
 
 
 func step(by: int) -> void:

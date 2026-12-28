@@ -7,6 +7,9 @@ const WIDE := 3.2
 const HIGH := 3.5
 const FOOT := 1.05
 const PANEL := 0.5
+const SWITCH := WIDE * 0.5 + 0.55
+const NUMBER_Y := 2.51         ## Clears the NO DOGS notice below number three.
+const NUMBER_SIZE := Vector2(0.46, 0.304)
 const COLUMNS := [-18.375, -13.125, -7.875, -2.625, 2.625, 7.875, 13.125, 18.375]          ## z, the same as the trusses
 
 var _sheet: Material
@@ -15,7 +18,7 @@ var _paint: Material
 var _bare: Material
 var _rubber: Material
 var _stripes: Material
-var _glass: Material
+var _pilot: Material
 
 
 func build(shell: Node3D) -> void:
@@ -25,12 +28,15 @@ func build(shell: Node3D) -> void:
 	_bare = Steel.bare()
 	_rubber = Steel.rubber()
 	_stripes = Steel.stripes()
-	_glass = Steel.paint(Color(0.05, 0.06, 0.07), 0.0)
+	_pilot = Steel.screen(Color.WHITE, 1.8)
 	await shell.draw("Walls", &"stage", _walls, false)
 	await shell.draw("Columns", &"stage", _columns)
 	await shell.draw("Doors", &"gate", _doors, false)
 	_bodies(shell)
-	for i in DOORS.size(): Steel.sign(shell.depot.call(&"zone", &"gate"), str(i + 1), Kit.put(-39.0 + DOORS[i][0], 4.25, 20.86, 180), Vector2(0.62, 0.62), Color(0.95, 0.94, 0.9), Color(0.05, 0.12, 0.22))
+	# On the pier, where the raised shutter cannot hide the number.
+	for i in DOORS.size():
+		var at := Kit.put(-39.0 + DOORS[i][0] + SWITCH, NUMBER_Y, 20.809, 180)
+		Steel.sign(shell.depot.call(&"zone", &"gate"), "%02d" % (i + 1), at, NUMBER_SIZE, Color("f4f1e3"), Color("183753"))
 
 
 func _walls(k: Kit) -> void:
@@ -113,46 +119,162 @@ func _columns(k: Kit) -> void:
 
 
 func _doors(k: Kit) -> void:
+	var hall := k.frame
 	for d: Array in DOORS:
 		var x: float = d[0]
 		var up: float = d[1]
-		var count := int(HIGH / PANEL)
-		for i in count:
+		for i in int(HIGH / PANEL):
 			var y := up + (i + 0.5) * PANEL
-			k.tint = Color("b9bcb8") if i != 0 else Color("a3a6a2")
-			if up > HIGH - 0.2: k.box(Vector3(WIDE - 0.06, 0.045, PANEL - 0.008), Vector3(x, HIGH + 0.18, 20.5 - i * PANEL), _paint, 0.006)
-			elif y < HIGH: _panel(k, x, y, i == 3)
-			else: k.box(Vector3(WIDE - 0.06, 0.045, PANEL - 0.008), Vector3(x, HIGH + 0.18, 20.6 - (y - HIGH)), _paint, 0.006)
-		# rails, seals of rubber, the spring above
-		k.tint = Color("8f9496")
+			if up >= HIGH:
+				k.frame = hall * Kit.put(x, HIGH + 0.23, 20.43 - i * PANEL, 0, -90)
+			elif y > HIGH:
+				# Last section of the part-open door, pivoting around the bend.
+				k.frame = hall * Kit.put(x, y - 0.25, 20.84, 0, -49) * Kit.put(0, 0.25, 0)
+			else:
+				k.frame = hall * Kit.put(x, y, 20.84)
+			_panel(k, i)
+		k.frame = hall
 		for side: float in [-1.0, 1.0]:
-			k.box(Vector3(0.05, HIGH + 0.15, 0.09), Vector3(x + side * WIDE * 0.5, (HIGH + 0.15) * 0.5, 20.80), _bare, 0.004)
-			k.box(Vector3(0.05, 0.07, 3.3), Vector3(x + side * WIDE * 0.5, HIGH + 0.16, 19.15), _bare, 0.004)
-			k.box(Vector3(0.16, HIGH, 0.10), Vector3(x + side * (WIDE * 0.5 - 0.05), HIGH * 0.5, 21.02), _rubber, 0.03)
-			k.rod(Vector3(x + side * WIDE * 0.5, HIGH + 0.18, 17.6), Vector3(x + side * WIDE * 0.5, 5.6, 17.6), 0.008, _bare)
-			k.box(Vector3(0.14, 1.0, 0.14), Vector3(x + side * (WIDE * 0.5 + 0.22), 0.5, 20.55), _stripes, 0.02)
-		k.box(Vector3(WIDE, 0.18, 0.10), Vector3(x, HIGH - 0.04, 21.02), _rubber, 0.03)
-		k.cylinder(0.075, WIDE - 0.3, Transform3D(Basis(Vector3.BACK, PI * 0.5), Vector3(x + WIDE * 0.5 - 0.15, HIGH + 0.42, 20.72)), _bare)
-		k.rod(Vector3(x - WIDE * 0.5, HIGH + 0.42, 20.72), Vector3(x + WIDE * 0.5, HIGH + 0.42, 20.72), 0.016, _paint)
-		# the plate in the floor that bridges the gap to the van
-		k.tint = Color("6e7274")
-		k.box(Vector3(2.0, 0.012, 2.3), Vector3(x, 0.004, 19.95), _paint, 0.003)
-		for i in 9: for j in 7: k.box(Vector3(0.09, 0.003, 0.012), Kit.put(x - 0.84 + i * 0.21, 0.0115, 19.0 + j * 0.31, 45.0 if (i + j) % 2 else -45.0), _bare, 0.001)
-		k.tint = Color.WHITE
-		k.box(Vector3(0.24, 0.42, 0.12), Vector3(x + WIDE * 0.5 + 0.55, 1.75, 20.8), _paint, 0.012)
-		for b: Array in [[Color("2c8f3c"), 1.86], [Color("222426"), 1.75], [Color("b3261c"), 1.64]]:
-			k.tint = b[0]
-			k.cylinder(0.026, 0.03, Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(x + WIDE * 0.5 + 0.55, b[1], 20.74)), _paint)
+			_guide(k, x + side * WIDE * 0.5, side)
+			_guard(k, x + side * (WIDE * 0.5 + 0.22))
+		_header(k, x)
+		_controls(k, x + SWITCH, up)
 		k.tint = Color.WHITE
 
 
-func _panel(k: Kit, x: float, y: float, windows: bool) -> void:
-	k.box(Vector3(WIDE - 0.06, PANEL - 0.008, 0.045), Vector3(x, y, 20.84), _paint, 0.007)
-	for i in 3: k.box(Vector3(WIDE - 0.12, 0.012, 0.008), Vector3(x, y - 0.14 + i * 0.14, 20.816), _paint, 0.003)
-	if not windows: return
-	for i in 4:
-		k.box(Vector3(0.58, 0.30, 0.03), Vector3(x - 1.14 + i * 0.76, y, 20.82), _rubber, 0.02)
-		k.box(Vector3(0.52, 0.24, 0.03), Vector3(x - 1.14 + i * 0.76, y, 20.813), _glass, 0.012)
+## Each insulated leaf carries its two roller arms and a third hinge at mid-span.
+func _panel(k: Kit, index: int) -> void:
+	k.tint = Color("bfc5c2") if index else Color("9da6a7")
+	k.box(Vector3(WIDE - 0.06, PANEL - 0.008, 0.045), Vector3.ZERO, _paint, 0.007)
+	if index == 3:
+		for i in 4:
+			var x := -1.14 + i * 0.76
+			k.tint = Color.WHITE
+			k.box(Vector3(0.58, 0.30, 0.034), Vector3(x, 0, -0.027), _rubber, 0.016)
+			k.tint = Color("202d35")
+			k.box(Vector3(0.52, 0.24, 0.029), Vector3(x, 0, -0.034), _paint, 0.011)
+			k.tint = Color("748085")
+			k.box(Vector3(0.49, 0.008, 0.005), Vector3(x, -0.115, -0.049), _paint, 0.0)
+	else:
+		for y: float in [-0.115, 0.115]:
+			k.box(Vector3(WIDE - 0.18, 0.022, 0.013), Vector3(0, y, -0.022), _paint, 0.005)
+	k.tint = Color.WHITE
+	if index == 0:
+		# Flexible bottom edge and the manual lift handle.
+		k.box(Vector3(WIDE - 0.08, 0.044, 0.067), Vector3(0, -0.228, 0), _rubber, 0.013)
+		k.box(Vector3(WIDE - 0.08, 0.06, 0.012), Vector3(0, -0.18, -0.025), _bare, 0.003)
+		k.box(Vector3(0.33, 0.10, 0.014), Vector3(0, 0, -0.028), _bare, 0.005)
+		k.tube([Vector3(-0.13, 0, -0.032), Vector3(-0.125, 0, -0.083), Vector3(-0.09, 0, -0.095), Vector3(0.09, 0, -0.095), Vector3(0.125, 0, -0.083), Vector3(0.13, 0, -0.032)], 0.015, Kit.HERE, _rubber, false, 0, 8)
+	else:
+		k.box(Vector3(WIDE - 0.08, 0.014, 0.038), Vector3(0, -0.25, 0), _rubber, 0.0)
+		_hinge(k, 0.0, -0.25)
+	for side: float in [-1.0, 1.0]:
+		var pin := -0.25 if index else -0.14
+		k.tint = Color("8c9599")
+		k.box(Vector3(0.09, 0.492, 0.008), Vector3(side * 1.478, 0, -0.026), _paint, 0.0)
+		_hinge(k, side * 1.478, pin)
+		k.tube([Vector3(side * 1.51, pin, -0.05), Vector3(side * 1.60, pin, -0.05)], 0.01, Kit.HERE, _bare, false, 0, 8)
+
+
+func _hinge(k: Kit, x: float, y: float) -> void:
+	k.tint = Color.WHITE
+	k.box(Vector3(0.078, 0.149, 0.019), Vector3(x, y, -0.031), _bare, 0.0)
+	k.tube([Vector3(x - 0.046, y, -0.05), Vector3(x + 0.046, y, -0.05)], 0.015, Kit.HERE, _bare, false, 1, 8)
+	k.tint = Steel.DARK
+	for end: float in [-0.047, 0.047]:
+		k.box(Vector3(0.018, 0.018, 0.006), Vector3(x, y + end, -0.043), _paint, 0.0)
+	k.tint = Color.WHITE
+
+
+## Folded steel tracks follow the roller centres. The black strip behind is the weather seal.
+func _guide(k: Kit, x: float, side: float) -> void:
+	k.tint = Color.WHITE
+	k.box(Vector3(0.16, HIGH, 0.10), Vector3(x - side * 0.05, HIGH * 0.5, 21.02), _rubber, 0.03)
+	k.tint = Color("72808a")
+	k.box(Vector3(0.135, 3.91, 0.16), Vector3(x + side * 0.078, 1.955, 20.88), _paint, 0.009)
+	k.tint = Color.WHITE
+	k.box(Vector3(0.075, 3.4, 0.086), Vector3(x + side * 0.018, 1.70, 20.79), _rubber, 0.003)
+	k.box(Vector3(0.049, 3.4, 0.014), Vector3(x + side * 0.022, 1.70, 20.747), _bare, 0.004)
+	k.box(Vector3(0.012, 3.4, 0.09), Vector3(x + side * 0.054, 1.70, 20.79), _bare, 0.0)
+	for y: float in [0.21, 1.20, 2.20, 3.19]:
+		k.box(Vector3(0.086, 0.078, 0.064), Vector3(x + side * 0.101, y, 20.774), _bare, 0.0)
+		Steel.bolt(k, Kit.put(x + side * 0.102, y, 20.742, 0, -90), 0.031)
+	# A circular elbow into the overhead rail, then a cantilever back to the wall.
+	for j in 5:
+		var a := (j + 0.5) * 18.0
+		var bend := Kit.put(x + side * 0.02, 3.40, 20.51, 0, -a) * Kit.put(0, 0, 0.28)
+		k.box(Vector3(0.078, 0.105, 0.086), bend, _bare, 0.0)
+	k.box(Vector3(0.078, 0.086, 3.42), Vector3(x + side * 0.02, 3.68, 18.80), _bare, 0.005)
+	k.box(Vector3(0.10, 0.15, 0.04), Vector3(x + side * 0.02, 3.68, 17.1), _rubber, 0.005)
+	k.tint = Color("838d90")
+	Steel.rail(k, Vector3(x + side * 0.048, 3.711, 17.29), Vector3(x + side * 0.048, 4.64, 20.99), _paint, 0.045)
+
+
+func _header(k: Kit, x: float) -> void:
+	k.tint = Color.WHITE
+	k.box(Vector3(WIDE, 0.18, 0.10), Vector3(x, HIGH - 0.04, 21.02), _rubber, 0.03)
+	k.rod(Vector3(x - 1.7, 3.92, 20.72), Vector3(x + 1.7, 3.92, 20.72), 0.023, _bare)
+	for side: float in [-1.0, 1.0]:
+		k.box(Vector3(0.034, 0.26, 0.35), Vector3(x + side * 1.62, 3.92, 20.82), _bare, 0.006)
+		k.cylinder(0.105, 0.16, Kit.put(x + side * 1.59, 3.92, 20.72, 0, 0, side * 90.0), _bare, 0.005)
+		k.cylinder(0.068, 1.06, Kit.put(x + side * 1.18, 3.92, 20.72, 0, 0, side * 90.0), _rubber, 0.0)
+		for collar: float in [0.12, 1.24]:
+			k.cylinder(0.076, 0.06, Kit.put(x + side * collar, 3.92, 20.72, 0, 0, side * 90.0), _bare, 0.0)
+
+
+func _guard(k: Kit, x: float) -> void:
+	k.tint = Steel.DARK
+	k.box(Vector3(0.245, 0.023, 0.245), Vector3(x, 0.012, 20.55), _paint, 0.005)
+	k.box(Vector3(0.162, 0.13, 0.162), Vector3(x, 0.084, 20.55), _paint, 0.009)
+	k.tint = Color.WHITE
+	for dx: float in [-0.093, 0.093]:
+		for dz: float in [-0.093, 0.093]:
+			Steel.bolt(k, Kit.put(x + dx, 0.023, 20.55 + dz), 0.031)
+	k.box(Vector3(0.14, 0.72, 0.14), Vector3(x, 0.503, 20.55), _stripes, 0.015)
+	k.tint = Color("f6b829")
+	k.box(Vector3(0.144, 0.032, 0.144), Vector3(x, 0.164, 20.55), _paint, 0.004)
+	k.box(Vector3(0.144, 0.141, 0.144), Vector3(x, 0.929, 20.55), _paint, 0.012)
+	k.tint = Color("f2f1df")
+	k.box(Vector3(0.147, 0.041, 0.147), Vector3(x, 0.9, 20.55), _paint, 0.006)
+
+
+## Conduit feeds the control box from the drive end of the shaft. Only the fully
+## raised shutter earns a green light, even though a cat fits under number four.
+func _controls(k: Kit, x: float, up: float) -> void:
+	k.tint = Color.WHITE
+	k.tube([Vector3(x - 0.125, 1.81, 20.848), Vector3(x - 0.27, 1.81, 20.848),
+			Vector3(x - 0.315, 1.86, 20.848), Vector3(x - 0.315, 3.86, 20.848),
+			Vector3(x - 0.38, 3.92, 20.848), Vector3(x - 0.53, 3.92, 20.848)], 0.016, Kit.HERE, _bare, false, 0, 8)
+	for y: float in [2.13, 3.48]:
+		k.box(Vector3(0.075, 0.029, 0.153), Vector3(x - 0.315, y, 20.908), _bare, 0.004)
+	k.lathe([[0.03, 0], [0.03, 0.014], [0.026, 0.015], [0.026, 0.038], [0.016, 0.04]], Kit.put(x - 0.13, 1.81, 20.848, 0, 0, 90), _bare, 0.0, 6)
+	# Folded return around the enamel number, with a yellow lower lip.
+	k.tint = Color("d7d9cb")
+	k.box(Vector3(NUMBER_SIZE.x + 0.032, NUMBER_SIZE.y + 0.032, 0.15), Vector3(x, NUMBER_Y, 20.887), _paint, 0.009)
+	k.tint = Steel.YELLOW
+	k.box(Vector3(NUMBER_SIZE.x + 0.032, 0.032, 0.032), Vector3(x, NUMBER_Y - NUMBER_SIZE.y * 0.5 - 0.018, 20.824), _paint, 0.004)
+	k.tint = Steel.DARK
+	k.box(Vector3(0.261, 0.462, 0.185), Vector3(x, 1.75, 20.87), _paint, 0.014)
+	k.tint = Color("e5e4d8")
+	k.box(Vector3(0.255, 0.45, 0.041), Vector3(x, 1.75, 20.759), _paint, 0.009)
+	k.tint = Color.WHITE
+	for offset: float in [-0.101, 0.101]:
+		for y: float in [1.55, 1.95]:
+			Steel.bolt(k, Kit.put(x + offset, y, 20.738, 0, -90), 0.015)
+	k.box(Vector3(0.18, 0.057, 0.025), Vector3(x, 1.91, 20.733), _rubber, 0.008)
+	k.tint = Color(0.055, 1.0, 0.42) if up >= HIGH else Color(1.0, 0.30, 0.025)
+	k.box(Vector3(0.134, 0.026, 0.015), Vector3(x, 1.91, 20.716), _pilot, 0.006)
+	for side: float in [-1.0, 1.0]:
+		var y := 1.765 + side * 0.048
+		k.tint = Color.WHITE
+		k.cylinder(0.043, 0.018, Kit.put(x, y, 20.74, 0, -90), _bare, 0.003)
+		k.cylinder(0.034, 0.023, Kit.put(x, y, 20.724, 0, -90), _rubber, 0.003)
+		for dx: float in [-1.0, 1.0]:
+			k.box(Vector3(0.025, 0.009, 0.004), Kit.put(x + dx * 0.009, y, 20.7, 0, 0, -side * dx * 45.0), _paint, 0.0)
+	k.tint = Color("ffd42c")
+	k.cylinder(0.063, 0.016, Kit.put(x, 1.607, 20.741, 0, -90), _paint, 0.003)
+	k.tint = Color("e62719")
+	k.lathe([[0.022, 0], [0.022, 0.028], [0.044, 0.034], [0.044, 0.064], [0.039, 0.069], [0, 0.072]], Kit.put(x, 1.607, 20.725, 0, -90), _paint, 0.0, 16)
 
 
 func _bodies(shell: Node3D) -> void:

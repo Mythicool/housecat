@@ -6,9 +6,19 @@ extends RefCounted
 var _note: Paper
 var _line := ""
 var _pad := false
+var _root: Control
+var _hud: Node
 
 
 func clear() -> void:
+	if is_instance_valid(_root):
+		_root.child_entered_tree.disconnect(_papers)
+		_root.child_exiting_tree.disconnect(_papers)
+	if is_instance_valid(_hud):
+		_hud.child_entered_tree.disconnect(_papers)
+		_hud.child_exiting_tree.disconnect(_papers)
+	_root = null
+	_hud = null
 	if is_instance_valid(_note): _note.queue_free()
 	_note = null
 	_line = ""
@@ -39,6 +49,13 @@ func show(words: String, action := "", score := "") -> void:
 	ui.hud.add_child(_note)
 	_note.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_note.position = Vector2((ui.wide - w) * 0.5, 34.0)
+	_root = ui.root
+	_hud = ui.hud
+	_root.child_entered_tree.connect(_papers)
+	_root.child_exiting_tree.connect(_papers)
+	_hud.child_entered_tree.connect(_papers)
+	_hud.child_exiting_tree.connect(_papers)
+	_place()
 	if title:
 		title.position = Vector2((w - title.size.x) * 0.5, 10.0)
 		_note.add_child(title)
@@ -47,3 +64,17 @@ func show(words: String, action := "", score := "") -> void:
 		_note.add_child(key)
 	text.position = Vector2((w + width) * 0.5 - text.size.x, y + 3.0)
 	_note.add_child(text)
+
+
+func _papers(_child: Node) -> void:
+	_place.call_deferred()
+
+
+func _place() -> void:
+	if not is_instance_valid(_note) or not is_instance_valid(_root) or not is_instance_valid(_hud): return
+	# Other slips can arrive during a cue, so make room when the papers change.
+	var y := 124.0 if is_instance_valid(Ghosts.me) and Ghosts.me.walls.on else 34.0
+	for child: Node in _root.get_children() + _hud.get_children():
+		if child is WallTally: y = maxf(y, 124.0)
+		if child is LifeSlip: y = maxf(y, 250.0)
+	_note.position.y = y

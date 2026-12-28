@@ -3,13 +3,19 @@ extends RefCounted
 ## Makes tileable textures with relief on the graphics card, directly in its memory. One texture is one GLSL file in shaders/tex (see lib.gdshaderinc for the tools there).
 ##   TexBaker.get_set(&"oak") -> {albedo, relief, tile, gain}
 ## albedo: colour, alpha = the free mask of the texture. relief: normal in red and green (slopes times gain), roughness in blue, shade in alpha.
+## On Vulkan with BC7, pack both RGBA maps on the card after filtering. Otherwise keep the original RGBA8 images.
 ## Drawing one texture takes a few milliseconds, so the pictures are made again at every start. Only the translated shaders are kept (user://cache/tex, hash of the source in the name).
 ## Translating is slow the first time (0.2 to 1 s each, the graphics driver keeps the result). It runs on all cores beside the other boot steps. A texture is a gray stand-in
 ## until its shader is ready; TexBaker.finish() waits for all of them.
 
 const DIR := "res://shaders/tex/"
 const CACHE := "user://cache/tex/"
-const PARTS: Array[String] = ["lib", "surface", "finish"]
+const PARTS: Array[String] = ["lib", "surface", "finish", "bc7"]
+const BC7 := RenderingDevice.DATA_FORMAT_BC7_UNORM_BLOCK
+const BC7_SRGB := RenderingDevice.DATA_FORMAT_BC7_SRGB_BLOCK
+const BLOCKS := RenderingDevice.DATA_FORMAT_R32G32B32A32_UINT
+const SAMPLED := RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_TO_BIT
+const SCRATCH := RenderingDevice.TEXTURE_USAGE_STORAGE_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT
 const HEAD := "#version 450\nlayout(push_constant, std430) uniform P { ivec2 size; vec2 mm; int step_no; float gain; float shade; int zero; } pc;\n#define ZERO pc.zero\n"
 
 static var _sets := {}           ## name -> finished set
@@ -25,10 +31,23 @@ static var times := {}           ## name -> [milliseconds to translate, millisec
 
 ## Starts to translate many textures at once, without waiting.
 static func warm(list: Array) -> void:
-	for n: StringName in [&"finish"] + list:
-		if _pipes.has(n) or _tasks.has(n) or _source(n) == "": continue
+	for n: StringName in [&"finish", &"bc7"] + list:
+		if _pipes.has(n) or _tasks.has(n): continue
+		if n == &"bc7" and not _can_pack(RenderingServer.get_rendering_device()):
+			_pipes[n] = []
+			continue
+		var src := _source(n)
+		if src == "": continue
 		_pipes[n] = []
-		_tasks[n] = WorkerThreadPool.add_task(_translate.bind(n, _source(n)), false, "texture " + n)
+		_tasks[n] = WorkerThreadPool.add_task(_translate.bind(n, src), false, "texture " + n)
+
+
+## Only Vulkan's image copy in block units is used here. RGBA8 stays usable without the optional pass.
+static func _can_pack(rd: RenderingDevice) -> bool:
+	return rd != null and RenderingServer.get_current_rendering_driver_name() == "vulkan" \
+			and rd.texture_is_format_supported_for_usage(BC7, SAMPLED) \
+			and rd.texture_is_format_supported_for_usage(BC7_SRGB, SAMPLED) \
+			and rd.texture_is_format_supported_for_usage(BLOCKS, SCRATCH)
 
 
 ## Waits until every texture that was asked for is drawn. tell(share) shows the progress.
@@ -88,11 +107,16 @@ static func _pump() -> void:
 	_pumping = true
 	while not _queue.is_empty():
 		var t0 := Time.get_ticks_msec()
+		var pixels := 0
 		for n: StringName in _queue.duplicate():
-			if not _ready(&"finish") or not _ready(n): continue
+			if not _ready(&"finish") or not _ready(&"bc7") or not _ready(n): continue
 			_queue.erase(n)
-			if not _pipes[n].is_empty(): RenderingServer.call_on_render_thread(_bake.bind(n, _sets[n]))
-			if Time.get_ticks_msec() - t0 > 12: break
+			if _pipes[n].is_empty(): continue
+			RenderingServer.call_on_render_thread(_bake.bind(n, _sets[n]))
+			# The driver keeps the temporary images until the frame retires, even after free_rid.
+			var px: Vector2i = _sets[n].px
+			pixels += px.x * px.y
+			if pixels >= 8 * 1024 * 1024 or Time.get_ticks_msec() - t0 > 12: break
 		await World.get_tree().process_frame
 	_pumping = false
 
@@ -118,6 +142,7 @@ static func _read(file: String) -> String:
 	return r.code if r else ""
 
 static func _source(name: StringName) -> String:
+	if name == &"bc7": return "#version 450\n" + _read("bc7")
 	if name == &"finish": return HEAD + _read("lib") + _read("finish")
 	if not ResourceLoader.exists(DIR + name + ".gdshaderinc"): return ""
 	return HEAD + _read("lib") + _read(name) + _read("surface")
@@ -155,7 +180,11 @@ static func translate_text(name: String, src: String) -> Array:
 		Keep.only(file, name + "_")
 	var t1 := Time.get_ticks_msec()
 	var sh := rd.shader_create_from_spirv(spv)
+	if not sh.is_valid(): return []
 	var pipe := rd.compute_pipeline_create(sh)
+	if not pipe.is_valid():
+		rd.free_rid(sh)
+		return []
 	_lock.lock()
 	times[name] = [t1 - t0, Time.get_ticks_msec() - t1]
 	_lock.unlock()
@@ -164,6 +193,7 @@ static func translate_text(name: String, src: String) -> Array:
 
 ## A translated program from the cache, or null. The file ends with a mark of its content, so a damaged one is not used. Any thread.
 static func kept(file: String) -> RDShaderSPIRV:
+	file = Keep.source(file)
 	var all := FileAccess.get_file_as_bytes(file) if FileAccess.file_exists(file) else PackedByteArray()
 	if all.size() <= 32: return null
 	var code := all.slice(0, all.size() - 32)
@@ -231,8 +261,60 @@ static func _bake(name: StringName, s: Dictionary) -> void:
 		rd.compute_list_dispatch(l, ceili(size.x / 8.0), ceili(size.y / 8.0), 1)
 	rd.compute_list_end()
 	rd.free_rid(raw)
+	var encoder: Array = _pipes[&"bc7"]
+	if not encoder.is_empty():
+		a = _pack(rd, encoder, px, a, views_a)
+		b = _pack(rd, encoder, px, b, views_b)
 	(s.albedo as Texture2DRD).texture_rd_rid = a
 	(s.relief as Texture2DRD).texture_rd_rid = b
+
+
+## Both maps carry four independent channels. BC5 would drop roughness and occlusion.
+## Encode the finished mips (including the variance correction) without a readback.
+## Each uint4 texel is one BC7 block. Stack the mip levels in one temporary image.
+static func _pack(rd: RenderingDevice, encoder: Array, px: Vector2i, source: RID, views: Array[RID]) -> RID:
+	var sizes: Array[Vector2i] = []
+	var height := 0
+	var size := px
+	for i in views.size():
+		var blocks := (size + Vector2i(3, 3)) / 4
+		sizes.append(blocks)
+		height += blocks.y
+		size = (size / 2).max(Vector2i.ONE)
+	var dst := _texture(rd, px, views.size(), BC7)
+	if not dst.is_valid(): return source
+	var atlas := _texture(rd, Vector2i(sizes[0].x, height), 1, BLOCKS)
+	if not atlas.is_valid():
+		rd.free_rid(dst)
+		return source
+	var y := 0
+	var l := rd.compute_list_begin()
+	rd.compute_list_bind_compute_pipeline(l, encoder[1])
+	for i in views.size():
+		var blocks := sizes[i]
+		var bindings := _uniforms(rd, [views[i], atlas], encoder[0])
+		if not bindings.is_valid():
+			rd.compute_list_end()
+			rd.free_rid(atlas)
+			rd.free_rid(dst)
+			return source
+		rd.compute_list_bind_uniform_set(l, bindings, 0)
+		rd.compute_list_set_push_constant(l, PackedInt32Array([0, y, 0, 0]).to_byte_array(), 16)
+		rd.compute_list_dispatch(l, ceili(blocks.x / 8.0), ceili(blocks.y / 8.0), 1)
+		y += blocks.y
+	rd.compute_list_end()
+	y = 0
+	for i in views.size():
+		var blocks := sizes[i]
+		if rd.texture_copy(atlas, dst, Vector3(0, y, 0), Vector3.ZERO, Vector3(blocks.x, blocks.y, 1), 0, i, 0, 0) != OK:
+			rd.free_rid(atlas)
+			rd.free_rid(dst)
+			return source
+		y += blocks.y
+	rd.free_rid(atlas)
+	rd.free_rid(source)
+	return dst
+
 
 static func _push(rd: RenderingDevice, l: int, size: Vector2i, s: Dictionary, step: int) -> void:
 	var p := PackedByteArray()
@@ -262,8 +344,10 @@ static func _texture(rd: RenderingDevice, px: Vector2i, levels: int, format := R
 	f.height = px.y
 	f.mipmaps = levels
 	f.format = format
-	f.usage_bits = RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT | RenderingDevice.TEXTURE_USAGE_STORAGE_BIT | RenderingDevice.TEXTURE_USAGE_CAN_COPY_FROM_BIT
-	if format == RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM:      # the engine reads the same memory once as sRGB and once as plain numbers
-		f.add_shareable_format(RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM)
-		f.add_shareable_format(RenderingDevice.DATA_FORMAT_R8G8B8A8_SRGB)
+	f.usage_bits = SCRATCH
+	if format == BC7 or format == RenderingDevice.DATA_FORMAT_R8G8B8A8_UNORM:
+		# Godot needs both views, even for a map that is only sampled as linear data.
+		f.usage_bits = SAMPLED if format == BC7 else SCRATCH | RenderingDevice.TEXTURE_USAGE_SAMPLING_BIT
+		f.add_shareable_format(format)
+		f.add_shareable_format(BC7_SRGB if format == BC7 else RenderingDevice.DATA_FORMAT_R8G8B8A8_SRGB)
 	return rd.texture_create(f, RDTextureView.new())

@@ -90,9 +90,10 @@ static func _knock(s: MindScene) -> void:
 		s.mood(&"oh")
 		await s.wait(1.0)
 	hand.queue_free()
+	if not is_instance_valid(h): return
+	h.grip("r", -1.0)                           # Cancellation wakes this wait before the next scene takes the hand.
 	if s.over: return
 	h.let_go("r")
-	h.grip("r", -1.0)
 	s.sound(&"gasp")
 	await s.play(&"flinch", 1.1)
 	if s.over: return

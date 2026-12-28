@@ -60,14 +60,18 @@ func take_off() -> void:
 	if _scene == null: return
 	_scene = null
 	if is_instance_valid(_human):
-		_human.let_go("l")
-		_human.let_go("r")
+		var arms := _human.motion.arms
+		# A new scene may already have taken the arms before the pillow falls.
+		for i in 2:
+			var side := "l" if i == 0 else "r"
+			if arms.job[i] == HumanMotionArms.REACH and (is_same(arms.target[i], _hands[0]) or is_same(arms.target[i], _hands[1])): _human.let_go(side)
+			if not _human.hands.holds(i): _human.grip(side, -1.0)
 	if not is_inside_tree() or World.stage == null:
 		queue_free()
 		return
 	var at := global_transform
 	reparent(World.stage)
-	_hold.queue_free()
+	if is_instance_valid(_hold): _hold.queue_free()
 	global_transform = at
 	var floor_ := Vector3(at.origin.x, 0.03, at.origin.z) + at.basis.z * 0.25
 	var t := create_tween()

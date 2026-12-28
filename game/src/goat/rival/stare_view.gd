@@ -19,7 +19,8 @@ var _to := Vector3.ZERO
 
 func lead(w: StringName, cat: Cat, maple: SecondCat) -> void:
 	var cam := cat.camera
-	if cam == null or float(Cfg.v("video/shake")) <= 0.0: return
+	# The cat's own eyes must stay inside its hidden body.
+	if cam == null or cam.eyes or float(Cfg.v("video/shake")) <= 0.0: return
 	var f := Shell.frame(Plan.OPENINGS[w])
 	var q := RivalWay.local(w, cat.global_position)
 	var m := RivalWay.local(w, maple.at)

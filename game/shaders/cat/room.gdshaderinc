@@ -5,7 +5,7 @@ uniform vec3 lens_b = vec3(0.0, -90.0, 0.1);
 #include "res://shaders/house/gi.gdshaderinc"
 // The sun is many times stronger than the light in the shade of a room, and the fur keeps part of every light for itself. These three numbers bring the
 // coat as a whole to the brightness of a matte card with the colour fur_color, in the sun and in the shade (measured by tests/t_cat_looks.gd).
-uniform float SOFT_GAIN = 2.35;
+uniform float SOFT_GAIN = 1.98;
 uniform float LAMP_GAIN = 1.0;
 // In full sun a matte card of this gray is nearly white in the picture, and so was the cat. A person still sees a gray cat, so the coat takes only a third of the sun.
 uniform float SUN_GAIN = 0.30;

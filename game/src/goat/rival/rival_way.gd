@@ -54,7 +54,9 @@ static func local(w: StringName, p: Vector3) -> Vector3: return Shell.frame(Plan
 ## So far outside of the inner face of the wall (or inside, when far is negative), at this height, in the line of the place where it sits.
 static func before(w: StringName, far: float, y: float) -> Vector3:
 	var o: Dictionary = Plan.OPENINGS[w]
-	return (Vector3(ASIDE[w], y, o.at) if o.run == "x" else Vector3(o.at, y, ASIDE[w])) - Shell.frame(o).basis.z * far
+	# The choir also calls Robin to windows outside Maple's route.
+	var a: float = ASIDE.get(w, (float(o.from) + float(o.to)) * 0.5)
+	return (Vector3(a, y, o.at) if o.run == "x" else Vector3(o.at, y, a)) - Shell.frame(o).basis.z * far
 
 
 static func spot(w: StringName, x := NAN) -> Transform3D:
@@ -230,6 +232,8 @@ static func boxes(under: Node3D) -> void:
 		k.frame = Shell.frame(o)
 		const BACK := -0.352
 		var deep := LEDGE + BACK
+		# The visible boards must also hold a cat that jumps from the garden.
+		Kit.solid(under, Vector3(wide, 0.17, deep), k.frame * Kit.put(0, y - 0.09, BACK - deep * 0.5), &"wood", null, World.L_WORLD)
 		for i in 2: k.box(Vector3(wide, 0.082, 0.022), Vector3(0, y - 0.045 - 0.086 * i, -LEDGE + 0.011), wood, 0.003)
 		for s: float in [-1.0, 1.0]: k.box(Vector3(0.022, 0.168, deep), Vector3(s * (wide * 0.5 - 0.011), y - 0.088, BACK - deep * 0.5), wood, 0.003)
 		k.box(Vector3(wide - 0.04, 0.02, deep - 0.02), Vector3(0, y - 0.160, BACK - deep * 0.5), dark, 0.002)

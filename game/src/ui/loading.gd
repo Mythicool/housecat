@@ -18,9 +18,23 @@ var _start := Time.get_ticks_msec()
 var _known := 0.0                ## seconds that the last start took
 
 
+## Apply the same settings as the menu without loading Ui and all its gameplay dependencies before the first frame.
+static func use_screen() -> void:
+	if World.is_test: return
+	var full: bool = Cfg.v("video/fullscreen")
+	var now := DisplayServer.window_get_mode()
+	if full and now != DisplayServer.WINDOW_MODE_FULLSCREEN: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	elif not full and now == DisplayServer.WINDOW_MODE_FULLSCREEN:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		var room := DisplayServer.screen_get_usable_rect()
+		DisplayServer.window_set_size(Vector2i(room.size * 0.8))
+		DisplayServer.window_set_position(room.position + Vector2i(room.size * 0.1))
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if Cfg.v("video/vsync") else DisplayServer.VSYNC_DISABLED)
+
+
 func _ready() -> void:
 	layer = 100
-	Ui.use_screen()
+	use_screen()
 	var back := ColorRect.new()
 	back.color = Color(0.105, 0.09, 0.082)
 	back.set_anchors_preset(Control.PRESET_FULL_RECT)

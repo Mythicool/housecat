@@ -53,7 +53,9 @@ func _ready() -> void:
 	mm.mesh = c.mesh()
 	mm.instance_count = MOST
 	mm.custom_aabb = AABB(Vector3(-13, -1, 5), Vector3(18, 2, 10))
-	for i in MOST: mm.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * 0.0001), Vector3(0, -2, 8)))
+	# Submit only the clods already kicked up. The pool fills in order
+	# before it starts replacing the oldest pieces.
+	mm.visible_instance_count = 0
 	_track.multimesh = mm
 	_track.name = "Track"
 	_track.top_level = true
@@ -158,6 +160,8 @@ func _clod(p: Vector3) -> void:
 		q.y = top(q) - 0.004
 		_track.multimesh.set_instance_transform(_n % MOST, Transform3D(Basis.from_euler(Vector3(randf_range(-0.7, 0.7), randf() * TAU, randf_range(-0.7, 0.7))).scaled(Vector3.ONE * lerpf(0.22, 1.0, big)), q))
 		_n += 1
+	if _track.multimesh.visible_instance_count < MOST:
+		_track.multimesh.visible_instance_count = mini(_n, MOST)
 
 
 ## The tail stands up like a fin, the rest nobody sees.

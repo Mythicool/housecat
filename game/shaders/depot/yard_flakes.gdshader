@@ -8,6 +8,8 @@ uniform vec3 box_size;
 uniform vec3 blow = vec3(0.25, -0.9, -0.15);
 uniform float big = 0.011;
 uniform float brakes = 0.0;          // 1: snow that is blown in below a door and settles
+uniform vec3 shelter;
+uniform vec3 half_size;
 varying float seen;
 varying vec3 lit;
 
@@ -23,6 +25,9 @@ void vertex() {
 	} else seen = smoothstep(0.0, 0.10, u.y) * smoothstep(1.0, 0.92, u.y);
 	vec3 sway = vec3(sin(t * 1.7 + c.w * 60.0), 0.0, cos(t * 1.3 + c.w * 90.0)) * 0.07;
 	vec3 p = box_from + u * box_size + sway, eye = INV_VIEW_MATRIX[3].xyz;
+	// Allow drift around the corners of the van but none inside the cargo hold.
+	vec3 gap = abs(p - shelter) - half_size;
+	seen *= smoothstep(0.0, 0.10, max(gap.x, max(gap.y, gap.z)));
 	float s = big * (0.5 + 0.9 * fract(c.w * 7.0));
 	VERTEX = p + (INV_VIEW_MATRIX[0].xyz * VERTEX.x + INV_VIEW_MATRIX[1].xyz * VERTEX.y) * s;
 	seen *= smoothstep(0.15, 0.5, distance(p, eye));

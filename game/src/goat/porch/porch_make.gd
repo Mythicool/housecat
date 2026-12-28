@@ -49,6 +49,7 @@ static func deck(root: Node3D) -> void:
 	k.box(Vector3(wide + 0.02, 0.20, 0.035), Vector3(mid.x, Porch.DECK - 0.13, Porch.Z1 + 0.02), d)
 	for x: float in [Porch.X0 - 0.01, Porch.X1 + 0.01]: k.box(Vector3(0.035, 0.20, deep), Vector3(x, Porch.DECK - 0.13, mid.z), d)
 	_outer_sill(k, d)
+	k.lod_edge = 0.0016
 	k.build(root, "Deck")
 
 
@@ -115,11 +116,48 @@ static func sides() -> Array:
 		[Vector3(Porch.X1, 0, Porch.GATE - Porch.GAP * 0.5), Vector3(Porch.X1, 0, Porch.Z0 + 0.14)]]
 
 
+## Wind rounds the short pile on each post and pushes the longer drifts
+## over the lee side of the rail. The outer row tucks back into the wood.
+static func _rail_snow(k: Kit, size: Vector3, at: Transform3D, mat: Material, seed_ := 0.0) -> void:
+	var cap := size.x < 1.1 * size.z
+	var nu := clampi(ceili(size.x / 0.039), 6, 60)
+	var arc := 1.80 if cap else 2.12
+	var width := 0.828 if cap else 0.91
+	var wind := at.basis.z.dot(Vector3(0.80, 0, -0.60))
+	k.sheet(nu, 6, func(u: float, v: float) -> Vector3:
+		var a := 2.0 * u - 1.0
+		var b := 2.0 * v - 1.0
+		var x := 0.5 * a * size.x
+		var roll := smoothstep(0.0, minf(0.108, 0.5 * size.x), 0.5 * size.x - absf(x))
+		var ridge := sin(6.7 * x + seed_ + 1.3 * sin(3.3 * x + seed_))
+		var ripple := sin(21.0 * x - 1.3 * seed_) + 0.47 * cos(36.0 * x + seed_)
+		var lee := 0.128 * wind + 0.065 * sin(seed_ + 8.0 * x)
+		# The first and last sections are buried. Let the raised part
+		# of the arc shift across the rail while its foot stays put.
+		var rise := roll * (cos(arc * b) - cos(arc)) / (1.0 - cos(arc))
+		var z := lerpf(0.76 * b, width * sin(arc * b), roll)
+		z += rise * (0.52 * lee + z * (0.043 * ridge + 0.033 * ripple))
+		var bend := (0.013 if cap else 0.031) * (0.67 * z * z + 0.13 * z * wind + 0.05)
+		x -= signf(a) * bend * (1.0 - roll)
+		var depth := 0.837 + 0.096 * ridge + 0.060 * ripple + lee * b
+		if cap: depth += 0.064 * sin(a * 2.4 + seed_)
+		return Vector3(x, size.y * rise * depth - 0.0035, z * size.z * 0.5), at, mat, Vector2(size.x, size.z))
+	# The turned edge receives mostly blue light reflected off the yard.
+	var snow: Kit.Buf = k._bufs[mat]
+	for i in range(snow.v.size() - 7 * (nu + 1), snow.v.size()):
+		var sky := smoothstep(-0.15, 0.65, snow.n[i].y)
+		snow.c[i] = Color("97aac2").lerp(Color("e4edf6"), sky)
+
+
+static func rail_spans(length: float) -> int:
+	return maxi(roundi(length / 1.55), 1)
+
+
 static func rail(root: Node3D) -> void:
 	var k := Kit.new()
 	var white := Kit.new()
 	var w := Garden.mat(&"oak", WOOD, 0.75)
-	var d := Garden.mat(&"oak", DARK, 0.6)
+	var d := Garden.mat(&"oak", DARK.lerp(WOOD, 0.56), 0.6)
 	# The same weathered oak and forged iron as the garden fence. The
 	# balusters share a mesh but take their grain from different cuts.
 	w.set_shader_parameter("fence_oak", true)
@@ -134,22 +172,31 @@ static func rail(root: Node3D) -> void:
 		var way := (b - a).normalized()
 		var long := a.distance_to(b)
 		var turn := Basis(Vector3.UP, atan2(-way.z, way.x))
-		var mid := (a + b) * 0.5
-		k.box(Vector3(long, 0.032, 0.105), Transform3D(turn, mid + Vector3.UP * (top - 0.016)), w, 0.006)
-		k.box(Vector3(long, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (top - 0.066)), d)
-		k.box(Vector3(long, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (Porch.DECK + 0.13)), d)
-		var posts := maxi(roundi(long / 1.55), 1)
+		var posts := rail_spans(long)
+		# Cut each length to the faces of its own posts. The top board
+		# sits on the upper rail, the lower one stays damp under the snow.
+		var span := long / posts
+		for bay in posts:
+			var mid := a + way * (span * (bay + 0.5))
+			var age := 0.5 + 0.5 * sin(mid.x * 11.7 + mid.z * 5.2)
+			k.tint = Color("e4e7ea").lerp(Color.WHITE, age)
+			k.box(Vector3(span - 0.092, 0.032, 0.105), Transform3D(turn, mid + Vector3.UP * (top - 0.016)), w, 0.006)
+			k.tint = Color("e0dcd6").lerp(Color.WHITE, 1.0 - age)
+			k.box(Vector3(span - 0.090, 0.066, 0.036), Transform3D(turn, mid + Vector3.UP * (top - 0.064)), d)
+			k.tint = Color("b8bfc5").lerp(Color("d5d8d9"), age)
+			k.box(Vector3(span - 0.090, 0.062, 0.036), Transform3D(turn, mid + Vector3.UP * (Porch.DECK + 0.13)), d)
+		k.tint = Color.WHITE
 		var n := int(long / 0.118)
 		for i in posts + 1:
 			if i == posts and nr < 2: continue                      # the next side begins with this post
 			var p := a.lerp(b, i / float(posts))
 			var gate := (nr == 2 and i == posts) or (nr == 3 and i == 0)
 			preload("res://src/goat/porch/rail_post.gd").make(k, Transform3D(turn, p), w, gate)
-			cushion(white, Vector3(0.087, 0.025, 0.100), Transform3D(turn, p + Vector3.UP * (top + 0.080)), s, p.x * 3.0 + p.z)
+			_rail_snow(white, Vector3(0.087, 0.025, 0.100), Transform3D(turn, p + Vector3.UP * (top + 0.080)), s, p.x * 3.0 + p.z)
 			if i < posts:
 				var q := a.lerp(b, (i + 1.0) / posts)
 				var gap := p.distance_to(q) - 0.14
-				cushion(white, Vector3(gap, 0.070, 0.120), Transform3D(turn, (p + q) * 0.5 + Vector3.UP * top), s, p.x + p.z * 2.0)
+				_rail_snow(white, Vector3(gap, 0.070, 0.120), Transform3D(turn, (p + q) * 0.5 + Vector3.UP * top), s, p.x + p.z * 2.0)
 				# Keep the original count, but set out the clear spaces between
 				# the post faces. No more half balusters inside the corner posts.
 				var count := roundi(n * (i + 1.0) / posts) - roundi(n * i / float(posts))
@@ -158,10 +205,33 @@ static func rail(root: Node3D) -> void:
 					var foot := p + way * (0.029 + pitch * (j + 1))
 					bars.append(Transform3D(turn, foot + Vector3.UP * (Porch.DECK + Porch.RAIL * 0.5 + 0.02)))
 		nr += 1
+	k.lod_edge = 0.0016
+	white.lod_edge = 0.0016
 	k.build(root, "Rail")
 	white.build(root, "RailSnow").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Both ends of a baluster are buried in the rails. Spend their faces
+	# on a damp foot, a paler length of oak and a short shadow at the head.
 	var bar := Kit.new()
-	bar.box(Vector3(0.034, Porch.RAIL - 0.20, 0.034), Vector3.ZERO, d, 0.004)
+	var rise := Porch.RAIL - 0.20
+	const LEVEL := [0.0, 0.09, 0.23, 0.92, 1.0]
+	const TONE := [Color("a8acb2"), Color("c5cbd3"), Color("f1ede9"), Color("ede6df"), Color("b2b0ad")]
+	# One face of a 34 mm square with 4 mm roundovers, repeated four times.
+	const FACE := [Vector3(-0.013, 0, 0.017), Vector3(0.013, 0, 0.017), Vector3(0.015828, 0, 0.015828)]
+	bar.sheet(4, 12, func(u: float, v: float) -> Vector3:
+		var j := roundi(v * 12.0) % 12
+		var p: Vector3 = FACE[j % 3]
+		p.y = rise * (float(LEVEL[roundi(u * 4.0)]) - 0.5)
+		return p.rotated(Vector3.UP, (j / 3) * PI * 0.5), Kit.HERE, d)
+	var oak: Kit.Buf = bar._bufs[d]
+	for i in oak.v.size():
+		var p := oak.v[i]
+		var j := i / 5
+		# Keep the fibres vertical and carry them around each worn corner.
+		oak.uv[i] = Vector2(p.y, (j / 3) * 0.032 + minf(0.026 * (j % 3), 0.029))
+		oak.n[i] = Vector3(p.x - clampf(p.x, -0.013, 0.013), 0, p.z - clampf(p.z, -0.013, 0.013)).normalized()
+		var tone: Color = TONE[i % 5]
+		oak.c[i] = tone.lightened(0.49) if j % 3 == 2 else tone
+	bar.lod_edge = 0.0016
 	Kit.spread(root, "Bars", bar.mesh(), bars)
 
 
@@ -359,6 +429,9 @@ static func pot(root: Node3D, at: Vector3, r := 0.17) -> void:
 	_pot_soil(k, mat, r)
 	_pot_roots(k, mat)
 	_boxwood(k)
+	# The turned grooves and chipped rim are a few mm deep. Keep them until
+	# even that relief is smaller than a pixel.
+	k.lod_edge = 0.0048
 	k.build(root, "PotTree")
 	Kit.solid(root, Vector3(r * 2.1, r * 4.2, r * 2.1), at + Vector3.UP * r * 2.1, &"plant", null, World.L_WORLD).name = "PotSolid"
 

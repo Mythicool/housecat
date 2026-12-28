@@ -1,9 +1,10 @@
 extends Bench
 ## G12: the other cat: Maple behind the glass. Every part stands on its own, so they run side by side on the second computer:
 ##   WITH="src/goat/rival src/goat/boot.gd shaders/goat tests/t_rival.gd" bash tools/hp.sh <<< "x1 200 --auto=t_rival --mods=core,gen,house,props,cat,human,sim,goat --mind --only=body"
-## --only=body,path,sills,race,duel,peace,choir,robin,night,save,wild,cost          --only=film,play,song draws sheets to look at (WIN=1). cost needs this computer and QUIET=1
+## --only=body,path,sills,race,duel,peace,choir,robin,night,save,wild,review,cost          --only=film,play,song draws sheets to look at (WIN=1). cost needs this computer and QUIET=1
+## QUIET=1 TAG=cat_meshes bash tools/gd.sh 180 --resolution 640x360 -- --auto=t_rival --mods=core,cat --only=meshes
 
-const ALL := "body,path,sills,race,duel,peace,choir,robin,night,save,wild"
+const ALL := "body,path,sills,race,duel,peace,choir,robin,night,save,wild,review"
 
 var cat: Cat
 var bot: CatBot
@@ -163,9 +164,107 @@ func _copy() -> void:
 	# given back as a puppet, the next user gets one that lives
 	c.apply_pose(SecondCat.snapshot(first))
 	c.release()
+	expect(_bound(c.body, false) and _bound(first, true), "only the returned cat lets go of its skinning buffers")
 	var d := SecondCat.make(World.stage, &"smokey", 1 << 15)
 	expect(d == c and not d.is_puppet and d.motion.can_process(), "the next one that is asked for comes out of the pool, and it moves by itself again")
+	expect(_bound(d.body, true) and _shared_meshes(first, d.body), "the borrowed cat is bound again with its own materials")
 	d.release()
+
+
+func _bound(b: CatBody, on: bool) -> bool:
+	for title: String in RivalBody.SKINNED:
+		var part := b.skel.get_node(title) as MeshInstance3D
+		if (part.get_skin_reference() != null) != on: return false
+	return true
+
+
+func _shared_meshes(first: CatBody, other: CatBody) -> bool:
+	if first.skel == other.skel or first.bell.mesh != other.bell.mesh: return false
+	for title: String in RivalBody.SKINNED:
+		var a := first.skel.get_node(title) as MeshInstance3D
+		var b := other.skel.get_node(title) as MeshInstance3D
+		if a.mesh != b.mesh or a.material_override == b.material_override: return false
+	for k in 2:
+		if first._eyes[k].mesh != other._eyes[k].mesh or first._eye_mats[k] == other._eye_mats[k]: return false
+	for key: String in ["strands", "tufts"]:
+		if first.coat.material_override.get_shader_parameter(key) != other.coat.material_override.get_shader_parameter(key): return false
+	return true
+
+
+func _mesh_memory(label: String) -> void:
+	await wait(10)     # let the renderer retire buffers from earlier frames
+	print("  ", label, " buffers ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_BUFFER_MEM_USED),
+		" textures ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED))
+
+
+## Run with --mods=core,cat --only=meshes to isolate the two extra bodies.
+func _meshes() -> void:
+	var first := RivalBody.first()
+	var mode := cat.process_mode
+	cat.process_mode = Node.PROCESS_MODE_DISABLED
+	look(first.global_position + Vector3(0.0, 0.3, -1.4), first.global_position + Vector3.UP * 0.2)
+	await _mesh_memory("player")
+	var t := Time.get_ticks_usec()
+	var maple_cat := GardenRivals.make(World.stage, 0, first.global_position + Vector3.RIGHT * 0.4, false)
+	maple_cat.ground = Callable()
+	print("  maple make us ", Time.get_ticks_usec() - t)
+	expect(not maple_cat.is_on and _bound(maple_cat.body, false), "the window cat starts without skinning buffers")
+	await _mesh_memory("hidden Maple")
+	t = Time.get_ticks_usec()
+	var copy := SecondCat.make(World.stage, &"smokey", NineLives.LAYER)
+	copy.put(first.global_position - Vector3.RIGHT * 0.4, 0.0)
+	print("  copy make us ", Time.get_ticks_usec() - t)
+	await wait(3)
+	copy.release()
+	await _mesh_memory("plus pooled copy")
+	expect(_bound(copy.body, false) and _bound(first, true), "returning a cat unbinds only that cat")
+	expect(_shared_meshes(first, maple_cat.body) and _shared_meshes(first, copy.body) and _shared_meshes(maple_cat.body, copy.body),
+		"all meshes and fur volumes are shared, but skeletons and materials are separate")
+
+	t = Time.get_ticks_usec()
+	maple_cat.body.bind_meshes(true)
+	maple_cat.set_active(true)
+	print("  rebind us ", Time.get_ticks_usec() - t)
+	for i in 4:
+		await wait()
+		print("  show frame ", i, " us ", Time.get_ticks_usec() - t)
+		t = Time.get_ticks_usec()
+	await _mesh_memory("Maple active")
+	maple_cat.set_active(false)
+	expect(_bound(maple_cat.body, true), "a brief pause behind a wall keeps the bindings")
+	maple_cat.set_active(true)
+	# Simulate the stand-in player for just this synchronous build.
+	cat.remove_meta("body")
+	t = Time.get_ticks_usec()
+	var other := SecondCat.make(World.stage, &"garden")
+	cat.set_meta("body", first)
+	print("  fallback make us ", Time.get_ticks_usec() - t)
+	await _mesh_memory("plus fallback")
+	expect(_shared_meshes(first, other.body), "even without the player to copy, the geometry is reused")
+	other.free()
+	t = Time.get_ticks_usec()
+	var next := SecondCat.make(World.stage, &"smokey", 1 << 15)
+	print("  borrow us ", Time.get_ticks_usec() - t)
+	expect(next == copy and _bound(next.body, true) and next.body.coat.layers == 1 << 15, "a pooled cat is bound on its new layer immediately")
+	next.apply_pose(SecondCat.snapshot(first))
+	var jaw := first.skel.find_bone("jaw")
+	var before := first.skel.get_bone_pose(jaw)
+	next.body.jaw = 0.8
+	next.body.wet = 0.7
+	next.body.pupil = 0.9
+	next.body._process(0.0)
+	expect(first.skel.get_bone_pose(jaw) == before and next.body.skel.get_bone_pose(jaw) != before
+		and is_equal_approx(next.body.coat.material_override.get_shader_parameter("wet"), 0.7)
+		and is_equal_approx(first.coat.material_override.get_shader_parameter("wet"), first.wet)
+		and is_equal_approx(next.body._eye_mats[0].get_shader_parameter("pupil"), 0.9)
+		and is_equal_approx(first._eye_mats[0].get_shader_parameter("pupil"), first.pupil), "jaw, wet fur and pupils stay independent")
+	next.free()
+	maple_cat.park()
+	expect(_bound(maple_cat.body, false) and _bound(first, true), "Maple releases the buffers between visits")
+	maple_cat.free()
+	await _mesh_memory("player alone")
+	cat.process_mode = mode
+	game_view()
 
 
 # =====================================================================  round the house
@@ -285,12 +384,14 @@ func _up(w: StringName) -> int:
 func _sills() -> void:
 	var d := WindowDuel.now
 	if not expect(d != null and not d.is_on() and not d.is_physics_processing(), "the duel is registered and sleeps"): return
+	expect(_shared_meshes(RivalBody.first(), d.maple.c.body) and _bound(d.maple.c.body, false), "Maple waits with shared meshes and no skinning buffers")
 	game_view()
 	for w in RivalWay.WINDOWS:
 		var jumps := await _up(w)
 		expect(jumps >= 0, "%s: up on the sill with %d jumps (%s)" % [w, jumps, cat.global_position.snappedf(0.01)])
 		if jumps < 0: cat.teleport(RivalWay.before(w, -0.03, float(Plan.OPENINGS[w].sill) + 0.03), RivalWay.spot(w).basis.get_euler().y + PI)
 		d.maple.come(w, 5.0)
+		expect(_bound(d.maple.c.body, true), "Maple is bound before coming into view")
 		var end := clock + 14.0
 		while not d.maple.is_settled() and clock < end:
 			d.maple.sit_beside(cat)
@@ -315,6 +416,7 @@ func _sills() -> void:
 		expect(nose.z < -0.17, "     its nose stays outside: %.0f mm before the pane" % ((-0.165 - nose.z) * 1000.0))
 		if World.args.has("film"): await snap("rival_eye_%s" % w)
 		d.maple.vanish()
+		expect(_bound(d.maple.c.body, false), "leaving the window releases the buffers")
 
 
 # =====================================================================  the duel
@@ -823,6 +925,285 @@ func _wild() -> void:
 	expect(true, "14 wild rounds leave nothing behind")
 	expect(seen.size() >= 6 and songs > 0, "they have seen %d of %d states, and %d looks at the choir" % [seen.size(), WindowDuel.LEAVES + 1, songs])
 	expect(out == 0, "Maple was never below the snow (%d)" % out)
+
+
+# =====================================================================  review
+
+func _review_maple(w: StringName, phase: int) -> void:
+	var d := WindowDuel.now
+	d.end()
+	d.visit(w, 1.0)
+	d.maple._at = RivalWay.spot(w).origin
+	d.maple.doing = WindowCat.SITS
+	d.maple._wake()
+	d._to(phase)
+
+
+func _review() -> void:
+	var d := WindowDuel.now
+	var c := Choir.now
+	var cam := cat.camera
+	var running := World.clock.running
+	var visits := d.by_itself
+	World.clock.running = false
+	d.by_itself = false
+	c.end()
+	d.end()
+	_free_robin()
+	for side: String in ["l", "r"]: if human.held(side): human.drop(side)
+	# 1: All eight windows can call Robin, including those outside the route.
+	var places := true
+	for w: StringName in Plan.OPENINGS:
+		var o: Dictionary = Plan.OPENINGS[w]
+		if o.kind != "window": continue
+		var q := RivalWay.local(w, RivalWay.before(w, -0.5, 0.4))
+		places = places and absf(q.z - 0.5) < 0.001 and absf(q.y - 0.4) < 0.001 and absf(q.x) < Shell.width(o) * 0.5
+		if not RivalWay.ASIDE.has(w): places = places and absf(q.x) < 0.001
+	expect(places, "review 1: Robin has a place before every choir window")
+	# 2: The timeout includes the slow song, quiet, the last wait and thanks.
+	var s := MindScene.new(human.mind, &"choir_please", HumanMind.REACT, c)
+	s.over = true
+	await RivalScenes.please(s)
+	var longest := 0.7 - 15.0 + 3.0 + 9.0 + 5.0
+	for i in Choir.NOTES: longest += float(Choir.SONG[i % Choir.SONG.size()][1]) * Choir.BEAT * Choir.DRAG
+	expect(s.most > longest, "review 2: Robin can stay until the slowest song is over")
+	# 3: Sleep lets visible Maple leave in every settled phase; carrying still clears it.
+	var leaves := true
+	for phase: int in [WindowDuel.WAITS, WindowDuel.CONTEST, WindowDuel.BREAK, WindowDuel.TRUCE, WindowDuel.SINGS]:
+		_review_maple(&"living_south", phase)
+		Bus.spells_end.emit(&"sleep")
+		leaves = leaves and d.phase == WindowDuel.LEAVES and d.maple.shown and d.maple.doing == WindowCat.LEAVES
+		Bus.spells_end.emit(&"carried")
+		leaves = leaves and not d.is_on() and not d.maple.is_here()
+	expect(leaves, "review 3: sleep gives Maple time to walk home, carrying clears it")
+	await _review_handoff()
+	_review_pillow()
+	# 6: Both a normal result and cleanup consume the stare without a pounce.
+	_review_maple(&"living_south", WindowDuel.CONTEST)
+	cat.stalking = true
+	cat.wiggle = 1.0
+	d.stare._end(1, "It looked away!")
+	var unstalked := not cat.stalking and cat.wiggle == 0.0
+	cat.stalking = true
+	cat.wiggle = 1.0
+	d.end()
+	expect(unstalked and not cat.stalking and cat.wiggle == 0.0, "review 6: the end of a stare cannot release a pounce")
+	# 7: A contest cannot renew its camera guide through the cat's eyes.
+	_review_maple(&"living_south", WindowDuel.CONTEST)
+	var eyes := cam.eyes
+	var guide := cam.guide
+	var led := d.stare.view._led
+	var shake: float = Cfg.v("video/shake")
+	Cfg.put("video/shake", 1.0)
+	cam.eyes = true
+	d.stare.view.lead(d.maple.window, cat, d.maple.c)
+	expect(cam.guide == guide and d.stare.view._led == led, "review 7: the cat's eyes do not acquire the shoulder view")
+	cam.eyes = eyes
+	Cfg.put("video/shake", shake)
+	# 8: Inspect the look while Robin is still on the way to the window.
+	human.teleport(Vector3(-4.6, 0, 0.6), 0.0)
+	s = MindScene.new(human.mind, &"rival_shoo", HumanMind.REACT, d)
+	RivalScenes.shoo(s)
+	expect(is_same(human.motion.face.target, d.maple.c.body), "review 8: Robin looks at Maple's moving body on the way")
+	s.over = true
+	human.stop()
+	human.look(null)
+	# 9: Showing a back at the sill does not suspend either deadline.
+	_review_maple(&"living_south", WindowDuel.WAITS)
+	cat.teleport(RivalWay.before(&"living_south", -0.03, RivalWay.sill(&"living_south")), 0.0)
+	cam.yaw = cat.yaw
+	d._here = WindowDuel.CLAIM
+	d._t = WindowDuel.PATIENCE + 0.1
+	d._wait(0.01)
+	var waited := d.phase == WindowDuel.LEAVES
+	_review_maple(&"living_south", WindowDuel.WAITS)
+	d.mine = 1
+	d._here = WindowDuel.CLAIM
+	d._t = WindowDuel.CLAIM + 0.1
+	d._wait(0.01)
+	expect(waited and d.phase == WindowDuel.BREAK and d.theirs == 1, "review 9: Maple leaves or claims the window while Smokey looks away")
+	d.end()
+	# 10: The two reachable boxes have solid tops just below their snow.
+	var boards := true
+	for w: StringName in [&"living_south", &"bedroom_south"]:
+		var p := RivalWay.spot(w).origin
+		var hit := cat.ray(p + Vector3.UP * 0.2, p - Vector3.UP * 0.2, World.L_WORLD)
+		boards = boards and not hit.is_empty() and d.maple.is_ancestor_of(hit.collider) and absf(float(hit.position.y) - p.y) < 0.06
+	expect(boards, "review 10: a jump from the garden finds both south window boxes")
+	# 11: A snowball uses the choir's pane and leaves Maple's window alone.
+	_review_maple(&"kitchen_west", WindowDuel.SINGS)
+	c.start(&"kitchen_north")
+	c._stop(true)
+	var fog := d.maple._fog.back() as PaneFog
+	var normal := Shell.frame(Plan.OPENINGS[&"kitchen_north"]).basis.z
+	expect(d.maple.window == &"kitchen_west" and absf(fog.global_basis.z.normalized().dot(normal)) > 0.99, "review 11: the snowball lies on the choir's pane")
+	c.end()
+	d.end()
+	_review_pause()
+	await _review_papers()
+	_review_clothes()
+	_review_door()
+	_review_can()
+	_free_robin(true)
+	d.by_itself = visits
+	World.clock.running = running
+
+
+func _review_handoff() -> void:
+	var d := WindowDuel.now
+	var g := WindowDuel.lawn()
+	cat.teleport(Vector3(-3, 0, 2.5), 0.0)
+	g._sleep(&"review")
+	await wait(1)
+	g._wake()
+	var one := g.rival if String(g.rival.name).begins_with("Maple") else g.watcher
+	var to := one.at
+	var safe := true
+	for p: Vector3 in [RivalWay.spot(&"office_east").origin, Vector3(-9.2, 0.2, 7.75)]:
+		_review_maple(&"office_east", WindowDuel.WAITS)
+		d.maple.c.put(p, 0.0)
+		d._to_the_lawn()
+		safe = safe and one.at.is_equal_approx(to) and not one.goes()
+	for w: StringName in [&"living_south", &"bedroom_south"]:
+		_review_maple(w, WindowDuel.WAITS)
+		d._to_the_lawn()
+		safe = safe and one.at.is_equal_approx(RivalWay.spot(w).origin)
+		one.put(to, 0.0)
+	var west := RivalWay.on_snow(Vector2(-8.5, 9.7))
+	_review_maple(&"living_west", WindowDuel.WAITS)
+	d.maple.c.put(west, 0.0)
+	d._to_the_lawn()
+	expect(safe and one._way.size() == 1 and one._way[0].is_equal_approx(to), "review 4: the lawn handoff avoids fences and porch without hiding south boxes")
+	g._sleep(&"review")
+
+
+func _review_pillow() -> void:
+	var s := MindScene.new(human.mind, &"choir_please", HumanMind.REACT, Choir.now)
+	var pillow := EarPillow.new()
+	pillow.put_on(s)
+	var arms := human.motion.arms
+	arms.give(0, HumanMotionArms.PLAY, 0.1)
+	var target := Vector3(1, 1, 1)
+	human.reach("r", target)
+	pillow.take_off()
+	var kept: bool = arms.job[0] == HumanMotionArms.PLAY and arms.job[1] == HumanMotionArms.REACH and arms.target[1] == target
+	pillow.free()
+	pillow = EarPillow.new()
+	pillow.put_on(s)
+	pillow.take_off()
+	expect(kept and arms.job[0] != HumanMotionArms.REACH and arms.job[1] != HumanMotionArms.REACH and arms.grip[0] < 0.0 and arms.grip[1] < 0.0, "review 5/39: the pillow preserves new arm jobs and returns empty hands to their pose")
+	pillow.free()
+	human.stop_play()
+
+
+func _review_pause() -> void:
+	var g := WindowDuel.lawn()
+	g._wake()
+	g.mine = 1
+	g.theirs = 0
+	g.phase = GardenDuel.Phase.POINT
+	var rival := g.rival
+	var watcher := g.watcher
+	Bus.spells_end.emit(&"paused")
+	expect(g.phase == GardenDuel.Phase.POINT and g.mine == 1 and g.theirs == 0 and is_same(g.rival, rival) and is_same(g.watcher, watcher) and not rival.is_queued_for_deletion(), "review 29: a pause preserves the lawn rivals, phase and score")
+	g._sleep(&"review")
+
+
+func _review_papers() -> void:
+	var had_ui := World.args.has("ui")
+	World.args["ui"] = ""
+	var ui := World.ui as Ui
+	var cue := DuelCue.new()
+	cue.show("Hiss back!", "meow", "Me 1 - 0 Maple")
+	var tally := WallTally.new()
+	ui.root.add_child(tally)
+	await wait(1)
+	var below := cue._note.position.y >= 124.0
+	var life := LifeSlip.new(9)
+	ui.hud.add_child(life)
+	await wait(1)
+	below = below and cue._note.position.y >= 236.0
+	life.free()
+	tally.free()
+	await wait(1)
+	below = below and cue._note.position.y == 34.0
+	cue.clear()
+	expect(below and not ui.root.child_entered_tree.is_connected(cue._papers) and not ui.hud.child_entered_tree.is_connected(cue._papers), "review 31: existing cues make room for wall and life slips, then return their place and hooks")
+	if not had_ui: World.args.erase("ui")
+
+
+func _review_clothes() -> void:
+	var original := Gifts._worn
+	var worn := Charms.me.worn.duplicate()
+	var hat := BoneAttachment3D.new()
+	(cat.get_meta("body") as CatBody).skel.add_child(hat)
+	hat.bone_name = "head"
+	var mesh := MeshInstance3D.new()
+	mesh.mesh = BoxMesh.new()
+	hat.add_child(mesh)
+	Gifts._worn = hat
+	Charms.me.worn = [&"thunder"]
+	var copy := SecondCat.make(World.stage, &"smokey", 1 << 15)
+	var dressed := is_instance_valid(copy.body._hat) and copy.body._hat != hat and copy.body._hat.bone_name == "head"
+	dressed = dressed and copy.body._hat.get_parent() == copy.body.skel and is_instance_valid(copy.body._pendants) and copy.body._pendants._hung.size() == 1
+	for v: Node in copy.body.find_children("*", "VisualInstance3D", true, false): dressed = dressed and (v as VisualInstance3D).layers == (1 << 15)
+	copy.release()
+	dressed = dressed and not copy.body._pendants.can_process()
+	Gifts._worn = null
+	Charms.me.worn = []
+	copy = SecondCat.make(World.stage, &"smokey", 1 << 15)
+	expect(dressed and not is_instance_valid(copy.body._hat) and not is_instance_valid(copy.body._pendants) and is_instance_valid(hat), "review 34: copies wear hats and charms on their own layer, and pooled copies take them off")
+	copy.release()
+	Gifts._worn = original
+	Charms.me.worn = worn
+	hat.free()
+
+
+func _review_door() -> void:
+	var door := Porch.now.door
+	door.shut_now()
+	door._asked = -99.0
+	door._meows.clear()
+	cat.teleport(Vector3(-2.5, 0.43, 4.85), 0.0)
+	var calls := door.asks
+	for i in 4: door._heard(&"ask", cat.global_position + Vector3.UP * 0.22)
+	var quiet := door.asks == calls and door._meows.is_empty()
+	cat.teleport(Vector3(-2.5, 0.15, 4.85), 0.0)
+	for i in 2: door._heard(&"ask", cat.global_position + Vector3.UP * 0.22)
+	expect(quiet and door.asks == calls + 1, "review 36: sill meows leave the door alone, floor meows still ask for it")
+	door._asked = -99.0
+	door._meows.clear()
+	human.mind._wants.clear()
+
+
+func _review_can() -> void:
+	var offer := Hours.me.can
+	var can := Node3D.new()
+	World.stage.add_child(can)
+	can.position = Vector3(-5, 1, -4)
+	offer.stop()
+	offer.rest = 0.0
+	var guarded := true
+	for phase: int in [WindowDuel.CONTEST, WindowDuel.RACE]:
+		_review_maple(&"living_south", phase)
+		offer.opened(can, &"human")
+		guarded = guarded and offer.left == 0.0
+	WindowDuel.now.end()
+	Choir.now.start(&"living_south")
+	offer.opened(can, &"human")
+	guarded = guarded and offer.left == 0.0
+	Choir.now.end()
+	WindowDuel.now.end()
+	var g := WindowDuel.lawn()
+	g.phase = GardenDuel.Phase.TELL
+	offer.opened(can, &"human")
+	guarded = guarded and offer.left == 0.0
+	offer.what = can
+	offer.left = OpenCan.WINDOW
+	expect(guarded and not offer.takes(&"meow") and not offer.takes(&"jump"), "review 37: contests offer no can travel and reject offers made before they began")
+	g.phase = GardenDuel.Phase.IDLE
+	offer.stop()
+	can.free()
 
 
 # =====================================================================  what it costs (this computer, QUIET=1, 2560 x 1440)

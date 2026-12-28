@@ -58,6 +58,11 @@ func of(bearer: Node3D) -> StringName:
 func has(bearer: Node3D, kind: StringName) -> bool: return not _find(bearer, kind).is_empty()
 
 
+## The original sender stays with the paper, even after a collision.
+func by_cat(bearer: Node3D, kind: StringName) -> bool:
+	return _find(bearer, kind).get("by_cat", false)
+
+
 ## All labels of a bearer, the oldest first.
 func kinds(bearer: Node3D) -> Array[StringName]:
 	var list: Array[StringName] = []

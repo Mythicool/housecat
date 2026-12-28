@@ -23,6 +23,18 @@ float paw_shade(vec3 point) {
 	return 0.17 * belly * belly + 0.52 * pad;
 }
 
+// The two strips share a scale. Skip the path between them entirely.
+uniform vec4 shrub_beds[2];
+uniform sampler2D shrub_cover : filter_linear, repeat_disable, hint_default_black;
+
+float shrub_shade(vec2 point) {
+	bool far_row = point.y > (shrub_beds[0].y + shrub_beds[1].y) * 0.5;
+	vec4 bed = far_row ? shrub_beds[1] : shrub_beds[0];
+	vec2 d = (point - bed.xy) * bed.zw;
+	if (bed.z <= 0.0 || max(abs(d.x), abs(d.y)) >= 0.5) return 0.0;
+	return textureLod(shrub_cover, vec2(0.5 + d.x, (far_row ? 0.75 : 0.25) + d.y * 0.5), 0.0).r;
+}
+
 // Each square follows one actual tree. A missing garden leaves its scale
 // at zero. Only snow inside the nearer square needs a texture lookup.
 uniform vec4 fir_beds[2];

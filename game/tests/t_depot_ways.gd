@@ -315,6 +315,8 @@ func _quit() -> void:
 
 
 func _many() -> void:
+	await load_place()
+	var visits: int = depot.visits
 	await there()
 	await home()
 	await secs(1.5)
@@ -333,7 +335,7 @@ func _many() -> void:
 	await secs(3.0)
 	expect(count.call() <= nodes, "no nodes are left over: %d -> %d" % [nodes, count.call()])
 	expect(Props.all.size() == things, "no thing is lost: %d" % things)
-	expect(depot.visits == 7 and _cat().rescues == 0 and Props.found == 0, "seven visits, no rescue: %d, %d, %d" % [depot.visits, _cat().rescues, Props.found])
+	expect(depot.visits - visits == 7 and _cat().rescues == 0 and Props.found == 0, "seven visits, no rescue: %d, %d, %d" % [depot.visits - visits, _cat().rescues, Props.found])
 
 
 # --- pictures ---

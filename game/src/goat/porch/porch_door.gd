@@ -227,6 +227,11 @@ func rung() -> void:
 ## Two meows near the glass.
 func _heard(_kind: StringName, pos: Vector3) -> void:
 	if not is_shut() or Vector2(pos.x + 3.8, pos.z - 5.1).length() > ASK_NEAR: return
+	# Calls from the window seat belong to Maple and the choir.
+	if is_instance_valid(World.cat):
+		var feet := (World.cat as Cat).global_position
+		var window := RivalWay.at_any(feet)
+		if window != &"" and feet.y >= RivalWay.sill(window) - 0.10: return
 	_meows.append(_t)
 	while _meows.size() > 0 and _t - _meows[0] > 6.0: _meows.remove_at(0)
 	if _meows.size() < 2 or _t - _asked < 2.0: return

@@ -54,6 +54,55 @@ class PetCam extends RefCounted:
 		return Vector2(0.5 - p.x / p.z / (half * 16.0 / 9.0) * 0.55, 0.5 + p.y / p.z / half * 0.55).clamp(Vector2(0.1, 0.1), Vector2(0.9, 0.9))
 
 
+## A test can replace a keeper mid-run (t_fix07). The run owns a fresh folder
+## until its main node exits. Neither --life nor a reused process id selects it.
+class TestMedia extends RefCounted:
+	var path: String:
+		get: return _temp.get_current_dir() + "/" if _temp else ""
+	var _temp: DirAccess
+	var _name: RegEx
+	var _files := {}
+
+	static func for_run(run: Node, kind: String) -> TestMedia:
+		var key := "test_media_" + kind
+		var media := TestMedia.new()
+		if not World.is_test or kind not in ["album", "replay"]: return media
+		if run.has_meta(key): return run.get_meta(key) as TestMedia
+		media._temp = DirAccess.create_temp("housecat_" + key, true)
+		if media._temp:
+			media._name = RegEx.create_from_string(r"\Ashot_[0-9]+\.jpg\z" if kind == "album" else r"\Afilm_[0-9]+\.jpg\z")
+			run.tree_exiting.connect(media.close, CONNECT_ONE_SHOT)
+			run.set_meta(key, media)
+		return media
+
+	func owns(file: String) -> bool:
+		return _files.has(file) and _safe() and not _temp.is_link(file)
+
+	func claim(file: String) -> bool:
+		if not _safe() or file != path + file.get_file() or not _name.search(file.get_file()): return false
+		if _temp.is_link(file) or (not _files.has(file) and FileAccess.file_exists(file)): return false
+		_files[file] = true
+		return true
+
+	func _safe() -> bool:
+		if not _temp: return false
+		var folder := _temp.get_current_dir()
+		var parent := DirAccess.open(folder.get_base_dir())
+		return parent != null and not parent.is_link(folder)
+
+	func discard(file: String) -> void:
+		if owns(file) and (not FileAccess.file_exists(file) or _temp.remove(file) == OK): _files.erase(file)
+
+	func clear() -> void:
+		for file: String in _files.keys(): discard(file)
+
+	func close() -> void:
+		clear()
+		# Never recurse. If somebody else left anything here, leave it and the folder.
+		if _safe(): DirAccess.remove_absolute(_temp.get_current_dir())
+		_temp = null
+
+
 static var me: PetCams
 
 var cams: Array[PetCam] = []
@@ -83,7 +132,8 @@ var _next_id := 1
 var _tick := 0.0
 var _selfie := -100.0
 var _beeped := -100.0
-var _dir := "user://replay/"
+var _dir := ""
+var _test: TestMedia
 
 
 static func steps() -> Array:
@@ -120,8 +170,12 @@ func _ready() -> void:
 		cams.append(c)
 	cams.sort_custom(func(a: PetCam, b: PetCam) -> bool: return a.nr < b.nr)
 	add_child(eye)
-	if World.is_test: _dir = "user://replay_test_%s/" % World.arg("life", str(OS.get_process_id()))
-	DirAccess.make_dir_recursive_absolute(_dir)
+	if World.is_test:
+		_test = TestMedia.for_run(World.main, "replay")
+		_dir = _test.path
+	else:
+		_dir = "user://replay/"
+		DirAccess.make_dir_recursive_absolute(_dir)
 	Bus.moment.connect(_on_moment)
 	Bus.trick.connect(_on_trick)
 	Bus.run_banked.connect(_on_run)
@@ -142,12 +196,6 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if me == self: me = null
 	_rooms([])
-	if World.is_test and not World.args.has("life"): _wipe(_dir)
-
-
-static func _wipe(dir: String) -> void:
-	for f in DirAccess.get_files_at(dir): DirAccess.remove_absolute(dir + f)
-	DirAccess.remove_absolute(dir)
 
 
 ## Draws one picture from every camera behind the loading screen, so that the first one in the game costs nothing.
@@ -373,7 +421,8 @@ func _keep(f: Film, jpeg: PackedByteArray) -> void:
 	if films.size() > MOST and films.front() == f:
 		films.pop_front()
 		return
-	var file := FileAccess.open(file_of(f), FileAccess.WRITE) if not jpeg.is_empty() else null
+	var writable := not _dir.is_empty() and not jpeg.is_empty() and (not _test or _test.claim(file_of(f)))
+	var file := FileAccess.open(file_of(f), FileAccess.WRITE) if writable else null
 	var saved := file != null and file.store_buffer(jpeg)
 	if file: file.close()
 	if not saved:
@@ -386,7 +435,8 @@ func _keep(f: Film, jpeg: PackedByteArray) -> void:
 
 
 func _throw_away(f: Film) -> void:
-	DirAccess.remove_absolute(file_of(f))
+	if _test: _test.discard(file_of(f))
+	elif not _dir.is_empty(): DirAccess.remove_absolute(file_of(f))
 
 
 func _on_moment(weight: float, pos: Vector3) -> void:
@@ -503,11 +553,16 @@ func unpack(d: Dictionary) -> void:
 	for x: Variant in (list if list is Array else []):
 		if not x is Dictionary: continue
 		var f := Film.from(x)
+		if _dir.is_empty() or (_test and not _test.owns(file_of(f))): continue
 		var i := Image.load_from_file(file_of(f)) if FileAccess.file_exists(file_of(f)) else null
 		if i == null or i.get_size() != Film.SIZE * Film.GRID: continue          # the picture is gone, so the film is gone
 		f.tex = ImageTexture.create_from_image(i)
 		films.append(f)
-	if d.is_empty(): for f in DirAccess.get_files_at(_dir): if f.begins_with("film_"): DirAccess.remove_absolute(_dir + f)
+	if d.is_empty():
+		if _test: _test.clear()
+		elif not _dir.is_empty():
+			for f in DirAccess.get_files_at(_dir):
+				if f.begins_with("film_"): DirAccess.remove_absolute(_dir + f)
 	var at: Array = d.cams if d.get("cams") is Array else []
 	for k in cams.size():
 		var c := cams[k]

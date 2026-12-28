@@ -13,7 +13,7 @@ const VOLUMES := {"strands": [1, 128, 24], "tufts": [2, 64, 16]}        ## mode,
 const SKIN_BOX := AABB(Vector3(-0.09, -0.004, -0.30), Vector3(0.18, 0.372, 0.75))
 const HEAD_BOX := AABB(Vector3(-0.066, 0.220, -0.272), Vector3(0.132, 0.132, 0.096))     ## places with small forms get a finer grid
 const EYE_BOX := AABB(Vector3(-0.0315, 0.2765, -0.2500), Vector3(0.063, 0.0230, 0.0170))
-const MOUTH_BOX := AABB(Vector3(-0.0180, 0.2655, -0.2652), Vector3(0.036, 0.0076, 0.0274))
+const MOUTH_BOX := AABB(Vector3(-0.0230, 0.2655, -0.2652), Vector3(0.046, 0.0076, 0.0274))
 const FRONT_PAWS := AABB(Vector3(-0.056, -0.003, -0.130), Vector3(0.112, 0.045, 0.072))
 const HIND_PAWS := AABB(Vector3(-0.058, -0.003, 0.086), Vector3(0.116, 0.036, 0.068))
 

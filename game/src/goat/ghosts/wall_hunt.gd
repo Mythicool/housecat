@@ -130,7 +130,7 @@ func _come_out() -> void:
 	Ghosts.me.think("walls", ["There are FIFTEEN of them. You can see them. Nobody else can.", "They are back."])
 	if World.ui == null or not (World.ui as Ui).hud.visible: return
 	_tally = WallTally.new()
-	(World.ui as Ui).root.add_child(_tally)
+	(World.ui as Ui).hud.add_child(_tally)        # The hunt paper belongs only to the playing view.
 
 
 # =====================================================================  the hunt

@@ -36,6 +36,7 @@ var snow_axis := PackedFloat32Array()
 
 func _ready() -> void:
 	name = "Garden"
+	_outside_view()
 	_rng.seed = 2112
 	for n in SNOW_CELLS + 1:
 		snow_axis.append(_snow_axis((n / float(SNOW_CELLS) - 0.5) * 2.0))
@@ -52,6 +53,32 @@ func _ready() -> void:
 	set_snowfall(snowfall)
 	Bus.hour_passed.connect(func(_h: int, _d: int) -> void: _evening())
 	_evening()
+
+
+## Almost every room lies inside the camera frustum when looking back at
+## the house. Reuse Shell's inset wall boxes before they join RoomShadows.
+## Leave every opening clear, including the glazing in the front door.
+## VisibleRooms enables the viewport once for both sides of the wall.
+func _outside_view() -> void:
+	var shell := get_node_or_null(^"../Shade") as MeshInstance3D
+	if not shell or not shell.mesh or DisplayServer.get_name() == "headless": return
+	var faces := shell.mesh.surface_get_arrays(0)
+	var walls := ArrayOccluder3D.new()
+	walls.set_arrays(faces[Mesh.ARRAY_VERTEX], faces[Mesh.ARRAY_INDEX])
+	var blocker := OccluderInstance3D.new()
+	blocker.occluder = walls
+	add_child(blocker)
+	# From a cat's height the bottom panel blocks most of the entry.
+	# Stay inside the timber below Door's lock rail and follow its hinge.
+	var door := World.house.doors.get(&"front") as Door
+	if door:
+		var panel := QuadOccluder3D.new()
+		panel.size = Vector2(door.wide - 0.02, 0.92)
+		var leaf := OccluderInstance3D.new()
+		leaf.occluder = panel
+		leaf.position = door.pose_at(0.0).affine_inverse() * door.place(door.wide * 0.5, 0.0)
+		leaf.position.y = Door.GAP + 0.48
+		door.add_child(leaf)
 
 
 enum Foliage { NONE, FIR, SHRUB }
@@ -371,7 +398,18 @@ func _trees() -> void:
 			batch = 0 if p.x < 0.0 else 1
 		firs[batch].append(Transform3D(Basis(Vector3.UP, _rng.randf() * TAU)
 				.scaled(Vector3(1, _rng.randf_range(0.95, 1.2), 1) * float(s[1])), p))
-	for i in 3: Kit.spread(self, "Firs%d" % i, fir[i], firs[i])
+	for i in 2: Kit.spread(self, "Firs%d" % i, fir[i], firs[i])
+	# The distant firs surround the whole property. Keep one colour batch,
+	# but give the sun tight bounds so the nearest cascades can skip trees
+	# beyond their reach. Use exactly the same needles, branches and snow.
+	var distant := Kit.spread(self, "Firs2", fir[2], firs[2], false)
+	var corners := {}
+	for tree: Transform3D in firs[2]:
+		var key := Vector2i(int(tree.origin.x > 0.0), int(tree.origin.z > 0.0))
+		corners.get_or_add(key, []).append(tree)
+	for group: Array in corners.values():
+		var shadow := Kit.spread(distant, "FirShade", fir[2], group)
+		shadow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
 func _branch(k: Kit, m: ShaderMaterial, from: Vector3, dir: Vector3, length: float, r: float, depth: int,

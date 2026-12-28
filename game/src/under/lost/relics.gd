@@ -2,6 +2,7 @@ extends RefCounted
 ## Five hand-sized things. The key, ring and puzzle piece use the ordinary keys, coin and button physics.
 ## Give only these three their own meshes. A button in the house keeps the same look it had before.
 const Giant := preload("res://src/under/giant.gd")
+const Plain := preload("res://src/under/plain.gd")
 const IDS := ["sock", "puzzle", "key", "ring", "letter"]
 const KINDS := [&"sock", &"button", &"keys", &"coin", &"letter"]
 const TITLES := ["the other sock", "the last piece", "the spare key", "a gold ring", "the unopened letter"]
@@ -117,11 +118,8 @@ static func contact(parent: Node3D, id: String) -> Decal:
 
 ## A five-point flash in the enamel. It moves with the thing even when the record is turning.
 static func glint(parent: Node3D) -> MeshInstance3D:
-	var mat := StandardMaterial3D.new()
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var mat := Plain.glint()
 	mat.albedo_color = Color(3.0, 2.3, 1.2)
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var k := Kit.new()
 	var outline := []
 	for i in 10:

@@ -7,6 +7,7 @@ extends Node3D
 
 signal entered()                               ## everything is awake, the player holds the keys
 signal restored()                              ## another life was loaded: read kept() again
+signal packing()                               ## snapshot movable keepsakes before copying this life
 signal left(how: StringName)                   ## the cat is in the house again, and the house is awake
 signal arrived(label: StringName, thing: Prop) ## it sits in the box at the front door after the van: the label that it wore before RETURN, and what it has in its mouth or null
 
@@ -61,6 +62,7 @@ var _since := 0
 var _worked := 0
 var _trip := 0
 var _job := -1
+var _loading := ""
 var _now_builds: StringName = &""
 
 
@@ -94,6 +96,7 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if not _loading.is_empty(): ResourceLoader.load_threaded_get(_loading)
 	if _job >= 0: WorkerThreadPool.wait_for_task_completion(_job)
 	_job = -1
 	if now == self: now = null
@@ -128,7 +131,9 @@ func kept(id: StringName) -> Dictionary:
 	return _kept.get_or_add(String(id), {})
 
 
-func pack() -> Dictionary: return _kept.duplicate(true)
+func pack() -> Dictionary:
+	packing.emit()
+	return _kept.duplicate(true)
 
 
 ## {} is a new life, or an old one that has never been here.
@@ -139,6 +144,18 @@ func unpack(d: Dictionary) -> void:
 
 
 # --- building ---
+
+## The normal start has already read these. Support a later installation
+## on a bench as well, without running a cold load in a worker closure.
+func _read_part(path: String) -> GDScript:
+	if ResourceLoader.has_cached(path): return load(path) as GDScript
+	if ResourceLoader.load_threaded_request(path) != OK: return load(path) as GDScript
+	_loading = path
+	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		await get_tree().process_frame
+	_loading = ""
+	return ResourceLoader.load_threaded_get(path) as GDScript
+
 
 ## Finds the parts and tells them that the game has begun. They are read on another core, one after the other: read here they would stop the picture right when the game begins.
 func know_parts() -> void:
@@ -151,9 +168,7 @@ func know_parts() -> void:
 		if f.ends_with(".gd"): ids.append(StringName(f.get_basename()))
 	for id in ids:
 		if not only.is_empty() and not only.has(id): continue
-		var read: Array[Resource] = []
-		await aside(func() -> void: read.append(load(PARTS + id + ".gd")))
-		var script := read[0] as GDScript
+		var script := await _read_part(PARTS + id + ".gd")
 		if script == null or not script.can_instantiate():
 			push_error("The part %s of the Depot cannot be read" % id)
 			continue

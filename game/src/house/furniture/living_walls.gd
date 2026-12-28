@@ -171,6 +171,17 @@ const SEAT := Vector3(2.10, 0.365, 0.44)
 const CUSHION := 0.068
 
 
+## Compress the linen where the hardback lies. Blend back into the
+## original seat hollow over two rows of stitching. The settled book
+## sits about a millimetre below the top of the seat's collision box.
+static func _seat_hollow(p: Vector3) -> Vector3:
+	var q := Vector2(p.x - 0.35, p.z + 0.04).rotated(deg_to_rad(35.0))
+	var outside := (q.abs() - Vector2(0.072, 0.10)).max(Vector2.ZERO)
+	var limit := CUSHION * 0.5 - 0.01145
+	p.y = lerpf(minf(p.y, limit), p.y, smoothstep(0.038, 0.12, outside.length()))
+	return p
+
+
 ## A bench below the window with two drawers and a long cushion. at: floor in the middle of its back. Returns the drawers.
 static func window_seat(root: Node3D, at: Transform3D) -> Array[Leaf]:
 	var k := LivingKit.start("WindowSeat")
@@ -202,7 +213,7 @@ static func window_seat(root: Node3D, at: Transform3D) -> Array[Leaf]:
 	# The flat area has 48 by 9 cells. Bring the quilting thread through grid points.
 	var spacing := (s.x - 0.07) / 8.0
 	var row := (s.z - 0.06) * 2.5 / 9.0
-	var pad := LivingSoft.block(k, Vector3(s.x - 0.03, CUSHION, s.z - 0.02), center, cloth, {"radius": 0.020, "bulge": Vector3(0.002, 0.008, 0.005), "fold": 0.0025, "seed": 61, "step": 0.043,
+	var pad := LivingSoft.block(k, Vector3(s.x - 0.03, CUSHION, s.z - 0.02), center, cloth, {"radius": 0.020, "bulge": Vector3(0.002, 0.008, 0.005), "fold": 0.0025, "seed": 61, "step": 0.043, "press": _seat_hollow,
 		"bend": func(p: Vector3, _n: Vector3, u: Vector3) -> Vector3:
 			var dx := fposmod(p.x, spacing) - spacing * 0.5
 			var dz := absf(p.z) - row
@@ -216,6 +227,7 @@ static func window_seat(root: Node3D, at: Transform3D) -> Array[Leaf]:
 		for i in 8:
 			for z: float in [-row, row]:
 				var pin := pad.place(1, 1.0, 0, (i - 3.5) * spacing, 2, z)
+				pin = _seat_hollow(pin + Vector3.UP * 0.006) - Vector3.UP * 0.006
 				k.sphere(Vector3(0.010, 0.004, 0.010), center + pin + Vector3.UP * 0.002, cloth, 10)
 		k.quiet = false
 	k.tint = Color.WHITE

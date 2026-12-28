@@ -5,6 +5,85 @@ extends Bench
 ## --geometry reports batched shadow costs and the largest visible meshes.
 
 const VIEWS := {
+	"settinggem": [Vector3(3.385, 1.029, 4.655), Vector3(3.395, 0.953, 4.695), 19.0],
+	"wingprint": [Vector3(0.77, 0.604, 3.634), Vector3(0.62, 0.254, 3.64), 36.0],
+	"beneathhome": [Vector3(6.266, 1.614, 3.706), Vector3(6.411, 1.339, 3.7), 41.0],
+	"firstmap": [Vector3(1.995, 2.347, 1.76), Vector3(2.205, 1.96, 1.76), 32.0],
+	"birdguide": [Vector3(3.415, 0.399, -0.254), Vector3(3.4, 0.214, -0.49), 39.0],
+	"pocketgarden": [Vector3(5.984, 0.413, -0.23), Vector3(5.99, 0.274, -0.481), 40.0],
+	"creamreverse": [Vector3(6.165, 0.618, -0.106), Vector3(6.12, 0.574, -0.35), 33.0],
+	"balmreverse": [Vector3(2.95, 1.005, 4.62), Vector3(2.95, 0.974, 4.77), 33.0],
+	"softspine": [Vector3(-1.478, 0.492, 4.505), Vector3(-1.252, 0.444, 4.737), 29.0],
+	"altjewels": [Vector3(3.314, 1.095, 4.592), Vector3(3.415, 0.958, 4.708), 34.0],
+	"nutslight": [Vector3(-1.341, 0.542, 0.791), Vector3(-1.125, 0.453, 0.98), 32.0],
+	"indexledges": [Vector3(3.766, 0.677, -3.605), Vector3(3.255, 1.057, -3.91), 53.0],
+	"covercorner": [Vector3(2.064, 2.083, 1.912), Vector3(2.136, 1.98, 1.816), 27.0],
+	"thenuts": [Vector3(-1.103, 0.563, 0.925), Vector3(-1.124, 0.438, 0.976), 29.0],
+	"cashew": [Vector3(-0.942, 0.542, 0.911), Vector3(-1.105, 0.448, 0.977), 26.0],
+	"nutspaw": [Vector3(-0.802, 0.489, 1.035), Vector3(-1.121, 0.46, 0.988), 30.0],
+	"teatime": [Vector3(-1.68, 0.847, 1.266), Vector3(-1.66, 0.46, 1.09), 38.0],
+	"twobindings": [Vector3(-1.96, 0.505, 1.069), Vector3(-1.718, 0.443, 1.092), 31.0],
+	"foredge": [Vector3(-1.796, 0.531, 1.284), Vector3(-1.69, 0.453, 1.163), 23.0],
+	"octobernovel": [Vector3(-4.126, 0.846, 2.956), Vector3(-4.33, 0.543, 2.751), 35.0],
+	"autumnleaf": [Vector3(-4.523, 0.592, 2.937), Vector3(-4.346, 0.531, 2.773), 28.0],
+	"lowread": [Vector3(-5.705, 0.176, 2.223), Vector3(-5.422, 0.06, 2.068), 31.0],
+	"turnstack": [Vector3(-5.281, 0.565, 2.222), Vector3(-5.378, 0.082, 2.021), 35.0],
+	"sillread": [Vector3(-1.119, 0.809, 4.901), Vector3(-1.25, 0.445, 4.74), 35.0],
+	"cushionspine": [Vector3(-1.5, 0.555, 4.854), Vector3(-1.266, 0.443, 4.731), 29.0],
+	"fourbooks": [Vector3(-0.304, 1.636, -0.061), Vector3(0.16, 1.614, -0.053), 30.0],
+	"fourtitles": [Vector3(-0.127, 1.622, -0.088), Vector3(0.16, 1.613, -0.054), 40.0],
+	"lowbird": [Vector3(1.03, 0.532, 3.664), Vector3(0.62, 0.26, 3.64), 29.0],
+	"winterwalks": [Vector3(0.942, 0.292, 3.654), Vector3(0.69, 0.24, 3.64), 26.0],
+	"fieldcover": [Vector3(0.732, 0.561, 3.634), Vector3(0.62, 0.261, 3.64), 36.0],
+	"streetatlas": [Vector3(1.86, 2.226, 1.753), Vector3(2.2, 1.982, 1.76), 32.0],
+	"topmap": [Vector3(1.922, 2.033, 1.676), Vector3(2.14, 1.958, 1.767), 31.0],
+	"chiprim": [Vector3(0.825, 0.932, 3.828), Vector3(0.68, 0.821, 3.774), 27.0],
+	"platefruit": [Vector3(-5.317, 1.027, -4.488), Vector3(-5.405, 0.966, -4.62), 29.0],
+	"cerealpaint": [Vector3(-5.29, 0.798, -2.935), Vector3(-5.417, 0.774, -2.959), 24.0],
+	"cupboardblue": [Vector3(-2.153, 2.153, -2.65), Vector3(-2.1, 1.824, -2.8), 34.0],
+	"allvolumes": [Vector3(3.78, 0.96, -3.82), Vector3(3.3, 0.94, -3.81), 36.0],
+	"spinenumbers": [Vector3(3.581, 0.934, -3.993), Vector3(3.304, 0.945, -3.846), 35.0],
+	"upperbooks": [Vector3(3.66, 1.68, -3.714), Vector3(3.3, 1.66, -3.71), 42.0],
+	"refcap": [Vector3(3.489, 1.116, -3.731), Vector3(3.29, 1.024, -3.723), 37.0],
+	"fieldnotes": [Vector3(3.513, 1.744, -4.47), Vector3(3.214, 1.559, -4.45), 37.0],
+	"unpacking": [Vector3(6.15, 0.775, -1.089), Vector3(6.26, 0.374, -1.36), 36.0],
+	"inventoryedge": [Vector3(5.921, 0.445, -1.257), Vector3(6.204, 0.37, -1.359), 32.0],
+	"birdstamp": [Vector3(3.468, 0.249, -0.186), Vector3(3.416, 0.21, -0.41), 24.0],
+	"lettermail": [Vector3(6.028, 0.339, -0.186), Vector3(5.986, 0.276, -0.401), 24.0],
+	"nightprint": [Vector3(3.406, 0.43, -0.283), Vector3(3.4, 0.232, -0.498), 38.0],
+	"pastpost": [Vector3(5.971, 0.431, -0.223), Vector3(5.99, 0.294, -0.487), 39.0],
+	"greenhome": [Vector3(6.366, 1.579, 3.697), Vector3(6.409, 1.363, 3.7), 38.0],
+	"gardenbook": [Vector3(6.094, 1.36, 3.774), Vector3(6.374, 1.334, 3.699), 30.0],
+	"balmfoot": [Vector3(2.999, 0.955, 4.668), Vector3(2.949, 0.957, 4.77), 27.0],
+	"balmshelf": [Vector3(2.788, 1.037, 4.636), Vector3(2.952, 0.976, 4.769), 33.0],
+	"creamfront": [Vector3(6.138, 0.594, -0.221), Vector3(6.12, 0.573, -0.35), 29.0],
+	"glosscare": [Vector3(5.94, 0.635, -0.249), Vector3(6.12, 0.574, -0.35), 36.0],
+	"jewelband": [Vector3(3.387, 1.066, 4.662), Vector3(3.406, 0.953, 4.7), 24.0],
+	"earstuds": [Vector3(3.475, 1.105, 4.674), Vector3(3.441, 0.955, 4.698), 24.0],
+	"jewelfoot": [Vector3(3.553, 1.016, 4.546), Vector3(3.448, 0.983, 4.632), 30.0],
+	"jewelpaw": [Vector3(3.465, 1.045, 4.32), Vector3(3.42, 0.979, 4.7), 34.0],
+	"orchardnuts": [Vector3(-1.046, 0.61, 0.832), Vector3(-1.116, 0.442, 0.987), 41.0],
+	"firestack": [Vector3(-5.106, 0.317, 2.381), Vector3(-5.39, 0.068, 2.025), 36.0],
+	"spinetop": [Vector3(-5.514, 0.126, 2.396), Vector3(-5.406, 0.076, 2.034), 30.0],
+	"keywell": [Vector3(1.007, 0.877, 3.625), Vector3(0.668, 0.82, 3.767), 33.0],
+	"paintfruit": [Vector3(-5.2, 1.069, -4.375), Vector3(-5.42, 0.98, -4.72), 32.0],
+	"breakfastdish": [Vector3(-5.201, 0.823, -2.774), Vector3(-5.47, 0.766, -2.96), 31.0],
+	"sugarblue": [Vector3(-1.96, 1.978, -2.442), Vector3(-2.1, 1.83, -2.8), 35.0],
+	"storyspines": [Vector3(3.475, 0.304, -0.048), Vector3(3.4, 0.23, -0.48), 29.0],
+	"postspines": [Vector3(5.91, 0.315, -0.073), Vector3(5.99, 0.286, -0.49), 30.0],
+	"smalltube": [Vector3(6.165, 0.618, -0.106), Vector3(6.12, 0.574, -0.35), 33.0],
+	"thumbcap": [Vector3(6.047, 0.554, -0.234), Vector3(6.12, 0.54, -0.35), 22.0],
+	"creamseal": [Vector3(6.185, 0.665, -0.268), Vector3(6.12, 0.611, -0.35), 25.0],
+	"balmstick": [Vector3(2.95, 1.005, 4.62), Vector3(2.95, 0.974, 4.77), 33.0],
+	"balmlabel": [Vector3(2.944, 0.981, 4.69), Vector3(2.95, 0.975, 4.77), 26.0],
+	"balmwheel": [Vector3(2.978, 1.036, 4.71), Vector3(2.95, 0.997, 4.77), 22.0],
+	"balmpaw": [Vector3(3.054, 1.021, 4.499), Vector3(2.954, 0.98, 4.769), 29.0],
+	"jeweltray": [Vector3(3.371, 1.233, 4.487), Vector3(3.42, 0.967, 4.7), 38.0],
+	"jewelrim": [Vector3(3.75, 1.036, 4.46), Vector3(3.42, 0.973, 4.7), 30.0],
+	"treasure": [Vector3(3.44, 1.182, 4.67), Vector3(3.42, 0.954, 4.7), 32.0],
+	"trilogy": [Vector3(6.084, 1.457, 3.806), Vector3(6.45, 1.344, 3.7), 28.0],
+	"guidepile": [Vector3(6.184, 1.609, 3.741), Vector3(6.41, 1.36, 3.7), 33.0],
+	"bedcream": [Vector3(6.252, 0.545, 0.012), Vector3(6.107, 0.561, -0.35), 31.0],
 	"tripprint": [Vector3(-5.67237, 1.45024, 2.66136), Vector3(-6.05, 1.378, 2.67), 35.0],
 	"tripdetail": [Vector3(-5.80229, 1.42211, 2.63519), Vector3(-6.05, 1.378, 2.67), 37.0],
 	"firportrait": [Vector3(-5.74777, 1.41579, 3.6943), Vector3(-6.05, 1.358, 3.68), 35.0],
@@ -3354,7 +3433,122 @@ func _check_drinks() -> void:
 			"two stems, three waters and the forgotten coffee")
 
 
+func _seat_book_contact(p: Prop) -> void:
+	var pad := World.house.get_node("Living/WindowSeat") as MeshInstance3D
+	var local := pad.global_transform.affine_inverse() * p.home
+	var touched := 0
+	var through := 0
+	# Test the actual fabric, including buttons, at the spine and corners.
+	for x: float in [-0.068, 0.0, 0.064]:
+		for z: float in [-0.096, -0.048, 0.0, 0.048, 0.096]:
+			var pt := local * Vector3(x, 0.0, z)
+			if _pierces(pad.mesh, pt - Vector3.UP * 0.0013, pt + Vector3.UP * 0.00065, 1000.0): touched += 1
+			if _pierces(pad.mesh, pt + Vector3.UP * 0.00065, pt + Vector3.UP * 0.024, 1000.0): through += 1
+	expect(touched >= 6 and through == 0, "window book has %d supports and %d spots of cloth above the lower cover" % [touched, through])
+
+
+func _check_bindings() -> void:
+	var titles := {}
+	var reference := {}
+	var total := 0
+	var standing := 0
+	var boxed := 0
+	var printed := 0
+	for p in Props.all:
+		if p.kind != &"book": continue
+		var l: PropLooks.Look = p.look
+		var size: Vector3 = p.options.size
+		var tall: bool = p.options.get("upright", false)
+		if p.home.origin.distance_to(Vector3(-1.25, 0.43, 4.74)) < 0.06: _seat_book_contact(p)
+		var spine := 2 if tall else 0
+		# The hardback projects beyond the requested size by the rise
+		# of the old spine minus the 0.2 mm setback of the front edge.
+		var rise := 0.96 * minf((size.x if tall else size.y) * 0.16, 0.005)
+		size[spine] += rise - 0.0002
+		var centre := Vector3.UP * size.y * 0.5
+		centre[spine] = -0.5 * (rise + 0.0002)
+		var box := l.shapes[0][0] as BoxShape3D
+		if box and box.size.distance_to(size) < 0.0002 and l.box.get_center().distance_to(centre) < 0.0002:
+			boxed += 1
+		else:
+			print("BINDING ", p.home.origin, " box ", l.box, " wanted ", size, " at ", centre)
+		total += 1
+		if tall: standing += 1
+		if l.mesh.get_surface_count() != 1: continue
+		var ink := l.mesh.surface_get_material(0) as ShaderMaterial
+		if not ink or ink.shader != preload("res://shaders/house/bound_book.gdshader"): continue
+		printed += 1
+		var name_on_cover := str(p.options.get("title", ""))
+		if name_on_cover != "": titles[l] = true
+		if name_on_cover.begins_with("office reference "):
+			var number := int(ink.get_shader_parameter(&"volume"))
+			if number == int(name_on_cover.get_slice(" ", 2)): reference[number] = true
+	expect(total == 36 and standing == 16, "sixteen standing books and twenty flat")
+	expect(boxed == total, "%d of %d book boxes keep their footprints and offsets" % [boxed, total])
+	expect(printed == total, "%d volumes each use one printed surface" % printed)
+	expect(titles.size() == 26 and reference.size() == 12, "named volumes have distinct bindings and all twelve reference numbers")
+
+
+func _check_dishes() -> void:
+	var patterns := {}
+	var fillings := {}
+	for p in Props.all:
+		if p.kind != &"bowl": continue
+		var l: PropLooks.Look = p.look
+		var r: float = p.options.size
+		var shell := l.mesh.surface_get_material(0) as ShaderMaterial
+		if shell and shell.shader == preload("res://shaders/house/dishware.gdshader"):
+			patterns[int(shell.get_shader_parameter(&"motif"))] = true
+		var base := l.shapes[0][0] as CylinderShape3D
+		expect(l.shapes.size() == 11 and base and absf(base.radius - 0.55 * r) < 0.0004 and
+				absf(l.box.position.y) < 0.0001 and absf(l.box.end.y - 0.625 * r) < 0.0004,
+				"%.0f mm bowl keeps its foot, ten walls and shatter height" % (r * 2000.0))
+		expect(l.mesh.get_surface_count() == 1, "one glaze surface for the %.0f mm bowl" % (r * 2000.0))
+		if not l.fill: continue
+		fillings[p.holds] = true
+		if p.holds == "cereal": continue
+		var extent := 0.0
+		var solid := 0
+		var contact := 0
+		for i in l.fill.get_surface_count():
+			if l.fill.surface_get_material(i).resource_name == &"dish_contact":
+				contact += 1
+				continue
+			solid += l.fill.surface_get_array_len(i)
+			for v: Vector3 in l.fill.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+				extent = maxf(extent, Vector2(v.x, v.z).length())
+		expect(contact == 1 and solid == l.dark_v.size() - l.dark_body,
+				"only the loose contents enter the shadow mesh for %s" % p.holds)
+		var contents := l.fill.get_aabb()
+		expect(extent < r - 0.004 and contents.position.y >= 0.0088 and contents.position.y < 0.012 and
+				contents.end.y < l.box.end.y, "the bowl holds %s below the rim" % p.holds)
+	expect(patterns.size() == 6, "six different bowls")
+	expect(fillings.has_all(["nuts", "rings and earrings", "cereal"]), "three detachable bowl fillings")
+
+
+func _check_care_products() -> void:
+	var seen := 0
+	for p in Props.all:
+		if p.kind not in [&"hand_cream", &"lip_balm"]: continue
+		var l: PropLooks.Look = p.look
+		var balm: bool = p.kind == &"lip_balm"
+		var size := Vector3(0.016, 0.067, 0.016) if balm else Vector3(0.038, 0.11, 0.026)
+		var proxy: Shape3D = l.shapes[0][0]
+		expect(l.box.size.distance_to(size) < 0.0002 and absf(l.box.position.y) < 0.0001,
+				"%s stands on the shelf at its original size" % p.kind)
+		expect(proxy is CylinderShape3D if balm else proxy is ConvexPolygonShape3D,
+				"%s keeps its collision type" % p.kind)
+		for i in l.mesh.get_surface_count():
+			var mat := l.mesh.surface_get_material(i) as ShaderMaterial
+			if mat and mat.shader == preload("res://shaders/house/hand_care.gdshader") and mat.get_shader_parameter(&"balm") == balm:
+				seen += 1
+	expect(seen == 2, "both packages have their own print")
+
+
 func _check_surfaces(views: PackedStringArray) -> void:
+	if views.has("teatime") or views.has("trilogy"): _check_bindings()
+	if views.has("jeweltray") or views.has("orchardnuts"): _check_dishes()
+	if views.has("smalltube") or views.has("balmstick"): _check_care_products()
 	if views.has("tripprint") or views.has("pagecat"): _check_photographs()
 	if views.has("ripples") or views.has("nightwater"): _check_drinks()
 	if views.has("mantlesnow") or views.has("railglass"): _check_globes()
@@ -3715,11 +3909,14 @@ func _geometry() -> void:
 				&"toy_mouse", &"ball", &"hair_tie", &"spring", &"yarn_ball", &"dice", &"feather", &"tape", &"scissors_case",
 				&"candle", &"vase", &"paper_sheet", &"record", &"coin", &"bell",
 				&"glass", &"wine_glass", &"picture_frame",
+				&"book", &"hand_cream", &"lip_balm", &"bowl",
 				&"cushion", &"snow_globe", &"carving", &"figure"]: continue
 		var item := str(p.options.get("plant", p.options.get("sundry", p.kind)))
 		if p.kind in [&"carving", &"figure"]: item += " " + str(p.options.get("title", "plain"))
 		if p.kind in [&"cushion", &"snow_globe", &"glass", &"wine_glass"]: item += " " + str(p.home.origin)
 		if p.kind == &"picture_frame": item += " " + str(p.options.get("picture", "plain"))
+		if p.kind in [&"book", &"bowl"]:
+			item += " %s %s" % [p.options.get("title", p.holds), p.home.origin]
 		if p.kind == &"jar": item = "jar of " + str(p.holds)
 		if p.kind == &"alarm_clock" and p.options.has("size"): item = "alarm_clock bedside"
 		if p.kind == &"magazine": item = "magazine " + str(p.options.get("edition", "plain"))
@@ -3736,10 +3933,9 @@ func _geometry() -> void:
 	_detail_cost(World.house.get_node("Office/OfficePiece4/Printer"), "Printer")
 	var seen := {}
 	for p in Props.all:
-		if p.kind not in [&"bread", &"egg", &"mug", &"bowl", &"plate", &"paper", &"knife", &"spoon", &"jar",
+		if p.kind not in [&"bread", &"egg", &"mug", &"plate", &"paper", &"knife", &"spoon", &"jar",
 				&"orange", &"apple", &"comb", &"hairbrush", &"perfume", &"nail_polish"]: continue
 		if p.kind == &"paper" and p.options.get("text", "") != "half printed page": continue
-		if p.kind == &"bowl" and p.holds != "cereal": continue
 		if p.kind == &"jar" and p.holds != "honey": continue
 		if p.kind in [&"knife", &"spoon", &"orange", &"apple", &"comb", &"hairbrush", &"perfume", &"jar", &"nail_polish"]:
 			print("LOOSE %s at %s bounds %s fit %s" % [p.kind, p.home.origin, p.look.box, p.look.fit])
@@ -3977,6 +4173,28 @@ func go() -> void:
 			# camera, without touching rigid bodies, supports or interactions.
 			var restore_shadows: Array[Callable] = []
 			var reverse: Array[Array] = []
+			# Lift just the top book or card for a look at the cover under it.
+			# The shared shadow slot and visibility are restored after the shot.
+			if id in ["wingprint", "beneathhome", "firstmap", "birdguide", "pocketgarden"]:
+				var upper: String = {"wingprint": "a Christmas card", "beneathhome": "Home",
+					"firstmap": "Street atlas", "birdguide": "Winter Stories", "pocketgarden": "Letters Home"}[id]
+				for p in Props.all:
+					var pen: bool = id == "wingprint" and p.kind == &"pen" and p.room == &"entry"
+					if not p.visible or (not pen and p.options.get("title") != upper): continue
+					p.hide()
+					restore_shadows.append(p.show)
+					_inspection_shadow(p, restore_shadows)
+			if id in ["creamreverse", "balmreverse"]:
+				var product := &"lip_balm" if id == "balmreverse" else &"hand_cream"
+				for p in Props.all:
+					if p.kind != product: continue
+					for child in p.get_children():
+						if child is MeshInstance3D and child.mesh == p.look.mesh:
+							reverse.append([child, child.transform])
+							child.transform = Transform3D(Basis(Vector3.UP, PI), Vector3.ZERO) * child.transform
+							_inspection_shadow(p, restore_shadows, child)
+							break
+					break
 			var bare_sleeve := id in ["sleeveart", "sleeveback", "discface", "sleevefold", "albumtype", "groovecut", "spindlehole", "jacketprint", "thumbcut"]
 			# Turn only the displayed photograph, including its removable
 			# glass. Keep the body and the easel at their original location.

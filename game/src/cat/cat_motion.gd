@@ -30,6 +30,8 @@ var mood_playful := 0.0          ## wide pupils, ears ahead
 var purr := 0.0                  ## 0..1, only used while the sounds of the cat are missing
 var paw_target: Variant = null   ## Vector3 or null: where the paw of push and swat goes, world
 var paw_side := 0                ## 1 right, -1 left, 0 the nearer one
+var title_paw: Variant = null    ## World-space contact for the tip of the right paw on the title screen.
+var title_gaze := Vector3.ZERO  ## Look just under the lens while the paw is on the mug.
 
 # --- to read ---
 var paw_out := 0.0               ## 0..1: how far a paw is taken off for push or swat
@@ -142,7 +144,7 @@ func _process(delta: float) -> void:
 	gait.tick(cat, num, dt)
 	_watch(dt)
 
-	var next := _choose(dt)
+	var next := &"stand" if title_paw is Vector3 else _choose(dt)
 	var changed := next != title
 	if changed:
 		acts.begin(next, title)
@@ -170,6 +172,7 @@ func _process(delta: float) -> void:
 	_ride(goal, dt)
 	if _bat_t < BAT_LONG: _bat(goal, inv, dt)
 	_upright(goal)
+	if title_paw is Vector3: _title_reach(goal, inv * (title_paw as Vector3))
 	if changed: poses.change(goal, _time(title, old))
 	for i in 4:
 		if _free[i] != _was_free[i] and not changed:
@@ -189,14 +192,38 @@ func _process(delta: float) -> void:
 	if _teeth > 0.0 and not is_limp: _bite_it(inv)
 	if is_limp: limp.place_paws(inv)
 	acts.after_trunk(poses.now, dt)
+	if title_paw is Vector3:
+		# The foot rotates as it reaches. Keep the pads on the moving ceramic, not the wrist.
+		var toes := paws.foot[3] * Quaternion(Vector3.RIGHT, paws.toe[3])
+		paws.place[3] = inv * (title_paw as Vector3) - toes * CatMotionRig.TIP
 	_legs()
 	if not is_limp: tail.tick(dt, cat, rig, x, inv, shape)
 	if is_limp: limp.hang(inv, tail.ids)
 	if is_limp and _teeth > 0.0: _bite_it(inv)
 	rig.write(tail.ids, root_x, dt)
 	face.tick(dt, x, shape)
+	if title_paw is Vector3: body.lids = lerpf(-0.27, 1.0, face.blink)
 	if is_limp: limp.stare(body, x)
 	cost_usec = Time.get_ticks_usec() - t0
+
+
+## Keep looking at the player as the shoulder follows the mug out over the edge.
+func _title_reach(goal: PackedVector3Array, at: Vector3) -> void:
+	_free[3] = 1
+	paws.idle_shift.y = -1.0
+	var reach := at - Vector3(0.038, 0.185, -0.13)
+	var lean := clampf(reach.length() - 0.165, 0.0, 0.046)
+	goal[P.HIPS] += Vector3(-0.006, -lean * 0.20, -lean)
+	goal[P.HIGH].z += 0.07
+	goal[P.HIGH].y -= 0.08
+	goal[P.NECK] = Vector3(0.04, 0.08, 0.0)
+	goal[P.HEAD].z = 0.078
+	goal[P.PAW + 3] = at + Vector3(0.0, -0.005, 0.020)
+	goal[P.LAY + 3] = Vector3(1.25, clampf(atan2(-reach.x, -reach.z), -1.0, 0.4), 1.0)
+	paws.slant[3] = 0.015
+	goal[P.TAIL_UP] = Vector3(0.66, 1.48, 3.05)
+	goal[P.TAIL_SIDE] = Vector3(0.20, 0.28, 0.24)
+	goal[P.EARS] = Vector3(0.28, 0.09, 0.19)
 
 
 ## Turns the whole body around its middle, between two ticks as smooth as the way of the cat.

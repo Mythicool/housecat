@@ -248,16 +248,92 @@ static func _hairbrush(k: Kit, s: Vector3, c: Color) -> void:
 			k.lathe([[0.40, 0], [1, 0.46], [1 if corner else 0.77, 1 if corner else 0.89], [0, 1]], tip, resin, 0, 4 if corner else 5)
 
 static func _hand_cream(k: Kit, s: Vector3, m: Material) -> void:
-	k.extrude([[-0.32, 0.14], [0.32, 0.14], [0.5, 0.97], [-0.5, 0.97]], 0.92, _at(s), m, 0.02)
-	_box(k, s, Vector3(1, 0.03, 1), Vector3(0, 0.985, 0), m)
-	k.tint = Color(0.85, 0.84, 0.8)
-	_box(k, s, Vector3(0.64, 0.14, 0.92), Vector3(0, 0.07, 0), m)
-	_box(k, s, Vector3(0.56, 0.30, 0.012), Vector3(0, 0.53, -0.466), m)
+	var bottle := Transform3D(Basis.from_scale(s / Vector3(38, 110, 26)), Vector3.ZERO)
+	var ink := _care_print(s, false)
+	# In millimetres, from the folded end down to the screw neck. The soft
+	# shoulders are almost round. The full width is caught in the crimp.
+	var section: Array[Vector3] = [
+		Vector3(18.72, 104.45, 0.50), Vector3(18.70, 103.1, 0.77),
+		Vector3(18.46, 100.5, 1.20), Vector3(18.04, 93.0, 3.48),
+		Vector3(17.16, 80.0, 6.92), Vector3(16.06, 64.0, 9.48),
+		Vector3(15.07, 47.0, 11.64), Vector3(13.55, 30.0, 12.82),
+		Vector3(12.79, 22.4, 13.0), Vector3(12.49, 20.5, 12.84),
+		Vector3(12.06, 19.4, 12.37), Vector3(10.23, 17.8, 10.28),
+		Vector3(8.99, 17.24, 8.99), Vector3(8.64, 16.86, 8.64),
+		Vector3(8.64, 14.52, 8.64)]
+	var rows := section.size() - 1
+	k.sheet(28, rows, func(u: float, v: float) -> Vector3:
+		var ring := section[roundi(v * rows)]
+		var x := sin(u * TAU)
+		var z := cos(u * TAU)
+		# Slight squeeze marks down both edges of the laminate.
+		var fold := smoothstep(0.56, 0.96, absf(x)) * smoothstep(35.0, 84.0, ring.y)
+		var crease := fold * (0.68 + 0.32 * sin(ring.y * 0.48 + x * 8.1))
+		return Vector3(x * ring.x, ring.y, z * ring.z * (1.0 - 0.23 * crease)),
+		bottle, ink, Vector2(0.078, 0.090))
+	k.box(Vector3(38.0, 6.8, 1.64), bottle * Kit.put(0, 106.6, 0), ink, 0.29)
+	# Rounded screw lid with a recessed underside, knurled barrel, narrow
+	# metallic bead and a dark pressure seam just below the tube shoulder.
+	k.tint = Color("24484e")
+	k.lathe([[0, 0.54], [8.9, 0.54], [9.7, 0], [11.2, 0], [11.76, 0.40],
+		[11.95, 1.05], [11.95, 1.63], [11.46, 1.98], [11.46, 11.20],
+		[11.95, 11.49], [11.95, 13.72], [11.8, 14.36], [11.36, 14.84],
+		[10.83, 15.0], [8.2, 15.0]], bottle, m, 0, 24)
+	k.tint = Color("366369")
+	_care_grip(k, bottle, m, 12.16, 1.82, 11.31, 32)
+	k.tint = Color("191b23")
+	k.lathe([[9.20, 14.84], [9.20, 15.49], [8.49, 15.60]], bottle, m, 0, 24)
+	k.tint = Color.WHITE
+	k.lathe([[11.80, 12.04], [12.08, 12.17], [12.08, 13.09], [11.80, 13.16]], bottle, ink, 0, 24)
+
 
 static func _lip_balm(k: Kit, s: Vector3, m: Material) -> void:
-	k.lathe([[0, 0], [0.5, 0], [0.5, 0.32], [0.46, 0.33], [0.46, 1], [0, 1]], _at(s), m, 0.0, 16)
-	k.tint = Color(0.86, 0.83, 0.73)
-	k.lathe([[0.465, 0.34], [0.465, 0.70]], _at(s), m, 0.0, 16)
+	var stick := Transform3D(Basis.from_scale(s / Vector3(16, 67, 16)), Vector3.ZERO)
+	var ink := _care_print(s, true)
+	# Standing cap down. Both the cap and the twist wheel reach the roll
+	# diameter, so they bear on the dresser when the cat bats the stick over.
+	k.lathe([[0, 0.44], [5.65, 0.44], [6.16, 0], [7.18, 0], [7.73, 0.27],
+		[8.0, 0.85], [7.84, 19.90], [7.76, 20.46], [7.58, 20.86],
+		[7.0, 20.86]], stick, m, 0, 20)
+	k.tint = Color("593c5e")
+	k.lathe([[7.24, 20.67], [7.24, 21.56], [6.9, 21.74]], stick, m, 0, 20)
+	k.tint = Color.WHITE
+	k.lathe([[7.70, 17.99], [8.0, 18.12], [8.0, 19.24], [7.70, 19.32]], stick, ink, 0, 20)
+	k.lathe([[7.04, 21.27], [7.56, 21.45], [7.69, 21.87], [7.69, 22.45],
+		[7.37, 22.78], [7.37, 57.50], [7.18, 57.9], [7.18, 59.10]], stick, m, 0, 20)
+	k.lathe([[7.30, 23.36], [7.51, 23.51], [7.51, 56.75], [7.30, 56.87]], stick, ink, 0, 20)
+	k.tint = Color("865774")
+	k.lathe([[7.26, 57.99], [7.3, 58.51], [6.97, 58.67]], stick, m, 0, 20)
+	k.tint = Color.WHITE
+	k.lathe([[6.9, 58.54], [7.75, 58.83], [7.93, 59.12], [7.93, 59.90],
+		[7.34, 60.22], [7.34, 65.32], [7.85, 65.52], [7.85, 66.15],
+		[7.27, 66.86], [6.74, 67], [6.16, 67], [5.54, 66.45], [0, 66.45]], stick, m, 0, 20)
+	k.tint = Color("f0ddea")
+	_care_grip(k, stick, m, 8.0, 60.05, 65.47, 24)
+	k.tint = Color.WHITE
+	k.lathe([[5.20, 66.34], [5.20, 66.53], [5.02, 66.70], [0, 66.70]], stick, ink, 0, 20)
+
+
+## Four samples per flute. The sleeve's bevels disappear into the core
+## above and below so neither end has an exposed open edge.
+static func _care_grip(k: Kit, xf: Transform3D, m: Material, r: float, lo: float, hi: float, count: int) -> void:
+	k.sheet(4 * count, 3, func(u: float, v: float) -> Vector3:
+		var row := roundi(v * 3)
+		var crest := (roundi(u * count * 4) % 4) < 2
+		var radius := r if crest else r - 0.38
+		if row == 0 or row == 3: radius = r - 0.94
+		var y := hi if row == 0 else (hi - 0.30 if row == 1 else (lo + 0.30 if row == 2 else lo))
+		return Vector3(sin(u * TAU) * radius, y, cos(u * TAU) * radius),
+		xf, m, Vector2(TAU * r * 0.001, (hi - lo) * 0.001))
+
+
+static func _care_print(s: Vector3, stick: bool) -> ShaderMaterial:
+	var ink := ShaderMaterial.new()
+	ink.shader = preload("res://shaders/house/hand_care.gdshader")
+	ink.set_shader_parameter("balm", stick)
+	ink.set_shader_parameter("to_mm", (Vector3(16, 67, 16) if stick else Vector3(38, 110, 26)) / s)
+	return ink
+
 
 ## A small fan of five foiled petals links the atomisers and lacquer. Viewed from +Z.
 static func _petals(k: Kit, at: Transform3D, r: float, m: Material) -> void:

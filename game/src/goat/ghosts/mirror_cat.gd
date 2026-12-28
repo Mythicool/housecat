@@ -63,6 +63,8 @@ static func _is_there(c: Cat) -> bool: return c.mode == Cat.Mode.GROUND and COUN
 func _is_due(c: Cat) -> bool:
 	if not _is_there(c) or not c.pose in [&"sit", &"stand", &"loaf", &"lie"] or c.locked or absf(c.speed) > 0.15 or c.ahead().dot(-BathParts.BASIN.basis.z) < 0.7: return false
 	if c.driver.is_valid() or Ghosts.me.walls.on or Ghosts.me.lives.stage != NineLives.NONE or not Ghosts.me.lives.spares.is_empty(): return false
+	# Robin at the basin would hide the only mirror scene inside a shoulder.
+	if is_instance_valid(World.human) and (World.human.global_position - BathParts.BASIN.origin).slide(Vector3.UP).length() < 1.6: return false
 	var light: float = World.light.bounce.brightness(c.global_position + Vector3.UP * 0.3, BathParts.BASIN.basis.z) if World.light else 0.0
 	if light > 0.0 and light < DARK: return false            # 0: not known
 	return MirrorView.inside(World.cam.global_position).z > 0.5 and World.cam.is_position_in_frustum(BathParts.BASIN * Vector3(0.0, 1.36, MirrorView.FRONT))

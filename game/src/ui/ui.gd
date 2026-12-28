@@ -15,6 +15,9 @@ var title: TitleView
 var eyes: Eyelids
 var cost_usec := 0
 var _save_warning: Ink
+var _play_fps := 0
+var _last_fps := -1
+var _resume_3d := false
 
 
 func _init() -> void:
@@ -76,16 +79,42 @@ func _fit() -> void:
 
 ## Full screen and vsync as the player wants it. Tests have their own window.
 static func use_screen() -> void:
-	if World.is_test: return
-	var full: bool = Cfg.v("video/fullscreen")
-	var now := DisplayServer.window_get_mode()
-	if full and now != DisplayServer.WINDOW_MODE_FULLSCREEN: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	elif not full and now == DisplayServer.WINDOW_MODE_FULLSCREEN:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-		var room := DisplayServer.screen_get_usable_rect()
-		DisplayServer.window_set_size(Vector2i(room.size * 0.8))
-		DisplayServer.window_set_position(room.position + Vector2i(room.size * 0.1))
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if Cfg.v("video/vsync") else DisplayServer.VSYNC_DISABLED)
+	preload("res://src/ui/loading.gd").use_screen()
+
+
+func _process(_delta: float) -> void:
+	if not World.is_booted or World.is_test: return
+	# Focus and window mode can change in either order, even while the tree is paused.
+	var window := get_window()
+	_update_drawing(window.has_focus(), window.mode == Window.MODE_MINIMIZED)
+
+
+func _update_drawing(focused: bool, minimized: bool) -> void:
+	var limit := 0
+	if minimized or not focused: limit = 10
+	elif World.state == &"title" or World.state == &"paused": limit = 30
+	_apply_limits(limit, minimized)
+
+
+func _apply_limits(limit: int, minimized: bool) -> void:
+	# Only undo a suspension we started. A visible window needs its picture even without focus.
+	if minimized and not get_viewport().disable_3d:
+		get_viewport().disable_3d = true
+		_resume_3d = true
+	elif not minimized and _resume_3d:
+		get_viewport().disable_3d = false
+		_resume_3d = false
+
+	# Zero means unlimited. Keep any outside cap, including changes made during a pause.
+	var fps := Engine.max_fps
+	if fps != _last_fps: _play_fps = fps
+	if limit == 0 or (_play_fps > 0 and _play_fps < limit): limit = _play_fps
+	if fps != limit: Engine.max_fps = limit
+	_last_fps = limit
+
+
+func _exit_tree() -> void:
+	_apply_limits(0, false)
 
 
 # --- title, play, pause ---

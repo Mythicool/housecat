@@ -1,4 +1,403 @@
-# Handoff: Housecat (26 December 2026, 03:40, written by the lead)
+# Housecat · Full Windows launch · 28 December 2026
+
+## Result
+The user asked to wrap up after the two launch tests, so the two releases are packaged independently of supplementary reruns. See build/fast28/Results.md and qa for measurements, screenshots and any later results. Both releases are alongside Housecat-Full and use the same game file. Use build/Housecat-Full-Fast/Housecat.exe or its sibling Housecat-Full-Fast-Windows.zip for portable Direct3D 12. Use build/Housecat-Full-Radeon/Housecat.exe or Housecat-Full-Radeon-Windows.zip for this RX 6800 XT via Vulkan. Keep the Radeon game subdirectory beside its launcher.
+
+At 1080p High, the portable title responded at 52.204 s on a fresh profile and 50.691 s on repeat. Physics received forward at 54.034 and 52.502 s. Radeon measured 60.232 and 56.118 s for title, 62.074 and 57.920 s for forward. All four tests confirmed both halls ready, 478 sound entries and real motion. One Radeon menu transition frame reached 111.67 ms. Every frame in the first eight seconds of fully visible gameplay was below 39 ms. Driver caches were left in place. The matching 720p Radeon engine test took 66.828 s.
+
+The script check covered 827 scripts. Both editions passed title, house and Under tests. The first portable Depot tour had one red ticket pedestal miss. A fresh run of the same game passed all 134 checks and all 27 Continue checks. Keep that initial log. Remaining supplementary tests at handoff are depot_pc, continue_pc and express. They use the shared graphics queue, then compare.ps1 and report.mjs refresh the report if all finish cleanly. Check the corresponding qa folders for tested.sha256 if needed. The zips.verified marker comes after both embedded game and ZIP integrity checks. No need to re-export.
+
+## Goal and user preferences
+“start a new session and work to get the first launch to under 2 minutes with no change/loss in quality”. The user also confirmed “Yes, make a PC-specific edition too and keep the portable ZIP separate”. Keep the prior release and the many uncommitted files. Only private QA profiles on F. Never touch real saves or clear global graphics caches.
+
+## Decisions and files
+In build/fast28, manifest.mjs copies the working game into the stage, including untracked files. It sets the Depot scene, the fixed Depot profile directory and housecat_baked. Keep.source resolves exact versioned generated files from the export first. There are 173 original outputs, including mesh arrays, audio, LOD indices and compute programs. The house sound data generated before and after the reader change had identical SHA-256. The two audio keys themselves depend on compiled reader scripts. The names are for this particular snapshot. Regenerate all manifests for future recipe or engine changes.
+
+The headless export by itself omitted shader data. spirv.mjs and dxil.mjs check portable graphics bytecode from release test runs. The staging-only export plugin writes it to Godot's embedded shader directory. verify.mjs reads back the PCK directory and checks hashes, including the old shader sources. No device-specific data goes into the portable game. Its default is Direct3D 12. On the Radeon PC, tools/windows/radeon.cpp and radeon.rc make a launcher with the original Vulkan path. Its one data resource is the isolated, matching GPU pipeline output. It checks the device, driver and pipeline UUID and creates only a missing file. The game runs from the adjacent game folder. This avoids any change to its code, player data and save discovery.
+
+The unaccelerated Vulkan trial with the portable shaders alone took 242.820 s to a responsive title on the RX 6800 XT. A release that opened sooner had interruptions as The Under and The Depot loaded. In the baked edition game/src/depot/start.gd now completes both builds in two extra loading steps before the UI takes input. Original artwork, controls, game logic and presets remain. No new external assets. Used housecat-web-verify, session-handoff and publish-toolkit. The skill was updated and backed up in build/fast28/toolkit/toolkit.html. No compatible hosted toolkit publisher was available.
+
+## Verification and next steps
+1. See build/fast28/check.log, export.log, final.ready and qa. The first new-profile tests to review are launch_pc, launch_pc2, launch_portable and launch_portable2. Every test keeps wall.txt, output.log, engine.log, trial.json and the tested SHA-256 after a clean exit. The clock starts just before creating the real process, including the launcher. game/tests/t_launch.gd checks the drawn lettering, menu input, Wake up, cat displacement and two frame time windows.
+2. Use build/fast28/qa.ps1 as the sequence reference. Run one GPU test at a time with Git Bash, tools/env.sh and QUIET=1 through measure.sh. Use unique output labels and new profile names. Example from the root in PowerShell, with LOCALAPPDATA pointing at the normal local apps directory for tool discovery only, `& 'C:\Program Files\Git\bin\bash.exe' build/fast28/measure.sh pc launch_review:review launch_review2:review:reuse`. Omit pc for the portable build. The Node harness redirects the game into its own private profile. Do not re-run one-time packaging into an existing release directory.
+3. See build/fast28/report.mjs for the summary and package.ps1 for archive verification. Cross-check profile-test.ps1 and the saved title and area captures. A different graphics driver or a machine without driver caches may launch more slowly. The reference 316.663 s and 39.218 s from the section below measure engine ready only.
+
+---
+
+# Housecat · First launch under two minutes · 27 December 2026
+
+## Goal and preferences
+The user's new request is “start a new session and work to get the first launch to under 2 minutes with no change/loss in quality”. Continue in the full native Windows game. Implement the improvement and verify it in an export. No open questions. Retain all detail, sound, actors, areas, input and gameplay. Measure actual first launch to a rendered, responsive title and time to enter play, including any new work required before playing.
+
+## Current state and decisions
+The previous session exported the working tree, including untracked files, at e6da920. The baseline is `build/Housecat-Full/Housecat.exe` and `build/Housecat-Full-Windows.zip`. Keep them for comparison. The integrated scene is `res://depot.tscn` and includes the house, The Under and The Depot. The staged project pins the save path to Godot/app_userdata/Housecat The Depot to prevent inherited startup redirecting saves to The Under. No game code changed for that release. All previous benchmark processes have exited.
+
+## Measurements and files
+- Compare `build/full27/qa/depot/output.log` (empty game profile, 316.663 s to ready) with `build/full27/qa/depot_warm/output.log` (39.218 s). Both used 1280×720 Forward+, Vulkan, Radeon RX 6800 XT as reported by Godot, all 128 steps, fixed physics, Dummy audio, verbose logging. These are engine boot timings, not a measurement of title input. First run had three objects left at exit including a RenderingDevice. The second tour and Continue both exited cleanly.
+- Cold costs include 23.665 s before main, 6.234 s for discovery, 157.926 s executing steps and 128.688 s in frames following them. “A cat wakes up” took 74.177 s including a 68.178 s following frame. “Robin puts on wool socks” took 59.595 s. “Polishing two boots” took 24.303 s, “Somebody checks his list” 23.808 s, “Somebody is on the way” 21.120 s and “Putting mugs too close to the edge” 17.723 s. Check contention before attributing costs.
+- `game/src/main.gd` and `game/tests/t_boot.gd` record times. Check the procedural cat and human mesh caches, SdfMesher, shaders, generated audio and visitor initialization. Baseline screenshots are in `build/full27/qa/title`, `house_standard`, `depot_warm` and `under` within qa. Assets are made in code. No new credits.
+- Skills used were housecat-web-verify (updated for the full Windows release), publish-toolkit (local backup only) and session-handoff. See `build/full27/manifest.mjs`, `stage/game/project.godot`, `test.sh`, `profile-test.ps1` and `package.ps1` as references. Use a new staging path and new output names. The ordinary exporter archives HEAD only and omits both additional areas at startup. With a private APPDATA copy the installed windows_release_x86_64.exe into Godot/export_templates/4.7.2.stable under it.
+
+## Next steps
+1. Read the timing logs, map the expensive steps and profile a representative baseline. Run real GPU tests one at a time through the shared queue. Leave real player data, other sessions and global GPU caches alone.
+2. Optimize the measured costs without any quality reductions. Consider generating identical portable procedural results during export with validation and fallback. Do not ship player profiles or device-specific caches. Avoid hiding startup time behind a frozen menu or a long wait after selecting play.
+3. Check with `godot --headless --path <stage>/game --import`, `godot --headless --path <stage>/game -- --auto=t_check --mods=none`, then `godot --headless --path <stage>/game --export-release Windows <absolute-exe-path>`. The installed Godot is 4.7.2. Run an isolated copy with a fresh APPDATA and LOCALAPPDATA per cold trial. From the copy run `./Housecat.exe --audio-driver Dummy --resolution 1280x720 -- --auto=t_boot --title --ui --mind --fresh --dir=<absolute-qa-dir>`. Also verify normal title responsiveness at 1080p and first playable control, visual parity, saves, both areas and process exit. Report first versus repeat timings and any remaining limits. Preserve unrelated changes.
+
+---
+
+# Housecat · The Last Inch · 27 December 2026
+
+## Goal and user preferences
+After reviewing six mockups, the user chose the first. “lets go with 1. render it all in code and have the mug inch towards the edge of the table between menu selections. make it look as close to the mockup as possible”. No other questions were needed. This section covers the desktop title only. Older sections cover independent work.
+
+## Decisions and current state
+Implemented in the native Godot 4.7 project in F:\CLAUDE PROJECTS\housecat. The living room has steady afternoon light, a low camera and the real animated cat. Each change of highlighted title option moves the mug 16.4 mm closer to the edge. After five pushes, the sixth change catches it and draws it back. Submenus do not advance the mug. Gameplay restores the normal room, cat animation and time of day. No export, browser edits, staging or changes to player saves.
+The important check is a fresh startup with all modules. The salad bowl is a separate rideable body on the stage, outside Props.all. The title rig also needs its own gaze target to keep eye contact when other modules attract the cat’s attention.
+
+## Files and assets
+- `game/src/ui/title_view.gd` handles the shot, timing and cleanup. `title_mug.gd`, `title_table.gd` and `game/shaders/ui/title_*` build the props and shadows.
+- `game/src/ui/title_page.gd`, `pages.gd` and `page.gd` draw the lettering and signal actual selection changes. `game/src/cat/cat_motion.gd` and `cat_motion_face.gd` pose the existing rig.
+- No external assets or new credits. The original concept is C:\Users\USER\.codex\visualizations\2026\12\27\01a2b97d-358c-7f81-8239-93e40bcee861\Housecat\01-the-last-inch.png. It stays outside the game.
+- Actual full-game captures and logs in `shots/lastinch27/verified`, with an eight-second live scene preview at `shots/lastinch27/The-Last-Inch.mp4`. The older `tests/` subfolder predates the bowl and gaze fixes.
+
+## Checks and skills
+`bash tools/check.sh` checked 825 scripts. The full title-to-play test passed all 25 checks at 1080p. The separate all-module boot passed 5 more checks. To repeat, run from the root in Git Bash with a fresh output directory.
+
+```sh
+SHOT_DIR="$PWD/shots/title-review" TAG=menu bash tools/gd.sh 360 --resolution 1920x1080 -- --auto=t_ui --only=inch,game --title
+SHOT_DIR="$PWD/shots/title-review" TAG=boot bash tools/gd.sh 360 --resolution 1920x1080 -- --auto=t_boot --title
+```
+
+Updated `housecat-web-verify` with the desktop title workflow. Used `publish-toolkit` to rebuild `build/lastinch27/toolkit/toolkit.html` locally. No hosted publisher available. Used `session-handoff` for this note.
+
+## Next steps and open questions
+1. For further title work, review `verified/last_inch.jpg`, `verified/last_inch_edge.jpg` and the clip before changing the scene.
+2. After any changes, repeat the two checks above. Keep other sessions’ work intact, including unrelated edits in the shared scripts and documentation.
+
+No open questions on the chosen title. The installed executable still reflects its previous export.
+
+---
+
+# Housecat · The Under · 27 December 2026, 17:45 · Native 1080p
+
+## Goal and preferences
+User request “continue from handoff. spin up agents and focus on getting the storm and east view to 60 fps at 1080p without sacrificing visual quality”. Three agents worked on storm pieces, bunnies and timing. No questions were asked and none are open. This work is independent of the Robin video session immediately below and spire art session further down. Preserve their changes. Don’t stage, commit, export, push, run a packaged game, use real saves, alter process priorities or touch other jobs or queue tickets.
+
+## Current state
+The 60 FPS target remains open. In `build/under-detail26/pace27/1744/gd_pace.log` east averaged 94.64 and 65.93 FPS, early storm 74.35 and 72.41, late storm 65.49 and 51.74. At p95 that is 17.23 and 25.01 ms, 20.64 and 22.15 ms, 26.05 and 31.10 ms respectively. The first two views cleared 60 in every one-second bin but none of the six samples met the frame time criterion. All 29 checks passed. Exit 0, 25 ObjectDB leaks. Review `shots/under-detail26/pace27/final.jpg` in pairs by row, originals in `1744` and `1744/repeat`. No obvious missing detail. Alternate run in `1737` produced east 86.32 and 48.57, early storm 34.65 and 52.89, late 50.86 and 67.29. Avoid claiming a locked 60 or a controlled before/after speedup.
+
+See `build/under-detail26/pace27/windows.csv` for mean and p95 frame and GPU costs with estimated load. Samples of overall CPU and Godot time were aligned approximately to CSV write times, four samples per window. During late storm CPU use rose from 51% to 72% between visits, Godot used about 14% both times and 8.75 M shadow triangles were submitted per frame both times. GPU p95 rose from 21.55 to 24.66 ms. Load is a confounder, not proven cause. No test left running.
+Godot 4.7.2 Forward+ reported Radeon RX 6800 XT. High preset, scale 1.00, 2× MSAA, SSAO, SSR and volumetric fog all on. Benchmarking uncapped with VSync off. Four-second samples of east, wind at 2–6 s and the late column at 19–23 s. Two actual visits with the same cameras. Every second at or above 60 FPS, mean at or above 60 and p95 at or below 16.67 ms is the stability test. A successful RESULT validates capture only. Earlier full six-view data in `build/under-detail26/review1517/cost-1080.log` reported 43 and 37 FPS for east and early storm. The old interval, load and concurrent art differ.
+
+## Decisions and files
+- `game/src/under/air.gd` assigns fixed geometry to spotlights conservatively by range and cone, keeping extra space for bounded movement. Other props retain full coverage. `sneeze/swept.gd` keeps both receiver layers. In the same visit with and without filtering, 40 of 128 object and lamp pairs excluded, no resting overlaps lost, 8,696,695 down to 7,687,474 shadow triangles. See `shots/under-detail26/batches/{all_casters,bounded_casters}.jpg`.
+- `storm/bits.gd` shares motion for all 810 full pieces and shadow silhouettes. 350,460 down to 164,880 triangles per complete shadow pass. `game/shaders/under/storm_air.gdshader` skips noise samples outside the maximum possible wind radius.
+- `bunnies/looks.gd` and `parts/bunnies.gd` select close detail individually. `welcome/velvet.gd` reuses a grid for velvet shadows with the same dents. `velvet_shape.gdshaderinc` skips redundant operations. `vinyl/coins.gd` splits 3,700 fixed coins into smaller regions, leaving 210 physical coins. `spire/bridge.gd` groups timber and cords and follows interpolated physics once per frame while moving. Leave concurrent hitch and fibre art intact.
+- `game/tests/t_under_tour.gd`, `t_under_batches.gd`, the associated part tests and `tools/under/detail.ps1` cover timings and regressions. `batches` passed 66 checks including 0.000 mm cord error over 172 frames after fixing a physics tick mismatch. Jolt issued a startup jobs warning and Godot reported 34 leaked instances on exit. See `batches-pass.log`. The earlier `check-1717.log` scanned 825 scripts before the last edits. Both rendered stages subsequently loaded those edits.
+
+## Next steps
+1. Check `docs/under/LOG.md`, `Get-ChildItem shots/.turns,shots/.queue -Name` and the two visits in `build/under-detail26/pace27`. Use the F: checkout and one isolated stage at a time. Start with late storm. Profile frame setup, physical simulation, the GPU shadow passes and volumetric cost separately against an unchanged paired control on a quiet machine. In the older `1723/gd_pace.log` post-timing probes, dunes were the largest repeated caster workload. Check shader displacement envelopes and preserve folds if tightening their bounds. Keep all 810 pieces and the dust column.
+2. Keep the same benchmark workload. Run `pwsh -NoProfile -File tools/under/detail.ps1 pace` through the normal shared queue. Check `shots/under-detail26/pace/gd_pace.log` through shutdown. Archive both sets of photos, logs and CSVs including `repeat`. Compare sustained flags, slow frames and real captures, including moving shadow edges.
+3. After edits run `pwsh -NoProfile -File tools/under/detail.ps1 batches`. Use `check` for parsing, `tour` for traversal and `cost` for the full 1080p sweep. Never use fixed FPS or reduced resolution for timing. Avoid the combined all stage.
+
+## Assets and skills
+No external assets needed. `CREDITS.md` unchanged. Updated housecat-web-verify with pace and batches, used session-handoff and publish-toolkit. Verified the local skill page at `build/under-detail26/pace27/toolkit/housecat.html`. The hosted artifact publisher was unavailable.
+
+---
+
+# Housecat · Three more chaos demos with Robin · 27 December 2026
+
+## Goal
+The user's request is “make 3 more 30-45s videos showing different ways the cat can cause chaos around the house and how the human reacts. these should all be on the F: drive where there is space”. They subsequently asked for a handoff and for the new session to start. This is the continuation. Complete the recordings, edits, quality checks and delivery in this session. Other work below the separator belongs to independent sessions.
+
+## User answers and preferences
+No questions were asked. Use the F: drive for the project, profiles, temporary recordings, editing files and deliverables. The intended continuation is three new, distinct 30–45 second videos in the original house. Give Robin screen time and show the cause and the resulting reaction together. Retain actual gameplay, in-game voices, sound, subtitles and handwritten title notes. Use the game’s own procedural art. Never touch real saves or other sessions’ changes, logs or tickets.
+
+## Current state and decisions
+The checkout is F:\CLAUDE PROJECTS\housecat. The first series in build/Housecat-Demos contains 01 - Stunt Cat.mp4 (34s), 02 - Under the Sofa.mp4 (38s), 03 - Special Delivery.mp4 (37s) and Play all.html. All decoded successfully. Preserve them. For the new videos use 04, 05 and 06 at 1920×1080, 30 fps in H.264 with stereo AAC. As of handoff, the three new episodes are planned only. No second-series footage, edits, capture scripts or running jobs from this session. About 34 GB free on F: when checked. Already populated build/reels27/chaos-profile/Godot/app_userdata/Housecat with only cache, shader_cache and vulkan from the matching Under QA profile. build/reels27/scratch exists. No live game files changed. Use the existing isolated game copy in build/reels27/game for these videos.
+
+## Next steps
+1. Create the new capture bench(es) in build/reels27/game/tests. Read t_social.gd, t_office.gd, t_slapstick.gd and t_mind.gd in that copy. Use the existing first-series tools as described below. A single Godot run with multiple child benches saves long startups. Override each child's _run() to pass, add it to the tree, set World.args["only"] per child, await child.go(), then game_view() and free the child before the next. Keep the main driver a normal Bench. Start the music with World.main.get_node_or_null("Music").visit(240.0) when present. Log shot names, Robin's dialogue (Bus.human_said), reactions, action IDs with Bus.trick, and Engine.get_process_frames() for frame-accurate editing. Keep 30 fps video and 60 Hz physics. Favour actual key actions, low two-shots and reaction close-ups. The following three ideas come from reading game code and earlier tests, and still need recording and visual verification.
+2. **Copy Cat.** Trigger the paper storm in tests/t_office.gd _robin and src/goat/office/copy_scenes.gd. Put Robin at Vector3(4.5,0.02,-2.7), yaw 0.0, awake, mind active, has_day false. Cat on Copier.now.to_global(Vector3(0,.24,0)), yaw 0, World.cam.yaw=.6. Three use presses within 6.5s make the machine spit out copies. Robin runs in and presses stop, makes it worse, stands hands on hips, inspects a page, turns it upright, recognizes a cat belly and can carry it to the fridge. Track CopyScenes.me.found and gallery. Try look(Vector3(4.15,1.17,-3.82),Vector3(3.35,.88,-3.00),44) for scanning and look(Vector3(4.78,1.08,-1.34),Vector3(3.87,.95,-2.98),58) for the pair. For the fridge photo use the last gallery entry [1] as Node3D. Allow up to 50s raw. Alternative or second office beat is tests/office_film.gd _rescue. Set VideoCall.now.present=2 before c.join(true), c.age=20.0 after. Cat on the keys at Vector3(5.01,.79,-4.33) faces the webcam. Robin hears the meeting, rushes in, waves and can facepalm when the cat gets promoted. See src/goat/office/call_scenes.gd.
+3. **On the Edge.** Extend tests/t_social.gd and use --only=hands --top=coffee. Its _hands() stages three coloured mugs on the coffee table. Holding the paw pushes each off in turn. Robin catches two, fills both hands and loses the third. Log each behind(p,out), caught, both_hands, capacity. Alternate a camera by the cup at p.global_position+Vector3(-1.38,.44,.33) with a wide shot from Vector3(-3.4,.85,1.18) toward Vector3(-1.56,.86,.56) at 56 degrees. Follow Robin putting them down and cleaning up. For more material t_mind.gd _do_spared and _do_stare use a slow mug push to make Robin plead and react. t_mind._follow() chooses a clear two-shot using rays. An alternative is a Christmas tree climb from t_set.gd followed by Robin's raise_tree scene.
+4. **Underfoot.** Extend tests/t_slapstick.gd with --only=pranks and implement _part_pranks(). Use fresh(at,yaw,true) to turn on Robin's reactions. See lines 281–315 for a coffee spill and a running slide into Robin's shins. Keep the startled head turn, scolding and recovery. See t_toys2.gd around 675 for riding the WornRunner rug at Robin in the hall. Finish with the real shoulder climb from t_slapstick.gd around 384. Hold left for 5s then allow the 9s ride and Robin lifting the cat off. The first series cut this stunt because the game camera hit the ceiling. Track in Robin's space with h=robin.global_transform, look(h*Vector3(-.8,1.60,-1.49),h*Vector3(0,1.57,0),44), ray-test walls, then pull back for the lift. The fall camera can look from (-5.1,.55,.7) towards (-3,.64,-.12) with 55 degrees. Show reactions from the front. Avoid repeating the previous series' toaster, bed, chair, box sled and cucumber bits.
+5. Create a copy of build/reels27/capture.sh for this group. Set scene=main, APPDATA="$base/chaos-profile", TMP, TEMP and TMPDIR to "$base/scratch". tools/env.sh resolves the Godot console executable from LOCALAPPDATA, so change that to a private F: directory only after sourcing it. Keep the shared take_turn window call and the offscreen override. Use --sound --ui --mind --fresh --life with a unique tag. The existing script maps the first argument to tests/reel_<id>.gd. From checkout root in PowerShell, with permission for the offscreen graphical run, use the following after creating that copy and reel_chaos.gd.
+   
+   ```powershell
+   $env:LOCALAPPDATA='C:\Users\USER\AppData\Local'
+   & 'C:\Program Files\Git\bin\bash.exe' build/reels27/capture-chaos.sh chaos
+   ```
+
+   Expect minutes of startup and offline rendering. Check logs/chaos.log and work/chaos.avi under build/reels27 during the run. Check the real exit, RESULT, warnings and rendered footage. The first series had nonfatal ObjectDB warnings on exit. Test time and movie time differ. Use actual frame numbers. 
+6. Adapt the existing private title bench and titles.sh with fresh names to generate tag4.png through tag6.png with the episode names, 04–06 and the game's Ink/Paper doodles. Preserve 01–03. In build/reels27 create spec JSON per edit, using house.json as example. Set source to the captured AVI basename without extension, tag to the title number, title, output without extension and ranges as inclusive-start, exclusive-end pairs. Use left=1350 for a top-right title when needed. Update the editor's track total for 04–06 and keep old videos intact. Commands from the checkout for each ID, e.g. copy, are `node build/reels27/edit.mjs copy review`, `node build/reels27/edit.mjs copy render`, `node build/reels27/qc.mjs copy`. Inspect work/copy-select.jpg and work/copy-qc.jpg, check duration, audio, and cuts with actual frames. After all three, adapt playlist.mjs for six items, responsive layout in watch.html and correct numbering, or add a second separate offline playlist with a new filename. Link the three new MP4s and playlist on F: in the final response. Clean up this job's own duplicate scratch files after verifying the deliverables. 
+
+## Files and assets
+All recording utilities, scripts, old shot timings, QC sheets and logs are in build/reels27. The old .avi and redundant .mp4 scratch copies were removed after verification. The delivered episodes are in build/Housecat-Demos. No external assets or additions to CREDITS.md are needed. Work in the private copy. The shared checkout has extensive unrelated changes.
+
+## Skills used and open questions
+Read housecat-web-verify, especially the gameplay video section added during the first series, and session-handoff. The first series already saved the reusable procedure and made a local toolkit page at build/reels27/toolkit/toolkit.html. Hosted artifact publishing was unavailable. No new skill was needed in this handoff. No open user questions.
+
+---
+
+# Housecat · The Under · 27 December 2026, 16:21 spire detail
+
+## Goal and preferences
+Continue the user’s request to “continue improving the visual quality and detail fidelity in The Under until I stop you”. Work from paw height in the shared Godot 4.7.2 Forward+ checkout at `F:\CLAUDE PROJECTS\housecat`. Keep the art procedural, preserve concurrent changes and use 1920 × 1080 for performance measurements. Do not stage, commit, push, export, launch a packaged game, touch real saves or alter queue files. No open questions.
+
+## Next steps
+1. Inspect `shots/under-detail26/bridge/1611/spire_bridge.jpg`. The hitch beside the brass nail is visibly angular at this distance. The two surface fibres look like straight ribbons. Read `_hitch` and `_whip` in `game/src/under/spire/bridge.gd`. Smooth the bend around the nail, give the three plies more convincing fibres, and make sure the ends still tuck into their binding. Consider the new spun material if it fits. `Shapes.spun_thread` makes uncapped tubes. Keep the visible ends closed. Preserve the attachment to the moving bridge and its physics.
+2. Check shared work and timings first. Read the latest `docs/under/LOG.md`, `Get-ChildItem shots/.turns,shots/.queue -Name` and current stage log timestamps. Use `pwsh -NoProfile -File tools/under/detail.ps1 bridge` after changes. Run one stage at a time, never all. These stages use private APPDATA and temporary detail26 profiles. Inspect the raw log through shutdown, exit, RESULT, shader errors and actual pictures. Archive new proof in `shots/under-detail26` and `build/under-detail26`. Record results newest first in the diary. Use `check` and `tour` for fresh integrated coverage, avoiding duplicates. The performance and review work in the 15:55 notes below belongs to another session.
+
+## Current state and files
+The 15:42 book tasks are complete. `leaves.gdshader` varies age spots across the page edges. `shapes.gd` lays curved paw prints on four spines and shapes the reels and draughts pieces. `pile.gd` supplies their simpler shadows and the crown fringe. Both textiles share the new `spun.gdshader` and its generated UID under `game/src/under/spire`. The new checks and cameras are in `game/tests/t_under_spire.gd` and `tools/under/detail.ps1`. No changes to collision in this pass. The heap takes all 12 draws, with 95,270 shadow triangles for 784,814 visible. No new timing claim.
+
+All runs from this session exited 0 and none remain active. Under `shots/under-detail26` compare `bindings/1551/foil_and_paper.jpg` and `bridge/1611/paw_height.jpg` left to right. The stages passed 3 for bindings, 15 for reels, 8 for fringe and 16 for bridge. The last result includes the relaxed tips with 39.2 mm clearance. Each logged 19 leaked instances. `check` scanned 821 scripts. `tour` passed 70 with 25 leaked instances. See `tour/1620/route.jpg` and matching logs under `build/under-detail26`. Use the 16:11 bridge set for comparisons.
+
+## Assets and skills
+No external assets added. Credits remain in `CREDITS.md`. Updated housecat-web-verify for the three new stages. Used session-handoff and publish-toolkit. Verified a local Housecat skill page at `build/under-detail26/spire-toolkit/housecat.html`. The hosted artifact publisher was unavailable.
+
+---
+
+# Housecat · The Under · 27 December 2026, 15:55 review and paw-height pass
+
+## Next steps
+1. Keep performance tests at 1920 × 1080. On the RX 6800 XT, the exclusive run gave 55 fps at the overlook, 77 at the crown, 75 at the records, 60 in the dunes, 43 facing east and 37 during the storm. All 14 checks passed with 25 shutdown leaks. See `build/under-detail26/review1517/cost-1080.log` and `views-1080.jpg`. All tests from this pass have exited. There were 195 passing checks across the eight final logs.
+2. Check the queue and machine load. Repeat the same 1080p sample once under lighter load before attributing any change to the art. The east and storm views share the cushion camera, the storm added about a million rendered triangles. The storm interval was 1.98 to 6.82 s. Inspect both CPU and GPU time, then isolate the expensive visible batches. Preserve the working materials and gameplay.
+3. For the next art pass use the 15:42 book targets below. Other remaining cases include a heavy landing at the yarn tips, the lamp-side button clearance and the crowded bunny fallback in the review.
+
+## Work and evidence
+
+Continue improving the separate Under adventure. The user asked for agents and reviews from Gemini and Claude. Three Codex agents worked on the sleeve and measuring tape, the dunes and the herd. Claude Opus reviewed 18 files and excerpts, Gemini reviewed the yarn and cushion after the wider attempt timed out. See [findings and follow-up](docs/under/REVIEW-2026-12-27.md) and [the diary](docs/under/LOG.md). The remaining conditional finding concerns a crowded gathering area. No ordinary overlap was observed. No questions are open.
+
+Keep the shared checkout at `F:\CLAUDE PROJECTS\housecat`. No staging, commits, pushes, exports, real saves or packaged game. All art is procedural. No new assets or credits. Keep the other session's work on the bindings. It occupies the top of the same spire files. The 15:42 entry below describes their next visual targets.
+
+The changes here are in `game/src/under/welcome` for pressure, thread movement and cushion sides, `spire/shapes.gd` and `spire/pile.gd` for the sleeve and tape, `parts/dunes.gd`, `dunes/wear.gd` and `game/shaders/under/wool.gdshader` for loose yarn, and `parts/bunnies.gd` and `bunnies/herd.gd` for detail and the slipper. See the corresponding `game/tests/t_under_*.gd` tests. The `release` stage checks pressure alone. It is also in `wool`. The `jacket` stage includes bridge checks. Use the single-stage runner below. The old failing `release` log is preserved as `build/under-detail26/review1517/pressure-failure.log`. The new passing release checks are in the later combined `gd_wool.log`.
+
+The 821-script check passed. The individual passing counts were knitting 19, fluff 18, slipper 9, jacket 16, wool 38 and boot 9. The photos are `shots/under-detail26/wool/pressure.jpg`, `jacket/sleeve_and_tape.jpg` and `fluff/yarn_and_herd.jpg`. The herd check encountered a startup Jolt job-limit warning. The shutdown leaks remain. The queue held jobs for available memory and the tour waited 599 seconds. Leave other tickets alone.
+
+At 15:50 the integrated tour passed 72, with 3,000 control frames, one allowed bellows trip on seed 12263, a deliberate launch and landing, two more visits, and no rescues, duplicate props or stuck transitions. See `shots/under-detail26/tour/review1517.jpg` and `build/under-detail26/review1517/gd_tour.log`. The user requested 1080p performance tests only. The queued 1440p job was cancelled before rendering. The exclusive `cost` stage in `tools/under/detail.ps1` now uses 1920 × 1080. Ordinary proof frames stay at 1440 × 810.
+
+Used session-handoff and the Housecat verification and isolated review skills. Saved the independent review procedure in isolated-code-review and the 1080p preference in housecat-web-verify. Ran publish-toolkit and verified the two-skill local page at `build/under-detail26/review1517/toolkit/toolkit.html`. The hosted artifact publisher was unavailable.
+
+---
+
+# Housecat · The Under · 27 December 2026, 15:42 handoff
+
+## Goal and user preferences
+The user asked to “continue improving the visual quality and detail fidelity in The Under until I stop you” and then “handoff and start a new session from the handoff”. This is the fresh session’s starting point. Continue immediately at paw height. No questions pending. Keep the existing Godot 4.7.2 Forward+ game and procedural art. Work in the shared checkout at `F:\CLAUDE PROJECTS\housecat`. Preserve concurrent edits. Do not stage, commit, export, launch a packaged game, touch real saves or change the queue.
+
+## Current state
+At 15:41 the `bindings` stage finished and its seven frames and log were archived. Exit 0, both checks passed, 15 titles clear the gilt by at least 33 mm, 19 leaked ObjectDB instances at shutdown. No test left running by this session. Other sessions share this directory, including recent edits to the sleeve, velvet release, Dunes and bunnies. Check actual timestamps and active tests before doing more. The last wait for a window was 831 seconds. Leave all tickets, budgets and locks alone. A separate exclusive run was waiting as the book pass ended. Read the latest entries in `docs/under/LOG.md`.
+
+## Next steps
+1. Open `shots/under-detail26/bindings/1541/spire_guide.jpg`, `spire_cup.jpg`, `spire_nap.jpg`, `spire_books.jpg` and `spire_pages.jpg`. The title spacing and story stamps read well. The brown age spots look rather regular. Cluster them, soften a few and leave clean stretches on the page edges. The central pad in the gold paw has a faceted reflection and looks diamond-shaped. Give it a softer lobed silhouette and a continuous normal following the spine. Retain title clearance and stamped illustrations.
+2. The paper is in `game/src/under/spire/leaves.gdshader`. The spine functions are at the top of `game/src/under/spire/shapes.gd`. The book cameras and margin check are in `game/tests/t_under_spire.gd`. Other authors have edited the sleeve functions farther down those same files. Make small patches. Check `Get-ChildItem shots/.turns,shots/.queue -Name` and the latest logs before using `pwsh -NoProfile -File tools/under/detail.ps1 bindings` only when the new change is ready. The wrapper uses private APPDATA and disposable detail26 profiles. Run one stage at a time, never all. Inspect exit, RESULT, errors and the actual images. Save proof under `shots/under-detail26` and `build/under-detail26`, then add the result newest first in the diary.
+3. Continue improving other visible details. Run the individual `check` and `tour` stages after meaningful changes unless another fresh run covers them. The last integrated checks from this session were 819 scripts at 15:07 and 70 passes at 15:10 including 3,000 control frames, the bellows launch, landing and two more visits. Those predate the latest yarn and book edits. The more recent `wool` run at 15:18 passed 26 with 13 leaked instances. See `wool/settle.jpg`, `wool/over_edge.jpg`, `details/case_compare.jpg` and `pleats/1505/pleats.jpg` under `shots/under-detail26`. Do not rerun unchanged stages just to recover existing evidence.
+
+## Assets, decisions and skills
+No external assets were added. Existing credits remain in `CREDITS.md`. The bellows binding shares the moving fabric mesh, and only the giant yarn ball gets the dense winding and visual settling. Collision stayed unchanged. This session used session-handoff, updated housecat-web-verify and windows-project-cleanup and ran publish-toolkit locally. The hosted publisher was unavailable. No additional skill changes in the book pass. The earlier checkpoint below is history and its pending book run is complete.
+
+---
+
+# Housecat · The Under · 27 December 2026, 15:26 checkpoint
+
+The goal is to keep improving The Under at paw height until stopped. Use `F:\CLAUDE PROJECTS\housecat`, Godot 4.7.2 Forward+ and the shared checkout. Preserve other sessions' changes. Do not stage, commit, export, run the packaged game or touch real saves. Keep all project art procedural. No new assets or credits. No open questions.
+
+**Finished here.** The six castings in `game/src/under/cliffs/pieces.gd` fit their original heights and sit behind the bevel. The contacts follow the bearing rings. See `game/tests/t_under_cliffs.gd`. The shared push run passed 3 with nine of nine correct pans. China passed 13, including the second pass on the birds by another author. See `shots/under-detail26/china/cliffs_figures.jpg`.
+
+**Key ring and vacuum.** Under `game/src/under/storm/`, `key_shapes.gd` makes one two-turn coil through the forty keys, real clock sockets and a single stamped wing. `keys.gd` puts the knots between keys and separates the tassel ends. `nozzle.gd` adds a roller with curved, tapered tufts. It spins with the motor and stops on a snag. No changes to cat physics, collisions or storm timing. `game/tests/t_under_storm.gd` checks the wire, motion tags, brush clearance and rotation and adds a view through the joists. At 11:55 the keys stage passed 17 and exited 0, with 3.1 mm minimum brush clearance and five catches in five jumps. Compare `shots/under-detail26/keys/before_after.jpg` with the new views on the right. Earlier sets under `build/under-detail26/keys-1141` and `keys-1152`. See `docs/under/LOG.md`.
+
+**Workstation.** With user approval relocated only the VS Code extension installer cache to `F:\CodexCaches\VSCode\CachedExtensionVSIXs`. The original directory is a verified Windows junction. All 33 SHA-256 hashes matched. C: regained 1,590 MiB. Leave this link in place. Used session-handoff, updated housecat-web-verify and windows-project-cleanup and ran publish-toolkit locally. The two-skill page is `build/under-detail26/cache-toolkit/toolkit.html`. The original online publisher is unavailable.
+
+**Integrated check.** At 15:07 the script scan loaded 819 scripts. The 15:10 tour passed 70 including all 3,000 control frames and two repeat visits with no rescues. See `shots/under-detail26/tour/overview.jpg`. After changing distant velvet, `wool` passed 19 at 14:42. Compare `wool/range.jpg` for the same camera at 258,958 and 65,100 triangles. The 14:45 exclusive sample passed 14 at 2560 × 1440 on the RX 6800 XT. The storm measured 76 fps with 15.51 M triangles versus 59 fps and 16.17 M at 14:38. The camera was near the cushion, so the full grid was active for both. Both full runs exited 0 with 25 leaked ObjectDB instances. See `build/under-detail26/tour-1510.log`, `cost-1438.log`, `cost-1445.log`.
+
+## Next steps
+
+1. The greeter lands on cushion and pegs. The slipper cleared its box by 103.3 mm. All fourteen reached the curved fleece and paid the reward. The `slipper` stage passed eight at 12:41. With the tilting mats, brass lips, thread ends and seamless winding, `vinyl` passed 13 at 12:42. Marmalade's new contact shadows travelled with him on pan and record. At 12:48 `sleeper` passed 11 and at 12:50 `record` passed 7. Cost before switching distant herd meshes was 52 fps in the storm on the actual RX 6800 XT at 2560 × 1440. See `build/under-detail26/cost-1253.log`. At 13:01 `fluff` passed 15 with 59,556 vs 351,904 triangles and all poses preserved. See `shots/under-detail26/fluff/under/reach.jpg`.
+2. The green landing is a loose record sleeve. The `jacket` stage passed four at 13:08. Compare left to right in `shots/under-detail26/jacket/comparison.jpg` for the printed sleeve, vinyl, pencil supports and metric ruler. The original hinge and landing are intact. The `bridge` stage passed 13 at 13:10. See `game/src/under/spire/` and `game/shaders/under/vinyl.gdshader`. The arrival loop follows velvet folds and paw dents. Compare `thread/1311.jpg` with `wool/1318.jpg`. See `game/src/under/welcome/thread.gd` and `game/shaders/under/velvet_thread.gdshader`.
+3. In `game/src/under/parts/dunes.gd` the two needles have tapered points, turned brass ends and size marks. Each has two and a half turns of matching yarn and the balls' loose threads lie on the hills. In `game/src/under/dunes/wear.gd` all 46 blanket tassels meet the dusty floor within 0.6 mm and share a shadow strip. The pillow has a folded linen tag with a stitched paw. See `shots/under-detail26/knitting/1404.jpg` and `knitting/fringe_compare.jpg`. The sun cushion has a slanting seam and a knitted underside tucked 100.4 mm into the slope. See `dunes/seam.jpg` and `knitting/lining.jpg`. At 14:06 `knitting` passed 16. The jumper panel has 25 strands over a single dropped stitch. At 14:02 `dunes` passed 22. At 14:09 it passed 22 with the shade under the jumper and at 14:11 `mend` passed 4 after shortening the broken threads. See `mend/compare.jpg`. At 14:14 `floor` passed five on the arrival cushion with its continuous piping and running stitch. See `floor/hem.jpg` and `floor/join.jpg`. All paths under `shots/under-detail26/`.
+4. New close cameras for the little ring and key in `game/tests/t_under_lost.gd`. The baseline in `shots/under-detail26/metal/lost_metal.jpg` showed the missing outer faces and gold obscuring the stone. Corrected outward faces, cut and bevelled a continuous key blade and made a hollow bezel and ten facets at the exact original bounds. `lost` passed 56 at 14:20. See `lost/bare.jpg`. The new contact shadows follow both and clear on pickup. The supporting coin uses its own mesh for collision to stop the ring hovering 21.44 mm above it. At 14:30 `lost` passed all 63 with 0.130 mm clearance. See `lost/compare.jpg`, `lost/shadow_check.jpg` and `lost/metal_home.jpg`. At 14:47 `bridge` passed 13 after putting a full moon on the little tin marked FULL. See `bridge/moon.jpg` and `bridge/under/spire_enamel.jpg`. The 61 buttons have turned rims, holes and crossed stitches. An inward swing formerly threw the yarn into the air (14:50). The hanging loop now hits the side and drapes around the rolled shoulder. At 14:59 `wool` passed 22 including 5 inward swings and 25 rings on the shoulder, 6.1 mm minimum clearance by the cords. See `wool/1459/button_detail.jpg` and `wool/1459/welcome_welt.jpg`. See `details/case_compare.jpg` for the clasp and grip, all 15 checks passed at 15:03. The five leather bindings ride the same mesh as the bellows canvas with all 280 stitches. `pleats` passed 6 at 15:05. At full compression the strips are still 3.36 mm apart. See `pleats/1505/pleats.jpg`. The winding was refined to 72 samples around each turn for the giant ball only. The visible winding now settles into the cushion and recentres before landing. At 15:18 `wool` passed 26 with a 22.9 mm inset to the dent plane. Compare `wool/1513/welcome_nest.jpg` with `wool/1518/welcome_nest.jpg`. Concurrent work on the sleeve, release of the velvet dents and knitting is visible in the same tree. Leave their logs and queue intact. The next check is the newly queued `bindings` after improving the page edges and the gilt spine stamps in `spire/leaves.gdshader` and the top of `spire/shapes.gd`. See `docs/under/LOG.md` for the newest results.
+5. Run an individual stage with `pwsh -NoProfile -File tools/under/detail.ps1 keys`, replacing the final argument as needed. Check `shots/.turns`, `shots/.queue` and log timestamps first. The runner uses private APPDATA and a disposable life. Check the exit, RESULT, script and shader errors, then the actual photos. Preserve evidence locally and update the Under diary.
+
+---
+
+# Housecat · The Under · 27 December 2026, 11:52 checkpoint
+
+Continue improving visual quality and detail fidelity in The Under at paw height until the user stops the work. This is the fresh session the user requested after the 09:16 handoff. Keep progress updates short. No questions are open. Use the first section here, then `docs/under/LOG.md` for proof. The entries below the previous handoff are historical.
+
+## Scope and preferences
+
+Use `F:\CLAUDE PROJECTS\housecat`. This is the separate Godot 4.7.2 Forward+ Under adventure. Preserve other authors' changes in this shared checkout, including the Depot sessions. All artwork here is procedural. No supplied assets or credits needed. Do not stage, commit, export, open the player's save or touch the packaged game.
+
+## Work in the current tree
+
+- `game/src/under/cliffs/scale_look.gd` adds a walnut drawer with brass stringing and a reeded blue enamel pull. The five pan rivets now go through a copper repair plate. `binding.gdshader` gives the natural history sets their own tooling and readable number labels.
+- `cliffs/marble.gd`, `marble.gdshader`, `marble_far.gdshader` and `marble_glass.gdshaderinc` share the twisted glass ribbons. The 22 samples cover only the ellipsoid and the white band stays smooth in motion. The shelf refraction fades from 8 to 12 m. At 14 m the same sphere changes to a material with no screen sampler. The logs do not measure copies.
+- `dunes/pipework.gd` and `land.gd` seat the vents in copper collars and shade nearby stitches. Lamp, socket and rim clearances passed for all four vents. Walking and balance physics are unchanged.
+- `game/shaders/under/storm_{bits,air}.gdshader` and `storm_way.gdshaderinc` simplify the wind, rotation and path calculations. `parts/spire.gd` and `spire/pile.gd` give the tower a single opaque shadow batch, preserving the doorway and book tilts. Twisted cords and pressed glass hang on brass eyes in the plinth. See `spire/fairy.gdshader`, `pile.gd` and `shapes.gd` for those, the wound reels and the draughts.
+- `game/src/under/storm/bits.gd` makes the buttonholes and wire bends. `storm_bits.gdshader` stamps the coins and shades the button rims. `storm_feet.gdshader` adds one batch of contact shadows when things have landed on boards. `t_under_storm.gd` now checks rain by physics time and traces the positions on re-entry. `spill` is a fixed set of seven real meshes on a plank, lit by the hall. Compare `shots/under-detail26/spill_before/pieces.jpg` and `spill/pieces.jpg`.
+- `spire/shapes.gd` uses continuous velvet shading and stitched leaves on the tomato pincushion. The tassels clear the lid. The three-strand piping, pressed tin lids and the corners of the page blocks are in `bridge/crown.jpg`. `cliffs/case.gd` and `book_feet.gdshader` darken the wood under the books. See `fittings/cliffs_feet.jpg`.
+- `cliffs/pieces.gd` and `china.gdshader` give the three shelf mugs their own transfers. The globes use three existing miniature scenes. The 11:12 run after darkening the train passed five checks. See `china/shelf.jpg`, `china/comparison.jpg` and `build/under-detail26/china-1112.log`. The two 11:12 sheets have a suffix of `_1112`.
+- The newest changes are in `storm/key_shapes.gd`, `keys.gd`, `nozzle.gd` and `cliffs/pieces.gd`, `china_cat.gd`, `village.gd`, `flock.gd` and `piece_feet.gdshader`. The ring gets single-piece pierced key heads with maker's marks. The tassel has staggered loose ends. The slot sits below the vacuum shell. The six porcelain figures have separate castings and the round feet get a shared batch of contact shadows. The new tests are `keys`, expanded `china` and `push`. Verify these before drawing conclusions about the artwork.
+
+## Checks and evidence
+
+Use `pwsh -NoProfile -File tools/under/detail.ps1 bridge` or replace the last argument with one individual stage. It uses private APPDATA and a disposable test life through the shared queue. Inspect `shots/.turns`, `shots/.queue` and log timestamps first. The sandbox process list alone cannot tell whether the owner is live. Leave the queue and other jobs alone. Check exit code, RESULT, shader and script errors, and the actual images. Keep photos unstaged. Shutdown ObjectDB leaks remain.
+
+The current `fittings` stage passed 3, `organ` 24 and `bridge` 13. See `shots/under-detail26/fittings/check.jpg`, `fittings/glass_turn.jpg` vs `fittings_before/glass_turn.jpg`, `organ/organ_sockets.jpg`, `bridge/fittings.jpg` and `bridge/light.jpg`. Logs under `build/under-detail26` preserve the 09:26, 09:36 and 09:54 exclusive samples. At 09:54 the 1440p storm averaged 71 fps with 15.56 M triangles after the tower shadow change. Before that it averaged 39 with 18.29 M. Host load and the storm interval vary.
+
+Used session-handoff, housecat-web-verify and publish-toolkit. Saved the matched photo procedure to housecat-web-verify. Rebuilt the one-skill local page in `build/under-detail26/toolkit/housecat.html`. The original online artifact publisher remains unavailable.
+
+The 10:09 integrated tour passed 70 after the changes to the lids, tassels and page blocks. See `build/under-detail26/tour-1009.log`. The 10:33 storm passed 53 after three failures the first time. Both logs are in `build/under-detail26/storm-10*.log`. The earlier yarn-ball discrepancy did not recur. The first spill with contacts exited 139 after the photos. Explicit cleanup and switching back to the game camera gave 6 passes and exit 0 at 10:38. The 10:40 check loaded 812 scripts. Fittings passed 3 at 10:41 and bridge passed 13 at 10:44 with 700,246 visible and 109,098 shadow triangles. Review `before_after.jpg` and `bridge/sewing.jpg` under the shot folder.
+
+The 10:46 exclusive pass cleared 14 checks. The opening gust averaged 87 fps, 15.17 million triangles and 10.1 ms GPU at 2560 × 1440 on the RX 6800 XT. The longest frame took 27.5 ms. See `build/under-detail26/cost-1046.log`. All our tests through that point exited. No benchmark needs repeating without changes.
+
+## Next steps
+
+1. At 11:37 `check` loaded 816 scripts. The 11:39 `push` passed 3 with 9 of 9 in the correct pans and no contact shadows left behind. The shared 11:41 `keys` passed 15. Another session has a newer key pass under way, so leave the key work to that session. The 11:43 and 11:50 `china` tests passed 13 each. See `china/birds.jpg` for smoother glaze on the breast, `china/cliffs_figures.jpg` and `china/blue_cup.jpg` under `shots/under-detail26`.
+2. At 11:52 the individual `fluff` stage was queued for the first time. Check `fluff/gd_fluff.log`, `fluff/under/tufts.jpg` and `fluff/under/bunny_look.jpg` before running anything else. The old photo is in `shots/under/bunny_look.jpg`. Work on `bunnies/looks.gd`, `shaders/under/bunny.gdshader` and `t_under_bunnies.gd` preserves the two dark gaps and the faceless look in T7. The 14 original seeds never got a gold star with the old multiplier.
+3. Continue along the route the cat takes. Keep all proof local and use only the individual queued checks with the private profile.
+
+
+# Housecat · The Under · 27 December 2026, 09:16 handoff
+
+The user requested a fresh session to continue this work until stopped. The 08:50 checkpoint below is current. At 09:16 the shared queue had an exclusive slot dated 09:09, and the latest Under cost log was still the completed 08:49 sample. No test was started during this handoff. Recheck the queue and latest logs before reserving a slot. Start with the existing cat-height pictures while the machine is occupied.
+
+## Goal and preferences
+
+Continue improving visual quality and detail fidelity in The Under at cat height until stopped. The user requested a fresh session at roughly half context. No questions are open. Work in `F:\CLAUDE PROJECTS\housecat` (the D: path is a junction). Other authors work in this checkout. Keep their edits, avoid staging or committing and leave the packaged game and real saves alone. The Under is the separate Godot 4.7.2 Forward+ adventure. All visuals here are procedural, with no new assets or credits.
+
+## Files and decisions
+
+In `game/src/under`, the MOUSER metronome has a fixed escutcheon, moving pierced bows, a slotted screw, a nameplate and paired inlays. See `metronome/case.gd` and `swing.gd`. The bridge has cut grips, one spring per peg with opposing arms, worn red stripes on the three loose pegs, twisted ropes and whipped lashings above the two lips. It leads to a gold-stamped Atlas of the House. See `spire/bridge.gd`, `shapes.gd` and `pile.gd`. Their gameplay geometry is unchanged.
+
+`dunes/pipework.gd` fixes inward copper pipes and the see-through vent and horn. It adds turned rims, centred light, grilles, numbered taps and piping that enters from underneath. `dunes/land.gd` compresses the uphill wool under four vents before computing normals and collisions. `cliffs/scale_look.gd` adds the FELIS dial, screws, spaced numbers and a counterweight. The vase test failed with 110 render frames on this machine. It now watches for the trick and the actual FLOP each physics tick. On a fresh scale both occurred on tick 79. No change to the cat or the balance mechanics.
+
+`cliffs/marble.gdshader` uses the opaque screen image to refract nearby shelves with a hall fallback, smooths the glass ribbons and gives trapped air bubbles fixed positions. `cliffs/marble.gd` joins the ruler knot to its loop and braids both suspension cord and hair tie. See `game/tests/t_under_cliffs.gd`, `t_under_dunes.gd`, `t_under_metronome.gd` and `tools/under/detail.ps1` for the repeatable checks.
+
+## Verification
+
+Run a single stage from the root with `pwsh -NoProfile -File tools/under/detail.ps1 crossing`. The runner uses isolated APPDATA, a disposable life and the shared queue. Inspect `shots/.turns`, `shots/.queue` and the timestamps in `shots/under-detail26/<stage>/gd_<stage>.log` before starting. A busy machine can take minutes per stage. Check for shader errors and inspect actual frames. Do not stage shots. The project check loaded 795 scripts. Individual passes were bridge 10, crossing 3 with eleven photos, metro 18, scale weights 12, vase 4, organ 20 including four clear rims, updraft 15 and marble 2. The full tour passed 70 with 3,000 control frames and the return home before the last vent seating, glass and minor trim edits. See docs/under/LOG.md. The exclusive 08:49 Forward+ run at 2560 × 1440 on the RX 6800 XT passed 14 checks. Overlook, crown, vinyl, dunes, east and storm averaged 88, 75, 71, 94, 74 and 57 fps. Storm missed 60 fps with 1,377 draws and 13.1 ms GPU time. The earlier run gave 66 fps. This is a single sample under variable machine load.
+
+The shutdown ObjectDB warnings remain. One organ run logged a Jolt job limit warning during startup and then passed. No release export. Used session-handoff, updated housecat-web-verify, ran publish-toolkit locally and verified the one-skill page in `build/under-detail26/toolkit/housecat.html`. The online publisher was unavailable.
+
+## Next steps
+
+1. Repeat the exclusive `cost` stage on an idle machine. Investigate the storm if it still misses 60 fps. Check whether screen refraction on the single marble incurs a scene copy in that view. Use the full `tour` stage after the next visual pass for an integrated retest. The latest individual tests are complete. Review `marble/cat_eye.jpg`, `organ/organ_rims.jpg`, `crossing/under/cross_print.jpg` and the two views from the ends of the crossing in `crossing/under`.
+2. At paw height, check the edge of the far western steam vent against the downhill wool. Examine the drawer, knob and pan undersides of the balance. The glass now shows the shelf in its rim. Inspect it in motion for remaining banding along the white ribbon and reflections near screen edges before increasing shader cost.
+3. Preserve the existing camera positions for comparisons. Keep the procedural style and update docs/under/LOG.md. Do not reassign old completed work. Give short updates.
+
+---
+
+# Housecat · The Under · 27 December 2026, 07:45 checkpoint
+
+## Goal and preferences
+
+The user wants to keep improving visual quality and fidelity in The Under at cat height, working until stopped, with early handoffs to avoid compaction. No questions are open. Work in `F:\CLAUDE PROJECTS\housecat`. The three previous visual assignments and four nonvisual assignments are complete. Preserve other sessions' edits and commits in this shared checkout. Leave the packaged game and real saves alone. Keep art procedural. No new assets or credits needed.
+
+## Current state and files
+
+The previously queued tour, details and performance runs finished. This pass added Catnap Shoes prints on both staircases, a closed cushion hem, moss-green cotton sides and twisted piping in `game/src/under/overlook.gd` and `welcome/shoebox.gd`. The latter was first committed by a concurrent author in 1f41592, then refined here. `spire/letters.gd` has a flat stamp for the labels. `metronome/case.gd` joins the axle, engraves the bob, finishes the reel, tucks in its loose strand and stamps COTTON 40. `game/shaders/under/floor.gdshader` gives worn lips to plank joints and separates iron from wood. `vinyl/looks.gd` shares smooth rings and removes 140,760 degenerate triangles over the full coin bed.
+
+Proof is in `docs/under/LOG.md`. Inspect `shots/under-detail26/closeups.jpg`, `landing-comparison.jpg` (old on left), `metronome.jpg`, `floorboards.jpg`, `hall-check.jpg` and `cartons.jpg`. These are QA only. Do not stage these or the shared checkout. At 07:45 all my tests finished. The latest check loaded 795 scripts, metro passed 18, floor 5 and vinyl 8. The earlier tour passed 72 including 3,000 control frames and details passed 15. Read the previous checkpoint for the earlier work if needed. ObjectDB warnings persist at shutdown.
+
+## Checks and skills
+
+Use `pwsh -NoProfile -File tools/under/detail.ps1 floor` with one stage at a time. It uses the project queue, an isolated profile under build/under-detail26 and the offscreen editor. Other single stages include check, metro, vinyl, details, gallery, tour and cost. The sheets stage remakes five montages from existing renders. Look at actual frames and raw logs under shots/under-detail26. Check shots/.turns and shots/.queue before scheduling. A game or a full machine can hold a ticket for minutes. The independent check stage once timed out on a busy machine and passed on retry. Avoid duplicate runs.
+
+Updated housecat-web-verify and rebuilt the Housecat-only toolkit at build/under-detail26/toolkit/housecat.html with publish-toolkit. Online artifact publishing was unavailable. Used session-handoff. No export was made.
+
+## Next steps
+
+1. Continue at cat height. The bridge and the bare board at the foot of the metronome are visible from the first landing. Look at the latest photos and check concurrent edits to Spire before changing anything. Another candidate is the winding key on the metronome's side.
+2. The 07:43 exclusive 1440p RX 6800 XT run averaged 89, 66, 104, 95, 80 and 66 fps for overlook, crown, vinyl, dunes, east and storm. The earlier storm was 41 fps on a busier machine. The last cost log lists the largest source meshes, led by Spire/Heap. Keep close detail and compare only like-for-like views.
+3. Verify each new pass in the relevant targeted stages. Run tour again after the next integrated change. The last full tour predates the latest cosmetic changes. Keep progress updates brief.
+
+---
+
+# Housecat · The Under detail pass · 27 December 2026
+
+## Goal and user preferences
+
+At 07:03 local the user explicitly requested a fresh session for context. Continue improving The Under at cat height until stopped. The original three visual assignments and four independent nonvisual assignments are all complete. No need to spawn them again. Avoid compaction and repeated approval prompts. Use small file excerpts and the approved check command. Other sessions are editing and committing changes in this same checkout, including the velvet landing, Spire, Lost and Home and The Depot. Preserve their changes. Leave the packaged game, real saves and unrelated files alone. No open questions for the user.
+
+## Decisions, files and assets
+
+Godot 4.7.2 Forward+ and procedural art only, per the project. No external assets or new CREDITS entries. The three visual passes cover knit loops, mends and fringe in dunes and wool shaders, book bindings and ruler graduations in cliffs, and the record pressing, headshell and coins in vinyl. Look under `game/src/under` and `game/shaders/under`. Exact fixes include lifting 210 loose coin copies from the fixed mesh and setting precarious china back on the bevel in cliffs/pieces.gd. The six climbs and all 28 shelf props passed.
+
+In overlook.gd I refined the sleeve, cartons, lamp and suitcase hardware. The last adjustment seats two loose cushion cords and aligns the hinges with the brass seam. See way_out.gd for the stitched leather bellows, leaf tooling, brass grille, foot and nozzle. A local named deep in cave.gdshaderinc collided with a velvet uniform, leaving a flat pale landing despite green physics tests. Renamed the local. Isolated square artifacts to ambient occlusion by switching light sources independently. Tuned the Under environment in air.gd and verified 114 restored house settings. Other work on the velvet and yarn ball was integrated by a concurrent author in 340c74f.
+
+Nonvisual fixes are in start.gd for first-launch save inheritance, parts/lost.gd and lost/home.gd for interrupted returns and claim ownership, storm/cat_air.gd for releasing rides, and parts/sound.gd for repeated wake calls. I also corrected the giant glass flute stride in game/src/props/shapes_kitchen.gd, waited for part discovery in game/tests/t_boot.gd and kept broken pieces out of the doorway in lost/heap.gd with a new test in t_under_lost.gd. The final 52 checks passed including a sliver placed directly in the doorway.
+
+## Verification and skills
+
+From the root use `pwsh -NoProfile -File tools/under/detail.ps1 details` with one stage as needed. This approved prefix runs the shared queue with an isolated APPDATA under build/under-detail26, no real saves. Other stages include check, boot, tour, cost, gallery, cliffs, vinyl, storm, audio, return, lost. Avoid a duplicate all run. Local check passed 753 scripts. Latest individual successes include 9 boot, 15 landing, 10 cliffs, 7 vinyl, 52 lost, 9 return, 50 storm and 48 audio. First full tour passed 72 including 3,000 input frames, preserved at build/under-detail26/first-tour.log. Earlier combined logic may report failure from the superseded glass issue. Inspect latest individual logs for actual errors as well as RESULT. ObjectDB warnings at shutdown persist on most tests. No export made.
+
+Used session-handoff and updated housecat-web-verify with the reusable workflow. Applied publish-toolkit locally at build/under-detail26/toolkit/housecat.html. Online artifact publisher was unavailable. The gallery.jpg, arrival.jpg, craft.jpg, before-after.jpg, compare.jpg and suitcase.jpg sheets under shots/under-detail26 are QA only. Left side in before-after is the older view. Do not commit shots.
+
+## Next steps
+
+1. Check `shots/under-detail26/{details,cost,tour}/gd_<stage>.log` and `shots/.queue` first. Latest details, 2560x1440 exclusive cost and final integrated tour were already launched or queued at handoff. Check timestamps after 07:02 local. If the old session's runners ended without results, restart only the missing stages. The queue serializes runs. Startup can take several minutes on this busy machine. Watch for duplicate tickets.
+2. Inspect new details/under/look_case.jpg, look_steps.jpg, look_grip.jpg and look_lock.jpg. Refresh suitcase.jpg with a 2x2 montage of these four after the cord and hinge change. Check the perf samples including storm, report actual GPU from log (RX 6800 XT on this run). Review logs and fix any regressions. Recheck scripts after further changes.
+3. Continue iterating from the current shots. Record the proof in docs/under/LOG.md per docs/under/COMMON.md. Avoid staging shared files. Use fresh sessions and keep updates concise.
+
+---
+
+# Housecat · The Under · 26 December 2026
+
+**Current request.** Finish Claude’s remaining work, then start a new session and provide a macOS-compatible version. The current Windows adventure is separate from the ordinary game. Read [The Under handoff](docs/under/HANDOFF.md) and [player notes](docs/under/README.md) before building for Mac.
+
+**Use the working game.** The latest staged Windows tree is `build/final26/ship/game`, set to launch `res://under.tscn` as `Housecat The Under`. Keep GPU rendering, procedural assets, the separate save folder and all 12 parts. The git revision alone lacks the quest, sound and storm. Leave old work, personal saves, the browser version and Windows release in place. Windows has the Godot 4.7.2 editor. Only Web and Windows templates were installed at the time of the check. The Windows test procedure is in the updated `housecat-web-verify` skill.
+
+**Windows release verified.** `build/Housecat-Under/Housecat.exe` and `build/Housecat-Under-Windows.zip` are ready. The final executable passed 48 tour checks. See `build/final26/revised.csv` for the exact input manifest. The old foundation was backed up in `build/final26/foundation`.
+
+**Next session**
+1. Make a fresh staged copy without the Windows editor cache or test override. Use the matching official Godot macOS template and the project's current shader include filters.
+2. Export a Mac application for both Apple silicon and Intel if available. Verify the app bundle, permissions, architecture, packaged scene, shaders and scripts. Keep the Mac output in a new folder.
+3. Return a link to the ZIP with clear launch instructions. Distinguish cross-export verification from a real Mac play test, and disclose signing and notarization status.
+
+---
+
+# Kitchen and garden frame times · 26 December 2026
+
+**Goal and preferences.** The user wanted a separate session per remaining issue, monitoring through completion and a combined retest against Claude’s report. The target is steady 60 FPS in the kitchen and garden. The user then asked to wrap up when done. No questions outstanding.
+
+**State.** Nine sessions finished. Read [the comparison](docs/reviews/steady_60_2026-12-26.md) first. At native 1440p High all 11 short medians cleared 60. In the three-worker Windows copy each target view reached 60 in 23 of 24 full seconds. Slow frames and brief shadow spikes remain. The optional build in `build/steady26/Housecat-4core` needs its adjacent `override.cfg`. No installation or release replacement. The working checkout also contains changes by other sessions. Preserve those and inspect the current diff before making edits.
+
+**Evidence and tools.** [Source hashes](build/steady26/results/source-inputs.csv), [short results](build/steady26/results/samples.csv) and [pacing](build/steady26/results/sustained.csv) are local. The new game tests are `t_sustained` and `t_office_hitch`. The report includes the exact command. The local `housecat-web-verify` skill covers these checks. No new assets.
+
+**If performance work resumes**
+1. Trace the 19:00 kitchen’s intermittent 2,342 shadow draws with a low-overhead ring buffer. Instrumenting the entire scene changed the timing and did not reproduce the burst.
+2. Recheck the garden and both kitchen views on a quiet machine with both default and three-worker settings. Preserve the frame-time and draw limits.
+3. Profile cold sound-bank generation separately from cached playback. Review the partial-module cleanup warnings in the report.
+
+---
+
+# Speed and resource analysis · 26 December 2026, 08:10
+
+The user asked: "perform a comprehensive analysis as how to optimize the game for better performance and lower resource usage." The analysis is done, and it changed no game file. **From 08:05 on, while the last trials ran, somebody else began to make several of these changes in the working tree (`snow_field.gdshader`, `stir_lamps.gd`, `resting_shadows.gd`, `mover_lamps.gd`, `quality.gd`, `ui.gd`, `main.gd`, `t_live.gd`, `turn.py`, `check.sh`, two new tests, an export test in `shots/pc13_*`).** Who it is, is not known. So first look at `git diff` and do not make a change a second time. Report with numbers, order and risks: [docs/reviews/performance_2026-12-26.md](docs/reviews/performance_2026-12-26.md).
+
+**Next 3 steps** (when the user says yes, and only what is not in the tree yet)
+1. Delete `SSS_STRENGTH = 0.0;` in `game/shaders/goat/snow_field.gdshader:188`. It has no visible effect and costs 3.9 GB of memory and 20 s of every start (proven). Then `t_boot`, `t_porch`, a new Windows build.
+2. The three small changes in `src/house/stir_lamps.gd`, `resting_shadows.gd`, `mover_lamps.gd`. Trial versions lie in `build/copies/with_opt/proto/`. Prove them with `t_shadows --only=run,masks,draws`.
+3. Limits for title, pause and a hidden window (`src/ui/ui.gd`), then number 6 to 9 of the list in the report.
+
+**Known errors (exact text)**
+- `timeout: ... [closed 127]` right after the first line of the log: `--extra-gpu-memory-tracking` does not work with this driver.
+- A live bench with `QUIET=1` answers nothing: `t_live.gd` waits for the quiet place that the bench itself holds. The copy `build/copies/with_opt` has that line changed.
+- A game with a window needs 8.4 GB of promised memory until step 1 is done. `tools/turn.py` plans 2.9 GB.
+
+# Housecat Windows release · 26 December 2026
+
+**Overnight development has stopped at the user's request.** All plans and assignments below this release note are historical. Keep them paused until the user asks for more work.
+
+Play [Housecat.exe](build/Housecat/Housecat.exe) or extract [Housecat-Windows.zip](build/Housecat-Windows.zip). The executable contains all game data. The browser worktree and live site are unchanged.
+
+This build uses the working files on top of `f5a4f27`, including the new shaders, cat, house, yard and gameplay changes. The exact 1,572 input files are in [the source backup](build/archive/Housecat-source-20261226.zip). The normal export script reads only HEAD. To reproduce this build, extract the backup into a fresh folder and run Godot 4.7.2 with `--headless --path game --import`, then `--headless --path game --export-release Windows <absolute-output-path>/Housecat.exe`. The previous build is in `build/archive/pre-20261226/Housecat-57ee273`. No Git push or deployment.
+
+All 576 scripts loaded. The full boot, prop and three targeted gameplay checks passed. The packaged [demo](shots/release-20261226/demo.jpg) passed four checks and exited 0. It averaged 50 FPS at 1280×720 on the reported RX 6800 XT. This run took about seven minutes to start and 55 seconds to exit after the test. Godot reported one leaked storage buffer. See [the engine log](shots/release-20261226/engine.log). The smoke test used dummy audio. The older intermittent shutdown issue remains unproven either way.
+
+## Earlier handoff · 26 December 2026, 03:40
 
 **Play it in the browser: https://housecat-game.netlify.app** (public, still without the porch and without sound; the code stays private at `github.com/Mythicool/housecat`). A better page is finished and tested, see "Open questions". Windows build: `build/Housecat/Housecat.exe` (`9c22d99`, 08:55, with the porch, without doors and visitors).
 
@@ -54,6 +453,18 @@ bash tools/export.sh && LIMIT=240 bash tools/play_build.sh                      
 ---
 
 Below: the notes of the user's Codex chats (yard, interiors, outdoor play, the look of the cat). Each of them keeps its own section.
+
+# Housecat winter yard, round thirteen, 2026-12-26
+
+**Continue until stopped.** Check this thread, yard notes, local edits, recent renders and the shared Godot queue before the next round. Use six fresh agents for separate tasks in batches. One coordinator tests their combined changes. The assets stay procedural and local. No external sharing, pushes or deployments.
+
+**Saved.** Local `e6cb92f`. The shrubs have overlapping oval leaves, a broken crown of snow and red berries on curved stems. At the glass door, the potted boxwood has irregular pairs of leaves and the worn clay pot darkens near the snow. [Compare close views at both hours](shots/yard38/index.html). The low view from the ramp exposed a straight wall under the leaves on the first pass. The second pass tucks the core behind the sprays, rounds the edges of the drifts and softens the mineral marks on the pot.
+
+**Checks.** [354 passed](shots/yard38/verification.txt) covering boot, planting, porch, snow play, visibility, mouse hunt, rivals, the bird and the round trip from the living room. Tested a copy of `d399805` with just the five yard files to separate other work on the cat, house, lighting and props. Scanned 575 scripts and checked all 24 comparison pairs and eight route pictures at phone and desktop widths. Audio shutdown, lost box and replay warnings remain. The two porch groups ran separately, including Robin’s reaction in the standard group.
+
+**Costs.** The Radeon RX 6800 XT reported by Godot measured 54 fps looking home at 2560×1440 and 51 before. The target is 60. The ten timing views in `t_back_garden --pictures --measure --detail-cost` use `QUIET=1`. The new planter view isolates PotTree from the bench and lights. The 15 shrubs and the potted tree use 99,836 triangles on six surfaces, up from 92,326. The pot measured 0.273 ms GPU at close range, previously 0.267. The timing of the hedge varied too much to resolve its cost. [Planting costs](shots/yard38/planting.txt). Single samples vary with load.
+
+**Next.** Use `shots/yard39`. Check the snow around the pot and shrubs in `shots/yard38/review/boxwood.jpg` and `hedge.jpg`, where a few leaves appear to hover. The fallen twig in `garden_morning.jpg` still has a flat triangular blade and the rail meets the snow abruptly in `landing_dusk.jpg`. Check the ground contact in those views without adding much geometry. A few snow edges on the crown remain angular at close range. Prioritize the playing camera. Check both hours, rendering cost, routes and animal behaviour. Preserve other sessions’ edits.
 
 # Housecat winter yard, round twelve, 2026-12-26
 
@@ -218,7 +629,48 @@ Below: the notes of the user's Codex chats (yard, interiors, outdoor play, the l
 
 # Housecat interiors and assets, 25 December 2026
 
-**T05ah in progress.** T05ag is the current gallery. The same trio owns isolated drafts `shots/interiors/T05ah_shapes_{kitchen,living,figures}.gd.txt` for miniature snow scenes, loose cushions and figurines. The coordinator owns integration, cover finishes, prop placements, test cameras and gallery. Check `hawthorn` original captures, local edits and the shared queue. Preserve other sessions’ lighting, cat, tests and yard work.
+**T05aj in progress.** Three agents are drafting the loose books, small care products and bowls with their detachable contents. Their paste-in files stay under `shots/interiors/T05aj_*.txt`. Coordinator handles integration, checks and the gallery. See `jacaranda`, `jonquil` and `jasminebud` in the shared queue before scheduling anything. T05ai `f5a4f27` is the completed checkpoint. Preserve open lighting, cat, yard, goat and human edits.
+
+**T05ai art checkpoint.** Three agents built the folding frames, procedural pictures and cut glass. I integrated them, tuned the glazing, levelled the mantel, added the inspection poses, checked the renders and tested the props. Local checkpoint `f5a4f27` covers eight files. No changes to gameplay, room lighting, the cat or the yard.
+
+Every frame used to show the same cat in a box. The nine pictures now match the room descriptions. The mantel has a seaside holiday and young Smokey with a ball of wool. The two people laughing and the cliff house share the piano. Robin holds a sleeping kitten on the kitchen shelf. The snowy garden is in the hall. The lake, kitten in a box and winter walk are in the bedroom. Each print has a pencilled title, a bevelled mount and a separate breakable pane. Three mouldings have mitred corners and brass slips. Behind them are turn buttons, slotted screws, a hinge and a cloth stay. Test poses turn the frame and pane together and put them back.
+
+**Review.** Cut the parcel tape back to the carton where it crossed the kitten's nose. Raised the hats off the glasses, closed a gap in the hair, tidied the tail and gave the lakeside trees a bank. Reduced window glare on the prints. The old hewn mantel broke through the wine glass foot. Its top now meets the existing collider while the front and underside keep their irregularities. Checked the whole foot from the bookcase side.
+
+The two stems have turned knops and a band of wheel-cut diamonds. Eight thumb cuts surround each tumbler. The three waters have a raised meniscus and trapped bubbles. The forgotten coffee has a broken rim of crema. Reduced milky scatter in direct sunlight, added a narrow dark edge to the flutes to catch against pale wood and strengthened the foot and waterline in lamplight. The bar stem stays subtle against the bright counter. At 19 the office is dark. Use the 17 views for the coffee and 22 for the dresser.
+
+**T05ai gallery.** Before and after in `shots/interiors/aiproof_compare.jpg`.. Try `shots/interiors/index.html#mantelportrait/changes`, `#seasidepair/changes`, `#frameback/changes`, `#twofriends/changes`, `#pagecat/changes`, `#wintersmile/changes`, `#nightwater/changes` and `#finelip/changes`. Added 42 comparisons and 14 reframed angles and refreshed 27 existing views. The gallery has 1,767 day and evening pairs, 1,548 comparisons, 1,756 dusk views, 140 late links and five ember views. Chrome decoded all 8,531 linked images locally and passed the comparison, lighting, keyboard and mobile checks.
+
+**T05ai costs and checks.** In the 15 changed props the geometry diagnostic went from 15,206 to 29,468 visible triangles with the same 46 surfaces. Its shadow field also counts the transparent meshes, which the prop shadow builder skips. Static shadow geometry stayed at 84 cells and 213,743 triangles. The new tests check all nine print IDs, UV orientation, the 1.17 mm pane gap, three points of support, glass profiles, collision types, surface counts and removable fills.
+
+* The shared scan checked 576 scripts. In `shots/interiors/gd_interior_*.log`, Irisbud and Indigobloom passed 174 and 426 baseline assertions. Inkberry and Ivygreen each passed 800 on fresh builds. Indigocut passed 507 after the evening glass adjustment. Irisnight passed 231 at 22. Irisglass passed 163 in the three updated bedside views at 22.
+* Both headless and rendered fixed-step `t_props` runs passed 12 checks, including 372 props settling and three successful pushes. The drinking test passed five checks, including drinking from a glass. Living room placement, moving parts and reach passed 45. The rendered boot test passed. The renderer reported an RX 6800 XT. The GTX 1080 still needs a hardware check.
+
+**Shadow budget.** The isolated checkpoint `f5a4f27` passed all 28 reserved views in `gd_interior_islet_draws.log`. At 19, living view 0 used 1,885 draws, 823 for shadows, versus 1,886 and 826 in T05ah. In the shared workspace with concurrent lighting and character edits, 27 of 28 passed. The same view used 2,691 draws against a limit of 2,500, with 1,451 for shadows and no awake or moving props. See `gd_interior_inkberry_shadows.log` and `docs/reviews/open_faults.md`. The lighting owner's separate evening run `shots/lead/lt_run/gd_lew3.log` passed all six checks including the bowl after a 2 mm push, averaging 997 draws and 7.0 M triangles. Recheck the integrated game once the lighting work settles.
+
+**Remaining issues.** No projector errors in these runs. The boot log still has two geometry and light unpairing errors and a storage buffer leak through `src/audio/synth.gd:38`. Several logs have ObjectDB warnings at exit. Jolt reached its job limit in the rendered prop run. The gallery, proof, test logs and shared notes are outside the art checkpoint. No push or publication.
+
+**T05ah art checkpoint.** The trio built four snow globes, six cushions and thirteen figures. I integrated the models, wrote the procedural finishes, fitted the props to the furniture and added inspection poses and tests. Local checkpoint `ab88897` covers twelve files. The cat, gameplay code, lighting and garden are untouched.
+
+**T05ah review.** The turned walnut bases have brass collars and enamel titles. A snowman stands outside Pine Lodge. The bell tower has a clock face, the little steam train crosses a viaduct, and a flag flies above the lookout. All four use the same shell profile and retain the glitter fill. Closed the gap at the foot of the glass, tucked the stream into the snow, closed the roof seam and moved a fir away from an attic window. Reduced glare on the sunlit snow and front wall of the cabin.
+
+Each cover has two fabric panels with piping, folded tabs and a zip with teeth and a wire pull on the reverse. The window seat has a hare and check, the chair a robin. The sofa has two kinds of corduroy and a star pattern. At the near arm the pillows originally crossed by about 90 mm. Their edges now meet to within 1 mm along the test plane. Seated the window pillows further onto the bench, lowered the ginger cushion 9 mm and fixed three labels disappearing into fabric. The test turns the covers for reverse views and restores them afterwards.
+
+Turned the cottage and deer to face into the hall. Seated the chimney and attic pane, tucked the robot's cuffs into its trim, shaped the duck's throat and markings, closed the shepherd's sleeves and rounded the blue thread inside the glass bird. Turned the shepherd to keep the crook clear of his face. The hen, cub and shepherd needed new camera positions. Morning light remains strong across the mantel. Use the 17 views for the mantel and the office shelf. At 19 the study lamp is off.
+
+**T05ah gallery.** `shots/interiors/index.html#mantlesnow/changes`, `#railglass/changes`, `#pinepillow/changes`, `#twinlinen/changes`, `#chairpuff/changes`, `#shepherdpair/changes`, `#foxden/changes` and `shots/interiors/ahproof_compare.jpg`. Added 93 matched pairs and seven more angles. Refreshed 26 older views. The local gallery now has 1,711 day and evening pairs, 1,506 comparisons, 1,700 dusk views, 126 late links and five ember views. Chrome decoded all 8,265 linked images locally and passed the before and after, lighting, keyboard and mobile checks.
+
+**T05ah geometry.** Across these 23 props, visible triangles went from 97,508 to 101,458 and the geometry diagnostic counted 180,809 triangles on shadow-capable meshes, up from 176,016. The diagnostic includes separate shadow copies even when hidden. Batched each cushion, its piping, label, teeth and metal pull in one material, returning the total to the original 36 surfaces. The figures together save 4,208 visible triangles. The four complete globes range from 3,739 to 4,226 each with the same four surfaces per globe. Static shadow cells remain at 84 and 213,743 triangles.
+
+**T05ah tests.** Hawthorn (468 checks) and Honeywort (295) captured the originals. Fresh Hellebore (713) exposed the issues above. Hollyhock (946) covered 126 views at 10, 17 and 19. New probes check the glass clearance, paired plaques and fill, collision shapes, front and back panels, alignment and the support of the props. Fresh Heathrose (360 checks) covered 33 views after refining the mantel grouping, ginger cushion contact and bench seam camera. The capture used the older Heather prefix. Archived it as Heathrose and verified the 76 older files against the pre-run copies. Fresh Honeysilk (405) verified all six single-surface cushions and supplied the final 41 upholstery views. The project scan passed all 576 scripts.
+
+**T05ah play checks.** Headless and fixed 60 FPS rendered prop tests passed 12 checks each. All 372 objects settled. The cat pushed all four kinds over the edge with the real key. Breakage, wet surfaces, litter and ball recovery passed. The living room passed 45 leaf, placement and reach checks. Boot passed in 34.1 seconds over 127 steps.
+
+**T05ah clean checkpoint.** I used `tools/copy.sh ab88897` to verify the saved game separately from uncommitted changes through the same local test queue. All 28 reserved views passed in `gd_interior_hazelgrove_draws.log`. Living room view 0 at 19 used 1,886 draws including 826 for shadows. Kitchen view 1 at 19 used 1,904. The moving test in `gd_interior_hazelgrove_run.log` met both budgets at 1,058 draws and 7.5 M triangles averaged over 780 frames. Five of six assertions passed. The pushed bowl moved 2 mm, below the 10 mm early exit, so the test waited 62 frames before checking for its own shadow. That assertion failed. The mug and the bowl's return to a shared shadow passed. The bowl, its shadow code and the test are outside this change.
+
+**T05ah shared workspace.** The initial reserved draw sweep passed 28 checks, with 2,356 draws in living room view 0 at 19. After batching, the working copy passed 27 of 28. At 19 the same view used 2,689 draws against a cap of 2,500 in `gd_interior_honeysilk_shadows.log`. Non-shadow draws fell from 1,251 to 1,241 while shadow draws rose from 1,105 to 1,448. No prop was awake or moving in either sample. The moving evening test exceeded its budget in the shared workspace. In `shots/interiors/gd_interior_hollyhock_run.log` it averaged 1,130 draws. After batching the cushions `gd_interior_honeysilk_run.log` averaged 1,124 over 764 frames against a limit of 1,100. Both averaged 8.1 M triangles against 11 M. The second run also missed a bowl shadow after a 2 mm push. The bot failed to reach three waypoints on both runs. Logged this in `docs/reviews/open_faults.md`. The lighting owner had edits in `room_shadows.gd`, `stir_lamps.gd` and `t_shadows.gd`. Recheck after the lighting changes settle.
+
+**Remaining checks.** The renderer reported an RX 6800 XT. GTX 1080 performance is unverified. The earlier projector errors from `docs/reviews/open_faults.md` did not appear in this pass. `gd_interior_hollyhock_boot.log` still reports eight errors unpairing geometry from lights during shutdown and one storage buffer leak via `src/audio/synth.gd:38`. Several logs have ObjectDB warnings at exit, and Jolt briefly reached its job limit in Hawthorn and both prop runs. The gallery, proof images, logs and shared notes are outside the art checkpoint. No push or publication.
 
 **T05ag complete.** Local checkpoint `de0d213` covers 16 files. The trio modelled chambersticks and pottery, small metalwork, and the piano pages and record. The coordinator supplied the procedural shaders, stand and placement corrections, inspection poses and tests. All artwork is original and procedural. No changes to the cat, lighting, audio or interactive turntable.
 
@@ -551,7 +1003,7 @@ The standard check loaded 490 scripts. The rendered `t_boot --ui --mind` and 62 
 **Test notes.** The three updated logs are `shots/interiors/gd_interior_nook_{living,office2,liveboot}.log`. Living passed 45 checks. The original office audit assumed every collider was a box and still looked for the open carton at its old site. It now measures the chair cylinders too, checks the current carton, and reads ToyBody contact metadata from its solids. It passed 20,258 checks. Headless boot showed dummy renderer RID errors. The actual Forward+ boot passed with just the existing audio storage-buffer warning at shutdown. No game code changed to address the test.
 
 **Next steps**
-1. For T05ah check the interiors brief, queue and local edits first and reuse the same trio. Good candidates are the tiny snow-globe scenes and bases in `props/shapes_kitchen.gd`, loose cushions and their covers in `props/shapes_living.gd`, and the carved mantel and bookcase figures in `props/shapes_figures.gd`. Preserve the shatter profiles and snow contents, bed and seat height, and all posed figure and contact logic. Pick three distinct procedural areas after checking all uses, existing close-ups, shatter and interaction paths. Look at actual contact, scale and silhouettes at cat height and in close-ups at 10, 17 and 19, plus bedroom light at 22. Keep the 126 late links, five ember views and existing comparisons. Try fresh tags such as `hawthorn`, `honeywort` and `hellebore`. Run the shared scan, normal and fresh renders, gameplay checks, rendered boot and reserved draw sweep. Check `docs/reviews/open_faults.md` for the moving-shadow errors. Keep the game local. Do not push or publish.
+1. For T05aj check the interiors brief, shared test queue and local edits first. Recheck the evening draw budget and bowl in `docs/reviews/open_faults.md` against the lighting owner's latest work. Avoid duplicating ongoing tests. Keep the trio on three distinct procedural jobs. Candidates are loose books in `props/shapes_living.gd` with real titles from room options (use the existing LivingBooks stock and keep the static shelves unchanged), the jewellery and nut bowls and detachable contents in `props/shapes_kitchen.gd`, and the hand cream and lip balm on the bedside table and dresser in `props/shapes_wear.gd`. Keep the loose hall keys seated, the bowl shatter profile and food working, and the standing and flat book dimensions intact. Respect the shadow and material budgets. Check the old tags under `shots/interiors` first, try `jacaranda`, `jonquil` and `jasminebud`. Capture baselines before editing. Check close and at cat height at 10, 17 and 19, plus 22 in the bedroom. Preserve the 140 late links, five ember views and older comparisons. Use the shared scan, normal and fresh renders, gameplay tests, boot and reserved draw checks. Keep the game local. Do not push or publish.
 2. Use Git Bash for new views. For example, `TAG=interior_review SHOT_DIR="$PWD/shots/interiors" bash tools/gd.sh 280 --resolution 1280x720 -- --auto=t_interiors --mods=core,gen,house,props --hours=10,19 --pass=review --views=living,sofa,kitchen,bed,desk,bath`. Omit the views option for all angles. Use `QUIET=1` and `--measure` only for isolated timing. Follow the Godot verification skill and use the game's Forward+ renderer for visual checks.
 3. Start with `bash tools/check.sh` and review any new files to catch concurrent changes. Use a fresh pass name so the gallery stays usable. Repeat the boot and affected room tests after edits. Report visible improvements, tests and the next priority. No user questions pending.
 

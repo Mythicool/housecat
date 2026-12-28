@@ -68,8 +68,9 @@ func reach(i: int, to: Variant, palm_to: StringName, by_tip: bool) -> void:
 
 func point(i: int, inv: Transform3D) -> Vector3:
 	var t: Variant = target[i]
-	if t is Node3D: return inv * (t as Node3D).get_global_transform_interpolated().origin if is_instance_valid(t) else rig.grip(i)
-	return inv * (t as Vector3)
+	if typeof(t) == TYPE_VECTOR3: return inv * (t as Vector3)
+	if not is_instance_valid(t) or not (t is Node3D): return rig.grip(i)
+	return inv * (t as Node3D).get_global_transform_interpolated().origin
 
 
 ## bend (radians), squat (0 .. 1), turn of the chest, lean to the left: what the arms need now.

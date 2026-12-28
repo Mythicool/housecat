@@ -13,6 +13,7 @@ const DEFAULTS := {
 	"game/cat_name": "Smokey", "game/subtitles": true, "game/hints": true, "game/christmas": true, "game/slow_motion": true,
 }
 var _v := {}
+var _next_start := {}            ## saved choices that must not affect live readers such as MoverLamps
 
 
 func _ready() -> void:
@@ -35,9 +36,24 @@ func put(key: String, value: Variant) -> void:
 	if not World.is_test: save()
 
 
-func save() -> void:
+func selected(key: String) -> Variant:
+	return _next_start.get(key, v(key))
+
+
+## Keep the running value and its listeners untouched. Later saves must include the choice too.
+func put_on_restart(key: String, value: Variant) -> bool:
+	var previous: Variant = selected(key)
+	if value == previous: return true
+	_next_start[key] = value
+	var ok := World.is_test or save() == OK
+	if not ok: _next_start[key] = previous
+	if _next_start[key] == v(key): _next_start.erase(key)
+	return ok
+
+
+func save(path := FILE) -> Error:
 	var f := ConfigFile.new()
 	for k: String in _v:
 		var p := k.split("/")
-		f.set_value(p[0], p[1], _v[k])
-	f.save(FILE)
+		f.set_value(p[0], p[1], selected(k))
+	return f.save(path)

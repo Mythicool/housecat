@@ -24,6 +24,7 @@ static func radius(y: float) -> float:
 
 func _init(wood_mat: Material) -> void:
 	_n.seed = 1224
+	wood.lod_edge = 0.0012
 	_trunk(wood_mat)
 	var y := LOW + 0.02
 	var turn := 0.0
@@ -162,6 +163,7 @@ static func twig(variant: int) -> ArrayMesh:
 		vertex.call(root + across * half, across, normal, 1.0, 0.0)
 		vertex.call(root - across * half, across, normal, -1.0, 0.0)
 		vertex.call(root + d * length * (1.0 - 0.35 * end), across, normal, 0.0, 1.0)
+	var stems := v.size()
 	# Crossed tapering ribbons stay continuous when viewed edge-on.
 	for across: Vector3 in [Vector3.LEFT, Vector3.UP]:
 		for i in 3:
@@ -172,7 +174,24 @@ static func twig(variant: int) -> ArrayMesh:
 			var y := across * (0.00114 - i * 0.00032)
 			for p: Vector3 in [a + x, a - x, b - y, a + x, b - y, b + y]:
 				vertex.call(p, across, normal, 0.0, 0.08)
-	return _mesh(v, no, ta, uv)
+	# Keep every shoot and both stem ribbons. Sample both ranks along their whole
+	# length, widening the surviving needles (including their pixel floor in the
+	# shader) to keep the same cover. Only the two root vertices need a new copy.
+	var full := PackedInt32Array(range(v.size()))
+	var lods := {}
+	for count in [3, 2]:
+		var far := full.slice(stems)
+		var width := 1.55 if count == 3 else 2.25
+		for i in range(0, stems, 3):
+			if ((i / 3) * 2) % 5 >= count: continue # interleave the survivors along the shoot
+			var root := (v[i] + v[i + 1]) * 0.5
+			var half := (v[i] - root) * width
+			var across := half.normalized()
+			far.append_array([v.size(), v.size() + 1, i + 2])
+			vertex.call(root + half, across, no[i], width, 0.0)
+			vertex.call(root - half, across, no[i], -width, 0.0)
+		lods[0.0013 if count == 3 else 0.003] = far
+	return _mesh(v, no, ta, uv, full, lods)
 
 
 ## Two crossed leaves follow the shoot into the shadow map.
@@ -182,16 +201,17 @@ static func shadow_twig() -> ArrayMesh:
 	return _mesh(v, PackedVector3Array(), PackedFloat32Array(), PackedVector2Array())
 
 
-static func _mesh(v: PackedVector3Array, n: PackedVector3Array, t: PackedFloat32Array, uv: PackedVector2Array) -> ArrayMesh:
+static func _mesh(v: PackedVector3Array, n: PackedVector3Array, t: PackedFloat32Array, uv: PackedVector2Array, full := PackedInt32Array(), lods := {}) -> ArrayMesh:
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
 	a[Mesh.ARRAY_VERTEX] = v
 	if not n.is_empty():
+		a[Mesh.ARRAY_INDEX] = full
 		a[Mesh.ARRAY_NORMAL] = n
 		a[Mesh.ARRAY_TANGENT] = t
 		a[Mesh.ARRAY_TEX_UV] = uv
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], lods)
 	return m
 
 

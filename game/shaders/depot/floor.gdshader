@@ -21,7 +21,33 @@ float tyres(vec2 p, vec2 c, float r, float from, float to, float aa) {
 	float l = length(q);
 	if (abs(l - r) > 0.8) return 0.0;
 	float a = atan(q.y, q.x), along = smoothstep(from, from + 0.25, a) * smoothstep(to, to - 0.35, a);
-	return along * max(band(l - r + 0.46, 0.055, aa + 0.012), 0.8 * band(l - r - 0.46, 0.055, aa + 0.012));
+	float track = abs(l - r) - 0.46;
+	float ink = band(track, 0.055, aa + 0.012);
+	if (ink < 0.001) return 0.0;
+	// Two circumferential grooves and staggered shoulders in the rubber
+	// transfer. Resolve the whole tread as a grey streak at grazing angles.
+	float detail = 1.0 - smoothstep(0.002, 0.014, aa);
+	float notch = abs(fract(a * l / 0.085 + track * 3.0) - 0.5);
+	float gaps = band(abs(track) - 0.021, 0.004, aa) * 0.57;
+	gaps += smoothstep(0.022, 0.044, abs(track)) * (1.0 - smoothstep(0.05, 0.16, notch)) * 0.62;
+	return along * ink * mix(1.0, 0.8, step(r, l)) * mix(0.85, 1.0 - gaps, detail);
+}
+
+// The open loading bay in a puddle. Replace the broad orange reflection of
+// the yard with the dark hold, steel uprights and running lights in front of
+// it. Project only the near, wet floor toward the back of the van.
+vec3 dock_reflection(vec3 yard, vec2 p, vec3 ray, float rough, float wet) {
+	if (p.x > -9.5 || p.y < 15.0 || ray.z <= 0.01 || wet <= 0.0) return yard;
+	float distance_z = (21.32 - p.y) / ray.z;
+	vec2 hit = vec2(abs(p.x + 14.0 + distance_z * ray.x), distance_z * ray.y);
+	float blur = clamp(rough * distance_z * 0.86, 0.04, 0.65);
+	float body = 1.0 - smoothstep(-blur, blur, max(hit.x - 1.065, hit.y - 2.08));
+	float opening = 1.0 - smoothstep(-blur, blur, max(hit.x - 0.89, hit.y - 1.89));
+	vec3 hold = mix(vec3(0.15, 0.105, 0.075), vec3(0.72, 0.68, 0.59), smoothstep(0.22, 1.70, hit.y));
+	vec3 van = mix(vec3(0.52, 0.49, 0.45), hold, opening) * (0.3 + depot_light.x * 0.7);
+	vec2 delta = max(abs(hit - vec2(0.984, 0.648)) - vec2(0.038, 0.113), vec2(0.0));
+	float lens = 1.0 - smoothstep(0.0, 1.0, length(delta / (vec2(0.035, 0.09) + blur)));
+	return mix(yard, van, body * wet) + vec3(1.65, 0.06, 0.016) * lens * wet / (1.0 + blur * 4.0);
 }
 
 void fragment() {
@@ -111,10 +137,20 @@ void fragment() {
 	a = mix(a, vec3(0.16, 0.15, 0.135), smoothstep(0.35, 0.0, wall + 0.25 * (near.g - 0.5)) * 0.6);
 	// what all have walked on shines a little
 	float walked = max(max(band(abs(p.x) - 17.2, 0.5, 0.5), band(p.y - 16.6, 0.5, 0.6)), smoothstep(7.0, 3.0, length((p - vec2(0.0, 5.0)) * vec2(1.0, 0.8))));
-	ro -= 0.13 * walked * smoothstep(0.2, 0.7, slow.g);
+	// The wheel paths polish the aggregate around each stain. Break up the
+	// sheen across the pour so long reflections don't read as a wet floor.
+	float polish = smoothstep(0.24, 0.72, 0.65 * slow.g + 0.35 * mid.g);
+	ro = max(0.27, ro - (0.075 + 0.21 * walked) * polish * (1.0 - 0.8 * black));
+	tilt *= 1.0 - 0.38 * walked * polish;
 
 	// --- the cuts are older than the paint
 	float line = (1.0 - smoothstep(0.0025, 0.0045 + aa + spall, d)) * min(1.0, 0.006 / aa);
+	// Exposed, crumbled lips above the inset sealant. Tilt the two sides
+	// away from each other so each catches a different bank of lamps.
+	float lip = band(d - (0.005 + spall), 0.0024 + 0.003 * near.b, aa) * (1.0 - smoothstep(0.003, 0.019, aa));
+	vec2 face = sign(fract((p + vec2(3.0, 2.625)) / field) - 0.5);
+	tilt += (cut < cut2 ? vec2(face.x, 0.0) : vec2(0.0, face.y)) * lip * 0.34;
+	a = mix(a, vec3(0.28, 0.255, 0.215), lip * (0.18 + 0.56 * near.r));
 	a *= 1.0 - 0.86 * line;
 	a *= 1.0 - 0.22 * smoothstep(0.06, 0.0, d) * mid.g;
 	ro = mix(ro, 0.95, line);
@@ -127,6 +163,8 @@ void fragment() {
 	ro = mix(ro, 0.30, damp * 0.8);
 	ro = mix(ro, 0.045, pool);
 	tilt *= 1.0 - 0.9 * pool;
+	// Small ripples through the reflection break up the straight highlights.
+	tilt += (near.ag - 0.5) * 0.044 * pool;
 
 	vec3 n = normalize(NORMAL + (TANGENT * tilt.x + BINORMAL * tilt.y));
 	ALBEDO = a;
@@ -136,5 +174,6 @@ void fragment() {
 	AO = r.w;
 	vec3 wp = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, wn = normalize(mat3(INV_VIEW_MATRIX) * n);
 	IRRADIANCE = vec4(hall_light(wp, wn), 1.0);
-	RADIANCE = vec4(hall_mirror(wp, reflect(normalize(mat3(INV_VIEW_MATRIX) * VERTEX), wn), ro), 1.0);
+	vec3 ray = reflect(normalize(mat3(INV_VIEW_MATRIX) * VERTEX), wn);
+	RADIANCE = vec4(dock_reflection(hall_mirror(wp, ray, ro), p, ray, ro, damp), 1.0);
 }

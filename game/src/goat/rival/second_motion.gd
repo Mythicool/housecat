@@ -3,6 +3,18 @@ extends CatMotion
 ## CatMotion for a second cat. It does not hear the house and the player, it does not purr when Smokey purrs, and it can go on from any pose that somebody else has put on the bones.
 
 var purring := 0.0               ## 0..1, asked by the face
+var idle_skip := -1             ## only for a distant, stationary guest outside all cameras
+var _elapsed := 0.0
+
+
+func _process(delta: float) -> void:
+	# Alternate the two neighbours. Keep the full elapsed time for breathing
+	# and blinking, and never skip the first pose or an already slow frame.
+	if idle_skip >= 0 and not _fresh and delta < 0.025 and _elapsed == 0.0 and Engine.get_process_frames() % 2 == idle_skip:
+		_elapsed = delta
+		return
+	super(delta + _elapsed)
+	_elapsed = 0.0
 
 
 func _ready() -> void:

@@ -6,10 +6,12 @@ func go() -> void:
 	var only := World.arg("only", "letters,pages").split(",")
 	if only.has("letters"): await letters()
 	if only.has("pages"): await pages()
+	if only.has("inch"): await last_inch()
 	if only.has("game"): await game()
 	if only.has("play"): await play()
 	if only.has("apart"): await apart()
 	if only.has("loading"): await loading()
+	if only.has("idle"): idle()
 	if only.has("leave"): await leave()
 
 
@@ -93,16 +95,62 @@ func pages() -> void:
 	if r: r.queue_free()
 
 
+## --title --only=inch,game. Verify real pointer hit zones, the moving paw and the return to play.
+func last_inch() -> void:
+	var ui := World.ui as Ui
+	var shot := ui.title
+	var page := ui.menu.page
+	if not expect(shot != null and page != null, "title is open"): return
+	await secs(2.2)
+	await snap("last_inch", 0)
+	expect(shot.current and is_equal_approx(shot.inset, TitleView.START), "initial focus leaves the mug alone")
+	if shot._motion:
+		var sight := -shot._motion.mouth().basis.z
+		var lens := shot._motion.head_at().direction_to(shot.global_position)
+		expect(sight.dot(lens) > 0.93, "the cat looks at the player on first launch")
+	for bowl in SaladBowl.all:
+		if is_instance_valid(bowl) and bowl.title == "salad bowl living":
+			expect(not bowl.is_visible_in_tree(), "the original salad bowl stays off the title")
+	var pointer := InputEventMouseMotion.new()
+	var prev := shot.inset
+	for i in TitleView.STEPS:
+		if i == 0:
+			pointer.global_position = page.sheet.get_global_transform() * (page.rows[1].position + Vector2(36, 36))
+			page.mouse(pointer)
+			page.mouse(pointer)
+		else: await tap("ui_down" if i % 2 == 0 else "ui_up")
+		await secs(0.55)
+		expect(shot.inset < prev and is_equal_approx(shot.inset, lerpf(TitleView.START, TitleView.EDGE, float(i + 1) / TitleView.STEPS)), "selection %d moves the mug one step" % (i + 1))
+		prev = shot.inset
+		var m := shot._motion
+		if m:
+			var miss := m.paw_at(1).distance_to(m.title_paw)
+			expect(miss < 0.008, "paw touches the mug, gap %.1f mm" % (miss * 1000))
+	await snap("last_inch_edge", 0)
+	ui.pages.settings()
+	ui.menu.page.step(1)
+	await secs(0.6)
+	ui.menu.close()
+	expect(is_equal_approx(prev, shot.inset), "settings and back leave the mug alone")
+	page.step(1)
+	await secs(0.9)
+	expect(is_equal_approx(shot.inset, TitleView.START), "Smokey catches the mug for another round")
+	page.step(-1)
+	await secs(0.6)
+	expect(shot.inset < TitleView.START, "moving back up also nudges the mug")
+
+
 ## Title, new life, play and pause in the real house, through the keys of a person. Needs the whole game and --title.
 func game() -> void:
 	var ui := World.ui as Ui
 	var list: Array[Image] = []
 	expect(World.state == &"title", "the game begins with the title")
-	for s in 3:
-		await secs(2.6)
-		list.append(await picture(960))
-		if ui.title: ui.title._next()
-	await tap("ui_down")
+	var shot := ui.title
+	var motion := shot._motion
+	await secs(2.0)
+	ui.menu.page.choose(0, false)
+	list.append(await picture(960))
+	if ui.menu.page.rows.size() == 5: await tap("ui_down")
 	await tap("ui_accept")
 	await secs(1.0)
 	var steps := 0
@@ -116,6 +164,11 @@ func game() -> void:
 	await secs(2.0)
 	expect(World.state == &"playing" and not get_tree().paused, "wake up starts the game")
 	expect(World.cam.current, "the camera of the game is on")
+	expect(not is_instance_valid(shot) and (not motion or motion.title_paw == null), "the table, camera and reaching pose are gone")
+	expect(World.house.get_node(^"Living/CoffeeTable").visible, "the real coffee table is back")
+	for bowl in SaladBowl.all:
+		if is_instance_valid(bowl) and bowl.title == "salad bowl living":
+			expect(bowl.visible, "the salad bowl is back in play")
 	list.append(await picture(960))
 	await tap("pause")
 	await secs(1.2)
@@ -233,6 +286,61 @@ func loading() -> void:
 		l.queue_free()
 		await wait(2)
 	paste("ui_loading", list, 3)
+
+
+## --mods=core,ui --only=idle. Feed both orders of window events without taking the user's focus.
+func idle() -> void:
+	var ui := World.ui as Ui
+	var cap := Engine.max_fps
+	var disabled := get_viewport().disable_3d
+	var state := World.state
+	get_viewport().disable_3d = false
+	World.set_state(&"title")
+	Engine.max_fps = 0
+	ui._process(0.0)
+	expect(Engine.max_fps == 0, "a benchmark stays uncapped even on the title")
+	World.is_test = false
+	World.is_booted = false
+	ui._process(0.0)
+	World.is_booted = true
+	World.is_test = true
+	expect(Engine.max_fps == 0, "boot runs without a title limit")
+
+	_drawing(true, false, 30, false, "title")
+	_drawing(false, false, 10, false, "title loses focus")
+	_drawing(true, false, 30, false, "title regains focus")
+	World.set_state(&"playing")
+	_drawing(true, false, 0, false, "play restores unlimited drawing")
+	Engine.max_fps = 72
+	ui.pause()
+	_drawing(true, false, 30, false, "pause")
+	_drawing(false, true, 10, true, "minimized during pause")
+	_drawing(true, true, 10, true, "focus returns first")
+	_drawing(true, false, 30, false, "visible and still paused")
+	_drawing(false, true, 10, true, "minimized again")
+	_drawing(false, false, 10, false, "visibility returns first")
+	_drawing(true, false, 30, false, "focus returns during pause")
+	ui.go_on()
+	_drawing(true, false, 72, false, "resume restores the play cap")
+
+	Engine.max_fps = 20
+	ui.pause()
+	_drawing(true, false, 20, false, "lower play cap")
+	_drawing(false, false, 10, false, "focus lost")
+	_drawing(true, false, 20, false, "focus restores the lower cap")
+	Engine.max_fps = 6
+	get_viewport().disable_3d = true
+	_drawing(false, true, 6, true, "already limited before minimizing")
+	ui.go_on()
+	_drawing(true, false, 6, true, "preserve outside limits and disabled 3D")
+	Engine.max_fps = cap
+	get_viewport().disable_3d = disabled
+	World.set_state(state)
+
+
+func _drawing(focused: bool, minimized: bool, fps: int, disabled: bool, what: String) -> void:
+	(World.ui as Ui)._update_drawing(focused, minimized)
+	expect(Engine.max_fps == fps and get_viewport().disable_3d == disabled, what)
 
 
 ## Somebody presses "Leave the game" in the pause. The program must end by itself with exit 0, without a RESULT line of this test.

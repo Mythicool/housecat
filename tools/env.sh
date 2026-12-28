@@ -6,7 +6,7 @@ GAME="$ROOT/game"
 nap() { if [ -z "$_NAP" ]; then local f="${TMPDIR:-/tmp}/nap_$$_$BASHPID"; mkfifo "$f" 2>/dev/null && exec {_NAP}<>"$f"; rm -f "$f"; fi; if [ -n "$_NAP" ]; then read -rt "$1" -u "$_NAP" _; else sleep "$1"; fi; return 0; }
 clean_log() { grep -avP "^Godot Engine v|^Vulkan [0-9]|^\s*$|OpenGL API|GDScript backtrace|^\s+\[[0-9]+\]|Unreferenced static|RID allocations|PagedAllocator|leaked|Leaked|at: (_free_rids|finalize|cleanup|~|unref)|\x1b\[" "$1" | awk '!seen[$0]++' | cut -c1-${WIDE:-240} | awk -v n="${LINES_MAX:-60}" 'NR<=n || /RESULT/'; }
 
-# --- Taking turns. Several sessions share this computer (4 cores, a game with a window needs 2.8 GB, one without 0.8 GB). Three places for games with a window, one more for tests without one (BLIND=1), so four games at most. The others wait in line, first come, first served.
+# --- Taking turns. Several sessions share this computer (4 cores, window budget in turn.py, NEED overrides it in MiB). Three places for games with a window, one more for tests without one (BLIND=1), so four games at most. The others wait in line, first come, first served.
 # The queue is tools/turn.py: it also looks whether there is memory and whether somebody plays the finished game. Its test is tools/t_turn.sh.
 # The time limit of a test begins when it has its place. QUIET=1 (speed tests): waits until no other test runs and keeps all others out until it ends, live benches rest meanwhile.
 TURNS="${TURNS_DIR:-$ROOT/shots/.turns}"; TURN=
@@ -15,13 +15,16 @@ _dead() { local p=; { read -r p < "$1/pid"; } 2>/dev/null; if [ -n "$p" ]; then 
 _sweep() { local d; for d in "$TURNS"/*; do if [ -d "$d" ] && [ ! -s "$d/win" ] && _dead "$d"; then rm -rf "$d"; fi; done; }      # places with a file win belong to turn.py: rm starts so slowly that somebody else can have the place by then
 _give() { local p=; [ -n "$TURN" ] || return 0; { read -r p < "$TURNS/$TURN/pid"; } 2>/dev/null; [ "$p" = $$ ] && rm -rf "$TURNS/$TURN"; TURN=; }      # gives the place back, only the own one
 wait_quiet() { while [ -d "$TURNS/quiet" ] && ! _dead "$TURNS/quiet"; do nap 1; done; }
-take_turn() {  # take_turn [bench]. The place is given back when the script ends.
-  local t0=$SECONDS at=${EPOCHREALTIME/[.,]/} kind=window win= said= ans= bad=0; [ "$1" = bench ] && kind=bench; [ "${NEED:-2900}" -lt 1500 ] && kind=blind; [ -n "$QUIET" ] && kind=quiet
+take_turn() {  # take_turn [bench|blind|window]. The place is given back when the script ends.
+  local t0=$SECONDS at=${EPOCHREALTIME/[.,]/} kind=${1:-window} need=${NEED:-auto} win= said= ans= bad=0
+  [ -z "$1" ] && [ "${NEED:-1500}" -lt 1500 ] && kind=blind      # older callers pass only NEED
+  [ "$kind" = blind ] && need=${NEED:-900}
+  [ -n "$QUIET" ] && kind=quiet
   [ -n "$FIRST" ] && at=$((at-1000000000000))      # FIRST=1: before all others that wait (only the lead session). Never more games at once
   [ -n "$LAST" ] && at=$((at+600000000))           # LAST=1: whatever comes in the next ten minutes goes first. The long lists of old tests, so that nobody who builds waits for them
   mkdir -p "$TURNS"; trap _give EXIT; read -r win < /proc/$$/winpid
   while [ -z "$TURN" ]; do
-    _sweep; ans=$(python -S "$ROOT/tools/turn.py" "$TURNS" $kind "${NEED:-2900}" $$ "$win" "$at" 90)
+    _sweep; ans=$(python -S "$ROOT/tools/turn.py" "$TURNS" "$kind" "$need" $$ "$win" "$at" 90)
     case "$ans" in
       [1-9]|quiet) TURN=$ans;;
       wait*) bad=0; ans=${ans#wait }; [ "${ans%%[0-9:,]*}" != "$said" ] && echo "($ans)"; said=${ans%%[0-9:,]*};;

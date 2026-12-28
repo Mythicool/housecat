@@ -68,22 +68,31 @@ func _ask(area: Rect2, what: Callable) -> PackedFloat32Array:
 	return out
 
 
+## At a distance sample the same height map every other vertex. Keep the
+## diagonal and the outer edge, including a partial last cell on odd spans.
+func _grid(stride: int) -> PackedInt32Array:
+	var t := PackedInt32Array()
+	t.resize(ceili((nx - 1.0) / stride) * ceili((nz - 1.0) / stride) * 6)
+	var k := 0
+	for z in range(0, nz - 1, stride):
+		var down := mini(stride, nz - 1 - z) * nx
+		for x in range(0, nx - 1, stride):
+			var right := mini(stride, nx - 1 - x)
+			var i := z * nx + x
+			for j: int in [i, i + right, i + down, i + right, i + right + down, i + down]:
+				t[k] = j
+				k += 1
+	return t
+
+
 func _build(area: Rect2) -> void:
 	var v := PackedVector3Array()
 	var u := PackedVector2Array()
-	var t := PackedInt32Array()
 	v.resize(nx * nz)
 	u.resize(nx * nz)
 	for z in nz: for x in nx:
 		v[z * nx + x] = Vector3(x * CELL, 0.0, z * CELL)
 		u[z * nx + x] = Vector2((x + 0.5) / nx, (z + 0.5) / nz)
-	t.resize((nx - 1) * (nz - 1) * 6)
-	var k := 0
-	for z in nz - 1: for x in nx - 1:
-		var i := z * nx + x
-		for j: int in [i, i + 1, i + nx, i + 1, i + nx + 1, i + nx]:
-			t[k] = j
-			k += 1
 	var a := []
 	a.resize(Mesh.ARRAY_MAX)
 	if area == Porch.AREA and World.house and World.house.garden:
@@ -105,9 +114,10 @@ func _build(area: Rect2) -> void:
 		a[Mesh.ARRAY_NORMAL] = normals
 	a[Mesh.ARRAY_VERTEX] = v
 	a[Mesh.ARRAY_TEX_UV] = u
-	a[Mesh.ARRAY_INDEX] = t
+	a[Mesh.ARRAY_INDEX] = _grid(1)
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	var lods := {0.0032: _grid(2)} if area == Porch.AREA else {}
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], lods)
 	mesh = m
 	position = Vector3(from.x, 0.0, from.y)
 	custom_aabb = AABB(Vector3(0, -0.8, 0), Vector3(area.size.x, 2.4, area.size.y))
@@ -124,6 +134,61 @@ func _build(area: Rect2) -> void:
 
 
 func _picture(v: PackedFloat32Array) -> Image: return Image.create_from_data(nx, nz, false, Image.FORMAT_RF, v.to_byte_array())
+
+
+## Once the pot and railing are in place, bake the light they cut off at
+## the snow line. One byte per height sample, with the same half-texel UVs.
+func deck_shade(root: Node3D) -> void:
+	var shade := PackedByteArray()
+	shade.resize(nx * nz)
+	shade.fill(0)
+	var pot := root.get_node(^"PotSolid") as StaticBody3D
+	var collision := pot.get_child(0) as CollisionShape3D
+	var size := (collision.shape as BoxShape3D).size
+	var foot := pot.position.y - size.y * 0.5
+	# PotSolid spans 2.1 pot radii. The clay flares out from a narrow foot.
+	_shade_foot(shade, pot.position, size.x / 2.1, foot, foot + size.y, 0.125, 0.46, true)
+	# Follow the same spans as PorchMake.rail. Only the posts reach
+	# through the boards. A baluster can end well above the snow.
+	for side: Array in PorchMake.sides():
+		var a: Vector3 = side[0]
+		var b: Vector3 = side[1]
+		var spans := PorchMake.rail_spans(a.distance_to(b))
+		for j in spans + 1:
+			_shade_foot(shade, a.lerp(b, j / float(spans)), 0.046,
+				Porch.DECK - 0.30, Porch.DECK + Porch.RAIL + 0.08, 0.092, 0.43)
+	var bars := root.get_node(^"Bars") as MultiMeshInstance3D
+	var mm := bars.multimesh
+	var bounds := mm.mesh.get_aabb()
+	for j in mm.instance_count:
+		var bar := (bars.transform * mm.get_instance_transform(j)) * bounds
+		_shade_foot(shade, bar.get_center(), bar.size.x * 0.5, bar.position.y, bar.end.y, 0.056, 0.36)
+	var mask := Image.create_from_data(nx, nz, false, Image.FORMAT_R8, shade)
+	_mat.set_shader_parameter(&"deck_contact", ImageTexture.create_from_image(mask))
+
+
+func _shade_foot(shade: PackedByteArray, at: Vector3, radius: float, bottom: float,
+		top: float, reach: float, strength: float, clay := false) -> void:
+	var centre := (Vector2(at.x, at.z) - from) / CELL
+	var outer := (radius + reach) / CELL
+	var x0 := maxi(0, ceili(centre.x - outer))
+	var x1 := mini(nx - 1, floori(centre.x + outer))
+	for z in range(maxi(0, ceili(centre.y - outer)), mini(nz, floori(centre.y + outer) + 1)):
+		for x in range(x0, x1 + 1):
+			var i := z * nx + x
+			var h := full[i]
+			if h <= bottom - 0.042 or h >= top + 0.035: continue
+			var d := (Vector2(x, z) - centre).abs() * CELL
+			var gap := (d - Vector2.ONE * radius).max(Vector2.ZERO).length()
+			if clay:
+				var flare := clampf((h - bottom) / radius, 0.0, 1.0)
+				gap = maxf(0.0, d.length() - radius * (0.68 + 0.18 * flare))
+			# Keep the narrow contact dark and feather the rest. Adjacent
+			# shadows meet without adding a black stripe along the rail.
+			var weight := maxf(0.0, 1.0 - gap / reach)
+			weight *= weight * smoothstep(bottom - 0.042, bottom + 0.008, h)
+			weight *= 1.0 - smoothstep(top - 0.025, top + 0.035, h)
+			shade[i] = maxi(shade[i], roundi(255.0 * strength * weight))
 
 
 # =====================================================================  questions

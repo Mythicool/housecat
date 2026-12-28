@@ -22,9 +22,30 @@ extends RefCounted
 const PARTS := ["tricks", "toys", "charms", "secrets", "hours", "social", "gadgets", "visitor", "replay", "office", "roll", "porch", "doors", "visitors", "rival", "ghosts", "deed", "hunt", "duel"]
 
 
-static func steps() -> Array:
-	var list := []
+static func _parts() -> PackedStringArray:
+	var paths := PackedStringArray()
 	for p: String in PARTS:
 		var f := "res://src/goat/%s/boot.gd" % p
-		if ResourceLoader.exists(f): list.append_array((load(f) as GDScript).steps())
+		if ResourceLoader.exists(f): paths.append(f)
+	return paths
+
+
+## Read scripts only. Some parts use FILES to load their steps dynamically, so loading boot.gd alone misses them.
+## Keep references until the main thread has collected the steps in the usual order.
+static func warm() -> Array[GDScript]:
+	var scripts: Array[GDScript] = []
+	for path in _parts():
+		var part := load(path) as GDScript
+		if not part: continue
+		scripts.append(part)
+		for entry: String in part.get_script_constant_map().get("FILES", []):
+			var file := path.get_base_dir().path_join(entry + ".gd")
+			if ResourceLoader.exists(file): scripts.append(load(file))
+	return scripts
+
+
+static func steps() -> Array:
+	var list := []
+	for path in _parts():
+		list.append_array((load(path) as GDScript).steps())
 	return list

@@ -8,6 +8,7 @@ extends RefCounted
 
 const Close := preload("res://src/under/close.gd")
 const Boards := preload("res://src/under/above/boards.gd")
+const Plain := preload("res://src/under/plain.gd")
 ## The shaders that get an aged copy down here (close.gd). One that is missing in this list costs a stop while somebody plays, nothing else: t_under_ways --only=smooth names it.
 const AGED: Array[String] = ["res://shaders/house/house.gdshader", "res://shaders/house/cloth.gdshader", "res://shaders/house/velvet.gdshader", "res://shaders/house/mint.gdshader", "res://shaders/house/fibres.gdshader",
 	"res://shaders/house/homespun.gdshader", "res://shaders/house/living_book.gdshader", "res://src/under/cliffs/binding.gdshader"]
@@ -20,6 +21,7 @@ static var _is_done := false
 static var _has_begun := false
 static var _in_a_hurry := false          ## the program ends: the job stops after the shader that it has in its hands
 static var _files: Array[Resource] = []          ## held until the job has seen them
+static var _plain: Array[StandardMaterial3D] = []          ## held as long as the program runs, see plain.gd
 
 
 ## Stands for the place: Close.teach() rests between two shaders, and here nobody waits for a picture.
@@ -91,4 +93,8 @@ static func _read() -> void:
 	if _in_a_hurry: return
 	var sky := Boards.moving(Close.aged(load(AGED[0])))
 	if sky: sky.get_rid()
+	_plain = Plain.all()
+	for m in _plain:
+		if _in_a_hurry: return
+		m.get_rid()
 	_is_done = true

@@ -22,27 +22,7 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 			k.tube(w.handle, 0.0052, H, P.m(k, &"glazed_ceramic", c), true, 0)
 			if o.has("holds"):
 				fill.lathe([[0.03585, 0.0667], [0.03495, 0.066], [0, 0.066]], H, _liquid(o.holds), 0.0, 32)
-		&"bowl":
-			var w := PropWalls.of(kind, o)
-			var r: float = w.out[-1][0]
-			if o.get("holds", "") == "cereal":
-				_banded(k, PropWalls.profile(w), 3, [0.41, 0.55, 0.64, 0.70], c, &"glazed_ceramic", 40, 0.0015)
-			else:
-				k.lathe(PropWalls.profile(w), H, P.m(k, &"glazed_ceramic", c), 0.0015, 40)
-			match o.get("holds", ""):
-				"cereal": _cereal(fill, r)
-				"nuts":
-					var n := RandomNumberGenerator.new()
-					n.seed = 5
-					for i in 26:
-						var a := n.randf() * TAU
-						var d := sqrt(n.randf()) * r * 0.70
-						fill.sphere(Vector3(0.0085, 0.0075, 0.0105) * n.randf_range(0.85, 1.15), Kit.put(cos(a) * d, r * (0.24 + 0.16 * (d / r)) + n.randf() * 0.010, sin(a) * d, n.randf() * 360.0, n.randf() * 60.0), P.m(fill, &"walnut", Color(1.5, 1.2, 0.9)), 9)
-				"rings and earrings":
-					for i in 5:
-						var ring := []
-						for j in 17: ring.append(Vector3(0.0085 * cos(TAU * j / 16.0), 0.0085 * sin(TAU * j / 16.0), 0))
-						fill.tube(ring, 0.0011, Kit.put(0.018 * cos(i * 2.1), 0.020 + 0.002 * i, 0.018 * sin(i * 2.1), i * 50, 65), P.brass(fill) if i % 2 == 0 else P.m(fill, &"chrome"), false, 0, 5)
+		&"bowl": _bowls(k, fill, o, c)
 		&"plate":
 			# The breakfast plate has a raised centre. Its 14.7 mm seat meets
 			# the bread's resting plane without changing the foot or rim.
@@ -177,6 +157,257 @@ static func build(k: Kit, kind: StringName, o: Dictionary, fill: Kit) -> bool:
 	return true
 
 
+## One shell, with the original contact ring, usable well and shard profile.
+## Colour and slip are fired into the same surface.
+static func _bowls(k: Kit, fill: Kit, o: Dictionary, c: Color) -> void:
+	var w := PropWalls.of(&"bowl", o)
+	var r: float = w.out[-1][0]
+	var holds: String = o.get("holds", "")
+	var motif := 5
+	if holds == "cereal": motif = 0
+	elif is_equal_approx(r, 0.13): motif = 1
+	elif holds == "nuts": motif = 2
+	elif holds == "rings and earrings": motif = 3
+	elif o.has("flat_well"): motif = 4
+	var clay := ShaderMaterial.new()
+	clay.shader = preload("res://shaders/house/dishware.gdshader")
+	clay.resource_name = "glazed_ceramic"
+	clay.set_shader_parameter(&"motif", motif)
+	clay.set_shader_parameter(&"radius", r)
+	var skin := TexBaker.get_set(&"glazed_ceramic")
+	if not skin.is_empty():
+		clay.set_shader_parameter(&"tex_col", skin.albedo)
+		clay.set_shader_parameter(&"tex_relief", skin.relief)
+	var shift := k.shift
+	k.shift = false
+	k.tint = c
+	k.lathe(PropWalls.profile(w), Kit.HERE, clay, 0.0015, 40)
+	k.shift = shift
+	k.tint = Color.WHITE
+	var shell: Kit.Buf = k._bufs[clay]
+	clay.set_shader_parameter(&"circumference", shell.uv[40].x)
+	if holds == "cereal":
+		_cereal(fill, r)
+	elif holds in ["nuts", "rings and earrings"]:
+		var well := Kit._soften(Kit._points2(w["in"]), 0.0015, false)
+		var saved := fill.frame
+		fill.frame = saved * Transform3D(Basis.from_scale(Vector3.ONE * 0.001), Vector3.ZERO)
+		if holds == "nuts": _bowl_nuts(fill, well, r)
+		else: _bowl_jewellery(fill, well)
+		fill.frame = saved
+		fill.tint = Color.WHITE
+
+
+## Place each piece against the turned facets. A ring or earring often
+## spans more than one sector, so use the actual lowest point over the dish.
+static func _bowl_seat(fill: Kit, first: Dictionary, well: Array[Vector2]) -> void:
+	var rise := -INF
+	for m: Material in fill._bufs:
+		var b: Kit.Buf = fill._bufs[m]
+		for i in range(first.get(m, 0), b.v.size()):
+			var p := Vector2(b.v[i].x, b.v[i].z)
+			rise = maxf(rise, _bowl_height(p, well) - b.v[i].y)
+	for m: Material in fill._bufs:
+		var b: Kit.Buf = fill._bufs[m]
+		for i in range(first.get(m, 0), b.v.size()): b.v[i].y += rise
+		first[m] = b.v.size()
+
+
+static func _bowl_height(p: Vector2, well: Array[Vector2]) -> float:
+	var a := fposmod(p.angle(), TAU / 40.0) - PI / 40.0
+	var d := p.length() * cos(a) / cos(PI / 40.0)
+	for j in range(1, well.size()):
+		if d > well[j].x: continue
+		var u := inverse_lerp(well[j - 1].x, well[j].x, d)
+		return lerpf(well[j - 1].y, well[j].y, u)
+	return well[-1].y
+
+
+## The light lost between a small object and the glazed clay falls
+## inside a shadow texel. Keep the contact with the detachable contents
+## so it leaves with them, including when the dish is broken.
+static func _bowl_contact() -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.resource_name = "dish_contact"
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	# Only attenuate light. Even a dark tint gives the rings a halo at night.
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.disable_fog = true
+	mat.vertex_color_use_as_albedo = true
+	return mat
+
+
+static func _bowl_contact_patch(fill: Kit, first: Dictionary, well: Array[Vector2], mat: Material,
+		at: Transform3D, radii: Vector2, hollow := false) -> void:
+	var n := 22 if hollow else 12
+	fill.sheet(n, 3, func(u: float, v: float) -> Vector3:
+		var t := lerpf(0.42 if hollow else 0.005, 1.0, v)
+		var pt := at * Vector3(cos(TAU * u) * t * radii.x, 0, -sin(TAU * u) * t * radii.y)
+		pt.y = _bowl_height(Vector2(pt.x, pt.z) * 0.001, well) * 1000.0 + 0.12
+		return pt, Kit.HERE, mat)
+	var b: Kit.Buf = fill._bufs[mat]
+	var start: int = first.get(mat, 0)
+	var opacity := [0.0, 0.27, 0.31, 0.0] if hollow else [0.80, 0.65, 0.37, 0.0]
+	for row in 4:
+		for col in n + 1:
+			b.c[start + row * (n + 1) + col] = Color(0, 0, 0, opacity[row])
+	first[mat] = b.v.size()
+
+
+static func _bowl_rest(x: float, z: float, degrees: float, grade: float) -> Transform3D:
+	var up := (Vector3.UP + Vector3(-x, 0, -z).normalized() * grade).normalized()
+	return Transform3D(Basis(Quaternion(Vector3.UP, up)) * Basis(Vector3.UP, deg_to_rad(degrees)), Vector3(x, 0, z))
+
+
+## Kind, centre in the well in mm, rotation and size. Leave little gaps
+## between the kernels and let the outer ones tip up the side of the dish.
+const BOWL_MIX := [
+	[0, 0, 0.1, 81, 0.95], [1, -18.1, -7.2, 11, 0.98], [1, -0.7, -19.7, 5, 1.02],
+	[2, -12.1, 16.9, 123, 0.94], [0, 17, -11.7, 35, 0.9], [1, 7.3, 18.5, 57, 1.02],
+	[0, -33, 6.1, 110, 0.95], [2, -18.4, -28, 53, 1.0], [1, 21.2, 6.7, 297, 0.97],
+	[2, -34.6, -13.8, 150, 0.87], [0, 3.2, -40.4, 133, 0.99], [1, -2.1, 34.7, 112, 0.98],
+	[0, -37.6, -35.1, 201, 0.91], [2, -30.1, 26.5, 168, 0.89], [1, 22.8, -30.4, 31, 1.01],
+	[1, -52.6, -0.3, 160, 0.99], [2, 24.7, 25.9, 214, 0.88], [1, -19, -47.8, 218, 0.93],
+	[0, -53.7, -22.3, 101, 0.93], [1, 38.1, -9.6, 239, 1.05], [2, -50.6, 20.5, 7, 0.95],
+	[1, -17.2, 44.2, 83, 0.98], [0, 15.3, 45.6, 29, 0.99], [1, 39.3, 10.1, 344, 1.03],
+	[2, -5.7, -59.2, 231, 0.89], [0, 20.3, -55.2, 157, 0.97]]
+
+
+static func _bowl_nuts(fill: Kit, well: Array[Vector2], radius: float) -> void:
+	var shell := ShaderMaterial.new()
+	shell.shader = preload("res://shaders/house/dishware.gdshader")
+	shell.set_shader_parameter(&"motif", 6)
+	shell.set_shader_parameter(&"radius", radius)
+	var first := {}
+	var contact := _bowl_contact()
+	var scale := radius / 0.085
+	for i in BOWL_MIX.size():
+		var q: Array = BOWL_MIX[i]
+		var which: int = q[0]
+		var grade := lerpf(0.056, 0.65, smoothstep(31, 45, Vector2(q[1], q[2]).length()))
+		var at := _bowl_rest(q[1] * scale, q[2] * scale, q[3], grade)
+		at.basis = at.basis.scaled(Vector3.ONE * float(q[4]) * scale)
+		var dark := Color(["995025", "80391a", "d69950"][which])
+		var pale := Color(["c97f3e", "ad5826", "f8d997"][which])
+		fill.tint = Color(dark.lerp(pale, 0.5 + 0.48 * sin(i * 13.918)), 0.2 + 0.3 * which)
+		var sides := 10
+		var roll := 8.0 * cos(0.87 * i)
+		if which == 0:
+			# The almond has one pointed end and a flattened cross section.
+			var squash := Transform3D(Basis.from_scale(Vector3(1.0, 1.0, 0.70)), Vector3.ZERO)
+			fill.lathe([[0, -10.2], [4.6, -8.7], [6.49, -4.4], [6.83, -0.3],
+				[5.52, 4.43], [2.8, 8.3], [0, 10.95]], at * Kit.put(0, 0, 0, 0, 90, roll) * squash, shell, 0, sides)
+		elif which == 1:
+			# A flat basal scar and a narrow beak break the hazelnut's outline.
+			sides = 11
+			fill.lathe([[0, -7.18], [4.17, -6.84], [7.05, -4.35], [8.05, -0.62],
+				[7.32, 3.41], [5.1, 6.49], [2.21, 7.63], [0, 8.87]],
+				at * Kit.put(0, 0, 0, 0, 87.0 + 6 * roll), shell, 0, sides)
+		else:
+			var path := []
+			for angle: int in [-127, -121, -104, -78, -52, -26, 0, 26, 52, 78, 104, 121, 127]:
+				var a := deg_to_rad(angle)
+				path.append(Vector3(5.58 * cos(a), 0.92 * sin(2 * a), 5.46 * sin(a)))
+			sides = 6
+			fill.tube(path, [0.01, 1.78, 2.89, 3.5, 3.95, 4.24, 4.36, 4.37, 4.36, 3.91, 3.15, 1.74, 0.01],
+				at * Kit.put(0, 0, 0, 0, roll), shell, false, 0, sides)
+		var b: Kit.Buf = fill._bufs[shell]
+		var start: int = first.get(shell, 0)
+		var rows := (b.v.size() - start) / (sides + 1)
+		for j in range(start, b.v.size()):
+			var col := (j - start) % (sides + 1)
+			var row := (j - start) / (sides + 1)
+			b.uv[j] = Vector2(float(col) / sides, float(row) / (rows - 1))
+		_bowl_seat(fill, first, well)
+		var radii: Vector2 = [Vector2(9.4, 13.5), Vector2(11.0, 11.0), Vector2(10.0, 11.5)][which]
+		if which == 2: at = at * Kit.put(1.3, 0, 0)
+		_bowl_contact_patch(fill, first, well, contact, at, radii)
+
+
+static func _bowl_jewellery(fill: Kit, well: Array[Vector2]) -> void:
+	var metal := Mats.plain(Color.WHITE, 0.235, 1.0)
+	var stone := Mats.plain(Color.WHITE, 0.16, 0.28)
+	var first := {}
+	var contact := _bowl_contact()
+	# The two hooks lie in different directions beside three worn bands.
+	var pieces := [Vector3(-22, 5, 18), Vector3(0.7, 11.5, 10), Vector3(-8.2, -12.6, 53),
+		Vector3(20.5, 10.2, 16), Vector3(22.2, -14.5, 149)]
+	for i in pieces.size():
+		var pose: Vector3 = pieces[i]
+		var at := _bowl_rest(pose.x, pose.y, pose.z, 0.04535)
+		if i < 3: _bowl_ring(fill, at, metal, stone, i)
+		else: _bowl_drop(fill, at, metal, stone)
+		_bowl_seat(fill, first, well)
+		if i < 3:
+			_bowl_contact_patch(fill, first, well, contact, at, Vector2.ONE * (12.0 if i == 1 else 11.4), true)
+		else:
+			_bowl_contact_patch(fill, first, well, contact, at * Kit.put(0, 0, 7.1), Vector2(5.3, 7.0))
+			_bowl_contact_patch(fill, first, well, contact, at * Kit.put(1.2, 0, -4.7), Vector2(3.8, 6.2))
+
+
+static func _bowl_ring(k: Kit, at: Transform3D, metal: Material, stone: Material, style: int) -> void:
+	var silver := style == 2
+	var band := Color("d6dfdf") if silver else Color("f8bf6c")
+	k.tint = band
+	var width := 4.5 if style == 1 else (2.0 if silver else 2.95)
+	var r := 8.55 if style == 1 else 8.04
+	var outer := r + (1.28 if silver else 1.94)
+	k.lathe([[r + 0.25, 0], [outer - 0.43, 0], [outer, 0.46], [outer + 0.08, width * 0.46],
+		[outer, width - 0.46], [outer - 0.43, width], [r + 0.25, width], [r, width - 0.31],
+		[r, 0.3], [r + 0.25, 0]], at, metal, 0, 24)
+	if style == 1:
+		k.tint = Color("bd7254")
+		k.lathe([[r + 1.22, width - 0.03], [r + 1.14, width + 0.063],
+			[r + 0.64, width + 0.063], [r + 0.57, width - 0.03]], at, metal, 0, 24)
+	elif silver:
+		for i in range(-2, 3):
+			var claw := at * Kit.put(0, 0, 0, 11.6 * i) * Kit.put(0, 1.87, -8.92)
+			k.tint = Color("3b7580") if i % 2 else Color("c0ebea")
+			k.lathe([[0.79, 0], [0.84, 0.33], [0.53, 0.84], [0, 0.91]], claw, stone, 0, 7)
+	else:
+		# A raised, tilted bezel seats the oval garnet on the shoulder.
+		var setting := at * Kit.put(0, 2.67, -9.67, 0, -49)
+		setting.basis = setting.basis * Basis.from_scale(Vector3(1.19, 1, 0.90))
+		k.lathe([[0, -1.0], [2.30, -0.84], [2.94, 0.18], [3.18, 0.82],
+			[3.01, 1.10], [2.61, 1.12], [0, 0.8]], setting, metal, 0, 14)
+		_bowl_garnet(k, setting, stone)
+
+
+static func _bowl_garnet(k: Kit, at: Transform3D, stone: Material) -> void:
+	var garnet := Color("951f38")
+	for j in 12:
+		var a := Vector3(cos(j * TAU / 12), 0, -sin(j * TAU / 12))
+		var b := Vector3(cos((j + 1) * TAU / 12), 0, -sin((j + 1) * TAU / 12))
+		k.tint = garnet.lerp(Color("d54954"), 0.34 + 0.30 * sin(5.83 * j))
+		k.quad(at * (a * 2.86 + Vector3.UP * 0.94), at * (a * 1.73 + Vector3.UP * 2.15),
+			at * (b * 1.73 + Vector3.UP * 2.15), at * (b * 2.86 + Vector3.UP * 0.94), stone)
+	k.tint = garnet
+	k.lathe([[1.73, 2.15], [0, 2.15]], at, stone, 0, 12)
+
+
+static func _bowl_drop(k: Kit, at: Transform3D, metal: Material, stone: Material) -> void:
+	var gold := Color("efb35f")
+	k.tint = gold
+	var hook := [Vector3(2.3, 0.45, 0.7), Vector3(3.6, 0.50, -4.6), Vector3(3.8, 0.49, -7.1),
+		Vector3(3.67, 0.50, -7.91), Vector3(3.37, 0.51, -8.7), Vector3(2.91, 0.53, -9.35),
+		Vector3(2.31, 0.54, -9.83), Vector3(1.55, 0.56, -10.07), Vector3(0.8, 0.57, -10.11),
+		Vector3(0.09, 0.60, -9.96), Vector3(-0.53, 0.64, -9.61), Vector3(-1.01, 0.67, -9.03),
+		Vector3(-1.31, 0.70, -8.32), Vector3(-1.38, 0.8, -6.56),
+		Vector3(-0.52, 1.03, -3.65), Vector3(0, 1.26, -1.1)]
+	k.tube(hook, 0.37, at, metal, false, 1, 5)
+	k.tint = Color("f4e2d1")
+	k.sphere(Vector3.ONE * 1.46, at * Kit.put(-0.46, 1.49, -3.72), stone, 10)
+	k.tint = gold
+	k.lathe([[1.09, -0.31], [1.52, -0.31], [1.74, 0], [1.51, 0.32], [1.09, 0.32],
+		[1.09, -0.31]], at * Kit.put(0, 1.31, 0), metal, 0, 10)
+	var cap := at * Kit.put(0, 1.81, 1.28, 0, 77)
+	k.lathe([[0, -0.34], [0.55, 0], [0.54, 0.9], [1.48, 1.54], [1.95, 2.41],
+		[1.86, 2.66], [0, 2.58]], cap, metal, 0, 10)
+	k.tint = Color("278e86")
+	k.lathe([[0, 2.1], [1.61, 2.45], [2.41, 4.06], [3.37, 6.49], [3.49, 7.82],
+		[2.79, 9.72], [1.31, 10.77], [0, 11.02]], cap, stone, 0, 11)
+
+
 ## Drinking glasses keep the shatter profile's contact, shoulders, well and
 ## rim. The stem and bowl are one continuous skin, with no internal caps.
 static func _drink(k: Kit, fill: Kit, kind: StringName, o: Dictionary) -> void:
@@ -202,15 +433,16 @@ static func _drink(k: Kit, fill: Kit, kind: StringName, o: Dictionary) -> void:
 	else:
 		# The heel rests on a narrow annulus. The inside is smooth, even
 		# below the cut panels, so the water can reach the wall all round.
-		k.lathe([[0, 0.00108], [0.024, 0.00072], [0.027, 0.00059], [0.02835, 0],
+		var profile := [[0, 0.00108], [0.024, 0.00072], [0.027, 0.00059], [0.02835, 0],
 			[0.02968, 0], [0.03041, 0.00041], [0.03179, 0.00179], w.out[2],
 			[0.03212, 0.005], [0.03225, 0.0085], [0.03243, 0.013],
 			[0.03398, 0.053], [0.03421, 0.059], [0.03464, 0.070],
 			[0.03645, 0.1167], [0.036472, 0.11746], [0.03636, 0.1179],
 			[0.03606, 0.11821], [0.03574, 0.1183], [0.03538, 0.11823],
 			[0.03512, 0.11798], [0.035, 0.1175], [0.03056, 0.0115],
-			[0.03044, 0.01047], [0.02955, 0.010], w["in"][0]], Kit.HERE, crystal, 0.0, 48)
-		_drink_flutes(k._bufs[crystal])
+			[0.03044, 0.01047], [0.02955, 0.010], w["in"][0]]
+		k.lathe(profile, Kit.HERE, crystal, 0.0, 48)
+		_drink_flutes(k._bufs[crystal], profile.size())
 	k.shift = shift
 	if o.has("holds"): _drink_fill(fill, stem, o.holds)
 
@@ -229,28 +461,34 @@ static func _crystal(form: int) -> ShaderMaterial:
 
 ## Eight shallow thumb cuts with arched ends. Carry the new tangents and
 ## normals across the seam so the room reflections bend with the facets.
-static func _drink_flutes(b: Kit.Buf) -> void:
+static func _drink_flutes(b: Kit.Buf, rows: int) -> void:
+	# FineKit adds sides to giant tumblers. This material belongs to just one
+	# unrounded lathe, so each profile point has a ring with one duplicate seam.
+	var stride := b.v.size() / rows
+	var sides := stride - 1
 	var cut: Array[float] = [0.00032, 0.00064, 0.00054, 0.0]
-	for i in 49:
-		var depth := 0.5 - 0.5 * cos(TAU * (i % 6) / 6.0)
+	for i in stride:
+		var angle := TAU * (i % sides) / sides
+		var depth := 0.5 - 0.5 * cos(8.0 * angle)
 		var arch := sqrt(depth)
-		var radial := Vector3(cos(TAU * i / 48.0), 0, -sin(TAU * i / 48.0))
+		var radial := Vector3(cos(angle), 0, -sin(angle))
 		for row in range(9, 13):
-			var a := row * 49 + i
+			var a := row * stride + i
 			var y := b.v[a].y
 			if row == 9: y += 0.0016 * (1.0 - arch)
 			if row >= 11: y += 0.014 * (arch - 0.45)
 			var r := 0.032 + (y - 0.002) * 0.0045 / 0.116 - cut[row - 9] * depth
 			b.v[a] = radial * r + Vector3.UP * y
 	for row in range(8, 14):
-		for i in 49:
-			var a := row * 49 + i
-			var du := (b.v[row * 49 + (i + 1) % 48] - b.v[row * 49 + (i + 47) % 48]).normalized()
-			var lo := (b.v[a] - b.v[a - 49]).normalized()
-			var hi := (b.v[a + 49] - b.v[a]).normalized()
+		var first := row * stride
+		for i in stride:
+			var a := first + i
+			var du := (b.v[first + (i + 1) % sides] - b.v[first + (i + sides - 1) % sides]).normalized()
+			var lo := (b.v[a] - b.v[a - stride]).normalized()
+			var hi := (b.v[a + stride] - b.v[a]).normalized()
 			var n := du.cross(lo + hi).normalized()
 			var radial := Vector3(b.v[a].x, 0, b.v[a].z).normalized()
-			# Preserve the bite of the facets between the six samples of each cut.
+			# Preserve the bite of each facet between samples.
 			var around := Vector3.UP.cross(radial)
 			n = (n + 0.82 * around * around.dot(n)).normalized()
 			var t := du.slide(n).normalized()

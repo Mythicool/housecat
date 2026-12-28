@@ -13,6 +13,8 @@ const ADAPT := 0.85              ## 1 would make every room equally bright
 const DARKEST := 0.055           ## below this the eye gives up
 const FADE := 0.6                ## seconds that a mood needs to come and to go
 
+const BENCH_MSAA := {"off": Viewport.MSAA_DISABLED, "2": Viewport.MSAA_2X, "4": Viewport.MSAA_4X, "8": Viewport.MSAA_8X}
+
 var env: Environment
 var sun: DirectionalLight3D
 var moon: DirectionalLight3D
@@ -141,9 +143,19 @@ func _ready() -> void:
 	w.environment = env
 	add_child(w)
 	add_child(Dust.make())
-	Quality.apply(get_viewport(), env)
-	Cfg.changed.connect(func(k: String) -> void:
-		if k in ["video/quality", "video/render_scale"]: Quality.apply(get_viewport(), env))
+	# Boot only. Both quality and render scale can change MSAA and invalidate pipelines.
+	var vp := get_viewport()
+	Quality.apply(vp, env)
+	if World.is_test and World.arg("auto") in ["t_cost", "t_stutter"]:
+		# Finalize the benchmark override in this same boot step, before drawing the house.
+		if World.args.has("msaa"):
+			var mode := World.arg("msaa")
+			if BENCH_MSAA.has(mode):
+				vp.msaa_3d = BENCH_MSAA[mode] as Viewport.MSAA
+			else:
+				print("RESULT BAD, use --msaa=off, 2, 4 or 8 in separate runs")
+				get_tree().quit(2)
+		print("  Fixed MSAA %s, quality %s, scale %.2f. Compare --msaa=off, 2, 4 or 8 in separate runs." % [BENCH_MSAA.find_key(vp.msaa_3d), Cfg.v("video/quality"), vp.scaling_3d_scale])
 	bounce = Bounce.new(clouds)
 	_follow_clock(true)
 

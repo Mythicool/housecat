@@ -5,7 +5,7 @@ extends RefCounted
 const MARKS := preload("res://shaders/cat/marks.gdshaderinc")
 const EYE_SHAPE := preload("res://shaders/cat/eye_shape.gdshaderinc")
 const NOSE_MESH := preload("res://shaders/cat/nose_mesh.gdshaderinc")
-const EYE_BIG := 1.12            ## the same number as in shaders/cat/eye_shape.gdshaderinc
+const EYE_BIG := 1.04            ## the same number as in shaders/cat/eye_shape.gdshaderinc
 const BALL := 10.3               ## same numbers as in shaders/cat/eye.gdshader, millimetres
 const CORNEA := 8.9
 const CORNEA_AT := 2.65

@@ -16,7 +16,7 @@ class Look:
 	var sight := 12.0                ## not drawn from farther away than this (metres)
 
 const NOT_LOOKS := ["title", "worth", "hook", "inner_floor", "stands"]
-const NAMED := [&"figure", &"carving"]          ## the title says which one it is
+const NAMED := [&"figure", &"carving", &"book"]          ## the title says which one it is
 const THIN := 0.004              ## nothing collides with less than this thickness, or it falls through
 
 static var _made := {}
@@ -67,7 +67,7 @@ static func _shade(k: Kit, l: Look) -> ArrayMesh:
 	var parts := 0
 	var dark := PackedVector3Array()
 	for mat: Material in k._bufs:
-		if mat.resource_name in [&"glass", &"frosted"]: continue
+		if mat.resource_name in [&"glass", &"frosted", &"dish_contact"]: continue
 		var b: Kit.Buf = k._bufs[mat]
 		var base := float(v.size())
 		v.append_array(b.v)

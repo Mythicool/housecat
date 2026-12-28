@@ -19,7 +19,10 @@ function Wait-Place([int]$most, [double]$needs) {
 		$runs = @(Get-Process -Name 'Godot_v*_win64' -ErrorAction Ignore).Count
 		$free = (Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory / 1MB
 		$last = if (Test-Path "$far/last_start") { ((Get-Date) - (Get-Item "$far/last_start").LastWriteTime).TotalSeconds } else { 99 }          # the game before this one has to take its memory first
-		$go = $ahead -eq 0 -and $last -gt 3 -and $runs -lt $most -and ($free -gt $needs -or $runs -eq 0)
+		$grow = 0.0          # what games younger than 90 s may still take: one was seen at 6.5 GB
+		Get-Process -Name 'Godot_v*_win64' -ErrorAction Ignore | Where-Object { ((Get-Date) - $_.StartTime).TotalSeconds -lt 90 } | ForEach-Object { $grow += [math]::Max(0, 6.5 - $_.PrivateMemorySize64 / 1GB) }
+		$room = $free - $grow - 4          # 4 GB always stay free for the one who works on this computer
+		$go = $ahead -eq 0 -and $last -gt 3 -and $runs -lt $most -and $room -gt $(if ($runs) { $needs + 2 } else { 3 })
 		if ($go) { Set-Content "$far/last_start" $PID; Remove-Item "$far/first_$PID" -ErrorAction Ignore }
 		$gate.ReleaseMutex()
 		if ($go) { break }

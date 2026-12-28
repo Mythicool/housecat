@@ -111,24 +111,26 @@ static func _make() -> void:
 		"tail_up": [-6, 0, 2], "ears": [-0.8, -0.7, -0.8], "face": [0.5, 0, 0], "look": [0.0, 0.0, 1]})
 
 	# --- at rest ---
-	_pose(&"sit", &"stand", {"hips": [0, 60, 72], "turn": [63, 0, 0], "low": [-13, 0, 0], "high": [-4, 0, 0], "neck": [36, 25, 0], "head": [-3, 0, 0],
-		"hind": [47, 2, -18], "front": [25, 0, -92], "lay_hind": [72, 14, 1], "lay_front": [0, 6, 1], "bend": [0.55, 0.05, 0],
-		"tail_up": [-34, -2, 0], "tail_side": [34, 105, 172], "ears": [0.15, 0.05, 0.0]})
-	_pose(&"loaf", &"stand", {"hips": [0, 81, 84], "turn": [34, 0, 0], "low": [-34, 0, 0], "high": [-28, 0, 0], "neck": [50, 2, 0], "head": [-5, 0, 0],
-		"hind": [44, 2, 34], "fl": [12, 12, -90], "fr": [15, 5, -82], "lay_hind": [69, 6, 1], "lay_front": [160, -34, 1], "bend": [0.34, 0.30, 0],
+	# In a loaf the forearms carry weight on the folded wrists, with the toes tucked up.
+	# On one side the paw pads face sideways. Leave room for the width of the paw under the ankle.
+	_pose(&"sit", &"stand", {"hips": [0, 68, 72], "turn": [63, 0, 0], "low": [-13, 0, 0], "high": [-7, 0, 0], "neck": [36, 25, 0], "head": [-3, 0, 0],
+		"hind": [47, 2, -18], "front": [25, 0, -92], "lay_hind": [59, 14, 1], "lay_front": [0, 6, 1], "bend": [0.55, 0.05, 0],
+		"tail_up": [-31, -2, 0], "tail_side": [34, 105, 172], "ears": [0.15, 0.05, 0.0]})
+	_pose(&"loaf", &"stand", {"hips": [0, 84, 84], "turn": [34, 0, 0], "low": [-34, 0, 0], "high": [-28, 0, 0], "neck": [50, 2, 0], "head": [-5, 0, 0],
+		"hind": [45, 0, 34], "fl": [16, 19, -110], "fr": [16, 17, -104], "lay_hind": [69, 6, 1], "lay_front": [165, -50, 1], "bend": [0.35, 0.025, 0],
 		"tail_up": [-40, -14, -8], "tail_side": [58, 128, 178], "face": [0.22, 0, 0], "look": [0.9, 0.8, 1]})
 	# the hips lie on the right side, the chest is upright, the front legs lie ahead like those of a sphinx
-	_pose(&"lie", &"stand", {"hips": [16, 56, 100], "turn": [13, -16, -62], "low": [-3, 9, 26], "high": [-8, 9, 30], "neck": [40, 20, 0], "head": [-4, 0, 0],
-		"hl": [128, 30, 74], "hr": [-104, 4, 34], "fl": [40, 0, -192], "fr": [30, 0, -178], "lay_hind": [8, 0, 0], "lay_front": [54, 2, 1], "bend": [0, 0.35, 1],
+	_pose(&"lie", &"stand", {"hips": [16, 62, 100], "turn": [13, -16, -62], "low": [-3, 9, 26], "high": [-10, 9, 30], "neck": [40, 20, 0], "head": [-4, 0, 0],
+		"hl": [128, 30, 74], "hr": [-104, 8, 34], "fl": [35, 0, -194], "fr": [32, 0, -184], "lay_hind": [8, 0, 0], "lay_front": [54, 2, 1], "bend": [0, 0.07, 1],
 		"tail_up": [-30, -13, -8], "tail_side": [-6, 48, 104], "face": [0.18, 0, 0], "look": [0.9, 0.8, 1]})
 	# on its right side, the belly to the left
-	_pose(&"side", &"stand", {"hips": [48, 50, 108], "turn": [0, -15, -84], "low": [0, 13, -1], "high": [0, 16, 3], "neck": [-6, -12, 0], "head": [-8, 30, -68],
-		"hl": [138, 15, 116], "hr": [-126, 3, 56], "fl": [122, 14, -128], "fr": [-124, 3, -172], "lay_hind": [6, 0, 0], "lay_front": [-34, 0, 0], "bend": [0, 0, 1],
+	_pose(&"side", &"stand", {"hips": [48, 60, 108], "turn": [0, -15, -84], "low": [0, 13, -1], "high": [-2.5, 16, 3], "neck": [-11, -16, 0], "head": [-8, 30, -68],
+		"hl": [138, 15, 116], "hr": [-126, 14, 56], "fl": [122, 14, -128], "fr": [-124, 14, -172], "lay_hind": [6, 0, 0], "lay_front": [-34, 0, 0], "bend": [0, 0, 1],
 		"tail_up": [-24, -12, -8], "tail_side": [26, 78, 128], "face": [0.8, 0, 0], "ears": [-0.1, -0.1, -0.1], "look": [0.15, 0.1, 1]})
 	# curled up on its right side: the back is a circle, the nose lies on the hind paws, the tail closes the ring
-	_pose(&"curl", &"side", {"hips": [-40, 52, 84], "turn": [0, -92, -80], "low": [0, 52, 0], "high": [0, 54, 0], "neck": [-16, -28, 0], "head": [-10, 128, -36],
-		"hl": [96, 18, -4], "hr": [-78, 4, 16], "fl": [34, 26, -34], "fr": [-10, 4, -28], "lay_hind": [10, 0, 0], "lay_front": [-60, 0, 0], "bend": [0.1, 0.1, 1],
-		"tail_up": [-26, -12, -8], "tail_side": [92, 178, 222], "face": [1, 0, 0], "ears": [-0.1, -0.15, -0.2], "look": [0, 0, 1]})
+	_pose(&"curl", &"side", {"hips": [-40, 63, 84], "turn": [0, -92, -84], "low": [0, 52, 4], "high": [-5, 54, 0], "neck": [-21, -32, 0], "head": [-10, 128, -36],
+		"hl": [93, 50, -4], "hr": [-78, 13, 16], "fl": [60, 55, -58], "fr": [-51, 15, -49], "lay_hind": [10, 0, 0], "lay_front": [60, 2, 0], "bend": [0.15, 0.05, 1],
+		"tail_up": [-26, -12, -8], "tail_side": [101, 177, 222], "face": [1, 0, 0], "ears": [-0.1, -0.15, -0.2], "look": [0, 0, 1]})
 	_pose(&"stretch", &"stand", {"hips": [0, 207, 112], "turn": [-35, 0, 0], "low": [-10, 0, 0], "high": [13, 0, 0], "neck": [30, 40, 0], "head": [8, 0, 0],
 		"hind": [36, 0, 126], "front": [40, 0, -272], "lay_front": [52, 4, 1], "bend": [0.1, 0.25, 0], "tail_up": [52, 78, 116], "ears": [-0.4, -0.1, 0.0], "face": [0.5, 0, 0], "look": [0, 0, 0]})
 	_pose(&"lunge", &"stand", {"hips": [0, 188, 92], "turn": [10, 0, 0], "low": [4, 0, 0], "high": [4, 0, 0], "neck": [32, 34, 0], "head": [12, 0, 0],

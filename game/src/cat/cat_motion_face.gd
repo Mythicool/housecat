@@ -90,12 +90,14 @@ func look(dt: float, x: Transform3D, inv: Transform3D, p: PackedVector3Array) ->
 	_noise_left -= dt
 	fright = move_toward(fright, 0.0, dt * 0.55)
 	var amount := p[P.LOOK]
-	var target: Variant = _choose(dt, x)
+	var target: Variant = m.title_gaze if m.title_paw is Vector3 else _choose(dt, x)
 	var still := cat.mode == Cat.Mode.GROUND and absf(cat.speed) < 0.3
 	var quick := 13.0
 	var want := Vector2(0.0, p[P.HEAD].x)
+	var distance := 1.5
 	if target != null:
 		var d := inv * (target as Vector3) - m.rig.head_at
+		distance = clampf(d.length() - 0.055, 0.23, 8.0)  # from the eye plane, just ahead of the head joint
 		if d.length() > 0.05: want = Vector2(atan2(-d.x, -d.z), atan2(d.y, Vector2(d.x, d.z).length()))
 		if absf(want.x) > 2.5: want.x = 2.5 * signf(_hold.x if absf(_hold.x) > 0.2 else want.x)       # behind the cat: do not flip from side to side
 	elif not still and cat.mode == Cat.Mode.GROUND:
@@ -104,10 +106,12 @@ func look(dt: float, x: Transform3D, inv: Transform3D, p: PackedVector3Array) ->
 		if cat.wish.length_squared() > 0.04: lead = clampf(wrapf(atan2(-cat.wish.x, -cat.wish.z) - cat.yaw, -PI, PI), -1.1, 1.1) * 0.85
 		want = Vector2(lead, -0.05 if cat.pose != &"sneak" else -0.10)
 		quick = 17.0
-	if still and target != null and _glance_left > 0.0: want += _glance
+	if still and target != null and _glance_left > 0.0 and m.title_paw == null: want += _glance
 	want.x = clampf(want.x, -1.42, 1.42)
 	want.y = clampf(want.y, -1.0, 0.85)
 	_want = want
+	# Smooth inverse distance, proportional to the small turn each eye makes.
+	body.focus_distance = 1.0 / lerpf(1.0 / maxf(0.23, body.focus_distance), 1.0 / distance, 1.0 - exp(-25.0 * dt))
 	# hold still for small changes, then go there at once
 	if want.distance_to(_hold) > (0.055 if still else 0.0): _hold = want
 	if m.gait.moving: yaw -= cat.turn * dt * 0.8                     # the head does not take part in the turn of the body

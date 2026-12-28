@@ -23,8 +23,12 @@ func build(shell: Node3D) -> void:
 	_glow = g
 	await shell.draw("Control", &"control", _room)
 	await shell.draw("Stair", &"control", _stair)
-	var glass := Steel.acrylic(Color(0.72, 0.86, 0.86, 0.10))
-	await shell.draw("Glass", &"control", func(k: Kit) -> void: k.box(Vector3(7.8, 1.9, 0.012), Vector3(0, 5.95, -16.54), glass, 0.0), false)
+	# One optical surface. The 4 cm collision pane stays in _bodies.
+	var glass := Steel.own("control_glass")
+	glass.resource_name = "glass"
+	await shell.draw("Glass", &"control", func(k: Kit) -> void:
+		k.quad(Vector3(3.9,6.9,-16.54), Vector3(-3.9,6.9,-16.54),
+				Vector3(-3.9,5.0,-16.54), Vector3(3.9,5.0,-16.54), glass), false)
 	_bodies(shell)
 	Steel.sign(shell.depot.call(&"zone", &"control"), "CONTROL", Kit.put(-39.0, 7.12, -16.41), Vector2(1.7, 0.26), Color(0.93, 0.92, 0.88), Color(0.05, 0.12, 0.22))
 

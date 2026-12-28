@@ -44,6 +44,7 @@ var _treats := 0
 var _at_door := 0.0
 var _slow := false
 var _saucer: Node3D
+var _saucer_target: Variant = null
 var _tick := 0
 var _said := 0
 var _leaves := false             ## the last bow has been ordered
@@ -59,6 +60,7 @@ func _init(of: Deed) -> void:
 
 
 func _ready() -> void:
+	set_process(false)
 	_robin = World.human as Human                # their mind wakes up later than this
 	if _robin == null: return
 	HumanMind.add_scene(&"staff_begin", _hand_over)
@@ -66,6 +68,7 @@ func _ready() -> void:
 	HumanMind.add_scene(&"staff_treat", _serve)
 	HumanMind.add_scene(&"staff_thanks", _thank)
 	HumanMind.add_scene(&"staff_end", _wake_up)
+	HumanMind.add_scene(&"staff_door", _open_door)
 	deed.taken.connect(func(id: StringName, first: bool) -> void: if first and id in Belongings.BIG and deed.big() == Belongings.BIG.size(): begin())
 	Bus.spells_end.connect(func(why: StringName) -> void: if why in ENDS: off())
 	Bus.prop_broke.connect(_on_broke)
@@ -114,7 +117,10 @@ func off() -> void:
 
 
 func _process(_dt: float) -> void:
-	if is_instance_valid(_saucer): _saucer.global_transform = Transform3D(Basis(Vector3.UP, _robin.yaw), _robin.motion.palm(1).origin - Vector3.UP * LawThings.ON_HAND - _robin.global_basis.z * 0.015)
+	if not is_instance_valid(_saucer) or not is_instance_valid(_robin):
+		set_process(false)
+		return
+	_saucer.global_transform = Transform3D(Basis(Vector3.UP, _robin.yaw), _robin.motion.palm(1).origin - Vector3.UP * LawThings.ON_HAND - _robin.global_basis.z * 0.015)
 
 
 func _physics_process(dt: float) -> void:
@@ -165,7 +171,20 @@ func _look_for_doors() -> void:
 	var d: Door = DoorService.now.door_at(c.global_position) if DoorService.now and absf(c.speed) < 0.3 and c.mode == Cat.Mode.GROUND else null
 	_at_door = _at_door + 0.2 if d else 0.0
 	if _at_door < 0.9 or d.locked or not _robin.mind.cool(&"staff_door", 20.0): return
-	DoorService.now.call_robin(d)
+	if _robin.motion.face.asleep or _robin.motion.posture == &"lie" or _robin.mind.scene and _robin.mind.scene.id in DoorService.NOT_NOW: return
+	# An unasked opening must not enter the door service's teasing scene.
+	_robin.mind.want(&"staff_door", HumanMind.REACT, d, 25.0)
+
+
+func _open_door(s: MindScene) -> void:
+	var d := s.thing() as Door
+	if left <= 0.0 or not is_instance_valid(d) or d.locked or not d.is_shut(): return
+	var r := s.human
+	var inside := Plan.room_at(r.global_position) == StringName(Plan.OPENINGS[d.title].into)
+	var to := d.place(d.wide * 0.5, -0.65 if inside else 0.65)
+	# The usual trip opens the door and releases its own hand when stopped.
+	await s.order(r.go_to.bind(to), 45.0, func() -> void:
+		if left <= 0.0 or not is_instance_valid(d) or d.angle > 1.3: r.stop())
 
 
 func _on_broke(_prop: Node, pos: Vector3, by_cat: bool) -> void:
@@ -302,13 +321,29 @@ func _serve(s: MindScene) -> void:
 	await s.wait(0.7)
 	if s.over: return
 	_saucer = _make_saucer()
-	r.reach("r", HouseLaw.now.things.before("r"), &"up")
+	_saucer_target = HouseLaw.now.things.before("r")
+	r.reach("r", _saucer_target, &"up")
 	r.grip("r", 0.06)
 	r.look(cat())
 	var there := await s.near(cat().global_position, 0.75)
 	if s.over or not there: return _put_away(r)
 	var at := r.global_transform * Vector3(0.08, 0.0, -0.46)
-	r.reach("r", at + Vector3.UP * 0.05, &"up")            # the hand goes down with the knees
+	# The saucer stays before furniture instead of sliding under it.
+	var from := r.global_position + Vector3.UP * 0.4
+	var hit := World.ray(from, at + Vector3.UP * 0.4, World.SOLID)
+	if not hit.is_empty(): at = Vector3(hit.position.x, at.y, hit.position.z) - (at - r.global_position).normalized() * 0.15
+	# The blanket overhangs the frame above the ray. Leave room for the saucer's rim.
+	var low: Vector3 = Belongings.ROWS[&"bed"][1]
+	var high: Vector3 = Belongings.ROWS[&"bed"][2]
+	const CLEARANCE := 0.085
+	var bed := Rect2(Vector2(low.x, low.z), Vector2(high.x - low.x, high.z - low.z)).grow(CLEARANCE)
+	if bed.has_point(Vector2(at.x, at.z)):
+		if r.global_position.x >= high.x: at.x = bed.end.x
+		elif r.global_position.x <= low.x: at.x = bed.position.x
+		elif r.global_position.z >= high.z: at.z = bed.end.y
+		elif r.global_position.z <= low.z: at.z = bed.position.y
+	_saucer_target = at + Vector3.UP * 0.05
+	r.reach("r", _saucer_target, &"up")            # the hand goes down with the knees
 	await s.order(r.crouch.bind(34.0, 0.92), 3.0)
 	await s.wait(0.5)
 	if s.over: return _put_away(r)
@@ -328,11 +363,17 @@ func _serve(s: MindScene) -> void:
 func _put_away(r: Human) -> void:
 	if is_instance_valid(_saucer): _saucer.queue_free()
 	_saucer = null
-	r.let_go("r")
-	r.grip("r", -1.0)
+	set_process(false)
+	# A replacement scene keeps any hand it has already taken.
+	var arms := r.motion.arms
+	var ours := arms.job[1] == HumanMotionArms.REACH and is_same(arms.target[1], _saucer_target)
+	if ours: r.let_go("r")
+	if not is_same(_saucer_target, null) and not r.hands.holds(1) and is_equal_approx(arms.grip[1], 0.06): r.grip("r", -1.0)
+	_saucer_target = null
 
 
 func _make_saucer() -> Node3D:
+	set_process(true)
 	var n := Node3D.new()
 	n.top_level = true
 	n.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF           # it is placed with every picture, as everything in a hand

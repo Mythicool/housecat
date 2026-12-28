@@ -1,6 +1,7 @@
 extends RefCounted
 ## The looks of the sleeper: a second cat (SecondCat) in the fur of a very old marmalade, and with much more of him than there should be.
 
+const Plain := preload("res://src/under/plain.gd")
 const COAT := {fur_color = Color(0.810, 0.560, 0.330), fur_dark = Color(0.640, 0.375, 0.180), fur_pale = Color(0.950, 0.870, 0.740), fur_under = Color(0.900, 0.760, 0.580),
 	stripes = 0.80, white = 0.35, skin = Color(0.330, 0.215, 0.195), nose = Color(0.720, 0.430, 0.380)}
 const SNOOZE := &"snooze"                        ## his own pose for SecondCat.act
@@ -78,11 +79,7 @@ class Contact extends MultiMeshInstance3D:
 		soft.fill = GradientTexture2D.FILL_RADIAL
 		soft.fill_from = Vector2(0.5, 0.5)
 		soft.fill_to = Vector2(1.0, 0.5)
-		var mat := StandardMaterial3D.new()
-		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
-		mat.vertex_color_use_as_albedo = true
+		var mat := Plain.mark()
 		mat.albedo_texture = soft
 		material_override = mat
 		multimesh = MultiMesh.new()

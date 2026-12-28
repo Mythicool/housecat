@@ -6,15 +6,16 @@ extends RefCounted
 const NAMES := ["Maple", "Socks"]
 
 
-static func make(parent: Node, which: int, start: Vector3) -> SecondCat:
+static func make(parent: Node, which: int, start: Vector3, active := true) -> SecondCat:
 	# Share the player's moving shadow layer. Registering another owner
 	# of that layer with MoverLamps would also change the player's lights.
 	var guest := SecondCat.new(&"garden", World.SEE_CAT, World.SEE_CAT)
 	guest.name = NAMES[which]
 	guest.big = 1.07 if which == 0 else 0.94
 	guest.cat.size = guest.big
+	if not active: guest.park()
 	parent.add_child(guest)
-	guest.set_active(true)
+	if active: guest.set_active(true)
 	guest.ground = floor_at
 	guest.put(start, PI * 0.5)
 	guest.mood(0.5, 0.0, 0.0)

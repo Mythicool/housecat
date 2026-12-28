@@ -176,6 +176,7 @@ func _fringe() -> void:
 				Vector3(lerpf(root_x, side, 0.84) + bend * 0.5, 0.0012, -far * 0.87),
 				Vector3(side, 0.001, -far), Vector3(side - bend * 0.09, 0.0009, -far - 0.0006)],
 				[0.0015, 0.0015, 0.00135, 0.00115, 0.00090, 0], Kit.HERE, cord, false, 0, 5)
+		k.lod_edge = 0.0012
 		Kit.spread(self, "Fringe%d" % i, k.mesh(), places[i], false)
 
 

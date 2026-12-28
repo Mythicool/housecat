@@ -49,11 +49,11 @@ const WRONG := {
 	&"spoon": ["A SPOON. LATER. For the SOUP.", &"cutlery"], &"rubber_duck": ["YELLOW. A quarter inch DUCK.", &"squeak"], &"sock": ["A SOCK. Still WARM.", &"cloth"],
 	&"cucumber": ["CUCUMBER. NOT the WORST IDEA today.", &"crunch"], &"toy_mouse": ["This one has a TAIL. MINE has NO TAIL.", &"squeak"], &"keys": ["KEYS. WRONG DOOR, my FRIEND.", &"keys"],
 	&"glove": ["ONE GLOVE. Where is its BROTHER?", &"cloth"], &"sponge": ["A SPONGE. That is THINKING AHEAD.", &"cloth"], &"baguette": ["BREAD. THANK YOU. I had BREAKFAST.", &"crunch"],
-	&"feather": ["LIGHT. VERY LIGHT TOOL.", &"cloth"], &"yarn_ball": ["ROUND. WOOLLY. NO.", &"cloth"], &"ball": ["A BALL. We PLAY LATER.", &"plastic_s"], &"bouncy_ball": ["This one wants to LEAVE.", &"plastic_s"],
-	&"pen": ["A PEN. Do I SIGN the PIPE?", &"plastic_s"], &"comb": ["A COMB. Is it THAT BAD?", &"plastic_s"], &"toothbrush": ["A BRUSH. For the PIPE? CLEVER. NO.", &"plastic_s"], &"bauble": ["SHINY. TAKE it. QUICK.", &"cutlery"],
-	&"roast_chicken": ["A CHICKEN. A WHOLE CHICKEN. WHO ARE YOU?", &"cloth"], &"chicken_bones": ["BONES. I ask NOTHING.", &"wood_s"], &"plunger": ["CLOSER! MUCH CLOSER!", &"squeak"], &"spring": ["BOING. NO.", &"spring"],
-	&"hair_tie": ["That could HOLD for a WEEK.", &"cloth"], &"catnip_bag": ["Smells of HOLIDAYS.", &"cloth"], &"pet_cam": ["Somebody LOOKS at me OUT of this.", &"plastic_s"], &"egg": ["An EGG. CAREFUL. CAREFUL.", &"plastic_s"],
-	&"mug": ["COFFEE? No. NO COFFEE. PITY.", &"ceramic_s_soft"], &"remote": ["VOLUME DOWN. The PIPE does NOT care.", &"plastic_s"], &"slipper": ["A SLIPPER. MY SIZE, too.", &"cloth"], &"orange": ["An ORANGE. VITAMINS.", &"cloth"], &"apple": ["An APPLE a DAY.", &"cloth"],
+	&"feather": ["LIGHT. VERY LIGHT TOOL.", &"cloth"], &"yarn_ball": ["ROUND. WOOLLY. NO.", &"cloth"], &"ball": ["A BALL. We PLAY LATER.", &"hit_plastic_s"], &"bouncy_ball": ["This one wants to LEAVE.", &"hit_plastic_s"],
+	&"pen": ["A PEN. Do I SIGN the PIPE?", &"hit_plastic_s"], &"comb": ["A COMB. Is it THAT BAD?", &"hit_plastic_s"], &"toothbrush": ["A BRUSH. For the PIPE? CLEVER. NO.", &"hit_plastic_s"], &"bauble": ["SHINY. TAKE it. QUICK.", &"cutlery"],
+	&"roast_chicken": ["A CHICKEN. A WHOLE CHICKEN. WHO ARE YOU?", &"cloth"], &"chicken_bones": ["BONES. I ask NOTHING.", &"hit_wood_s"], &"plunger": ["CLOSER! MUCH CLOSER!", &"squeak"], &"spring": ["BOING. NO.", &"spring"],
+	&"hair_tie": ["That could HOLD for a WEEK.", &"cloth"], &"catnip_bag": ["Smells of HOLIDAYS.", &"cloth"], &"pet_cam": ["Somebody LOOKS at me OUT of this.", &"hit_plastic_s"], &"egg": ["An EGG. CAREFUL. CAREFUL.", &"hit_plastic_s"],
+	&"mug": ["COFFEE? No. NO COFFEE. PITY.", &"hit_ceramic_s_soft"], &"remote": ["VOLUME DOWN. The PIPE does NOT care.", &"hit_plastic_s"], &"slipper": ["A SLIPPER. MY SIZE, too.", &"cloth"], &"orange": ["An ORANGE. VITAMINS.", &"cloth"], &"apple": ["An APPLE a DAY.", &"cloth"],
 }
 
 var v: Visits
@@ -184,14 +184,14 @@ func _unpack(r: int) -> void:
 	await v.order(r, he.put_down.bind("l", Transform3D(Basis(Vector3.UP, 0.30), BOX)), 9.0)
 	if not v.alive(r): return
 	if he.held("l"): he.drop("l")
-	Sfx.play(&"metal_l", BOX, -2.0, 0.8)
+	Sfx.play(&"hit_metal_l", BOX, -2.0, 0.8)
 	_lay_cloth()
 	he.crouch(34.0, 0.55)
 	he.reach("r", LOST + Vector3.UP * 0.05, &"down")
 	await v.wait(r, 0.9)
 	if not v.alive(r): return
 	_drop_wrench()
-	Sfx.play(&"metal_m", LOST, 0.0, 0.9)
+	Sfx.play(&"hit_metal_m", LOST, 0.0, 0.9)
 	await v.wait(r, 0.3)
 	if not v.alive(r): return
 	he.let_go("r")
@@ -253,7 +253,7 @@ func _come_out(r: int) -> void:
 		if he.held("r") == wrench:               # into the box with it
 			he.hands.let_fall(1)
 			wrench.queue_free()
-			Sfx.play(&"metal_m", BOX, 0.0, 0.9)
+			Sfx.play(&"hit_metal_m", BOX, 0.0, 0.9)
 	elif is_instance_valid(wrench) and stolen:
 		await v.talk(r, LINES.keep, &"laugh")
 		if not v.alive(r): return
@@ -321,7 +321,7 @@ func tick(dt: float) -> void:
 			var turn := fposmod(t * 0.85, 1.0)
 			var a := lerpf(-0.75, 0.75, smoothstep(0.0, 0.6, turn) - smoothstep(0.6, 1.0, turn))
 			h2 = PIPE + Vector3(sin(a) * 0.16 - 0.10, -0.035, 0.045 + cos(a) * 0.05)
-			if _beat(0.85, 0.30): Sfx.play(&"metal_s", PIPE, -2.0, randf_range(0.80, 0.95))
+			if _beat(0.85, 0.30): Sfx.play(&"hit_metal_s", PIPE, -2.0, randf_range(0.80, 0.95))
 			if t > 1.0 and _said(1.0): he.say(v._one(LINES.work), &"calm")
 			if t > 7.5: _worked()
 		&"hold":
@@ -361,7 +361,7 @@ func _feel(_dt: float) -> Vector3:
 	var around := Vector3(0.10 * sin(_pat * 1.15), 0.0, 0.085 * sin(_pat * 1.9 + 0.6))
 	var up := maxf(sin(_pat * 5.2), 0.0)
 	var at := SPOT + around + Vector3.UP * (0.026 + 0.050 * up)
-	if fposmod(_pat * 5.2, TAU) > PI and fposmod((_pat - 0.017) * 5.2, TAU) <= PI: Sfx.play(&"fabric_s", at, -6.0, 0.8)
+	if fposmod(_pat * 5.2, TAU) > PI and fposmod((_pat - 0.017) * 5.2, TAU) <= PI: Sfx.play(&"hit_fabric_s", at, -6.0, 0.8)
 	if t > 1.2 and _said(0.0): he.say(v._one(LINES.gone if loose else LINES.feel), &"calm")
 	if t > 0.9:
 		var p := _nearest() if Engine.get_physics_frames() % 5 == 0 else null
@@ -472,7 +472,7 @@ func _wrong() -> Vector3:
 			return face
 		&"try":
 			if t < 0.05: he.look(PIPE)
-			if _beat(0.55, 0.5): Sfx.play((WRONG.get(thing.kind, ["", &"plastic_s"]) as Array)[1], PIPE, 0.0, randf_range(0.9, 1.1))
+			if _beat(0.55, 0.5): Sfx.play((WRONG.get(thing.kind, ["", &"hit_plastic_s"]) as Array)[1], PIPE, 0.0, randf_range(0.9, 1.1))
 			if t > 1.9: _to(&"back")
 			return PIPE + Vector3(0.03 * sin(t * 11.4), -0.05, 0.05)
 	# back: politely, to where it came from
@@ -515,7 +515,7 @@ func _worked() -> void:
 	turns += 1
 	_stop_water()
 	_lay_wrench()
-	Sfx.play(&"metal_m", PIPE, 2.0, 0.8)
+	Sfx.play(&"hit_metal_m", PIPE, 2.0, 0.8)
 	if turns >= 2 or v.stay_left <= 12.0: _to(&"done")
 	else: _to(&"feel")
 
@@ -529,7 +529,7 @@ func _lay_wrench() -> void:
 	wrench.linear_velocity = Vector3.ZERO
 	wrench.touch(&"human")
 	_left_at = SPOT
-	Sfx.play(&"metal_s", SPOT, -1.0, 0.8)
+	Sfx.play(&"hit_metal_s", SPOT, -1.0, 0.8)
 
 
 ## The wrench is not where it was, and it did not walk.
@@ -607,7 +607,7 @@ func _hits_his_head() -> void:
 	if not is_instance_valid(he) or not under: return
 	var at := he.motion.head_at()
 	Sfx.play(&"bonk", at, 3.0)
-	Sfx.play(&"ceramic_m_soft", at, 0.0, 0.7)
+	Sfx.play(&"hit_ceramic_m_soft", at, 0.0, 0.7)
 	World.noise(at, 0.55, &"bonk", he)
 	he.mood(&"oh")
 	v.trick(&"belly", "Bonk", 15, at)

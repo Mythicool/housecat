@@ -15,8 +15,8 @@ const TINTS: Array[Vector3] = [Vector3(1.0, 0.90, 0.76), Vector3(1.0, 0.96, 0.90
 const GAIN := 1.0
 const EXPOSURE := 1.2
 const LAMPS_WITH_SHADOW := 4
-const COAT := Vector3(0.70, 0.66, 0.60)        ## so much of the light from all sides reaches the cat and the things of the house, as in the Under
-const COAT_LAMP := 0.16                        ## and so much of each lamp: fur takes the whole light of a lamp
+const COAT := Vector3(0.87, 0.84, 0.80)        ## how much bounce reaches the cat and things from the house
+const COAT_LAMP := 0.21                        ## fur takes the whole light of a lamp
 
 ## The lamps of the hall itself: from, to, kelvin, energy, reach, angle, shadow, glow of its cone in the haze
 const LAMPS := {
@@ -24,7 +24,11 @@ const LAMPS := {
 	&"grid": [Vector3(8.0, 10.4, 2.6), Vector3(11.6, 0.0, -0.4), 5000.0, 58.0, 18.0, 41.0, true, 0.8],
 	&"packing": [Vector3(9.6, 8.6, -10.6), Vector3(11.0, 0.0, -13.6), 3000.0, 38.0, 15.0, 40.0, true, 1.0],
 	&"yard_lamp": [Vector3(-16.9, 5.6, 28.6), Vector3(-13.7, 0.4, 19.0), 2000.0, 46.0, 22.0, 34.0, true, 1.4],
+	# A high bay just upstream of the scanner. Keep the name board outside
+	# the centre of the cone, and the open flaps inside it for the whole reveal.
+	&"infeed": [Vector3(-2.2, 10.3, 14.8), Vector3(0.0, 2.2, 15.95), 4300.0, 31.0, 12.5, 23.0, false, 0.48],
 	&"city": [Vector3(-11.0, 10.5, 7.0), Vector3(-11.2, 0.0, 4.6), 3800.0, 34.0, 18.0, 33.0, false, 0.6],
+	&"aisle": [Vector3(-5.6, 10.3, 12.0), Vector3(-11.1, 1.1, 9.3), 5200.0, 17.0, 16.4, 27.0, false, 0.35],
 	&"pool": [Vector3(-12.2, 9.9, -7.4), Vector3(-12.6, 0.0, -9.4), 3500.0, 34.0, 16.0, 27.0, false, 0.7],
 	&"fits": [Vector3(11.0, 6.6, 14.6), Vector3(11.0, 0.0, 12.8), 2700.0, 17.0, 11.0, 40.0, false, 0.8],
 }
@@ -176,14 +180,19 @@ func _finish(id: StringName, l: Light3D, energy: float) -> void:
 	twin.light_cull_mask = World.SEE_CAT
 	twin.light_volumetric_fog_energy = 0.0
 	twin.light_color = l.light_color
-	_lamps[id] = {"light": l, "twin": twin, "energy": energy, "power": _lamps[id].power if _lamps.has(id) else 1.0, "outside": id == &"yard_lamp"}
+	# In the incoming carton the head is framed by an almost black interior.
+	# Keep a rim on the ears without bleaching the kraft flaps or the sign.
+	var coat := 0.49 if id == &"infeed" else COAT_LAMP
+	if id == &"van_step" or id == &"van_hold": coat = 0.45
+	if id == &"van_bounce": coat = 0.77
+	_lamps[id] = {"light": l, "twin": twin, "coat": coat, "energy": energy, "power": _lamps[id].power if _lamps.has(id) else 1.0, "outside": id == &"yard_lamp"}
 	_shine(_lamps[id])
 
 
 func _shine(l: Dictionary) -> void:
 	var e: float = l.energy * l.power * (1.0 if l.outside else _dim)
 	l.light.light_energy = e
-	l.twin.light_energy = e * COAT_LAMP
+	l.twin.light_energy = e * l.coat
 
 
 # --- coming and going ---
@@ -253,7 +262,11 @@ func off() -> void:
 func _shade_of_the_cat(here: bool) -> void:
 	if World.cat == null: return
 	var m := World.cat.find_child("Shadow", true, false) as VisualInstance3D
-	if m: m.layers = m.layers | 1 if here else World.SEE_CAT
+	if not m: return
+	# Detach from the current lamps before changing which ones can see it.
+	# Otherwise Forward+ keeps stale light pairs even after the hall sleeps.
+	if here: _before.shadow_layers = m.layers
+	RoomShadows.to_layer(m, m.layers | 1 if here else _before.get("shadow_layers", World.SEE_CAT))
 
 
 ## Our own Environment: a copy, so that nothing of the house has to be written back.
@@ -345,5 +358,7 @@ static func light_at(p: Vector3, n: Vector3, lamps_on := 1.0) -> Vector3:
 	lamps *= lerpf(1.0, 0.26, smoothstep(2.5, 11.0, q.y))
 	var s := Vector3(clampf(q.x, -1.5, 1.5), 12.5, clampf(q.z, -14.0, 6.0)) - q
 	var s2 := s.length_squared()
-	var sky := Vector3(0.34, 0.48, 0.74) * (maxf(s.dot(n) / sqrt(s2 + 0.01), 0.0) * 1.9 / (s2 + 30.0))
+	# The long roof light wraps round vertical faces. The far side of a
+	# carton or of the cat still picks up a little blue from the sheet walls.
+	var sky := Vector3(0.34, 0.51, 0.82) * ((0.27 + 0.73 * maxf(s.dot(n) / sqrt(s2 + 0.01), 0.0)) * 15.0 / (s2 + 88.0))
 	return (lamps * lamps_on + sky + Vector3(0.007, 0.009, 0.013)) * GAIN

@@ -15,6 +15,7 @@ static var _mat: ShaderMaterial
 var deed: Deed
 var amount := 0.0
 var _lines := {}                 ## id -> [MeshInstance3D, what it hangs on]
+var _anchors := {}               ## marks without a line still remember their moving thing
 var _names := {}                 ## id -> Control
 var _hot := {}                   ## id -> seconds that it still glows by itself
 var _flat: Control
@@ -28,11 +29,19 @@ func _init(of: Deed) -> void:
 	top_level = true
 
 
+func _ready() -> void: set_process(false)
+
+
+func _input(e: InputEvent) -> void:
+	if e.is_action_pressed(&"sense"): set_process(true)
+
+
 func clear() -> void:
 	for id: StringName in _lines.keys(): _drop(id)
 	for id: StringName in _names.keys(): _names[id].queue_free()
 	_names.clear()
 	_hot.clear()
+	_anchors.clear()
 
 
 func _exit_tree() -> void: if is_instance_valid(_flat): _flat.queue_free()
@@ -41,6 +50,7 @@ func _exit_tree() -> void: if is_instance_valid(_flat): _flat.queue_free()
 ## The line has become another one.
 func forget(id: StringName) -> void:
 	_drop(id)
+	_anchors.erase(id)
 	if _names.has(id):
 		(_names[id] as Node).queue_free()
 		_names.erase(id)
@@ -52,7 +62,9 @@ func _drop(id: StringName) -> void:
 	_lines.erase(id)
 
 
-func flash(id: StringName) -> void: _hot[id] = FLASH
+func flash(id: StringName) -> void:
+	_hot[id] = FLASH
+	set_process(true)
 
 
 static func _hud() -> Control: return World.ui.get("hud") as Control if World.ui else null
@@ -63,6 +75,7 @@ func _process(dt: float) -> void:
 	amount = hud.scents.amount if hud and hud.visible else (move_toward(amount, 1.0 if Input.is_action_pressed(&"sense") and World.state == &"playing" else 0.0, dt * 5.0))
 	if amount <= 0.0 and _hot.is_empty():
 		if _shown: _hide()
+		if not Input.is_action_pressed(&"sense") or World.state != &"playing": set_process(false)
 		return
 	_shown = true
 	for id: StringName in _hot.keys():
@@ -168,11 +181,17 @@ func _draw_names(hud: Control) -> void:
 
 func _place_of(id: StringName) -> Vector3:
 	var path: PackedVector3Array = deed.mine.get(id, PackedVector3Array())
-	if path.is_empty(): return Belongings.middle(id)
+	if not Belongings.moves(id): return Belongings.middle(id) if path.is_empty() else path[path.size() / 2]
+	# Reuse the line's anchor instead of searching the whole house each picture.
+	var on: Node3D = null
+	if _lines.has(id) and is_instance_valid(_lines[id][1]): on = _lines[id][1]
+	elif is_instance_valid(_anchors.get(id)): on = _anchors[id]
+	else:
+		on = Belongings.anchor(id)
+		_anchors[id] = on
+	if path.is_empty(): return on.global_position + Vector3.UP * 0.3 if is_instance_valid(on) else Vector3.INF
 	var p := path[path.size() / 2]
-	if not Belongings.moves(id): return p
-	var on := Belongings.anchor(id)
-	return on.get_global_transform_interpolated() * p if on else Vector3.INF
+	return on.get_global_transform_interpolated() * p if is_instance_valid(on) else Vector3.INF
 
 
 func _name_of(id: StringName, owned: bool) -> Control:

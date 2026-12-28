@@ -216,8 +216,11 @@ func _stop(whole: bool) -> void:
 	Sfx.play(&"snow_burst", at, 6.0, 1.0)
 	var duel := WindowDuel.now
 	if duel:
-		duel.maple.window = window if not duel.maple.is_here() else duel.maple.window
+		# The snowball belongs to the choir's pane even when Maple sings elsewhere.
+		var was := duel.maple.window
+		duel.maple.window = window
 		duel.maple.fog(at - Shell.frame(Plan.OPENINGS[window]).basis.z * 0.02, 1.0, 0.16)
+		if duel.maple.is_here(): duel.maple.window = was
 	if World.props: Grains.burst(&"snow", at - Shell.frame(Plan.OPENINGS[window]).basis.z * 0.08, 60, 0.8)
 	var cam := World.cam as CatCamera
 	if cam: cam.kick(0.3)

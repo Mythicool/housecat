@@ -3,6 +3,8 @@ extends RigidBody3D
 ## A loose thing. It sleeps until something touches it. It knows who moved it last, tells when it falls, and breaks when it hits something hard fast enough.
 ## Make one with Props.make(kind, at, options). Move it with shove(), never by hand, or nobody knows who did it.
 
+signal carried_changed           ## A claim or a hand can move a sleeping thing without waking it.
+
 var kind: StringName
 var options := {}
 var title := ""
@@ -18,7 +20,11 @@ var look: PropLooks.Look
 var who: StringName = &""        ## who moved it last: cat, human, or nothing
 var who_time := -100.0           ## seconds of the game clock
 var slow_push := false           ## the cat pushed it slowly and with intent
-var carried := false             ## in the mouth of the cat, in a hand, or claimed by somebody else: nobody takes it, pushes it on purpose or puts it away
+var carried := false:            ## in the mouth of the cat, in a hand, or claimed by somebody else: nobody takes it, pushes it on purpose or puts it away
+	set(value):
+		if carried == value: return
+		carried = value
+		carried_changed.emit()
 var claimed_by: StringName = &"" ## see claim
 var is_broken := false
 var worst_hit := 0.0             ## hardest hit so far, for the tests
@@ -169,8 +175,11 @@ func touch(by: StringName, slowly := false) -> void:
 	who = by
 	who_time = Props.now()
 	slow_push = slowly
+	var was_asleep := sleeping
 	if freeze and not carried: freeze = false
 	sleeping = false
+	# A manual wake sends no signal. A loose mug would keep the resting shadow layer until the next sweep.
+	if was_asleep: sleeping_state_changed.emit()
 
 
 ## It belongs to somebody for a while: mouth, static, catnip, tablecloth ... From now on that one may change layers, freeze, gravity and damping as it likes, and nobody else can take it

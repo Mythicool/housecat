@@ -317,6 +317,7 @@ func _ice_and_trees() -> void:
 	var near := 0
 	var placed := 0
 	_fir_feet()
+	_snow_contacts()
 	var triangles_drawn := 0
 	for kind in 3:
 		var firs := (garden.get_node("Firs%d" % kind) as MultiMeshInstance3D).multimesh
@@ -331,6 +332,76 @@ func _ice_and_trees() -> void:
 			"fir %d shares wood, needles and snow across %d trees (%d tris)" % [kind, firs.instance_count, count])
 	expect(placed == 17 and triangles_drawn < 150000,
 		"all %d firs fit the geometry budget (%d tris before shadows)" % [placed, triangles_drawn])
+
+
+## Sample the contact masks at the planted centres, soles of the gate
+## posts and open routes. Only the picture runs read back GPU textures.
+func _snow_contacts() -> void:
+	var field := Porch.now.field
+	var powder := field.material_override as ShaderMaterial
+	var deck := powder.get_shader_parameter(&"deck_contact") as Texture2D
+	var lawn := (garden.get_node(^"Snow") as MeshInstance3D).get_active_material(0) as ShaderMaterial
+	var beds: Variant = lawn.get_shader_parameter(&"shrub_beds")
+	var shrubs := lawn.get_shader_parameter(&"shrub_cover") as Texture2D
+	if not expect(deck != null and deck.get_width() == field.nx and deck.get_height() == field.nz,
+			"landing shade follows the snow grid"): return
+	if not expect(beds is PackedVector4Array and beds.size() == 2 and shrubs != null,
+			"two rows of shrubs share one shade map"): return
+	var bytes := deck.get_width() * deck.get_height() + shrubs.get_width() * shrubs.get_height()
+	if not World.args.has("pictures"): return
+	var mask := deck.get_image()
+	var cover := shrubs.get_image()
+	expect(mask.get_format() == Image.FORMAT_R8 and cover.get_format() == Image.FORMAT_R8
+			and bytes <= 96 * 1024, "both contact masks fit in 96 KiB (%d bytes)" % bytes)
+	var bars := Porch.now.get_node(^"Bars") as MultiMeshInstance3D
+	var mm := bars.multimesh
+	var rail := (Porch.now.get_node(^"Rail") as MeshInstance3D).mesh as ArrayMesh
+	var caps := (Porch.now.get_node(^"RailSnow") as MeshInstance3D).mesh as ArrayMesh
+	var tris := caps.surface_get_array_index_len(0) / 3
+	tris += (mm.mesh as ArrayMesh).surface_get_array_index_len(0) / 3 * mm.instance_count
+	for s in rail.get_surface_count(): tris += rail.surface_get_array_index_len(s) / 3
+	expect(mm.instance_count == 85 and mm.mesh.get_surface_count() == 1
+			and caps.get_surface_count() == 1 and tris < 19000,
+			"both rails, snow and %d balusters stay in budget (%d tris)" % [mm.instance_count, tris])
+	var buried := 0
+	var missed := 0
+	for i in mm.instance_count:
+		var box := (bars.transform * mm.get_instance_transform(i)) * mm.mesh.get_aabb()
+		var centre := box.get_center()
+		var cell := Vector2i(((Vector2(centre.x, centre.z) - field.from) / SnowField.CELL).round())
+		var top := field.full[cell.y * field.nx + cell.x]
+		if top > box.position.y + 0.01 and top < box.end.y - 0.03:
+			buried += 1
+			if mask.get_pixelv(cell).r < 0.20: missed += 1
+	expect(buried > 0 and missed == 0, "shade at %d buried balusters (%d missing)" % [buried, missed])
+	var at := func(p: Vector2) -> float:
+		return mask.get_pixelv(Vector2i(((p - field.from) / SnowField.CELL).round())).r
+	var pot := (Porch.now.get_node(^"PotSolid") as StaticBody3D).position
+	var foot := Vector2(pot.x, pot.z)
+	var rim: float = at.call(foot)
+	expect(rim > 0.36 and rim < 0.55 and at.call(foot + Vector2.RIGHT * 0.32) < 0.01,
+			"shade fades around the clay pot (%.3f at centre)" % rim)
+	var gap := Vector2(Porch.X1, Porch.GATE)
+	var offset := Vector2.DOWN * (Porch.GAP * 0.5)
+	expect(at.call(gap - offset) > 0.30 and at.call(gap + offset) > 0.30 and at.call(gap) < 0.01,
+			"posts shade the snow on both sides of the open ramp")
+	var shade := func(p: Vector2) -> float:
+		var row := int(p.y > 0.5 * (beds[0].y + beds[1].y))
+		var bed: Vector4 = beds[row]
+		var uv := (p - Vector2(bed.x, bed.y)) * Vector2(bed.z, bed.w) + Vector2(0.5, 0.5)
+		if uv.x < 0 or uv.x >= 1 or uv.y < 0 or uv.y >= 1: return 0.0
+		uv.y = (row + uv.y) * 0.5
+		return cover.get_pixelv(Vector2i(uv * Vector2(cover.get_size()))).r
+	var bushes := garden.get_node(^"Bushes") as MultiMeshInstance3D
+	var grounded := 0
+	for i in bushes.multimesh.instance_count:
+		var p := (bushes.global_transform * bushes.multimesh.get_instance_transform(i)).origin
+		if p.z < Porch.Z0 or p.z > Garden.FENCE.end.y: continue
+		var amount: float = shade.call(Vector2(p.x, p.z))
+		if amount > 0.40 and amount < 0.55: grounded += 1
+	expect(grounded == 7, "shade under all %d reachable shrubs" % grounded)
+	expect(shade.call(Vector2(1.4, 6.65)) < 0.01 and shade.call(Vector2(0, 10)) < 0.01,
+			"steps and the route across the lawn stay clear")
 
 
 ## Keep the shadows on the two trees that can be approached. A change
@@ -519,6 +590,26 @@ func _threshold(hour: String) -> void:
 		[pot + Vector3(0.20, 0.39, 0.32), pot + Vector3(0.04, 0.31, 0.10), 37.0],
 		[pot + Vector3(0.42, 0.52, 0.31), pot + Vector3(0.15, 0.51, 0.08), 34.0],
 		[pot + Vector3(0.32, 0.90, 0.47), pot + Vector3(0, 0.64, 0), 42.0]], 2, 704, 14)
+	# Compare the edge of the planted snow with clear ground and the
+	# walking surface between the two rows of shrubs.
+	var sprig := Vector3(3.84, garden.snow_level(3.84, 7.122), 7.122)
+	var fallen := Vector3(0.015, garden.snow_level(0.015, 6.97), 6.97)
+	await sheet("underfoot_" + hour, [
+		[centre + Vector3(-0.51, -0.065, 1.07), centre + Vector3(0.01, -0.125, 0.39), 43.0],
+		[Vector3(1.31, 0.15, 8.11), Vector3(1.37, -0.24, 6.38), 45.0],
+		[sprig + Vector3(0.010, 0.149, 0.102), sprig, 41.0],
+		[sprig + Vector3(0.118, 0.034, 0.112), sprig + Vector3.UP * 0.008, 34.0],
+		[fallen + Vector3(-0.035, 0.042, 0.111), fallen + Vector3.UP * 0.006, 31.0],
+		[pot + Vector3(0.385, 0.32, 0.388), pot + Vector3(0, 0.095, 0.055), 41.0]], 2, 704, 14)
+	var gate := Vector3(Porch.X1, 0.0, Porch.GATE + Porch.GAP * 0.5)
+	var high := gate + Vector3.UP * (Porch.DECK + Porch.RAIL)
+	await sheet("handrail_" + hour, [
+		[gate + Vector3(0.32, 0.17, -0.25), gate + Vector3(0, 0.08, 0.03), 42.0],
+		[gate + Vector3(0.33, 0.20, 0.52), gate + Vector3(0, 0.085, 0.24), 42.0],
+		[gate + Vector3(-0.45, 0.23, 0.92), gate + Vector3(0, 0.14, 0.48), 45.0],
+		[high + Vector3(0.28, 0.14, -0.15), high + Vector3(0, 0.005, 0), 42.0],
+		[high + Vector3(-0.15, 0.27, -0.16), high + Vector3(0, 0.01, 0.47), 39.0],
+		[high + Vector3(0.53, -0.16, 0.17), high + Vector3(0, 0.01, 0.41), 42.0]], 2, 704, 14)
 	await sheet("landing_" + hour, [
 		[Vector3(-5.69, 0.23, 6.45), Vector3(-6.18, 0.30, 5.62), 49.0],
 		[Vector3(-5.83, 0.28, 6.03), Vector3(-6.14, 0.28, 5.68), 40.0],

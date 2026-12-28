@@ -30,6 +30,7 @@ var _from := Transform3D.IDENTITY
 var _settled := 1.0
 var _hit := false                              ## it lies against one side already
 var _label: MeshInstance3D
+var _ticket: MeshInstance3D
 
 
 ## words: what the label says. at_home: lit by the rooms of the house.
@@ -48,10 +49,20 @@ func _for_home(from: Material, shader: String) -> ShaderMaterial:
 	return m
 
 
-func say(words: String) -> void:
+func say(words: String, ticket: Mesh = null) -> void:
 	var m := _label.get_active_material(0).duplicate() as ShaderMaterial
 	Steel.write(m, words)
 	_label.material_override = m
+	# The long-side address faces the aisle. Repeat the printer's sticker on
+	# the short end facing the loading plate, only for the trip home.
+	if ticket and not _ticket:
+		_ticket = MeshInstance3D.new()
+		_ticket.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_ticket.transform = Kit.put(SIZE.x * 0.5 + 0.0025, 0.174, 0.068, 90, 0, -6).scaled_local(Vector3.ONE * 1.57)
+		carton.add_child(_ticket)
+	if _ticket:
+		_ticket.mesh = ticket
+		_ticket.visible = ticket != null
 
 
 ## 0 shut, 1 open.

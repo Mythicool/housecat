@@ -1,7 +1,7 @@
 extends CatBench
 ## The deed to the house: what the cat has rubbed its cheek on belongs to it, and Robin knows the law. Pictures land in shots/deed.
 ##   bash tools/hp.sh <<< "d1 200 --auto=t_deed --mind --only=rub"
-## Parts: rub places save law day staff end cost. A whole day in four pieces: --only=day --from=6.6 --to=11.8, 11.7 17.7, 17.6 23.6, 22.6 31.2
+## Parts: rub places save law day staff end cost review. A whole day in four pieces: --only=day --from=6.6 --to=11.8, 11.7 17.7, 17.6 23.6, 22.6 31.2
 ## Films (WIN=1): --film=sofa,leg,robin,nose,seats,near,staff, one sheet each
 
 const T := 1.0 / 60.0
@@ -606,6 +606,176 @@ func _part_cost() -> void:
 	print("  the staff: %.0f us on average" % (sum / 120.0))
 	expect(sum / 120.0 < 150.0, "staff costs less than 0.15 ms")
 	staff.off()
+
+
+# =====================================================================  review
+
+func _part_review() -> void:
+	hush(Vector3(-3.4, 0.0, 1.4))
+	deed.let_go()
+	deed.clear()
+	var law := HouseLaw.now
+	var staff := HouseStaff.now
+	staff.off()
+	law.new_day()
+	# 19: stroking the cat on crossed legs keeps those legs down.
+	await put(Vector3(-3.0, 0.0, 0.4), 0.0)
+	FloorSeat.sit(robin, robin.global_transform)
+	await until(func() -> bool: return FloorSeat.is_down(robin), 8.0)
+	cat.teleport(FloorSeat.lap(robin) + Vector3(0.12, 0.08, 0.02))
+	cat.floor_body = robin.sleeper
+	robin.stroke_cat()
+	var stroke_first: Callable = robin._jobs[0][0]
+	stroke_first.call()
+	expect(robin.motion.posture == &"floor" and robin._with in ["l", "r"], "19: a stroke keeps the cat's floor lap")
+	cat.floor_body = null
+	hush()
+	# 20: fleeing the vacuum must reach the real seat, without a later eviction.
+	deed.take(&"sofa")
+	law._sits = &"sofa"
+	var fleeing := MindScene.new(mind, &"robot_rage", HumanMind.REACT, cat)
+	var answer: Variant = await law.ask(fleeing, &"sofa", &"hurry")
+	expect(answer == null and law._sits == &"", "20: the vacuum escape keeps its raised seat")
+	fleeing.over = true
+	deed.clear()
+	# 21: the target was found before the cat ran out of reach.
+	await put(Vector3(-2.46, 0.0, 2.75), 0.0)
+	hold("groom")
+	await ticks(0.12)
+	cat.teleport(Vector3(-3.4, 0.0, 1.4))
+	await ticks(0.84)
+	var air_unsigned := not deed.owns(&"sofa") and deed._on == 0.0
+	release("groom")
+	deed.let_go()
+	await put(Vector3(-2.46, 0.0, 2.75), 0.0)
+	hold("groom")
+	await ticks(0.6)
+	var touched := deed._on >= Deed.TOUCH
+	deed.cheek.spot.origin = Vector3(-3.4, 0.0, 1.4)
+	await ticks(0.3)
+	expect(air_unsigned and touched and not deed.owns(&"sofa"), "21: losing contact cannot sign, even after enough earlier contact")
+	release("groom")
+	deed.let_go()
+	# 22: a cat on the bed receives a saucer outside its blanket.
+	hush(Vector3(4.95, 0.0, 1.8))
+	await put(Vector3(4.95, 0.75, 0.35), 0.0)
+	var served_before := staff.served
+	mind.want(&"staff_treat", HumanMind.REACT, cat, 60.0)
+	var served_now := await until(func() -> bool: return staff.served > served_before, 90.0)
+	var plates := get_tree().get_nodes_in_group(&"staff_saucer")
+	var saucer := plates.back() as Node3D if not plates.is_empty() else null
+	var at := saucer.global_position if is_instance_valid(saucer) else Vector3.ZERO
+	expect(served_now and is_instance_valid(saucer) and (at.x < 3.64 or at.x > 5.64 or at.z < -1.02 or at.z > 1.34), "22: the saucer stays outside the bed (%s)" % at)
+	mind._cancel()
+	await ticks(0.2)
+	if is_instance_valid(saucer): Secrets.away(saucer)
+	# 23: a moving support leaves the rubbing place without leaving a cat in the air.
+	hush()
+	var support := Kit.solid(World.stage, Vector3(0.5, 0.088, 0.5), Vector3(-2.46, 0.044, 2.75), &"plastic", null, World.L_PROPS)
+	await put(Vector3(-2.46, 0.088, 2.75), 0.0)
+	hold("groom")
+	await ticks(0.35)
+	var rubbing := deed.cheek.on
+	support.position.z += 1.0
+	await ticks(0.3)
+	expect(rubbing and not deed.cheek.on and not cat.driver.is_valid() and cat.global_position.y < 0.06, "23: losing the moving support ends the rub and lets the cat fall")
+	release("groom")
+	support.queue_free()
+	# 24: the lap goes to the cat, and the laptop on the floor has a real base and lid.
+	deed.let_go()
+	hush(Vector3(-3.4, 0.0, 1.4))
+	await put(Vector3(-3.0, 0.0, 0.4), 0.0)
+	var things := law.things
+	things.laptop(LawThings.LAP)
+	cat.floor_body = robin.sleeper
+	things._process(0.5)
+	cat.floor_body = null
+	await ticks(0.6)
+	var base := things._laptop.global_transform * Vector3(0.12, 0.0, 0.08)
+	var lid := things._lid.global_transform * Vector3(0.10, 0.12, 0.0)
+	var base_hit := World.ray(base + Vector3.UP * 0.08, base - Vector3.UP * 0.02, World.L_PROPS)
+	var normal := things._lid.global_basis.z
+	var lid_hit := World.ray(lid + normal * 0.04, lid - normal * 0.04, World.L_PROPS)
+	expect(things.state == LawThings.FLOOR and not base_hit.is_empty() and not lid_hit.is_empty() and not things.is_processing(), "24: the cat gets the lap and the idle floor laptop has two solid parts")
+	things.tidy()
+	# 25: an opening offered by staff never advances the teasing ladder.
+	var service := DoorService.now
+	var door := (World.house as House).doors[&"hall_office"] as Door
+	var angle_before := door.angle
+	door.angle = 0.0
+	door.speed = 0.0
+	door._goal = -1.0
+	door._apply()
+	hush(door.place(door.wide * 0.5, 1.6))
+	await put(door.place(door.wide * 0.5, -0.7), 0.0)
+	var stage_before := service.stage
+	var looked_before := service.looked
+	var tricks_before := int(tricks.get(&"butler", 0))
+	staff.left = 90.0
+	staff._at_door = 1.0
+	mind._last.erase(&"staff_door")
+	staff._look_for_doors()
+	var opened := await until(func() -> bool: return door.angle > 1.3, 50.0)
+	await ticks(8.0)
+	expect(opened and service.stage == stage_before and service.looked == looked_before and int(tricks.get(&"butler", 0)) == tricks_before, "25: staff open the door without an imagined request or trick")
+	mind._cancel()
+	staff.off()
+	door.open_to(rad_to_deg(angle_before))
+	# 26: even a deed without a saved cheek path remembers its toy.
+	var toys := World.stage.find_children("*", "ToyBody", true, false)
+	var cached_mark := false
+	if not toys.is_empty():
+		var toy := toys[0] as ToyBody
+		var title_before := toy.title
+		var id := StringName("toy:" + toy.title)
+		deed.take(id)
+		var middle := deed.marks._place_of(id)
+		toy.title = "review cache"
+		var cached := deed.marks._place_of(id)
+		toy.title = title_before
+		cached_mark = middle != Vector3.INF and cached.is_equal_approx(middle)
+		deed.marks.forget(id)
+	expect(cached_mark, "26: an empty cheek path reuses its anchor without another title search")
+	# 27: a first silent tick and a pause both release the deep purr.
+	deed._loud = 0.0
+	deed._sound(true)
+	var silent_loop := deed._purr != 0
+	deed.let_go()
+	var silent_stopped := deed._purr == 0
+	deed._sound(true)
+	deed._loud = 0.5
+	World.set_state(&"paused")
+	Bus.spells_end.emit(&"paused")
+	expect(silent_loop and silent_stopped and deed._purr == 0 and deed._loud == 0.0 and CatSounds.content < 0.0, "27: neither a silent release nor a pause leaves a purr loop")
+	World.set_state(&"playing")
+	# 32: tea stays in view after the guest, then leaves Robin's hand safely when unseen.
+	hush()
+	var tea := Props.make(&"mug", Kit.put(-3.3, 0.0, 1.0), {}, true)
+	var guest := Guest.new(Visits.now)
+	guest.mug = tea
+	var camera_before := World.cam
+	look(tea.global_position + Vector3(0.0, 0.4, 1.0), tea.global_position)
+	World.cam = eye
+	guest.clean()
+	await ticks(0.6)
+	var stayed := is_instance_valid(tea) and not tea.is_queued_for_deletion()
+	if stayed: robin.hands.grab(1, tea)
+	look(Vector3(-3.3, 0.6, 1.0), Vector3(-3.3, 0.6, 4.0))
+	await ticks(0.6)
+	expect(stayed and not is_instance_valid(tea) and robin.held("r") == null, "32: visible tea stays, and unseen tea is released from the hand before removal")
+	World.cam = camera_before
+	game_view()
+	# 35: staff do not reuse a cached yes from before their service began.
+	var mug := Props.make(&"mug", Kit.put(-3.3, 0.5, 1.0), {}, true)
+	var hands := TwoHands.me
+	hands._asked = mug
+	hands._asked_at = Props.now()
+	hands._answer = true
+	staff.left = 1.0
+	expect(not hands.takes(mug), "35: staff let the cat push, even with a cached catch")
+	staff.off()
+	Secrets.away(mug)
+	deed.clear()
 
 
 # =====================================================================  films

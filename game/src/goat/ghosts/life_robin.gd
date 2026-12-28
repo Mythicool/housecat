@@ -30,21 +30,19 @@ static func tick(dt: float, spares: Array[SpareCat]) -> void:
 	_rest = maxf(_rest - dt, 0.0)
 	if _left > 0.0:
 		_left -= dt
-		if _loose and (_scene == null or _scene.over): _pocket()
+		if is_instance_valid(_loose) and (_scene == null or _scene.over): _pocket()
 		if _left <= 0.0: _better()
 	_wait -= dt
 	if _wait > 0.0 or spares.is_empty() or _rest > 0.0 or _left > 0.0: return
 	_wait = 0.2
 	var r := _robin()
-	if r == null or r.mind == null or r.motion.face.asleep or r.motion.posture == &"lie": return
+	if r == null or r.mind == null or r.motion.face.asleep or r.motion.posture == &"lie" or not r.body.glasses: return
 	for i in 2: _saw[i] += 0.2
 	if r.sees(World.cat, 7.0): _saw[0] = 0.0
 	var other: SpareCat = null
 	for s in spares: if not s.is_gone and r.sees_point(s.body.at + Vector3.UP * 0.12, 7.0): other = s
 	if other: _saw[1] = 0.0
 	if other == null or _saw[0] > SOON or _saw[1] > SOON: return
-	_rest = REST
-	_saw = [99.0, 99.0]
 	r.mind.want(ID, HumanMind.REACT, other.body, 5.0)
 
 
@@ -54,6 +52,7 @@ static func _say(s: MindScene, all: Array, mood: StringName) -> void:
 
 static func _play(s: MindScene) -> void:
 	var h := s.human
+	if not h.body.glasses: return               # Robin may have changed clothes while the request waited.
 	var other := s.thing()
 	s.most = 30.0
 	s.tell(&"notice")
@@ -81,13 +80,14 @@ static func _play(s: MindScene) -> void:
 	await s.wait(2.4)
 	await _say(s, SLEEP, &"sigh")
 	await s.wait(1.2)
-	if s.over: return
+	# Sleep can return the glasses while this scene is still waiting.
+	if s.over or not is_instance_valid(_loose): return
 	_loose.how = &"light"
 	await s.wait(2.0)
-	if s.over: return
+	if s.over or not is_instance_valid(_loose): return
 	_loose.how = &"wipe"
 	await s.until(func() -> bool: return _left < 0.7, LONG)
-	if s.over: return
+	if s.over or not is_instance_valid(_loose): return
 	_loose.how = &"nose"
 	s.look(null)
 	await s.until(func() -> bool: return _left <= 0.0, 2.0)
@@ -97,6 +97,9 @@ static func _play(s: MindScene) -> void:
 static func take_glasses() -> void:
 	var h := _robin()
 	if h == null: return
+	# A request that expires before the glasses come off must be tried again.
+	_rest = REST
+	_saw = [99.0, 99.0]
 	h.body.glasses = false
 	h.sees_nothing = true
 	_left = LONG

@@ -5,9 +5,9 @@ shader_type spatial;
 #include "eye_shape.gdshaderinc"
 #include "room.gdshaderinc"
 #include "flow.gdshaderinc"
-uniform vec3 iris_inner : source_color = vec3(0.50, 0.31, 0.145);
-uniform vec3 iris_middle : source_color = vec3(0.355, 0.415, 0.205);
-uniform vec3 iris_outer : source_color = vec3(0.195, 0.345, 0.225);
+uniform vec3 iris_inner : source_color = vec3(0.47, 0.355, 0.192);
+uniform vec3 iris_middle : source_color = vec3(0.438, 0.50, 0.316);
+uniform vec3 iris_outer : source_color = vec3(0.267, 0.379, 0.296);
 uniform vec3 shine_back : source_color = vec3(0.55, 1.0, 0.60);
 uniform float pupil = 0.35;
 uniform float shut = 0.0;
@@ -39,57 +39,80 @@ void vertex() {
 void fragment() {
 	if (lens_eats(FRAGCOORD.xy, lens_line(CAMERA_POSITION_WORLD, lens_a, lens_b), 0.46, 0.22, 0.10)) discard;
 	vec3 mid = vec3(0.0, 0.0, -CORNEA_AT);
-	float clear_ = smoothstep(0.05, -0.25, length(at - mid) - CORNEA - 0.05) * step(at.z, 0.0);
-	clear_ = 1.0 - smoothstep(7.6, 8.3, length(at.xy)) * 1.0;
-	clear_ *= step(at.z, 0.0);
+	float clear_ = (1.0 - smoothstep(7.6, 8.3, length(at.xy))) * step(at.z, 0.0);
 	vec3 n = normalize(mix(at, at - mid, clear_));
 	vec3 d = normalize(at - camera);
 	vec3 r = refract(d, n, 1.0 / 1.336);
 	vec2 hit = (at + r * ((-IRIS_AT - at.z) / max(r.z, 0.05))).xy;
-	float far = length(hit), ang = atan(hit.y, hit.x);
+	float far = length(hit);
 
-	// the pupil: two arcs that meet above and below, a circle when it is wide open
-	float a = mix(0.50, 6.5, pow(pupil, 0.9)), b = mix(6.0, 6.5, pupil), big = (a * a + b * b) / (2.0 * a);
+	// Two arcs open into a circle. Leave a ring of pigment visible through the cornea.
+	float a = mix(0.27, 5.43, pupil);
+	float b = mix(5.28, 5.43, pupil);
+	float big = (a * a + b * b) / (2.0 * a);
 	float hole = length(vec2(abs(hit.x) + big - a, hit.y)) - big;
-	hole = mix(hole, ell2(hit, vec2(a, b)), smoothstep(0.15, 0.55, pupil));       // the wider it opens, the rounder its ends
+	hole = mix(hole, ell2(hit, vec2(a, b)), smoothstep(0.18, 0.80, pupil));
 	float px = max(fwidth(hole), 0.02);
 	in_pupil = smoothstep(px, -px, hole);
 
-	// the iris: threads from the pupil to the rim
+	// Fibres curve a little on their way out from the pupil. Sample around a circle to avoid an angular seam.
 	float t = clamp(hole / max(IRIS - (far - hole), 0.5), 0.0, 1.0);
-	float wave = noise(vec3(hit * 0.55, 3.0)) * 0.9;
-	float fine = noise(vec3(cos(ang) * 11.0, sin(ang) * 11.0, far * 0.55 + wave)) * 0.55 + noise(vec3(cos(ang) * 27.0, sin(ang) * 27.0, far * 0.9)) * 0.45;
-	float sharp = smoothstep(0.30, 0.05, px);
-	fine *= sharp;
-	vec3 c = mix(iris_inner, iris_middle, smoothstep(0.00, 0.30, t + fine * 0.12));
-	c = mix(c, iris_outer, smoothstep(0.35, 0.95, t + fine * 0.12));
-	c *= 0.80 + 0.42 * fine + 0.12 * noise(vec3(hit * 1.1, 9.0));
-	c *= mix(0.45, 1.0, smoothstep(0.0, 0.10, t));                          // dark hem of the pupil
-	c *= mix(1.0, 0.10, smoothstep(6.9, 8.2, far));                         // dark ring at the rim
-	c = mix(c, vec3(0.004), in_pupil);
-	vec3 white = mix(vec3(0.55, 0.50, 0.47), vec3(0.10, 0.08, 0.075), smoothstep(9.2, 8.2, length(at.xy)));
+	vec2 ray = hit / max(far, 0.001);
+	float seed = 7.0 * side;
+	float cloud = noise(vec3(hit * 0.64, seed));
+	ray += vec2(-ray.y, ray.x) * cloud * 0.025;
+	float fan = noise(vec3(ray * 13.0, far * 0.33 + seed));
+	float sharp = smoothstep(0.32, 0.045, px);
+	float thread = noise(vec3(ray * 45.0, far * 0.75 + seed)) * sharp;
+	float fibre = noise(vec3(ray * 87.0, far * 1.15 + seed)) * smoothstep(0.16, 0.05, px);
+	float grain = noise(vec3(hit * 4.1, seed)) * sharp;
+	float collar = t + 0.16 * fan + 0.115 * thread + 0.083 * cloud;
+	vec3 c = mix(iris_inner, iris_middle, smoothstep(0.02, 0.43, collar));
+	c = mix(c, iris_outer, smoothstep(0.32, 0.88, t + 0.11 * fan + 0.07 * grain));
+	c *= 0.71 + 0.31 * fan + 0.34 * thread + 0.18 * cloud + 0.16 * grain + 0.31 * fibre;
+	c += vec3(0.048, 0.038, 0.012) * smoothstep(0.08, 0.0, abs(collar - 0.27)) * sharp;
+	// Broken patches of pigment between the fibres, shaded by the upper lid.
+	float speck = smoothstep(0.38, 0.69, cloud + 0.37 * grain - 0.21 * fan);
+	c *= 1.0 - 0.5 * speck * sharp * smoothstep(0.10, 0.48, t);
+	// Let the fibres break up the edge of the pupil and the iris collarette.
+	float margin = hole + 0.055 * thread + 0.04 * grain;
+	float band = t + 0.11 * fan + 0.06 * thread;
+	c *= 1.0 - 0.20 * smoothstep(0.15, 0.02, abs(band - 0.31)) * sharp;
+	c += iris_inner * (0.20 + 0.11 * fibre) * smoothstep(0.08, 0.012, abs(band - 0.39)) * sharp;
+	c *= mix(0.14, 1.0, smoothstep(0.0, 0.34, margin));                       // pigmented edge of the pupil
+	c *= mix(1.0, 0.08, smoothstep(6.74, 8.05, far + 0.19 * fan));
+	// A faint return along the lower edge of the opening.
+	float bounce = smoothstep(2.0, -5.5, hit.y) * smoothstep(0.12, 0.9, pupil);
+	vec3 pupil_color = vec3(0.002, 0.003, 0.0045) + vec3(0.62, 0.85, 1.0) * 0.005 * bounce;
+	c = mix(c, pupil_color, in_pupil);
+	vec3 white = mix(vec3(0.21, 0.165, 0.145), vec3(0.024, 0.018, 0.016), smoothstep(9.9, 8.1, length(at.xy)));
 	on_iris = clear_;
 
 	// shade of the lids and of the wet edge
 	vec3 e = at;
-	e = vec3(cos(look.x) * e.x + sin(look.x) * e.z, e.y, cos(look.x) * e.z - sin(look.x) * e.x);
 	e = vec3(e.x, cos(look.y) * e.y - sin(look.y) * e.z, sin(look.y) * e.y + cos(look.y) * e.z);
+	e = vec3(cos(look.x) * e.x - sin(look.x) * e.z, e.y, cos(look.x) * e.z + sin(look.x) * e.x);
 	vec3 k = eye_space(e * vec3(side, 1.0, 1.0) * EYE_BIG);
+	// Match the blink angles and the fixed corners in close_lids.
 	vec2 u = k.xy / max(k.z, 2.0) * 10.5;
-	float line = mix(lid_down(u.x), lid_up(u.x), 0.22);
-	float above = mix(lid_up(u.x), line, shut) - u.y, below = u.y - mix(lid_down(u.x), line, shut);
-	float shade = smoothstep(-0.5, 4.2, above) * smoothstep(-0.8, 1.6, below);
+	float up = atan(lid_up(u.x), 10.5), down = atan(lid_down(u.x), 10.5);
+	float line = mix(down, up, 0.22), angle = atan(k.y, k.z);
+	float close = shut * smoothstep(EYE_WIDE + 2.3, EYE_WIDE - 0.8, abs(u.x + 0.2));
+	float above = 10.5 * (mix(up, line - 0.14, close) - angle);
+	float below = 10.5 * (angle - mix(down, line + 0.09, close));
+	float shade = smoothstep(-0.45, 5.8, above) * smoothstep(-0.7, 1.45, below);
 	c = mix(white, c, clear_);
 	// the inner corner: a fold of pink skin, always wet
-	float nook = smoothstep(-6.6, -8.4, u.x + 0.35 * u.y * 0.3 + 0.4 * noise(at * 0.9));
-	c = mix(c, vec3(0.36, 0.20, 0.19), nook);
+	float nook = smoothstep(-7.5, -9.1, u.x + 0.24 * u.y + 0.09 * noise(e * 1.5));
+	c = mix(c, vec3(0.11, 0.046, 0.043), nook);
+	c *= mix(0.42, 1.0, smoothstep(-0.3, 5.8, above));
 	on_iris *= 1.0 - nook;
 	ALBEDO = c;
 	AO = mix(0.12, 1.0, shade);
 	AO_LIGHT_AFFECT = 0.75;
-	ROUGHNESS = 0.06;
-	SPECULAR = 0.55;
-	vec3 wet = n + vec3(0.0, 0.9, 0.0) * smoothstep(0.75, 0.15, below) + vec3(0.0, -0.5, 0.0) * smoothstep(0.6, 0.1, above);
+	ROUGHNESS = 0.125;
+	SPECULAR = 0.38;
+	vec3 wet = n + vec3(0.0, 0.15, 0.0) * smoothstep(1.35, 0.04, below) + vec3(0.0, -0.05, 0.0) * smoothstep(1.35, 0.08, above);
 	mat3 to_view = mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX);
 	NORMAL = normalize(to_view * normalize(wet));
 	iris_n = normalize(to_view * normalize(vec3(-hit / IRIS * 0.55, -1.0)));

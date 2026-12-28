@@ -28,7 +28,7 @@ vec3 hall_light(vec3 p, vec3 n) {
 	lamps *= mix(1.0, 0.26, smoothstep(2.5, 11.0, q.y));          // the lamps hang below the roof: what is above them gets only what the floor throws back
 	vec3 s = vec3(clamp(q.x, -1.5, 1.5), 12.5, clamp(q.z, -14.0, 6.0)) - q;
 	float s2 = dot(s, s);
-	vec3 sky = vec3(0.34, 0.48, 0.74) * max(dot(s, n) / sqrt(s2 + 0.01), 0.0) * 1.9 / (s2 + 30.0);
+	vec3 sky = vec3(0.34, 0.51, 0.82) * (0.27 + 0.73 * max(dot(s, n) / sqrt(s2 + 0.01), 0.0)) * 15.0 / (s2 + 88.0);
 	return (lamps * depot_light.x + sky + vec3(0.007, 0.009, 0.013) + vec3(0.05, 0.026, 0.004) * depot_light.y) * HALL_GAIN;
 }
 

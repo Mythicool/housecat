@@ -1,44 +1,165 @@
-# The Depot: handoff of the lead, 26 December 2026, 21:50
+# The Depot · Loading dock and van · 27 December 2026
 
-**Goal.** The user, word for word: "Design a new level area for the cat to play in and populate it with a fun, interactive, environment." Then: "do each task in a new session". Chosen for them: a parcel depot at night, the place where all boxes come from. `IDEA.md` the first idea, `PLAN.md` the plan, `CONTRACTS.md` what the parts promise each other, `COMMON.md` the rules, `CHEATS.md` a dictionary of the old code, `briefs/` one brief for each task.
+**Goal** The user asked for the next visual pass at the loading dock and van. Continued the procedural Godot project from the entry below. The user invited agents. Three parallel tasks covered lining, gates and the RETURN printer. No other preferences or unresolved design questions. This pass changes the source only. Keep player lives, installed builds, shared house code and other sessions separate.
 
-**State, 27 December, 07:02. Codex takes over, the user said so. All Claude sessions of the Depot were told to stop, and none of them goes on.** The part "Next 3 steps", the gates and the sessions below are history.
-- **Committed**: D0a (frame, label rules, pulse, voice, the box at the front door, the van home) and D0b (hall, light, cartons, steel). How to use them: STATE in `briefs/D0a.md` and `briefs/D0b.md`.
-- **Tests, from the last reports of D0a and D0b** (HP):
-  - Green: `t_depot_rules` (49 checks), `t_depot_ways` part `in` with the hall, `t_depot_hall` parts `light` and `walk`. `frame out carry house quit` were green only on versions before the hall.
-  - Red at the last run, test changed since and not played again: `many` ("seven visits", 10 counted, probably because other parts ran before it in the same game), `cancel` (after `out`), `carton` (12 of 13, rounding of 1.6 kg), `off` (exposure 4.77 before, 6.88 after, probably measured too early: check that the house really gets its exposure back).
-  - Never played: `t_boot` with `res://depot.tscn`, a full check of all scripts, `cost` (draws and speed), a film of the arrival in the finished hall.
-- **Known faults**: the arrival box hangs in the air at z 16 until a belt is there. The wall of the box hid the cat when the lid opened, `STEEP` 0.60 should cure it and was not looked at. The shadow of the sitting cat is coarse and a little beside it. The sky behind the van is flat orange. The sounds `depot_*` do not exist.
-- **Not built by Claude**: D1 to D10. The files in `game/src/depot/{belts,labels,movers,parts}/`, `wear.gd`, `label_paper.gdshader` and `mover_glow.gdshader` appeared on 27 December and are not from these sessions.
-- Some `.uid` files of the Depot are not committed yet.
+**Loading dock** In `shell/walls.gd`, the four sectional shutters have pivot hardware, guides, raised number signs, illuminated interlocks and reflective collars on the bolted guards. `shell/dock_deck.gd` makes a recessed leveller for each door. Only the fully raised bay gets an extended lip. The steel tread uses a distance-filtered normal in `dock_plate.gdshader` and spans the old visual gap without changing the collision plane. `floor.gdshader` projects the van and lights in the existing puddles. The RETURN printer repeats the display on the side facing the aisle and uses the real ticket mesh for its sample stickers. The surprise shelf has metal feet, label holders and identical dispatch slips. The gifts stay anonymous.
 
-## Next 3 steps
-1. `bash tools/depot/gate.sh show` says which tasks may begin. For each one start **one new session** in this folder with the prompt below, at most four at once. D0a and D0b come first and work side by side. Write its id down: `bash tools/depot/gate.sh session D1 local_...`.
-2. When a task is done: read STATE of its brief, look at two or three of its pictures in `shots/depot/`, `guard.sh`. Judge like somebody who paid for the game: is it real, is it funny, would you press the key again? Faults go to its session, at most five, numbered.
-3. After D10: play `build/Housecat-Depot/Housecat.exe` once, report to the user, ask the open question.
+**Van** `shell/yard.gd` owns the rear doors, double seals, hinge pins, lamp stacks, sheltered snow and light placement. `shell/van_lining.gd` builds the inner stampings, plywood, cargo rails and strap, D rings, ceiling lights, window and sign frame. Keep the shared light positions and colors in that script. `shell/dock_deck.gd` also makes the scuffed cargo floor and its securing points. `way_out.gd` seats the board on the partition and puts the shadow under the waiting carton. `way_box.gd` shows a copy of the RETURN ticket on the short end for the home trip. Ticket rules, label transfer, boarding distances, controls and collisions are unchanged.
 
-**Prompt for a session**: "You build task D1 of the Depot, a new level for the cat in Housecat. First run `bash tools/depot/gate.sh begin D1` in Git Bash. If it says that it waits, end your turn, somebody writes to you. If it may begin, read `docs/depot/COMMON.md` and do what `docs/depot/briefs/D1.md` says. At the end run `bash tools/depot/gate.sh done D1` and send the message that it names to the next sessions."
+**Small surprises** The shelf close-up revealed the fixed-size arrows on a regular parcel protruded above the miniatures. In `home/gifts.gd`, the miniature look uses the board, printing and shadow mesh of a larger parcel scaled down together. The small collision shape is retained. The shelf and carried parcel in `dock_tour` show the correction. Other house parcels are untouched.
 
-## What to know
-- **Limits**: the five-hour window was at 79 percent at 21:46 and renews at 01:00. A session that the limit has stopped needs a message after that: "Go on from STATE in your brief." The four sessions of the Under share the window.
-- **Memory**: an open session holds 0.4 to 0.7 GB here (its helper programs), and only 4 GB were left at 21:41. Two new sessions at 21:46 made Windows enlarge its page file by 4.6 GB, and drive C: fell from 7.0 to 1.5 GB. So look first (`df -h /c`, `python tools/room.py`), start one session after the other, and none below 4 GB on C:. Tests run on the HP, at most three games at once for everybody.
-- **Remote Control**: the app may start new sessions only in a turn that the user has begun. Else: cards (`start_session` with own_initiative), or a message to a session that exists.
-- Codex has 98 percent of its week left (21:30): use it to read, review and write tests. It does not build.
-- The Under belongs to other sessions. Never touch `game/src/under/`, `docs/under/`, `tools/under/`.
+**Checks and pictures** From Git Bash in the checkout, use a fresh name each time. Run `bash tools/depot/detail.sh bay01 dock` for 17 matched views including both printer faces, the shelf, floor, hinges and lining. Run `bash tools/depot/detail.sh bay02 tour` separately for the exclusive 2560 × 1440 test. It now plays cost, look, chains and gifts. Leave the fixed step, private life and queue in place. The working tree is shared and the renderer reads some scripts minutes into startup.
 
-## Decisions
-- New files only, own program (`res://depot.tscn`, name "Housecat The Depot"), which also holds the Under. Nothing in the normal game changes until the user wants it.
-- The hall lies west of the house around (-39, 0, 0): the running game has no body there between x -59.5 and -20.
-- Labels are ammunition (toy maker), the scanner guesses by the pose and the great sort builds a cat of cartons (comedy), all numbers of the hall from the level designer.
+Look in `shots/depot/quality/` for `dock_comparison.jpg` (before at left, after at right) and `dock_gallery.jpg`. The old approach is `patrol/dock.jpg` and the old boarding shot is in `../qa/build/export.LjDbWjsS/`. Use `dock_before` only for the old interior. The first gate and printer edits loaded during that run. `dock_one` is the first van revision. `dock_two` is the refined lighting, reflections, ticket and wood. Its four checks passed, with a 14-object shutdown warning on reduced modules. It predates the small parcel fix.
 
-## Open question for the user, at the end
-May one line in `game/src/main.gd` name the new places, so that the normal game has them too?
+**Full tour** `dock_tour/gd_detail_dock_tour.log` passed 126 checks, exited 0 and had no leak, shader or script warnings. Both the RETURN shortcut and walking a wrapped gift to the boarding prompt brought the cat home. Verified the corrected shelf, carried parcel and E prompt. The guard passed, and both script runs checked 821 scripts before the final small wrapping change, which was exercised with all modules in the full tour. The Housecat verification skill and its local backup in `build/depot27/toolkit/housecat.html` include the procedure. No connected editor was available for the online toolkit.
 
-## Known errors (exact text)
-- `Dangerous rm operation detected in rm -f "$G/$2.run"`: the safety check of the app refuses scripts that remove files by variables. `gate.sh` writes a state word instead.
-- `Not started: The user is working over Remote Control, and this turn didn't begin with a message from them`: see above.
+Godot 4.7.2 Forward+ reported an RX 6800 XT. Loading dock averaged 70 fps (204 draws, 31.4 ms longest frame) and Van 71 fps (173 draws, 25.7 ms longest) in 2.5-second samples. Other views averaged 68–87 fps except Great Sort at 59 fps. These short samples vary with machine load. Do not assume identical numbers on the GTX 1080.
 
-## Left out for lack of allowance
-- `docs/depot/plans/codex_base.md` (audit by Codex) was not read by the lead. D0a reads it. Where it contradicts `CONTRACTS.md`, D0a decides and corrects the contract.
-- A plan by Gemini was stopped before it was finished, all decisions were made without it.
-- The skill `elite-plan-parallel-build` should learn the gates without waiting programs (`tools/depot/gate.sh`) and the figures about memory. Then `publish-toolkit`.
+**Next steps**
+
+1. Look at faint horizontal bands in the reflected light on the concrete beside the ramp and on the metal siding. Compare the same low view with a second camera height before changing the hall shaders.
+2. For further work on frame times, repeat the Great Sort sample on a quiet machine and profile that sequence if it stays under 60. Keep the two new dock views for comparison.
+3. The next nearby area for a visual pass is the wall shelf beside bay 01, especially the hanging vest, cup, brackets and wall contacts. No export, install or commit was requested.
+
+---
+
+# The Depot · Visual detail · 27 December 2026
+
+**Goal and scope** Continue improving visual fidelity at cat height. Keep the installation and the player's life separate from the source checks. The artwork is procedural Godot 4.7.2 Forward+. No asset downloads, exports, Git staging or changes to the shared house, cat or Under. The previous Chains executable still contains the earlier artwork. No questions are open.
+
+**In the hall** The high bays over the incoming parcel and the outer aisle now light the open box and the fronts of the towers. The coat and materials get matching blue skylight. See `light.gd`, `shell/roof.gd` and `steel_light.gdshaderinc`. The carton shaders print shipping labels, folded tape and a corrugator's stamp. Warm light reaches the inside of open hall cartons. The scanner in `labels/arch.gd` has an optical head and covered service panels. The intake in `tube/works.gd` has a lined, bolted bell with a wired amber ring.
+
+**At paw height** The belt has ribbed rubber, a moving metal splice and anchored legs. The STOP cover swings around its hinge and latches the head down to meet the existing seat. The press rules are unchanged. See `belts/works.gd`, `belts/stop.gd` and the belt and floor shaders. The floor contacts under fixed machinery, the skyline and the smaller wall use three batches. Keep the eight permanent bases shaded when the upper stacks fall. Lift and replace the other six patches in `parts/city.gd`. The booth uses a single glass surface in `shell/control.gd`. The microphone, chair, paper cup, key surrounds and contacts are in `desk/` and `parts/desk.gd`.
+
+**Verification** Run `bash tools/depot/detail.sh newname` in Git Bash for the matched views. The script keeps private settings and a disposable life under build/depot27. Use a new name per run. A second argument can select just `ride,hall`, `desk`, `tube`, `cartons`, `wall` or `stop`. For the performance and gameplay check run `bash tools/depot/detail.sh newname2 tour` separately. Both use the shared queue. Wait for the log and exit status. Inspect the actual pictures as well as shader errors.
+
+The patrol photo run passed 12 checks, including the six floor patches moving to their new fort and the third press closing the cover. The reduced module run reported 15 leaked objects at exit. See `shots/depot/quality/patrol/` and the earlier Chains opening frame at `shots/depot/qa/build/export.LjDbWjsS/first.jpg`. The folder named before already has the new infeed light and first intake revision. The aisle folder has the original STOP button. The Housecat verification skill now documents this photo procedure. Used session-handoff and publish-toolkit. The local skill backup is `build/depot27/toolkit/housecat.html`. No connected editor was available for the online toolkit.
+
+**Full game at 12:25** The Depot guard and the 819-script check passed. The first tour (`quality/full1440`) ran on a variable clock. Five checks failed on the return ticket, receiving bay and plug timing. The tour now uses the same fixed 60 simulation steps as play.sh. Some tests count rendered frames between events, for example 162 frames to see the third pressure ring. No assertion changed. The second run (`shots/depot/quality/tour1440/gd_detail_tour1440.log`) passed 76 checks and exited 0 with no ObjectDB or RID warnings. The new contact node is allocated only when it can be added to the city.
+
+At 2560 × 1440 on the reported RX 6800 XT the warehouse, scanner, track, cartons, foam, packing and sort averaged 74, 80, 73, 86, 88, 78 and 67 fps over 2.5 seconds each. Maximum 548 draws, longest frame 31.2 ms. These are short samples. See `shots/depot/quality/comparison.jpg` for seven earlier and current views, and `patrol/review.jpg` for the full set of detail checks.
+
+**Next steps**
+
+1. Inspect the loading dock and return printer at paw height. In `patrol/dock.jpg` the small printer blocks much of the threshold and the truck's inner panel is quite plain.
+2. Check the roller shutter hardware, van door seals and practical lighting from both directions, then repeat the tour on the same fixed clock. Use a new run name.
+
+## Earlier work
+
+# The Depot · Chains · 27 December 2026
+
+## Current handoff at 10:44
+
+**Play** `build/Housecat-Depot-Chains/Housecat.exe`. Use Continue for the shared Depot life. The original, Gifts and Delivery programs remain intact. No tests or promotions are pending. Earlier handoffs are history. The root HANDOFF.md belongs to The Under.
+
+**Goal** Add machine chains, improve play and resolve the 37 leaked ObjectDB instances at shutdown. No open questions. Work only in Depot files in the existing checkout. Keep all art procedural, reuse the sound bank and leave other projects, saves and player builds alone. No new credits or downloads. No Git staging, commit or push.
+
+**The machines**
+
+- Hold a red ticket and swat Station 04. The gripper winds up while a free mover heads to the black printer. A real carton hits the slot and triggers a HEAVY label. In arm/express.gd and arm/parcels.gd the last part of the flight uses physics. Interception is possible. Leaving cancels the order.
+- The HEAVY crew docks without passing tickets to teammates. A second EXPRESS ticket rides to the scale on the passenger. The crew chooses its lead from the front, crosses between the incline legs and sets the mover down. It drives itself to the tube. See parts/movers.gd and movers/dispatch.gd.
+- A player EXPRESS mover plugs the inlet. After three rings the mover pops out and a striped parcel crosses the hall. Only a complete row of eight stacks flings the last carton onto STOP. Missing stacks and the shut guard block the chain. parts/tube.gd reads the original sender via tags.gd. Unattended mail cannot start the reaction.
+- At the control desk, meow beside the mic, then walk the four labeled keys. parts/desk.gd records up to six seconds, then plays the timing back once after a 1.5-second pause. STOP holds the beat, leaving erases it. See README.md for controls.
+
+**Shutdown** The two earlier packaged runs reported 37 objects each. In the editor a house-only control had none, the full Depot had 20 zero-reference RefCounteds, a named worker plus pre-reading Under left 9, and Godot threaded requests for Depot left 1. A six-file cold worker reproduction in build/depot27/probe exposed the load pattern. The Depot entry now uses one joined reader for the enabled halls' scripts during boot and retains the references for discovery. A late bench install uses ResourceLoader's threaded requests. No shared loader or Under files changed. The headless full-mod test in shots/depot/qa/chains/joined exited 0 without the ObjectDB warning. The 15 unclaimed StringNames in verbose mode were present before and after. The stripped-down editor runs omit modules and still report 14 objects at exit. Their source has not been established. Only full-game tests represent player shutdown.
+
+**Reproduce** Use the shared queue with Git Bash from the checkout root. In an editor shell set APPDATA to build/depot27/roaming on F, FPS=60 and SHOT_DIR to a fresh QA directory. Run `TAG=depot_chains bash tools/gd.sh 780 --audio-driver Dummy --resolution 1120x630 res://depot.tscn -- --auto=t_depot_chains "--dir=$SHOT_DIR" --life=depot_qa_chain --fresh --fps=0 --mods=core,gen,house,props,cat`. The express and cork cases also work with BLIND=1. For the shutdown comparison, replace the test with t_depot_cleanup, pass --verbose before the scene and use --ui --mind instead of --mods. Use different TAGs for main.tscn and depot.tscn. The full launch pair uses normal APPDATA for export and play.sh supplies private lives. The latest editor tests are under shots/depot/qa/chains/transfer6 (65 checks across both chains, including a scripted second sticker and the full-speed grid trip) and desk2 (17 checks including a real walk). Test setup positions the cat at the machines. The player race between printers and intercepting the HEAVY ticket have not been timed by hand.
+
+**Build** Use `bash tools/depot/guard.sh && bash tools/depot/export.sh` for a new stage. Then `VERBOSE=1 LINES_MAX=4 QUIET=1 SIZE=1280x720 bash tools/depot/play.sh` followed by `VERBOSE=1 LINES_MAX=4 TEST=t_depot_home ONLY=read SIZE=960x540 bash tools/depot/play.sh`. Read the logs through exit before running `bash tools/depot/promote.sh NEW_SUFFIX`. Logs and pictures land in shots/depot/qa/build/<stage>. The script rejects ObjectDB and RID leaks before stamping the successful run. Never overwrite an existing player folder. Added the procedure to the local housecat-web-verify skill and ran publish-toolkit for its offline backup, build/depot27/toolkit/housecat.html. The online artifact has no connected editor here.
+
+**Windows verification** The release stage is `build/depot27/export.LjDbWjsS`. The guard passed, Godot checked 812 scripts and 235 Depot files matched. The first packaged tour is archived in `shots/depot/qa/build/export.LjDbWjsS/meter-trial`. One of its 130 assertions failed. It used the shared meter to check a single machine. The exact source of the extra activity was not recorded on that run. The new test steps off the keys and checks the source of the activity through pulse.gd. It requires four real presses worth 20 total, no desk award during replay, and two printouts. The earlier binaries and logs are in the stage's before-* folders.
+
+The final packaged tour passed 131 checks, including the arm, tower chain, console and five saved gifts. The separate Continue process passed 27 checks and restored the gifts before another visit. Both processes exited 0 with no ObjectDB or RID leaks. The staged, tested and installed binaries have matching hashes. The verified executable is 118,043,560 bytes, SHA-256 `b45a725b7b4daa499833c9deeebf772662bbaf09dfbb86b9c9bfd563fa93ac95`. Both logs are under `shots/depot/qa/build/export.LjDbWjsS`, with lob.jpg, receiver.jpg, whistle.jpg, dominoes.jpg and echo.jpg. Verbose logs include RGB8 fallback to RGBA8. Seven short 1280 by 720 fixed-tick samples averaged 87 to 114 fps on the reported Radeon RX 6800 XT with a longest frame of 24.4 ms. This is not a sustained frame-rate test.
+
+**Next steps**
+1. Time the race from the pedestal to the black slot by hand. Try collecting the second red ticket on the way via STOP before the crew lifts.
+2. Run an extended, unscripted session and test quitting during startup without using the player's life.
+3. If chasing verbose StringNames, compare the shared and Under names in the existing baseline probe logs before changing any code. Stay within Depot files.
+
+## Earlier work
+
+# The Depot · Delivery · 27 December 2026
+
+## Current handoff at 09:50
+
+**Ready to play.** Run `build/Housecat-Depot-Delivery/Housecat.exe`. Both earlier builds, `Housecat-Depot` and `Housecat-Depot-Gifts`, are intact. Use Delivery for the shared Depot life. No Depot tests are pending. The 09:17 instructions below are historical. Do not repeat that promotion. The root handoff belongs to The Under.
+
+**Goal and constraints.** Keep five surprises between sessions, polish the audio and keep developing the gameplay. Work only on The Depot in this shared checkout. Use procedural assets and existing sounds. No new external assets or credits, no staging, commit or push. No open questions.
+
+**What changed.** The first session's Gifts build was verified and installed before further gameplay work. The latest build adds boarding with a full mouth in way_out.gd. The destination sign on the van bulkhead shows the Use key when the grounded cat faces the carton with a wrapped gift. The trip in t_depot_home.gd now walks from the shelf without moving the cat by script after pickup. Robin's six responses and five gift reactions are in home/delivery.gd. The carton stays put and the cat keeps control. At full forward speed, belts/stop.gd tells parts/labels.gd to feed the four sorting slots in sequence on restart. Catch a ticket after the four quiet seconds. See README.md for controls.
+
+**Verified Windows release.** The snapshot is `build/depot27/export.3lZ5tcun`. Its 223 Depot files matched, the guard passed and Godot checked 806 scripts. The packaged tour passed 97 checks, then a new process passed 27 Continue checks. Both exited 0 on their first run in this build. Each reported 37 remaining ObjectDB instances, with no script, shader or renderer errors. The promoted 117,999,848-byte executable matches the staged and tested copies, SHA-256 `ccf86c62db463fc7743524fba0b079e675ef4676231c4948c5fe0ea39d58258b`. Only Housecat.exe and version.txt went into the player folder.
+
+The tour and read logs, boarding.jpg, first.jpg, swimming.jpg and doormat.jpg are under `shots/depot/qa/build/export.3lZ5tcun`. The seven short fixed-tick samples on the Radeon RX 6800 XT at 1280 by 720 averaged 74 to 97 fps, with individual frames as long as 28.9 ms. These do not establish sustained 60 fps. The fresh test life used generated caches from the earlier private preview only.
+
+**Editor runs.** Under `shots/depot/qa/ride`, walk passed 47, robin passed 31, restart passed 16. Use the private helper `pwsh -NoProfile -File build/depot27/run.ps1` followed by `home write view core,gen,house,props,cat,sim 960x540`, `delivery 'labels,gifts,cancel,look' view all 960x540` or `restart 'normal,full,interrupt' view core,gen,house,props,cat 720x405`. The Robin run here used core,gen,house,props,cat,human,sim with --mind. Its test camera faces a bright door and the frames are dark. Use the established two-process Windows procedure below, then promote with a fresh suffix. Leave all three releases intact.
+
+**Shutdown history.** The first Gifts tour hung after passing its assertions and hit the 900-second timeout. The first Gifts read exited 0 with render resource errors. The retry pair passed 81 and 26 with clean process exits before promotion. Logs are preserved under `shots/depot/qa/build/export.IW3rSpWA`, including first-shutdown and the read backup. The new read test checks the saved life first, then lets ongoing builders finish before quitting. The latest run caught The Under building cliffs and The Depot building light. There is no proof those jobs caused the original timeout. The local housecat-web-verify skill and scoped offline backup `build/depot27/toolkit/housecat.html` include recovery across handoffs. Used session-handoff and publish-toolkit. No connected editor for the existing online toolkit.
+
+**Next steps**
+
+1. Time a longer unassisted play session and check the first launch with cold caches. Keep logs through the real exit.
+2. Trace the remaining shutdown warning with a matching house-only control and verbose logs before attributing it to a particular part.
+3. Consider another chain in plans/panel.md, such as the EXPRESS arm knocking a printed ticket onto a passing mover.
+
+## Earlier work · Gifts
+
+### Superseded handoff at 09:17
+
+The user explicitly requested a new session to continue this work. The original task was to finish the gifts, keep them between sessions, polish audio and keep developing gameplay, using agents as needed. All three agents have finished. Preserve the checkout. No staging, commit or push from this session. The root HANDOFF.md belongs to The Under.
+
+1. **Check the running Windows tests before doing anything else.** The active stage is build/depot27/export.IW3rSpWA. The previous session started the tour followed automatically on success by the separate Continue run, using the two Git Bash commands below, joined with &&. The old process session was 15755. Read shots/depot/qa/build/export.IW3rSpWA/t_depot_tour.log and t_depot_home.log, their engine logs and the stage's test/ files. The tour printed RESULT ok, 81 passed, 0 failed, including replacement, lost parcel recovery and five gifts on disk. At 09:17 the shell had yet to confirm exit and the second launch. A result line alone is insufficient. Check the test folder for tour.sha256, tour.log and continue.log. Check shots/.turns and the Housecat process before repeating a run. The fresh profile took roughly six minutes to reach the scanner. Captures first, swimming and doormat were inspected. The seven fixed-tick averages at 1280×720 were 69, 71, 79, 80, 88, 89 and 71 fps on the RX 6800 XT.
+2. **Finish verification and install.** Check the existing stage and rerun only a missing or failed step. With both clean results and no source changes, run `bash tools/depot/promote.sh Gifts` in Git Bash. It creates build/Housecat-Depot-Gifts/Housecat.exe and version.txt and verifies the hash and sources. Leave the older build/Housecat-Depot intact. The 117975360-byte executable has the latest recovery fix. All 803 scripts and guard passed. The first failed export in export.lN5QMhZs used the wrong APPDATA. Ignore that folder. The current stage was refreshed with the final home.gd and t_depot_home.gd and checked and exported again before testing.
+3. Tell the user where to play, how to collect gifts and what passed, including any residual engine warnings and the offline toolkit update. After the verified preview, continue developing gameplay using the unfinished chain ideas in docs/depot/plans/panel.md. Keep changes separate from shared code. Candidate follow-up is more expressive Robin delivery scenes and a continuous player walk from the shelf to the van. Test with the shared queue and isolated lives.
+
+## Goal and preferences
+
+Finish all five gifts, keep them between sessions, polish the sound and keep improving play. Agents handled the small courier, the arm and sound. No user questions are open. Preserve other teams' work in the shared checkout, especially the root handoff for The Under. Stay within the Depot paths. Keep builds and profiles separate, with no push. Use Godot 4.7.2 Forward+ and the project's procedural artwork and synthesis. No downloaded assets or new credits.
+
+## Decisions and files
+
+- The regular Housecat life contains the gift records under more.depot.home. The packing signal in game/src/depot/depot.gd snapshots each position and yaw. parts/home.gd catches the physical handover, handles actual paw hits, restores early and late life loads and migrates the initial preview's flags. Only the first opening pays. The 60-second cooldown runs in active time at home. Unavailable or carried gifts get a safe home address on Continue.
+- home/gifts.gd builds the small props, a ready light and a usable fifth box. The existing house labels give every ordinary parcel a large sticker, which can trigger the sticky paw and kick the other gifts away. Set peeled on the Depot parcels and toys. A stopped TV node alone leaves its shader moving. Give only that screen a local clock while STOP is active. home/spill.gd uses a single batch and a sweater attachment. home/courier.gd takes one light, accessible toy at a time and releases it on travel, pickup, pause or removal. Use F at the lowered shelf.
+- parts/arm.gd and arm/ add pedestal labels, feedback, the charging plate blanket and a choice between jumping free and keeping the bow. Heavy sends the impact through the printers into the small wall. parts/sound.gd and sound/foley.gd run a separate cache and mix, including a replay of the actual microphone meow. parts/tube.gd lets the deferred shadow callback finish before deleting stock. The skyline's static carton batch needs no interpolation.
+
+## Verification and skills
+
+The editor writes a private life with `pwsh -NoProfile -File build/depot27/run.ps1 home write view core,gen,house,props,cat,sim 720x405`. Preserve shots/depot/qa/home/gd_depot27_home.log before running `pwsh -NoProfile -File build/depot27/run.ps1 home 'read,gifts,courier,look' view all 960x540`. This is a new Godot process with the same test life. The initial 33-check write exercised the real van and four short returns. After moving the old gifts out from under the console table and excluding them from the sticky labels, the new process passed all 94 checks. Review shots/depot/qa/home/gifts.jpg, peanuts.jpg and smallest_mover.jpg. The Windows tour now also checks replacement of a previously opened gift and recovery of a box knocked off the shelf on a previous visit.
+
+The arm passed 40/40 on the second run with work,reach,box,patience,love,labels,look. The second mix passed 41/41 including tape and the warm cache. Listen to shots/depot/qa/sound/depot.wav. The earlier deferred shadow error and camera warning did not repeat. The rendered checks can still report residual ObjectDB objects at exit. Use housecat-web-verify, session-handoff and publish-toolkit. The verification skill and build/depot27/toolkit/housecat.html include the repeat launch and listening procedures. No connected publisher for the existing online toolkit.
+
+For a clean build, run `bash tools/depot/guard.sh && bash tools/depot/export.sh` with normal APPDATA so Godot can find its Windows templates. Tests use a private APPDATA under the stage. Run `QUIET=1 SIZE=1280x720 bash tools/depot/play.sh` followed by `TEST=t_depot_home ONLY=read SIZE=960x540 bash tools/depot/play.sh` from Git Bash. Check both process exits and logs under shots/depot/qa/build/<export folder>. The latest stage is in build/depot27/latest.txt. The promote script checks both runs, the executable checksum and the Depot sources before copying the clean out/ files into a new folder. Never overwrite the first preview.
+
+## Earlier preview
+
+# The Depot · 27 December 2026
+
+## Goal and preferences
+
+Continue developing the night-time parcel hall in Housecat. Codex took over from Claude. The user authorized agents, wants a verified separate Windows preview, requires procedural assets, and said not to push. No open questions. The checkout is shared at `F:\CLAUDE PROJECTS\housecat`. Keep all other teams' work, builds and saves intact. Use this handoff for the Depot. The root handoff is owned by The Under.
+
+## Decisions and files
+
+- Use Godot 4.7.2 with the existing Forward+ renderer. The Windows program starts `res://depot.tscn` with a separate `Housecat The Depot` save directory. Only the staged copy of project.godot gets the new name and entry point. Do not edit the original game, The Under, the browser project or shared scripts.
+- Follow the Depot path and asset rules in COMMON.md. No class_name in new files. The old session gates are retired. Many unrelated changes are present. Do not use blanket Git commands or reset, stash, clean or push. Codex hasn't staged or committed these changes.
+- Read README.md for controls and PLAN.md, CONTRACTS.md and briefs/D*.md for design. The hall, lighting, labels, building and travel live under game/src/depot. Fifteen discovered parts are in its parts/ directory. All art, props, effects and sounds are procedural. No external assets or new credits.
+- `light.gd` now changes the cat's shadow through RoomShadows.to_layer, preserving the original mask. Changing the mask in place left stale Forward+ light pairs. Reordering the lights didn't help. The original executable passed 26 trip assertions but died with exit 139. Its results are in shots/depot/qa/build/before_shadow_fix.log.
+- The tube yields automatic mail to a real load, protects manual parcels and only delays cat re-entry after a dismount. The introductory EXPRESS ride and movers wait for a busy tube. Each carton tower rebuilds independently. Automatic freight no longer pays player points. A real swat brings down the giant cat. Level transfers prevent a 15 cm step at the conveyor turn from trapping the cat. The tests check the HEAVY impact over its actual contact interval and count seven new visits independently of earlier cases.
+
+## Verification
+
+- After the freight change the combined run without the picture cases passed 209 checks at 640 × 360 with exit 0. The seven repeat visits ended with the same 6,319 nodes and 372 props. No unpaired lights, crashes or interpolation warnings. In shots/depot/qa/final/gd_depot27_final.log the verbose exit dump lists 17 residual objects, including unparented nodes, and reports path errors as it tries to print those nodes after teardown. The orphan names include Seat and Board, also used in the house toys. The exact owners of the 38 residual objects in the full game are unconfirmed. Do not change the shared house code here.
+- **Playable Windows preview** in `build/Housecat-Depot/Housecat.exe` with `version.txt`. This is the verified export from build/depot27/export.BKh3XGJO. All 201 Depot files matched the snapshot. The 117,877,680-byte executable in the player folder matched both the test copy and staged output, SHA-256 `042c70109e9ebb6d0cc204298ee4ca252b9a4e792332fc29ea4df4b3bb299716`. The release folder contains no test settings. Existing Housecat and The Under builds and player profiles were left alone.
+- The fresh export checked 795 scripts and the packaged tour finished with 42 passes, 0 failures and exit 0. The old unpaired-light errors and exit 139 are gone. A warning about 38 ObjectDB instances remained at shutdown. The separate label run finished with 28 passes, 0 failures and exit 0. See shots/depot/qa/build/t_depot_tour.log, its first.jpg, swimming.jpg and doormat.jpg, and shots/depot/qa/labels/gd_depot27_labels.log.
+- Godot reported a Radeon RX 6800 XT. The exclusive 2560 × 1440 run measured 80 fps at the warehouse overview, 88 at the scanner, 112 at the track, 119 at the cartons, 116 at the foam, 136 at packing and 75 during the great sort. Each is a 2.5 second average with fixed simulation ticks. Peak sampled draws were 534. Boot took 201.75 seconds on the busy workstation. The general process-time counter includes more than Depot scripts. Separate script timing and long-session frame pacing still need testing.
+- On 27 December, the combined run improved from 150 passes and ten failures with a crash to 207 passes with just a failed lap, then 211 passes, zero failures and a normal exit. The last run includes aim, dive, the moving line, three complete laps and seven repeat trips. The repeated visits ended with 6,325 nodes and 372 props unchanged and no rescues. See shots/depot/qa/all/gd_depot27_all.log. It logged a Jolt capacity warning, a freight interpolation warning and 29 ObjectDB instances on shutdown in the developer build. Freight updates were then moved onto physics ticks.
+- Use one test at a time in the shared queue. In an elevated-permission Codex shell run `pwsh -NoProfile -File build/depot27/run.ps1 all 'chain,arm,movers,belts,city,pool,sort,return,look,laps,travel' view core,gen,house,props,cat 960x540`. The local helper is ignored. Use `labels 'print,hold,stick,pass,scan,sign,look'` for the separate printer checks. The Windows tour includes t_boot, all parts, the real box, scanner, pipe and pool, two printer holds and air swats, return, a second visit and measurements at six places and during the great sort. Test inputs position the cat for actions. It is not a continuous keyboard walk across the hall.
+- In Git Bash from the root use `bash tools/depot/guard.sh` and `bash tools/depot/export.sh`. Read build/depot27/latest.txt for the stage directory. Inspect import.log, check.log and export.log. Then run `QUIET=1 SIZE=2560x1440 bash tools/depot/play.sh`. It copies the executable, uses a separate profile with dummy audio and no-focus settings, and records the successful full tour against the tested binary. Require a clean process exit as well as RESULT ok. `bash tools/depot/promote.sh` checks source parity and the executable digest before copying only Housecat.exe and version.txt. It refuses to replace an existing preview.
+- Skills used include session-handoff, housecat-web-verify and publish-toolkit. Updated the local verification skill and the scoped offline backup at build/depot27/toolkit/housecat.html. The connected artifact editor supports slide decks and cannot update the Codex.ai toolkit page. No public upload.
+
+## Next steps
+
+1. The preview is installed and no Depot job is pending. Keep this build intact. Start from the full-game trip logs and the shutdown diagnostics under shots/depot/qa/final before running new tests. To try the release, use E at the front door carton and stay put through the first scan. Q shakes the foam off.
+2. After the preview, finish the D8 gift interactions and persistence, refine the arm's reactions and do a real listening pass on the D9 motor and PA mix.
+3. Complete the remaining cross-machine chains from plans/panel.md. Review the slowest scenes against the 60 fps target and collect a longer player session.

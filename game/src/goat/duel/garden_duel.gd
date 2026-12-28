@@ -36,6 +36,7 @@ var _focus: Node3D
 
 func _init() -> void:
 	name = "GardenDuel"
+	process_priority = -8 # after both visitors move, before their skeletons
 
 
 func _ready() -> void:
@@ -70,14 +71,15 @@ func _wake() -> void:
 	watcher.look_to(rival.at)
 
 
-func _sleep(_why: StringName) -> void:
+func _sleep(why: StringName) -> void:
+	# A pause stops the clock without retiring the neighbours or their score.
+	if why == &"paused": return
 	_look_away()
 	_cue.clear()
-	if rival:
-		rival.queue_free()
-		watcher.queue_free()
-		rival = null
-		watcher = null
+	if is_instance_valid(rival): rival.queue_free()
+	if is_instance_valid(watcher): watcher.queue_free()
+	rival = null
+	watcher = null
 	phase = Phase.IDLE
 	_greeted = false
 
@@ -86,6 +88,33 @@ func _look_away() -> void:
 	if is_instance_valid(_cat) and _focus and is_same(_cat.attention, _focus):
 		_cat.attention = null
 	_focus = null
+
+
+## Do less bone work only when both neighbours are resting far outside
+## the picture. Their bodies, shadows and interaction checks stay live.
+func _process(_dt: float) -> void:
+	if not rival: return
+	var distant := phase == Phase.IDLE and not rival.goes() and not watcher.goes() \
+			and _resting_offscreen()
+	rival.motion.idle_skip = 0 if distant else -1
+	watcher.motion.idle_skip = 1 if distant else -1
+
+
+func _resting_offscreen() -> bool:
+	if not World.house.view or not World.house.view.also.is_empty(): return false
+	var camera := get_viewport().get_camera_3d()
+	if not camera: return false
+	var planes := camera.get_frustum()
+	for guest: SecondCat in [rival, watcher]:
+		if guest.cat.pose not in [&"sit", &"loaf"] or guest.cat.pose_time < 0.5: return false
+		if _cat.global_position.distance_squared_to(guest.at) < 25.0: return false
+		var outside := false
+		for plane: Plane in planes:
+			if plane.distance_to(guest.at) > 1.0:
+				outside = true
+				break
+		if not outside: return false
+	return true
 
 
 func _physics_process(dt: float) -> void:

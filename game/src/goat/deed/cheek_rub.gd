@@ -117,6 +117,8 @@ func step(dt: float) -> bool:
 	if not on or not is_instance_valid(target.body): return false
 	time += dt
 	var p := spot.origin
+	# A moving floor can leave the fixed rubbing place behind.
+	if _floor(p) == INF: return false
 	var gap := GAP_LEG if target.id == Belongings.ROBIN else GAP
 	var h := _nearest(p)
 	if h.is_empty():                             # it ends here: round the end of it
