@@ -8,6 +8,7 @@
 - Storm, bunnies and metronome had one red check each in the full run, a fault of the test. The repaired parts are green, the full runs were not repeated.
 - Red: `t_under_regression` is green and then ends with exit 139, see `exit1` in `REVIEW.md`.
 - Speed at 2560 x 1440, before and after: arrival 86 and 88, east 84 and 85, crown 96 and 103, back 107 and 111, above 80 and 85.
+- Before and after beside each other: `shots/under/views_28_december.jpg`. The list of all runs: `shots/under/results_28_december.txt`. The open work as it was found: `build/under-open/start`.
 
 **27 December, 17:45, east and the wind at native 1080p.** The last two visits averaged 94.64 and 65.93 FPS east, 74.35 and 72.41 FPS in the early storm and 65.49 and 51.74 FPS at 19–23 s. East and early storm stayed above 60 for every full second in this run. Frame times at p95 were 17.23/25.01, 20.64/22.15 and 26.05/31.10 ms. Still short of a steady 16.67 ms. Host load varied widely. Late storm submitted the same 8.75 M shadow triangles with 51% and 72% total CPU in the two visits. The earlier 17:37 run was slower in several samples. See `build/under-detail26/pace27/{1744,1737}/gd_pace.log`, the per-frame CSVs including `repeat`, and `build/under-detail26/pace27/windows.csv`. Both runs passed 29 capture and traversal checks with 25 and 24 shutdown leaks respectively. High, 2× MSAA, SSAO, SSR and volumetric fog stayed enabled. See `shots/under-detail26/pace27/final.jpg` and originals in `1744`.
 
