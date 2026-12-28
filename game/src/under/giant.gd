@@ -14,7 +14,7 @@ const MINE: Array[String] = ["dust", "worn", "grime", "felt", "exact", "kg"]
 const EXACT_FORMS: Array[String] = ["hull", "hollow", "soft", "crate", "flat"]          ## the simple body of these is not what one sees
 const FAR := 70.0
 ## These may be drawn with more corners. Many others count the points that a Kit has made and move single ones, so they need the usual number.
-const FINE: Array[StringName] = [&"mug", &"plate", &"bowl", &"tin_can", &"glass", &"wine_glass", &"lip_balm", &"button", &"paper_roll", &"egg"]
+const FINE: Array[StringName] = [&"mug", &"plate", &"bowl", &"tin_can", &"wine_glass", &"lip_balm", &"button", &"paper_roll", &"egg"]          ## not the tumbler: _drink_flutes() in shapes_kitchen.gd counts on its 48 corners, with more of them its facets got wrong normals
 
 class Look:
 	var kind: StringName
