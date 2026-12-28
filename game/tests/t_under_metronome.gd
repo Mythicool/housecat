@@ -20,7 +20,10 @@ func go() -> void:
 	cat.light_bones = 0.35
 	Bus.trick.connect(func(id: StringName, words: String, points: int, _at: Vector3) -> void: tricks.append([id, words, points]))
 	for id: StringName in [&"swing", &"ride", &"sling", &"wrong", &"others"]: if wants(id): await call("_" + id)
-	for id: String in ["cost", "look", "near", "film"]: if World.arg("only").contains(id): await call("_" + id)
+	for id: String in ["cost", "look", "near", "film", "crossing"]:
+		if not World.arg("only").contains(id): continue
+		await there()          # the part before may have ended in the house
+		await call("_" + id)
 	expect(cat.rescues == 0, "the cat was never lost")
 
 
@@ -283,10 +286,44 @@ func _cost() -> void:
 
 # --- pictures ---
 
+## Follow the approach at paw height. Include a side view into the jaws
+## and a raking view of the winding key to catch a loose end or a gap.
+func _crossing() -> void:
+	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
+	cat.teleport(Vector3(24.0, 2.45, 0.6), -PI * 0.5)
+	var hub := s.key.global_position
+	for shot: Array in [
+		["path", Vector3(25.34, 2.78, -0.28), Vector3(28.65, 2.15, 0.04), 57.0],
+		["spring", Vector3(26.90, 2.60, 0.80), Vector3(27.04, 2.27, 0.18), 48.0],
+		["jaw", Vector3(27.06, 2.205, -1.48), Vector3(27.08, 2.22, -0.19), 39.0],
+		["coil", Vector3(26.838, 1.91, -0.28), Vector3(26.98, 2.19, 0.043), 60.0],
+		["west", Vector3(25.99, 2.70, -0.02), Vector3(25.36, 2.48, -0.535), 51.0],
+		["tie", Vector3(30.60, 3.50, 0.02), Vector3(31.06, 3.34, 0.535), 48.0],
+		["foot", Vector3(30.26, 3.48, -0.29), Vector3(31.76, 3.37, 0.0), 56.0],
+		["atlas", Vector3(30.25, 4.98, 1.85), Vector3(32.06, 3.2, 1.44), 57.0],
+		["print", Vector3(30.91, 4.58, 0.93), Vector3(31.29, 3.20, 0.93), 53.0],
+		["key", hub + Vector3(-0.34, 0.23, 1.55), hub + Vector3.BACK * 0.30, 51.0],
+		["side", hub + Vector3(-1.30, -0.47, 0.95), hub + Vector3.BACK * 0.14, 48.0]]:
+		look(shot[1], shot[2], shot[3])
+		await wait(18)
+		await snap("under/cross_" + shot[0])
+
+
 func _look() -> void:
 	DirAccess.make_dir_recursive_absolute(dir.path_join("under"))
 	cat.teleport(Vector3(24.0, 2.45, 0.6), -PI * 0.5)
 	var c := s.global_position
+	var spool := c + Case.REEL
+	look(spool + Vector3(-1.3, 1.62, 0.45), spool + Vector3.UP * 1.66, 54.0)
+	await wait(25)
+	await snap("under/metro_thread")
+	look(spool + Vector3(-0.38, Case.REEL_HIGH + 1.18, 0.60), spool + Vector3.UP * Case.REEL_HIGH, 53.0)
+	await wait(25)
+	await snap("under/metro_label")
+	var pin := c + Case.front() * Case.PIN
+	look(pin + Vector3(-0.40, 0.14, 0.82), pin + Vector3.RIGHT * 0.11, 52.0)
+	await wait(25)
+	await snap("under/metro_pin")
 	await sheet("under/metro_sheet", [
 		[c + Vector3(-9.0, 1.2, 1.5), c + Vector3(0, 3.0, 0), 52.0], [c + Vector3(-1.9, 0.35, 2.0), c + Vector3(-0.6, 3.6, 0.2), 75.0],
 		[c + Vector3(-3.2, 4.2, 0.6), c + Vector3(-0.8, 4.2, 0), 50.0], [c + Vector3(-1.9, 0.5, 2.1), c + Vector3(0, 1.0, 1.0), 60.0],

@@ -36,7 +36,7 @@ func _init() -> void:
 	add_child(rod)
 	rod.add_child(bob)
 	add_child(key)
-	key.position = Vector3(0.0, 1.02, lerpf(Case.FOOT.y, Case.HEAD.y, (1.02 - Case.LOW) / (Case.HIGH - Case.LOW)) - 0.02)
+	key.position = Vector3(0.0, Case.KEY_Y, lerpf(Case.FOOT.y, Case.HEAD.y, (Case.KEY_Y - Case.LOW) / (Case.HIGH - Case.LOW)) - 0.02)
 	set_meta(&"blow_box", AABB(PLACE + Vector3(-1.9, 0.6, -3.4), Vector3(1.4, 5.8, 6.8)))
 	add_to_group(&"under_blow")
 	place()
