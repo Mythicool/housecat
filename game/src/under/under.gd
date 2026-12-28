@@ -86,7 +86,12 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
-	if _job >= 0: WorkerThreadPool.wait_for_task_completion(_job)
+	# Whoever closes the game while the hall is being built: the builder on the other core waits for the renderer, and that one waits for this core. Only waiting here would never end.
+	if _job >= 0:
+		while not WorkerThreadPool.is_task_completed(_job):
+			RenderingServer.force_sync()
+			OS.delay_msec(1)
+		WorkerThreadPool.wait_for_task_completion(_job)
 	_job = -1
 	if now == self: now = null
 
@@ -108,7 +113,12 @@ func kept(id: StringName) -> Dictionary:
 	return _kept.get_or_add(String(id), {})
 
 
-func pack() -> Dictionary: return _kept.duplicate(true)
+## A keepsake in the mouth counts as brought home: who saves and leaves the game down here would lose it.
+func pack() -> Dictionary:
+	var d := _kept.duplicate(true)
+	var p := World.cat.holding as Prop if World.cat and is_instance_valid(World.cat.holding) else null
+	if p and p.has_meta(&"lost"): (d.get_or_add("lost", {}) as Dictionary).get_or_add(String(p.get_meta(&"lost")), "home")
+	return d
 
 
 ## {} is a new life, or an old one that has never been down here.
@@ -322,6 +332,12 @@ func _break_off() -> void:
 
 
 func _wake_up() -> void:
+	# The visitor of the night leaves when the cat goes down, and then nobody writes the page of this day. It opens when the cat is back and sees again.
+	var visitor := VisitorNight.now
+	if visitor and visitor.is_on():
+		var page := func(_how: StringName) -> void:
+			if is_instance_valid(visitor) and visitor.night >= 0: visitor._write_diary()
+		left.connect(page, CONNECT_ONE_SHOT)
 	_away.go()          # bank the last house run while the room is still the house
 	inside = true
 	visits += 1

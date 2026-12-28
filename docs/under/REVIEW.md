@@ -3,7 +3,16 @@
 Three reviewers read the finished version of 26 December (`build/final26/ship/game`, commit 37480dc): line numbers are from there. A fourth tried to disprove each finding, its verdict stands below it.
 Repairs may only touch files of The Under. Whoever repairs one writes `DONE <commit or date>` behind its title.
 
-## life1 · Closing the program soon after the title appears can freeze it for good, because the main thread and the builder of the hall wait for each other.
+## exit1 · After a visit to the hall with all parts the program can crash while it shuts down.
+
+`cause open` · found 27 December · replayed five times, also with the core file of commit 37480dc
+
+- **Steps**: `TAG=x bash tools/gd.sh 300 --audio-driver Dummy --resolution 960x540 -- --auto=t_under_safe --mods=core,gen,house,props,cat,human,sim,ui,goat --ui --mind --only=mouth --plain=1` (2 minutes). It goes down, comes home and ends 10 pictures later.
+- **Happens**: the test is green, then `Segmentation fault`, exit 139 here and -1073741819 on the HP. Runs that end cleanly: `--only=diary` (all parts, ends 2 s after the return), `t_under_lost --only=home` (six parts), the tour of the finished program.
+- **Should**: exit 0. A life is written before this point, so no progress was seen to be lost.
+- **Next**: `CRASH=1` before the same line names the place (`tools/crash.py`). Then leave out parts one after the other.
+
+## life1 · Closing the program soon after the title appears can freeze it for good, because the main thread and the builder of the hall wait for each other. · DONE 27 December
 
 `src/under/under.gd:89` · loses progress or breaks the game · confirmed, replayed
 
@@ -13,7 +22,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: As proposed, tested. under.gd:89: if _job >= 0: while not WorkerThreadPool.is_task_completed(_job): RenderingServer.force_sync(); OS.delay_msec(1). After the loop: WorkerThreadPool.wait_for_task_completion(_job). This is the pattern of prop_shards.gd:66-69. Test for t_under_ways: call build(), wait until _job >= 0 while the shell has no child LostInTheDust yet, call get_tree().quit(). The run has to end by itself.
 - **Proof**: REPLAY on the HP: get_tree().quit() while the job of the part 'shell' was running (job not completed). The frozen version never ended, the time limit killed it 40 s later. The same run with the repaired line ended within a second, exit 0. PATH: under.gd:88-89 sleeps in wait_for_task_completion (engine worker_thread_pool.cpp:455). The job (shell_floor.gd:110 and 119-130, also overlook.gd:208) calls surface_get_arrays in giant.gd:153. A worker hands this request to the main thread and waits for the answer (server_wrap_mt_common.h:228-240). The life was saved before, but the picture stays until the Task Manager ends the program. It can only happen while one of these two jobs runs, during the build after each start.
 
-## life3 · The pictures and pet-camera films of the old life are not taken over, and the copied life forgets them at its first save.
+## life3 · The pictures and pet-camera films of the old life are not taken over, and the copied life forgets them at its first save. · DONE 27 December
 
 `src/under/start.gd:29` · loses progress or breaks the game · confirmed, replayed
 
@@ -23,7 +32,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: As proposed, tested. Before the rename in start.gd:31, for "album" and "replay": skip it when DirAccess.dir_exists_absolute(old folder) is false, because get_files_at prints an engine error for a missing folder. Else make_dir_recursive_absolute in the target and copy each file with DirAccess.copy_absolute. A failed picture must not stop the import. Add a picture to _migration in tests/t_under_tour.gd:51.
 - **Proof**: REPLAY of Start.inherit_life on the HP with folders of my own. The old folder has life.json, album/p1.jpg and replay/film_1.jpg. The result is true, and the new folder has only life.json. The forgetting follows from the code: Album.unpack drops a picture without a file (album.gd:182), PetCams.unpack does the same (pet_cams.gd:557-558), and wake_up() saves at once (sim.gd:103). The files in the old folder stay whole.
 
-## life2 · Whoever leaves the game through the pause page in the hall loses the keepsake in the mouth.
+## life2 · Whoever leaves the game through the pause page in the hall loses the keepsake in the mouth. · DONE 27 December
 
 `src/under/under.gd:111` · loses progress or breaks the game · confirmed, replayed
 
@@ -33,7 +42,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: As proposed, tested. pack(): var d := _kept.duplicate(true); var p := World.cat.holding as Prop if World.cat and is_instance_valid(World.cat.holding) else null; if p and p.has_meta(&"lost"): (d.get_or_add("lost", {}) as Dictionary).get_or_add(String(p.get_meta(&"lost")), "home"); return d. Result: the ring is saved as home from the pause, and the live state is not touched. It also covers an autosave before a crash and closing during the slide out of the sofa.
 - **Proof**: REPLAY on the HP with a throwaway life. The gold ring is in the mouth in the hall, World.ui.pause(), then sim.leave() as the button 'Leave the game' does: the saved more.under.lost has no ring. The same ring and a close request while playing: "ring": "home". PATH: spells.gd sends quit only while playing, so Under.leave and the signal left never come (under.gd:79, lost.gd:135-137), and pack() (under.gd:111) knows nothing of the mouth. The ring lies in the hall again at the next start, so the way home is lost, not the thing.
 
-## life4 · Started from source, as the README describes, The Under plays in the life of the normal game, and the normal game then deletes its progress.
+## life4 · Started from source, as the README describes, The Under plays in the life of the normal game, and the normal game then deletes its progress. · DONE 27 December
 
 `src/under/start.gd:10` · loses progress or breaks the game · confirmed, replayed
 
@@ -43,7 +52,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: The proposed way works: on the HP set_setting("application/config/name", ...) changed OS.get_user_data_dir() and user:// at once. In start.gd:9-16 call World.read_args() always. If it is no test and the folder has another name: set the name to "Housecat The Under", make the folder with DirAccess.make_dir_recursive_absolute(OS.get_user_data_dir()), then import and Cfg._ready() as now. Price: a cache of its own, so the first start from source is slow. Smallest step: one warning sentence in docs/under/README.md.
 - **Proof**: REPLAY on the HP. A life with more.under = {lost: {ring: found, key: home}} lies in the file. The game without The Under goes on with it. After its first save the 21 other parts are there and 'under' is gone. After the second save it is gone from life_before.json too. PATH: sim.gd:140-143 writes only registered keepers, only under.gd:80 registers 'under', and start.gd:10 does nothing in a run from source. game/project.godot:4 is called "Housecat". docs/under/README.md:27-31 describes this start without a warning. It only meets somebody who starts game/under.tscn from source, the built program has its own folder.
 
-## home1 · Going down through the sofa while the night visitor works costs the page of the diary: that day is never told and never counted.
+## home1 · Going down through the sofa while the night visitor works costs the page of the diary: that day is never told and never counted. · DONE 27 December
 
 `src/under/away.gd:20` · loses progress or breaks the game · confirmed, replayed
 
@@ -53,7 +62,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: NOT as proposed: that repair makes a black screen. The undo runs in _away.back(), while the eyes are shut and the cat is still on its way (under.gd:306-307). I ran it: hud.gd:756-759 opens the page at once, state paused, menu open, lids 1.0, travelling true. Do it after the trip instead, in under.gd:323 _wake_up(), before _away.go(): var v := VisitorNight.now; if v and v.is_on(): left.connect(func(_how: StringName) -> void: if is_instance_valid(v) and v.night >= 0: v._write_diary(), CONNECT_ONE_SHOT). I tested this listener (hung in from away.gd go()): the page opens 17 pictures after the return, lids 0, trip over, day 3 told, stats.days 1. The signal 'left' also comes when the game is closed while playing.
 - **Proof**: REPLAY on the HP, night 3, 22:32, the visitor is at 'work'. The cat goes down with enter('sofa') and home with the bellows. He is gone, sim._told_day stays 0 and no page opens. On day 4 at 8:00 there is still no page, stats.days is 0, and the points of the evening run on into the new day (533). CONTROL: when he leaves by himself ('late', night 13) the page opens and day 13 is told. PATH: away.gd:20 sends spells_end('under'), visitor_night.gd:1385 calls go_away('under'), and line 1376 writes the diary only for late, others, morning and sleep. Bedtime was skipped by keeps_diary() (sim.gd:204). The fallback in lines 161-163 is not reached, because due() is false for a night that is done (line 151). If the cat goes down before 22:30, the page still comes.
 
-## life5 · Two running copies of The Under overwrite each other: closing the older one replaces the newer life.
+## life5 · Two running copies of The Under overwrite each other: closing the older one replaces the newer life. · DONE 27 December
 
 `src/under/start.gd:9` · loses progress or breaks the game · confirmed by reading
 
@@ -63,7 +72,7 @@ Repairs may only touch files of The Under. Whoever repairs one writes `DONE <com
 - **Repair**: The idea works: a second listen() on the same port of 127.0.0.1 failed on the HP with error 22. As written it is dangerous. TCPServer.listen() gives this error for every failed bind (engine socket_server.cpp:47-51), also for a port that Windows has reserved or another program uses, and then the game could never start. So in start.gd, not in tests: when listen() fails, try StreamPeerTCP.connect_to_host("127.0.0.1", PORT) for about 300 ms. Only when it connects: OS.alert and quit before super(). Otherwise go on without the guard.
 - **Proof**: I did not start two programs, but I ran their order of writes with Save.write on the HP. Copy 2 saves day 9, then copy 1 closes with day 3: Save.read() gives day 3, and day 9 is only in life_before.json. The save of the next start puts day 3 there too, and day 9 is gone. PATH: sim.gd:114-130 writes the state from memory without looking at the file, save.gd:22-51 keeps one older copy, sim.gd:103 saves at each start. start.gd does not look for a second copy. Rare, and the normal game has the same trait.
 
-## life7 · On the first start the copied volume settings are shown but not heard.
+## life7 · On the first start the copied volume settings are shown but not heard. · DONE 27 December
 
 `src/under/start.gd:16` · clearly visible or audible · confirmed, replayed
 
@@ -115,7 +124,7 @@ bunnies/slipper.gd:16 makes an exact body: giant.gd:188 reads the mesh back from
 - **Repair**: As proposed, tested. In Relics.make after line 70: if p.kind in [&"coin", &"button"]: p.kind = &"keepsake". The robot drove over a puzzle piece with this kind and only pushed it aside. Robin still accepts the ring, its state becomes 'found'.
 - **Proof**: REPLAY on the HP. The gold ring is carried home and dropped on the floor at (-3.31, 0, 1.59), then the robot starts its round. After 76 s the ring does not exist any more, the state still says 'home', and on the next visit it is not in the hall either. In addition lost.gd:128 then reports a script error in the hall (a freed thing in a typed variable), so the glints of the things after it are not updated. PATH: relics.gd:69 (kinds coin and button), robot_vac.gd:27 and 1138-1144, lost.gd:101. The next start of the program brings it back (lost.gd _restore).
 
-## stalls2 · Every material is prepared for a picture without edge smoothing, but the game draws with 2x smoothing, so it is finished only at its first sight and the picture waits.
+## stalls2 · Every material is prepared for a picture without edge smoothing, but the game draws with 2x smoothing, so it is finished only at its first sight and the picture waits. · DONE 27 December, speed not measured yet
 
 `src/under/start.gd:17` · clearly visible or audible · confirmed, replayed
 
@@ -180,7 +189,7 @@ shots/gd_r1_smooth.log has eight stops of 46 to 123 ms in the part 'shell'. How 
 - **Repair**: As proposed, tested in a whole build. In class Look (giant.gd:19): var arrays: Array = []. In into(), instead of line 153: if l.arrays.size() <= s: l.arrays.append(l.mesh.surface_get_arrays(s)), then var a: Array = l.arrays[s]. into() only reads these lists, so sharing them is safe. It also makes the dangerous moment of life1 shorter, but does not replace that repair.
 - **Proof**: REPLAY on the HP with a window: Giant.into for the same button takes 69 to 75 ms each time, one whole picture of the card there. With the list kept it takes 0.1 to 0.2 ms. PATH: shell_floor.gd:97 and 119-130 (110 things, ten forms), giant.gd:153, mesh_storage.cpp:641-668 (several buffer_get_data), rendering_device.cpp:1288-1316 (waits for all pictures of the card), carried out by the main core. On this PC one picture of the card is about 5 to 9 ms. So I expect a lower picture rate for a second or two, not the stops of 46 to 123 ms, those fit stalls3 better. Not measured on this PC.
 
-## stalls1 · The engine stops the picture for about 80 to 160 ms each time it stores its grown collection of graphics programs on the disk.
+## stalls1 · The engine stops the picture for about 80 to 160 ms each time it stores its grown collection of graphics programs on the disk. · DONE 27 December, speed not measured yet
 
 `src/under/start.gd:17` · clearly visible or audible · confirmed, replayed
 
@@ -202,7 +211,7 @@ HONEST LIMITS. The path is certain, the link to exactly these three pictures is 
 - **Repair**: The second variant, tested: after travel.gd:29: Bus.state_changed.connect(func(s: StringName) -> void: if is_instance_valid(_screen): _screen.visible = s != &"paused"). In stop(), before line 86: if eyes._tween: eyes._tween.kill(). Result: the menu can be seen, the trip goes on afterwards, and a trip broken off by the vet ends with lids 0. Do not use layer 9: the papers of the interface (layer 10) would then stand in the dark on every trip.
 - **Proof**: REPLAY on the HP on both ways: pause() while the lids are at 0.98 and 0.99. The menu is open on layer 10, and the lids stay visible on layer 40 as long as the pause lasts. go_on() continues the trip, so nothing is lost. The second part is real too: when the vet comes while the lids are closing (0.33), they are at 1.0 two seconds later although the cat has its keys. It then stays black until the next trip, because travel.gd:86 calls half(0.0) and the tween goes on (eyelids.gd:32-35).
 
-## life8 · If the old life cannot be read or copied at the first start, the import can be blocked for ever, without a word.
+## life8 · If the old life cannot be read or copied at the first start, the import can be blocked for ever, without a word. · DONE 27 December by Codex, only Save.mend is not used
 
 `src/under/start.gd:27` · small · confirmed, replayed
 

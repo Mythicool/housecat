@@ -1,29 +1,24 @@
-# The Under: state of 27 December 2026, 06:10
+# The Under: state of 27 December 2026, 19:55
 
 Everything below the first line of dashes is older and partly out of date.
 
 ## Goal
-A finished second place "of the same quality of the game currently", made only of new files. All twelve parts are there and committed. Open: the quality of the pictures, the speed, and the faults in `REVIEW.md`.
+A finished second place "of the same quality of the game currently", made only of new files. All twelve parts are there and committed. Open: the quality of the pictures, the speed, the rest of `REVIEW.md`.
 
 ## Who does what
-- **Codex** (four chats of the user, since 26 December 21:42): "Iterate and improve the visual quality and detail fidelity in the newly added area The Under. Work until you are stopped". It owns the files of The Under now.
-- **Claude**: only checks, commits and builds. The week of Claude is at 86 percent and renews on 28 December at 06:00. R1, R2, R3 and T9 have stopped and are not sent on, so that nobody writes into the files of Codex. T10 and T11 are done.
-- **Finished on 27 December**: R1 (`2b07562`: the walk with keys only works from the sofa to the records in 38 s and to the crown in 37 s, a pincushion on the last step throws the cat up there), R3 (`340c74f 1f41592 3de9c2e`: velvet, ball of yarn with thread, bunny, small things). Not run since their last repair: `t_under_welcome --only=ball,clean`. Never run with the new cushion: `t_under_ways`, speed, ruler. `t_under_ways` once said that 1 of 66 values of the house differs after a visit and was cut off before it named it.
+- **Codex** (chats of the user): "Iterate and improve the visual quality and detail fidelity in the newly added area The Under. Work until you are stopped". Its work lies uncommitted in all parts, together with open work of R1, R2 and T9. Nobody should throw it away.
+- **Claude**: checks, repairs faults, commits, builds. No builder session runs any more. The week renews on 28 December at 06:00.
 - "The Depot" is another place with its own lead and folders.
 
 ## Next 3 steps
-1. **Faults**: `docs/under/REVIEW.md`, the ones that lose progress first (`life1` the program can freeze when it is closed soon after the title, `life2` a keepsake in the mouth is lost). Write `DONE` behind the title of what is repaired.
-2. **Speed**: the first round of R2 (`91491c4 9315e37 a248f22 5b08154`) costs 3.5 ms of the card at 2560 x 1440 (arrival 7.8 to 11.3 ms, crown 7.5 to 11.2, east 9.2 to 12.6) and brought nothing in the blind marks. Look first at the FogVolume `Shafts`, the fog grid 192 x 128 (`air.gd`, `_lay_air`), the nine textures of `stone.gdshader`, `light()` in `cave_sun.gdshaderinc`. Limits: 100 pictures per second at the arrival, 105 crown, 80 east.
-3. **Before a new build**: all scripts, `t_under_tour --ui --mind`, `t_under_all`, `t_under_look`, `t_under_ways` (the last two have not run since the new light), speed, the blind ruler `bash tools/under/blind.sh`. Commit, then `bash tools/under/export.sh` and `bash tools/under/play.sh`.
-
-## Open changes in the folder, 27 December, 06:05
-Mixed, so nobody should throw them away: second round of R2, never started by it (`cave.gdshaderinc stone.gdshader air_shafts.gdshader close.gd air.gd`), the velvet of R3, unfinished (`velvet* welcome/ overlook.gd t_under_welcome.gd`), broken things of T9 (`lost/pieces.gd heap.gd relics.gd`), coins, records and marble of R1, and the work of Codex in all parts.
+1. **Faults** in `REVIEW.md`: `exit1` first (crash while the program shuts down, how to replay it stands there), then those without `DONE`. The six that cost progress are repaired, test `t_under_safe`.
+2. **Speed** at 2560 x 1440 on a quiet computer: `t_under_tour --only=cost`. Are the stops of 80 to 155 ms gone (`stalls1`, `stalls2` in `start.gd`)? The light of R2 (`91491c4 9315e37 a248f22 5b08154`) costs 3.5 ms of the card and brought nothing in the blind marks: FogVolume `Shafts`, fog grid 192 x 128 (`air.gd`, `_lay_air`), nine textures of `stone.gdshader`, `light()` in `cave_sun.gdshaderinc`. Wanted: 100 pictures per second at the arrival, 105 crown, 80 east.
+3. **All together**: look through Codex' work and commit it, then all scripts, `t_under_safe`, `t_under_tour --ui --mind`, `t_under_all`, `t_under_look`, `t_under_ways` (once said that 1 of 66 values of the house differs after a visit), `t_under_welcome --only=ball,clean`, the ruler `bash tools/under/blind.sh`. Then `bash tools/under/export.sh`, `bash tools/under/play.sh`, and the Mac version anew.
 
 ## Known errors
-- The program in `build/Housecat-Under` is the state of 37480dc. The Mac version (`build/mac26`) is the same state and has never run on a Mac.
-- `speed vinyl: 115 fps, longest 155.0 ms`: most likely the engine stores its collection of graphics programs (`stalls1` in `REVIEW.md`).
-- The first start of a program with a new name prepares all shaders and takes 5 to 8 minutes. A test with a time limit cuts it off, and it begins again.
-- HP: at most three games at once (`JOBS=3`).
+- The HP does not answer since 19:31 (`ssh: connect to host 192.168.0.95 port 22: Connection timed out`), it went away during three runs of mine.
+- The program in `build/Housecat-Under` is the state of 37480dc: without the way to the crown, without the repairs. The Mac version is the same state and has never run on a Mac.
+- The first start of a program with a new name prepares all shaders and takes 5 to 8 minutes.
 
 ---
 

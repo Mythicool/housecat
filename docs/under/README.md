@@ -26,7 +26,7 @@ The Windows build stores progress in `%APPDATA%\Godot\app_userdata\Housecat The 
 
 ## Running from source
 
-The standalone entry point is `game/under.tscn`. The normal game uses `main.tscn`. The module hook for a future combined version is the `MODULES` list in `game/src/main.gd` (line 5), where adding `"under"` would load its boot step. The two versions are kept separate so the original game never has to rewrite a save with unfamiliar progress.
+The standalone entry point is `game/under.tscn`. It uses the save folder of The Under, a folder of its own when it is started from source too, so its first start takes several minutes. The normal game uses `main.tscn`. The module hook for a future combined version is the `MODULES` list in `game/src/main.gd` (line 5), where adding `"under"` would load its boot step. The two versions are kept separate so the original game never has to rewrite a save with unfamiliar progress.
 
 For a committed version, run `bash tools/under/guard.sh`, `bash tools/check.sh` and `bash tools/under/export.sh` in Git Bash. The export script reads **HEAD**. For working-copy builds, stage the complete `game/` tree including untracked source and UID files, omit `.godot/` and `override.cfg`, then change the project name and main scene only in that copy. Import, check all scripts and use the Windows export preset.
 
