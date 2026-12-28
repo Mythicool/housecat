@@ -4,6 +4,7 @@ extends "res://tests/under_bench.gd"
 
 const Giant := preload("res://src/under/giant.gd")
 const Close := preload("res://src/under/close.gd")
+const Bellows := preload("res://src/under/way_out.gd")
 const KINDS: Array[StringName] = [&"coin", &"dice", &"yarn_ball", &"keys", &"hair_tie", &"record", &"book", &"spoon", &"knife", &"mug", &"bowl", &"plate", &"vase", &"jar", &"bottle", &"bell", &"pen", &"button",
 	&"clothes_peg", &"glove", &"hat", &"scarf", &"shoe", &"slipper", &"sock", &"comb", &"hairbrush", &"lip_balm", &"rubber_duck", &"cushion", &"feather", &"toy_mouse", &"ball", &"spring", &"bauble", &"glasses",
 	&"tin_can", &"candle", &"alarm_clock", &"picture_frame"]
@@ -135,7 +136,22 @@ func _stands() -> void:
 const VIEWS := {
 	"overlook": [Vector3(21.6, 3.35, 0.35), Vector3(32.0, 6.5, -0.6), 72.0], "floor": [Vector3(27.6, 0.85, 7.6), Vector3(36.0, 5.0, -8.0), 72.0], "above": [Vector3(20.5, 15.5, 10.0), Vector3(37.0, 1.0, -5.0), 70.0],
 	"back": [Vector3(27.5, 3.4, 1.8), Vector3(20.4, 3.6, 0.0), 62.0], "sky": [Vector3(28.0, 2.0, 2.0), Vector3(35.0, 24.0, -6.0), 75.0], "sleeve": [Vector3(22.6, 3.5, 1.4), Vector3(20.3, 4.7, -0.2), 55.0], "dust": [Vector3(26.2, 0.85, 15.0), Vector3(29.0, 0.5, 18.5), 60.0], "steps": [Vector3(26.6, 1.3, -8.2), Vector3(21.8, 1.6, -4.0), 62.0],
-	"near": [Vector3(23.9, 2.75, -1.2), Vector3(24.6, 2.55, -2.6), 50.0]}
+	"near": [Vector3(23.9, 2.75, -1.2), Vector3(24.6, 2.55, -2.6), 50.0],
+	"case": [Vector3(28.7, 0.81, -2.55), Vector3(25.2, 1.03, -0.08), 58.0],
+	"grip": [Vector3(26.3, 0.79, -1.15), Vector3(25.45, 0.86, -0.34), 48.0],
+	"lock": [Vector3(26.05, 0.85, -2.54), Vector3(25.34, 1.07, -2.10), 57.0],
+	"keyway": [Vector3(25.75, 1.035, -2.29), Vector3(25.38, 1.125, -2.10), 52.0],
+	"lacing": [Vector3(25.84, 0.78, 0.15), Vector3(25.44, 0.78, 0.54), 42.0],
+	"north": [Vector3(22.2, 3.04, -3.33), Vector3(22.0, 1.62, -4.80), 52.0],
+	"south": [Vector3(21.8, 3.69, 3.48), Vector3(22.05, 1.32, 5.29), 54.0],
+	"ticket": [Vector3(22.96, 0.87, -7.99), Vector3(22.59, 0.78, -6.70), 49.0],
+	"boards": [Vector3(27.54, 0.81, 1.15), Vector3(28.37, 0.51, -0.21), 58.0],
+	"hem": [Vector3(26.04, 1.53, -3.84), Vector3(25.44, 1.99, -3.11), 54.0],
+	"hem_north": [Vector3(25.73, 1.86, -3.73), Vector3(25.44, 1.86, -3.44), 47.0],
+	"hem_south": [Vector3(25.80, 1.93, 3.72), Vector3(25.44, 1.85, 3.44), 46.0],
+	"nails": [Vector3(27.95, 0.85, -0.39), Vector3(28.24, 0.50, 0.035), 51.0],
+	"grille": [Vector3(23.76, 3.51, -1.86), Vector3(24.2, 2.80, -2.35), 48.0],
+	"latch": [Vector3(23.46, 2.62, -2.04), Vector3(23.88, 2.55, -2.35), 48.0]}
 
 
 func _film() -> void:
@@ -147,10 +163,82 @@ func _film() -> void:
 		look(VIEWS[n][0], VIEWS[n][1], VIEWS[n][2])
 		await wait(70)
 		await snap("under/look_" + n)
+		if n == "latch" and World.arg("view").split(",").has("lights"):
+			await _light_samples()
+	if World.arg("view").split(",").has("pleats"): await _pleats()
 	if not World.args.has("view") or World.arg("view").contains("game"):
 		game_view()
 		await secs(1.5)
 		await snap("under/look_game")
+
+
+## Section along the first meridian. Test the finished mesh, including
+## the rounding on the linen, rather than the nominal profile.
+func _section(mesh: Mesh, surface: int) -> PackedVector2Array:
+	var cut := PackedVector2Array()
+	for p: Vector3 in mesh.surface_get_arrays(surface)[Mesh.ARRAY_VERTEX]:
+		if p.x < 0.3 or absf(p.z) > 0.00001: continue
+		var v := Vector2(p.x, p.y)
+		if cut.is_empty() or not v.is_equal_approx(cut[-1]): cut.append(v)
+	return cut
+
+
+func _pleats() -> void:
+	var pump := under.way_out as Bellows
+	var folds := pump._folds
+	var canvas := folds.get_node(^"Canvas") as MeshInstance3D
+	if not expect(canvas.mesh.get_surface_count() == 2 and folds.get_child_count() == 1,
+		"linen and leather share one moving mesh with two surfaces"): return
+	var cloth := _section(canvas.mesh, 0)
+	var strips := _section(canvas.mesh, 1)
+	var ends := 0
+	var least := INF
+	var room := INF
+	var last := 0.0
+	for v in strips:
+		if v.x > Bellows.R - 0.022: continue
+		if ends % 2 == 0 and ends > 0: room = minf(room, v.y - last)
+		last = v.y
+		for j in range(1, cloth.size()):
+			var a := cloth[j - 1]
+			var b := cloth[j]
+			if v.y < a.y or v.y > b.y or b.y <= a.y: continue
+			least = minf(least, lerpf(a.x, b.x, inverse_lerp(a.y, b.y, v.y)) - v.x)
+			ends += 1
+			break
+	expect(ends == 2 * Bellows.FOLDS and least > 0.001,
+		"%d binding edges tucked at least %.2f mm into the canvas" % [ends, least * 1000.0])
+	var photos: Array[Image] = []
+	var active := pump.is_processing()
+	pump.set_process(false)
+	look(Bellows.AT + Vector3(-0.54, 0.23, 1.28), Bellows.AT + Vector3(0, 0.27, 0), 34.0)
+	for height: float in [Bellows.HIGH, Bellows.LOW + Bellows.LID + 0.020, 0.60]:
+		pump._stand(height)
+		await wait(10)
+		var gap := room * folds.scale.y
+		var lid := pump._lid.position.y - Bellows.LID
+		expect(gap > 0.003 and absf(folds.position.y + folds.scale.y - lid) < 0.0001,
+			"lid %.3f m, leather strips %.2f mm apart and canvas against lid" % [height, gap * 1000.0])
+		photos.append(await picture(780))
+	pump._stand(pump._high)
+	pump.set_process(active)
+	paste("under/pleats", photos, 1)
+
+
+## Keep the camera fixed and compare the occlusion filter at grazing angles.
+## The reference without occlusion separates sampling artifacts from the weave.
+func _light_samples() -> void:
+	var env := under.air.env as Environment
+	var on := env.ssao_enabled
+	var radius := env.ssao_radius
+	env.ssao_radius = 0.25
+	await wait(28)
+	await snap("under/short_radius")
+	env.ssao_radius = radius
+	env.ssao_enabled = false
+	await wait(28)
+	await snap("under/no_occlusion")
+	env.ssao_enabled = on
 
 
 # --- the hall ---
