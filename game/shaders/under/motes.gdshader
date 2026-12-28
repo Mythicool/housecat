@@ -19,7 +19,7 @@ void vertex() {
 	float size = mix(0.0016, 0.0062, COLOR.a * COLOR.a * COLOR.a);
 	float px = -v.z * 2.0 / (abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y);          // upside down on this card, so it is negative
 	float want = max(size, px * 1.5);
-	thin = pow(size / want, 2.0) * smoothstep(0.15, 1.9, -v.z) * min(px * 3.0 / want, 1.0);          // right before the lens a mote is a blur and not a white ball
+	thin = pow(size / want, 2.0) * smoothstep(0.15, 1.9, -v.z) * min(px * 3.0 / want, 1.0) * 0.8 * smoothstep(15.0, 4.0, -v.z);          // right before the lens a mote is a blur and not a white ball, and far away nobody sees a single one: there they are the shaft
 	glint = 0.35 + 1.3 * pow(0.5 + 0.5 * sin(t * (0.6 + 1.7 * COLOR.r) + r.y * 3.0), 3.0);
 	v.xy += (UV - 0.5) * want * 2.0;
 	VERTEX = (inverse(MODELVIEW_MATRIX) * v).xyz;

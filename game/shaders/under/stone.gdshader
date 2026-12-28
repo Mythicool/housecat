@@ -86,7 +86,7 @@ void fragment() {
 		rough = mix(0.95, 0.80, burnt * step(0.8, r.w));
 	}
 	// lime: two coats, the lower one yellow. It has kept to the middle of the wall
-	float firm = (wide.g - 0.5) * 1.15 + 0.10 * smoothstep(3.0, 8.0, p.y) * smoothstep(23.0, 15.0, p.y) - 0.12 - 0.15 * (0.5 - skin.b) + 0.22 * (mild.g - 0.5);
+	float firm = (wide.g - 0.5) * 1.15 + 0.10 * smoothstep(3.0, 8.0, p.y) * smoothstep(23.0, 15.0, p.y) - 0.12 - 0.15 * (0.5 - skin.b);
 	float lime = smoothstep(0.0, 0.035, firm);
 	float lime_rim = lime * (1.0 - smoothstep(0.035, 0.10, firm));
 	vec3 white = mix(vec3(0.300, 0.262, 0.200), vec3(0.440, 0.420, 0.375), smoothstep(0.35, 0.60, mild.g)) * mix(0.62, 1.10, far.g) * mix(0.90, 1.06, fine.a);

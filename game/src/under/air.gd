@@ -159,6 +159,11 @@ func spot(id: StringName, from: Vector3, to: Vector3, color: Color, energy: floa
 	s.shadow_enabled = shadow
 	s.shadow_bias = 0.04
 	s.shadow_blur = 1.6
+	# From the far end of the hall nobody sees what the shade of a lamp hides, but every point of the picture has to ask for it
+	s.distance_fade_enabled = shadow
+	s.distance_fade_begin = 200.0                  # the light itself never fades
+	s.distance_fade_shadow = 14.0
+	s.distance_fade_length = 8.0
 	s.look_at_from_position(from, to, Vector3.UP if absf((to - from).normalized().y) < 0.99 else Vector3.RIGHT)
 	_for_the_coat(s)
 	if shadow and shadows() > LAMPS_WITH_SHADOW: push_warning("The Under: %s is lamp number %d with a shadow, four are allowed" % [id, shadows()])

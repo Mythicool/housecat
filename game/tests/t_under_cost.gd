@@ -4,6 +4,8 @@ extends "res://tests/under_bench.gd"
 ##   views      pictures per second, the card and the longest picture in every view, and how even the pictures come
 ##   suspects   switches one thing after the other off and on again and prints how many ms of the card each one costs. gd.sh with --gpu-profile before the -- also prints every pass
 ##   shots      the views as pictures without a word on them, for your own eye and for tools/under/blind.sh
+##   first      goes in once and looks at everything for the first time, without any wait before: how long does the picture stop? Only start.gd keeps these stops away, so it needs its scene:
+##              bash tools/gd.sh 500 --audio-driver Dummy --resolution 2560x1440 res://under.tscn -- --auto=t_under_cost --ui --mind --only=first
 ## --view=arrival,crown chooses among them, --of=arrival those in which the suspects are switched. shots are 960 wide, --wide=0 keeps every pixel.
 
 const Album := preload("res://tests/t_under_all.gd")
@@ -12,6 +14,9 @@ const VIEWS: Array[StringName] = [&"arrival", &"crown", &"vinyl", &"dunes", &"ea
 
 func go() -> void:
 	if not expect(DisplayServer.get_name() != "headless", "there is a window"): return
+	if World.arg("only") == "first":
+		await _first()
+		return
 	await there()
 	check_parts()
 	await TexBaker.finish()
@@ -53,6 +58,52 @@ func _speed(v: StringName) -> void:
 	var ms := await _pictures(2.5, card)
 	print("  even %s: half of the pictures take less than %.1f ms, 95 of 100 less than %.1f, 99 of 100 less than %.1f, the longest %.1f. The card needs less than %.1f for half of them, %.1f when nothing disturbs it" % [
 		v, ms[ms.size() / 2], ms[ms.size() * 95 / 100], ms[ms.size() * 99 / 100], ms[-1], card[card.size() / 2], card[card.size() / 10]])
+
+
+## As a player comes in: the hall was built while the cat was at home, then nothing waits for anything any more.
+func _first() -> void:
+	print("  the scene is %s" % World.main.scene_file_path)
+	await load_place()
+	await under.build(true)
+	await secs(2.0)
+	var cap := Engine.max_fps
+	Engine.max_fps = 0
+	var seen: Array[Array] = []          # [microseconds, what one looks at]
+	var at: Array[String] = ["the way in, the eyes are shut"]
+	var note := func() -> void: seen.append([Time.get_ticks_usec(), at[0]])
+	get_tree().process_frame.connect(note)
+	await under.enter(&"test")
+	at[0] = "arrival"
+	await secs(3.0)
+	at[0] = "once round with the camera of the game"
+	for i in 240:
+		mouse(Vector2(12.0, 0.0))
+		await wait(1)
+	for v in VIEWS.slice(1):
+		at[0] = v
+		callv(&"look", Album.VIEWS[v])
+		await secs(1.5)
+	at[0] = "storm"
+	var storm: Node = under.part(&"storm")
+	callv(&"look", Album.VIEWS[&"east"])
+	if storm: storm.call(&"begin", &"up")
+	await secs(8.0)
+	get_tree().process_frame.disconnect(note)
+	Engine.max_fps = cap
+	if storm: storm.call(&"over")
+	var worst := {}
+	for i in range(1, seen.size()):
+		var ms: float = (seen[i][0] - seen[i - 1][0]) / 1000.0
+		(worst.get_or_add(seen[i][1], []) as Array).append(ms)
+	var stops := PackedStringArray()
+	for v: String in worst:
+		var ms: Array = worst[v]
+		if not v.begins_with("the way in") and ms.max() > 50.0: stops.append("%s %.0f ms" % [v, ms.max()])
+		var many := ms.size()
+		ms.sort()
+		ms.reverse()
+		print("  first %s: %d pictures, the longest %s ms, %d above 50 ms, half of them below %.1f" % [v, many, ms.slice(0, 4).map(func(x: float) -> String: return "%.0f" % x), ms.filter(func(x: float) -> bool: return x > 50.0).size(), ms[many / 2]])
+	expect(stops.is_empty(), "no picture took longer than 50 ms at a first look %s" % [stops])
 
 
 ## Milliseconds of each picture, the shortest first, and in card those of the graphics card.

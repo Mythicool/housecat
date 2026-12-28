@@ -11,7 +11,7 @@ uniform sampler3D veil : repeat_enable, filter_linear;          // clouds that r
 uniform sampler2D ends : repeat_disable, filter_linear;         // how deep the light falls until something stops it: four rows for each crack, see air_beams.gd
 uniform int number = 0;
 uniform float thick = 0.030;                                    // how much of the light one metre of dust throws aside
-uniform float bright = 1.35;
+uniform float bright = 1.45;
 const float HALF = 0.74;                                        // half of the sheet, with its soft rim
 const float DEEP = 23.5;
 
@@ -80,8 +80,8 @@ void fragment() {
 		t += part;
 	}
 	float to_sun = dot(way, normalize(-CAVE_FALL));
-	float phase = 0.0796 * (1.0 - 0.3025) / pow(1.3025 - 1.1 * to_sun, 1.5);          // dust throws most of the light on in its own way, so a sheet is brightest when one looks up into it
+	float phase = 0.0796 * mix(1.0, (1.0 - 0.2025) / pow(1.2025 - 0.9 * to_sun, 1.5), 0.42);          // dust throws most of the light on in its own way, so a sheet is brightest when one looks up into it
 	float mist = 1.0 - exp(-thick * lit);
-	ALBEDO = sun_color * vec3(1.0, 0.95, 0.88) * min(under_cracks[number], 1.0) * phase * bright * mist;
-	ALPHA = mist * 0.6;
+	ALBEDO = sun_color * vec3(1.0, 0.93, 0.81) * min(under_cracks[number], 1.0) * phase * bright * mist;
+	ALPHA = mist * 0.3;          // the wall behind stays a wall
 }
